@@ -6,11 +6,13 @@ export const loadingPagesStyles = {
   vendorsContainer: "storefront-container space-y-4 py-6",
 
   // Products index
-  productsContainer: "mx-auto max-w-7xl space-y-6 px-4 pt-8 pb-8",
-  productsFlex: "flex gap-8",
-  productsSidebar: "hidden w-64 shrink-0 space-y-4 lg:block",
+  // Same shell, sidebar breakpoint and sort row as the listing, so nothing jumps.
+  productsContainer: "storefront-container pb-8 pt-6 md:pt-8",
+  productsFlex: "mb-20 flex gap-10 xl:mb-28 xl:gap-12",
+  productsSidebar: "hidden w-64 shrink-0 space-y-4 xl:block",
   productsMain: "min-w-0 flex-1 space-y-4",
-  productsHeaderRow: "flex items-center justify-between gap-4",
+  productsHeaderRow:
+    "mb-6 flex items-center justify-between gap-4 border-b border-line pb-4",
   skelH6W24: "h-6 w-24",
   skelH32Rounded: "h-32 w-full rounded-md",
   skelH24Rounded: "h-24 w-full rounded-md",
