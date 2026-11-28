@@ -34,6 +34,7 @@ export function VendorBugReportsPage() {
 function VendorBugReportsContent() {
   const filters = useBugFiltersFromUrl();
   const query = useMyBugReportsInfinite({
+    search: filters.search,
     status: filters.status,
     severity: filters.severity,
   });

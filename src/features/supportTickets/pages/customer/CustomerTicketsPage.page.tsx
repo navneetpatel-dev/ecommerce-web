@@ -36,6 +36,7 @@ export function CustomerTicketsPage() {
 function CustomerTicketsContent() {
   const filters = useTicketFiltersFromUrl();
   const query = useMyTicketsInfinite({
+    search: filters.search,
     status: filters.status,
     priority: filters.priority,
     category: filters.category,

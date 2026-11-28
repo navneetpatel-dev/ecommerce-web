@@ -35,6 +35,7 @@ export function VendorTicketsPage() {
 function VendorTicketsContent() {
   const filters = useTicketFiltersFromUrl();
   const query = useVendorTicketsInfinite({
+    search: filters.search,
     status: filters.status,
     priority: filters.priority,
     category: filters.category,
