@@ -1,15 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import { RotateCcw } from "lucide-react";
 import { StatusDialog } from "@/shared/components/dialogs/StatusDialog.component";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import {
   notificationsApi,
-  type BulkResendPreview,
   type NotificationLogFilters,
 } from "../../api/notifications/notifications.api";
 import { BulkRetryPreview } from "./BulkRetryPreview.component";
+import { useBulkResendPreview } from "../../hooks/notifications/useBulkResendPreview.hook";
 
 interface BulkRetryConfirmDialogProps {
   open: boolean;
@@ -25,32 +25,13 @@ export function BulkRetryConfirmDialog({
   onSuccess,
 }: BulkRetryConfirmDialogProps) {
   const [includeStuck, setIncludeStuck] = useState(true);
-  const [preview, setPreview] = useState<BulkResendPreview | null>(null);
-  const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const loadPreview = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await notificationsApi.previewBulkResend({
-        referenceId: filters.referenceId,
-        type: filters.type,
-        errorCategory: filters.errorCategory,
-        includeStuckPending: includeStuck,
-      });
-      setPreview(res);
-    } catch (err) {
-      setError(getApiErrorMessage(err, "Unable to preview affected emails."));
-    } finally {
-      setLoading(false);
-    }
-  }, [filters.referenceId, filters.type, filters.errorCategory, includeStuck]);
-
-  useEffect(() => {
-    if (open) void loadPreview();
-  }, [open, loadPreview]);
+  const {
+    preview,
+    loading,
+    error: previewError,
+  } = useBulkResendPreview(open, filters, includeStuck);
 
   const handleConfirm = async () => {
     setSubmitting(true);
@@ -79,6 +60,11 @@ export function BulkRetryConfirmDialog({
     if (!submitting) onOpenChange(next);
   };
   const handleCancel = () => onOpenChange(false);
+  const handleIncludeStuck = (event: ChangeEvent<HTMLInputElement>) => {
+    setError(null);
+    setIncludeStuck(event.target.checked);
+  };
+  const shownError = error ?? previewError;
 
   return (
     <StatusDialog
@@ -113,16 +99,16 @@ export function BulkRetryConfirmDialog({
             type="checkbox"
             disabled={loading || submitting}
             checked={includeStuck}
-            onChange={(e) => setIncludeStuck(e.target.checked)}
+            onChange={handleIncludeStuck}
           />
           <span>Include stuck PENDING emails older than 15 minutes</span>
         </label>
 
         <BulkRetryPreview loading={loading} preview={preview} />
 
-        {error ? (
+        {shownError ? (
           <p role="alert" className="text-xs font-medium text-danger">
-            {error}
+            {shownError}
           </p>
         ) : null}
       </div>

@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { ChevronRight, ExternalLink, FolderTree } from "lucide-react";
 import { Dialog, DialogContent } from "@/shared/components/ui/dialog";
 import { Button } from "@/shared/components/ui/button";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
-import { apiClient } from "@/shared/api/client/client";
-import { API } from "@/shared/constants/apiRoutes";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { LABELS } from "@/shared/constants/labels";
+import { useCategoryDetail } from "../../../hooks/dialogs/useCategoryDetail.hook";
 import { RecordDetailCopyButton } from "../RecordDetailCopyButton.component";
 import { ProductCategoryMetrics } from "./ProductCategoryMetrics.component";
 import { recordDetailDialogStyles as styles } from "../../../styles/dialogs/dialogComponents.styles";
@@ -33,31 +31,7 @@ export function CategoryDetailModal({
   onSelectCategory,
 }: CategoryDetailModalProps) {
   const categoryId = target?.id ?? null;
-  const [fetched, setFetched] = useState<Record<string, unknown> | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-
-  useEffect(() => {
-    if (!categoryId) {
-      setFetched(null);
-      return;
-    }
-    let cancelled = false;
-    setIsLoading(true);
-    apiClient
-      .get<Record<string, unknown>>(API.categories.detail(categoryId))
-      .then((res) => {
-        if (!cancelled) setFetched(res);
-      })
-      .catch(() => {
-        if (!cancelled) setFetched(null);
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [categoryId]);
+  const { fetched, isLoading } = useCategoryDetail(categoryId);
 
   const cat = (fetched ?? target?.preview ?? {}) as Record<string, unknown>;
   const name = String(cat.name ?? target?.name ?? "Category Details");

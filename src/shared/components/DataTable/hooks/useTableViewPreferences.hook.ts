@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useStoredValue } from "../../../hooks/ui/useStoredValue.hook";
 import type {
   DataTableColumn,
   DataTableProps,
@@ -17,6 +18,19 @@ type PreferenceProps<T> = Pick<
   | "onVisibleColumnIdsChange"
 >;
 
+/** The column ids saved under a key; none when nothing usable is stored. */
+function parseColumnIds(stored: string | null): string[] {
+  if (!stored) return [];
+  try {
+    const parsed: unknown = JSON.parse(stored);
+    return Array.isArray(parsed)
+      ? parsed.filter((id): id is string => typeof id === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 /** Row density and which columns show in what order, remembered per table. */
 export function useTableViewPreferences<T>({
   columns,
@@ -26,83 +40,39 @@ export function useTableViewPreferences<T>({
   visibleColumnIds: controlledVisibleColumnIds,
   onVisibleColumnIdsChange,
 }: PreferenceProps<T>) {
-  const [internalDensity, setInternalDensity] =
-    useState<TableDensity>("comfortable");
-  const density = controlledDensity ?? internalDensity;
+  const storageKey = (name: string) =>
+    tableId ? `datatable-${name}:${tableId}` : null;
+  const [storedDensity, storeDensity] = useStoredValue(storageKey("density"));
+  const [storedVisible, storeVisible] = useStoredValue(storageKey("cols"));
+  const [storedOrder, storeOrder] = useStoredValue(storageKey("order"));
+
+  const density =
+    controlledDensity ??
+    (storedDensity === "compact" ? "compact" : "comfortable");
 
   const allColumnIds = useMemo(() => columns.map((col) => col.id), [columns]);
-  const [internalColumnOrder, setInternalColumnOrder] =
-    useState<string[]>(allColumnIds);
-  const [internalVisibleColumnIds, setInternalVisibleColumnIds] =
-    useState<string[]>(allColumnIds);
+  const internalVisibleColumnIds = useMemo(() => {
+    const known = parseColumnIds(storedVisible).filter((id) =>
+      allColumnIds.includes(id),
+    );
+    return known.length > 0 ? known : allColumnIds;
+  }, [storedVisible, allColumnIds]);
   const visibleColumnIds =
     controlledVisibleColumnIds ?? internalVisibleColumnIds;
-
-  // Persistence for tableId (Density, Columns, Order)
-  useEffect(() => {
-    if (!tableId) return;
-    try {
-      const storedDensity = localStorage.getItem(
-        `datatable-density:${tableId}`,
-      );
-      if (storedDensity === "comfortable" || storedDensity === "compact") {
-        setInternalDensity(storedDensity);
-      }
-
-      const storedCols = localStorage.getItem(`datatable-cols:${tableId}`);
-      if (storedCols) {
-        const parsed = JSON.parse(storedCols);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const valid = parsed.filter((id) => allColumnIds.includes(id));
-          if (valid.length > 0) {
-            setInternalVisibleColumnIds(valid);
-          }
-        }
-      }
-
-      const storedOrder = localStorage.getItem(`datatable-order:${tableId}`);
-      if (storedOrder) {
-        const parsed = JSON.parse(storedOrder);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const valid = parsed.filter((id) => allColumnIds.includes(id));
-          const missing = allColumnIds.filter((id) => !valid.includes(id));
-          setInternalColumnOrder([...valid, ...missing]);
-        }
-      }
-    } catch {
-      // Storage unavailable
-    }
-  }, [tableId, allColumnIds]);
+  // Columns added since the order was saved go last (see `orderedColumns`).
+  const internalColumnOrder = useMemo(
+    () => parseColumnIds(storedOrder),
+    [storedOrder],
+  );
 
   const handleDensityChange = (newDensity: TableDensity) => {
-    if (controlledDensity === undefined) {
-      setInternalDensity(newDensity);
-    }
     onDensityChange?.(newDensity);
-    if (tableId) {
-      try {
-        localStorage.setItem(`datatable-density:${tableId}`, newDensity);
-      } catch {
-        // Storage full/blocked
-      }
-    }
+    storeDensity(newDensity);
   };
 
   const handleVisibleColumnIdsChange = (newIds: string[]) => {
-    if (controlledVisibleColumnIds === undefined) {
-      setInternalVisibleColumnIds(newIds);
-    }
     onVisibleColumnIdsChange?.(newIds);
-    if (tableId) {
-      try {
-        localStorage.setItem(
-          `datatable-cols:${tableId}`,
-          JSON.stringify(newIds),
-        );
-      } catch {
-        // Storage full/blocked
-      }
-    }
+    storeVisible(JSON.stringify(newIds));
   };
 
   const handleResetColumnVisibility = () => {
@@ -110,23 +80,12 @@ export function useTableViewPreferences<T>({
   };
 
   const handleColumnOrderChange = (newOrder: string[]) => {
-    setInternalColumnOrder(newOrder);
-    if (tableId) {
-      try {
-        localStorage.setItem(
-          `datatable-order:${tableId}`,
-          JSON.stringify(newOrder),
-        );
-      } catch {
-        // Storage unavailable
-      }
-    }
+    storeOrder(JSON.stringify(newOrder));
   };
 
   // Reorder columns based on columnOrder
   const orderedColumns = useMemo(() => {
-    if (!internalColumnOrder || internalColumnOrder.length === 0)
-      return columns;
+    if (internalColumnOrder.length === 0) return columns;
     const colMap = new Map(columns.map((c) => [c.id, c]));
     const result: DataTableColumn<T>[] = [];
     for (const id of internalColumnOrder) {

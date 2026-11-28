@@ -2,7 +2,7 @@
 
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
@@ -42,17 +42,20 @@ function groupTemplates(
 /** The email catalogue: pick a template, preview it (light or dark), and send yourself a test. */
 export function useEmailTemplatesPage() {
   const searchParams = useSearchParams();
-  const initialType = searchParams?.get("type") || null;
-  const [selectedType, setSelectedType] = useState<string | null>(initialType);
+  const paramType = searchParams?.get("type") || null;
+  const [selection, setSelection] = useState({
+    param: paramType,
+    type: paramType,
+  });
+  // A link to another template (`?type=`) wins over what was picked before it.
+  if (selection.param !== paramType) {
+    setSelection({ param: paramType, type: paramType ?? selection.type });
+  }
+  const selectedType = selection.type;
+  const setSelectedType = (type: string | null) =>
+    setSelection((current) => ({ ...current, type }));
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [notice, setNotice] = useState<string | null>(null);
-
-  useEffect(() => {
-    const paramType = searchParams?.get("type") || null;
-    if (paramType) {
-      setSelectedType(paramType);
-    }
-  }, [searchParams]);
 
   const catalogue = useQuery({
     queryKey: ["admin", "email-templates"],

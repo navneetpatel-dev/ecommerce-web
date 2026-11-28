@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { CollapsibleTableFilters } from "@/shared/components/filters";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { SearchInput } from "@/shared/components/ui/SearchInput.component";
@@ -14,6 +13,7 @@ import { TicketStatusFilterSelect } from "./TicketStatusFilterSelect.component";
 import { TicketPriorityFilterSelect } from "./TicketPriorityFilterSelect.component";
 import { TicketCategoryFilterSelect } from "./TicketCategoryFilterSelect.component";
 import { TicketVendorFilterSelect } from "./TicketVendorFilterSelect.component";
+import { useSyncedDraft } from "@/shared/hooks/ui/useSyncedDraft.hook";
 
 interface TicketFiltersProps {
   showVendorId?: boolean;
@@ -35,10 +35,7 @@ export function TicketFilters({ showVendorId = true }: TicketFiltersProps) {
     fetchVendorPage,
   } = useTicketFiltersHandlers();
 
-  const [searchDraft, setSearchDraft] = useState(currentSearch);
-  useEffect(() => {
-    setSearchDraft(currentSearch);
-  }, [currentSearch]);
+  const [searchDraft, setSearchDraft] = useSyncedDraft(currentSearch);
   const debouncedSearch = useDebouncedCallback(handleSearchChange, 350);
 
   const activeCount =

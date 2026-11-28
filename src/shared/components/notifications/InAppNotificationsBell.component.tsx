@@ -18,28 +18,30 @@ export interface InAppNotificationItem {
   createdAt: string;
 }
 
+type Inbox = { items: InAppNotificationItem[]; unreadCount: number };
+
+const fetchInbox = () => apiClient.get<Inbox>(API.notifications.inApp);
+const ignoreFailure = () => undefined;
+
 export function InAppNotificationsBell() {
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<InAppNotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const load = useCallback(async () => {
-    try {
-      const res = await apiClient.get<{
-        items: InAppNotificationItem[];
-        unreadCount: number;
-      }>(API.notifications.inApp);
-      setItems(res.items ?? []);
-      setUnreadCount(res.unreadCount ?? 0);
-    } catch {
-      // Ignore transient polling failures
-    }
+  const show = useCallback((inbox: Inbox) => {
+    setItems(inbox.items ?? []);
+    setUnreadCount(inbox.unreadCount ?? 0);
   }, []);
+  // A failed refresh keeps what is shown; the next one tries again.
+  const load = useCallback(
+    () => fetchInbox().then(show).catch(ignoreFailure),
+    [show],
+  );
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    void fetchInbox().then(show).catch(ignoreFailure);
+  }, [show]);
 
   useEffect(() => {
     if (!open) return;

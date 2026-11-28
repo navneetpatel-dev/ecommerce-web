@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type MouseEvent } from "react";
+import { useMemo, useState, type FormEvent, type MouseEvent } from "react";
+import { useStoredValue } from "../ui/useStoredValue.hook";
 import type { SavedFilterViewItem } from "../../types/filters/savedFilterViews.types";
 
 interface UseSavedFilterViewsParams {
@@ -9,41 +10,31 @@ interface UseSavedFilterViewsParams {
   onShare?: (url: string) => void;
 }
 
+function parseViews(stored: string | null): SavedFilterViewItem[] {
+  if (!stored) return [];
+  try {
+    const parsed: unknown = JSON.parse(stored);
+    return Array.isArray(parsed) ? (parsed as SavedFilterViewItem[]) : [];
+  } catch {
+    return [];
+  }
+}
+
 /** Named filter sets kept on this device, and a link to the current filters. */
 export function useSavedFilterViews({
   storageKey,
   currentValues,
   onShare,
 }: UseSavedFilterViewsParams) {
-  const [views, setViews] = useState<SavedFilterViewItem[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [newViewName, setNewViewName] = useState("");
   const [copiedLink, setCopiedLink] = useState(false);
 
-  const fullStorageKey = `saved-filter-views:${storageKey}`;
-
-  // Load from localStorage
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(fullStorageKey);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          setViews(parsed);
-        }
-      }
-    } catch {
-      // Storage unavailable or corrupted
-    }
-  }, [fullStorageKey]);
+  const [stored, store] = useStoredValue(`saved-filter-views:${storageKey}`);
+  const views = useMemo(() => parseViews(stored), [stored]);
 
   const saveToStorage = (updatedViews: SavedFilterViewItem[]) => {
-    setViews(updatedViews);
-    try {
-      localStorage.setItem(fullStorageKey, JSON.stringify(updatedViews));
-    } catch {
-      // Storage full or unavailable
-    }
+    store(JSON.stringify(updatedViews));
   };
 
   const handleSaveCurrentView = (e: FormEvent) => {

@@ -31,21 +31,37 @@ export function BroadcastHistoryTab({
     null,
   );
 
-  const load = useCallback(async () => {
+  // A new signal (a broadcast just sent) shows the loading state while the list reloads.
+  const [seenSignal, setSeenSignal] = useState(refreshSignal);
+  if (seenSignal !== refreshSignal) {
+    setSeenSignal(refreshSignal);
     setLoading(true);
     setError(null);
-    try {
-      setRows(await notificationsApi.listBroadcasts());
-    } catch (err) {
-      setError(getApiErrorMessage(err, "Unable to load broadcast history."));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  }
+
+  const fetchHistory = useCallback(
+    () =>
+      notificationsApi
+        .listBroadcasts()
+        .then(setRows)
+        .catch((err: unknown) =>
+          setError(
+            getApiErrorMessage(err, "Unable to load broadcast history."),
+          ),
+        )
+        .finally(() => setLoading(false)),
+    [],
+  );
+
+  const load = () => {
+    setLoading(true);
+    setError(null);
+    return fetchHistory();
+  };
 
   useEffect(() => {
-    void load();
-  }, [load, refreshSignal]);
+    void fetchHistory();
+  }, [fetchHistory, refreshSignal]);
 
   const handleCancel = async (id: string) => {
     setBusyId(id);

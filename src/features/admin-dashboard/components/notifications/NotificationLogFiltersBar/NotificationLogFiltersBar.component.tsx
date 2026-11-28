@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { notificationsAdminLabels as LABELS } from "@/shared/constants/labels/notificationsAdmin";
 import { LABELS as EMAIL_LABELS } from "@/shared/constants/labels";
 import { CollapsibleTableFilters } from "@/shared/components/filters";
@@ -11,6 +10,7 @@ import type { NotificationLogFilters } from "../../../api/notifications/notifica
 import { NOTIFICATION_TYPE_OPTIONS } from "../../../constants/notifications/notificationTypes";
 import { NotificationFilterSelect } from "./NotificationFilterSelect.component";
 import { useNotificationLogFiltersBar } from "../../../hooks/notifications/useNotificationLogFiltersBar.hook";
+import { useSyncedDraft } from "@/shared/hooks/ui/useSyncedDraft.hook";
 
 const CHANNEL_OPTIONS = ["EMAIL", "SMS", "PUSH"] as const;
 const ERROR_CATEGORY_OPTIONS = [
@@ -46,10 +46,7 @@ export function NotificationLogFiltersBar({
     handleErrorCategoryChange,
   } = useNotificationLogFiltersBar({ filters, onChange });
 
-  const [searchDraft, setSearchDraft] = useState(filters.search ?? "");
-  useEffect(() => {
-    setSearchDraft(filters.search ?? "");
-  }, [filters.search]);
+  const [searchDraft, setSearchDraft] = useSyncedDraft(filters.search ?? "");
   const debouncedSearchChange = useDebouncedCallback(handleSearchChange, 350);
 
   const activeCount =

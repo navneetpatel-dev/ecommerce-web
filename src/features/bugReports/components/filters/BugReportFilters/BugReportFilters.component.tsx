@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { CollapsibleTableFilters } from "@/shared/components/filters";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { SearchInput } from "@/shared/components/ui/SearchInput.component";
@@ -14,6 +13,7 @@ import { BugStatusFilterSelect } from "./BugStatusFilterSelect.component";
 import { BugSeverityFilterSelect } from "./BugSeverityFilterSelect.component";
 import { BugModuleFilterSelect } from "./BugModuleFilterSelect.component";
 import { BugReporterRoleFilterSelect } from "./BugReporterRoleFilterSelect.component";
+import { useSyncedDraft } from "@/shared/hooks/ui/useSyncedDraft.hook";
 
 interface BugReportFiltersProps {
   /** Admin queue shows module + reporter role; reporters only status + severity. */
@@ -36,10 +36,7 @@ export function BugReportFilters({ variant = "admin" }: BugReportFiltersProps) {
     handleReporterRoleChange,
   } = useBugReportFiltersHandlers();
 
-  const [searchDraft, setSearchDraft] = useState(currentSearch);
-  useEffect(() => {
-    setSearchDraft(currentSearch);
-  }, [currentSearch]);
+  const [searchDraft, setSearchDraft] = useSyncedDraft(currentSearch);
   const debouncedSearch = useDebouncedCallback(handleSearchChange, 350);
 
   const activeCount =

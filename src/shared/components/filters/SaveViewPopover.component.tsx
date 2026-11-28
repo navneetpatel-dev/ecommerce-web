@@ -10,6 +10,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/shared/components/ui/popover";
+import { useFocusOnMount } from "@/shared/hooks/ui/useFocusOnMount.hook";
 
 interface SaveViewPopoverProps {
   open: boolean;
@@ -27,6 +28,7 @@ export function SaveViewPopover({
   onNameChange,
   onSubmit,
 }: SaveViewPopoverProps) {
+  const focusOnMount = useFocusOnMount();
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
       <PopoverTrigger asChild>
@@ -58,7 +60,7 @@ export function SaveViewPopover({
         <form onSubmit={onSubmit} className="space-y-2">
           <Input
             type="text"
-            autoFocus
+            ref={focusOnMount}
             placeholder="e.g. Urgent or Processing"
             value={name}
             onChange={(e) => onNameChange(e.target.value)}

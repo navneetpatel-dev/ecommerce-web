@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { useDebouncedCallback } from "@/shared/hooks/ui/use-debounce.hook";
 import { LABELS } from "@/shared/constants/labels";
@@ -25,6 +24,7 @@ import { CustomerOrderHistoryPanel } from "@/features/reports";
 import { ORDER_COLUMNS } from "../../constants/list/ordersTableColumns";
 import { useOrdersList } from "../../hooks/list/useOrdersList.hook";
 import { ORDERS_LIST_STYLES } from "../../styles/list/ordersList.styles";
+import { useSyncedDraft } from "@/shared/hooks/ui/useSyncedDraft.hook";
 
 const ALL_STATUSES = "__ALL__";
 
@@ -53,10 +53,7 @@ export function OrdersList({ orders, filters, pagination }: OrdersListProps) {
   const { exportHistory, handleRowClick, getRowId, paginationConfig } =
     useOrdersList({ pagination });
 
-  const [searchDraft, setSearchDraft] = useState(filters?.search ?? "");
-  useEffect(() => {
-    setSearchDraft(filters?.search ?? "");
-  }, [filters?.search]);
+  const [searchDraft, setSearchDraft] = useSyncedDraft(filters?.search ?? "");
   const debouncedSearch = useDebouncedCallback(
     (val: string) => filters?.onSearchChange(val),
     350,

@@ -3,10 +3,12 @@
 import { Search } from "lucide-react";
 import { cn } from "@/shared/utils/dom/cn";
 import { useCommandPalette } from "../../hooks/command-palette/useCommandPalette.hook";
+import { useFocusOnMount } from "@/shared/hooks/ui/useFocusOnMount.hook";
 
 export type { CommandItem } from "../../types/command-palette/types";
 
 export function CommandPalette() {
+  const focusOnMount = useFocusOnMount();
   const {
     open,
     setOpen,
@@ -39,7 +41,7 @@ export function CommandPalette() {
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
           <Search className="size-5 text-ink-muted shrink-0" aria-hidden />
           <input
-            autoFocus
+            ref={focusOnMount}
             type="text"
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}

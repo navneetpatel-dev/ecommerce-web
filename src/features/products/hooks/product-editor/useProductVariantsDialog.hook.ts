@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { LABELS } from "@/shared/constants/labels";
-import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import type { ProductDetail } from "@/shared/api/types";
 import { productsApi } from "../../api/listing/products.api";
 import {
@@ -20,6 +19,7 @@ import { useProductPricingLock } from "./useProductPricingLock.hook";
 import { usePriceChangeReason } from "./usePriceChangeReason.hook";
 import { useVariantRows } from "./useVariantRows.hook";
 import { useVariantAction } from "./useVariantAction.hook";
+import { useVariantProductLoad } from "./useVariantProductLoad.hook";
 
 interface Options {
   productId: string;
@@ -49,27 +49,23 @@ export function useProductVariantsDialog({
   >({});
   const changeReasonField = usePriceChangeReason();
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
   const pricing = useProductPricingLock(product);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const loaded = await productsApi.detail(productId);
+  const showProduct = useCallback(
+    (loaded: ProductDetail) => {
       setProduct(loaded);
       setRows(loaded.variants.map(draftOf));
       setNewRows([]);
       setError(null);
-    } catch (err: unknown) {
-      setError(getApiErrorMessage(err, LABELS.couldNotLoadProduct));
-    } finally {
-      setLoading(false);
-    }
-  }, [productId, setRows, setNewRows]);
-
-  useEffect(() => {
-    if (open) void load();
-  }, [open, load]);
+    },
+    [setRows, setNewRows],
+  );
+  const { loading, reload } = useVariantProductLoad({
+    productId,
+    open,
+    onLoaded: showProduct,
+    onError: setError,
+  });
 
   /** The reason is only asked for when the change is a price one on a product that needs it. */
   const reasonFor = (isPriceChange: boolean) =>
@@ -79,7 +75,7 @@ export function useProductVariantsDialog({
 
   const { busyKey, run } = useVariantAction(setError, async () => {
     changeReasonField.reset();
-    await load();
+    await reload();
     onChanged?.();
   });
 
