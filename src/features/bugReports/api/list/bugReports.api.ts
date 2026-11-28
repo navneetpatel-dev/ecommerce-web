@@ -101,6 +101,7 @@ function buildQuery(
 export type BugListParams = {
   limit?: number;
   cursor?: string | null;
+  search?: string;
   status?: BugReportStatus;
   severity?: BugReportSeverity;
   affectedModule?: BugAffectedModule;
@@ -121,6 +122,7 @@ export const bugReportsApi = {
         buildQuery({
           limit: params.limit,
           cursor: params.cursor,
+          search: params.search,
           status: params.status,
           severity: params.severity,
         }),
@@ -133,6 +135,7 @@ export const bugReportsApi = {
         buildQuery({
           limit: params.limit,
           cursor: params.cursor,
+          search: params.search,
           status: params.status,
           severity: params.severity,
           affectedModule: params.affectedModule,

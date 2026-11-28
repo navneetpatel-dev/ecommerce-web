@@ -24,6 +24,7 @@ export function useBugFiltersFromUrl(): BugListParams {
       "reporterRole",
     ) as BugReporterRole | null;
     return {
+      search: searchParams.get("search")?.trim() || undefined,
       status:
         status && BUG_REPORT_STATUS_VALUES.includes(status)
           ? status

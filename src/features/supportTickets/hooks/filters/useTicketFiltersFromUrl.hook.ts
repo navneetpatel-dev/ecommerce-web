@@ -22,6 +22,7 @@ export function useTicketFiltersFromUrl(): TicketListParams {
     ) as SupportTicketCategory | null;
     const vendorId = searchParams.get("vendorId");
     return {
+      search: searchParams.get("search")?.trim() || undefined,
       status:
         status && SUPPORT_TICKET_STATUS_VALUES.includes(status)
           ? status

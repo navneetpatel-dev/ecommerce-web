@@ -94,6 +94,7 @@ function buildQuery(
 export type TicketListParams = {
   limit?: number;
   cursor?: string | null;
+  search?: string;
   status?: SupportTicketStatus;
   priority?: SupportTicketPriority;
   category?: SupportTicketCategory;
@@ -110,6 +111,7 @@ export const supportTicketsApi = {
         buildQuery({
           limit: params.limit,
           cursor: params.cursor,
+          search: params.search,
           status: params.status,
           priority: params.priority,
           category: params.category,
@@ -123,6 +125,7 @@ export const supportTicketsApi = {
         buildQuery({
           limit: params.limit,
           cursor: params.cursor,
+          search: params.search,
           status: params.status,
           priority: params.priority,
           category: params.category,
@@ -136,6 +139,7 @@ export const supportTicketsApi = {
         buildQuery({
           limit: params.limit,
           cursor: params.cursor,
+          search: params.search,
           status: params.status,
           priority: params.priority,
           category: params.category,
