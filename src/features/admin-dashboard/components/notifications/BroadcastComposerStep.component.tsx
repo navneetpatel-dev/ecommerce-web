@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { ArrowLeft, Send } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
+import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
+import { notificationsAdminLabels as LABELS } from "@/shared/constants/labels/notificationsAdmin";
 import type { BroadcastBuilderState } from "../../types/notifications/broadcastBuilder.types";
 import { BroadcastComposerControls } from "./BroadcastComposerControls.component";
 import { BroadcastPreviewPane } from "./BroadcastPreviewPane.component";
@@ -137,18 +139,23 @@ export function BroadcastComposerStep({
           >
             Send test to me
           </Button>
-          <Button
-            type="button"
-            disabled={pending}
-            loading={pending && confirmMode === "broadcast"}
-            onClick={() => openConfirm("broadcast")}
-            className="h-9 px-5"
+          <DisabledActionHint
+            disabled={totalRecipients === 0}
+            message={LABELS.broadcastNoRecipients}
           >
-            <Send className="size-4 mr-1.5" aria-hidden />
-            {state.scheduleEnabled
-              ? `Schedule for ${totalRecipients} users`
-              : `Send to ${totalRecipients} users`}
-          </Button>
+            <Button
+              type="button"
+              disabled={pending || totalRecipients === 0}
+              loading={pending && confirmMode === "broadcast"}
+              onClick={() => openConfirm("broadcast")}
+              className="h-9 px-5"
+            >
+              <Send className="size-4 mr-1.5" aria-hidden />
+              {state.scheduleEnabled
+                ? `Schedule for ${totalRecipients} users`
+                : `Send to ${totalRecipients} users`}
+            </Button>
+          </DisabledActionHint>
         </div>
       </div>
 

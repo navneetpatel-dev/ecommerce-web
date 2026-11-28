@@ -4,6 +4,7 @@
  * NEEDED" in the delivering task's report. Imported directly for now.
  */
 export const notificationsAdminLabels = {
+  broadcastNoRecipients: "Choose who receives this first.",
   notificationLogFilters: "Filters",
   notificationFilterType: "Type",
   notificationFilterChannel: "Channel",
