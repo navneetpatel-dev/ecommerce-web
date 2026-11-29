@@ -19,7 +19,6 @@ export interface ProductBuyBoxColumnProps {
   discountPercent: number | null;
   gstPercentage: number;
   taxInclusiveEstimate: number | null;
-  lowStockAt: number;
   displayStock: number;
   needsOptionSelection: boolean;
   variantUnavailable: boolean;

@@ -1,5 +1,6 @@
 import { SelectItem } from "@/shared/components/ui/select";
 import { LABELS } from "@/shared/constants/labels";
+import { RELEVANCE_SORT } from "../../../constants/listing/searchSort";
 
 // "Popular" is deliberately not offered here: the backend (products.repository.ts's
 // buildListOrder) maps trending/popular/rating to the identical `avgRating DESC, createdAt DESC`
@@ -14,9 +15,12 @@ export const SORT_OPTIONS = [
   { value: "rating", labelKey: "sortTopRated" as const },
 ] as const;
 
-export function SortOptionsList() {
+export function SortOptionsList({ searching }: { searching?: boolean }) {
   return (
     <>
+      {searching ? (
+        <SelectItem value={RELEVANCE_SORT}>{LABELS.sortBestMatch}</SelectItem>
+      ) : null}
       {SORT_OPTIONS.map((option) => (
         <SelectItem key={option.value} value={option.value}>
           {LABELS[option.labelKey]}

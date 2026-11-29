@@ -8,6 +8,7 @@ import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { usePermissions } from "@/shared/hooks/auth/usePermissions.hook";
 import { AdminConfirmAction } from "../../shared/AdminConfirmAction.component";
 import { VendorKycDocumentsMenuAction } from "../VendorKycDocumentsMenuAction.component";
+import { SuspendVendorAction } from "../SuspendVendorAction.component";
 import { adminRowLabel } from "../../../utils/shared/adminRowLabel";
 import type { AdminDataRow } from "../../../hooks/shared/useAdminDataList.hook";
 import { useVendorRowActionsHandlers } from "../../../hooks/vendors/useVendorRowActionsHandlers.hook";
@@ -23,8 +24,10 @@ export function VendorRowActions({ row, onReload }: VendorRowActionsProps) {
   const name = adminRowLabel(row);
   const vendorId = String(row.id);
 
-  const { handleUnsuspend, handleSuspend, handleDelete } =
-    useVendorRowActionsHandlers(vendorId, onReload);
+  const { handleUnsuspend, handleDelete } = useVendorRowActionsHandlers(
+    vendorId,
+    onReload,
+  );
 
   return (
     <>
@@ -40,15 +43,10 @@ export function VendorRowActions({ row, onReload }: VendorRowActionsProps) {
           onConfirm={handleUnsuspend}
         />
       ) : canManage && row.status === "APPROVED" ? (
-        <AdminConfirmAction
-          label={LABELS.suspend}
-          dialogVariant="warning"
-          tone="neutral"
-          title={LABELS.confirmSuspendVendorTitle}
-          description={formatLabel(LABELS.confirmSuspendVendorBody, { name })}
-          requireReason
-          reasonHint={LABELS.enterSuspendReason}
-          onConfirm={handleSuspend}
+        <SuspendVendorAction
+          vendorId={vendorId}
+          vendorName={name}
+          onDone={onReload}
         />
       ) : null}
       {canManage ? (

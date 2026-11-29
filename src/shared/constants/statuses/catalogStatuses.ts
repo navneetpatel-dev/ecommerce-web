@@ -4,6 +4,8 @@ export const PRODUCT_STATUS = {
   DRAFT: "DRAFT",
   PENDING_APPROVAL: "PENDING_APPROVAL",
   LIVE: "LIVE",
+  /** Approved, taken off sale by the vendor, who can resume it. */
+  PAUSED: "PAUSED",
   REJECTED: "REJECTED",
   ARCHIVED: "ARCHIVED",
 } as const;

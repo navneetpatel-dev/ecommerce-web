@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import type { CategoryOptionData } from "@/features/products";
+import {
+  ADMIN_NOTE_LIMITS,
+  type CategoryOptionData,
+} from "@/features/products";
 import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { notifySuccess } from "@/shared/stores/notifications/toast.store";
@@ -49,6 +52,7 @@ export function useTaxRuleForm({
       ? { id: rule.categoryId, name: rule.categoryName ?? "" }
       : initialCategory,
   );
+  const [reason, setReason] = useState("");
   const [errors, setErrors] = useState<TaxRuleFormErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -73,11 +77,18 @@ export function useTaxRuleForm({
       : null) ??
     // The server refused this exact form; saving it again would fail the same way.
     submitError ??
-    (unchanged ? LABELS.taxRuleNoChanges : null);
+    (unchanged ? LABELS.taxRuleNoChanges : null) ??
+    (reason.trim().length < ADMIN_NOTE_LIMITS.MIN
+      ? LABELS.taxChangeReasonRequired
+      : null);
 
   const patch = (next: Partial<TaxRuleFormValues>) => {
     setValues((current) => ({ ...current, ...next }));
     setErrors({});
+    setSubmitError(null);
+  };
+  const changeReason = (next: string) => {
+    setReason(next);
     setSubmitError(null);
   };
   const selectCategory = (picked: CategoryOptionData) => {
@@ -96,7 +107,7 @@ export function useTaxRuleForm({
     setSaving(true);
     setSubmitError(null);
     try {
-      const body = toTaxRuleBody(values);
+      const body = { ...toTaxRuleBody(values), reason: reason.trim() };
       if (rule) await taxApi.updateRule(rule.id, body);
       else await taxApi.createRule(body);
       notifySuccess(LABELS.taxRuleSaved);
@@ -110,6 +121,8 @@ export function useTaxRuleForm({
 
   return {
     values,
+    reason,
+    changeReason,
     category,
     errors,
     submitError,

@@ -7,6 +7,7 @@ import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { MoneyAmount } from "@/shared/components/display/MoneyAmount.component";
 import { formatInrAmount } from "@/shared/utils/formatting/orderFormat";
 import { variantSelectorStyles } from "../../../styles/variants/variantSelector.styles";
+import { isRunningLow } from "../../../utils/card/stockText";
 
 interface VariantPriceStockSectionProps {
   currentPrice: number;
@@ -15,7 +16,6 @@ interface VariantPriceStockSectionProps {
   onAddToCart?: () => void;
   isAddingToCart?: boolean;
   canAddToCart?: boolean;
-  lowStockAt: number;
   freeShippingThreshold?: number;
 }
 
@@ -26,7 +26,6 @@ export function VariantPriceStockSection({
   onAddToCart,
   isAddingToCart,
   canAddToCart = true,
-  lowStockAt,
   freeShippingThreshold,
 }: VariantPriceStockSectionProps) {
   const isOutOfStock = currentStock === 0;
@@ -52,7 +51,7 @@ export function VariantPriceStockSection({
         <div className={variantSelectorStyles.badgesRow}>
           {isOutOfStock ? (
             <Badge variant="destructive">{LABELS.outOfStock}</Badge>
-          ) : currentStock <= lowStockAt ? (
+          ) : isRunningLow(currentStock) ? (
             <Badge variant="destructive">
               {formatLabel(LABELS.onlyLeft, { count: currentStock })}
             </Badge>

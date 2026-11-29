@@ -4,6 +4,7 @@ import { Button } from "@/shared/components/ui/button";
 import { BottomSheet } from "@/shared/containers/dialogs";
 import { FilterSidebar } from "@/features/products/components/filters/FilterSidebar.component";
 import { LABELS } from "@/shared/constants/labels";
+import type { CategoryFacet } from "@/shared/api/types";
 import { productListingPageStyles } from "./productListingPage.styles";
 
 interface FiltersBottomSheetProps {
@@ -15,7 +16,9 @@ interface FiltersBottomSheetProps {
   inStock?: boolean;
   onUpdateFilter: (key: string, value: unknown) => void;
   onClear: () => void;
-  hideRatingFilter?: boolean;
+  facets?: CategoryFacet[];
+  facetSelections?: Record<string, string[]>;
+  onToggleFacet?: (filterKey: string, value: string) => void;
 }
 
 export function FiltersBottomSheet({
@@ -27,7 +30,9 @@ export function FiltersBottomSheet({
   inStock = false,
   onUpdateFilter,
   onClear,
-  hideRatingFilter = false,
+  facets,
+  facetSelections,
+  onToggleFacet,
 }: FiltersBottomSheetProps) {
   return (
     <BottomSheet open={open} onClose={onClose} title={LABELS.filters}>
@@ -40,7 +45,9 @@ export function FiltersBottomSheet({
         inStock={inStock}
         onUpdateFilter={onUpdateFilter}
         onClear={onClear}
-        hideRatingFilter={hideRatingFilter}
+        facets={facets}
+        facetSelections={facetSelections}
+        onToggleFacet={onToggleFacet}
       />
       <Button
         className={productListingPageStyles.filterSubmitButton}

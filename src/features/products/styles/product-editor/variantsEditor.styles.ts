@@ -13,5 +13,11 @@ export const variantsEditorStyles = {
   actions: "flex flex-wrap gap-2",
   reasonBox: "mb-3",
   dialogContent: "max-w-5xl",
-  rowReadOnlySku: "text-sm font-medium text-ink",
+  options: "min-w-0 space-y-3",
+  optionsLegend: "mb-2 text-body-sm font-medium text-ink",
+  optionGrid: "grid grid-cols-1 gap-4 sm:grid-cols-3 [&>*]:min-w-0",
+  otherOption:
+    "grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-3",
+  otherOptionRemove: "min-h-11 sm:min-h-0",
+  optionsError: "text-body-sm text-danger",
 } as const;

@@ -1,16 +1,15 @@
 import type { ProductListItem } from "@/shared/api/types";
-import { LABELS } from "@/shared/constants/labels";
 import { MoneyAmount } from "@/shared/components/display/MoneyAmount.component";
 import { customerPrice } from "@/shared/utils/pricing/customerPrice";
 import { productCompareSectionStyles } from "../../../styles/compare/productCompareSection.styles";
+import { shopperStockText } from "../../../utils/card/stockText";
 
 interface ProductCompareCardProps {
   product: ProductListItem;
 }
 
 export function ProductCompareCard({ product }: ProductCompareCardProps) {
-  const stockText =
-    product.stock > 0 ? `${product.stock} available` : LABELS.outOfStock;
+  const stockText = shopperStockText(product.stock);
 
   const vendorName = product.vendor?.businessName ?? "Marketplace vendor";
   const price = customerPrice(product);

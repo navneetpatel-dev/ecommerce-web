@@ -1,16 +1,11 @@
 import { memo } from "react";
 import { LABELS } from "@/shared/constants/labels";
+import type { ProductSecondaryCategory } from "@/shared/api/types";
 import { PRODUCT_SPECIFICATIONS_STYLES } from "../../styles/specs/productSpecifications.styles";
 import { SecondaryCategoryChip } from "./SecondaryCategoryChip.component";
 
-interface SecondaryCategory {
-  id: string;
-  name: string;
-  slug: string;
-}
-
 interface SecondaryCategoriesListProps {
-  categories: SecondaryCategory[];
+  categories: ProductSecondaryCategory[];
 }
 
 export const SecondaryCategoriesList = memo(function SecondaryCategoriesList({

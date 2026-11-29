@@ -1,4 +1,5 @@
 import { apiClient } from "@/shared/api/client/client";
+import type { ReviewChange } from "../../types/vendors/reviewChange.types";
 import {
   unwrapPaginatedList,
   buildSearchParams,
@@ -57,8 +58,11 @@ export const adminApi = {
     ),
   rejectVendor: (id: string, reason: string) =>
     apiClient.patch(API.vendors.reject(id), { reason }),
-  suspendVendor: (id: string, reason: string) =>
-    apiClient.patch(API.vendors.suspend(id), { reason }),
+  suspendVendor: (id: string, reason: string, cancelActiveOrders = false) =>
+    apiClient.patch(API.vendors.suspend(id), {
+      reason,
+      ...(cancelActiveOrders ? { cancelActiveOrders } : {}),
+    }),
   unsuspendVendor: (id: string) => apiClient.patch(API.vendors.unsuspend(id)),
   deleteVendor: (id: string) => apiClient.delete(API.vendors.delete(id)),
 
@@ -85,6 +89,10 @@ export const adminApi = {
     return unwrapPaginatedList(res);
   },
 
+  /** What a waiting listing's vendor changed about its pricing since it was approved. */
+  reviewChanges: (id: string) =>
+    apiClient.get<ReviewChange[]>(API.products.reviewChanges(id)),
+
   /** `ownWorkReason`: a Super Admin approving a listing they prepared themselves. */
   approveProduct: (id: string, ownWorkReason?: string) =>
     apiClient.post<{ message: string }>(
@@ -95,8 +103,9 @@ export const adminApi = {
     apiClient.post<{ message: string }>(API.products.reject(id), {
       rejectionNote,
     }),
-  archiveProduct: (id: string) =>
-    apiClient.post<{ message: string }>(API.products.archive(id), {}),
+  /** The vendor is emailed `reason`. */
+  archiveProduct: (id: string, reason: string) =>
+    apiClient.post<{ message: string }>(API.products.archive(id), { reason }),
   unarchiveProduct: (id: string) =>
     apiClient.post<{ message: string }>(API.products.unarchive(id), {}),
 

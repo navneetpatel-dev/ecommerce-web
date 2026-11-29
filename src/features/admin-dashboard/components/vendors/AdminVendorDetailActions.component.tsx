@@ -7,6 +7,7 @@ import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { adminApi } from "../../api/analytics/admin.api";
 import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
 import { VendorKycDocumentsMenuAction } from "./VendorKycDocumentsMenuAction.component";
+import { SuspendVendorAction } from "./SuspendVendorAction.component";
 
 interface AdminVendorDetailActionsProps {
   vendorId: string;
@@ -32,11 +33,6 @@ export function AdminVendorDetailActions({
 
   const handleReject = async (reason?: string) => {
     await adminApi.rejectVendor(vendorId, reason ?? "");
-    onRefresh();
-  };
-
-  const handleSuspend = async (reason?: string) => {
-    await adminApi.suspendVendor(vendorId, reason ?? "");
     onRefresh();
   };
 
@@ -83,17 +79,10 @@ export function AdminVendorDetailActions({
       )}
 
       {canManage && status === "APPROVED" && (
-        <AdminConfirmAction
-          label={LABELS.suspend}
-          dialogVariant="warning"
-          tone="neutral"
-          title={LABELS.confirmSuspendVendorTitle}
-          description={formatLabel(LABELS.confirmSuspendVendorBody, {
-            name: vendorName,
-          })}
-          requireReason
-          reasonHint={LABELS.enterSuspendReason}
-          onConfirm={handleSuspend}
+        <SuspendVendorAction
+          vendorId={vendorId}
+          vendorName={vendorName}
+          onDone={onRefresh}
         />
       )}
 

@@ -7,6 +7,7 @@ import { Pencil, Trash2, Send, Images, Boxes, Eye } from "lucide-react";
 import { LABELS } from "@/shared/constants/labels";
 import { PRODUCT_STATUS } from "@/shared/constants/statuses";
 import type { ProductRowActionsProps } from "../../../types/products/ProductsTable-types";
+import { ListingPauseAction } from "./ListingPauseAction.component";
 
 /** Row/card kebab actions: submit, manage images, edit, delete. */
 export function ProductActions(props: ProductRowActionsProps) {
@@ -18,6 +19,8 @@ export function ProductActions(props: ProductRowActionsProps) {
     onPreview,
     onManageImages,
     onManageVariants,
+    onPause,
+    onResume,
     isDeleting,
     isSubmitting,
   } = props;
@@ -71,6 +74,11 @@ export function ProductActions(props: ProductRowActionsProps) {
           onClick={handleManageVariants}
         />
       ) : null}
+      <ListingPauseAction
+        product={product}
+        onPause={onPause}
+        onResume={onResume}
+      />
       {onEdit ? (
         <RowActionButton
           kind="edit"

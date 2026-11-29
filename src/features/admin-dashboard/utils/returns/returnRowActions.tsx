@@ -19,6 +19,10 @@ import { AdminConfirmAction } from "../../components/shared/AdminConfirmAction.c
 import { adminRowLabel } from "../shared/adminRowLabel";
 import { buildReturnDocumentActions } from "./returnDocumentActions";
 import { buildReturnDisputeActions } from "./returnDisputeActions";
+import {
+  buildExchangeCallOffActions,
+  REJECTION_LIMITS,
+} from "./exchangeCallOffActions";
 import type { AdminDataRow } from "../../hooks/shared/useAdminDataList.hook";
 
 export function buildReturnRowActions(
@@ -27,6 +31,7 @@ export function buildReturnRowActions(
 ): ReactNode {
   const name = adminRowLabel(row);
   const status = String(row.status ?? "");
+  const exchange = row.type === "EXCHANGE";
   const buttons: ReactNode[] = [];
 
   const transitionTo = (next: ReturnStatus) => () =>
@@ -79,6 +84,7 @@ export function buildReturnRowActions(
         title={LABELS.confirmRejectReturnTitle}
         description={formatLabel(LABELS.confirmRejectReturnBody, { name })}
         requireReason
+        reasonLimits={REJECTION_LIMITS}
         onConfirm={handleRejectReturn}
       />,
     );
@@ -91,11 +97,18 @@ export function buildReturnRowActions(
         label={LABELS.approve}
         dialogVariant="success"
         title={LABELS.confirmApproveReturnTitle}
-        description={formatLabel(LABELS.confirmApproveReturnBody, { name })}
+        description={formatLabel(
+          exchange
+            ? LABELS.confirmApproveExchangeBody
+            : LABELS.confirmApproveReturnBody,
+          { name },
+        )}
         onConfirm={handleApproveReturn}
       />,
     );
   }
+
+  buttons.push(...buildExchangeCallOffActions(row, handleRejectReturn));
 
   if (status === RETURN_STATUS.APPROVED || status === RETURN_STATUS.REFUNDED) {
     buttons.push(

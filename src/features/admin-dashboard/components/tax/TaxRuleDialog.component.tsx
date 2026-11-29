@@ -18,6 +18,7 @@ import type { TaxRuleRow } from "../../api/tax/tax.api";
 import { adminTaxStyles as styles } from "../../styles/tax/adminTax.styles";
 import { useTaxRuleForm } from "../../hooks/tax/useTaxRuleForm.hook";
 import { TaxRuleFormFields } from "./TaxRuleFormFields.component";
+import { TaxChangeReasonField } from "./TaxChangeReasonField.component";
 import { useTaxRuleImpact } from "../../hooks/tax/useTaxRuleImpact.hook";
 import { proposedTaxRuleChange } from "../../utils/tax/taxRuleChange";
 import { MrpImpactNotice } from "../shared/MrpImpactNotice.component";
@@ -62,6 +63,11 @@ function TaxRuleDialogBody({
         onClearCategory={form.clearCategory}
       />
       <MrpImpactNotice impact={impact} />
+      <TaxChangeReasonField
+        value={form.reason}
+        disabled={form.saving}
+        onChange={form.changeReason}
+      />
       <FormError
         error={form.submitError}
         fallback={LABELS.couldNotCreateTaxRule}

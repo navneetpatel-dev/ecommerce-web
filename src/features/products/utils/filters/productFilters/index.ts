@@ -14,6 +14,7 @@ export const FILTER_RESERVED_PARAMS = new Set([
   "status",
   "includeDescendants",
   "excludeProductId",
+  "view",
 ]);
 
 function parseOptionalNumber(value: string | null): number | undefined {

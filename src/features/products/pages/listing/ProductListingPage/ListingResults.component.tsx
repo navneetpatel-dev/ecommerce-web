@@ -22,7 +22,7 @@ interface ListingResultsProps {
   didYouMean?: { term: string; href: string };
   isFetching: boolean;
   onSortChange: (value: string) => void;
-  sortDisabled?: boolean;
+  searching?: boolean;
   compareMode: boolean;
   onToggleCompare: () => void;
   isLoading: boolean;
@@ -52,7 +52,7 @@ export function ListingResults({
   didYouMean,
   isFetching,
   onSortChange,
-  sortDisabled = false,
+  searching = false,
   compareMode,
   onToggleCompare,
   isLoading,
@@ -79,7 +79,7 @@ export function ListingResults({
         totalProducts={totalProducts}
         isFetching={isFetching}
         onSortChange={onSortChange}
-        disabled={sortDisabled}
+        searching={searching}
         compareMode={compareMode}
         onToggleCompare={onToggleCompare}
       />

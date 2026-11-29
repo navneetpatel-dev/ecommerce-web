@@ -75,6 +75,18 @@ describe("usePlatformSettingsForm", () => {
     expect(invalidate).toHaveBeenCalledWith({ queryKey: settingsKeys.public });
   });
 
+  it("edits the critical stock level, 5 until one is saved", async () => {
+    vi.mocked(settingsApi.update).mockResolvedValue(stored as never);
+    const { result } = setup();
+    await waitFor(() => expect(result.current.form).not.toBeNull());
+    expect(result.current.form?.criticalStockUnits).toBe(5);
+    act(() => result.current.setCriticalStockUnits(2));
+    await act(async () => result.current.save());
+    expect(settingsApi.update).toHaveBeenCalledWith(
+      expect.objectContaining({ criticalStockUnits: 2 }),
+    );
+  });
+
   it("re-enables saving and reports an error when a save fails", async () => {
     vi.mocked(settingsApi.update).mockRejectedValue(new Error("boom"));
     const { result } = setup();

@@ -116,6 +116,7 @@ export const PATHS = {
     root: "/vendor",
     overview: "/vendor/dashboard/overview",
     products: "/vendor/dashboard/products",
+    inventory: "/vendor/dashboard/inventory",
     productCreateQuery: "/vendor/dashboard/products?create=1",
     productEditQuery: (id: string) =>
       `/vendor/dashboard/products?edit=${encodeURIComponent(id)}`,

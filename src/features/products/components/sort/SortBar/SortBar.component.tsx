@@ -11,6 +11,7 @@ import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { sortBarStyles } from "../../../styles/sort/sortBar.styles";
+import { shownSort } from "../../../constants/listing/searchSort";
 import { SortOptionsList } from "./SortOptionsList.component";
 
 export interface SortBarProps {
@@ -22,8 +23,8 @@ export interface SortBarProps {
   onToggleCompare?: () => void;
   /** Hide desktop sort control on small screens when a mobile Sort sheet exists. */
   hideSortOnMobile?: boolean;
-  /** Search results are relevance-ranked; the sort endpoint param is silently ignored for them. */
-  disabled?: boolean;
+  /** Search results can also be ordered by best match, which is their default. */
+  searching?: boolean;
   className?: string;
 }
 
@@ -35,7 +36,7 @@ export function SortBar({
   compareMode = false,
   onToggleCompare,
   hideSortOnMobile = false,
-  disabled = false,
+  searching = false,
   className,
 }: SortBarProps) {
   const countLabel =
@@ -59,23 +60,17 @@ export function SortBar({
       </p>
 
       <div className={sortBarStyles.actionsWrapper}>
-        {disabled ? (
-          <p className="max-w-sm text-body-sm text-ink-muted">
-            {LABELS.sortUnavailableDuringSearch}
-          </p>
-        ) : (
-          <Select value={sort || "trending"} onValueChange={onSortChange}>
-            <SelectTrigger
-              aria-label={LABELS.sort}
-              className={sortBarStyles.selectTrigger(hideSortOnMobile)}
-            >
-              <SelectValue placeholder={LABELS.sort} />
-            </SelectTrigger>
-            <SelectContent>
-              <SortOptionsList />
-            </SelectContent>
-          </Select>
-        )}
+        <Select value={shownSort(sort, searching)} onValueChange={onSortChange}>
+          <SelectTrigger
+            aria-label={LABELS.sort}
+            className={sortBarStyles.selectTrigger(hideSortOnMobile)}
+          >
+            <SelectValue placeholder={LABELS.sort} />
+          </SelectTrigger>
+          <SelectContent>
+            <SortOptionsList searching={searching} />
+          </SelectContent>
+        </Select>
 
         {onToggleCompare ? (
           <Button

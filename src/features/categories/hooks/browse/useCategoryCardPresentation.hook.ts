@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { PATHS } from "@/shared/constants/paths/paths";
+import { categoryPathHref } from "@/shared/utils/navigation/categoryPathHref";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { resolveCategoryImageUrl } from "../../utils/browse/categoryHelpers";
@@ -17,7 +17,7 @@ export function useCategoryCardPresentation({
   const imageUrl = resolveCategoryImageUrl(category);
   const [unavailable, setUnavailable] = useState(!imageUrl);
   const hasImage = !unavailable;
-  const linkHref = href ?? PATHS.category(category.slug);
+  const linkHref = href ?? categoryPathHref(category.path ?? category.slug);
 
   const handleUnavailableChange = useCallback((next: boolean) => {
     setUnavailable(next);

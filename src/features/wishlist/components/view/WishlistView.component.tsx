@@ -2,6 +2,7 @@
 
 import { Trash2 } from "lucide-react";
 import { EmptyWishlistState } from "./EmptyWishlistState.component";
+import { WishlistRemovedCard } from "./WishlistRemovedCard.component";
 import { SkeletonGrid } from "@/shared/components/Skeletons.component";
 import { ProductCardContainer } from "@/features/products";
 import { WishlistNotifyAction } from "./WishlistNotifyAction.component";
@@ -57,19 +58,12 @@ export function WishlistView(props: WishlistViewProps) {
 
   const removeFor = (productId: string) => () => onRemoveItem(productId);
 
-  if (isLoading) {
-    return (
-      <div className={styles.loadingContainer}>
-        <SkeletonGrid count={4} />
-      </div>
-    );
-  }
+  if (isLoading) return <SkeletonGrid count={4} />;
 
   if (isEmpty) return <EmptyWishlistState />;
 
   return (
-    <div className={styles.container}>
-      <h1 className={styles.title}>{LABELS.myWishlist}</h1>
+    <>
       {removeError ? (
         <p role="alert" className={styles.errorText}>
           {removeError}
@@ -77,6 +71,19 @@ export function WishlistView(props: WishlistViewProps) {
       ) : null}
       <div className={styles.grid}>
         {items.map(({ wishlistItem, product, isAvailable }) => {
+          if (
+            wishlistItem.unavailableReason ===
+            UNAVAILABLE_REASON.VARIANT_REMOVED
+          ) {
+            return (
+              <WishlistRemovedCard
+                key={wishlistItem.id}
+                name={product.name}
+                onRemove={removeFor(wishlistItem.productId)}
+              />
+            );
+          }
+
           if (!isAvailable) {
             return (
               <div key={wishlistItem.id} className={styles.unavailableCard}>
@@ -143,6 +150,6 @@ export function WishlistView(props: WishlistViewProps) {
           />
         </div>
       )}
-    </div>
+    </>
   );
 }

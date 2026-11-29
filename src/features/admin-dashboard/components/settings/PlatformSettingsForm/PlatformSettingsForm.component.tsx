@@ -37,6 +37,7 @@ interface PlatformSettingsFormProps {
   onFreeShippingThresholdChange: (value: number) => void;
   onReturnShippingFeeChange: (value: number) => void;
   onRefundSlaBusinessDaysChange: (value: number) => void;
+  onCriticalStockUnitsChange: (value: number) => void;
   onSupportEmailChange: (value: string) => void;
   onSupportHoursChange: (value: string) => void;
   onTicketReopenWindowDaysChange: (value: number) => void;
@@ -99,6 +100,7 @@ export function PlatformSettingsForm(props: PlatformSettingsFormProps) {
           onFreeShippingThresholdChange={props.onFreeShippingThresholdChange}
           onReturnShippingFeeChange={props.onReturnShippingFeeChange}
           onRefundSlaBusinessDaysChange={props.onRefundSlaBusinessDaysChange}
+          onCriticalStockUnitsChange={props.onCriticalStockUnitsChange}
         />
 
         <SupportSettingsSection

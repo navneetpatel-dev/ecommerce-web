@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { categoriesApi } from "./categories.api";
+import type { FacetNarrowing } from "../../utils/facets/facetNarrowing";
 
 export const categoryKeys = {
   all: ["categories"] as const,
@@ -7,7 +8,9 @@ export const categoryKeys = {
   facets: (
     categoryId: string | undefined,
     selections: Record<string, string[]>,
-  ) => [...categoryKeys.all, "facets", categoryId, selections] as const,
+    narrowing: FacetNarrowing = {},
+  ) =>
+    [...categoryKeys.all, "facets", categoryId, selections, narrowing] as const,
 };
 
 export function useCategories(options: { enabled?: boolean } = {}) {

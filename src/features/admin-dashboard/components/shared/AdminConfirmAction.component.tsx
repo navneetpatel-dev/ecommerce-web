@@ -30,6 +30,8 @@ interface AdminConfirmActionProps {
   requireReason?: boolean;
   reasonLabel?: string;
   reasonHint?: string;
+  /** Minimum and maximum length of the reason, when the API sets them. */
+  reasonLimits?: { min: number; max: number };
   onConfirm: (reason?: string) => void | Promise<unknown>;
   disabled?: boolean;
   /** Shown when the trigger is disabled (e.g. KYC incomplete). */
@@ -37,6 +39,10 @@ interface AdminConfirmActionProps {
   /** Overrides the icon the tone would pick. */
   icon?: LucideIcon;
   inline?: boolean;
+  /** Runs each time the confirmation opens, to reset the extra choices. */
+  onOpen?: () => void;
+  /** Extra choices in the confirmation, under the reason. */
+  children?: ReactNode;
 }
 
 /** Row action (or button) + StatusDialog confirmation for admin list actions. */
@@ -52,11 +58,14 @@ export function AdminConfirmAction({
   requireReason = false,
   reasonLabel = LABELS.reasonRequired,
   reasonHint = LABELS.enterRejectionReason,
+  reasonLimits,
   onConfirm,
   disabled = false,
   disabledHint,
   icon,
   inline = false,
+  onOpen,
+  children,
 }: AdminConfirmActionProps) {
   const {
     open,
@@ -77,6 +86,8 @@ export function AdminConfirmAction({
     tone,
     requireReason,
     reasonHint,
+    reasonLimits,
+    onOpen,
     onConfirm,
   });
 
@@ -93,6 +104,7 @@ export function AdminConfirmAction({
       label={reasonLabel}
       hint={reasonFieldHint}
       value={reason}
+      maxLength={reasonLimits?.max}
       onChange={onReasonChange}
     />
   ) : null;
@@ -137,6 +149,7 @@ export function AdminConfirmAction({
         }}
       >
         {reasonField}
+        {children}
         {actionErrorMessage}
       </StatusDialog>
     </>

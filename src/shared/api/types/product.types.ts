@@ -30,6 +30,10 @@ export interface ProductListItem {
   categoryId?: string;
   /** Team views only: why a rejected listing was refused. */
   rejectionNote?: string | null;
+  /** Team views only: why an approved or waiting listing cannot be bought. */
+  offSaleReason?: "CATEGORY_ARCHIVED" | null;
+  /** Team views only: why the platform archived the listing. */
+  archiveReason?: string | null;
   /** Every price it sells at is above its MRP, so it is hidden from the shop. */
   aboveMrp?: boolean;
 }
@@ -62,6 +66,16 @@ export interface ProductImage {
   variantId?: string | null;
 }
 
+/** Another category a product is also listed in. */
+export interface ProductSecondaryCategory {
+  id: string;
+  name: string;
+  slug: string;
+  status?: string;
+  /** Product detail only: its category page's `a/b/c` path, null when it has none. */
+  path?: string | null;
+}
+
 export interface ProductDetail extends ProductListItem {
   description: string;
   specs?: Record<string, string>;
@@ -83,12 +97,7 @@ export interface ProductDetail extends ProductListItem {
   vendorId?: string | null;
   createdBy?: string | null;
   updatedBy?: string | null;
-  secondaryCategories?: Array<{
-    id: string;
-    name: string;
-    slug: string;
-    status?: string;
-  }>;
+  secondaryCategories?: ProductSecondaryCategory[];
   warrantyMonths?: number | null;
   warrantyType?: string | null;
   hsnCode?: string | null;

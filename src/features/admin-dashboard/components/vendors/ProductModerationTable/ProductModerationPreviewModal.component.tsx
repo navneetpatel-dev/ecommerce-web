@@ -17,6 +17,7 @@ import { AdminConfirmAction } from "../../shared/AdminConfirmAction.component";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { ProductRecordDetailView } from "@/shared/components/dialogs/product-view/ProductRecordDetailView.component";
 import { productsApi } from "@/features/products";
+import { ReviewChanges } from "../ReviewChanges/ReviewChanges.component";
 
 interface ProductModerationPreviewModalProps {
   product: ProductDetail | null;
@@ -91,6 +92,7 @@ export function ProductModerationPreviewModal({
         </div>
 
         <div className="overflow-y-auto px-5 py-5 space-y-4 max-h-[calc(92vh-140px)]">
+          <ReviewChanges productId={product.id} />
           <ProductRecordDetailView
             product={active as unknown as Record<string, unknown>}
           />

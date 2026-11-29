@@ -1,7 +1,8 @@
 // Categories feature — public API
 export { categoriesApi } from "./api/browse/categories.api";
 export type { CategoryImpact } from "./api/browse/categories.api";
-export { useCategories } from "./api/browse/categories.queries";
+export { useCategories, categoryKeys } from "./api/browse/categories.queries";
+export { facetNarrowingOf } from "./utils/facets/facetNarrowing";
 export {
   resolveCategoryBySlugServer,
   buildCategoryBreadcrumbTrail,

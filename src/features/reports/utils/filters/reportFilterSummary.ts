@@ -21,12 +21,14 @@ export function reportFilterSummary({
   categoryId,
   status,
 }: ReportFilterValues) {
-  const activeCount = [from, to, vendorId, categoryId, status].filter((v) =>
+  // Dates set for an earlier report do nothing on one that shows the present.
+  const dates = selectedItem?.currentOnly ? [] : [from, to];
+  const activeCount = [...dates, vendorId, categoryId, status].filter((v) =>
     v.trim(),
   ).length;
   const summaryText = [
     selectedItem ? labelForKey(selectedItem.labelKey) : "",
-    from || to ? `${from || "…"} – ${to || "…"}` : "",
+    dates.some(Boolean) ? `${from || "…"} – ${to || "…"}` : "",
     vendorId ? LABELS.reportVendor : "",
     categoryId ? LABELS.reportCategory : "",
     status ? `${LABELS.reportFilterSummaryStatus}: ${status}` : "",

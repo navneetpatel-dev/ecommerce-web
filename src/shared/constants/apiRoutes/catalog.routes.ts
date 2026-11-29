@@ -12,7 +12,10 @@ export const productsRoutes = {
   reject: (id: string) => `/api/products/${id}/reject`,
   archive: (id: string) => `/api/products/${id}/archive`,
   unarchive: (id: string) => `/api/products/${id}/unarchive`,
+  reviewChanges: (id: string) => `/api/products/${id}/review-changes`,
   submit: (id: string) => `/api/products/${id}/submit`,
+  pause: (id: string) => `/api/products/${id}/pause`,
+  resume: (id: string) => `/api/products/${id}/resume`,
   onBehalf: "/api/products/on-behalf",
   submitOnBehalf: (id: string) => `/api/products/${id}/submit-on-behalf`,
   variants: (productId: string) => `/api/products/${productId}/variants`,
@@ -31,6 +34,7 @@ export const categoriesRoutes = {
   facets: (idOrSlug: string, query = "") =>
     `/api/categories/${idOrSlug}/facets${query ? `?${query}` : ""}`,
   productCount: (id: string) => `/api/categories/${id}/product-count`,
+  variantOptions: (id: string) => `/api/categories/${id}/variant-options`,
   admin: (query = "") => `/api/categories/admin${query ? `?${query}` : ""}`,
   adminDetail: (id: string) => `/api/categories/admin/${id}`,
   impact: (id: string) => `/api/categories/admin/${id}/impact`,

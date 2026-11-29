@@ -2,6 +2,7 @@
 
 import { ArchiveRestore } from "lucide-react";
 import { useCallback, type ReactNode } from "react";
+import { ADMIN_NOTE_LIMITS } from "@/features/products";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { adminApi } from "../../api/analytics/admin.api";
@@ -17,12 +18,13 @@ export function useAdminProductRowActions(
 ) {
   const actions = useCallback(
     (row: AdminDataRow, reload: () => void): ReactNode => {
-      const name = adminRowLabel(row);
+      // A product row also carries its seller's name, which adminRowLabel prefers.
+      const name = String(row.name || adminRowLabel(row));
       const isArchived = row.status === "ARCHIVED";
       const reactivateProduct = () =>
         adminApi.unarchiveProduct(String(row.id)).then(reload);
-      const archiveProduct = () =>
-        adminApi.archiveProduct(String(row.id)).then(reload);
+      const archiveProduct = (reason?: string) =>
+        adminApi.archiveProduct(String(row.id), reason ?? "").then(reload);
 
       const rowActions = isArchived ? null : (
         <AdminProductRowActions
@@ -63,6 +65,13 @@ export function useAdminProductRowActions(
             description={formatLabel(LABELS.confirmArchiveProductBody, {
               name,
             })}
+            requireReason
+            reasonLabel={LABELS.archiveReasonLabel}
+            reasonHint={LABELS.archiveReasonHint}
+            reasonLimits={{
+              min: ADMIN_NOTE_LIMITS.MIN,
+              max: ADMIN_NOTE_LIMITS.MAX,
+            }}
             onConfirm={archiveProduct}
           />
         </>

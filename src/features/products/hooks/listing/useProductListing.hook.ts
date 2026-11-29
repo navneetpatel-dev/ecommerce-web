@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motionSafeScrollBehavior } from "@/shared/utils/a11y/scrollMotion";
 import { useFilters } from "../filters/useFilters.hook";
 import { useCompare } from "../compare/useCompare.hook";
+import { useListingFacets } from "./useListingFacets.hook";
 import { useProductList } from "../../api/listing/products.queries";
 
 // Kept in sync with SortOptionsList.component.tsx's SORT_OPTIONS — see its comment for why
@@ -29,9 +30,11 @@ export function useProductListing() {
     updateFilterDebounced,
     removeFilters,
     removeAttrValue,
+    toggleAttrValue,
     clearFilters,
   } = useFilters();
   const { data, isFetching, isError, refetch } = useProductList(filters);
+  const facets = useListingFacets(filters);
   const page = filters.page ?? 1;
   const totalPages = data?.totalPages ?? 0;
   // A page number past the end (e.g. ?page=99999) gets its own message and a way back.
@@ -43,9 +46,6 @@ export function useProductListing() {
   const retry = () => {
     void refetch();
   };
-  // The search endpoint (GET /api/search) ranks by text relevance and doesn't accept sort/rating/
-  // attribute params at all — see fetchProductList's dropped-params comment. Surfacing those
-  // controls as interactive while they're silently ignored reads as broken filtering.
   const isSearchActive = Boolean(filters.search?.trim());
 
   const toggleCompareProduct = compare.toggleCompareProduct;
@@ -92,6 +92,8 @@ export function useProductListing() {
     updateFilterDebounced,
     removeFilters,
     removeAttrValue,
+    toggleFacetValue: toggleAttrValue,
+    facets,
     clearFilters,
     selectSort,
   };

@@ -4,6 +4,7 @@ import { useProductSpecifications } from "../../hooks/specs/useProductSpecificat
 import { ProductSpecsList } from "./ProductSpecsList.component";
 import { SecondaryCategoriesList } from "./SecondaryCategoriesList.component";
 import { PRODUCT_SPECIFICATIONS_STYLES } from "../../styles/specs/productSpecifications.styles";
+import type { ProductSecondaryCategory } from "@/shared/api/types";
 
 interface ProductSpecificationsProps {
   specs?:
@@ -13,7 +14,7 @@ interface ProductSpecificationsProps {
     | null;
   matchedVariant?: ProductVariant | null;
   categoryName?: string | null;
-  secondaryCategories?: Array<{ id: string; name: string; slug: string }>;
+  secondaryCategories?: ProductSecondaryCategory[];
   displayStock: number;
   brand?: string | null;
   vendorName?: string | null;
@@ -62,7 +63,7 @@ export function ProductSpecifications({
   });
 
   const categories = useMemo(() => {
-    return secondaryCategories ?? [];
+    return (secondaryCategories ?? []).filter((category) => category.path);
   }, [secondaryCategories]);
 
   if (!rows.length) return null;

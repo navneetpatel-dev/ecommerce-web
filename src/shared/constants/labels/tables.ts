@@ -139,13 +139,13 @@ export const tablesLabels = {
   thisItem: "this item",
   confirmSuspendVendorTitle: "Suspend this vendor?",
   confirmSuspendVendorBody:
-    '"{name}" will be suspended and hidden from customers. Provide a reason.',
+    '"{name}" will be signed out and cannot sign in, and customers will no longer see their listings. Their open orders become yours to ship or cancel. The reason you give is shown to them.',
   confirmUnsuspendVendorTitle: "Unsuspend this vendor?",
   confirmUnsuspendVendorBody:
     '"{name}" will be restored to active approved status.',
   confirmArchiveProductTitle: "Archive this product?",
   confirmArchiveProductBody:
-    '"{name}" will be archived and removed from the live catalog.',
+    '"{name}" will be archived and removed from the shop. The vendor is emailed your reason, and only our team can put it back.',
   confirmDeleteProductTitle: "Delete this product?",
   confirmDeleteProductBody: 'Delete "{name}"? This cannot be undone.',
   confirmDeleteProductFallback: "This cannot be undone.",

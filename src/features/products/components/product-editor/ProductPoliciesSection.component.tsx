@@ -29,6 +29,7 @@ interface ProductPoliciesSectionProps {
   getError: (field: ProductListingFormField) => string | undefined;
   patchValues: (patch: Partial<ProductListingFormValues>) => void;
   pricingLock?: PricingLock;
+  fieldNotes?: Partial<Record<ProductListingFormField, string>>;
 }
 
 export function ProductPoliciesSection({
@@ -37,10 +38,15 @@ export function ProductPoliciesSection({
   getError,
   patchValues,
   pricingLock,
+  fieldNotes = {},
 }: ProductPoliciesSectionProps) {
   const locked = pricingLock?.locked ?? false;
   const lockHint = pricingLock?.hint;
   const isTaxAndPaymentDisabled = disabled || locked;
+  const hsnHint = locked
+    ? lockHint
+    : (fieldNotes.hsnCode ?? LABELS.productHsnCodeHint);
+  const codHint = locked ? lockHint : fieldNotes.codMode;
 
   const handleDeliveryNoteChange = (
     event: ChangeEvent<HTMLTextAreaElement>,
@@ -152,7 +158,8 @@ export function ProductPoliciesSection({
       <FormFieldFrame
         counter={{ value: values.hsnCode, max: PRODUCT_FIELD_LIMITS.HSN_MAX }}
         label={LABELS.productHsnCode}
-        hint={locked ? lockHint : LABELS.productHsnCodeHint}
+        hint={hsnHint}
+        hintTone={fieldNotes.hsnCode ? "warning" : undefined}
         error={getError("hsnCode")}
       >
         <Input
@@ -165,7 +172,8 @@ export function ProductPoliciesSection({
       </FormFieldFrame>
       <FormFieldFrame
         label={LABELS.productCodEnabled}
-        hint={locked ? lockHint : undefined}
+        hint={codHint}
+        hintTone={fieldNotes.codMode ? "warning" : undefined}
         error={getError("codMode")}
       >
         <Select value={values.codMode} onValueChange={handleCodModeChange}>

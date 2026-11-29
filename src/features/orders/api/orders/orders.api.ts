@@ -51,7 +51,7 @@ export const subOrdersApi = {
   vendorSubOrders: async (
     page = 1,
     limit = DEFAULT_PAGE_LIMIT,
-    filters?: { search?: string; status?: string },
+    filters?: { search?: string; status?: string; vendorId?: string },
   ) => {
     const params = new URLSearchParams({
       page: String(page),
@@ -59,6 +59,8 @@ export const subOrdersApi = {
     });
     if (filters?.search?.trim()) params.set("search", filters.search.trim());
     if (filters?.status?.trim()) params.set("status", filters.status.trim());
+    // Platform only: one seller's parts (a seller's own requests are already scoped).
+    if (filters?.vendorId) params.set("vendorId", filters.vendorId);
     const res = await apiClient.getWithResponse<Order[]>(
       API.suborders.list(params.toString()),
     );

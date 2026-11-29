@@ -1,4 +1,5 @@
 import { PATHS } from "@/shared/constants/paths/paths";
+import { categoryPathHref } from "@/shared/utils/navigation/categoryPathHref";
 import { PROMO_BANNER_LINK_TYPE } from "@/shared/constants/statuses";
 import type { PromoBanner } from "@/shared/api/types";
 import type { HeroSlide } from "@/features/home/components/hero/HeroSection.component";
@@ -8,12 +9,12 @@ export function resolvePromoBannerHref(banner: PromoBanner): string {
   if (banner.linkType === PROMO_BANNER_LINK_TYPE.URL) {
     return banner.linkUrl || PATHS.products;
   }
+  if (banner.linkType === PROMO_BANNER_LINK_TYPE.CATEGORY) {
+    return categoryPathHref(banner.linkPath);
+  }
   if (!banner.linkSlug) return PATHS.products;
   if (banner.linkType === PROMO_BANNER_LINK_TYPE.PRODUCT) {
     return PATHS.product(banner.linkSlug);
-  }
-  if (banner.linkType === PROMO_BANNER_LINK_TYPE.CATEGORY) {
-    return PATHS.category(banner.linkSlug);
   }
   if (banner.linkType === PROMO_BANNER_LINK_TYPE.VENDOR) {
     return PATHS.vendorPage(banner.linkSlug);

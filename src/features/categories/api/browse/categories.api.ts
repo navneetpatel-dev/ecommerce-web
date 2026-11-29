@@ -16,6 +16,7 @@ import type {
   CategoryRateImpact,
   CategoryWriteBody,
 } from "./categories.types";
+import type { FacetNarrowing } from "../../utils/facets/facetNarrowing";
 
 export type {
   CategoryImpact,
@@ -88,15 +89,30 @@ export const categoriesApi = {
   resolvePath: (path: string) =>
     apiClient.get<Category>(API.categories.resolve(path)),
 
-  facets: (idOrSlug: string, selected: Record<string, string[]> = {}) => {
+  facets: (
+    idOrSlug: string,
+    selected: Record<string, string[]> = {},
+    narrowing: FacetNarrowing = {},
+  ) => {
     const q = new URLSearchParams();
     for (const [key, values] of Object.entries(selected)) {
       if (values.length) q.set(key, values.join(","));
+    }
+    for (const [key, value] of Object.entries(narrowing)) {
+      if (value !== undefined && value !== "" && value !== false) {
+        q.set(key, String(value));
+      }
     }
     return apiClient.get<{ categoryId: string; facets: CategoryFacet[] }>(
       API.categories.facets(idOrSlug, q.toString()),
     );
   },
+
+  /** Product form: the options a variant in this category may carry (own and inherited filters). */
+  variantOptions: (id: string) =>
+    apiClient.get<Array<{ name: string; choices: string[] }>>(
+      API.categories.variantOptions(id),
+    ),
 
   productCount: (id: string) =>
     apiClient.get<{ categoryId: string; productCount: number }>(

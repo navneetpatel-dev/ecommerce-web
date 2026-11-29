@@ -15,6 +15,7 @@ import {
   RotateCcw,
   TrendingUp,
   HelpCircle,
+  Warehouse,
 } from "lucide-react";
 import { usePermissions } from "@/shared/hooks/auth/usePermissions.hook";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
@@ -24,6 +25,7 @@ import { PATHS } from "@/shared/constants/paths/paths";
 const VENDOR_NAV_ICONS = {
   [PATHS.vendor.overview]: BarChart3,
   [PATHS.vendor.products]: Package,
+  [PATHS.vendor.inventory]: Warehouse,
   [PATHS.vendor.orders]: Truck,
   [PATHS.vendor.returns]: RotateCcw,
   [PATHS.vendor.payouts]: Wallet,

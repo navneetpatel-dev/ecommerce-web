@@ -10,7 +10,17 @@ export interface StockAlert {
   notifiedAt: string | null;
 }
 
+/** An alert still waiting, as the shopper's own list shows it. */
+export interface WaitingStockAlert {
+  id: string;
+  variantId: string;
+  options: Record<string, string>;
+  product: { id: string; name: string; slug: string };
+  createdAt: string;
+}
+
 export const stockAlertsApi = {
+  mine: () => apiClient.get<WaitingStockAlert[]>(API.inventory.stockAlerts),
   subscribe: (variantId: string, guestEmail?: string) =>
     apiClient.post<StockAlert>(API.inventory.stockAlerts, {
       variantId,

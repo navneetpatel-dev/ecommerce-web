@@ -8,7 +8,6 @@ import { LABELS } from "@/shared/constants/labels";
 import {
   PRODUCT_FIELD_LIMITS,
   VARIANT_LIMITS,
-  VARIANT_OPTIONS_MAX_CHARS,
 } from "../../../constants/listing-form/productFields";
 import { CURRENCY_SYMBOL } from "@/shared/utils/formatting/orderFormat";
 import type {
@@ -16,6 +15,7 @@ import type {
   VariantDraftErrors,
 } from "../../../utils/product-editor/variantDrafts";
 import { variantsEditorStyles } from "../../../styles/product-editor/variantsEditor.styles";
+import { VariantOptionsEditor } from "./VariantOptionsEditor.component";
 
 interface VariantFieldsProps {
   draft: VariantDraft;
@@ -27,7 +27,7 @@ interface VariantFieldsProps {
   onChange: (patch: Partial<VariantDraft>) => void;
 }
 
-/** The four inputs of one variant: SKU, price, stock and options. */
+/** The inputs of one variant: SKU, price, stock, weight, low-stock level and options. */
 export function VariantFields({
   draft,
   errors,
@@ -42,8 +42,11 @@ export function VariantFields({
     onChange({ price: value == null ? "" : String(value) });
   const handleStock = (value: number | undefined) =>
     onChange({ stock: value == null ? "" : String(value) });
-  const handleOptions = (event: ChangeEvent<HTMLInputElement>) =>
-    onChange({ options: event.target.value });
+  const handleOptions = (options: string) => onChange({ options });
+  const handleWeight = (value: number | undefined) =>
+    onChange({ weightGrams: value == null ? "" : String(value) });
+  const handleLowStockAt = (value: number | undefined) =>
+    onChange({ lowStockAt: value == null ? "" : String(value) });
 
   return (
     <div className={variantsEditorStyles.fields}>
@@ -83,21 +86,45 @@ export function VariantFields({
         />
       </FormFieldFrame>
       <FormFieldFrame
-        className={variantsEditorStyles.fieldWide}
-        label={LABELS.variantOptions}
-        hint={LABELS.variantOptionsHint}
-        error={errors?.options}
+        label={LABELS.variantWeight}
+        hint={LABELS.variantWeightHint}
+        error={errors?.weightGrams}
       >
-        <Input
-          value={draft.options}
-          placeholder="Size: M; Colour: Red"
-          maxLength={VARIANT_OPTIONS_MAX_CHARS}
-          error={Boolean(errors?.options)}
+        <NumberInput
+          min={1}
+          max={VARIANT_LIMITS.WEIGHT_GRAMS_MAX}
+          step={1}
+          value={
+            draft.weightGrams === "" ? undefined : Number(draft.weightGrams)
+          }
           disabled={disabled}
-          className={variantsEditorStyles.rowReadOnlySku}
-          onChange={handleOptions}
+          error={Boolean(errors?.weightGrams)}
+          onChange={handleWeight}
         />
       </FormFieldFrame>
+      <FormFieldFrame
+        label={LABELS.variantLowStockAt}
+        hint={LABELS.variantLowStockAtHint}
+        error={errors?.lowStockAt}
+      >
+        <NumberInput
+          min={0}
+          max={VARIANT_LIMITS.LOW_STOCK_MAX}
+          step={1}
+          value={draft.lowStockAt === "" ? undefined : Number(draft.lowStockAt)}
+          disabled={disabled}
+          error={Boolean(errors?.lowStockAt)}
+          onChange={handleLowStockAt}
+        />
+      </FormFieldFrame>
+      <div className={variantsEditorStyles.fieldWide}>
+        <VariantOptionsEditor
+          value={draft.options}
+          error={errors?.options}
+          disabled={disabled}
+          onChange={handleOptions}
+        />
+      </div>
     </div>
   );
 }

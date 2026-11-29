@@ -55,7 +55,6 @@ export function useProductDetailContent({
     taxInclusiveEstimate,
     showMrp,
     discountPercent,
-    lowStockAt,
   } = useMemo(
     () => resolveVariantPricing(product, variantSelection),
     [product, variantSelection],
@@ -136,7 +135,6 @@ export function useProductDetailContent({
     discountPercent,
     taxInclusiveEstimate,
     resolvedVariant,
-    lowStockAt,
     warrantyTypeLabel,
     sellerScore,
     categoryName,

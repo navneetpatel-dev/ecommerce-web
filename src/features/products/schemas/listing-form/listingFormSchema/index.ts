@@ -14,6 +14,7 @@ import {
   tooLong,
 } from "./fieldSchemas";
 import { validateProductListingCrossFields } from "./crossFieldValidation";
+import { HSN_CODE_PATTERN } from "@/shared/constants/tax/gstSlabs";
 
 export const ProductListingFormSchema = z
   .object({
@@ -138,7 +139,10 @@ export const ProductListingFormSchema = z
     hsnCode: z
       .string()
       .trim()
-      .max(PRODUCT_FIELD_LIMITS.HSN_MAX, tooLong(PRODUCT_FIELD_LIMITS.HSN_MAX)),
+      .refine(
+        (value) => !value || HSN_CODE_PATTERN.test(value),
+        LABELS.taxRuleHsnInvalid,
+      ),
     seoTitle: z
       .string()
       .trim()

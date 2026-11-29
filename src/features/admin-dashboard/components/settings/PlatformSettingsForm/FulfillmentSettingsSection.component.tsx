@@ -20,6 +20,7 @@ interface FulfillmentSettingsSectionProps {
   onFreeShippingThresholdChange: (value: number) => void;
   onReturnShippingFeeChange: (value: number) => void;
   onRefundSlaBusinessDaysChange: (value: number) => void;
+  onCriticalStockUnitsChange: (value: number) => void;
 }
 
 export function FulfillmentSettingsSection({
@@ -29,6 +30,7 @@ export function FulfillmentSettingsSection({
   onFreeShippingThresholdChange,
   onReturnShippingFeeChange,
   onRefundSlaBusinessDaysChange,
+  onCriticalStockUnitsChange,
 }: FulfillmentSettingsSectionProps) {
   const handleReturnWindowChange = (value: number | undefined) =>
     onReturnWindowChange(value ?? 0);
@@ -38,6 +40,8 @@ export function FulfillmentSettingsSection({
     onReturnShippingFeeChange(value ?? 0);
   const handleRefundSlaBusinessDaysChange = (value: number | undefined) =>
     onRefundSlaBusinessDaysChange(value ?? 7);
+  const handleCriticalStockUnitsChange = (value: number | undefined) =>
+    onCriticalStockUnitsChange(value ?? 5);
 
   return (
     <FormSection
@@ -90,6 +94,18 @@ export function FulfillmentSettingsSection({
           step={1}
           suffix={LABELS.daysShort}
           onChange={handleRefundSlaBusinessDaysChange}
+        />
+      </FormFieldFrame>
+      <FormFieldFrame
+        label={LABELS.criticalStockLevel}
+        hint={LABELS.criticalStockLevelHint}
+      >
+        <NumberInput
+          value={form.criticalStockUnits}
+          min={0}
+          max={10000}
+          step={1}
+          onChange={handleCriticalStockUnitsChange}
         />
       </FormFieldFrame>
       <FormFieldFrame label={LABELS.payoutCycle} hint={LABELS.payoutCycleHint}>

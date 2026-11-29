@@ -110,6 +110,8 @@ export function useVendorProductsPage() {
       onImageUrlsChange: handleImageUrlsChange,
       onValidSubmit: form.handleValidSubmit,
       pricingLock: form.pricing.lock,
+      review: form.review,
+      priceFromVariants: form.priceFromVariants,
       reason: {
         required: form.pricing.reasonRequired,
         value: form.changeReason,

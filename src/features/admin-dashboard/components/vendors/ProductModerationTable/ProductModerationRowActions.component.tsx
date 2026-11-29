@@ -19,14 +19,14 @@ export function ProductModerationRowActions({
   onApprove,
   onReject,
 }: ProductModerationRowActionsProps) {
-  const handleApprove = useCallback(() => {
-    void onApprove(product.id);
-  }, [onApprove, product.id]);
+  // Returned to the dialog, which stays open and shows why when the API refuses.
+  const handleApprove = useCallback(
+    () => onApprove(product.id),
+    [onApprove, product.id],
+  );
 
   const handleReject = useCallback(
-    (note?: string) => {
-      void onReject(product.id, note ?? "");
-    },
+    (note?: string) => onReject(product.id, note ?? ""),
     [onReject, product.id],
   );
 

@@ -27,6 +27,8 @@ export type AdminPlatformSettings = PublicPlatformSettings & {
   returnShippingFee: number;
   promotionalPointsTtlDays: number;
   refundSlaBusinessDays: number;
+  /** Stock at or under this many units shows as critical on the inventory pages. */
+  criticalStockUnits: number;
   scheduledReportsEnabled: boolean;
   scheduledReportsTypes: string[];
   scheduledReportsRecipients: string[];

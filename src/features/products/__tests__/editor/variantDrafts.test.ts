@@ -16,6 +16,8 @@ const messages = {
   stockTooHigh: "stock high",
   stock: "stock",
   options: "options bad",
+  weight: "weight bad",
+  lowStockAt: "low bad",
 };
 
 describe("variant options text", () => {
@@ -57,7 +59,7 @@ describe("variant drafts", () => {
   it("builds the request body: trimmed SKU, numeric price, whole non-negative stock", () => {
     expect(
       toVariantBody({
-        key: "k",
+        ...emptyVariantDraft(),
         sku: "  S1 ",
         price: "99.5",
         stock: "-3",

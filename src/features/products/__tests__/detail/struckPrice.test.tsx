@@ -36,7 +36,6 @@ const block = (over: { showMrp: boolean; compareAtPrice: number | null }) => (
     needsOptionSelection={false}
     variantUnavailable={false}
     displayStock={5}
-    lowStockAt={2}
     {...over}
   />
 );

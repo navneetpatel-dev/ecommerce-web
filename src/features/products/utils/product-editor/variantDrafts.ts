@@ -13,6 +13,9 @@ export interface VariantDraft {
   stock: string;
   /** "Size: M; Colour: Red" */
   options: string;
+  /** Grams; blank leaves the API's default. */
+  weightGrams: string;
+  lowStockAt: string;
 }
 
 export interface VariantDraftErrors {
@@ -20,6 +23,8 @@ export interface VariantDraftErrors {
   price?: string;
   stock?: string;
   options?: string;
+  weightGrams?: string;
+  lowStockAt?: string;
 }
 
 export function emptyVariantDraft(): VariantDraft {
@@ -29,6 +34,8 @@ export function emptyVariantDraft(): VariantDraft {
     price: "",
     stock: "0",
     options: "",
+    weightGrams: "",
+    lowStockAt: "",
   };
 }
 
@@ -82,6 +89,15 @@ export interface VariantMessages {
   /** A saved variant's stock left blank or not a whole number. */
   stock: string;
   options: string;
+  weight: string;
+  lowStockAt: string;
+}
+
+/** Blank, or a whole number from `min` to `max`. */
+function blankOrWhole(text: string, min: number, max: number): boolean {
+  if (text.trim() === "") return true;
+  const value = Number(text);
+  return Number.isInteger(value) && value >= min && value <= max;
 }
 
 export function validateVariantDraft(
@@ -108,6 +124,12 @@ export function validateVariantDraft(
   if (!variantOptionsWithinLimits(draft.options)) {
     errors.options = messages.options;
   }
+  if (!blankOrWhole(draft.weightGrams, 1, VARIANT_LIMITS.WEIGHT_GRAMS_MAX)) {
+    errors.weightGrams = messages.weight;
+  }
+  if (!blankOrWhole(draft.lowStockAt, 0, VARIANT_LIMITS.LOW_STOCK_MAX)) {
+    errors.lowStockAt = messages.lowStockAt;
+  }
   return errors;
 }
 
@@ -123,6 +145,8 @@ export function variantMessages(
     stockTooHigh: labels.variantStockTooHigh!,
     stock: labels.variantStockRequired!,
     options: labels.variantOptionsInvalid!,
+    weight: labels.variantWeightInvalid!,
+    lowStockAt: labels.variantLowStockAtInvalid!,
   };
 }
 
@@ -132,5 +156,11 @@ export function toVariantBody(draft: VariantDraft): VariantWriteBody {
     attributes: parseVariantOptions(draft.options),
     price: Number(draft.price),
     stock: Math.max(0, Math.floor(Number(draft.stock) || 0)),
+    ...(draft.weightGrams.trim()
+      ? { weightGrams: Number(draft.weightGrams) }
+      : {}),
+    ...(draft.lowStockAt.trim()
+      ? { lowStockAt: Number(draft.lowStockAt) }
+      : {}),
   };
 }

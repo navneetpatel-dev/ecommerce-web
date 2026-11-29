@@ -1,6 +1,8 @@
 /** Machine-readable API error codes — keep in sync with backend ERROR_CODES. */
 export const ERROR_CODES = {
   UNAUTHORIZED: "UNAUTHORIZED",
+  /** A suspended seller's session; the message says why and where to write. */
+  SELLER_ACCOUNT_SUSPENDED: "SELLER_ACCOUNT_SUSPENDED",
   TOKEN_EXPIRED: "TOKEN_EXPIRED",
   REFRESH_REQUIRED: "REFRESH_REQUIRED",
   SESSION_REQUIRED: "SESSION_REQUIRED",

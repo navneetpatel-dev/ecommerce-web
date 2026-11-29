@@ -51,7 +51,6 @@ export function ProductDetailContent({
     discountPercent,
     taxInclusiveEstimate,
     resolvedVariant,
-    lowStockAt,
     warrantyTypeLabel,
     sellerScore,
     categoryName,
@@ -101,7 +100,6 @@ export function ProductDetailContent({
           discountPercent={discountPercent}
           gstPercentage={Number(product.gstPercentage ?? 0)}
           taxInclusiveEstimate={taxInclusiveEstimate}
-          lowStockAt={lowStockAt}
           displayStock={displayStock}
           needsOptionSelection={needsOptionSelection}
           variantUnavailable={variantUnavailable}

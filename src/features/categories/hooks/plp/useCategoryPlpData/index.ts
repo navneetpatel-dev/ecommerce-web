@@ -1,10 +1,11 @@
 "use client";
 
 import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { categoriesApi } from "../../../api/browse/categories.api";
 import { categoryKeys } from "../../../api/browse/categories.queries";
+import { facetNarrowingOf } from "../../../utils/facets/facetNarrowing";
 import { useProductList, parseFacetSelections } from "@/features/products";
 import type { ProductFilters } from "@/features/products";
 
@@ -30,13 +31,6 @@ export function useCategoryPlpData(slugPath: string[]) {
     [searchParams],
   );
 
-  const facetsQuery = useQuery({
-    queryKey: categoryKeys.facets(categoryQuery.data?.id, facetSelections),
-    queryFn: () =>
-      categoriesApi.facets(categoryQuery.data!.id, facetSelections),
-    enabled: Boolean(categoryQuery.data?.id),
-  });
-
   const filters: ProductFilters = useMemo(
     () => ({
       categoryId: categoryQuery.data?.id,
@@ -52,6 +46,20 @@ export function useCategoryPlpData(slugPath: string[]) {
     }),
     [categoryQuery.data?.id, searchParams, facetSelections],
   );
+
+  const narrowing = facetNarrowingOf(filters);
+  const facetsQuery = useQuery({
+    queryKey: categoryKeys.facets(
+      categoryQuery.data?.id,
+      facetSelections,
+      narrowing,
+    ),
+    queryFn: () =>
+      categoriesApi.facets(categoryQuery.data!.id, facetSelections, narrowing),
+    enabled: Boolean(categoryQuery.data?.id),
+    // Counts update in place as the shopper narrows, without the filters blinking out.
+    placeholderData: keepPreviousData,
+  });
 
   const productsQuery = useProductList(filters, {
     enabled: Boolean(categoryQuery.data?.id),

@@ -8,11 +8,13 @@ import { DetailQuerySkeleton } from "@/shared/components/Skeletons/DetailQuerySk
 import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.component";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
+import { VENDOR_STATUS } from "@/shared/constants/statuses";
 import { adminEntityDetailLabels } from "@/shared/constants/labels/adminEntityDetail";
 import { useAdminVendorDetail } from "../../hooks/vendors/useAdminVendorDetail.hook";
 import { adminPagesStyles } from "../shared/adminPages.styles";
 import { AdminVendorDetailActions } from "../../components/vendors/AdminVendorDetailActions.component";
 import { VendorDetailEditForm } from "../../components/vendors/VendorDetailEditForm.component";
+import { SuspendedSellerOrders } from "../../components/vendors/SuspendedSellerOrders/SuspendedSellerOrders.component";
 
 export function AdminVendorDetailPage() {
   return (
@@ -89,6 +91,10 @@ function AdminVendorDetailContent() {
           />
         </div>
       </div>
+
+      {vendor.status === VENDOR_STATUS.SUSPENDED ? (
+        <SuspendedSellerOrders vendorId={vendor.id} />
+      ) : null}
 
       <VendorDetailEditForm
         form={form}

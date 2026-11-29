@@ -17,6 +17,8 @@ export interface ReturnRequest {
   status: ReturnStatus;
   type?: "REFUND" | "EXCHANGE";
   rejectionReason?: string | null;
+  /** An exchange's replacement is held out of stock from this moment. */
+  replacementReservedAt?: string | null;
   replacementDeliveredAt?: string | null;
   photoUrls?: string[];
   photoCount?: number;

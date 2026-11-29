@@ -100,6 +100,8 @@ export function useVendorProductsListView(options: {
           })
       : undefined,
     onPreview: (p: { id: string }) => setPreviewId(p.id),
+    onPause: canEdit ? (p: { id: string }) => table.pause(p.id) : undefined,
+    onResume: canEdit ? (p: { id: string }) => table.resume(p.id) : undefined,
     onManageVariants: canEdit
       ? (p: { id: string }) =>
           setQuery({

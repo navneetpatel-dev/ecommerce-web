@@ -18,8 +18,11 @@ import { useProductVariantsDialog } from "../../../hooks/product-editor/useProdu
 import { keepsLastItem } from "../../../utils/product-editor/listingRules";
 import { variantsEditorStyles } from "../../../styles/product-editor/variantsEditor.styles";
 import { PriceChangeReasonField } from "../PriceChangeReasonField.component";
+import { ListingReviewDialog } from "../ListingReviewDialog.component";
+import { ListingReviewNotice } from "../ListingReviewNotice.component";
 import { ExistingVariantList } from "./ExistingVariantList.component";
 import { NewVariantList } from "./NewVariantList.component";
+import { VariantCategoryContext } from "./variantCategory.context";
 
 interface ProductVariantsDialogProps {
   productId: string;
@@ -54,6 +57,8 @@ export function ProductVariantsDialog({
           <DialogDescription>{LABELS.variantsBody}</DialogDescription>
         </DialogHeader>
 
+        <ListingReviewNotice notice={dialog.review.notice} />
+        <ListingReviewDialog confirm={dialog.review.confirm} />
         {dialog.error ? (
           <p role="alert" className="text-sm text-danger">
             {dialog.error}
@@ -81,36 +86,40 @@ export function ProductVariantsDialog({
           <Skeleton className="h-16 w-full rounded-md" />
         ) : (
           <div className={variantsEditorStyles.stack}>
-            {dialog.rows.length === 0 && dialog.newRows.length === 0 ? (
-              <p className={variantsEditorStyles.empty}>
-                {LABELS.noVariantsYet}
-              </p>
-            ) : null}
-            <ExistingVariantList
-              rows={dialog.rows}
-              variants={dialog.product?.variants}
-              errors={dialog.rowErrors}
-              busyKey={dialog.busyKey}
-              priceLocked={priceLocked}
-              canDelete={canDelete}
-              onPatch={dialog.patchExisting}
-              onSave={dialog.saveExisting}
-              onRemove={dialog.removeExisting}
-            />
-            {mayDelete && keepsLast ? (
-              <p className={variantsEditorStyles.empty}>
-                {LABELS.lastVariantHint}
-              </p>
-            ) : null}
-            <NewVariantList
-              rows={dialog.newRows}
-              errors={dialog.rowErrors}
-              busyKey={dialog.busyKey}
-              priceLocked={priceLocked}
-              onPatch={dialog.patchNew}
-              onSave={dialog.saveNew}
-              onDiscard={dialog.discardNew}
-            />
+            <VariantCategoryContext.Provider
+              value={dialog.product?.categoryId ?? ""}
+            >
+              {dialog.rows.length === 0 && dialog.newRows.length === 0 ? (
+                <p className={variantsEditorStyles.empty}>
+                  {LABELS.noVariantsYet}
+                </p>
+              ) : null}
+              <ExistingVariantList
+                rows={dialog.rows}
+                variants={dialog.product?.variants}
+                errors={dialog.rowErrors}
+                busyKey={dialog.busyKey}
+                priceLocked={priceLocked}
+                canDelete={canDelete}
+                onPatch={dialog.patchExisting}
+                onSave={dialog.saveExisting}
+                onRemove={dialog.removeExisting}
+              />
+              {mayDelete && keepsLast ? (
+                <p className={variantsEditorStyles.empty}>
+                  {LABELS.lastVariantHint}
+                </p>
+              ) : null}
+              <NewVariantList
+                rows={dialog.newRows}
+                errors={dialog.rowErrors}
+                busyKey={dialog.busyKey}
+                priceLocked={priceLocked}
+                onPatch={dialog.patchNew}
+                onSave={dialog.saveNew}
+                onDiscard={dialog.discardNew}
+              />
+            </VariantCategoryContext.Provider>
             <div className={variantsEditorStyles.actions}>
               <Button
                 type="button"

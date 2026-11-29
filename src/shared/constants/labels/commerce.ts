@@ -79,7 +79,6 @@ export const commerceLabels = {
   videoPreview: "Video",
   specifications: "Specifications",
   reviewsWithCount: "Reviews ({count})",
-  stockAvailable: "{count} available",
   categoryLabel: "Category",
   generalCategory: "General",
   notAvailable: "Not available",

@@ -13,7 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { Category } from "@/shared/api/types";
-import { PATHS } from "@/shared/constants/paths/paths";
+import { categoryPathHref } from "@/shared/utils/navigation/categoryPathHref";
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   electronics: Cpu,
@@ -98,10 +98,9 @@ export function buildCategorySlugPath(
 }
 
 export function categoryHref(category: Category, tree: Category[]): string {
-  if (category.path)
-    return PATHS.category(...category.path.split("/").filter(Boolean));
-  const slugs = buildCategorySlugPath(category.id, tree);
-  return slugs.length ? PATHS.category(...slugs) : PATHS.categories;
+  return categoryPathHref(
+    category.path || buildCategorySlugPath(category.id, tree).join("/"),
+  );
 }
 
 /** Drop archived nodes from a nested category tree (storefront safety net). */

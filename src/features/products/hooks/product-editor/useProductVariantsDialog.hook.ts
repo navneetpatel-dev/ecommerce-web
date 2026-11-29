@@ -1,21 +1,13 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { LABELS } from "@/shared/constants/labels";
 import type { ProductDetail } from "@/shared/api/types";
 import { productsApi } from "../../api/listing/products.api";
-import {
-  toVariantBody,
-  validateVariantDraft,
-  variantMessages,
-  type VariantDraftErrors,
-} from "../../utils/product-editor/variantDrafts";
-import {
-  draftOf,
-  validateVariantEdit,
-  variantUpdateBody,
-} from "../../utils/product-editor/variantEdits";
+import type { VariantDraftErrors } from "../../utils/product-editor/variantDrafts";
+import { draftOf } from "../../utils/product-editor/variantEdits";
+import { useVariantSaves } from "./useVariantSaves.hook";
 import { useProductPricingLock } from "./useProductPricingLock.hook";
+import { useListingReview } from "./useListingReview.hook";
 import { usePriceChangeReason } from "./usePriceChangeReason.hook";
 import { useVariantRows } from "./useVariantRows.hook";
 import { useVariantAction } from "./useVariantAction.hook";
@@ -50,6 +42,7 @@ export function useProductVariantsDialog({
   const changeReasonField = usePriceChangeReason();
   const [error, setError] = useState<string | null>(null);
   const pricing = useProductPricingLock(product);
+  const listingReview = useListingReview(product);
 
   const showProduct = useCallback(
     (loaded: ProductDetail) => {
@@ -67,58 +60,23 @@ export function useProductVariantsDialog({
     onError: setError,
   });
 
-  /** The reason is only asked for when the change is a price one on a product that needs it. */
-  const reasonFor = (isPriceChange: boolean) =>
-    pricing.reasonRequired && isPriceChange
-      ? changeReasonField.take()
-      : undefined;
-
   const { busyKey, run } = useVariantAction(setError, async () => {
     changeReasonField.reset();
     await reload();
     onChanged?.();
   });
 
-  const saveExisting = (key: string) => {
-    const draft = rows.find((row) => row.key === key);
-    const original = product?.variants.find((variant) => variant.id === key);
-    if (!draft || !original) return;
-    const errors = validateVariantEdit(draft, variantMessages(LABELS));
-    setRowErrors(Object.keys(errors).length ? { [key]: errors } : {});
-    if (Object.keys(errors).length) return;
-    const changeReason = reasonFor(
-      Number(draft.price) !== Number(original.price),
-    );
-    if (changeReason === null) return;
-    changeReasonField.clearError();
-    void run(key, () =>
-      productsApi.updateVariant(
-        key,
-        variantUpdateBody(draft, original, changeReason),
-      ),
-    );
-  };
-
-  const saveNew = (key: string) => {
-    const draft = newRows.find((row) => row.key === key);
-    if (!draft) return;
-    const errors = validateVariantDraft(draft, variantMessages(LABELS));
-    if (Object.keys(errors).length) {
-      setRowErrors((current) => ({ ...current, [key]: errors }));
-      return;
-    }
-    // Adding a variant sets a price, so it counts as a price change.
-    const changeReason = reasonFor(true);
-    if (changeReason === null) return;
-    setRowErrors({});
-    changeReasonField.clearError();
-    void run(key, () =>
-      productsApi.addVariant(productId, {
-        ...toVariantBody(draft),
-        ...(changeReason ? { changeReason } : {}),
-      }),
-    );
-  };
+  const { saveExisting, saveNew } = useVariantSaves({
+    productId,
+    product,
+    rows,
+    newRows,
+    reasonRequired: pricing.reasonRequired,
+    reasonField: changeReasonField,
+    review: listingReview,
+    setRowErrors,
+    run,
+  });
 
   const removeExisting = (key: string) =>
     void run(key, () => productsApi.deleteVariant(key));
@@ -135,6 +93,10 @@ export function useProductVariantsDialog({
     busyKey,
     loading,
     pricing,
+    review: {
+      notice: listingReview.notice,
+      confirm: listingReview.confirm,
+    },
     saveExisting,
     saveNew,
     removeExisting,

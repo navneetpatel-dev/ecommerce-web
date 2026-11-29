@@ -16,3 +16,5 @@ export const LOW_STOCK_COUNT_DANGER = "font-mono text-danger" as const;
 export const LOW_STOCK_COUNT_WARNING = "font-mono text-warning" as const;
 export const LOW_STOCK_SKELETON = "h-8 w-full" as const;
 export const LOW_STOCK_ICON = "h-4 w-4 text-warning" as const;
+export const LOW_STOCK_LINK =
+  "shrink-0 text-body-sm font-medium text-brand underline-offset-4 hover:underline" as const;

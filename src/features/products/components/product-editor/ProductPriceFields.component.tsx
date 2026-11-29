@@ -25,6 +25,9 @@ interface ProductPriceFieldsProps {
   patchValues: (patch: Partial<ProductListingFormValues>) => void;
   priceGuide: PriceGuide;
   pricingLock?: PricingLock;
+  fieldNotes?: Partial<Record<ProductListingFormField, string>>;
+  /** The price is the lowest variant price, so it is shown but not edited here. */
+  priceFromVariants?: boolean;
 }
 
 /** The selling price (before GST) and the MRP, beside what the customer will pay. */
@@ -35,9 +38,20 @@ export function ProductPriceFields({
   patchValues,
   priceGuide,
   pricingLock,
+  fieldNotes = {},
+  priceFromVariants = false,
 }: ProductPriceFieldsProps) {
   const locked = pricingLock?.locked ?? false;
   const isPriceDisabled = disabled || locked;
+  const variantsHint = priceFromVariants
+    ? LABELS.priceComesFromVariants
+    : undefined;
+  const priceHint = locked
+    ? pricingLock?.hint
+    : (variantsHint ?? fieldNotes.price ?? priceGuide.priceHint);
+  const mrpHint = locked
+    ? pricingLock?.hint
+    : (fieldNotes.compareAtPrice ?? priceGuide.mrpHint);
   const {
     handlePriceChange,
     handleCompareAtPriceChange,
@@ -71,7 +85,8 @@ export function ProductPriceFields({
     >
       <FormFieldFrame
         label={LABELS.productPriceExclGst}
-        hint={locked ? pricingLock?.hint : priceGuide.priceHint}
+        hint={priceHint}
+        hintTone={fieldNotes.price ? "warning" : undefined}
         required
         error={getError("price")}
       >
@@ -82,13 +97,14 @@ export function ProductPriceFields({
           placeholder={LABELS.productPriceExclGst}
           value={values.price === "" ? undefined : Number(values.price)}
           error={Boolean(getError("price"))}
-          disabled={isPriceDisabled}
+          disabled={isPriceDisabled || priceFromVariants}
           onChange={handlePriceChange}
         />
       </FormFieldFrame>
       <FormFieldFrame
         label={LABELS.productMrpInclGst}
-        hint={locked ? pricingLock?.hint : priceGuide.mrpHint}
+        hint={mrpHint}
+        hintTone={fieldNotes.compareAtPrice ? "warning" : undefined}
         error={getError("compareAtPrice") ?? mrpError}
         footerAction={useCustomerPriceButton}
       >

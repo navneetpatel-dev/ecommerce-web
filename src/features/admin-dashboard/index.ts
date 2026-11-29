@@ -29,6 +29,7 @@ export {
   type CouponsFiltersProps,
 } from "./components/coupons/CouponsFilters.component";
 export { AdminConfirmAction } from "./components/shared/AdminConfirmAction.component";
+export { AdminDataPage } from "./pages/shared/AdminDataPage.page";
 export { AdminHomePage } from "./pages/analytics/AdminHomePage.page";
 export { AdminAnalyticsPage } from "./pages/analytics/AdminAnalyticsPage.page";
 export { AdminAuditPage } from "./pages/audit/AdminAuditPage.page";

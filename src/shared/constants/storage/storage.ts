@@ -27,6 +27,7 @@ export const STORAGE_KEYS = {
   RECENT_SEARCHES: "recentSearches",
   /** sessionStorage flag: a terminal 401 forced a sign-out (one-shot login notice). */
   SESSION_EXPIRED_NOTICE: "sessionExpiredNotice",
+  SIGN_OUT_REASON: "signOutReason",
   AUTH_RETURN_SCROLL: "auth-return-scroll",
   ROUTE_SCROLL_POSITIONS: "route-scroll-positions",
 } as const;

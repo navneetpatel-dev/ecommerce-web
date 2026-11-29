@@ -30,6 +30,12 @@ export const tables2Labels = {
   confirmApproveReturnTitle: "Approve this return?",
   confirmApproveReturnBody:
     'Approve return request "{name}"? The customer is refunded once the item is picked up.',
+  confirmApproveExchangeBody:
+    'Approve exchange request "{name}"? The replacement is held out of stock until the old item is picked up.',
+  callOffExchange: "Call off exchange",
+  confirmCallOffExchangeTitle: "Call off this exchange?",
+  confirmCallOffExchangeBody:
+    'Call off the exchange for "{name}"? The held replacement goes back on sale, and your reason is shown to the customer.',
   confirmRejectReturnTitle: "Reject this return?",
   confirmRejectReturnBody:
     'Reject return request "{name}"? Your reason will be shown to the customer on their return.',

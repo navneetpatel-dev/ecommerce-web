@@ -13,71 +13,22 @@ import type {
   ProductImage,
 } from "@/shared/api/types";
 import type { ProductWriteBody } from "../../schemas/listing-form/products.schema";
-
-export interface BulkImportRowResult {
-  row: number;
-  success: boolean;
-  productId?: string;
-  error?: string;
-}
-
-export interface ProductFilters {
-  categoryId?: string;
-  vendorId?: string;
-  search?: string;
-  minPrice?: number;
-  maxPrice?: number;
-  rating?: number;
-  /** Only products with a variant in stock (B-23). */
-  inStock?: boolean;
-  sort?: string;
-  page?: number;
-  limit?: number;
-  status?: string;
-  includeDescendants?: boolean;
-  excludeProductId?: string;
-  /** Attribute facet selections: filterKey → values (OR within key). */
-  attrs?: Record<string, string[]>;
-}
-
-export type ProductListResponse = PaginatedList<ProductListItem>;
-
-/** What customers pay for a pre-GST price in a category, and the GST rate charged. */
-export interface GstPricePreview {
-  gstPercentage: number;
-  displayPrice: number;
-  /** Present when an MRP was sent: what the customer page shows for it, computed by the API. */
-  compareAtPrice?: number | null;
-  showMrp?: boolean;
-  discountPercent?: number | null;
-  savings?: number | null;
-  /** What the customer pays for each variant price that was sent, in order. */
-  variantDisplayPrices?: number[];
-}
-
-/** One category of the product form's picker, with its GST (own or inherited). */
-export interface CategoryPickerItem {
-  id: string;
-  name: string;
-  depth: number;
-  imageUrl: string | null;
-  /** Where a search result sits in the tree ("Home & Kitchen › Cookware"). */
-  path: string | null;
-  gstPercentage: number;
-  priceBandThreshold: number | null;
-  gstPercentageAbove: number | null;
-}
-
-export interface VariantWriteBody {
-  sku: string;
-  attributes: Record<string, string>;
-  price: number;
-  stock: number;
-  /** With a stock change to a saved variant: the stock the editor showed. */
-  expectedStock?: number;
-  /** Required when a platform admin changes the price of a live product. */
-  changeReason?: string;
-}
+import type {
+  BulkImportRowResult,
+  CategoryPickerItem,
+  GstPricePreview,
+  ProductFilters,
+  ProductListResponse,
+  VariantWriteBody,
+} from "./products.api.types";
+export type {
+  BulkImportRowResult,
+  CategoryPickerItem,
+  GstPricePreview,
+  ProductFilters,
+  ProductListResponse,
+  VariantWriteBody,
+} from "./products.api.types";
 
 export const productsApi = {
   list: async (filters: ProductFilters): Promise<ProductListResponse> => {
@@ -95,6 +46,7 @@ export const productsApi = {
       status: filters.status,
       includeDescendants: filters.includeDescendants ? true : undefined,
       excludeProductId: filters.excludeProductId,
+      view: filters.view,
     });
     if (filters.attrs) {
       for (const [key, values] of Object.entries(filters.attrs)) {
@@ -166,6 +118,11 @@ export const productsApi = {
   /** Vendor-scoped CSV bulk import — one row per product, text/numeric fields only. */
   bulkImport: (file: File) =>
     postFile<BulkImportRowResult[]>(API.products.bulkImport, file),
+  /** Vendor: take an approved listing off sale, and put it back. */
+  pause: (id: string) =>
+    apiClient.post<ProductDetail>(API.products.pause(id), {}),
+  resume: (id: string) =>
+    apiClient.post<ProductDetail>(API.products.resume(id), {}),
   update: (
     id: string,
     body: Partial<ProductWriteBody> & { changeReason?: string },

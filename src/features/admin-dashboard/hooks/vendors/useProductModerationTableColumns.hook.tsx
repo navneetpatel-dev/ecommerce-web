@@ -5,6 +5,7 @@ import { LABELS } from "@/shared/constants/labels";
 import { productModerationTableStyles } from "../../styles/vendors/productModerationTable.styles";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import type { ProductDetail } from "@/shared/api/types";
+import { ProductListingNotes } from "@/features/products";
 
 export function useProductModerationTableColumns() {
   const columns: DataTableColumn<ProductDetail>[] = useMemo(
@@ -30,7 +31,16 @@ export function useProductModerationTableColumns() {
       {
         id: "category",
         header: LABELS.category,
-        cell: (p) => p.category?.name || p.categoryName || "—",
+        cell: (p) => (
+          <>
+            {p.category?.name || p.categoryName || "—"}
+            <ProductListingNotes
+              status={p.status}
+              offSaleReason={p.offSaleReason}
+              viewer="admin"
+            />
+          </>
+        ),
       },
       {
         id: "price",

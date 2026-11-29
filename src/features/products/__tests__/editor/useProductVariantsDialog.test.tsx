@@ -74,6 +74,8 @@ describe("managing the variants of a live vendor product as Super Admin", () => 
     const { result } = await mount();
     act(() => result.current.patchExisting("var1", { price: "80" }));
     act(() => result.current.saveExisting("var1"));
+    // The listing is on sale, so the vendor is asked before it goes back for approval.
+    await act(() => result.current.review.confirm.proceed());
     await waitFor(() =>
       expect(productsApi.updateVariant).toHaveBeenCalledWith("var1", {
         attributes: { Size: "M" },
@@ -157,6 +159,7 @@ describe("the vendor owner", () => {
     expect(result.current.pricing.reasonRequired).toBe(false);
     act(() => result.current.patchExisting("var1", { price: "80" }));
     act(() => result.current.saveExisting("var1"));
+    await act(() => result.current.review.confirm.proceed());
     await waitFor(() => expect(productsApi.updateVariant).toHaveBeenCalled());
   });
 });

@@ -51,6 +51,8 @@ interface ProductsTableViewProps {
   onManageImages?: (product: ProductRow) => void;
   onManageVariants?: (product: ProductRow) => void;
   onPreview?: (product: ProductRow) => void;
+  onPause?: (product: ProductRow) => Promise<unknown>;
+  onResume?: (product: ProductRow) => Promise<unknown>;
 }
 
 export function ProductsTableView(props: ProductsTableViewProps) {
@@ -86,6 +88,8 @@ export function ProductsTableView(props: ProductsTableViewProps) {
     onManageImages,
     onManageVariants,
     onPreview,
+    onPause,
+    onResume,
   } = props;
   const hasTotal = typeof total === "number" && total > 0;
   const resultFrom = (page - 1) * DEFAULT_PAGE_LIMIT + 1;
@@ -115,6 +119,8 @@ export function ProductsTableView(props: ProductsTableViewProps) {
       onManageImages={onManageImages}
       onManageVariants={onManageVariants}
       onPreview={onPreview}
+      onPause={onPause}
+      onResume={onResume}
       isDeleting={isDeleting}
       isSubmitting={isSubmitting}
     />

@@ -19,9 +19,9 @@ import type {
 import type { CategoryOptionData } from "../../types/product-editor/types";
 import type { ProductEditorStateOptions } from "../../types/product-editor/editorState.types";
 import { categoryOptionOf } from "../../utils/product-editor/categoryOptionOf";
-import { useProductPricingLock } from "./useProductPricingLock.hook";
 import { usePriceChangeReason } from "./usePriceChangeReason.hook";
 import { useProductSave } from "./useProductSave.hook";
+import { useEditorListingState } from "./useEditorListingState.hook";
 
 export type { ProductEditorStateOptions } from "../../types/product-editor/editorState.types";
 
@@ -53,7 +53,8 @@ export function useProductEditorState(options: ProductEditorStateOptions) {
   } = useManualFormFieldErrors<ProductListingFormField>();
   const [loading, setLoading] = useState(false);
 
-  const pricing = useProductPricingLock(mode === "edit" ? product : null);
+  const { pricing, listingReview, review, priceFromVariants } =
+    useEditorListingState(mode === "edit" ? product : null, values);
 
   const clearMessages = useCallback(() => {
     setSubmitError(null);
@@ -108,6 +109,7 @@ export function useProductEditorState(options: ProductEditorStateOptions) {
     product,
     reasonRequired: pricing.reasonRequired,
     takeReason: reason.take,
+    review: listingReview,
     clearMessages,
     resetFormState,
     setVariantErrors,
@@ -130,6 +132,8 @@ export function useProductEditorState(options: ProductEditorStateOptions) {
     variantErrors,
     product,
     pricing,
+    review,
+    priceFromVariants,
     changeReason: reason.value,
     reasonError: reason.error,
     handleReasonChange: reason.onChange,

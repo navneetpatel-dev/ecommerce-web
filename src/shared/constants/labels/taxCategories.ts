@@ -87,7 +87,7 @@ export const taxCategoriesLabels = {
   categorySlugKept: "The web address stays /{slug}.",
   // Archive / delete impact
   categoryImpactArchive:
-    "{name}. Products: {products}. Subcategories: {children}. Archiving hides it from the shop.",
+    "{name}. Products: {products}. Subcategories: {children}. Archiving hides it from the shop: its listings leave sale and each affected seller is emailed their names.",
   categoryImpactArchiveCascade: "Active subcategories also archived: {count}.",
   categoryImpactDelete:
     "{name} will be deleted for good. Products: {products}. Subcategories: {children}. It can only be deleted when both are 0.",

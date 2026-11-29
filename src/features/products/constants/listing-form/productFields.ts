@@ -27,6 +27,8 @@ export const VARIANT_LIMITS = {
   ATTRIBUTE_KEY_MAX: 40,
   ATTRIBUTE_VALUE_MAX: 80,
   STOCK_MAX: 1_000_000,
+  LOW_STOCK_MAX: 100_000,
+  WEIGHT_GRAMS_MAX: 1_000_000,
 } as const;
 
 /** Longest options text a variant row accepts (10 options of "name: value; "). */
@@ -39,6 +41,3 @@ export const ADMIN_NOTE_LIMITS = { MIN: 10, MAX: 500 } as const;
 
 /** Letters, digits and . _ / - ; must start with a letter or digit. */
 export const VARIANT_SKU_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._/-]*$/;
-
-/** Matches `product_variants.lowStockAt` default. */
-export const VARIANT_LOW_STOCK_DEFAULT = 5;

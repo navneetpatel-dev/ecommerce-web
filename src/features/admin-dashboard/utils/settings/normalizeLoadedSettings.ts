@@ -35,6 +35,7 @@ export function normalizeLoadedSettings(
     ],
     promotionalPointsTtlDays: settings.promotionalPointsTtlDays ?? 0,
     refundSlaBusinessDays: settings.refundSlaBusinessDays ?? 7,
+    criticalStockUnits: settings.criticalStockUnits ?? 5,
     scheduledReportsEnabled: settings.scheduledReportsEnabled ?? false,
     scheduledReportsTypes: settings.scheduledReportsTypes ?? [],
     scheduledReportsRecipients: settings.scheduledReportsRecipients ?? [],

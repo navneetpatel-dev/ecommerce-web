@@ -10,6 +10,8 @@ export type OrderShipmentSummary = {
   /** Card refund for a cancelled or RTO'd part, and where it stands. */
   refundAmount: number | null;
   refundStatus: string | null;
+  /** Its seller is suspended and it has not shipped: the platform ships or cancels it. */
+  awaitsPlatform: boolean;
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -61,6 +63,9 @@ export function mapSubOrderToShipmentSummary(
       typeof subOrder.cancelRefundStatus === "string"
         ? subOrder.cancelRefundStatus
         : null,
+    awaitsPlatform:
+      subOrder.sellerSuspended === true &&
+      (subOrderStatus === "PENDING" || subOrderStatus === "CONFIRMED"),
   };
 }
 

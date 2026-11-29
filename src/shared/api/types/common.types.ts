@@ -71,6 +71,8 @@ export interface PromoBanner {
   linkTargetId: string | null;
   linkUrl: string | null;
   linkSlug?: string | null;
+  /** Category banners: the full `a/b/c` path of the category page. */
+  linkPath?: string | null;
   startDate: string | null;
   endDate: string | null;
   status: "DRAFT" | "ACTIVE" | "ARCHIVED";

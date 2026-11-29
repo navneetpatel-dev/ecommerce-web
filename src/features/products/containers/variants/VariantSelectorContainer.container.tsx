@@ -2,7 +2,6 @@
 
 import { useVariantSelector } from "../../hooks/variants/useVariantSelector.hook";
 import { VariantSelector } from "../../components/variants/VariantSelector.component";
-import { VARIANT_LOW_STOCK_DEFAULT } from "../../constants/listing-form/productFields";
 import type { ProductVariant } from "@/shared/api/types";
 
 interface VariantSelectorContainerProps {
@@ -36,11 +35,6 @@ export function VariantSelectorContainer({
       onAddToCart={selector.addSelectedToCart}
       isAddingToCart={selector.isAddingToCart}
       canAddToCart={selector.canAddToCart}
-      lowStockAt={
-        selector.matchedVariant?.lowStockAt ??
-        variants[0]?.lowStockAt ??
-        VARIANT_LOW_STOCK_DEFAULT
-      }
       className={className}
     />
   );

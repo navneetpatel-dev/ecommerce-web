@@ -1,5 +1,4 @@
 export const wishlistViewStyles = {
-  loadingContainer: "storefront-container py-8",
   container: "storefront-container py-8",
   title: "text-[1.75rem] font-semibold text-ink mb-6",
   errorText: "mb-4 text-[0.875rem] text-danger",
@@ -15,4 +14,13 @@ export const wishlistViewStyles = {
   availableCard: "relative",
   priceDropBadgeWrapper: "absolute left-2 top-2 z-10 pointer-events-none",
   paginationWrapper: "mt-8",
+  tabs: "mb-6 flex flex-wrap gap-2",
+  tab: "min-h-11 rounded-full sm:min-h-0",
+  removedCard:
+    "flex min-w-0 flex-col gap-2 rounded-sm border border-line bg-paper p-3",
+  removedImage:
+    "flex aspect-square items-center justify-center rounded-sm border border-line bg-surface p-3 text-center text-body-sm font-semibold text-ink-muted",
+  removedName: "break-words text-body font-medium text-ink-muted",
+  removedBody: "text-body-sm text-ink-muted",
+  removedAction: "mt-auto min-h-11 sm:min-h-0",
 } as const;

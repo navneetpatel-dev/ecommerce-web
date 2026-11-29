@@ -7,6 +7,7 @@ export {
 } from "./api/overview/vendor.queries";
 export { VendorHomePage } from "./pages/overview/VendorHomePage.page";
 export { VendorOverview } from "./pages/overview/VendorOverview.page";
+export { VendorInventoryPage } from "./pages/inventory/VendorInventoryPage.page";
 export { VendorOrdersPage } from "./pages/orders/VendorOrdersPage.page";
 export { VendorReturnsPage } from "./pages/returns/VendorReturnsPage.page";
 export { VendorCouponsPage } from "./pages/coupons/VendorCouponsPage.page";

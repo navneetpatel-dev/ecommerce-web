@@ -10,6 +10,8 @@ export interface ProductTableRow {
   status: string;
   listedByPlatform?: boolean;
   rejectionNote?: string | null;
+  offSaleReason?: string | null;
+  archiveReason?: string | null;
   aboveMrp?: boolean;
   aboveMrpVariants?: number;
 }
@@ -18,6 +20,9 @@ interface ProductActionCallbacks {
   onEdit?: (product: ProductTableRow) => void;
   onDelete?: (product: ProductTableRow) => void;
   onSubmitForApproval?: (product: ProductTableRow) => void;
+  /** Returned to the confirmation, which shows why when the API refuses. */
+  onPause?: (product: ProductTableRow) => Promise<unknown>;
+  onResume?: (product: ProductTableRow) => Promise<unknown>;
   onPreview?: (product: ProductTableRow) => void;
   onManageImages?: (product: ProductTableRow) => void;
   onManageVariants?: (product: ProductTableRow) => void;

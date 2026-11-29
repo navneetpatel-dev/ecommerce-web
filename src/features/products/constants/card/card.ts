@@ -1,2 +1,5 @@
-/** Stock at or below this shows the "Only N left" nudge on product cards. */
-export const LOW_STOCK_THRESHOLD = 5;
+/**
+ * Stock at or below this is told to shoppers as "Only N left"; above it, only "In stock". The API
+ * sends shoppers no more than one order line can take (99).
+ */
+export const LOW_STOCK_THRESHOLD = 10;

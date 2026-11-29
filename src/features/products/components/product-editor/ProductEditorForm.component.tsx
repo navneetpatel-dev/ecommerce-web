@@ -6,6 +6,8 @@ import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint
 import { FormActions, FormStack } from "@/shared/components/forms";
 import { LABELS } from "@/shared/constants/labels";
 import { ProductCatalogSection } from "./ProductCatalogSection.component";
+import { ListingReviewDialog } from "./ListingReviewDialog.component";
+import { ListingReviewNotice } from "./ListingReviewNotice.component";
 import { ProductDetailsSection } from "./ProductDetailsSection.component";
 import { ProductImagesSection } from "./ProductImagesSection.component";
 import { ProductMediaSection } from "./ProductMediaSection.component";
@@ -37,6 +39,8 @@ export function ProductEditorForm({
   reason,
   variants,
   onPreview,
+  review,
+  priceFromVariants,
 }: ProductEditorFormProps) {
   const disabled = submitting || loading;
   const showImages = mode === "create";
@@ -71,9 +75,14 @@ export function ProductEditorForm({
     return <ProductEditorFormSkeleton />;
   }
 
+  const reviewDialog = review ? (
+    <ListingReviewDialog confirm={review.confirm} />
+  ) : null;
+
   return (
     <form className={productEditorFormStyles.form} onSubmit={handleSubmit}>
       <FormStack>
+        <ListingReviewNotice notice={review?.notice} />
         {vendorField}
         <ProductDetailsSection
           values={values}
@@ -83,6 +92,8 @@ export function ProductEditorForm({
           patchValues={patchValues}
           priceGuide={priceGuide}
           pricingLock={pricingLock}
+          fieldNotes={review?.fieldNotes}
+          priceFromVariants={priceFromVariants}
         />
 
         <PriceChangeReasonField reason={reason} disabled={disabled} />
@@ -100,6 +111,7 @@ export function ProductEditorForm({
           getError={getError}
           patchValues={patchValues}
           pricingLock={pricingLock}
+          fieldNotes={review?.fieldNotes}
         />
 
         <ProductMediaSection
@@ -131,6 +143,7 @@ export function ProductEditorForm({
             rows={variants.rows}
             errors={variants.errors}
             disabled={disabled}
+            categoryId={values.categoryId}
             onChange={variants.onChange}
           />
         ) : null}
@@ -167,6 +180,7 @@ export function ProductEditorForm({
           </DisabledActionHint>
         </FormActions>
       </FormStack>
+      {reviewDialog}
     </form>
   );
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { LABELS } from "@/shared/constants/labels";
 import { ProductActions } from "./ProductActions.component";
 import { productMobileCardStyles as styles } from "../../../styles/products/productsTable.styles";
@@ -9,6 +8,8 @@ import {
   PlatformListedBadge,
   ProductAboveMrpNote,
   ProductRejectionNote,
+  ProductListingNotes,
+  ProductStatusBadge,
 } from "@/features/products";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 
@@ -22,6 +23,8 @@ export function ProductMobileCard(props: ProductRowActionsProps) {
     onManageImages,
     onManageVariants,
     onPreview,
+    onPause,
+    onResume,
     isDeleting,
     isSubmitting,
   } = props;
@@ -43,8 +46,17 @@ export function ProductMobileCard(props: ProductRowActionsProps) {
             all={product.aboveMrp}
             count={product.aboveMrpVariants}
           />
+          <ProductListingNotes
+            status={product.status}
+            offSaleReason={product.offSaleReason}
+            archiveReason={product.archiveReason}
+            viewer="vendor"
+          />
         </div>
-        <StatusBadge status={product.status} />
+        <ProductStatusBadge
+          status={product.status}
+          offSaleReason={product.offSaleReason}
+        />
       </div>
       <dl className={styles.metaGrid}>
         <div>
@@ -67,6 +79,8 @@ export function ProductMobileCard(props: ProductRowActionsProps) {
           onManageImages={onManageImages}
           onManageVariants={onManageVariants}
           onPreview={onPreview}
+          onPause={onPause}
+          onResume={onResume}
           isDeleting={isDeleting}
           isSubmitting={isSubmitting}
         />

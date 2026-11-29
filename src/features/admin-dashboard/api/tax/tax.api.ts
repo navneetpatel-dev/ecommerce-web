@@ -77,13 +77,16 @@ export const taxApi = {
     );
     return unwrapPaginatedList(res);
   },
-  createRule: (body: TaxRuleInput) =>
+  /** Every change says why: it is recorded, and sent to the vendors it re-rates. */
+  createRule: (body: TaxRuleInput & { reason: string }) =>
     apiClient.post<unknown>(API.tax.rules, body),
-  updateRule: (id: string, body: Partial<TaxRuleInput>) =>
+  updateRule: (id: string, body: Partial<TaxRuleInput> & { reason: string }) =>
     apiClient.patch<unknown>(API.tax.rule(id), body),
   /** `force` is needed for the platform default rule. */
-  deleteRule: (id: string, options: { force?: boolean } = {}) =>
-    apiClient.delete(API.tax.rule(id, options.force ? "?force=true" : "")),
+  deleteRule: (id: string, reason: string, options: { force?: boolean } = {}) =>
+    apiClient.delete(API.tax.rule(id, options.force ? "?force=true" : ""), {
+      reason,
+    }),
   /** What a rule change would put above its MRP, before it is saved. */
   impact: (change: TaxRuleChange) =>
     apiClient.post<MrpImpact>(API.tax.impact, change),

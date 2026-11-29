@@ -29,6 +29,8 @@ export function ProductsTableContent(props: ProductsTableContentProps) {
     onManageImages,
     onManageVariants,
     onPreview,
+    onPause,
+    onResume,
     isDeleting,
     isSubmitting,
   } = props;
@@ -47,6 +49,8 @@ export function ProductsTableContent(props: ProductsTableContentProps) {
     onManageImages,
     onManageVariants,
     onPreview,
+    onPause,
+    onResume,
     isDeleting,
     isSubmitting,
   });

@@ -92,6 +92,9 @@ export const notificationsRoutes = {
 
 export const inventoryRoutes = {
   lowStock: "/api/inventory/low-stock",
+  variants: "/api/inventory/variants",
+  variantMovements: (variantId: string) =>
+    `/api/inventory/variants/${variantId}/movements`,
   stockAlertUnsubscribe: "/api/inventory/stock-alerts/unsubscribe",
   variantStock: (variantId: string) =>
     `/api/inventory/variants/${variantId}/stock`,

@@ -1,4 +1,3 @@
-import { VARIANT_LOW_STOCK_DEFAULT } from "../../constants/listing-form/productFields";
 import { customerPrice } from "@/shared/utils/pricing/customerPrice";
 import type { ProductDetailContentProps } from "../../types/detail/types";
 
@@ -24,7 +23,6 @@ export interface VariantPricing {
   taxInclusiveEstimate: number | null;
   showMrp: boolean;
   discountPercent: number | null;
-  lowStockAt: number;
 }
 
 /**
@@ -57,8 +55,5 @@ export function resolveVariantPricing(
     discountPercent: variantHasMrpDiscount
       ? (resolvedVariant?.discountPercent ?? null)
       : (product.discountPercent ?? null),
-    lowStockAt: Number(
-      resolvedVariant?.lowStockAt ?? VARIANT_LOW_STOCK_DEFAULT,
-    ),
   };
 }

@@ -13,6 +13,11 @@ function saveTextFile(content: string, filename: string, mime: string): void {
   URL.revokeObjectURL(url);
 }
 
+/** Saves text the app composed (such as a sample import file) as a CSV. */
+export function saveCsv(content: string, filename: string): void {
+  saveTextFile(content, filename, "text/csv;charset=utf-8");
+}
+
 /** Builds the dated filename for an account data export. */
 export function accountExportFilename(prefix: string): string {
   return `${prefix}-${new Date().toISOString().slice(0, 10)}.json`;

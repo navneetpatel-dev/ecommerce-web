@@ -13,24 +13,19 @@ interface MobileActionBarProps {
   onOpenFilters: () => void;
   onOpenSort: () => void;
   onToggleCompareMode: () => void;
-  /** Search results are relevance-ranked and can't be re-sorted. */
-  sortDisabled?: boolean;
   /** Spacing density; the listing pages differ here by design. */
   variant?: MobileActionBarVariant;
 }
 
 /**
  * The filters / sort / compare bar above a mobile listing. One implementation
- * for both listing surfaces — they had drifted, so the category page's Sort
- * button ignored the "can't re-sort search results" state the product page
- * honoured.
+ * for both listing surfaces, which had drifted apart.
  */
 export function MobileActionBar({
   compareMode,
   onOpenFilters,
   onOpenSort,
   onToggleCompareMode,
-  sortDisabled = false,
   variant = "comfortable",
 }: MobileActionBarProps) {
   const label = (text: string) =>
@@ -57,8 +52,6 @@ export function MobileActionBar({
           size="sm"
           className={styles.button[variant]}
           onClick={onOpenSort}
-          disabled={sortDisabled}
-          title={sortDisabled ? LABELS.sortUnavailableDuringSearch : undefined}
         >
           <ArrowUpDown size={14} strokeWidth={1.75} aria-hidden />
           {label(LABELS.sort)}

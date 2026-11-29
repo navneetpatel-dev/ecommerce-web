@@ -13,6 +13,8 @@ type RichProductItem = ProductListItem & {
     aboveMrp?: boolean;
   }>;
   rejectionNote?: string | null;
+  offSaleReason?: string | null;
+  archiveReason?: string | null;
   aboveMrp?: boolean;
 };
 
@@ -29,6 +31,8 @@ export function toVendorProductRows(items?: RichProductItem[]) {
     status: product.status ?? PRODUCT_STATUS.LIVE,
     listedByPlatform: product.listedByPlatform,
     rejectionNote: product.rejectionNote,
+    offSaleReason: product.offSaleReason,
+    archiveReason: product.archiveReason,
     aboveMrp: product.aboveMrp,
     aboveMrpVariants: product.variants?.filter((v) => v.aboveMrp).length,
   }));

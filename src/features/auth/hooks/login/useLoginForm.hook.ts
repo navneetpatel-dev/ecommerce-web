@@ -10,13 +10,17 @@ import { useApiFormErrors } from "@/shared/hooks/forms/useApiFormErrors.hook";
 import { LABELS } from "@/shared/constants/labels";
 import { ERROR_CODES } from "@/shared/constants/http/errors";
 import { isApiErrorCode } from "@/shared/types/apiError.types";
-import { consumeForcedSignOut } from "@/shared/utils/auth/sessionExpiryNotice";
+import {
+  consumeForcedSignOut,
+  consumeSignOutReason,
+} from "@/shared/utils/auth/sessionExpiryNotice";
 
 export function useLoginForm() {
   const login = useLogin();
   const searchParams = useSearchParams();
   const redirect = searchParams.get("redirect");
   const oauthError = searchParams.get("oauthError");
+  const [signOutReason] = useState(consumeSignOutReason);
   const [forcedSignOut] = useState(consumeForcedSignOut);
   const form = useForm<LoginInput>({
     mode: "onTouched",
@@ -30,8 +34,8 @@ export function useLoginForm() {
   );
 
   const error = useMemo(
-    () => formLevelError ?? oauthError,
-    [formLevelError, oauthError],
+    () => formLevelError ?? oauthError ?? signOutReason,
+    [formLevelError, oauthError, signOutReason],
   );
 
   const needsVerification = isApiErrorCode(

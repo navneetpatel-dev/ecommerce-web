@@ -11,6 +11,8 @@ interface FormFieldFrameProps {
   required?: boolean;
   error?: string;
   hint?: string;
+  /** `warning`: the hint says what saving this field will do. */
+  hintTone?: "warning";
   children: ReactNode;
   className?: string;
   labelAction?: ReactNode;
@@ -38,6 +40,7 @@ export function FormFieldFrame({
   required,
   error,
   hint,
+  hintTone,
   children,
   className,
   labelAction,
@@ -67,8 +70,12 @@ export function FormFieldFrame({
     </p>
   ) : null;
 
+  const hintClassName =
+    hintTone === "warning"
+      ? formFieldFrameStyles.hintWarning
+      : formFieldFrameStyles.hint;
   const hintNode = hint ? (
-    <p id={hintId} className={formFieldFrameStyles.hint}>
+    <p id={hintId} className={hintClassName}>
       {hint}
     </p>
   ) : null;

@@ -20,6 +20,8 @@ export type ReportCatalogItem = {
   audience: string;
   financial: boolean;
   vendorScoped: boolean;
+  /** Shows things as they are now: the dates do not narrow it. */
+  currentOnly?: boolean;
   columns: ReportColumnMeta[];
 };
 

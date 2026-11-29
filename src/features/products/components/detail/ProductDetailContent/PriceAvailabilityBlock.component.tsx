@@ -4,6 +4,7 @@ import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { formatInrAmount } from "@/shared/utils/formatting/orderFormat";
 import { PRODUCT_DETAIL_CONTENT_STYLES } from "../../../styles/detail/productDetailContent.styles";
+import { isRunningLow } from "../../../utils/card/stockText";
 
 interface PriceAvailabilityBlockProps {
   displayPrice: number;
@@ -17,7 +18,6 @@ interface PriceAvailabilityBlockProps {
   needsOptionSelection: boolean;
   variantUnavailable: boolean;
   displayStock: number;
-  lowStockAt: number;
 }
 
 export function PriceAvailabilityBlock({
@@ -32,7 +32,6 @@ export function PriceAvailabilityBlock({
   needsOptionSelection,
   variantUnavailable,
   displayStock,
-  lowStockAt,
 }: PriceAvailabilityBlockProps) {
   return (
     <div className={PRODUCT_DETAIL_CONTENT_STYLES.priceRow}>
@@ -97,7 +96,7 @@ export function PriceAvailabilityBlock({
         <Badge variant="destructive">
           {variantUnavailable ? LABELS.notAvailable : LABELS.outOfStock}
         </Badge>
-      ) : displayStock <= lowStockAt ? (
+      ) : isRunningLow(displayStock) ? (
         <Badge variant="destructive">
           {formatLabel(LABELS.onlyLeft, { count: displayStock })}
         </Badge>

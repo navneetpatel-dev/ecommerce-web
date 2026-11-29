@@ -30,6 +30,12 @@ export const VENDOR_NAV = [
     ] as PermissionKey[],
   },
   {
+    href: PATHS.vendor.inventory,
+    label: LABELS.inventory,
+    // Stock is edited with the same permission as the listing.
+    permissions: [PERMISSIONS.PRODUCT_UPDATE] as PermissionKey[],
+  },
+  {
     href: PATHS.vendor.orders,
     label: LABELS.orders,
     permissions: [PERMISSIONS.SUBORDER_MANAGE] as PermissionKey[],

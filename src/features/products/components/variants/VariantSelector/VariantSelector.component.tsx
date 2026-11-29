@@ -1,4 +1,3 @@
-import { VARIANT_LOW_STOCK_DEFAULT } from "../../../constants/listing-form/productFields";
 import { variantSelectorStyles } from "../../../styles/variants/variantSelector.styles";
 import { VariantAttributeGroupsList } from "./VariantAttributeGroupsList.component";
 import { VariantPriceStockSection } from "./VariantPriceStockSection.component";
@@ -18,7 +17,6 @@ export interface VariantSelectorProps {
   onAddToCart?: () => void;
   isAddingToCart?: boolean;
   canAddToCart?: boolean;
-  lowStockAt?: number;
   freeShippingThreshold?: number;
   className?: string;
 }
@@ -36,7 +34,6 @@ export function VariantSelector({
   onAddToCart,
   isAddingToCart,
   canAddToCart = true,
-  lowStockAt = VARIANT_LOW_STOCK_DEFAULT,
   freeShippingThreshold,
   className,
 }: VariantSelectorProps) {
@@ -66,7 +63,6 @@ export function VariantSelector({
           onAddToCart={onAddToCart}
           isAddingToCart={isAddingToCart}
           canAddToCart={canAddToCart}
-          lowStockAt={lowStockAt}
           freeShippingThreshold={freeShippingThreshold}
         />
       ) : null}

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 import {
   Card,
@@ -10,6 +11,7 @@ import {
 import { DataTable, type DataTableColumn } from "@/shared/components/DataTable";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
+import { PATHS } from "@/shared/constants/paths/paths";
 import { vendorDashboardWidgetsLabels } from "@/shared/constants/labels/vendorDashboardWidgets";
 import { useVendorLowStockWidget } from "../../hooks/products/useVendorLowStockWidget.hook";
 import type { LowStockInventoryRow } from "../../api/overview/vendor.api";
@@ -21,6 +23,7 @@ import {
   LOW_STOCK_EMPTY,
   LOW_STOCK_HEADER,
   LOW_STOCK_ICON,
+  LOW_STOCK_LINK,
   LOW_STOCK_LOADING_STACK,
   LOW_STOCK_NAME_CELL,
   LOW_STOCK_REMAINING_NOTICE,
@@ -28,6 +31,8 @@ import {
   LOW_STOCK_SKU_CELL,
   LOW_STOCK_TITLE,
 } from "../../styles/products/vendorLowStockWidget.styles";
+
+const LOW_STOCK_PAGE = `${PATHS.vendor.inventory}?level=LOW`;
 
 const COLUMNS: DataTableColumn<LowStockInventoryRow>[] = [
   {
@@ -111,6 +116,9 @@ export function VendorLowStockWidget() {
           <AlertTriangle className={LOW_STOCK_ICON} aria-hidden="true" />
           {vendorDashboardWidgetsLabels.vendorLowStockTitle}
         </CardTitle>
+        <Link href={LOW_STOCK_PAGE} className={LOW_STOCK_LINK}>
+          {LABELS.viewAllStock}
+        </Link>
       </CardHeader>
       <CardContent className={LOW_STOCK_CONTENT}>{content}</CardContent>
     </Card>

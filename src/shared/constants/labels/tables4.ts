@@ -7,10 +7,6 @@ export const tables4Labels = {
   promoBannerLinkUrl: "Link URL",
   downloadFailed: "Could not download the file. Please try again.",
   sort: "Sort",
-  sortUnavailableDuringSearch:
-    "Sorting isn't available for search results — showing the best matches for your search.",
-  ratingFilterUnavailableDuringSearch:
-    "Rating filter isn't available for search results.",
   compare: "Compare",
   /** Compare control label on a product card; `{name}` is the product. */
   compareOptionAria: "Compare {name}",
@@ -20,6 +16,7 @@ export const tables4Labels = {
   compareSelectionCount: "{count} of {max} selected",
   compareMaxReached:
     "Maximum of {max} products reached. Remove one to add another.",
+  sortBestMatch: "Best match",
   sortTrending: "Trending",
   sortNewest: "Newest",
   sortPriceLowHigh: "Price: Low to High",

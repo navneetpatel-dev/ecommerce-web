@@ -5,6 +5,7 @@ import {
   type ProductFilters,
   type ProductListResponse,
 } from "./products.api";
+import { RELEVANCE_SORT } from "../../constants/listing/searchSort";
 
 export const productKeys = {
   all: ["products"] as const,
@@ -43,11 +44,9 @@ function fetchProduct(idOrSlug: string) {
 }
 
 /**
- * A search term routes to the ranked full-text `GET /api/search` endpoint instead of the
- * weak `ILIKE` filter on `GET /api/products` — same `ProductFilters` in, same paginated
- * `ProductListResponse` shape out, so the listing page and grid don't need to branch.
- * `sort`/`rating`/`attrs` aren't supported by the search endpoint (relevance-ranked) and are
- * dropped in that path.
+ * The shop's product list (team screens call `productsApi.list` themselves). A search term routes
+ * to the ranked full-text `GET /api/search`; both take the same filters and answer in the same
+ * shape, so the listing page and grid don't need to branch.
  */
 function fetchProductList(
   filters: ProductFilters,
@@ -63,9 +62,13 @@ function fetchProductList(
       minPrice: filters.minPrice,
       maxPrice: filters.maxPrice,
       inStock: filters.inStock,
+      rating: filters.rating,
+      sort: filters.sort,
+      attrs: filters.attrs,
     });
   }
-  return productsApi.list(filters);
+  const sort = filters.sort === RELEVANCE_SORT ? undefined : filters.sort;
+  return productsApi.list({ ...filters, sort, view: "shop" });
 }
 
 export function useProduct(

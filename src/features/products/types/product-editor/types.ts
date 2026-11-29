@@ -77,6 +77,16 @@ export interface ProductEditorFormProps {
   onCancel: () => void;
   /** Opens the customer preview of the product as it is in the form (a button at the bottom left). */
   onPreview?: () => void;
+  /** A vendor editing an approved listing: the notice, the changed figures and the question. */
+  review?: {
+    notice: string | null;
+    fieldNotes: Partial<
+      Record<import("@/features/products").ProductListingFormField, string>
+    >;
+    confirm: import("../../hooks/product-editor/useListingReview.hook").ReviewConfirm;
+  };
+  /** The product has variants, whose lowest price is its price. */
+  priceFromVariants?: boolean;
   /** Set by the admin editor; without it the price fields are open. */
   pricingLock?: PricingLock;
   /** Admin only: the vendor this product is listed for (create mode). */

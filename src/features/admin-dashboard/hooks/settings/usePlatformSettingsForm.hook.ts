@@ -106,6 +106,7 @@ export function usePlatformSettingsForm() {
     setWalletRechargePresetsInr: setField("walletRechargePresetsInr"),
     setPromotionalPointsTtlDays: setField("promotionalPointsTtlDays"),
     setRefundSlaBusinessDays: setField("refundSlaBusinessDays"),
+    setCriticalStockUnits: setField("criticalStockUnits"),
     setScheduledReportsEnabled: setField("scheduledReportsEnabled"),
     setScheduledReportsTypes: setField("scheduledReportsTypes"),
     setScheduledReportsRecipients: setField("scheduledReportsRecipients"),

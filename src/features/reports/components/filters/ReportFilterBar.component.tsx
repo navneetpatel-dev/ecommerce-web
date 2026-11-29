@@ -1,6 +1,5 @@
 "use client";
 
-import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
 import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
 import { CollapsibleTableFilters } from "@/shared/components/filters";
 import { Button } from "@/shared/components/ui/button";
@@ -15,6 +14,7 @@ import { ReportExportStatus } from "../export/ReportExportStatus.component";
 import { ReportFilterTextField } from "./ReportFilterTextField.component";
 import { ReportTypeSelect } from "./ReportTypeSelect.component";
 import { ReportVendorSelect } from "./ReportVendorSelect.component";
+import { ReportDateFilters } from "./ReportDateFilters.component";
 import { ReportCategorySelect } from "./ReportCategorySelect.component";
 import { reportFilterBarStyles as styles } from "../../styles/filters/reportFilterBar.styles";
 
@@ -92,8 +92,9 @@ export function ReportFilterBar({
       ? LABELS.reportExportSelectReportFirst
       : "";
 
+  const selectedItem = catalog.find((item) => item.type === reportType);
   const { activeCount, summaryText } = reportFilterSummary({
-    selectedItem: catalog.find((item) => item.type === reportType),
+    selectedItem,
     labelForKey,
     from,
     to,
@@ -122,15 +123,12 @@ export function ReportFilterBar({
           disabledHint={filterHint}
         />
 
-        <DateRangeFields
+        <ReportDateFilters
+          currentOnly={selectedItem?.currentOnly}
           from={from}
           to={to}
           onFromChange={onFromChange}
           onToChange={onToChange}
-          fromId="report-from"
-          toId="report-to"
-          fromClassName={styles.dateField}
-          toClassName={styles.dateField}
           disabled={controlsDisabled}
           disabledHint={filterHint}
         />

@@ -78,6 +78,21 @@ export function useFilters() {
     [filters, queue, flushNow],
   );
 
+  /** Add or drop one value of one category filter. */
+  const toggleAttrValue = useCallback(
+    (attrKey: string, value: string) => {
+      const chosen = filters.attrs?.[attrKey] ?? [];
+      const next = chosen.includes(value)
+        ? chosen.filter((entry) => entry !== value)
+        : [...chosen, value];
+      const nextAttrs = { ...(filters.attrs ?? {}), [attrKey]: next };
+      if (!next.length) delete nextAttrs[attrKey];
+      queue("attrs", Object.keys(nextAttrs).length ? nextAttrs : undefined);
+      flushNow();
+    },
+    [filters, queue, flushNow],
+  );
+
   const clearFilters = useCallback(() => {
     // Supersede queued keystrokes so a pending flush cannot revive them.
     clear();
@@ -96,6 +111,7 @@ export function useFilters() {
     updateFilterDebounced,
     removeFilters,
     removeAttrValue,
+    toggleAttrValue,
     clearFilters,
   };
 }

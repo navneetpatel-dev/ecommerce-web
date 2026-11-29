@@ -1,16 +1,11 @@
 import { memo } from "react";
 import Link from "next/link";
-import { PATHS } from "@/shared/constants/paths/paths";
+import { categoryPathHref } from "@/shared/utils/navigation/categoryPathHref";
+import type { ProductSecondaryCategory } from "@/shared/api/types";
 import { PRODUCT_SPECIFICATIONS_STYLES } from "../../styles/specs/productSpecifications.styles";
 
-interface SecondaryCategory {
-  id: string;
-  name: string;
-  slug: string;
-}
-
 interface SecondaryCategoryChipProps {
-  category: SecondaryCategory;
+  category: ProductSecondaryCategory;
 }
 
 export const SecondaryCategoryChip = memo(function SecondaryCategoryChip({
@@ -18,7 +13,7 @@ export const SecondaryCategoryChip = memo(function SecondaryCategoryChip({
 }: SecondaryCategoryChipProps) {
   return (
     <Link
-      href={PATHS.category(category.slug)}
+      href={categoryPathHref(category.path)}
       className={PRODUCT_SPECIFICATIONS_STYLES.categoryChip}
     >
       {category.name}

@@ -43,6 +43,7 @@ export function PlatformSettingsPage() {
       onFreeShippingThresholdChange={settings.setFreeShippingThreshold}
       onReturnShippingFeeChange={settings.setReturnShippingFee}
       onRefundSlaBusinessDaysChange={settings.setRefundSlaBusinessDays}
+      onCriticalStockUnitsChange={settings.setCriticalStockUnits}
       onSupportEmailChange={settings.setSupportEmail}
       onSupportHoursChange={settings.setSupportHours}
       onTicketReopenWindowDaysChange={settings.setTicketReopenWindowDays}

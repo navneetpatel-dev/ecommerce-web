@@ -55,8 +55,10 @@ export function useAdminTaxPage() {
     [],
   );
   const handleDelete = useCallback(
-    (rule: TaxRuleRow) =>
-      taxApi.deleteRule(rule.id, { force: rule.isDefault }).then(refresh),
+    (rule: TaxRuleRow, reason: string) =>
+      taxApi
+        .deleteRule(rule.id, reason, { force: rule.isDefault })
+        .then(refresh),
     [refresh],
   );
 

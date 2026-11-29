@@ -4,7 +4,9 @@ import { LABELS } from "@/shared/constants/labels";
 import { taxApi } from "../../api/tax/tax.api";
 import { useTaxRuleForm } from "../../hooks/tax/useTaxRuleForm.hook";
 
-vi.mock("@/features/products", () => ({}));
+vi.mock("@/features/products", () => ({
+  ADMIN_NOTE_LIMITS: { MIN: 10, MAX: 500 },
+}));
 
 const rule = {
   id: "r",
@@ -29,6 +31,11 @@ describe("tax rule Save button", () => {
 
   it("a new rule can be saved as is; a half-filled price band blocks it with the reason", () => {
     const { result } = renderHook(() => useTaxRuleForm({ onSaved: vi.fn() }));
+    // Every change says why; the vendors it re-rates are told.
+    expect(result.current.saveBlockedReason).toBe(
+      LABELS.taxChangeReasonRequired,
+    );
+    act(() => result.current.changeReason("GST council notification"));
     expect(result.current.saveBlockedReason).toBeNull();
     act(() => result.current.patch({ priceBandThreshold: "500" }));
     expect(result.current.saveBlockedReason).toBe(
@@ -48,6 +55,7 @@ describe("tax rule Save button", () => {
     );
     expect(result.current.saveBlockedReason).toBe(LABELS.taxRuleNoChanges);
     act(() => result.current.patch({ gstChoice: "12" }));
+    act(() => result.current.changeReason("GST council notification"));
     expect(result.current.saveBlockedReason).toBeNull();
   });
 
@@ -74,6 +82,7 @@ describe("tax rule Save button", () => {
     await act(() => result.current.submit());
     expect(result.current.saveBlockedReason).toBeTruthy();
     act(() => result.current.patch({ hsnCode: "1234" }));
+    act(() => result.current.changeReason("GST council notification"));
     expect(result.current.saveBlockedReason).toBeNull();
   });
 });

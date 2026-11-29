@@ -28,7 +28,6 @@ export function ProductBuyBoxColumn({
   discountPercent,
   gstPercentage,
   taxInclusiveEstimate,
-  lowStockAt,
   displayStock,
   needsOptionSelection,
   variantUnavailable,
@@ -80,7 +79,6 @@ export function ProductBuyBoxColumn({
           needsOptionSelection={needsOptionSelection}
           variantUnavailable={variantUnavailable}
           displayStock={displayStock}
-          lowStockAt={lowStockAt}
         />
 
         {product.highlights?.length ? (
@@ -107,7 +105,6 @@ export function ProductBuyBoxColumn({
             {...variantSelection}
             showAddToCart={false}
             optionsOnly
-            lowStockAt={lowStockAt}
           />
         ) : null}
 

@@ -9,7 +9,7 @@ import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
-import { LOW_STOCK_THRESHOLD } from "../../../constants/card/card";
+import { isRunningLow } from "../../../utils/card/stockText";
 import { CardControls } from "./CardControls.component";
 import { CARD_MEDIA_STYLES } from "../../../styles/card/cardMedia.styles";
 
@@ -52,7 +52,7 @@ export function CardMedia({
     onToggleWishlist?.();
   }, [onToggleWishlist]);
 
-  const isLowStock = product.stock <= LOW_STOCK_THRESHOLD && product.stock > 0;
+  const isLowStock = isRunningLow(product.stock);
   const isOutOfStock = product.stock === 0;
 
   return (

@@ -6,6 +6,7 @@ import type {
   UseProductSpecificationsParams,
 } from "../../types/specs/specifications.types";
 import { pushUniqueRow } from "./pushSpecRow";
+import { shopperStockText } from "../card/stockText";
 
 function formatWeightGrams(grams?: number) {
   if (!grams || grams <= 0) return null;
@@ -102,12 +103,5 @@ export function addProductDetailRows(
     );
   }
 
-  pushUniqueRow(
-    list,
-    seenLabels,
-    LABELS.stock,
-    displayStock > 0
-      ? formatLabel(LABELS.stockAvailable, { count: displayStock })
-      : LABELS.outOfStock,
-  );
+  pushUniqueRow(list, seenLabels, LABELS.stock, shopperStockText(displayStock));
 }

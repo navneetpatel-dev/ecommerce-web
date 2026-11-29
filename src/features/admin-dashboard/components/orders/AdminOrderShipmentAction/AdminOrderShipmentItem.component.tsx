@@ -6,6 +6,7 @@ import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import type { OrderShipmentSummary } from "@/shared/utils/orders/orderShipmentSummary";
 import { adminOrderShipmentActionStyles as styles } from "../../../styles/orders/adminOrderShipmentAction.styles";
 import { AdminShipmentStatusControl } from "./AdminShipmentStatusControl.component";
+import { SellerPartActions } from "../SellerPartActions/SellerPartActions.component";
 
 interface AdminOrderShipmentItemProps {
   orderId: string;
@@ -62,6 +63,9 @@ export function AdminOrderShipmentItem({
             <StatusBadge status={shipment.refundStatus} />
           ) : null}
         </div>
+      ) : null}
+      {shipment.awaitsPlatform ? (
+        <SellerPartActions orderId={orderId} subOrderId={shipment.id} />
       ) : null}
       {shipment.shipmentId ? (
         <AdminShipmentStatusControl

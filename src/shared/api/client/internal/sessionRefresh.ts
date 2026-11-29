@@ -24,6 +24,9 @@ function clearPersistedSession() {
   getApiSessionAdapter().clearSession();
 }
 
+/** What the server said when it refused to renew the session, when that is worth showing. */
+let refusalReason: string | undefined;
+
 function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -44,7 +47,11 @@ async function performRefreshAttempt(): Promise<
       try {
         const body = await parseResponseBody(res);
         if (body && !("success" in body && body.success)) {
-          code = (body as ApiFailure).error?.code;
+          const { error } = body as ApiFailure;
+          code = error?.code;
+          if (code === ERROR_CODES.SELLER_ACCOUNT_SUSPENDED) {
+            refusalReason = error?.message;
+          }
         }
       } catch {
         /* non-JSON error body */
@@ -90,7 +97,8 @@ async function refreshSessionWithRetries(): Promise<void> {
     if (outcome === "ok") return;
     if (outcome === "auth_failure") {
       clearPersistedSession();
-      markForcedSignOut();
+      markForcedSignOut(refusalReason);
+      refusalReason = undefined;
       throw throwSessionExpired();
     }
     if (attempt < maxAttempts - 1) {

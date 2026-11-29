@@ -1,6 +1,5 @@
 "use client";
 
-import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { TableRow, TableCell } from "@/shared/components/ui/table";
 import {
   TABLE_ACTIONS_CELL_CLASS,
@@ -13,6 +12,7 @@ import {
   PlatformListedBadge,
   ProductAboveMrpNote,
   ProductRejectionNote,
+  ProductStatusSummary,
 } from "@/features/products";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 
@@ -26,6 +26,8 @@ export function ProductRow(props: ProductRowActionsProps) {
     onManageImages,
     onManageVariants,
     onPreview,
+    onPause,
+    onResume,
     isDeleting,
     isSubmitting,
   } = props;
@@ -50,7 +52,12 @@ export function ProductRow(props: ProductRowActionsProps) {
         {formatInr(product.basePrice)}
       </TableCell>
       <TableCell className={TABLE_DATA_CELL_CLASS}>
-        <StatusBadge status={product.status} />
+        <ProductStatusSummary
+          status={product.status}
+          offSaleReason={product.offSaleReason}
+          archiveReason={product.archiveReason}
+          viewer="vendor"
+        />
         <ProductRejectionNote
           status={product.status}
           note={product.rejectionNote}
@@ -69,6 +76,8 @@ export function ProductRow(props: ProductRowActionsProps) {
           onManageImages={onManageImages}
           onManageVariants={onManageVariants}
           onPreview={onPreview}
+          onPause={onPause}
+          onResume={onResume}
           isDeleting={isDeleting}
           isSubmitting={isSubmitting}
         />

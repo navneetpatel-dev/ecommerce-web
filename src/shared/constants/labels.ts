@@ -51,6 +51,15 @@ import { buyAgainLabels } from "./labels/buyAgain";
 import { giftWrapLabels } from "./labels/giftWrap";
 import { frequentlyBoughtTogetherLabels } from "./labels/frequentlyBoughtTogether";
 import { stockAlertsLabels } from "./labels/stockAlerts";
+import { inventoryLabels } from "./labels/inventory";
+import { variantEditorLabels } from "./labels/variantEditor";
+import { suspensionLabels } from "./labels/suspension";
+import { wishlistAlertsLabels } from "./labels/wishlistAlerts";
+import { listingStateLabels } from "./labels/listingState";
+import {
+  listingReviewLabels,
+  reviewChangesLabels,
+} from "./labels/listingReview";
 import { productQnaLabels } from "./labels/productQna";
 import { paymentMethodsLabels } from "./labels/paymentMethods";
 import { giftCardsLabels } from "./labels/giftCards";
@@ -123,6 +132,13 @@ export const LABELS = {
   ...giftWrapLabels,
   ...frequentlyBoughtTogetherLabels,
   ...stockAlertsLabels,
+  ...inventoryLabels,
+  ...variantEditorLabels,
+  ...suspensionLabels,
+  ...wishlistAlertsLabels,
+  ...listingStateLabels,
+  ...listingReviewLabels,
+  ...reviewChangesLabels,
   ...productQnaLabels,
   ...paymentMethodsLabels,
   ...giftCardsLabels,

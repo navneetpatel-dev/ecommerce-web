@@ -30,6 +30,9 @@ interface ProductDetailsSectionProps {
   priceGuide: PriceGuide;
   /** Set by the editor for platform admins; vendors are never locked. */
   pricingLock?: PricingLock;
+  /** Notes under the pricing fields a vendor has changed on an approved listing. */
+  fieldNotes?: Partial<Record<ProductListingFormField, string>>;
+  priceFromVariants?: boolean;
 }
 
 export function ProductDetailsSection({
@@ -40,6 +43,8 @@ export function ProductDetailsSection({
   patchValues,
   priceGuide,
   pricingLock,
+  fieldNotes = {},
+  priceFromVariants,
 }: ProductDetailsSectionProps) {
   const locked = pricingLock?.locked ?? false;
   const isPriceDisabled = disabled || locked;
@@ -88,7 +93,8 @@ export function ProductDetailsSection({
       <FormFieldFrame
         label={LABELS.selectCategory}
         required
-        hint={categoryLockHint}
+        hint={categoryLockHint ?? fieldNotes.categoryId}
+        hintTone={fieldNotes.categoryId ? "warning" : undefined}
         error={getError("categoryId")}
       >
         <ProductCategorySelect
@@ -120,6 +126,8 @@ export function ProductDetailsSection({
         patchValues={patchValues}
         priceGuide={priceGuide}
         pricingLock={pricingLock}
+        fieldNotes={fieldNotes}
+        priceFromVariants={priceFromVariants}
       />
       <FormFieldFrame
         counter={{

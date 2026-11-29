@@ -12,6 +12,9 @@ interface UseAdminConfirmActionParams {
   tone?: AdminActionTone;
   requireReason?: boolean;
   reasonHint?: string;
+  /** The API's length limits for the reason; without them any non-blank text will do. */
+  reasonLimits?: { min: number; max: number };
+  onOpen?: () => void;
   onConfirm: (reason?: string) => void | Promise<unknown>;
 }
 
@@ -20,6 +23,8 @@ export function useAdminConfirmAction({
   tone,
   requireReason = false,
   reasonHint = LABELS.enterRejectionReason,
+  reasonLimits,
+  onOpen,
   onConfirm,
 }: UseAdminConfirmActionParams) {
   const [open, setOpen] = useState(false);
@@ -39,6 +44,7 @@ export function useAdminConfirmAction({
   const openTriggerDialog = () => {
     setReason("");
     setActionError(null);
+    onOpen?.();
     setOpen(true);
   };
 
@@ -50,12 +56,16 @@ export function useAdminConfirmAction({
     setReason(e.target.value);
   };
 
+  const reasonTrimmed = reason.trim();
+  const reasonMissing =
+    requireReason && reasonTrimmed.length < (reasonLimits?.min ?? 1);
+
   const run = async () => {
-    if (requireReason && !reason.trim()) return;
+    if (reasonMissing) return;
     setLoading(true);
     setActionError(null);
     try {
-      await onConfirm(requireReason ? reason.trim() : undefined);
+      await onConfirm(requireReason ? reasonTrimmed : undefined);
       setOpen(false);
       setReason("");
     } catch (err) {
@@ -65,9 +75,7 @@ export function useAdminConfirmAction({
     }
   };
 
-  const reasonTrimmed = reason.trim();
-  const reasonMissing = requireReason && !reasonTrimmed;
-  const reasonFieldHint = reasonTrimmed ? undefined : reasonHint;
+  const reasonFieldHint = reasonMissing ? reasonHint : undefined;
   const primaryDisabledHint = reasonMissing ? reasonHint : undefined;
 
   return {

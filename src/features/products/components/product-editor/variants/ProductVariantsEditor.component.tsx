@@ -11,11 +11,14 @@ import type {
 import { useVariantDraftRows } from "../../../hooks/product-editor/useVariantDraftRows.hook";
 import { variantsEditorStyles } from "../../../styles/product-editor/variantsEditor.styles";
 import { VariantDraftList } from "./VariantDraftList.component";
+import { VariantCategoryContext } from "./variantCategory.context";
 
 interface ProductVariantsEditorProps {
   rows: VariantDraft[];
   errors: Record<string, VariantDraftErrors>;
   disabled: boolean;
+  /** The chosen category, whose filters are offered as options. */
+  categoryId?: string;
   onChange: (rows: VariantDraft[]) => void;
 }
 
@@ -24,6 +27,7 @@ export function ProductVariantsEditor({
   rows,
   errors,
   disabled,
+  categoryId = "",
   onChange,
 }: ProductVariantsEditorProps) {
   const { addRow, patchRow, removeRow } = useVariantDraftRows(rows, onChange);
@@ -34,13 +38,15 @@ export function ProductVariantsEditor({
       columns={1}
     >
       <div className={variantsEditorStyles.stack}>
-        <VariantDraftList
-          rows={rows}
-          errors={errors}
-          disabled={disabled}
-          onPatch={patchRow}
-          onRemove={removeRow}
-        />
+        <VariantCategoryContext.Provider value={categoryId}>
+          <VariantDraftList
+            rows={rows}
+            errors={errors}
+            disabled={disabled}
+            onPatch={patchRow}
+            onRemove={removeRow}
+          />
+        </VariantCategoryContext.Provider>
         <div className={variantsEditorStyles.actions}>
           <Button
             type="button"

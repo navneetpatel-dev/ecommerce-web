@@ -7,6 +7,7 @@ import {
   getFormLevelApiError,
 } from "@/shared/utils/api-errors/applyApiFormErrors";
 import type { ProductDetail } from "@/shared/api/types";
+import { notifySuccess } from "@/shared/stores/notifications/toast.store";
 import { productsApi } from "../../api/listing/products.api";
 import type {
   ProductListingFormField,
@@ -29,6 +30,8 @@ interface ProductSaveParams extends ProductEditorStateOptions {
   /** Whether a price change on this product needs a written reason. */
   reasonRequired: boolean;
   takeReason: () => string | null;
+  /** Whether a pricing change sends this listing back for approval, and the question to ask first. */
+  review: { applies: boolean; ask: (proceed: () => unknown) => void };
   clearMessages: () => void;
   resetFormState: () => void;
   setVariantErrors: (errors: Record<string, VariantDraftErrors>) => void;
@@ -51,6 +54,7 @@ export function useProductSave({
   product,
   reasonRequired,
   takeReason,
+  review,
   clearMessages,
   resetFormState,
   setVariantErrors,
@@ -85,6 +89,30 @@ export function useProductSave({
     const reason = editing ? reasonFor(body) : undefined;
     if (reason === null) return;
 
+    const goesToReview =
+      editing &&
+      product !== null &&
+      review.applies &&
+      pricingFieldsChanged(product, body);
+    const send = () => save(body, { editing, variants, reason, goesToReview });
+    if (goesToReview) review.ask(send);
+    else await send();
+  };
+
+  const save = async (
+    body: ProductWriteBody,
+    {
+      editing,
+      variants,
+      reason,
+      goesToReview,
+    }: {
+      editing: boolean;
+      variants: NonNullable<ReturnType<typeof variantsToCreate>>;
+      reason: string | undefined;
+      goesToReview: boolean;
+    },
+  ) => {
     setSubmitting(true);
     try {
       if (editing && editId) {
@@ -99,6 +127,7 @@ export function useProductSave({
           variants,
         });
       }
+      if (goesToReview) notifySuccess(LABELS.listingSentForReview);
       close();
       resetFormState();
       onSaved();

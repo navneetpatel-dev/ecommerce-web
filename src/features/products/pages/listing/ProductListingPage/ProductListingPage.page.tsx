@@ -47,8 +47,10 @@ export function ProductListingPage() {
     sortOpen,
     toggleCompareMode,
     toggleCompareProduct,
+    toggleFacetValue,
     updateFilter,
     updateFilterDebounced,
+    facets,
   } = listing;
   const { data: categories } = useCategories();
   const categoryName = categories?.find(
@@ -84,7 +86,6 @@ export function ProductListingPage() {
         onOpenFilters={openFilters}
         onOpenSort={openSort}
         onToggleCompareMode={toggleCompareMode}
-        sortDisabled={isSearchActive}
       />
 
       <div className={productListingPageStyles.mainLayout}>
@@ -96,7 +97,9 @@ export function ProductListingPage() {
           inStock={Boolean(filters.inStock)}
           onUpdateFilter={updateFilterDebounced}
           onClear={clearFilters}
-          hideRatingFilter={isSearchActive}
+          facets={facets}
+          facetSelections={filters.attrs}
+          onToggleFacet={toggleFacetValue}
         />
 
         <div className={productListingPageStyles.resultsWrapper}>
@@ -106,7 +109,7 @@ export function ProductListingPage() {
             chips={chips}
             isFetching={isFetching}
             onSortChange={handleSortChange}
-            sortDisabled={isSearchActive}
+            searching={isSearchActive}
             compareMode={compareMode}
             onToggleCompare={toggleCompareMode}
             isLoading={!data && isFetching && !isError}
@@ -143,13 +146,16 @@ export function ProductListingPage() {
         inStock={Boolean(filters.inStock)}
         onUpdateFilter={updateFilterDebounced}
         onClear={handleClearFiltersInSheet}
-        hideRatingFilter={isSearchActive}
+        facets={facets}
+        facetSelections={filters.attrs}
+        onToggleFacet={toggleFacetValue}
       />
 
       <SortBottomSheet
         open={sortOpen}
         onClose={closeSort}
         sort={filters.sort}
+        searching={isSearchActive}
         onSelectSort={selectSort}
       />
 

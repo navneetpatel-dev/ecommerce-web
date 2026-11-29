@@ -11,6 +11,7 @@ import { productsApi } from "@/features/products";
 import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
+import { useListingPauseRequests } from "./useListingPauseRequests.hook";
 
 export function useVendorProductsTable() {
   const queryClient = useQueryClient();
@@ -86,6 +87,8 @@ export function useVendorProductsTable() {
     },
   });
 
+  const pausing = useListingPauseRequests();
+
   const handleFilterChange = (key: string) => (value: string) => {
     setUserFilters((prev) => ({ ...prev, [key]: value }));
     setPage(1);
@@ -136,6 +139,7 @@ export function useVendorProductsTable() {
       submitProduct.mutate(id);
     },
     isSubmitting: submitProduct.isPending,
+    ...pausing,
     actionMessage,
   };
 }

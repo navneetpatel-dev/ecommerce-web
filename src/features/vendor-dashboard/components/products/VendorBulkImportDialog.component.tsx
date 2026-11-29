@@ -8,6 +8,7 @@ import { LABELS } from "@/shared/constants/labels";
 import { vendorBulkImportDialogStyles } from "../../styles/products/vendorDialogs.styles";
 import { useVendorBulkImportDialog } from "../../hooks/products/useVendorBulkImportDialog.hook";
 import { VendorBulkImportResultsTable } from "./VendorBulkImportResultsTable.component";
+import { VendorBulkImportHelp } from "./VendorBulkImportHelp.component";
 
 interface VendorBulkImportDialogProps {
   onImported?: () => void;
@@ -82,14 +83,7 @@ export function VendorBulkImportDialog({
               disabled={importing}
               hint="CSV format • Max 2 MB • Up to 500 rows"
             />
-            {error ? (
-              <p
-                role="alert"
-                className={vendorBulkImportDialogStyles.errorMessage}
-              >
-                {error}
-              </p>
-            ) : null}
+            <VendorBulkImportHelp />
           </div>
         ) : (
           <VendorBulkImportResultsTable
