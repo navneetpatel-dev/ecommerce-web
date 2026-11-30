@@ -1,4 +1,9 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useQuery,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { checkoutApi } from "./checkout.api";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import { PINCODE_PATTERN } from "@/shared/constants/geo/pincode";
@@ -102,6 +107,7 @@ export function useCheckoutQuote(input: CheckoutQuoteInput) {
       checkoutApi.getCheckoutQuote(
         input as Parameters<typeof checkoutApi.getCheckoutQuote>[0],
       ),
+    placeholderData: keepPreviousData,
     enabled:
       !!input.addressId && Object.keys(input.shippingMethodByVendor).length > 0,
   });

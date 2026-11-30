@@ -24,6 +24,12 @@ export interface NumberInputProps extends Omit<
   step?: number;
   /** Soft up/down steppers (default true). */
   showSteppers?: boolean;
+  /**
+   * When true, typing or blurring values outside [min, max] is not clamped so
+   * the parent form can display inline validation errors instead of silently
+   * rewriting the user's input. Steppers still respect [min, max].
+   */
+  allowOutOfRange?: boolean;
   error?: boolean;
 }
 
@@ -43,6 +49,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
       max,
       step = 1,
       showSteppers = true,
+      allowOutOfRange = false,
       error,
       disabled,
       id,
@@ -90,13 +97,13 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
         return;
       }
 
-      if (max != null && parsed > max) {
+      if (!allowOutOfRange && max != null && parsed > max) {
         setDraft(null);
         onChange(max);
         return;
       }
 
-      if (min != null && parsed < min) {
+      if (!allowOutOfRange && min != null && parsed < min) {
         const minDigits = String(Math.floor(min)).length;
         const couldReachMin =
           /^\d+$/.test(raw) &&
@@ -140,7 +147,11 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
     const commitDraft = (raw: string) => {
       setDraft(null);
       const parsed = parseValue(raw);
-      onChange(parsed === undefined ? undefined : clamp(parsed, min, max));
+      if (parsed === undefined) {
+        onChange(undefined);
+        return;
+      }
+      onChange(allowOutOfRange ? parsed : clamp(parsed, min, max));
     };
 
     return (

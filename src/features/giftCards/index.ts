@@ -11,6 +11,16 @@ export {
   useCancelGiftCard,
 } from "./api/gift-cards/giftCards.queries";
 export { useGiftCardPurchase } from "./hooks/purchase/useGiftCardPurchase.hook";
+export {
+  GIFT_CARD_MIN_AMOUNT_INR,
+  GIFT_CARD_MAX_AMOUNT_INR,
+} from "./constants/gift-cards/giftCards.constants";
+export {
+  validateGiftCardPurchaseForm,
+  GIFT_CARD_RECIPIENT_NAME_MAX,
+  GIFT_CARD_MESSAGE_MAX,
+  type GiftCardPurchaseField,
+} from "./utils/purchase/giftCardPurchaseValidation";
 export type {
   GiftCardView,
   GiftCardLiability,

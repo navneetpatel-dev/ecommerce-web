@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { ApiError } from "@/shared/types/apiError.types";
+import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
 import { useCheckoutQuote } from "../../api/checkout/checkout.queries";
 import { useCheckoutStore } from "../../store/checkout.store";
 import { toApiPaymentMethod } from "../../utils/checkout/placeOrderPayload.utils";
@@ -25,11 +26,12 @@ export function useCheckoutQuoteState({
 }: UseCheckoutQuoteStateInput) {
   // Sent so cashback offers limited to a payment method show once one is picked.
   const paymentMethod = useCheckoutStore((s) => s.paymentMethod);
+  const debouncedWalletAmount = useDebouncedValue(walletAmountToUse, 300);
   const quoteInput = {
     addressId,
     shippingMethodByVendor,
     couponCodes,
-    walletAmountToUse,
+    walletAmountToUse: debouncedWalletAmount,
     giftWrap,
     paymentMethod: paymentMethod
       ? toApiPaymentMethod(paymentMethod)

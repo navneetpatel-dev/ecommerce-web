@@ -30,7 +30,9 @@ let transport: CrashReportingTransport = defaultTransport;
 let initialized = false;
 
 function defaultTransport(report: ErrorReport): void {
-  console.error("[error-report]", report);
+  // Log via warn so Next.js dev overlay does not intercept structured error
+  // reports as a separate full-screen "Console Error" modal.
+  console.warn("[error-report]", report);
 }
 
 /** Redacts anything that looks like a stored token before reporting. */
@@ -51,11 +53,27 @@ function safeRead(key: string): string | null {
   }
 }
 
+function formatUnknownError(error: unknown): string {
+  if (typeof error === "string") return error;
+  if (error && typeof error === "object") {
+    const maybeMessage = (error as { message?: unknown }).message;
+    if (typeof maybeMessage === "string" && maybeMessage.trim()) {
+      return maybeMessage;
+    }
+    try {
+      return JSON.stringify(error);
+    } catch {
+      return String(error);
+    }
+  }
+  return String(error);
+}
+
 function toReport(error: unknown, context: ErrorReportContext): ErrorReport {
   const raw =
     error instanceof Error
-      ? { message: error.message, stack: error.stack }
-      : { message: String(error), stack: undefined };
+      ? { message: error.message || error.name, stack: error.stack }
+      : { message: formatUnknownError(error), stack: undefined };
   return {
     message: redact(raw.message),
     stack: raw.stack ? redact(raw.stack) : undefined,
@@ -82,15 +100,24 @@ export function reportError(
   }
 }
 
+function isIgnorableWindowError(event: ErrorEvent): boolean {
+  const msg = event.message?.trim() ?? "";
+  if (!event.error && !msg) return true;
+  if (/^ResizeObserver loop/i.test(msg)) return true;
+  return false;
+}
+
 /** Installs global listeners for uncaught errors and rejections. Idempotent. */
 export function initErrorReporting(): void {
   if (initialized || typeof window === "undefined") return;
   initialized = true;
 
   window.addEventListener("error", (event) => {
+    if (isIgnorableWindowError(event)) return;
     reportError(event.error ?? event.message, { boundary: "window" });
   });
   window.addEventListener("unhandledrejection", (event) => {
+    if (event.reason == null) return;
     reportError(event.reason, { boundary: "unhandledrejection" });
   });
 }

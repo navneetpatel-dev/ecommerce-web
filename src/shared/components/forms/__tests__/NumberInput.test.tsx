@@ -45,4 +45,27 @@ describe("NumberInput spinbutton semantics", () => {
 
     expect(screen.getByRole("spinbutton")).not.toHaveAttribute("aria-valuenow");
   });
+
+  it("allows out-of-range values on input and blur when allowOutOfRange is true", () => {
+    const onChange = vi.fn();
+    renderInput({
+      value: 500,
+      min: 100,
+      max: 10000,
+      allowOutOfRange: true,
+      onChange,
+    });
+
+    const field = screen.getByRole("spinbutton");
+    fireEvent.focus(field);
+    fireEvent.change(field, { target: { value: "50" } });
+    expect(onChange).toHaveBeenLastCalledWith(50);
+
+    fireEvent.blur(field);
+    expect(onChange).toHaveBeenLastCalledWith(50);
+
+    fireEvent.focus(field);
+    fireEvent.change(field, { target: { value: "15000" } });
+    expect(onChange).toHaveBeenLastCalledWith(15000);
+  });
 });

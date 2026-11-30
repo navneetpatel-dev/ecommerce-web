@@ -21,15 +21,33 @@ import {
   GIFT_CARD_MIN_AMOUNT_INR,
   GIFT_CARD_MAX_AMOUNT_INR,
 } from "../../constants/gift-cards/giftCards.constants";
+import {
+  GIFT_CARD_MESSAGE_MAX,
+  GIFT_CARD_RECIPIENT_NAME_MAX,
+  validateGiftCardPurchaseForm,
+  type GiftCardPurchaseField,
+} from "../../utils/purchase/giftCardPurchaseValidation";
 import { giftCardPurchaseFormStyles as styles } from "../../styles/purchase/giftCardPurchaseForm.styles";
 
 export function GiftCardPurchaseForm() {
-  const { purchase, isBusy, error, successAmount, successEmail, reset } =
-    useGiftCardPurchase();
+  const {
+    purchase,
+    isBusy,
+    error,
+    fieldErrors: beFieldErrors,
+    clearFieldError,
+    successAmount,
+    successEmail,
+    reset,
+  } = useGiftCardPurchase();
   const [amount, setAmount] = useState<number | undefined>(500);
   const [recipientEmail, setRecipientEmail] = useState("");
   const [recipientName, setRecipientName] = useState("");
   const [message, setMessage] = useState("");
+  const [touched, setTouched] = useState<
+    Partial<Record<GiftCardPurchaseField, boolean>>
+  >({});
+  const [submitted, setSubmitted] = useState(false);
 
   if (successAmount != null && successEmail) {
     return (
@@ -54,33 +72,49 @@ export function GiftCardPurchaseForm() {
     );
   }
 
-  const canSubmit =
-    amount != null &&
-    amount >= GIFT_CARD_MIN_AMOUNT_INR &&
-    amount <= GIFT_CARD_MAX_AMOUNT_INR &&
-    /.+@.+\..+/.test(recipientEmail) &&
-    !isBusy;
+  const feErrors = validateGiftCardPurchaseForm({
+    amount,
+    recipientEmail,
+    recipientName,
+    message,
+  });
+
+  const getFieldError = (field: GiftCardPurchaseField): string | undefined =>
+    (touched[field] || submitted ? feErrors[field] : undefined) ??
+    beFieldErrors[field];
+
+  const markTouched = (field: GiftCardPurchaseField) => {
+    setTouched((prev) => (prev[field] ? prev : { ...prev, [field]: true }));
+    clearFieldError(field);
+  };
+
+  const canSubmit = Object.keys(feErrors).length === 0 && !isBusy;
 
   const showIncompleteHint = !isBusy && !canSubmit;
 
   const handleAmountChange = (value: number | undefined) => {
     setAmount(value);
+    markTouched("amount");
   };
 
   const handleRecipientEmailChange = (event: ChangeEvent<HTMLInputElement>) => {
     setRecipientEmail(event.target.value);
+    markTouched("recipientEmail");
   };
 
   const handleRecipientNameChange = (event: ChangeEvent<HTMLInputElement>) => {
     setRecipientName(event.target.value);
+    markTouched("recipientName");
   };
 
   const handleMessageChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     setMessage(event.target.value);
+    markTouched("message");
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setSubmitted(true);
     if (!canSubmit || amount == null) return;
     void purchase({
       amount,
@@ -90,13 +124,19 @@ export function GiftCardPurchaseForm() {
     });
   };
 
+  const amountError = getFieldError("amount");
+  const emailError = getFieldError("recipientEmail");
+  const nameError = getFieldError("recipientName");
+  const messageError = getFieldError("message");
+
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} noValidate>
       <FormStack>
         <FormFieldFrame
           label={giftCardsLabels.giftCardAmount}
           htmlFor="gift-card-amount"
           required
+          error={amountError}
           hint={formatLabel(giftCardsLabels.giftCardAmountHint, {
             min: formatInr(GIFT_CARD_MIN_AMOUNT_INR),
             max: formatInr(GIFT_CARD_MAX_AMOUNT_INR),
@@ -109,7 +149,9 @@ export function GiftCardPurchaseForm() {
             min={GIFT_CARD_MIN_AMOUNT_INR}
             max={GIFT_CARD_MAX_AMOUNT_INR}
             step={50}
+            allowOutOfRange
             prefix={CURRENCY_SYMBOL}
+            error={Boolean(amountError)}
             disabled={isBusy}
           />
         </FormFieldFrame>
@@ -118,6 +160,7 @@ export function GiftCardPurchaseForm() {
           label={giftCardsLabels.giftCardRecipientEmail}
           htmlFor="gift-card-recipient-email"
           required
+          error={emailError}
         >
           <Input
             id="gift-card-recipient-email"
@@ -125,6 +168,7 @@ export function GiftCardPurchaseForm() {
             autoComplete="off"
             value={recipientEmail}
             onChange={handleRecipientEmailChange}
+            error={Boolean(emailError)}
             disabled={isBusy}
             required
           />
@@ -133,25 +177,30 @@ export function GiftCardPurchaseForm() {
         <FormFieldFrame
           label={giftCardsLabels.giftCardRecipientName}
           htmlFor="gift-card-recipient-name"
+          error={nameError}
         >
           <Input
             id="gift-card-recipient-name"
             value={recipientName}
             onChange={handleRecipientNameChange}
+            error={Boolean(nameError)}
             disabled={isBusy}
+            maxLength={GIFT_CARD_RECIPIENT_NAME_MAX}
           />
         </FormFieldFrame>
 
         <FormFieldFrame
           label={giftCardsLabels.giftCardMessage}
           htmlFor="gift-card-message"
+          error={messageError}
         >
           <Textarea
             id="gift-card-message"
             value={message}
             onChange={handleMessageChange}
             disabled={isBusy}
-            maxLength={500}
+            maxLength={GIFT_CARD_MESSAGE_MAX}
+            aria-invalid={messageError ? true : undefined}
           />
         </FormFieldFrame>
 

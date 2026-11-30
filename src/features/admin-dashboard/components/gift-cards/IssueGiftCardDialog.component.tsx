@@ -17,53 +17,128 @@ import {
 } from "@/shared/components/ui/dialog";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { LABELS } from "@/shared/constants/labels";
-import { CURRENCY_SYMBOL } from "@/shared/utils/formatting/orderFormat";
-import { useGiftCardPurchase } from "@/features/giftCards";
+import { giftCardsLabels } from "@/shared/constants/labels/giftCards";
+import { formatLabel } from "@/shared/utils/formatting/formatLabel";
+import {
+  CURRENCY_SYMBOL,
+  formatInr,
+} from "@/shared/utils/formatting/orderFormat";
+import {
+  GIFT_CARD_MAX_AMOUNT_INR,
+  GIFT_CARD_MESSAGE_MAX,
+  GIFT_CARD_MIN_AMOUNT_INR,
+  GIFT_CARD_RECIPIENT_NAME_MAX,
+  useGiftCardPurchase,
+  validateGiftCardPurchaseForm,
+  type GiftCardPurchaseField,
+} from "@/features/giftCards";
 
 interface IssueGiftCardDialogProps {
   onSuccess?: () => void;
 }
 
+const DEFAULT_AMOUNT = 500;
+
 export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
   const [open, setOpen] = useState(false);
-  const { purchase, isBusy, error, reset } = useGiftCardPurchase();
-  const [amount, setAmount] = useState<number | undefined>(500);
+  const {
+    purchase,
+    isBusy,
+    error,
+    fieldErrors: beFieldErrors,
+    clearFieldError,
+    reset,
+  } = useGiftCardPurchase();
+  const [amount, setAmount] = useState<number | undefined>(DEFAULT_AMOUNT);
   const [recipientEmail, setRecipientEmail] = useState("");
   const [recipientName, setRecipientName] = useState("");
   const [message, setMessage] = useState("");
+  const [touched, setTouched] = useState<
+    Partial<Record<GiftCardPurchaseField, boolean>>
+  >({});
+  const [submitted, setSubmitted] = useState(false);
 
-  const handleAmountChange = (val: number | undefined) => setAmount(val);
-  const handleEmailChange = (e: ChangeEvent<HTMLInputElement>) =>
+  const feErrors = validateGiftCardPurchaseForm({
+    amount,
+    recipientEmail,
+    recipientName,
+    message,
+  });
+
+  const getFieldError = (field: GiftCardPurchaseField): string | undefined =>
+    (touched[field] || submitted ? feErrors[field] : undefined) ??
+    beFieldErrors[field];
+
+  const markTouched = (field: GiftCardPurchaseField) => {
+    setTouched((prev) => (prev[field] ? prev : { ...prev, [field]: true }));
+    clearFieldError(field);
+  };
+
+  const handleAmountChange = (val: number | undefined) => {
+    setAmount(val);
+    markTouched("amount");
+  };
+  const handleEmailChange = (e: ChangeEvent<HTMLInputElement>) => {
     setRecipientEmail(e.target.value);
-  const handleNameChange = (e: ChangeEvent<HTMLInputElement>) =>
+    markTouched("recipientEmail");
+  };
+  const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
     setRecipientName(e.target.value);
-  const handleMessageChange = (e: ChangeEvent<HTMLTextAreaElement>) =>
+    markTouched("recipientName");
+  };
+  const handleMessageChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setMessage(e.target.value);
+    markTouched("message");
+  };
 
-  const canSubmit = Boolean(amount && amount >= 50 && recipientEmail.trim());
+  const resetForm = () => {
+    setAmount(DEFAULT_AMOUNT);
+    setRecipientEmail("");
+    setRecipientName("");
+    setMessage("");
+    setTouched({});
+    setSubmitted(false);
+    reset();
+  };
+
+  const canSubmit = Object.keys(feErrors).length === 0 && !isBusy;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!amount || !recipientEmail) return;
+    setSubmitted(true);
+    if (Object.keys(feErrors).length > 0 || amount == null) return;
 
-    await purchase({
+    const opened = await purchase({
       amount,
       recipientEmail: recipientEmail.trim(),
       recipientName: recipientName.trim() || undefined,
       message: message.trim() || undefined,
     });
+    if (!opened) return;
+
     setOpen(false);
-    reset();
+    resetForm();
     onSuccess?.();
   };
 
-  const handleCancel = () => {
-    setOpen(false);
-    reset();
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (!nextOpen) {
+      resetForm();
+    }
   };
 
+  const handleCancel = () => {
+    handleOpenChange(false);
+  };
+
+  const amountError = getFieldError("amount");
+  const emailError = getFieldError("recipientEmail");
+  const nameError = getFieldError("recipientName");
+  const messageError = getFieldError("message");
+
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button size="sm" className="gap-1.5">
           <Plus className="size-4" aria-hidden />
@@ -71,7 +146,7 @@ export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-xl">
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Gift className="size-5 text-brand" aria-hidden />
@@ -86,14 +161,23 @@ export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
             <FormFieldFrame
               label={LABELS.giftCardAmount}
               htmlFor="gift-card-issue-amount"
+              required
+              error={amountError}
+              hint={formatLabel(giftCardsLabels.giftCardAmountHint, {
+                min: formatInr(GIFT_CARD_MIN_AMOUNT_INR),
+                max: formatInr(GIFT_CARD_MAX_AMOUNT_INR),
+              })}
             >
               <NumberInput
                 id="gift-card-issue-amount"
                 value={amount}
-                min={50}
-                max={50000}
+                min={GIFT_CARD_MIN_AMOUNT_INR}
+                max={GIFT_CARD_MAX_AMOUNT_INR}
                 step={50}
+                allowOutOfRange
                 prefix={CURRENCY_SYMBOL}
+                error={Boolean(amountError)}
+                disabled={isBusy}
                 onChange={handleAmountChange}
               />
             </FormFieldFrame>
@@ -101,6 +185,8 @@ export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
             <FormFieldFrame
               label={LABELS.giftCardRecipientEmail}
               htmlFor="gift-card-issue-email"
+              required
+              error={emailError}
             >
               <Input
                 id="gift-card-issue-email"
@@ -108,6 +194,8 @@ export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
                 required
                 value={recipientEmail}
                 onChange={handleEmailChange}
+                error={Boolean(emailError)}
+                disabled={isBusy}
                 placeholder="recipient@example.com"
               />
             </FormFieldFrame>
@@ -115,23 +203,31 @@ export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
             <FormFieldFrame
               label={LABELS.giftCardRecipientName}
               htmlFor="gift-card-issue-name"
+              error={nameError}
             >
               <Input
                 id="gift-card-issue-name"
                 value={recipientName}
                 onChange={handleNameChange}
+                error={Boolean(nameError)}
+                disabled={isBusy}
+                maxLength={GIFT_CARD_RECIPIENT_NAME_MAX}
               />
             </FormFieldFrame>
 
             <FormFieldFrame
               label={LABELS.giftCardMessage}
               htmlFor="gift-card-issue-message"
+              error={messageError}
             >
               <Textarea
                 id="gift-card-issue-message"
                 rows={3}
                 value={message}
                 onChange={handleMessageChange}
+                disabled={isBusy}
+                maxLength={GIFT_CARD_MESSAGE_MAX}
+                aria-invalid={messageError ? true : undefined}
               />
             </FormFieldFrame>
 
@@ -158,7 +254,7 @@ export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
               type="submit"
               size="sm"
               loading={isBusy}
-              disabled={!canSubmit || isBusy}
+              disabled={!canSubmit}
             >
               {LABELS.issueGiftCard}
             </Button>
