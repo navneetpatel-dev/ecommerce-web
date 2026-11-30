@@ -1,50 +1,38 @@
 "use client";
-
-import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { cn } from "@/shared/utils/dom/cn";
+import { useRecordDetailCopy } from "@/shared/hooks/dialogs/useRecordDetailCopy.hook";
+import { recordCopyStyles as styles } from "@/shared/styles/dialogs/recordCopy.styles";
 
 interface RecordDetailCopyButtonProps {
   value: string;
   className?: string;
   label?: string;
 }
-
 export function RecordDetailCopyButton({
   value,
   className,
   label = "Copy to clipboard",
 }: RecordDetailCopyButtonProps) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!value) return;
-    try {
-      void navigator.clipboard.writeText(value);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback or ignore
-    }
-  };
-
+  const view = useRecordDetailCopy(value);
   return (
     <button
       type="button"
-      onClick={handleCopy}
+      onClick={view.handleCopy}
       aria-label={label}
-      title={copied ? "Copied!" : label}
-      className={cn(
-        "inline-flex items-center justify-center size-5 rounded hover:bg-surface-raised text-ink-muted hover:text-ink transition-colors shrink-0",
-        copied && "text-emerald-600 dark:text-emerald-400",
-        className,
-      )}
+      title={
+        view.failed
+          ? "Copy failed. Please try again."
+          : view.copied
+            ? "Copied!"
+            : label
+      }
+      className={cn(styles.button, view.copied && styles.copied, className)}
     >
-      {copied ? (
-        <Check className="size-3" strokeWidth={2.5} />
+      {view.copied ? (
+        <Check className={styles.icon} strokeWidth={2.5} />
       ) : (
-        <Copy className="size-3" strokeWidth={2} />
+        <Copy className={styles.icon} strokeWidth={2} />
       )}
     </button>
   );

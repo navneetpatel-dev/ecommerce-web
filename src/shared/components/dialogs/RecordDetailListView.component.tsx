@@ -6,7 +6,8 @@ import { RecordDetailImage } from "@/shared/components/dialogs/RecordDetailImage
 import { UUID_REGEX } from "@/shared/utils/formatting/recordDetailConstants";
 import { fieldLabel } from "@/shared/utils/formatting/recordDetails";
 import { extractImageUrls } from "@/shared/utils/media/imageField";
-import { RecordDetailIdList } from "./RecordDetailIdList.component";
+import { RecordDetailRelation } from "./RecordDetailRelations.component";
+import { getRecordRelations } from "@/shared/utils/formatting/recordRelations";
 import { RecordDetailObjectView } from "./RecordDetailObjectView.component";
 import { RecordDetailPermissionList } from "./RecordDetailPermissionList.component";
 import {
@@ -61,7 +62,22 @@ export function RecordDetailListView({
           fieldKey.endsWith("Id")
         : false) || strItems.every((s) => UUID_REGEX.test(s.trim()));
     if (isIdArray) {
-      return <RecordDetailIdList title={title} items={strItems} />;
+      const relation = getRecordRelations({
+        [fieldKey ?? "recordIds"]: strItems,
+      })[0];
+      return (
+        <RecordDetailRelation
+          relation={
+            relation ?? {
+              key: fieldKey ?? "records",
+              label: title ?? "Related records",
+              kind: "record",
+              ids: strItems,
+              embedded: [],
+            }
+          }
+        />
+      );
     }
 
     const visibleTags = showAllTags ? items : items.slice(0, 18);
@@ -105,7 +121,10 @@ export function RecordDetailListView({
     (it) =>
       it &&
       typeof it === "object" &&
-      typeof (it as Record<string, unknown>).url === "string",
+      typeof (it as Record<string, unknown>).url === "string" &&
+      Object.keys(it).every((key) =>
+        ["url", "id", "isPrimary", "displayOrder", "alt"].includes(key),
+      ),
   );
   if (allImageObjects) {
     const urls = items.map(

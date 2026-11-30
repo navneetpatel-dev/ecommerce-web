@@ -1,5 +1,6 @@
 "use client";
 
+import { RecordDetailMenu } from "@/shared/components/dialogs/RecordDetailRowAction.component";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -33,6 +34,7 @@ export function VendorReviewCard({
 
   return (
     <article className={styles.card}>
+      <RecordDetailMenu record={review} />
       <div className={styles.reviewHeader}>
         <div>
           <p className={styles.cardTitle}>

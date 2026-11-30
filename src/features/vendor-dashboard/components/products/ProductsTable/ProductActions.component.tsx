@@ -1,5 +1,8 @@
 "use client";
 
+import { RecordDetailRowAction } from "@/shared/components/dialogs/RecordDetailRowAction.component";
+import { fetchProductDetailRecord } from "@/shared/api/recordRelations.api";
+
 import { attentionStyles } from "@/shared/styles/attention.styles";
 import { TableRowActions } from "@/shared/components/DataTable/TableRowActions.component";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
@@ -40,6 +43,10 @@ export function ProductActions(props: ProductRowActionsProps) {
 
   return (
     <TableRowActions>
+      <RecordDetailRowAction
+        record={product}
+        fetchRecord={fetchProductDetailRecord}
+      />
       {onPreview ? (
         <RowActionButton
           kind="view"

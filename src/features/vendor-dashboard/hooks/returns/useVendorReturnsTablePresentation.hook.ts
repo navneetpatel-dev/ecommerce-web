@@ -7,6 +7,7 @@ import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { usePermissions } from "@/shared/hooks/auth/usePermissions.hook";
 
 export interface VendorReturnRowViewModel {
+  record?: object;
   id: string;
   returnReference: string;
   orderReference: string | null;
@@ -55,6 +56,7 @@ export function useVendorReturnsTablePresentation(returns: ReturnRequest[]) {
         const reasonDetail = row.reason?.trim();
         return {
           id: row.id,
+          record: row,
           returnReference:
             row.returnReference ?? `#RET-${row.id.slice(0, 8).toUpperCase()}`,
           orderReference: row.orderReference ?? null,

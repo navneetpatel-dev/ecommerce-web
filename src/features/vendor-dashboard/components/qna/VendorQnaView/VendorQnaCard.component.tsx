@@ -1,5 +1,6 @@
 "use client";
 
+import { RecordDetailMenu } from "@/shared/components/dialogs/RecordDetailRowAction.component";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
 import { formatDate } from "@/shared/utils/formatting/formatDate";
@@ -17,6 +18,7 @@ export function VendorQnaCard({ question, onOpenAnswer }: VendorQnaCardProps) {
 
   return (
     <article className={styles.card}>
+      <RecordDetailMenu record={question} />
       {question.productName ? (
         <p className={styles.cardSubtitle}>{question.productName}</p>
       ) : null}

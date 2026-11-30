@@ -6,6 +6,7 @@ import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 
 export interface PayoutRowViewModel {
+  record?: object;
   id: string;
   status: string;
   periodLabel: string;
@@ -52,6 +53,7 @@ export function usePayoutsTablePresentation(payouts?: {
     () =>
       items.map((payout) => ({
         id: payout.id,
+        record: payout,
         status: payout.status,
         periodLabel: formatPayoutPeriod(payout),
         amountLabel: formatInr(payout.amount),

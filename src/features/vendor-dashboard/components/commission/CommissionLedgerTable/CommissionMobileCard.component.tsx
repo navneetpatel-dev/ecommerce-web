@@ -1,3 +1,4 @@
+import { RecordDetailMenu } from "@/shared/components/dialogs/RecordDetailRowAction.component";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { commissionLedgerTableStyles } from "../../../styles/commission/commissionLedgerTable.styles";
 import type { CommissionRowViewModel } from "../../../hooks/commission/useCommissionLedgerPresentation.hook";
@@ -14,6 +15,7 @@ export function CommissionMobileCard({ row }: CommissionMobileCardProps) {
           {row.dateLabel}
         </p>
         <StatusBadge status={row.status} />
+        <RecordDetailMenu record={row.record} />
       </div>
       <dl className={commissionLedgerTableStyles.mobileGrid}>
         <div>

@@ -18,10 +18,14 @@ export function useRowDetailFetcher<T>({
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const cacheRef = useRef<Map<string, Record<string, unknown>>>(new Map());
+  const requestRef = useRef(0);
+  const cacheRef = useRef<
+    Map<string, { row: T; record: Record<string, unknown> }>
+  >(new Map());
 
   const openRow = useCallback(
     (row: T, index: number) => {
+      const requestId = ++requestRef.current;
       setDetailRow(row);
       setError(null);
 
@@ -37,8 +41,9 @@ export function useRowDetailFetcher<T>({
           ? String((row as { id: string | number }).id)
           : null;
 
-      if (rowKey && cacheRef.current.has(rowKey)) {
-        setDetailRecord(cacheRef.current.get(rowKey)!);
+      const cached = rowKey ? cacheRef.current.get(rowKey) : null;
+      if (cached?.row === row) {
+        setDetailRecord(cached.record);
         setIsLoading(false);
         return;
       }
@@ -48,13 +53,15 @@ export function useRowDetailFetcher<T>({
 
       fetchRowDetail(row)
         .then((fullRecord) => {
+          if (requestId !== requestRef.current) return;
           if (rowKey) {
-            cacheRef.current.set(rowKey, fullRecord);
+            cacheRef.current.set(rowKey, { row, record: fullRecord });
           }
           setDetailRecord(fullRecord);
           setIsLoading(false);
         })
         .catch((err: unknown) => {
+          if (requestId !== requestRef.current) return;
           setError(
             err instanceof Error ? err.message : "Failed to load details",
           );
@@ -65,6 +72,7 @@ export function useRowDetailFetcher<T>({
   );
 
   const close = useCallback(() => {
+    requestRef.current++;
     setDetailRow(null);
     setDetailRecord(null);
     setIsLoading(false);

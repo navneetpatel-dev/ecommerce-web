@@ -6,6 +6,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/components/ui/dialog";
+import { RecordDetailObjectView } from "@/shared/components/dialogs/RecordDetailObjectView.component";
+import { RecordDetailCopyButton } from "@/shared/components/dialogs/RecordDetailCopyButton.component";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
 import { useCouponBatchActions } from "../../../hooks/coupons/useCouponBatchActions.hook";
@@ -42,10 +44,22 @@ export function CouponBatchDetailDialog({
         aria-describedby={undefined}
       >
         <DialogHeader>
-          <DialogTitle>{batchDetail?.name ?? LABELS.couponBatches}</DialogTitle>
+          <DialogTitle>
+            {batchDetail?.name ?? LABELS.couponBatches}{" "}
+            {batchDetail && (
+              <RecordDetailCopyButton
+                value={batchDetail.id}
+                label="Copy batch ID"
+              />
+            )}
+          </DialogTitle>
         </DialogHeader>
         {batchDetail ? (
           <div className={couponsPageHeaderStyles.batchStack3}>
+            <RecordDetailObjectView
+              fieldKey="templateCouponConfig"
+              value={batchDetail.templateCouponConfig}
+            />
             <dl className={couponsPageHeaderStyles.batchDl}>
               <div className={couponsPageHeaderStyles.batchRow}>
                 <dt className={couponsPageHeaderStyles.batchDt}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { RecordDetailRelations } from "@/shared/components/dialogs/RecordDetailRelations.component";
 import { FormFieldFrame, FormSection } from "@/shared/components/forms";
 import { Button } from "@/shared/components/ui/button";
 import {
@@ -59,6 +60,7 @@ export function CategoriesSection({
           </SelectContent>
         </Select>
       </FormFieldFrame>
+      <RecordDetailRelations record={{ categoryIds }} />
       <VendorCategoryCheckboxList
         categories={categories}
         selectedSet={selectedSet}

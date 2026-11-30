@@ -1,5 +1,6 @@
 "use client";
 
+import { RecordDetailRelations } from "@/shared/components/dialogs/RecordDetailRelations.component";
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { ImageIcon } from "lucide-react";
 import { Badge } from "@/shared/components/ui/badge";
@@ -107,14 +108,13 @@ export function PromoBannersList({
                       {banner.linkType}
                     </Badge>
                   </div>
+                  <RecordDetailRelations
+                    record={banner as unknown as Record<string, unknown>}
+                  />
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm text-ink-muted">
                     {banner.linkUrl ? (
                       <span className="truncate max-w-xs font-mono text-caption">
                         {banner.linkUrl}
-                      </span>
-                    ) : banner.linkTargetId ? (
-                      <span className="truncate max-w-xs font-mono text-caption">
-                        ID: {banner.linkTargetId}
                       </span>
                     ) : null}
                     <span>

@@ -1,3 +1,4 @@
+import { RecordDetailRowAction } from "@/shared/components/dialogs/RecordDetailRowAction.component";
 import { Download } from "lucide-react";
 import { TableRowActions } from "@/shared/components/DataTable/TableRowActions.component";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
@@ -25,6 +26,7 @@ export function CommissionInvoiceMobileCard({
       <p className={styles.mobileCardAmount}>{invoice.formattedAmount}</p>
       <div className={styles.mobileCardActions}>
         <TableRowActions>
+          {invoice.record && <RecordDetailRowAction record={invoice.record} />}
           <RowActionButton
             icon={Download}
             label={LABELS.downloadCommissionInvoice}

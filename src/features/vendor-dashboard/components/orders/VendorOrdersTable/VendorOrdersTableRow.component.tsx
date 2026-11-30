@@ -59,6 +59,7 @@ export const VendorOrdersTableRow = memo(function VendorOrdersTableRow({
       </TableCell>
       <TableCell className={VENDOR_ORDERS_TABLE_STYLES.cellActions}>
         <SubOrderActions
+          record={row.subOrder}
           subOrderId={row.subOrder.id}
           status={row.subOrder.status}
           canDownloadInvoice={canDownloadInvoice}

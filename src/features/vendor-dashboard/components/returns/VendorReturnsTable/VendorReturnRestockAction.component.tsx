@@ -1,5 +1,9 @@
 "use client";
 
+import {
+  RecordDetailMenu,
+  RecordDetailRowAction,
+} from "@/shared/components/dialogs/RecordDetailRowAction.component";
 import { Flag, PackagePlus } from "lucide-react";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -31,7 +35,10 @@ export function VendorReturnRestockAction({
 
   if (row.restocked) {
     return (
-      <span className={styles.restockedText}>{LABELS.returnRestocked}</span>
+      <>
+        <span className={styles.restockedText}>{LABELS.returnRestocked}</span>
+        <RecordDetailMenu record={row.record} />
+      </>
     );
   }
 
@@ -41,24 +48,28 @@ export function VendorReturnRestockAction({
         ? "Under Review"
         : (row.disputeStatus ?? "Disputed");
     return (
-      <StatusBadge
-        status={
-          row.disputeStatus === "PENDING"
-            ? "PENDING"
-            : (row.disputeStatus ?? "DISPUTED")
-        }
-        label={`Dispute: ${disputeLabel}`}
-      />
+      <>
+        <RecordDetailMenu record={row.record} />
+        <StatusBadge
+          status={
+            row.disputeStatus === "PENDING"
+              ? "PENDING"
+              : (row.disputeStatus ?? "DISPUTED")
+          }
+          label={`Dispute: ${disputeLabel}`}
+        />
+      </>
     );
   }
 
   if (!row.canRestock && !row.canDispute) {
-    return <span className={styles.restockedText}>{LABELS.emptyCell}</span>;
+    return <RecordDetailMenu record={row.record} />;
   }
 
   return (
     <>
       <TableRowActions>
+        {row.record && <RecordDetailRowAction record={row.record} />}
         {row.canRestock ? (
           <AdminConfirmAction
             label={LABELS.returnRestock}

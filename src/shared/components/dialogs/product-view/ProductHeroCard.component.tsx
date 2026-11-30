@@ -106,6 +106,12 @@ export function ProductHeroCard({
             onCategoryClick={onCategoryClick}
           />
 
+          {typeof product.id === "string" && (
+            <RecordDetailCopyButton
+              value={product.id}
+              label="Copy product ID"
+            />
+          )}
           <h2 className="text-lg sm:text-xl font-bold text-ink tracking-tight line-clamp-2">
             <a
               href={storeUrl}

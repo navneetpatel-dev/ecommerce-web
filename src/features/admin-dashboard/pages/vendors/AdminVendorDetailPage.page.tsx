@@ -1,5 +1,6 @@
 "use client";
 
+import { RecordDetailRelations } from "@/shared/components/dialogs/RecordDetailRelations.component";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -96,6 +97,9 @@ function AdminVendorDetailContent() {
         <SuspendedSellerOrders vendorId={vendor.id} />
       ) : null}
 
+      <RecordDetailRelations
+        record={vendor as unknown as Record<string, unknown>}
+      />
       <VendorDetailEditForm
         form={form}
         patchForm={patchForm}

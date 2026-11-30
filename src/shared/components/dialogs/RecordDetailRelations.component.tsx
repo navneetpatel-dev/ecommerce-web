@@ -1,0 +1,86 @@
+"use client";
+import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { useRecordRelation } from "@/shared/hooks/dialogs/useRecordRelation.hook";
+import {
+  getRecordRelations,
+  type RecordRelation,
+  type RelatedItem,
+} from "@/shared/utils/formatting/recordRelations";
+import { recordRelationsStyles as styles } from "@/shared/styles/dialogs/recordRelations.styles";
+import { RecordDetailCopyButton } from "./RecordDetailCopyButton.component";
+
+export function RelatedRecordCard({ item }: { item: RelatedItem }) {
+  return (
+    <div className={styles.card}>
+      <div className={styles.image}>
+        <MediaImage
+          src={item.imageUrl}
+          alt={item.name}
+          sizes="48px"
+          imageClassName={styles.imageContent}
+        />
+      </div>
+      <div className={styles.body}>
+        <p className={styles.name}>{item.name}</p>
+        {item.path && <p className={styles.path}>{item.path}</p>}
+        {item.unavailable && (
+          <p className={styles.path}>Deleted or inaccessible record</p>
+        )}
+      </div>
+      <RecordDetailCopyButton value={item.id} label={`Copy ${item.name} ID`} />
+    </div>
+  );
+}
+
+function RelatedRecordList({ items }: { items: RelatedItem[] }) {
+  return items.map((item, index) => (
+    <RelatedRecordCard key={`${item.id}-${index}`} item={item} />
+  ));
+}
+
+export function RecordDetailRelation({
+  relation,
+}: {
+  relation: RecordRelation;
+}) {
+  const view = useRecordRelation(relation);
+  return (
+    <section className={styles.section} aria-label={relation.label}>
+      <div className={styles.heading}>
+        <span>{relation.label}</span>
+        <div className={styles.meta}>
+          <span>{relation.ids.length}</span>
+          <RecordDetailCopyButton
+            value={view.copyAll}
+            label={`Copy all ${relation.label} IDs`}
+          />
+        </div>
+      </div>
+      <div className={styles.list}>
+        <RelatedRecordList items={view.items} />
+      </div>
+    </section>
+  );
+}
+
+export function RecordDetailRelations({
+  record,
+}: {
+  record: Record<string, unknown>;
+}) {
+  return (
+    <div className={styles.stack}>
+      <RecordDetailRelationList record={record} />
+    </div>
+  );
+}
+
+function RecordDetailRelationList({
+  record,
+}: {
+  record: Record<string, unknown>;
+}) {
+  return getRecordRelations(record).map((relation) => (
+    <RecordDetailRelation key={relation.key} relation={relation} />
+  ));
+}

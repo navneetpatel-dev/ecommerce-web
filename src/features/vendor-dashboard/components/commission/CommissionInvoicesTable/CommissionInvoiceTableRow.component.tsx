@@ -1,3 +1,4 @@
+import { RecordDetailRowAction } from "@/shared/components/dialogs/RecordDetailRowAction.component";
 import { Download } from "lucide-react";
 import { TableRow, TableCell } from "@/shared/components/ui/table";
 import { TableRowActions } from "@/shared/components/DataTable/TableRowActions.component";
@@ -30,6 +31,7 @@ export function CommissionInvoiceTableRow({
       </TableCell>
       <TableCell className={styles.tableCellActions}>
         <TableRowActions>
+          {invoice.record && <RecordDetailRowAction record={invoice.record} />}
           <RowActionButton
             icon={Download}
             label={LABELS.downloadCommissionInvoice}

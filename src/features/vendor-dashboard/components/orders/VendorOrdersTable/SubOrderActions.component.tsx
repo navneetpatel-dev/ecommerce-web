@@ -1,5 +1,7 @@
 "use client";
 
+import { RecordDetailRowAction } from "@/shared/components/dialogs/RecordDetailRowAction.component";
+
 import { CircleX, Download, Pencil } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import {
@@ -20,6 +22,7 @@ import { SubOrderStatusOptions } from "./SubOrderStatusOptions.component";
 import { VENDOR_ORDERS_TABLE_STYLES } from "../../../styles/orders/vendorOrdersTable.styles";
 
 interface SubOrderActionsProps {
+  record?: object;
   subOrderId: string;
   status: string;
   canDownloadInvoice?: boolean;
@@ -51,6 +54,7 @@ export function SubOrderActions(props: SubOrderActionsProps) {
     return (
       <div ref={rootRef} className={VENDOR_ORDERS_TABLE_STYLES.actionsRoot}>
         <TableRowActions>
+          {props.record && <RecordDetailRowAction record={props.record} />}
           {canDownloadInvoice ? (
             <RowActionButton
               icon={Download}

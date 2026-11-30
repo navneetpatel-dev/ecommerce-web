@@ -62,7 +62,7 @@ function getRecordReference(
   if (typeof record.id === "string" && record.id.trim()) {
     const clean = record.id.trim();
     return {
-      short: clean.length > 12 ? `#${clean.slice(0, 8)}` : `#${clean}`,
+      short: "",
       full: clean,
     };
   }
@@ -109,10 +109,10 @@ export function RecordDetailHeader({ record, title }: RecordDetailHeaderProps) {
             ) : null}
             {reference ? (
               <span className={styles.referenceBadge}>
-                <span>{reference.short}</span>
+                {reference.short && <span>{reference.short}</span>}
                 <RecordDetailCopyButton
                   value={reference.full}
-                  label="Copy ID"
+                  label={reference.short ? "Copy reference" : "Copy ID"}
                 />
               </span>
             ) : null}

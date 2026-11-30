@@ -1,5 +1,6 @@
 "use client";
 
+import { RecordDetailRelations } from "../RecordDetailRelations.component";
 import { useState } from "react";
 import { ProductHeroCard } from "./ProductHeroCard.component";
 import { ProductGalleryCard } from "./ProductGalleryCard.component";
@@ -57,6 +58,7 @@ export function ProductRecordDetailView({
       <div className="space-y-4 sm:space-y-5">
         <ProductHeroCard product={product} onCategoryClick={setCategoryModal} />
         <ProductGalleryCard product={product} />
+        <RecordDetailRelations record={product} />
         <ProductDescriptionCard product={product} />
         <ProductVariantsCard product={product} />
         <ProductSpecsCard product={product} />

@@ -12,6 +12,7 @@ import {
 } from "@/features/admin-dashboard";
 
 export interface CommissionInvoiceViewModel {
+  record?: object;
   id: string;
   number: string;
   formattedDate: string;
@@ -37,6 +38,7 @@ export function useCommissionInvoices(invoices: CommissionInvoiceEntry[]) {
     () =>
       invoices.map((invoice) => ({
         id: invoice.id,
+        record: invoice,
         number: invoice.number,
         formattedDate: formatDate(invoice.issuedAt),
         formattedAmount: formatInr(invoice.totalAmount),

@@ -1,15 +1,29 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { RecordDetailListView } from "../RecordDetailListView.component";
 
-describe("RecordDetailListView", () => {
-  it("renders categoryIds as copyable monospace rows", () => {
-    const id = "03b75f36-b53b-4169-a812-69194e8c83c7";
-    render(<RecordDetailListView fieldKey="categoryIds" items={[id]} />);
+vi.mock("@/shared/api/recordRelations.api", () => ({
+  canResolveRecordRelation: () => true,
+  recordRelationsApi: {
+    categories: async () => new Map(),
+    resolve: async () => null,
+  },
+}));
 
-    expect(screen.getByText(id)).toBeInTheDocument();
+describe("RecordDetailListView", () => {
+  it("keeps unavailable category identifiers copyable without displaying them", async () => {
+    const id = "03b75f36-b53b-4169-a812-69194e8c83c7";
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <RecordDetailListView fieldKey="categoryIds" items={[id]} />
+      </QueryClientProvider>,
+    );
+
+    expect(await screen.findByText("Unavailable category")).toBeInTheDocument();
+    expect(screen.queryByText(id)).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: `Copy ${id}` }),
+      screen.getByRole("button", { name: "Copy Unavailable category ID" }),
     ).toBeInTheDocument();
   });
 

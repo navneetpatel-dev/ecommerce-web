@@ -1,3 +1,4 @@
+import { RecordDetailMenu } from "@/shared/components/dialogs/RecordDetailRowAction.component";
 import { TableRow, TableCell } from "@/shared/components/ui/table";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { payoutsTableStyles } from "../../../styles/payouts/payoutsTable.styles";
@@ -23,6 +24,7 @@ export function PayoutDesktopRow({ row }: PayoutDesktopRowProps) {
       </TableCell>
       <TableCell className={payoutsTableStyles.desktopCell}>
         <StatusBadge status={row.status} />
+        <RecordDetailMenu record={row.record} />
       </TableCell>
       <TableCell className={payoutsTableStyles.desktopCellMuted}>
         {row.detailsLabel}

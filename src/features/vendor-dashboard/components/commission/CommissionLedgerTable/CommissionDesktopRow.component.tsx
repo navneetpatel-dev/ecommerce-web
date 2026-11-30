@@ -1,3 +1,4 @@
+import { RecordDetailMenu } from "@/shared/components/dialogs/RecordDetailRowAction.component";
 import { TableRow, TableCell } from "@/shared/components/ui/table";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { commissionLedgerTableStyles } from "../../../styles/commission/commissionLedgerTable.styles";
@@ -33,6 +34,7 @@ export function CommissionDesktopRow({ row }: CommissionDesktopRowProps) {
       </TableCell>
       <TableCell className={commissionLedgerTableStyles.desktopCell}>
         <StatusBadge status={row.status} />
+        <RecordDetailMenu record={row.record} />
       </TableCell>
     </TableRow>
   );

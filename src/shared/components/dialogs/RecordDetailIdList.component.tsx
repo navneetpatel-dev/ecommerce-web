@@ -47,9 +47,14 @@ export function RecordDetailIdList({ title, items }: RecordDetailIdListProps) {
                   #{idx + 1}
                 </span>
               )}
-              <span className="font-mono text-ink break-all">{id}</span>
+              <span className="font-mono text-ink break-all">
+                Related record {idx + 1}
+              </span>
             </div>
-            <RecordDetailCopyButton value={id} label={`Copy ${id}`} />
+            <RecordDetailCopyButton
+              value={id}
+              label={`Copy record ${idx + 1} ID`}
+            />
           </div>
         ))}
       </div>

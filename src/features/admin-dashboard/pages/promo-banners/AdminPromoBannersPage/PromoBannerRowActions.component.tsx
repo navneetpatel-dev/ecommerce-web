@@ -1,5 +1,6 @@
 "use client";
 
+import { RecordDetailRowAction } from "@/shared/components/dialogs/RecordDetailRowAction.component";
 import { useCallback } from "react";
 import { Check, Pencil, Trash2 } from "lucide-react";
 import { LABELS } from "@/shared/constants/labels";
@@ -40,6 +41,7 @@ export function PromoBannerRowActions({
 
   return (
     <TableRowActions className={promoBannersListStyles.actions}>
+      <RecordDetailRowAction record={banner} />
       <RowActionButton
         kind="edit"
         icon={Pencil}

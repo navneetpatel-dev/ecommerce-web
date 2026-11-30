@@ -1,16 +1,11 @@
 "use client";
 
-import { useMemo } from "react";
 import { AlertCircle } from "lucide-react";
+import { RecordDetailRelations } from "./RecordDetailRelations.component";
 import { RecordDetailSkeleton } from "@/shared/components/dialogs/RecordDetailSkeleton.component";
 import { Dialog, DialogContent } from "@/shared/components/ui/dialog";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
-import {
-  buildRecordDetailFields,
-  getRecordDetailTitle,
-} from "@/shared/utils/formatting/recordDetails";
-import { categorizeDetailFields } from "@/shared/utils/formatting/recordDetailCategorize";
 import { recordDetailDialogStyles as styles } from "../../styles/dialogs/dialogComponents.styles";
 import { RecordDetailHeader } from "./RecordDetailHeader.component";
 import { RecordDetailHighlights } from "./RecordDetailHighlights.component";
@@ -19,14 +14,15 @@ import {
   RecordDetailFieldGrid,
   type RecordDetailFieldLinks,
 } from "./RecordDetailFieldGrid.component";
-import { RecordDetailObjectView } from "./RecordDetailObjectView.component";
-import { RecordDetailListView } from "./RecordDetailListView.component";
-import { RecordDetailImage } from "./RecordDetailImage.component";
-import { RecordDetailSystemSection } from "./RecordDetailSystemSection.component";
 import {
-  isProductRecord,
-  ProductRecordDetailView,
-} from "./product-view/ProductRecordDetailView.component";
+  RecordDetailMediaList,
+  RecordDetailObjectList,
+  RecordDetailArrayList,
+} from "./RecordDetailSectionLists.component";
+import { useRecordDetailDialog } from "@/shared/hooks/dialogs/useRecordDetailDialog.hook";
+import { recordRelationsStyles as relationStyles } from "@/shared/styles/dialogs/recordRelations.styles";
+import { RecordDetailSystemSection } from "./RecordDetailSystemSection.component";
+import { ProductRecordDetailView } from "./product-view/ProductRecordDetailView.component";
 
 interface RecordDetailDialogProps {
   open: boolean;
@@ -45,26 +41,18 @@ export function RecordDetailDialog({
   error = null,
   fieldLinks,
 }: RecordDetailDialogProps) {
-  const isProduct = useMemo(
-    () => (record ? isProductRecord(record) : false),
-    [record],
-  );
-
-  const fields = useMemo(
-    () => (record ? buildRecordDetailFields(record) : []),
-    [record],
-  );
-  const title = useMemo(
-    () => (record ? getRecordDetailTitle(record) : LABELS.recordDetails),
-    [record],
-  );
-
-  const { media, spotlight, properties, objects, arrays, system } = useMemo(
-    () => categorizeDetailFields(fields),
-    [fields],
-  );
-
-  const isEmpty = fields.length === 0;
+  const {
+    media,
+    spotlight,
+    properties,
+    objects,
+    arrays,
+    system,
+    title,
+    isProduct,
+    isEmpty,
+    handleClose,
+  } = useRecordDetailDialog(record, onOpenChange);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -83,26 +71,16 @@ export function RecordDetailDialog({
           ) : (
             <>
               {error && (
-                <div className="flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-caption text-amber-700 dark:text-amber-400">
-                  <AlertCircle className="size-4 shrink-0" />
+                <div className={relationStyles.warning}>
+                  <AlertCircle className={relationStyles.warningIcon} />
                   <span>Showing cached summary ({error})</span>
                 </div>
               )}
 
-              {media.map((m) => (
-                <div key={m.key} className="space-y-2">
-                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
-                    {m.label}
-                  </span>
-                  <RecordDetailImage
-                    value={m.value}
-                    alt={m.label}
-                    fieldKey={m.key}
-                  />
-                </div>
-              ))}
+              <RecordDetailMediaList fields={media} />
 
               {record && <RecordDetailHighlights record={record} />}
+              {record && <RecordDetailRelations record={record} />}
 
               <RecordDetailSpotlight fields={spotlight} />
 
@@ -110,24 +88,11 @@ export function RecordDetailDialog({
                 fields={properties}
                 record={record}
                 fieldLinks={fieldLinks}
-                onNavigate={() => onOpenChange(false)}
+                onNavigate={handleClose}
               />
 
-              {objects.map((obj) => (
-                <RecordDetailObjectView
-                  key={obj.key}
-                  value={obj.value as Record<string, unknown>}
-                  fieldKey={obj.key}
-                />
-              ))}
-
-              {arrays.map((arr) => (
-                <RecordDetailListView
-                  key={arr.key}
-                  items={arr.value as unknown[]}
-                  fieldKey={arr.key}
-                />
-              ))}
+              <RecordDetailObjectList fields={objects} />
+              <RecordDetailArrayList fields={arrays} />
 
               <RecordDetailSystemSection fields={system} />
             </>
@@ -139,7 +104,7 @@ export function RecordDetailDialog({
             type="button"
             variant="outline"
             size="sm"
-            onClick={() => onOpenChange(false)}
+            onClick={handleClose}
           >
             {LABELS.done}
           </Button>

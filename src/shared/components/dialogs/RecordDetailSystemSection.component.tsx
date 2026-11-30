@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ChevronRight, Terminal } from "lucide-react";
 import { tryFormatDateTime } from "@/shared/utils/formatting/formatDate";
+import { UUID_REGEX } from "@/shared/utils/formatting/recordDetailConstants";
 import { LABELS } from "@/shared/constants/labels";
 import type { RecordDetailField } from "@/shared/utils/formatting/recordDetails";
 import { RecordDetailCopyButton } from "./RecordDetailCopyButton.component";
@@ -56,9 +57,11 @@ export function RecordDetailSystemSection({
                 </dt>
                 <dd className="flex items-center gap-1.5 font-mono text-ink break-all min-w-0">
                   <span className="truncate sm:whitespace-normal">
-                    {formatted}
+                    {f.key === "id" || UUID_REGEX.test(rawStr)
+                      ? "Copy ID"
+                      : formatted}
                   </span>
-                  {rawStr.length > 6 && (
+                  {(f.key === "id" || rawStr.length > 6) && (
                     <RecordDetailCopyButton value={rawStr} />
                   )}
                 </dd>

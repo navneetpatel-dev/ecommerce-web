@@ -1,3 +1,4 @@
+import { RecordDetailMenu } from "@/shared/components/dialogs/RecordDetailRowAction.component";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { payoutsTableStyles } from "../../../styles/payouts/payoutsTable.styles";
 import type { PayoutRowViewModel } from "../../../hooks/payouts/usePayoutsTablePresentation.hook";
@@ -12,6 +13,7 @@ export function PayoutMobileCard({ row }: PayoutMobileCardProps) {
       <div className={payoutsTableStyles.mobileCardHeader}>
         <p className={payoutsTableStyles.mobileCardPeriod}>{row.periodLabel}</p>
         <StatusBadge status={row.status} />
+        <RecordDetailMenu record={row.record} />
       </div>
       <p className={payoutsTableStyles.mobileCardAmount}>{row.amountLabel}</p>
       {row.breakdownLabel ? (

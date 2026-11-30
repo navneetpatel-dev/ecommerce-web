@@ -15,6 +15,7 @@ export interface Commission {
 }
 
 export interface CommissionRowViewModel {
+  record?: object;
   id: string;
   status: string;
   dateLabel: string;
@@ -44,6 +45,7 @@ export function useCommissionLedgerPresentation(commissions?: {
     () =>
       items.map((c) => ({
         id: c.id,
+        record: c,
         status: c.status,
         dateLabel: formatDate(c.createdAt),
         saleAmountLabel: formatInr(c.saleAmount),

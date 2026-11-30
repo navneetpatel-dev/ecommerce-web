@@ -37,6 +37,7 @@ export function useVendorOrdersTable({
   const renderActions = useCallback(
     (subOrderId: string, status: string, canDownloadInvoice: boolean) => (
       <SubOrderActions
+        record={orders.find((order) => order.id === subOrderId)}
         subOrderId={subOrderId}
         status={status}
         canDownloadInvoice={canDownloadInvoice}
@@ -46,7 +47,14 @@ export function useVendorOrdersTable({
         onStatusChange={onStatusChange}
       />
     ),
-    [updatingId, statusError, statusErrorId, onSetUpdatingId, onStatusChange],
+    [
+      orders,
+      updatingId,
+      statusError,
+      statusErrorId,
+      onSetUpdatingId,
+      onStatusChange,
+    ],
   );
 
   return {
