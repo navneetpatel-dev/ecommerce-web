@@ -20,6 +20,8 @@ export const GIFT_CARD_MESSAGE_MAX = 500;
 
 export function validateGiftCardAmount(
   amount: number | undefined,
+  minAmountInr = GIFT_CARD_MIN_AMOUNT_INR,
+  maxAmountInr = GIFT_CARD_MAX_AMOUNT_INR,
 ): string | undefined {
   if (amount == null || Number.isNaN(amount)) {
     return "Amount is required";
@@ -27,11 +29,11 @@ export function validateGiftCardAmount(
   if (!Number.isFinite(amount)) {
     return "Amount must be a valid number";
   }
-  if (amount < GIFT_CARD_MIN_AMOUNT_INR) {
-    return `Minimum gift card amount is ${formatInr(GIFT_CARD_MIN_AMOUNT_INR)}`;
+  if (amount < minAmountInr) {
+    return `Minimum gift card amount is ${formatInr(minAmountInr)}`;
   }
-  if (amount > GIFT_CARD_MAX_AMOUNT_INR) {
-    return `Maximum gift card amount is ${formatInr(GIFT_CARD_MAX_AMOUNT_INR)}`;
+  if (amount > maxAmountInr) {
+    return `Maximum gift card amount is ${formatInr(maxAmountInr)}`;
   }
   return undefined;
 }
@@ -67,10 +69,15 @@ export function validateGiftCardMessage(message: string): string | undefined {
 
 export function validateGiftCardPurchaseForm(
   values: GiftCardPurchaseFormValues,
+  bounds?: { minAmountInr?: number; maxAmountInr?: number },
 ): Partial<Record<GiftCardPurchaseField, string>> {
   const errors: Partial<Record<GiftCardPurchaseField, string>> = {};
 
-  const amountError = validateGiftCardAmount(values.amount);
+  const amountError = validateGiftCardAmount(
+    values.amount,
+    bounds?.minAmountInr,
+    bounds?.maxAmountInr,
+  );
   if (amountError) errors.amount = amountError;
 
   const emailError = validateGiftCardRecipientEmail(values.recipientEmail);

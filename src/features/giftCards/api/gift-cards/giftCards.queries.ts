@@ -5,6 +5,11 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { nextPageOf } from "@/shared/api/client/pagination";
+import { usePublicSettings } from "@/shared/hooks/usePublicSettings.hook";
+import {
+  GIFT_CARD_MAX_AMOUNT_INR,
+  GIFT_CARD_MIN_AMOUNT_INR,
+} from "../../constants/gift-cards/giftCards.constants";
 import {
   giftCardsApi,
   type AdminGiftCardListParams,
@@ -61,10 +66,59 @@ export function useGiftCardLiability() {
 export function useCancelGiftCard() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: { id: string; reason: string }) =>
-      giftCardsApi.adminCancel(input.id, input.reason),
+    mutationFn: (input: { id: string; reason: string; refund?: boolean }) =>
+      giftCardsApi.adminCancel(input.id, input.reason, input.refund),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: giftCardsKeys.admin() });
     },
   });
+}
+
+export function useRetryGiftCardRefund() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => giftCardsApi.adminRetryRefund(id),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: giftCardsKeys.admin() });
+    },
+  });
+}
+
+export function useAdminResendGiftCard() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: {
+      id: string;
+      recipientEmail?: string;
+      reason?: string;
+    }) =>
+      giftCardsApi.adminResend(input.id, {
+        recipientEmail: input.recipientEmail,
+        reason: input.reason,
+      }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: giftCardsKeys.admin() });
+    },
+  });
+}
+
+export function useExtendGiftCardExpiry() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { id: string; expiresAt: string; reason: string }) =>
+      giftCardsApi.adminExtendExpiry(input.id, input.expiresAt, input.reason),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: giftCardsKeys.admin() });
+    },
+  });
+}
+
+export function useGiftCardConfig() {
+  const { data } = usePublicSettings();
+  return {
+    enabled: data?.giftCardsEnabled !== false,
+    minAmountInr: data?.giftCardMinAmountInr ?? GIFT_CARD_MIN_AMOUNT_INR,
+    maxAmountInr: data?.giftCardMaxAmountInr ?? GIFT_CARD_MAX_AMOUNT_INR,
+    validityDays: data?.giftCardValidityDays ?? 365,
+  };
 }

@@ -1,44 +1,52 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, type ReactNode } from "react";
 import { Checkbox } from "@/shared/components/ui/checkbox";
+import { cn } from "@/shared/utils/dom/cn";
 import { infiniteMultiSelectStyles } from "../../styles/infinite-multi-select/infiniteMultiSelect.styles";
 import type { InfiniteMultiSelectOption } from "../../types/infinite-multi-select/types";
 
-interface OptionRowProps {
-  option: InfiniteMultiSelectOption;
+interface OptionRowProps<Option extends InfiniteMultiSelectOption> {
+  option: Option;
+  renderOption?: (option: Option) => ReactNode;
   checked: boolean;
   disabled: boolean;
   inputId: string;
   onToggle: (id: string) => void;
 }
 
-export function OptionRow({
+export function OptionRow<Option extends InfiniteMultiSelectOption>({
   option,
+  renderOption,
   checked,
   disabled,
   inputId,
   onToggle,
-}: OptionRowProps) {
+}: OptionRowProps<Option>) {
   const handleToggle = useCallback(() => {
     onToggle(option.id);
   }, [onToggle, option.id]);
 
+  const styles = infiniteMultiSelectStyles.optionRow;
+
   return (
     <label
       htmlFor={inputId}
-      className={infiniteMultiSelectStyles.optionRow.label}
+      className={cn(styles.label, renderOption && styles.richLabel)}
     >
       <Checkbox
         id={inputId}
+        aria-label={renderOption ? option.label : undefined}
         checked={checked}
         disabled={disabled}
         onCheckedChange={handleToggle}
-        className={infiniteMultiSelectStyles.optionRow.checkbox}
+        className={renderOption ? styles.richCheckbox : styles.checkbox}
       />
-      <span className={infiniteMultiSelectStyles.optionRow.text}>
-        {option.label}
-      </span>
+      {renderOption ? (
+        renderOption(option)
+      ) : (
+        <span className={styles.text}>{option.label}</span>
+      )}
     </label>
   );
 }

@@ -24,10 +24,9 @@ import {
   formatInr,
 } from "@/shared/utils/formatting/orderFormat";
 import {
-  GIFT_CARD_MAX_AMOUNT_INR,
   GIFT_CARD_MESSAGE_MAX,
-  GIFT_CARD_MIN_AMOUNT_INR,
   GIFT_CARD_RECIPIENT_NAME_MAX,
+  useGiftCardConfig,
   useGiftCardPurchase,
   validateGiftCardPurchaseForm,
   type GiftCardPurchaseField,
@@ -49,6 +48,7 @@ export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
     clearFieldError,
     reset,
   } = useGiftCardPurchase();
+  const { minAmountInr, maxAmountInr } = useGiftCardConfig();
   const [amount, setAmount] = useState<number | undefined>(DEFAULT_AMOUNT);
   const [recipientEmail, setRecipientEmail] = useState("");
   const [recipientName, setRecipientName] = useState("");
@@ -58,12 +58,15 @@ export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
   >({});
   const [submitted, setSubmitted] = useState(false);
 
-  const feErrors = validateGiftCardPurchaseForm({
-    amount,
-    recipientEmail,
-    recipientName,
-    message,
-  });
+  const feErrors = validateGiftCardPurchaseForm(
+    {
+      amount,
+      recipientEmail,
+      recipientName,
+      message,
+    },
+    { minAmountInr, maxAmountInr },
+  );
 
   const getFieldError = (field: GiftCardPurchaseField): string | undefined =>
     (touched[field] || submitted ? feErrors[field] : undefined) ??
@@ -164,15 +167,15 @@ export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
               required
               error={amountError}
               hint={formatLabel(giftCardsLabels.giftCardAmountHint, {
-                min: formatInr(GIFT_CARD_MIN_AMOUNT_INR),
-                max: formatInr(GIFT_CARD_MAX_AMOUNT_INR),
+                min: formatInr(minAmountInr),
+                max: formatInr(maxAmountInr),
               })}
             >
               <NumberInput
                 id="gift-card-issue-amount"
                 value={amount}
-                min={GIFT_CARD_MIN_AMOUNT_INR}
-                max={GIFT_CARD_MAX_AMOUNT_INR}
+                min={minAmountInr}
+                max={maxAmountInr}
                 step={50}
                 allowOutOfRange
                 prefix={CURRENCY_SYMBOL}

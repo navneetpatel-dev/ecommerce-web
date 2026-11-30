@@ -10,6 +10,8 @@ interface GiftCardLiabilityMetricsProps {
     redeemed: string;
     expired: string;
     cancelled: string;
+    expiringSoon: string;
+    redemptionRate: string;
   } | null;
 }
 
@@ -34,6 +36,8 @@ export function GiftCardLiabilityMetrics({
         label={LABELS.giftCardRedeemedTotal}
         value={metrics.redeemed}
       />
+      <MetricCard label="Expiring in 30 days" value={metrics.expiringSoon} />
+      <MetricCard label="Redemption rate" value={metrics.redemptionRate} />
       <MetricCard label={LABELS.giftCardExpiredTotal} value={metrics.expired} />
       <MetricCard
         label={LABELS.giftCardCancelledTotal}

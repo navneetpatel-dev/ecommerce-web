@@ -120,5 +120,12 @@ export function usePlatformSettingsForm() {
     setWelcomeOfferMaxDiscount: setField("welcomeOfferMaxDiscount"),
     setWelcomeOfferMinOrder: setField("welcomeOfferMinOrder"),
     setWelcomeOfferValidDays: setField("welcomeOfferValidDays"),
+    setGiftCardsEnabled: setField("giftCardsEnabled"),
+    setGiftCardMinAmountInr: setField("giftCardMinAmountInr"),
+    setGiftCardMaxAmountInr: setField("giftCardMaxAmountInr"),
+    setGiftCardValidityDays: setField("giftCardValidityDays"),
+    setGiftCardMaxDailyPurchasesPerUser: setField(
+      "giftCardMaxDailyPurchasesPerUser",
+    ),
   };
 }

@@ -9,6 +9,10 @@ export {
   useAdminGiftCards,
   useGiftCardLiability,
   useCancelGiftCard,
+  useRetryGiftCardRefund,
+  useAdminResendGiftCard,
+  useExtendGiftCardExpiry,
+  useGiftCardConfig,
 } from "./api/gift-cards/giftCards.queries";
 export { useGiftCardPurchase } from "./hooks/purchase/useGiftCardPurchase.hook";
 export {
@@ -22,7 +26,9 @@ export {
   type GiftCardPurchaseField,
 } from "./utils/purchase/giftCardPurchaseValidation";
 export type {
+  AdminGiftCardListParams,
   GiftCardView,
   GiftCardLiability,
   GiftCardStatus,
+  GiftCardTimelineEvent,
 } from "./api/gift-cards/giftCards.api";

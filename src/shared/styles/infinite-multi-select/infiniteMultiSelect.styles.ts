@@ -13,6 +13,8 @@ export const infiniteMultiSelectStyles = {
     label:
       "flex cursor-pointer items-start gap-2 rounded-sm px-1 py-1.5 hover:bg-surface",
     checkbox: "mt-0.5",
+    richLabel: "items-center",
+    richCheckbox: "shrink-0",
     text: "text-[0.875rem] leading-snug text-ink",
   },
 } as const;

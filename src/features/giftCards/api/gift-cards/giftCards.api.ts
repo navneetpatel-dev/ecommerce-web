@@ -63,8 +63,21 @@ export type GiftCardView = {
   purchasedAt: string;
   expiresAt: string;
   redeemedAt: string | null;
+  paid?: boolean;
+  refundStatus?: "NONE" | "INITIATED" | "SUCCEEDED" | "FAILED";
+  razorpayRefundId?: string | null;
+  cancelledAt?: string | null;
+  cancelReason?: string | null;
   purchaser?: GiftCardPerson;
   redeemer?: GiftCardPerson;
+};
+
+export type GiftCardTimelineEvent = {
+  id: string;
+  action: string;
+  timestamp: string;
+  actor: GiftCardPerson;
+  metadata: Record<string, unknown>;
 };
 
 /** Sent and redeemed cards, each paged on its own (B-44). */
@@ -84,6 +97,9 @@ export type GiftCardLiability = {
   expired: number;
   cancelled: number;
   issued: number;
+  expiringSoonAmount: number;
+  expiringSoonCount: number;
+  redemptionRatePct: number;
 };
 
 export type AdminGiftCardListParams = {
@@ -91,6 +107,11 @@ export type AdminGiftCardListParams = {
   limit?: number;
   status?: GiftCardStatus;
   search?: string;
+  purchasedFrom?: string;
+  purchasedTo?: string;
+  minAmount?: number;
+  maxAmount?: number;
+  expiringWithinDays?: number;
 };
 
 export const giftCardsApi = {
@@ -125,6 +146,22 @@ export const giftCardsApi = {
   },
   adminLiability: () =>
     apiClient.get<GiftCardLiability>(API.giftCards.adminLiability),
-  adminCancel: (id: string, reason: string) =>
-    apiClient.post<GiftCardView>(API.giftCards.adminCancel(id), { reason }),
+  adminCancel: (id: string, reason: string, refund = false) =>
+    apiClient.post<GiftCardView>(API.giftCards.adminCancel(id), {
+      reason,
+      refund,
+    }),
+  adminRetryRefund: (id: string) =>
+    apiClient.post<GiftCardView>(API.giftCards.adminRetryRefund(id), {}),
+  adminResend: (
+    id: string,
+    payload: { recipientEmail?: string; reason?: string },
+  ) => apiClient.post<GiftCardView>(API.giftCards.adminResend(id), payload),
+  adminExtendExpiry: (id: string, expiresAt: string, reason: string) =>
+    apiClient.post<GiftCardView>(API.giftCards.adminExtendExpiry(id), {
+      expiresAt,
+      reason,
+    }),
+  adminTimeline: (id: string) =>
+    apiClient.get<GiftCardTimelineEvent[]>(API.giftCards.adminTimeline(id)),
 };

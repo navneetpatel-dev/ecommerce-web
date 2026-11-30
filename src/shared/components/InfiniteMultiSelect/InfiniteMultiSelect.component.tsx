@@ -8,19 +8,25 @@ import { cn } from "@/shared/utils/dom/cn";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { infiniteMultiSelectStyles } from "../../styles/infinite-multi-select/infiniteMultiSelect.styles";
 import { OptionRow } from "./OptionRow.component";
-import type { InfiniteMultiSelectProps } from "../../types/infinite-multi-select/types";
+import type {
+  InfiniteMultiSelectOption,
+  InfiniteMultiSelectProps,
+} from "../../types/infinite-multi-select/types";
 import { useInfiniteSelectOptions } from "../../hooks/infinite-multi-select/useInfiniteSelectOptions.hook";
 
-export function InfiniteMultiSelect(props: InfiniteMultiSelectProps) {
+export function InfiniteMultiSelect<Option extends InfiniteMultiSelectOption>(
+  props: InfiniteMultiSelectProps<Option>,
+) {
   return (
     <InfiniteMultiSelectBody key={String(props.resetKey ?? "")} {...props} />
   );
 }
 
-function InfiniteMultiSelectBody({
+function InfiniteMultiSelectBody<Option extends InfiniteMultiSelectOption>({
   value,
   onChange,
   fetchPage,
+  renderOption,
   searchPlaceholder = LABELS.search,
   emptyMessage = LABELS.noResults,
   noneSelectedLabel = LABELS.noneSelected,
@@ -31,7 +37,7 @@ function InfiniteMultiSelectBody({
   className,
   listClassName,
   idPrefix = "infinite-multi-select",
-}: InfiniteMultiSelectProps) {
+}: InfiniteMultiSelectProps<Option>) {
   const {
     options,
     query,
@@ -90,6 +96,7 @@ function InfiniteMultiSelectBody({
               <OptionRow
                 key={option.id}
                 option={option}
+                renderOption={renderOption}
                 checked={selectedSet.has(option.id)}
                 disabled={disabled}
                 inputId={`${idPrefix}-${option.id}`}

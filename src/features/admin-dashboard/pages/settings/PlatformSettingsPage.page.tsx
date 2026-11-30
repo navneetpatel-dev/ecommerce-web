@@ -73,6 +73,13 @@ export function PlatformSettingsPage() {
       onWelcomeOfferMaxDiscountChange={settings.setWelcomeOfferMaxDiscount}
       onWelcomeOfferMinOrderChange={settings.setWelcomeOfferMinOrder}
       onWelcomeOfferValidDaysChange={settings.setWelcomeOfferValidDays}
+      onGiftCardsEnabledChange={settings.setGiftCardsEnabled}
+      onGiftCardMinAmountChange={settings.setGiftCardMinAmountInr}
+      onGiftCardMaxAmountChange={settings.setGiftCardMaxAmountInr}
+      onGiftCardValidityDaysChange={settings.setGiftCardValidityDays}
+      onGiftCardMaxDailyPurchasesChange={
+        settings.setGiftCardMaxDailyPurchasesPerUser
+      }
       onSave={settings.save}
     />
   );

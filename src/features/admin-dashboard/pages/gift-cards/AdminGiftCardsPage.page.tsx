@@ -6,7 +6,7 @@ import { RequirePermission } from "@/shared/components/system/RequirePermission.
 import { LABELS } from "@/shared/constants/labels";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { AdminGiftCardsFilters } from "../../components/gift-cards/AdminGiftCardsFilters.component";
-import { DeactivateGiftCardAction } from "../../components/gift-cards/DeactivateGiftCardAction.component";
+import { GiftCardLifecycleActions } from "../../components/gift-cards/GiftCardLifecycleActions.component";
 import { GiftCardLiabilityMetrics } from "../../components/gift-cards/GiftCardLiabilityMetrics.component";
 import { IssueGiftCardDialog } from "../../components/gift-cards/IssueGiftCardDialog.component";
 import { useAdminGiftCardsPage } from "../../hooks/gift-cards/useAdminGiftCardsPage.hook";
@@ -25,7 +25,13 @@ export function AdminGiftCardsPage() {
 function AdminGiftCardsContent() {
   const page = useAdminGiftCardsPage();
   const renderActions = (row: GiftCardView) => (
-    <DeactivateGiftCardAction card={row} onDeactivate={page.handleDeactivate} />
+    <GiftCardLifecycleActions
+      card={row}
+      onDeactivate={page.handleDeactivate}
+      onRetryRefund={page.handleRetryRefund}
+      onResend={page.handleResend}
+      onExtendExpiry={page.handleExtendExpiry}
+    />
   );
 
   return (

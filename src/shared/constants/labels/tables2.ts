@@ -14,6 +14,10 @@ export const tables2Labels = {
   uploadPromoBannerImage: "Upload a banner image to continue.",
   enterPromoBannerLinkUrl: "Enter a link URL to continue.",
   enterPromoBannerLinkTarget: "Enter a link target ID to continue.",
+  confirmActivatePromoBannerTitle: "Activate this banner?",
+  confirmActivatePromoBannerBody:
+    'Activate "{name}" so it can appear on the storefront homepage?',
+  couldNotActivatePromoBanner: "Could not activate promo banner.",
   confirmDeletePromoBannerTitle: "Delete this banner?",
   confirmDeletePromoBannerBody:
     'Delete "{name}"? The image will be removed from storage.',

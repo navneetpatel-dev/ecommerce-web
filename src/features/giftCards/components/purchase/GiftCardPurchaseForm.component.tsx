@@ -17,10 +17,7 @@ import {
 } from "@/shared/utils/formatting/orderFormat";
 import { giftCardsLabels } from "@/shared/constants/labels/giftCards";
 import { useGiftCardPurchase } from "../../hooks/purchase/useGiftCardPurchase.hook";
-import {
-  GIFT_CARD_MIN_AMOUNT_INR,
-  GIFT_CARD_MAX_AMOUNT_INR,
-} from "../../constants/gift-cards/giftCards.constants";
+import { useGiftCardConfig } from "../../api/gift-cards/giftCards.queries";
 import {
   GIFT_CARD_MESSAGE_MAX,
   GIFT_CARD_RECIPIENT_NAME_MAX,
@@ -40,6 +37,11 @@ export function GiftCardPurchaseForm() {
     successEmail,
     reset,
   } = useGiftCardPurchase();
+  const {
+    enabled: giftCardsEnabled,
+    minAmountInr,
+    maxAmountInr,
+  } = useGiftCardConfig();
   const [amount, setAmount] = useState<number | undefined>(500);
   const [recipientEmail, setRecipientEmail] = useState("");
   const [recipientName, setRecipientName] = useState("");
@@ -48,6 +50,18 @@ export function GiftCardPurchaseForm() {
     Partial<Record<GiftCardPurchaseField, boolean>>
   >({});
   const [submitted, setSubmitted] = useState(false);
+
+  if (!giftCardsEnabled) {
+    return (
+      <div className={styles.successCard}>
+        <h2 className={styles.successTitle}>Gift card purchases are paused</h2>
+        <p className={styles.successBody}>
+          Gift card purchases are temporarily disabled by the store
+          administrator. Please check back later.
+        </p>
+      </div>
+    );
+  }
 
   if (successAmount != null && successEmail) {
     return (
@@ -72,12 +86,15 @@ export function GiftCardPurchaseForm() {
     );
   }
 
-  const feErrors = validateGiftCardPurchaseForm({
-    amount,
-    recipientEmail,
-    recipientName,
-    message,
-  });
+  const feErrors = validateGiftCardPurchaseForm(
+    {
+      amount,
+      recipientEmail,
+      recipientName,
+      message,
+    },
+    { minAmountInr, maxAmountInr },
+  );
 
   const getFieldError = (field: GiftCardPurchaseField): string | undefined =>
     (touched[field] || submitted ? feErrors[field] : undefined) ??
@@ -138,16 +155,16 @@ export function GiftCardPurchaseForm() {
           required
           error={amountError}
           hint={formatLabel(giftCardsLabels.giftCardAmountHint, {
-            min: formatInr(GIFT_CARD_MIN_AMOUNT_INR),
-            max: formatInr(GIFT_CARD_MAX_AMOUNT_INR),
+            min: formatInr(minAmountInr),
+            max: formatInr(maxAmountInr),
           })}
         >
           <NumberInput
             id="gift-card-amount"
             value={amount}
             onChange={handleAmountChange}
-            min={GIFT_CARD_MIN_AMOUNT_INR}
-            max={GIFT_CARD_MAX_AMOUNT_INR}
+            min={minAmountInr}
+            max={maxAmountInr}
             step={50}
             allowOutOfRange
             prefix={CURRENCY_SYMBOL}

@@ -49,5 +49,11 @@ export function normalizeLoadedSettings(
     welcomeOfferMaxDiscount: settings.welcomeOfferMaxDiscount ?? 200,
     welcomeOfferMinOrder: settings.welcomeOfferMinOrder ?? 0,
     welcomeOfferValidDays: settings.welcomeOfferValidDays ?? 30,
+    giftCardsEnabled: settings.giftCardsEnabled !== false,
+    giftCardMinAmountInr: settings.giftCardMinAmountInr ?? 100,
+    giftCardMaxAmountInr: settings.giftCardMaxAmountInr ?? 10000,
+    giftCardValidityDays: settings.giftCardValidityDays ?? 365,
+    giftCardMaxDailyPurchasesPerUser:
+      settings.giftCardMaxDailyPurchasesPerUser ?? 10,
   };
 }

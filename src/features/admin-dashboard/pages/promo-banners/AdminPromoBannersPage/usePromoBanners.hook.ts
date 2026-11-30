@@ -21,6 +21,10 @@ export function usePromoBanners() {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [createSaving, setCreateSaving] = useState(false);
+  const [activationTarget, setActivationTarget] = useState<PromoBanner | null>(
+    null,
+  );
+  const [activationError, setActivationError] = useState<string | null>(null);
   const [activatingId, setActivatingId] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<PromoBanner | null>(null);
 
@@ -115,17 +119,36 @@ export function usePromoBanners() {
     void runDelete(deleteTarget);
   };
 
-  const onActivate = async (banner: PromoBanner) => {
+  const requestActivation = (banner: PromoBanner) => {
+    setActivationError(null);
+    setActivationTarget(banner);
+  };
+
+  const cancelActivation = () => {
+    if (activatingId) return;
+    setActivationTarget(null);
+  };
+
+  const handleActivationOpenChange = (open: boolean) => {
+    if (!open) cancelActivation();
+  };
+
+  const confirmActivation = async () => {
+    if (!activationTarget || activatingId) return;
     setMessage(null);
-    setActivatingId(banner.id);
+    setActivationError(null);
+    setActivatingId(activationTarget.id);
     try {
-      await homepageAdminApi.updateBanner(banner.id, {
+      await homepageAdminApi.updateBanner(activationTarget.id, {
         status: PROMO_BANNER_STATUS.ACTIVE,
       });
       setMessage(LABELS.promoBannerSaved);
-      await reload();
+      setActivationTarget(null);
+      await load();
     } catch (err) {
-      setMessage(getApiErrorMessage(err, LABELS.couldNotSavePromoBanner));
+      setActivationError(
+        getApiErrorMessage(err, LABELS.couldNotActivatePromoBanner),
+      );
     } finally {
       setActivatingId(null);
     }
@@ -158,7 +181,12 @@ export function usePromoBanners() {
     cancelDelete,
     handleDeleteOpenChange,
     confirmDelete,
-    onActivate,
+    activationTarget,
+    activationError,
+    requestActivation,
+    cancelActivation,
+    handleActivationOpenChange,
+    confirmActivation,
     activatingId,
     startEdit: edit.startEdit,
     cancelEdit: edit.cancelEdit,

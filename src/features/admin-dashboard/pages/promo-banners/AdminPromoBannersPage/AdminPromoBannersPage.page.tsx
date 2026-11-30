@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
-import { Plus, Trash2 } from "lucide-react";
+import { Check, Plus, Trash2 } from "lucide-react";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
 import { StatusDialog } from "@/shared/components/dialogs/StatusDialog.component";
 import { Badge } from "@/shared/components/ui/badge";
@@ -158,13 +158,40 @@ export function AdminPromoBannersPage() {
                 onCancelEdit={promo.cancelEdit}
                 onSaveEdit={promo.onSaveEdit}
                 onStartEdit={promo.startEdit}
-                onActivate={promo.onActivate}
+                onActivate={promo.requestActivation}
                 activatingId={promo.activatingId}
                 onDelete={promo.requestDelete}
               />
             )}
           </div>
         ) : null}
+
+        <StatusDialog
+          icon={Check}
+          open={promo.activationTarget !== null}
+          onOpenChange={promo.handleActivationOpenChange}
+          variant="success"
+          title={LABELS.confirmActivatePromoBannerTitle}
+          description={formatLabel(LABELS.confirmActivatePromoBannerBody, {
+            name: promo.activationTarget?.title ?? "",
+          })}
+          secondaryAction={{
+            label: LABELS.cancel,
+            disabled: promo.activatingId !== null,
+            onClick: promo.cancelActivation,
+          }}
+          primaryAction={{
+            label: LABELS.activate,
+            loading: promo.activatingId !== null,
+            onClick: promo.confirmActivation,
+          }}
+        >
+          {promo.activationError ? (
+            <p role="alert" className={adminPromoBannersPageStyles.errorText}>
+              {promo.activationError}
+            </p>
+          ) : null}
+        </StatusDialog>
 
         <StatusDialog
           icon={Trash2}

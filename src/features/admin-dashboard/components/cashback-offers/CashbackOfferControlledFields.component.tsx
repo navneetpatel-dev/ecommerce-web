@@ -12,7 +12,7 @@ import {
   type NumberInputProps,
 } from "@/shared/components/forms/NumberInput.component";
 import { Switch } from "@/shared/components/ui/switch";
-import { CouponScopeMultiSelect } from "../coupons/CouponScopeMultiSelect.component";
+import { CashbackCategoryMultiSelect } from "./CashbackCategoryMultiSelect.component";
 import type { CashbackOfferFormValues } from "../../schemas/cashback-offers/cashbackOfferForm.schema";
 
 type Form = UseFormReturn<CashbackOfferFormValues>;
@@ -117,8 +117,7 @@ export function OfferCategoriesField({
       name="categoryIds"
       control={form.control}
       render={({ field }) => (
-        <CouponScopeMultiSelect
-          scopeType="category"
+        <CashbackCategoryMultiSelect
           value={field.value}
           onChange={field.onChange}
           error={error}

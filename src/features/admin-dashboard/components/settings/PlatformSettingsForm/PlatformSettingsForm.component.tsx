@@ -14,6 +14,7 @@ import { WalletPointsSettingsSection } from "../WalletPointsSettingsSection.comp
 import { ScheduledReportsSettingsSection } from "./ScheduledReportsSettingsSection.component";
 import { MaintenanceSettingsSection } from "./MaintenanceSettingsSection.component";
 import { WelcomeOfferSettingsSection } from "./WelcomeOfferSettingsSection.component";
+import { GiftCardSettingsSection } from "./GiftCardSettingsSection.component";
 import { platformSettingsFormStyles } from "../../../styles/settings/platformSettingsForm.styles";
 
 interface PlatformSettingsFormProps {
@@ -65,6 +66,11 @@ interface PlatformSettingsFormProps {
   onWelcomeOfferMaxDiscountChange: (value: number) => void;
   onWelcomeOfferMinOrderChange: (value: number) => void;
   onWelcomeOfferValidDaysChange: (value: number) => void;
+  onGiftCardsEnabledChange: (value: boolean) => void;
+  onGiftCardMinAmountChange: (value: number) => void;
+  onGiftCardMaxAmountChange: (value: number) => void;
+  onGiftCardValidityDaysChange: (value: number) => void;
+  onGiftCardMaxDailyPurchasesChange: (value: number) => void;
   onSave: () => void;
 }
 
@@ -155,6 +161,15 @@ export function PlatformSettingsForm(props: PlatformSettingsFormProps) {
           onMaxDiscountChange={props.onWelcomeOfferMaxDiscountChange}
           onMinOrderChange={props.onWelcomeOfferMinOrderChange}
           onValidDaysChange={props.onWelcomeOfferValidDaysChange}
+        />
+
+        <GiftCardSettingsSection
+          form={form}
+          onEnabledChange={props.onGiftCardsEnabledChange}
+          onMinAmountChange={props.onGiftCardMinAmountChange}
+          onMaxAmountChange={props.onGiftCardMaxAmountChange}
+          onValidityDaysChange={props.onGiftCardValidityDaysChange}
+          onMaxDailyPurchasesChange={props.onGiftCardMaxDailyPurchasesChange}
         />
 
         <MaintenanceSettingsSection

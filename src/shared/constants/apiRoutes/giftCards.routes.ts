@@ -9,4 +9,9 @@ export const giftCardsRoutes = {
   adminList: "/api/gift-cards/admin",
   adminLiability: "/api/gift-cards/admin/liability",
   adminCancel: (id: string) => `/api/gift-cards/admin/${id}/cancel`,
+  adminRetryRefund: (id: string) => `/api/gift-cards/admin/${id}/retry-refund`,
+  adminResend: (id: string) => `/api/gift-cards/admin/${id}/resend`,
+  adminExtendExpiry: (id: string) =>
+    `/api/gift-cards/admin/${id}/extend-expiry`,
+  adminTimeline: (id: string) => `/api/gift-cards/admin/${id}/timeline`,
 } as const;

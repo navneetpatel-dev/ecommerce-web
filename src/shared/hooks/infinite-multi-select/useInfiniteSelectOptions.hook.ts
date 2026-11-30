@@ -9,20 +9,18 @@ import type {
   InfiniteMultiSelectPageResult,
 } from "../../types/infinite-multi-select/types";
 
-type UseInfiniteSelectOptionsArgs = {
+type UseInfiniteSelectOptionsArgs<Option extends InfiniteMultiSelectOption> = {
   disabled: boolean;
   fetchPage: (
     query: InfiniteMultiSelectPageQuery,
-  ) => Promise<InfiniteMultiSelectPageResult>;
+  ) => Promise<InfiniteMultiSelectPageResult<Option>>;
   pageSize: number;
 };
 
-export function useInfiniteSelectOptions({
-  disabled,
-  fetchPage,
-  pageSize,
-}: UseInfiniteSelectOptionsArgs) {
-  const [options, setOptions] = useState<InfiniteMultiSelectOption[]>([]);
+export function useInfiniteSelectOptions<
+  Option extends InfiniteMultiSelectOption,
+>({ disabled, fetchPage, pageSize }: UseInfiniteSelectOptionsArgs<Option>) {
+  const [options, setOptions] = useState<Option[]>([]);
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [query, setQueryState] = useState("");

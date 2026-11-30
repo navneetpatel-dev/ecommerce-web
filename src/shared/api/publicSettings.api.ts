@@ -18,6 +18,10 @@ export type PublicPlatformSettings = {
   walletMaxRechargeInr: number;
   walletMaxBalancePoints: number;
   walletRechargePresetsInr: number[];
+  giftCardsEnabled?: boolean;
+  giftCardMinAmountInr?: number;
+  giftCardMaxAmountInr?: number;
+  giftCardValidityDays?: number;
   /** Maintenance mode (B-11): the storefront proxy sends shoppers to /maintenance while on. */
   maintenanceEnabled?: boolean;
   maintenanceMessage?: string;

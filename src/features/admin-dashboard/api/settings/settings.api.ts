@@ -34,6 +34,7 @@ export type AdminPlatformSettings = PublicPlatformSettings & {
   scheduledReportsRecipients: string[];
   scheduledReportsDayOfWeek: number;
   scheduledReportsHourUtc: number;
+  giftCardMaxDailyPurchasesPerUser: number;
 };
 
 export const settingsApi = {
