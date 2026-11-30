@@ -5,7 +5,7 @@ import {
 } from "../../constants/gift-cards/giftCards.constants";
 
 export type GiftCardPurchaseField =
-  "amount" | "recipientEmail" | "recipientName" | "message";
+  "amount" | "recipientEmail" | "recipientName" | "message" | "expiresAt";
 
 export interface GiftCardPurchaseFormValues {
   amount: number | undefined;

@@ -2,6 +2,7 @@
 
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
+import { useFieldControl } from "@/shared/components/forms/fieldControl.context";
 import {
   Popover,
   PopoverContent,
@@ -23,6 +24,10 @@ interface DateTimePickerProps {
   onChange: (value: string) => void;
   mode?: "date" | "datetime";
   placeholder?: string;
+  /** Earliest selectable local date or ISO datetime, inclusive. */
+  min?: string;
+  /** Last selectable local calendar day (YYYY-MM-DD). */
+  maxDate?: string;
   disabled?: boolean;
   error?: boolean;
   className?: string;
@@ -35,11 +40,15 @@ export function DateTimePicker({
   onChange,
   mode = "datetime",
   placeholder,
+  min,
+  maxDate,
   disabled = false,
   error = false,
   className,
   id,
 }: DateTimePickerProps) {
+  const field = useFieldControl();
+  const invalid = error || field?.invalid;
   const resolvedPlaceholder =
     placeholder ?? (mode === "date" ? LABELS.pickDate : LABELS.pickDateTime);
   const {
@@ -50,6 +59,11 @@ export function DateTimePicker({
     draftDay,
     hour,
     minute,
+    previousMonthDisabled,
+    nextMonthDisabled,
+    isDayDisabled,
+    isHourDisabled,
+    isMinuteDisabled,
     handleOpenChange,
     handleSelectDay,
     handleHourChange,
@@ -57,18 +71,19 @@ export function DateTimePicker({
     handlePreviousMonth,
     handleNextMonth,
     handleDone,
-  } = useDateTimePicker(value, mode, onChange);
+  } = useDateTimePicker(value, mode, onChange, min, maxDate);
 
   return (
     <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
         <button
           type="button"
-          id={id}
+          id={id ?? field?.controlId}
+          aria-describedby={field?.describedById}
           disabled={disabled}
           className={cn(
             dateTimePickerStyles.trigger.base,
-            error
+            invalid
               ? dateTimePickerStyles.trigger.error
               : dateTimePickerStyles.trigger.defaultBorder,
             className,
@@ -101,6 +116,7 @@ export function DateTimePicker({
             type="button"
             aria-label={LABELS.previousMonth}
             className={dateTimePickerStyles.navButton}
+            disabled={previousMonthDisabled}
             onClick={handlePreviousMonth}
           >
             <ChevronLeft size={16} aria-hidden />
@@ -112,6 +128,7 @@ export function DateTimePicker({
             type="button"
             aria-label={LABELS.nextMonth}
             className={dateTimePickerStyles.navButton}
+            disabled={nextMonthDisabled}
             onClick={handleNextMonth}
           >
             <ChevronRight size={16} aria-hidden />
@@ -122,6 +139,7 @@ export function DateTimePicker({
           viewYear={viewYear}
           viewMonth={viewMonth}
           draftDay={draftDay}
+          isDayDisabled={isDayDisabled}
           onSelectDay={handleSelectDay}
         />
 
@@ -129,6 +147,8 @@ export function DateTimePicker({
           <TimeSelectors
             hour={hour}
             minute={minute}
+            isHourDisabled={isHourDisabled}
+            isMinuteDisabled={isMinuteDisabled}
             onHourChange={handleHourChange}
             onMinuteChange={handleMinuteChange}
           />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { DateTimePicker } from "@/shared/components/DateTimePicker";
 import { Gift, Plus } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
@@ -26,119 +26,54 @@ import {
 import {
   GIFT_CARD_MESSAGE_MAX,
   GIFT_CARD_RECIPIENT_NAME_MAX,
-  useGiftCardConfig,
-  useGiftCardPurchase,
-  validateGiftCardPurchaseForm,
-  type GiftCardPurchaseField,
 } from "@/features/giftCards";
+import { useIssueGiftCardDialog } from "../../hooks/gift-cards/useIssueGiftCardDialog.hook";
 
 interface IssueGiftCardDialogProps {
   onSuccess?: () => void;
 }
 
-const DEFAULT_AMOUNT = 500;
-
 export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
-  const [open, setOpen] = useState(false);
   const {
-    purchase,
-    isBusy,
+    open,
+    amount,
+    recipientEmail,
+    recipientName,
+    message,
+    expiresAt,
+    minExpiry,
     error,
-    fieldErrors: beFieldErrors,
-    clearFieldError,
-    reset,
-  } = useGiftCardPurchase();
-  const { minAmountInr, maxAmountInr } = useGiftCardConfig();
-  const [amount, setAmount] = useState<number | undefined>(DEFAULT_AMOUNT);
-  const [recipientEmail, setRecipientEmail] = useState("");
-  const [recipientName, setRecipientName] = useState("");
-  const [message, setMessage] = useState("");
-  const [touched, setTouched] = useState<
-    Partial<Record<GiftCardPurchaseField, boolean>>
-  >({});
-  const [submitted, setSubmitted] = useState(false);
+    amountError,
+    emailError,
+    nameError,
+    messageError,
+    expiryFieldError,
+    isBusy,
+    canSubmit,
+    minAmountInr,
+    maxAmountInr,
+    handleAmountChange,
+    handleEmailChange,
+    handleNameChange,
+    handleMessageChange,
+    handleExpiryChange,
+    clearExpiry,
+    handleOpenChange,
+    handleCancel,
+    handleSubmit,
+  } = useIssueGiftCardDialog(onSuccess);
 
-  const feErrors = validateGiftCardPurchaseForm(
-    {
-      amount,
-      recipientEmail,
-      recipientName,
-      message,
-    },
-    { minAmountInr, maxAmountInr },
-  );
-
-  const getFieldError = (field: GiftCardPurchaseField): string | undefined =>
-    (touched[field] || submitted ? feErrors[field] : undefined) ??
-    beFieldErrors[field];
-
-  const markTouched = (field: GiftCardPurchaseField) => {
-    setTouched((prev) => (prev[field] ? prev : { ...prev, [field]: true }));
-    clearFieldError(field);
-  };
-
-  const handleAmountChange = (val: number | undefined) => {
-    setAmount(val);
-    markTouched("amount");
-  };
-  const handleEmailChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setRecipientEmail(e.target.value);
-    markTouched("recipientEmail");
-  };
-  const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setRecipientName(e.target.value);
-    markTouched("recipientName");
-  };
-  const handleMessageChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
-    setMessage(e.target.value);
-    markTouched("message");
-  };
-
-  const resetForm = () => {
-    setAmount(DEFAULT_AMOUNT);
-    setRecipientEmail("");
-    setRecipientName("");
-    setMessage("");
-    setTouched({});
-    setSubmitted(false);
-    reset();
-  };
-
-  const canSubmit = Object.keys(feErrors).length === 0 && !isBusy;
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    if (Object.keys(feErrors).length > 0 || amount == null) return;
-
-    const opened = await purchase({
-      amount,
-      recipientEmail: recipientEmail.trim(),
-      recipientName: recipientName.trim() || undefined,
-      message: message.trim() || undefined,
-    });
-    if (!opened) return;
-
-    setOpen(false);
-    resetForm();
-    onSuccess?.();
-  };
-
-  const handleOpenChange = (nextOpen: boolean) => {
-    setOpen(nextOpen);
-    if (!nextOpen) {
-      resetForm();
-    }
-  };
-
-  const handleCancel = () => {
-    handleOpenChange(false);
-  };
-
-  const amountError = getFieldError("amount");
-  const emailError = getFieldError("recipientEmail");
-  const nameError = getFieldError("recipientName");
-  const messageError = getFieldError("message");
+  const clearExpiryAction = expiresAt ? (
+    <Button
+      type="button"
+      variant="ghost"
+      size="sm"
+      onClick={clearExpiry}
+      disabled={isBusy}
+    >
+      {LABELS.giftCardClearExpiry}
+    </Button>
+  ) : null;
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -231,6 +166,24 @@ export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
                 disabled={isBusy}
                 maxLength={GIFT_CARD_MESSAGE_MAX}
                 aria-invalid={messageError ? true : undefined}
+              />
+            </FormFieldFrame>
+
+            <FormFieldFrame
+              label={LABELS.giftCardOptionalExpiry}
+              htmlFor="gift-card-issue-expiry"
+              hint={LABELS.giftCardOptionalExpiryHint}
+              labelAction={clearExpiryAction}
+              error={expiryFieldError}
+            >
+              <DateTimePicker
+                id="gift-card-issue-expiry"
+                mode="date"
+                value={expiresAt}
+                placeholder={LABELS.giftCardNoExpiry}
+                min={minExpiry}
+                disabled={isBusy}
+                onChange={handleExpiryChange}
               />
             </FormFieldFrame>
 

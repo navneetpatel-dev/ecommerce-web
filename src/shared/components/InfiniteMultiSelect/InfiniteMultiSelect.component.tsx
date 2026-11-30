@@ -31,6 +31,7 @@ function InfiniteMultiSelectBody<Option extends InfiniteMultiSelectOption>({
   emptyMessage = LABELS.noResults,
   noneSelectedLabel = LABELS.noneSelected,
   selectedCountLabel = LABELS.selectedCount,
+  showSummary = true,
   error = false,
   disabled = false,
   pageSize = DEFAULT_PAGE_LIMIT,
@@ -116,11 +117,13 @@ function InfiniteMultiSelectBody<Option extends InfiniteMultiSelectOption>({
           </>
         )}
       </div>
-      <p className={infiniteMultiSelectStyles.summaryText}>
-        {value.length === 0
-          ? noneSelectedLabel
-          : formatLabel(selectedCountLabel, { count: String(value.length) })}
-      </p>
+      {showSummary ? (
+        <p className={infiniteMultiSelectStyles.summaryText}>
+          {value.length === 0
+            ? noneSelectedLabel
+            : formatLabel(selectedCountLabel, { count: String(value.length) })}
+        </p>
+      ) : null}
     </div>
   );
 }

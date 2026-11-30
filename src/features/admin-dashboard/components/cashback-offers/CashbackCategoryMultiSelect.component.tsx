@@ -3,6 +3,9 @@
 import { ProductCategoryOption } from "@/features/products";
 import { InfiniteMultiSelect } from "@/shared/components/InfiniteMultiSelect";
 import { LABELS } from "@/shared/constants/labels";
+import { useCashbackCategorySelection } from "../../hooks/cashback-offers/useCashbackCategorySelection.hook";
+import { adminCashbackOffersStyles as styles } from "../../styles/cashback-offers/adminCashbackOffers.styles";
+import { CashbackCategorySelectionSummary } from "./CashbackCategorySelection.component";
 import {
   fetchCashbackCategoryOptions,
   type CashbackCategoryOption,
@@ -35,16 +38,29 @@ export function CashbackCategoryMultiSelect({
   onChange,
   error,
 }: CashbackCategoryMultiSelectProps) {
+  const { items, loading, remove } = useCashbackCategorySelection(
+    value,
+    onChange,
+  );
+
   return (
-    <InfiniteMultiSelect
-      value={value}
-      onChange={onChange}
-      error={error}
-      fetchPage={fetchCashbackCategoryOptions}
-      renderOption={renderCategory}
-      searchPlaceholder={LABELS.searchCategories}
-      emptyMessage={LABELS.noCategoriesFound}
-      idPrefix="cashback-category"
-    />
+    <div className={styles.categoryField}>
+      <CashbackCategorySelectionSummary
+        items={items}
+        loading={loading}
+        onRemove={remove}
+      />
+      <InfiniteMultiSelect
+        value={value}
+        onChange={onChange}
+        error={error}
+        fetchPage={fetchCashbackCategoryOptions}
+        renderOption={renderCategory}
+        searchPlaceholder={LABELS.searchCategories}
+        emptyMessage={LABELS.noCategoriesFound}
+        showSummary={false}
+        idPrefix="cashback-category"
+      />
+    </div>
   );
 }

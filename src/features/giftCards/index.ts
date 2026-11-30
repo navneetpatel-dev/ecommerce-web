@@ -2,6 +2,11 @@
 export { GiftCardPurchasePage } from "./pages/purchase/GiftCardPurchasePage.page";
 export { GiftCardRedeemPage } from "./pages/redeem/GiftCardRedeemPage.page";
 export { MyGiftCardsPage } from "./pages/mine/MyGiftCardsPage.page";
+export {
+  formatGiftCardExpiry,
+  giftCardExpiryDateError,
+  giftCardExtensionRange,
+} from "./utils/gift-cards/giftCardExpiry";
 export { giftCardsApi } from "./api/gift-cards/giftCards.api";
 export {
   giftCardsKeys,

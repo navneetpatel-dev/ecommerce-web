@@ -11,3 +11,8 @@ export function istDateString(moment: Date = new Date(), daysAgo = 0): string {
     .toISOString()
     .slice(0, 10);
 }
+
+/** The instant today's India calendar date began. */
+export function istStartOfDay(moment: Date = new Date()): Date {
+  return new Date(`${istDateString(moment)}T00:00:00+05:30`);
+}

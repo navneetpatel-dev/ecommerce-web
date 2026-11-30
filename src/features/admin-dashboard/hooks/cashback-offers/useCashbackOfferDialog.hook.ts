@@ -9,7 +9,7 @@ import { useApiFormErrors } from "@/shared/hooks/forms/useApiFormErrors.hook";
 import { useUnsavedChanges } from "@/shared/hooks/forms/useUnsavedChanges.hook";
 import { notifySuccess } from "@/shared/stores/notifications/toast.store";
 import {
-  CashbackOfferFormSchema,
+  createCashbackOfferFormSchema,
   cashbackOfferToFormValues,
   toCashbackOfferInput,
   type CashbackOfferFormValues,
@@ -20,7 +20,7 @@ export function useCashbackOfferDialog(offer: CashbackOffer | null) {
   const [open, setOpen] = useState(false);
   const save = useSaveCashbackOffer();
   const form = useForm<CashbackOfferFormValues>({
-    resolver: zodResolver(CashbackOfferFormSchema),
+    resolver: zodResolver(createCashbackOfferFormSchema(offer?.startsAt)),
     mode: "onTouched",
     defaultValues: cashbackOfferToFormValues(offer),
   });

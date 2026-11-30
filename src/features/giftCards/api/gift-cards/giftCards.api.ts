@@ -34,7 +34,7 @@ export type GiftCardPublicView = {
   amount: number;
   status:
     "PENDING" | "ACTIVE" | "REDEEMED" | "EXPIRED" | "CANCELLED" | "FAILED";
-  expiresAt: string;
+  expiresAt: string | null;
   /** Who sent it, by name, and their note (C-13); older APIs leave them out. */
   fromName?: string | null;
   message?: string | null;
@@ -45,6 +45,10 @@ export type PurchaseGiftCardPayload = {
   recipientEmail: string;
   recipientName?: string;
   message?: string;
+};
+
+export type AdminIssueGiftCardPayload = PurchaseGiftCardPayload & {
+  expiresAt?: string | null;
 };
 
 export type GiftCardStatus = GiftCardPublicView["status"];
@@ -61,7 +65,7 @@ export type GiftCardView = {
   recipientName: string | null;
   message: string | null;
   purchasedAt: string;
-  expiresAt: string;
+  expiresAt: string | null;
   redeemedAt: string | null;
   paid?: boolean;
   refundStatus?: "NONE" | "INITIATED" | "SUCCEEDED" | "FAILED";
@@ -117,6 +121,8 @@ export type AdminGiftCardListParams = {
 export const giftCardsApi = {
   purchase: (payload: PurchaseGiftCardPayload) =>
     apiClient.post<GiftCardCheckout>(API.giftCards.purchase, payload),
+  adminIssue: (payload: AdminIssueGiftCardPayload) =>
+    apiClient.post<GiftCardCheckout>(API.giftCards.adminIssue, payload),
   verify: (payload: RazorpaySignaturePayload & { giftCardId?: string }) =>
     apiClient.post<GiftCardVerifyResult>(API.giftCards.verify, payload),
   redeem: (code: string) =>

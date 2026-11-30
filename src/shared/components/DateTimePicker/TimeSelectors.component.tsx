@@ -14,6 +14,8 @@ import { HOURS, MINUTES } from "../../utils/date-time-picker/utils";
 interface TimeSelectorsProps {
   hour: string;
   minute: string;
+  isHourDisabled: (hour: string) => boolean;
+  isMinuteDisabled: (minute: string) => boolean;
   onHourChange: (hour: string) => void;
   onMinuteChange: (minute: string) => void;
 }
@@ -21,6 +23,8 @@ interface TimeSelectorsProps {
 export function TimeSelectors({
   hour,
   minute,
+  isHourDisabled,
+  isMinuteDisabled,
   onHourChange,
   onMinuteChange,
 }: TimeSelectorsProps) {
@@ -36,7 +40,7 @@ export function TimeSelectors({
           </SelectTrigger>
           <SelectContent>
             {HOURS.map((h) => (
-              <SelectItem key={h} value={h}>
+              <SelectItem key={h} value={h} disabled={isHourDisabled(h)}>
                 {h}
               </SelectItem>
             ))}
@@ -53,7 +57,7 @@ export function TimeSelectors({
           </SelectTrigger>
           <SelectContent>
             {MINUTES.map((m) => (
-              <SelectItem key={m} value={m}>
+              <SelectItem key={m} value={m} disabled={isMinuteDisabled(m)}>
                 {m}
               </SelectItem>
             ))}

@@ -11,7 +11,7 @@ export const dateTimePickerStyles = {
   popoverContent: "w-[min(100vw-2rem,20rem)] space-y-4 p-3",
   header: "flex items-center justify-between gap-2",
   navButton:
-    "flex h-8 w-8 items-center justify-center rounded-sm text-ink-muted transition-colors hover:bg-brand-subtle hover:text-ink",
+    "flex h-8 w-8 items-center justify-center rounded-sm text-ink-muted transition-colors enabled:hover:bg-brand-subtle enabled:hover:text-ink disabled:cursor-not-allowed disabled:opacity-40",
   monthLabel: "text-[0.875rem] font-semibold tracking-tight text-ink",
   footer: "flex justify-end gap-2",
   calendar: {
@@ -22,7 +22,8 @@ export const dateTimePickerStyles = {
     dayButtonBase:
       "flex h-8 items-center justify-center rounded-sm text-body-sm tabular-nums transition-colors",
     dayButtonSelected: "bg-brand font-semibold text-paper",
-    dayButtonDefault: "text-ink hover:bg-brand-subtle",
+    dayButtonDefault:
+      "text-ink enabled:hover:bg-brand-subtle disabled:cursor-not-allowed disabled:opacity-40",
     dayButtonToday: "ring-1 ring-brand/50",
   },
   timeSelectors: {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarPlus, History, Mail, RotateCcw } from "lucide-react";
+import { History, Mail, RotateCcw } from "lucide-react";
 import {
   giftCardsApi,
   type GiftCardTimelineEvent,
@@ -16,6 +16,7 @@ import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { formatDate } from "@/shared/utils/formatting/formatDate";
 import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
 import { DeactivateGiftCardAction } from "./DeactivateGiftCardAction.component";
+import { ExtendGiftCardExpiryAction } from "./ExtendGiftCardExpiryAction.component";
 
 interface GiftCardLifecycleActionsProps {
   card: GiftCardView;
@@ -37,15 +38,6 @@ interface GiftCardLifecycleActionsProps {
   ) => Promise<void>;
 }
 
-function defaultExtensionDate(currentExpiresAt: string): string {
-  const base = new Date(currentExpiresAt);
-  const now = new Date();
-  const target = base.getTime() > now.getTime() ? base : now;
-  const next = new Date(target);
-  next.setDate(next.getDate() + 90);
-  return next.toISOString().slice(0, 10);
-}
-
 export function GiftCardLifecycleActions({
   card,
   onDeactivate,
@@ -54,9 +46,6 @@ export function GiftCardLifecycleActions({
   onExtendExpiry,
 }: GiftCardLifecycleActionsProps) {
   const [resendEmail, setResendEmail] = useState(card.recipientEmail);
-  const [extendDate, setExtendDate] = useState(() =>
-    defaultExtensionDate(card.expiresAt),
-  );
   const [timelineOpen, setTimelineOpen] = useState(false);
   const [timelineLoading, setTimelineLoading] = useState(false);
   const [timelineError, setTimelineError] = useState<string | null>(null);
@@ -118,40 +107,13 @@ export function GiftCardLifecycleActions({
         </AdminConfirmAction>
       ) : null}
 
-      {canExtend ? (
-        <AdminConfirmAction
-          label="Extend expiry"
-          icon={CalendarPlus}
-          dialogVariant="warning"
-          tone="edit"
-          title={`Extend expiry for ${card.code}`}
-          description="Set a new future expiry date. Expired paid cards will become active again."
-          confirmLabel="Update expiry"
-          requireReason
-          reasonHint="e.g. Goodwill extension for customer support ticket"
-          onOpen={() => setExtendDate(defaultExtensionDate(card.expiresAt))}
-          onConfirm={(reason) =>
-            onExtendExpiry(
-              card.id,
-              new Date(`${extendDate}T23:59:59.999Z`).toISOString(),
-              reason ?? "",
-            )
-          }
-        >
-          <FormFieldFrame
-            label="New expiry date"
-            htmlFor={`gc-extend-${card.id}`}
-            required
-          >
-            <Input
-              id={`gc-extend-${card.id}`}
-              type="date"
-              value={extendDate}
-              min={new Date().toISOString().slice(0, 10)}
-              onChange={(e) => setExtendDate(e.target.value)}
-            />
-          </FormFieldFrame>
-        </AdminConfirmAction>
+      {canExtend && card.expiresAt ? (
+        <ExtendGiftCardExpiryAction
+          cardId={card.id}
+          code={card.code}
+          expiresAt={card.expiresAt}
+          onExtend={onExtendExpiry}
+        />
       ) : null}
 
       <DeactivateGiftCardAction card={card} onDeactivate={onDeactivate} />

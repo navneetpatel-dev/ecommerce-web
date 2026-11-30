@@ -12,6 +12,7 @@ interface UseAdminConfirmActionParams {
   tone?: AdminActionTone;
   requireReason?: boolean;
   reasonHint?: string;
+  confirmDisabledHint?: string;
   /** The API's length limits for the reason; without them any non-blank text will do. */
   reasonLimits?: { min: number; max: number };
   onOpen?: () => void;
@@ -23,6 +24,7 @@ export function useAdminConfirmAction({
   tone,
   requireReason = false,
   reasonHint = LABELS.enterRejectionReason,
+  confirmDisabledHint,
   reasonLimits,
   onOpen,
   onConfirm,
@@ -61,7 +63,7 @@ export function useAdminConfirmAction({
     requireReason && reasonTrimmed.length < (reasonLimits?.min ?? 1);
 
   const run = async () => {
-    if (reasonMissing) return;
+    if (reasonMissing || confirmDisabledHint) return;
     setLoading(true);
     setActionError(null);
     try {
@@ -76,7 +78,7 @@ export function useAdminConfirmAction({
   };
 
   const reasonFieldHint = reasonMissing ? reasonHint : undefined;
-  const primaryDisabledHint = reasonMissing ? reasonHint : undefined;
+  const primaryDisabledHint = reasonMissing ? reasonHint : confirmDisabledHint;
 
   return {
     open,

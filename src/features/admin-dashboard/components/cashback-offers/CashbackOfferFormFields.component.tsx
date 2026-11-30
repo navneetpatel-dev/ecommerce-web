@@ -11,7 +11,7 @@ import {
   OfferCategoriesField,
   OfferDateTimePicker,
   OfferNumberInput,
-  OfferPaymentMethodField,
+  OfferPaymentMethodsField,
 } from "./CashbackOfferControlledFields.component";
 
 interface CashbackOfferFormFieldsProps {
@@ -92,28 +92,15 @@ export function CashbackOfferFormFields({
         <OfferCategoriesField form={form} />
       </FormFieldFrame>
 
-      <FormFieldFrame
-        label={LABELS.cashbackOfferPaymentMethods}
-        hint={LABELS.cashbackOfferPaymentMethodsHint}
-      >
-        <div className={styles.checkboxRow}>
-          <OfferPaymentMethodField
-            form={form}
-            method="RAZORPAY"
-            label={LABELS.cashbackOfferPayOnline}
-          />
-          <OfferPaymentMethodField
-            form={form}
-            method="COD"
-            label={LABELS.cashbackOfferPayCod}
-          />
-        </div>
+      <FormFieldFrame label={LABELS.cashbackOfferPaymentMethods}>
+        <OfferPaymentMethodsField form={form} />
       </FormFieldFrame>
 
       <div className={styles.gridTwo}>
         <FormFieldFrame
           label={LABELS.cashbackOfferStarts}
           htmlFor="cashback-offer-starts"
+          hint={LABELS.cashbackOfferStartsHint}
           error={errors.startsAt?.message}
         >
           <OfferDateTimePicker

@@ -40,6 +40,7 @@ export interface InfiniteMultiSelectProps<
   emptyMessage?: string;
   noneSelectedLabel?: string;
   selectedCountLabel?: string;
+  showSummary?: boolean;
   error?: boolean;
   disabled?: boolean;
   pageSize?: number;

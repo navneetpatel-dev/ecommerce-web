@@ -6,6 +6,7 @@ export const giftCardsRoutes = {
   byCode: (code: string) => `/api/gift-cards/${encodeURIComponent(code)}`,
   mine: "/api/gift-cards/mine",
   resend: (id: string) => `/api/gift-cards/${id}/resend`,
+  adminIssue: "/api/gift-cards/admin/issue",
   adminList: "/api/gift-cards/admin",
   adminLiability: "/api/gift-cards/admin/liability",
   adminCancel: (id: string) => `/api/gift-cards/admin/${id}/cancel`,

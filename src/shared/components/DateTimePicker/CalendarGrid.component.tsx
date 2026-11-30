@@ -13,6 +13,7 @@ interface CalendarGridProps {
   viewYear: number;
   viewMonth: number;
   draftDay: Date;
+  isDayDisabled: (day: Date) => boolean;
   onSelectDay: (day: Date) => void;
 }
 
@@ -20,6 +21,7 @@ export function CalendarGrid({
   viewYear,
   viewMonth,
   draftDay,
+  isDayDisabled,
   onSelectDay,
 }: CalendarGridProps) {
   const days = useMemo(() => {
@@ -51,19 +53,22 @@ export function CalendarGrid({
               className={dateTimePickerStyles.calendar.emptyCell}
             />
           );
-        const isSelected = sameDay(day, draftDay);
+        const disabled = isDayDisabled(day);
+        const isSelected = !disabled && sameDay(day, draftDay);
         const isToday = sameDay(day, today);
         const selectDay = () => onSelectDay(day);
         return (
           <button
             key={day.toISOString()}
             type="button"
+            disabled={disabled}
             className={cn(
               dateTimePickerStyles.calendar.dayButtonBase,
               isSelected
                 ? dateTimePickerStyles.calendar.dayButtonSelected
                 : dateTimePickerStyles.calendar.dayButtonDefault,
-              !isSelected &&
+              !disabled &&
+                !isSelected &&
                 isToday &&
                 dateTimePickerStyles.calendar.dayButtonToday,
             )}

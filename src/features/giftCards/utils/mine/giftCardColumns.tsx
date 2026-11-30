@@ -2,6 +2,7 @@ import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { CopyTextButton } from "@/shared/components/actions/CopyTextButton.component";
 import type { DataTableColumn } from "@/shared/components/DataTable";
 import { LABELS } from "@/shared/constants/labels";
+import { formatGiftCardExpiry } from "../gift-cards/giftCardExpiry";
 import { formatDate } from "@/shared/utils/formatting/formatDate";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import type { GiftCardView } from "../../api/gift-cards/giftCards.api";
@@ -52,7 +53,9 @@ export function buildPurchasedGiftCardColumns(): DataTableColumn<GiftCardView>[]
       id: "expires",
       header: LABELS.giftCardExpires,
       cell: (row) =>
-        row.redeemedAt ? formatDate(row.redeemedAt) : formatDate(row.expiresAt),
+        row.redeemedAt
+          ? formatDate(row.redeemedAt)
+          : formatGiftCardExpiry(row.expiresAt),
     },
   ];
 }

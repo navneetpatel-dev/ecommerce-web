@@ -26,6 +26,7 @@ interface AdminConfirmActionProps {
   tone?: AdminActionTone;
   triggerVariant?: ButtonVariant;
   confirmLabel?: string;
+  confirmDisabledHint?: string;
   triggerClassName?: string;
   requireReason?: boolean;
   reasonLabel?: string;
@@ -54,6 +55,7 @@ export function AdminConfirmAction({
   tone,
   triggerVariant = "outline",
   confirmLabel,
+  confirmDisabledHint,
   triggerClassName,
   requireReason = false,
   reasonLabel = LABELS.reasonRequired,
@@ -87,6 +89,7 @@ export function AdminConfirmAction({
     requireReason,
     reasonHint,
     reasonLimits,
+    confirmDisabledHint,
     onOpen,
     onConfirm,
   });
@@ -143,7 +146,7 @@ export function AdminConfirmAction({
         primaryAction={{
           label: confirmButtonLabel,
           loading,
-          disabled: reasonMissing,
+          disabled: reasonMissing || Boolean(confirmDisabledHint),
           disabledHint: primaryDisabledHint,
           onClick: run,
         }}

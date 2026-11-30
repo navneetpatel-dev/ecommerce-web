@@ -2,6 +2,8 @@
 
 import {
   Controller,
+  useController,
+  useWatch,
   type ControllerRenderProps,
   type UseFormReturn,
 } from "react-hook-form";
@@ -12,6 +14,11 @@ import {
   type NumberInputProps,
 } from "@/shared/components/forms/NumberInput.component";
 import { Switch } from "@/shared/components/ui/switch";
+import { LABELS } from "@/shared/constants/labels";
+import { cn } from "@/shared/utils/dom/cn";
+import { adminCashbackOffersStyles as styles } from "../../styles/cashback-offers/adminCashbackOffers.styles";
+import { parseValue } from "@/shared/utils/date-time-picker/utils";
+import { istStartOfDay } from "@/shared/utils/formatting/istDate";
 import { CashbackCategoryMultiSelect } from "./CashbackCategoryMultiSelect.component";
 import type { CashbackOfferFormValues } from "../../schemas/cashback-offers/cashbackOfferForm.schema";
 
@@ -72,32 +79,32 @@ export function OfferDateTimePicker({
   id: string;
   error?: boolean;
 }) {
-  return (
-    <Controller
-      name={name}
-      control={form.control}
-      render={({ field }) => <BoundDate field={field} id={id} error={error} />}
-    />
-  );
-}
+  const { field } = useController({ name, control: form.control });
+  const startsAt = useWatch({
+    control: form.control,
+    name: "startsAt",
+    disabled: name === "startsAt",
+  });
+  const start = parseValue(startsAt);
+  const min =
+    name === "startsAt"
+      ? istStartOfDay().toISOString()
+      : start
+        ? new Date(start.getTime() + 1).toISOString()
+        : undefined;
 
-function BoundDate({
-  field,
-  id,
-  error,
-}: {
-  field: ControllerRenderProps<CashbackOfferFormValues, DateName>;
-  id: string;
-  error?: boolean;
-}) {
   const handleChange = (iso: string) => {
     field.onChange(iso);
     field.onBlur();
+    if (name === "startsAt" && form.getValues("endsAt")) {
+      void form.trigger("endsAt");
+    }
   };
   return (
     <DateTimePicker
       id={id}
       mode="datetime"
+      min={min}
       value={field.value || undefined}
       onChange={handleChange}
       error={error}
@@ -143,7 +150,40 @@ export function OfferActiveSwitch({ form, id }: { form: Form; id: string }) {
   );
 }
 
-export function OfferPaymentMethodField({
+export function OfferPaymentMethodsField({ form }: { form: Form }) {
+  const paymentMethods = useWatch({
+    control: form.control,
+    name: "paymentMethods",
+  });
+
+  return (
+    <div className={styles.paymentMethods}>
+      {paymentMethods.length === 0 ? (
+        <p className={styles.scopeNote} role="status">
+          {LABELS.cashbackOfferAllPayments}
+        </p>
+      ) : null}
+      <div
+        className={styles.checkboxRow}
+        role="group"
+        aria-label={LABELS.cashbackOfferPaymentMethods}
+      >
+        <OfferPaymentMethodField
+          form={form}
+          method="RAZORPAY"
+          label={LABELS.cashbackOfferPayOnline}
+        />
+        <OfferPaymentMethodField
+          form={form}
+          method="COD"
+          label={LABELS.cashbackOfferPayCod}
+        />
+      </div>
+    </div>
+  );
+}
+
+function OfferPaymentMethodField({
   form,
   method,
   label,
@@ -178,10 +218,17 @@ function BoundPaymentMethod({
         ? [...field.value.filter((value) => value !== method), method]
         : field.value.filter((value) => value !== method),
     );
+  const checked = field.value.includes(method);
+  const className = cn(
+    styles.paymentOption,
+    checked && styles.paymentOptionSelected,
+  );
+
   return (
     <CheckboxField
       id={`cashback-offer-pay-${method}`}
-      checked={field.value.includes(method)}
+      checked={checked}
+      className={className}
       onCheckedChange={handleChange}
       label={label}
     />

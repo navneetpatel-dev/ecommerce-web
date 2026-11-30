@@ -2,6 +2,7 @@ import type { DataTableColumn } from "@/shared/components/DataTable";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { LABELS } from "@/shared/constants/labels";
 import { formatDate } from "@/shared/utils/formatting/formatDate";
+import { formatGiftCardExpiry } from "@/features/giftCards";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import type { GiftCardView } from "@/features/giftCards";
 import { adminGiftCardsStyles as styles } from "../../styles/gift-cards/adminGiftCards.styles";
@@ -63,7 +64,7 @@ export function buildAdminGiftCardColumns(): DataTableColumn<GiftCardView>[] {
     {
       id: "expires",
       header: LABELS.giftCardExpires,
-      cell: (row) => formatDate(row.expiresAt),
+      cell: (row) => formatGiftCardExpiry(row.expiresAt),
     },
   ];
 }
