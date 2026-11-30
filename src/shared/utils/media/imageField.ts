@@ -36,6 +36,7 @@ const IMAGE_FIELD_KEYS = new Set([
   "attachments",
   "documenturl",
   "documenturls",
+  "media",
 ]);
 
 export function isImageFieldKey(key: string): boolean {
@@ -80,6 +81,43 @@ export function extractImageUrls(value: unknown): string[] {
     const row = value as Record<string, unknown>;
     const nested = row.url ?? row.imageUrl ?? row.src;
     if (typeof nested === "string") return extractImageUrls(nested);
+  }
+
+  return [];
+}
+
+export type MediaItemEntry = {
+  url: string;
+  kind: "image" | "video";
+};
+
+function isLikelyVideoUrl(url: string): boolean {
+  return /\.(mp4|webm|mov|m4v|ogg)(\?|$)/i.test(url.trim());
+}
+
+/** Normalize a detail/table cell value into typed image/video entries. */
+export function extractMediaItems(value: unknown): MediaItemEntry[] {
+  if (typeof value === "string") {
+    return extractImageUrls(value).map((url) => ({
+      url,
+      kind: isLikelyVideoUrl(url) ? "video" : "image",
+    }));
+  }
+
+  if (Array.isArray(value)) {
+    return value.flatMap((item) => extractMediaItems(item));
+  }
+
+  if (value != null && typeof value === "object") {
+    const row = value as Record<string, unknown>;
+    const nested = row.url ?? row.imageUrl ?? row.src ?? row.href ?? row.path;
+    if (typeof nested === "string") {
+      const urls = extractImageUrls(nested);
+      const isVideo =
+        String(row.type ?? "").toUpperCase() === "VIDEO" ||
+        isLikelyVideoUrl(nested);
+      return urls.map((url) => ({ url, kind: isVideo ? "video" : "image" }));
+    }
   }
 
   return [];

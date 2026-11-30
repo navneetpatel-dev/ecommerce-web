@@ -1,8 +1,7 @@
 import { CircleX, Eraser } from "lucide-react";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
-import { reviewsApi, ReviewMediaModerationAction } from "@/features/reviews";
-import type { ReviewMediaItem } from "@/shared/api/types";
+import { reviewsApi } from "@/features/reviews";
 import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
 import { adminRowLabel } from "../../utils/shared/adminRowLabel";
 import type { AdminDataRow } from "../../hooks/shared/useAdminDataList.hook";
@@ -23,9 +22,6 @@ export function ReviewModerationActions({
 
   return (
     <>
-      <ReviewMediaModerationAction
-        media={row.media as ReviewMediaItem[] | undefined}
-      />
       <AdminConfirmAction
         label={LABELS.approve}
         dialogVariant="success"

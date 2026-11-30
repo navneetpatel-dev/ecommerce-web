@@ -2,7 +2,7 @@
 
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { LABELS } from "@/shared/constants/labels";
-import { extractImageUrls } from "@/shared/utils/media/imageField";
+import { extractMediaItems } from "@/shared/utils/media/imageField";
 import { recordDetailImageStyles } from "../../styles/dialogs/dialogComponents.styles";
 
 const stopLinkPropagation = (event: { stopPropagation: () => void }) =>
@@ -20,14 +20,15 @@ export function RecordDetailImage({
   alt,
   fieldKey = "",
 }: RecordDetailImageProps) {
-  const urls = extractImageUrls(value);
+  const items = extractMediaItems(value);
 
-  if (urls.length === 0) {
+  if (items.length === 0) {
     return <span className={recordDetailImageStyles.dash}>—</span>;
   }
 
   const isBanner =
-    urls.length === 1 &&
+    items.length === 1 &&
+    items[0].kind === "image" &&
     (fieldKey.toLowerCase().includes("banner") ||
       fieldKey.toLowerCase().includes("cover"));
 
@@ -35,7 +36,7 @@ export function RecordDetailImage({
     return (
       <div className={recordDetailImageStyles.singleBannerContainer}>
         <a
-          href={urls[0]}
+          href={items[0].url}
           target="_blank"
           rel="noopener noreferrer"
           className={recordDetailImageStyles.singleBannerLink}
@@ -43,7 +44,7 @@ export function RecordDetailImage({
         >
           <div className={recordDetailImageStyles.singleBannerThumb}>
             <MediaImage
-              src={urls[0]}
+              src={items[0].url}
               alt={alt}
               unavailableLabel={LABELS.imageNotAvailable}
               sizes="(max-width: 768px) 100vw, 720px"
@@ -57,26 +58,38 @@ export function RecordDetailImage({
 
   return (
     <div className={recordDetailImageStyles.container}>
-      {urls.map((url) => (
-        <a
-          key={url}
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={recordDetailImageStyles.link}
-          onClick={stopLinkPropagation}
-        >
-          <div className={recordDetailImageStyles.thumb}>
-            <MediaImage
-              src={url}
-              alt={alt}
-              unavailableLabel={LABELS.imageNotAvailable}
-              sizes="(max-width: 640px) 140px, 160px"
-              imageClassName={recordDetailImageStyles.image}
+      {items.map((item) =>
+        item.kind === "video" ? (
+          <div key={item.url} className={recordDetailImageStyles.thumb}>
+            <video
+              src={item.url}
+              controls
+              preload="metadata"
+              playsInline
+              className="h-full w-full rounded-sm object-cover bg-black"
             />
           </div>
-        </a>
-      ))}
+        ) : (
+          <a
+            key={item.url}
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={recordDetailImageStyles.link}
+            onClick={stopLinkPropagation}
+          >
+            <div className={recordDetailImageStyles.thumb}>
+              <MediaImage
+                src={item.url}
+                alt={alt}
+                unavailableLabel={LABELS.imageNotAvailable}
+                sizes="(max-width: 640px) 140px, 160px"
+                imageClassName={recordDetailImageStyles.image}
+              />
+            </div>
+          </a>
+        ),
+      )}
     </div>
   );
 }
