@@ -13,9 +13,45 @@ import { buildReportExportFilenameFallback } from "@/shared/utils/files/download
 import type {
   AdminAnalytics,
   VendorInfo,
+  VendorDetail,
   ProductDetail,
 } from "@/shared/api/types";
 import { adminCouponsApi } from "./adminCoupons.api";
+
+export interface AdminCreateVendorPayload {
+  ownerMode: "NEW_USER" | "EXISTING_USER";
+  existingUserId?: string;
+  owner?: {
+    name: string;
+    email: string;
+    phone?: string | null;
+    onboardingMode: "INVITE" | "PASSWORD";
+    password?: string;
+    emailVerified?: boolean;
+    mustChangePassword?: boolean;
+  };
+  businessName: string;
+  entityType: string;
+  categoryIds: string[];
+  gstNumber?: string;
+  state?: string;
+  addressLine1?: string | null;
+  city?: string | null;
+  pincode?: string | null;
+  description?: string;
+  bankDetails: {
+    accountHolderName: string;
+    accountNumber: string;
+    ifscCode: string;
+    bankName: string;
+  };
+  panHolderName?: string;
+  bankAccountHolderName?: string;
+  commissionRate?: number | null;
+  payoutFrequency?: "WEEKLY" | "BIWEEKLY" | "MONTHLY" | null;
+  codEnabled?: boolean;
+  returnShippingFee?: number | null;
+}
 
 export const adminApi = {
   ...adminCouponsApi,
@@ -65,6 +101,12 @@ export const adminApi = {
     }),
   unsuspendVendor: (id: string) => apiClient.patch(API.vendors.unsuspend(id)),
   deleteVendor: (id: string) => apiClient.delete(API.vendors.delete(id)),
+  createVendor: (payload: AdminCreateVendorPayload) =>
+    apiClient.post<{
+      vendor: VendorDetail;
+      requiredDocumentTypes: string[];
+      nameMismatchWarning: boolean;
+    }>(API.vendors.create, payload),
 
   pendingProducts: async (
     params: PaginationQuery & {

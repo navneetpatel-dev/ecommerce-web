@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { LABELS } from "@/shared/constants/labels";
+import type { VendorDocumentType } from "@/shared/constants/statuses";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
+import { notifySuccess } from "@/shared/stores/notifications/toast.store";
 import { vendorsApi, type KycChecklistItem } from "@/features/vendors";
 
 export type VendorKycConfirmMode = "verify" | "reject" | null;
@@ -20,6 +22,9 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
 
   const [actionError, setActionError] = useState<string | null>(null);
   const [openingDocId, setOpeningDocId] = useState<string | null>(null);
+  const [uploadingType, setUploadingType] = useState<VendorDocumentType | null>(
+    null,
+  );
 
   const load = useCallback(() => {
     return vendorsApi
@@ -104,6 +109,21 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
     }
   };
 
+  const runUpload = async (documentType: VendorDocumentType, url: string) => {
+    setUploadingType(documentType);
+    setActionError(null);
+    try {
+      await vendorsApi.uploadDocument(vendorId, { type: documentType, url });
+      notifySuccess(LABELS.kycDocumentUploaded);
+      setLoading(true);
+      await load();
+    } catch (err) {
+      setActionError(getApiErrorMessage(err, LABELS.couldNotUploadKycDocument));
+    } finally {
+      setUploadingType(null);
+    }
+  };
+
   return {
     items,
     isComplete,
@@ -118,9 +138,11 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
     submitting,
     actionError,
     openingDocId,
+    uploadingType,
     openDocument,
     closeConfirm,
     runVerify,
     runReject,
+    runUpload,
   };
 }

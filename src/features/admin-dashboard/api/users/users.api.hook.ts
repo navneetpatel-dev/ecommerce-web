@@ -17,12 +17,32 @@ export type {
   AssigneePermission,
 } from "@/shared/api/assignees.api";
 
+export interface AdminCreateUserPayload {
+  name: string;
+  email: string;
+  phone?: string | null;
+  onboardingMode: "INVITE" | "PASSWORD";
+  password?: string;
+  emailVerified?: boolean;
+  mustChangePassword?: boolean;
+  restoreIfDeleted?: boolean;
+  initialAddress?: {
+    line1: string;
+    line2?: string | null;
+    city: string;
+    state: string;
+    pincode: string;
+  };
+  emailMarketingConsent?: boolean;
+}
+
 export const adminUsersApi = {
   list: async (
     params: PaginationQuery & {
       status?: string;
       roleId?: string;
       search?: string;
+      unlinkedOnly?: boolean;
     } = {},
   ): Promise<PaginatedList<CurrentUser>> => {
     const res = await apiClient.getWithResponse<CurrentUser[]>(
@@ -33,11 +53,21 @@ export const adminUsersApi = {
           status: params.status,
           roleId: params.roleId,
           search: params.search,
+          unlinkedOnly: params.unlinkedOnly,
         }).toString(),
       ),
     );
     return unwrapPaginatedList(res);
   },
+  create: (payload: AdminCreateUserPayload) =>
+    apiClient.post<CurrentUser>(API.users.create, payload),
+  resendInvite: (id: string) =>
+    apiClient.post<{ kind: "SETUP" | "VERIFICATION" }>(
+      API.users.resendInvite(id),
+      {},
+    ),
+  revokeInvite: (id: string) =>
+    apiClient.post<{ revokedAt: string }>(API.users.revokeInvite(id), {}),
   listAssignees: assigneesApi.listAssignees,
   listRoles: () =>
     apiClient.get<{ id: string; name: string }[]>(API.users.roles),

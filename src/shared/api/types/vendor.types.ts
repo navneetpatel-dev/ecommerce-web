@@ -21,6 +21,27 @@ export interface VendorInfo {
 export interface VendorDetail extends VendorInfo {
   description?: string | null;
   bannerUrl?: string | null;
+  addressLine1?: string | null;
+  city?: string | null;
+  pincode?: string | null;
+  createdBy?: string | null;
+  createdByUser?: { id: string; name: string; email: string } | null;
+  owner?: {
+    id: string;
+    name: string;
+    email: string;
+    emailVerified: boolean;
+    mustChangePassword?: boolean;
+    inviteRevokedAt?: string | null;
+    hasPassword: boolean;
+    status: string;
+    lastInvite?: {
+      type: string;
+      status: string;
+      sentAt: string | null;
+      createdAt: string;
+    } | null;
+  } | null;
 }
 
 export interface VendorSummary {

@@ -14,6 +14,11 @@ import type { AdminUsersFiltersProps } from "../../components/users/AdminUsersFi
 
 export type AdminUsersPageModel = AdminListPageModel & {
   filters: AdminUsersFiltersProps;
+  createDialogOpen: boolean;
+  refreshNonce: number;
+  openCreateDialog: () => void;
+  setCreateDialogOpen: (open: boolean) => void;
+  handleUserCreated: () => void;
 };
 
 export function useAdminUsersPage(): AdminUsersPageModel {
@@ -26,6 +31,8 @@ export function useAdminUsersPage(): AdminUsersPageModel {
   const status = urlFilters.get("status");
   const roleId = urlFilters.get("roleId");
   const [roles, setRoles] = useState<{ id: string; name: string }[]>([]);
+  const [createDialogOpen, setCreateDialogOpen] = useState(false);
+  const [refreshNonce, setRefreshNonce] = useState(0);
   const debouncedSearch = useDebouncedValue(search.trim(), 350);
 
   useEffect(() => {
@@ -46,6 +53,14 @@ export function useAdminUsersPage(): AdminUsersPageModel {
       }),
     [debouncedSearch, status, roleId],
   );
+
+  const openCreateDialog = () => {
+    setCreateDialogOpen(true);
+  };
+
+  const handleUserCreated = () => {
+    setRefreshNonce((n) => n + 1);
+  };
 
   const onClear = useCallback(() => {
     urlFilters.clearAll(["search", "status", "roleId"]);
@@ -78,6 +93,11 @@ export function useAdminUsersPage(): AdminUsersPageModel {
     actions,
     fetchDetail,
     columnKeys: ["name", "email", "status", "role"],
+    createDialogOpen,
+    refreshNonce,
+    openCreateDialog,
+    setCreateDialogOpen,
+    handleUserCreated,
     filters: {
       search,
       status,

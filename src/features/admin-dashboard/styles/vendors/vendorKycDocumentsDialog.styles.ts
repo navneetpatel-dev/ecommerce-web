@@ -17,4 +17,5 @@ export const vendorKycDocumentsDialogStyles = {
   rejectButton:
     "h-7 text-xs font-semibold text-danger hover:bg-danger/10 hover:text-danger",
   rejectTextarea: "min-h-24 resize-y",
+  uploadWrap: "pt-2",
 } as const;

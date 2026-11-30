@@ -8,9 +8,14 @@ import { RequirePermission } from "@/shared/components/system/RequirePermission.
 import { DetailQuerySkeleton } from "@/shared/components/Skeletons/DetailQuerySkeleton.component";
 import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.component";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
+import { Button } from "@/shared/components/ui/button";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { VENDOR_STATUS } from "@/shared/constants/statuses";
 import { adminEntityDetailLabels } from "@/shared/constants/labels/adminEntityDetail";
+import {
+  useResendUserInvite,
+  useRevokeUserInvite,
+} from "../../api/users/users.queries";
 import { useAdminVendorDetail } from "../../hooks/vendors/useAdminVendorDetail.hook";
 import { adminPagesStyles } from "../shared/adminPages.styles";
 import { AdminVendorDetailActions } from "../../components/vendors/AdminVendorDetailActions.component";
@@ -43,6 +48,8 @@ function AdminVendorDetailContent() {
     error,
     refetch,
   } = useAdminVendorDetail(vendorId);
+  const resendOwnerInvite = useResendUserInvite(vendor?.owner?.id ?? "");
+  const revokeOwnerInvite = useRevokeUserInvite(vendor?.owner?.id ?? "");
 
   if (isLoading)
     return <DetailQuerySkeleton className={adminPagesStyles.skeletonPy4} />;
@@ -67,6 +74,23 @@ function AdminVendorDetailContent() {
   const handleSave = () => {
     void save();
   };
+  const handleResendOwnerInvite = () => {
+    resendOwnerInvite.mutate();
+  };
+  const handleRevokeOwnerInvite = () => {
+    revokeOwnerInvite.mutate();
+  };
+  const canResendOwnerInvite = Boolean(
+    vendor.owner &&
+    vendor.owner.status !== "BLOCKED" &&
+    (!vendor.owner.hasPassword || !vendor.owner.emailVerified),
+  );
+  const canRevokeOwnerInvite = Boolean(
+    vendor.owner &&
+    vendor.owner.status !== "BLOCKED" &&
+    !vendor.owner.hasPassword &&
+    !vendor.owner.inviteRevokedAt,
+  );
 
   return (
     <div className={adminPagesStyles.pageRoot}>
@@ -96,6 +120,64 @@ function AdminVendorDetailContent() {
       {vendor.status === VENDOR_STATUS.SUSPENDED ? (
         <SuspendedSellerOrders vendorId={vendor.id} />
       ) : null}
+
+      <div className={adminPagesStyles.hint}>
+        <span>
+          Owner:{" "}
+          {vendor.owner ? (
+            <Link
+              href={`/admin/users/${vendor.owner.id}`}
+              className={adminPagesStyles.inlineLink}
+            >
+              {vendor.owner.name} ({vendor.owner.email})
+            </Link>
+          ) : (
+            "Unlinked"
+          )}
+          {vendor.owner && !vendor.owner.hasPassword
+            ? " — Pending password setup"
+            : vendor.owner && !vendor.owner.emailVerified
+              ? " — Email not verified"
+              : ""}
+        </span>
+        {" · "}
+        <span>
+          Created by:{" "}
+          {vendor.createdByUser
+            ? `${vendor.createdByUser.name} (${vendor.createdByUser.email})`
+            : "Self-registered"}
+        </span>
+        {canResendOwnerInvite ? (
+          <>
+            {" · "}
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={resendOwnerInvite.isPending}
+              onClick={handleResendOwnerInvite}
+            >
+              {vendor.owner?.hasPassword === false
+                ? "Resend Owner Invite"
+                : "Resend Owner Verification"}
+            </Button>
+          </>
+        ) : null}
+        {canRevokeOwnerInvite ? (
+          <>
+            {" · "}
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={revokeOwnerInvite.isPending}
+              onClick={handleRevokeOwnerInvite}
+            >
+              Revoke Owner Invite
+            </Button>
+          </>
+        ) : null}
+      </div>
 
       <RecordDetailRelations
         record={vendor as unknown as Record<string, unknown>}

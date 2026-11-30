@@ -52,6 +52,7 @@ export { AdminTaxPage } from "./pages/tax/AdminTaxPage.page";
 export { AdminUsersPage } from "./pages/users/AdminUsersPage.page";
 export { AdminUserDetailPage } from "./pages/users/AdminUserDetailPage.page";
 export { AdminVendorsPage } from "./pages/vendors/AdminVendorsPage.page";
+export { AdminCreateVendorPage } from "./pages/vendors/AdminCreateVendorPage/AdminCreateVendorPage.page";
 export { AdminVendorDetailPage } from "./pages/vendors/AdminVendorDetailPage.page";
 export { PlatformSettingsPage } from "./pages/settings/PlatformSettingsPage.page";
 export { AdminWebVitalsPage } from "./pages/web-vitals/AdminWebVitalsPage.page";

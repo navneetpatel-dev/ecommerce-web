@@ -3,6 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useAuthStore, postAuthPath } from "@/shared/stores/auth/auth.store";
+import { profilePathForRole } from "@/shared/utils/navigation/profilePaths";
 import { authApi } from "./auth.api";
 import {
   cartApi,
@@ -64,10 +65,10 @@ export function useLogin() {
       } else {
         void queryClient.invalidateQueries({ queryKey: cartKeys.all });
       }
-      navigateReplace(
-        router,
-        postAuthPath(data.user.role as RoleName, variables.redirect),
-      );
+      const nextPath = data.user.mustChangePassword
+        ? profilePathForRole(data.user.role as RoleName, "security")
+        : postAuthPath(data.user.role as RoleName, variables.redirect);
+      navigateReplace(router, nextPath);
     },
   });
 }
@@ -161,6 +162,12 @@ export function useChangePassword() {
   return useMutation({
     mutationFn: (input: { currentPassword: string; newPassword: string }) =>
       authApi.changePassword(input),
+    onSuccess: () => {
+      const { currentUser, accessToken, setSession } = useAuthStore.getState();
+      if (currentUser?.mustChangePassword && accessToken) {
+        setSession(accessToken, { ...currentUser, mustChangePassword: false });
+      }
+    },
   });
 }
 

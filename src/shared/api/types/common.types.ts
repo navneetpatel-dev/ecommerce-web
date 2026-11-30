@@ -12,8 +12,19 @@ export interface CurrentUser {
   permissions?: string[];
   vendorId: string | null;
   emailVerified: boolean;
+  mustChangePassword?: boolean;
+  inviteRevokedAt?: string | null;
+  hasPassword?: boolean;
+  lastInvite?: {
+    type: string;
+    status: string;
+    sentAt: string | null;
+    createdAt: string;
+  } | null;
   emailMarketingConsent?: boolean;
   avatarUrl?: string | null;
+  createdBy?: string | null;
+  createdByUser?: { id: string; name: string; email: string } | null;
   createdAt?: string;
   /** Set only when this session is an admin impersonating this user (their id). */
   impersonatedBy?: string | null;

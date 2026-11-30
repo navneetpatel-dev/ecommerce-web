@@ -9,6 +9,7 @@ import {
   clearClientGuestSessionCookie,
 } from "@/features/cart";
 import { useAuthStore, postAuthPath } from "@/shared/stores/auth/auth.store";
+import { profilePathForRole } from "@/shared/utils/navigation/profilePaths";
 import { navigateReplace } from "@/shared/utils/navigation/navigate";
 import { persistSessionUser } from "@/shared/api/client/sessionAdapter";
 import type { RoleName } from "@/shared/api/types";
@@ -44,10 +45,10 @@ export function useOtpLogin() {
       } catch {
         void queryClient.invalidateQueries({ queryKey: cartKeys.all });
       }
-      navigateReplace(
-        router,
-        postAuthPath(data.user.role as RoleName, variables.redirect),
-      );
+      const nextPath = data.user.mustChangePassword
+        ? profilePathForRole(data.user.role as RoleName, "security")
+        : postAuthPath(data.user.role as RoleName, variables.redirect);
+      navigateReplace(router, nextPath);
     },
   });
 }

@@ -97,6 +97,7 @@ export const WORKSPACE_PAGE_COPY = {
   "/admin/users": { title: "Users" },
   "/admin/users/[id]": { title: "User detail" },
   "/admin/vendors": { title: "Vendors" },
+  "/admin/vendors/new": { title: "Create vendor" },
   "/admin/vendors/[id]": { title: "Vendor detail" },
   "/support/bug-reports": { title: "My bug reports" },
   "/support/bug-reports/[id]": { title: "Bug report detail" },

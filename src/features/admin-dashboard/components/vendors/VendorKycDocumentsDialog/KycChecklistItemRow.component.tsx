@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/shared/components/ui/button";
+import { FileUpload } from "@/shared/components/FileUpload";
 import { DocumentViewerBadge } from "@/shared/components/badges/DocumentViewerBadge.component";
 import {
   DocumentStatusBadge,
@@ -8,31 +9,50 @@ import {
 } from "@/shared/components/badges/DocumentStatusBadge.component";
 import { KycRejectionNotice } from "@/shared/components/notices/KycRejectionNotice.component";
 import { LABELS } from "@/shared/constants/labels";
-import { VENDOR_DOCUMENT_CHECKLIST_STATUS } from "@/shared/constants/statuses";
+import {
+  VENDOR_DOCUMENT_CHECKLIST_STATUS,
+  type VendorDocumentType,
+} from "@/shared/constants/statuses";
+import {
+  UPLOAD_ENTITY,
+  UPLOAD_PURPOSE,
+} from "@/shared/constants/uploads/uploads";
 import { vendorDocumentTypeLabel } from "@/shared/utils/formatting/vendorDocumentTypeLabel";
 import type { KycChecklistItem } from "@/features/vendors";
 import { vendorKycDocumentsDialogStyles as styles } from "../../../styles/vendors/vendorKycDocumentsDialog.styles";
 
 interface KycChecklistItemRowProps {
+  vendorId: string;
   item: KycChecklistItem;
   openingDocId: string | null;
+  uploadingType: VendorDocumentType | null;
   onOpenDocument: (documentId: string) => void;
   onVerify: (item: KycChecklistItem) => void;
   onReject: (item: KycChecklistItem) => void;
+  onUpload: (documentType: VendorDocumentType, url: string) => void;
 }
 
 export function KycChecklistItemRow({
+  vendorId,
   item,
   openingDocId,
+  uploadingType,
   onOpenDocument,
   onVerify,
   onReject,
+  onUpload,
 }: KycChecklistItemRowProps) {
   const typeLabel = vendorDocumentTypeLabel(item.documentType);
   const canReview =
     Boolean(item.documentId) &&
     item.status !== VENDOR_DOCUMENT_CHECKLIST_STATUS.VERIFIED &&
     item.status !== VENDOR_DOCUMENT_CHECKLIST_STATUS.NOT_UPLOADED;
+  const canUpload =
+    item.status === VENDOR_DOCUMENT_CHECKLIST_STATUS.NOT_UPLOADED ||
+    item.status === VENDOR_DOCUMENT_CHECKLIST_STATUS.REJECTED;
+  const handleUploaded = (url: string) => {
+    onUpload(item.documentType, url);
+  };
 
   const handleOpenDoc = () => {
     if (item.documentId) onOpenDocument(item.documentId);
@@ -98,6 +118,18 @@ export function KycChecklistItemRow({
       </div>
 
       {rejectionNotice}
+      {canUpload ? (
+        <div className={styles.uploadWrap}>
+          <FileUpload
+            entityType={UPLOAD_ENTITY.VENDORS}
+            entityId={vendorId}
+            purpose={UPLOAD_PURPOSE.KYC}
+            accept="image/png,image/jpeg,image/webp,application/pdf"
+            disabled={uploadingType === item.documentType}
+            onUploaded={handleUploaded}
+          />
+        </div>
+      ) : null}
     </li>
   );
 }

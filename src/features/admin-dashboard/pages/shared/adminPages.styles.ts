@@ -31,6 +31,7 @@ export const adminPagesStyles = {
   colSpan2: "sm:col-span-2",
   backLink:
     "inline-flex items-center gap-1.5 text-body-sm font-medium text-ink-muted hover:text-ink",
+  inlineLink: "underline hover:text-ink",
   borderBottomRow:
     "flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4",
   borderBoxEmpty: "border border-line bg-surface-raised px-5 py-10 text-center",

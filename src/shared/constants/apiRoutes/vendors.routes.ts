@@ -1,6 +1,7 @@
 /** Frontend vendor API path builders — must stay aligned with backend mounts under `/api`. */
 export const vendorsRoutes = {
   list: (query = "") => `/api/vendors${query ? `?${query}` : ""}`,
+  create: "/api/vendors",
   directory: (query = "") =>
     `/api/vendors/directory${query ? `?${query}` : ""}`,
   storefront: (query = "") =>

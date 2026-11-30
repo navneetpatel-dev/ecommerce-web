@@ -39,12 +39,14 @@ export function VendorKycDocumentsDialog({
     submitting,
     actionError,
     openingDocId,
+    uploadingType,
     closeConfirm,
     runVerify,
     runReject,
     handleOpenDoc,
     handleVerify,
     handleReject,
+    handleUpload,
   } = useVendorKycDialogHandlers(vendorId, open);
 
   const dialogSubtitle = `${vendorName} · ${
@@ -80,11 +82,14 @@ export function VendorKycDocumentsDialog({
   const checklistContent =
     !loading && !error && items.length > 0 ? (
       <KycChecklistItems
+        vendorId={vendorId}
         items={items}
         openingDocId={openingDocId}
+        uploadingType={uploadingType}
         onOpenDocument={handleOpenDoc}
         onVerify={handleVerify}
         onReject={handleReject}
+        onUpload={handleUpload}
       />
     ) : null;
 

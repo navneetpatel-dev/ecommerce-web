@@ -16,6 +16,8 @@ import {
   useAdminUser,
   useAdminUserAddresses,
   useAdminUserOrders,
+  useResendUserInvite,
+  useRevokeUserInvite,
 } from "../../api/users/users.queries";
 import { ImpersonateUserButton } from "../../components/users/ImpersonateUserButton.component";
 import { UserAddressesCard } from "./UserAddressesCard.component";
@@ -37,6 +39,14 @@ function AdminUserDetailContent() {
   const userQuery = useAdminUser(userId);
   const addressesQuery = useAdminUserAddresses(userId);
   const ordersQuery = useAdminUserOrders(userId);
+  const resendInvite = useResendUserInvite(userId);
+  const revokeInvite = useRevokeUserInvite(userId);
+  const handleResendInvite = () => {
+    resendInvite.mutate();
+  };
+  const handleRevokeInvite = () => {
+    revokeInvite.mutate();
+  };
 
   if (userQuery.isPending) {
     return <DetailQuerySkeleton className={adminUserDetailStyles.skeleton} />;
@@ -87,6 +97,32 @@ function AdminUserDetailContent() {
     </>
   ) : null;
 
+  const createdByDisplay = user.createdByUser
+    ? `${user.createdByUser.name} (${user.createdByUser.email})`
+    : "Self-registered";
+
+  const verificationDisplay = !user.hasPassword
+    ? user.inviteRevokedAt
+      ? "Pending password setup (invite revoked)"
+      : "Pending password setup"
+    : user.emailVerified
+      ? user.mustChangePassword
+        ? "Email verified (must change password)"
+        : "Email verified"
+      : "Email not verified";
+
+  const lastInviteDisplay = user.lastInvite
+    ? `${user.lastInvite.status} (${formatOrderDate(user.lastInvite.sentAt ?? user.lastInvite.createdAt)})`
+    : "—";
+
+  const canResendInvite =
+    user.status !== "BLOCKED" &&
+    (user.hasPassword === false || !user.emailVerified);
+  const canRevokeInvite =
+    user.status !== "BLOCKED" &&
+    user.hasPassword === false &&
+    !user.inviteRevokedAt;
+
   return (
     <div className={adminUserDetailStyles.pageRoot}>
       <Link href="/admin/users" className={adminUserDetailStyles.backLink}>
@@ -104,6 +140,30 @@ function AdminUserDetailContent() {
 
       <div className={adminUserDetailStyles.actionsRow}>
         <ImpersonateUserButton userId={user.id} />
+        {canResendInvite ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={resendInvite.isPending}
+            onClick={handleResendInvite}
+          >
+            {user.hasPassword === false
+              ? "Resend Setup Link"
+              : "Resend Verification Email"}
+          </Button>
+        ) : null}
+        {canRevokeInvite ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={revokeInvite.isPending}
+            onClick={handleRevokeInvite}
+          >
+            Revoke Setup Link
+          </Button>
+        ) : null}
       </div>
 
       <div className={adminUserDetailStyles.gridTwoCols}>
@@ -118,6 +178,12 @@ function AdminUserDetailContent() {
             </dd>
             <dt className={adminUserDetailStyles.dt}>{LABELS.phone}</dt>
             <dd className={adminUserDetailStyles.dd}>{userPhoneDisplay}</dd>
+            <dt className={adminUserDetailStyles.dt}>Verification</dt>
+            <dd className={adminUserDetailStyles.dd}>{verificationDisplay}</dd>
+            <dt className={adminUserDetailStyles.dt}>Last Invite</dt>
+            <dd className={adminUserDetailStyles.dd}>{lastInviteDisplay}</dd>
+            <dt className={adminUserDetailStyles.dt}>Created By</dt>
+            <dd className={adminUserDetailStyles.dd}>{createdByDisplay}</dd>
             {createdAtRow}
             {linkedVendorRow}
           </dl>

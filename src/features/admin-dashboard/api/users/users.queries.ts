@@ -1,7 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { adminUsersApi } from "./users.api.hook";
 import { ordersApi } from "@/features/orders";
 import { DEFAULT_PAGE_LIMIT } from "@/shared/constants/pagination/pagination";
+import { notifySuccess } from "@/shared/stores/notifications/toast.store";
+import { notifyError } from "@/shared/stores/notifications/errorToast.store";
+import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 
 export const adminUserKeys = {
   all: ["admin", "users"] as const,
@@ -38,5 +41,37 @@ export function useAdminUserOrders(
     queryFn: () => ordersApi.myOrders(page, limit, id),
     enabled: Boolean(id),
     placeholderData: (prev) => prev,
+  });
+}
+
+export function useResendUserInvite(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => adminUsersApi.resendInvite(id),
+    onSuccess: (res) => {
+      notifySuccess(
+        res.kind === "SETUP"
+          ? "Setup password link sent to user"
+          : "Verification email sent to user",
+      );
+      void qc.invalidateQueries({ queryKey: adminUserKeys.detail(id) });
+    },
+    onError: (err) => {
+      notifyError(getApiErrorMessage(err, "Could not resend email"));
+    },
+  });
+}
+
+export function useRevokeUserInvite(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => adminUsersApi.revokeInvite(id),
+    onSuccess: () => {
+      notifySuccess("Pending setup link revoked");
+      void qc.invalidateQueries({ queryKey: adminUserKeys.detail(id) });
+    },
+    onError: (err) => {
+      notifyError(getApiErrorMessage(err, "Could not revoke invite"));
+    },
   });
 }
