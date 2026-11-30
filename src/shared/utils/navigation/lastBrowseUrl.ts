@@ -10,7 +10,6 @@ const STORAGE_KEY = "ecommerce:lastBrowseUrl";
 const EXCLUDED_PATH_PREFIXES = [
   "/support/tickets/new",
   "/support/bug-reports/new",
-  "/vendor/dashboard/bug-reports/new",
 ];
 
 function isExcludedPath(pathname: string): boolean {

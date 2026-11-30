@@ -82,7 +82,7 @@ describe("admin sidebar by role", () => {
 });
 
 describe("vendor sidebar by role", () => {
-  it("Vendor sees all 14 items", () => {
+  it("Vendor sees all 13 items", () => {
     signIn("VENDOR_OWNER", VENDOR, "v1");
     expect(vendorHrefs().sort()).toEqual(
       [
@@ -98,7 +98,6 @@ describe("vendor sidebar by role", () => {
         V.reviews,
         V.productQna,
         V.supportTickets,
-        V.bugReports,
         V.shopSettings,
       ].sort(),
     );
@@ -116,7 +115,7 @@ describe("vendor sidebar by role", () => {
     useAuthStore.setState((s) => ({
       currentUser: { ...s.currentUser!, impersonatedBy: "admin-1" },
     }));
-    expect(vendorHrefs()).toHaveLength(14);
+    expect(vendorHrefs()).toHaveLength(13);
   });
 
   it("Customer sees no vendor items", () => {

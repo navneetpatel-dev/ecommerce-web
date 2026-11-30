@@ -11,7 +11,6 @@ import {
   Settings,
   FileBarChart,
   LifeBuoy,
-  Bug,
   RotateCcw,
   TrendingUp,
   HelpCircle,
@@ -35,7 +34,6 @@ const VENDOR_NAV_ICONS = {
   [PATHS.vendor.reviews]: MessageSquare,
   [PATHS.vendor.productQna]: HelpCircle,
   [PATHS.vendor.supportTickets]: LifeBuoy,
-  [PATHS.vendor.bugReports]: Bug,
   [PATHS.vendor.shopSettings]: Settings,
 } as const;
 

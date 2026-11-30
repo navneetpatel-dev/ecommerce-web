@@ -90,15 +90,6 @@ export const VENDOR_NAV = [
     ] as PermissionKey[],
   },
   {
-    href: PATHS.vendor.bugReports,
-    label: LABELS.vendorBugReportsUtility,
-    permissions: [
-      PERMISSIONS.PRODUCT_CREATE,
-      PERMISSIONS.PRODUCT_UPDATE,
-      PERMISSIONS.SUBORDER_MANAGE,
-    ] as PermissionKey[],
-  },
-  {
     href: PATHS.vendor.shopSettings,
     label: LABELS.vendorShopSettings,
     // Same gate as the API (`PATCH /vendors/me` holds bank and payout settings).
