@@ -6,7 +6,7 @@ describe("VendorLogo (B-21)", () => {
   it("swaps a failed logo for the shop's initial", () => {
     const { container } = render(
       <VendorLogo
-        logoUrl="https://cdn.example.com/logo.png"
+        logoUrl="https://shop-media.s3.amazonaws.com/logo.png"
         businessName="Kalash"
       />,
     );

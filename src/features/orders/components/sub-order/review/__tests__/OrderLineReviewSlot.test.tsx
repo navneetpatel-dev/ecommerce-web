@@ -42,6 +42,18 @@ describe("OrderLineReviewSlot", () => {
     expect(screen.queryByRole("button", { name: "Write a review" })).toBeNull();
   });
 
+  it("lets the rating and status wrap where a phone cannot fit them", () => {
+    render(
+      <OrderLineReviewSlot
+        item={line({ review: { id: "r-1", rating: 4, status: "PENDING" } })}
+        onWriteReview={vi.fn()}
+      />,
+    );
+    const group = screen.getByText("Awaiting approval").parentElement!;
+    expect(group).toHaveClass("flex-wrap");
+    expect(group).not.toHaveClass("whitespace-nowrap");
+  });
+
   it("renders nothing for a line that is not delivered", () => {
     const { container } = render(
       <OrderLineReviewSlot

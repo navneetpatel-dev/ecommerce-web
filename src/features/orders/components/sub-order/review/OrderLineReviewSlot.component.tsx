@@ -25,14 +25,17 @@ export function OrderLineReviewSlot({
   if (item.review) {
     return (
       <p className={cn(styles.lineActions, styles.reviewStatus)}>
-        {/* Rating and status stay on one line; only the link wraps on phones. */}
+        {/* Rating and status share a line where it fits them; the link wraps first. */}
         <span className={styles.reviewStatusGroup}>
-          <span className={styles.reviewStatusStrong}>
-            {formatLabel(LABELS.yourReviewRating, {
-              rating: item.review.rating,
-            })}
+          {/* The separator goes with the rating, so a wrapped line never starts with it. */}
+          <span>
+            <span className={styles.reviewStatusStrong}>
+              {formatLabel(LABELS.yourReviewRating, {
+                rating: item.review.rating,
+              })}
+            </span>{" "}
+            <span aria-hidden>·</span>
           </span>
-          <span aria-hidden>·</span>
           <span>{reviewStatusLabel(item.review.status)}</span>
         </span>
         <Link href={PATHS.reviews} className={styles.reviewLink}>

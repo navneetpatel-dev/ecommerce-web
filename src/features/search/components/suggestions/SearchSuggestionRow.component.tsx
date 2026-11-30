@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type MouseEvent } from "react";
-import Image from "next/image";
+import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { ArrowUpRight, LayoutGrid, Package, Store } from "lucide-react";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import { LABELS } from "@/shared/constants/labels";
@@ -69,22 +69,7 @@ function SuggestionThumb({
   const [unavailable, setUnavailable] = useState(!src);
   const markUnavailable = () => setUnavailable(true);
 
-  if (!unavailable && src) {
-    return (
-      <span className={styles.thumbImageWrapper}>
-        <Image
-          src={src}
-          alt=""
-          width={44}
-          height={44}
-          className={styles.thumbImage}
-          onError={markUnavailable}
-        />
-      </span>
-    );
-  }
-
-  return (
+  const fallback = (
     <span aria-hidden className={styles.fallbackThumb}>
       {name.trim() ? (
         <span className={styles.fallbackInitial}>
@@ -95,6 +80,24 @@ function SuggestionThumb({
       )}
     </span>
   );
+
+  if (!unavailable && src) {
+    return (
+      <span className={styles.thumbImageWrapper}>
+        <SafeImage
+          src={src}
+          alt=""
+          width={44}
+          height={44}
+          className={styles.thumbImage}
+          onError={markUnavailable}
+          fallback={fallback}
+        />
+      </span>
+    );
+  }
+
+  return fallback;
 }
 
 export function SearchSuggestionRow({

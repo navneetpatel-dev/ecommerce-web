@@ -9,7 +9,7 @@ import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { ProductGrid } from "@/features/products";
 import { LABELS } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
-import Image from "next/image";
+import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { VendorStorefrontLoadingSkeleton } from "./VendorStorefrontLoadingSkeleton.component";
 import { vendorStorefrontPageStyles as styles } from "./vendorStorefrontPage.styles";
 
@@ -44,6 +44,12 @@ export function VendorStorefrontPage({ slug }: VendorStorefrontPageProps) {
       </div>
     );
   }
+
+  const logoFallback = (
+    <div className={styles.logoFallback}>
+      <Store size={24} className={styles.storeIcon} strokeWidth={1.25} />
+    </div>
+  );
 
   return (
     <div className={styles.pageRoot}>
@@ -89,22 +95,17 @@ export function VendorStorefrontPage({ slug }: VendorStorefrontPageProps) {
         <header className={styles.header}>
           {vendor.logoUrl ? (
             <div className={styles.logoContainer}>
-              <Image
+              <SafeImage
                 src={vendor.logoUrl}
                 alt={vendor.businessName}
                 fill
                 className={styles.logoImage}
                 sizes="64px"
+                fallback={logoFallback}
               />
             </div>
           ) : (
-            <div className={styles.logoFallback}>
-              <Store
-                size={24}
-                className={styles.storeIcon}
-                strokeWidth={1.25}
-              />
-            </div>
+            logoFallback
           )}
           <div>
             <p className={styles.shopEyebrow}>Shop</p>

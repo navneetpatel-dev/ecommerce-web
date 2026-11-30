@@ -36,4 +36,25 @@ describe("EligibleOfferItem", () => {
       expect(screen.getByText("COPIED")).toBeDefined();
     });
   });
+
+  /** On a narrow phone the saving moves to its own line instead of running over the code. */
+  it("lets a long saving wrap, and never cuts the offer's name short", () => {
+    render(
+      <EligibleOfferItem
+        offer={{
+          code: "WEEKEND97",
+          name: "Buy one, get one",
+          type: "PERCENTAGE",
+          discount: 250,
+          minOrderValue: 499,
+          cashbackAmount: 0,
+          priority: 0,
+        }}
+      />,
+    );
+
+    expect(screen.getByRole("listitem")).toHaveClass("flex-wrap");
+    expect(screen.getByText(/Save ₹250/)).not.toHaveClass("shrink-0");
+    expect(screen.getByText("Buy one, get one")).not.toHaveClass("truncate");
+  });
 });

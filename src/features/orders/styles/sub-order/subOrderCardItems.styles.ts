@@ -17,7 +17,8 @@ export const SUB_ORDER_CARD_ITEMS_STYLES = {
   reviewIcon: "h-3.5 w-3.5",
   reviewStatus:
     "inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-ink-muted",
-  reviewStatusGroup: "inline-flex items-center gap-x-2 whitespace-nowrap",
+  reviewStatusGroup:
+    "inline-flex min-w-0 max-w-full flex-wrap items-center gap-x-2",
   reviewStatusStrong: "font-medium text-ink",
   reviewLink: "font-medium text-brand underline-offset-4 hover:underline",
   returnButton:

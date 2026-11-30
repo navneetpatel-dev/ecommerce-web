@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { useQuery } from "@tanstack/react-query";
 import {
   Dialog,
@@ -116,12 +116,12 @@ export function AdminOrderDetailDrawer({
                     {sub.items?.map((item) => (
                       <div
                         key={item.id}
-                        className="flex items-center justify-between gap-3 py-2 text-body-sm"
+                        className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 text-body-sm"
                       >
-                        <div className="flex items-center gap-3 min-w-0 flex-1">
+                        <div className="flex items-center gap-3 min-w-0 flex-1 basis-56">
                           {item.imageUrl && (
                             <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded border border-line bg-paper">
-                              <Image
+                              <SafeImage
                                 src={item.imageUrl}
                                 alt={item.productName}
                                 fill
@@ -131,7 +131,7 @@ export function AdminOrderDetailDrawer({
                             </div>
                           )}
                           <div className="min-w-0 flex-1">
-                            <p className="truncate font-medium text-ink">
+                            <p className="line-clamp-2 break-words font-medium text-ink">
                               {item.productName}
                             </p>
                             <p className="text-caption text-ink-muted">
@@ -142,7 +142,7 @@ export function AdminOrderDetailDrawer({
                             </p>
                           </div>
                         </div>
-                        <span className="font-semibold text-ink shrink-0">
+                        <span className="ml-auto font-semibold text-ink shrink-0">
                           {formatInr(item.lineTotal)}
                         </span>
                       </div>

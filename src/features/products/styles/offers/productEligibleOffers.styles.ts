@@ -14,18 +14,20 @@ export const productEligibleOffersStyles = {
     "shrink-0 rounded-full bg-paper px-1.5 py-px text-[0.6875rem] tabular-nums text-ink-muted",
   // Grows in place when expanded: a short scroll box showed 2 of 12 offers at a time.
   list: "space-y-1",
+  // The saving moves under the code and name where a row cannot hold all three.
   offerItem:
-    "flex items-center justify-between gap-2 rounded-md border border-dashed border-brand/25 bg-brand-subtle/30 px-2.5 py-1.5",
+    "flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-md border border-dashed border-brand/25 bg-brand-subtle/30 px-2.5 py-1.5",
   offerLeft: "flex min-w-0 items-center gap-2",
   copiedIcon: "size-3 text-success",
   copyIcon: "size-3 opacity-60",
   offerCodeBadge:
     "inline-flex items-center gap-1 rounded bg-brand/10 px-1.5 py-0.5 font-mono text-[0.6875rem] font-bold tracking-wider text-brand hover:bg-brand/20 transition-colors cursor-pointer shrink-0 select-all",
-  offerName: "truncate text-[0.75rem] font-medium text-ink",
+  offerName: "min-w-0 break-words text-[0.75rem] font-medium text-ink",
   offerRight: "flex shrink-0 items-center gap-1.5 text-right",
   offerCode:
     "truncate font-mono text-[0.75rem] font-semibold tracking-wide text-ink",
-  offerDetail: "shrink-0 text-[0.6875rem] text-ink-muted",
+  offerDetail:
+    "ml-auto min-w-0 break-words text-right text-[0.6875rem] text-ink-muted",
   expandButton:
     "mt-1 h-auto min-h-0 max-h-none w-full gap-1 px-0 py-1 text-[0.75rem] font-medium text-brand hover:bg-transparent hover:text-brand-hover",
   expandIcon: (expanded: boolean) =>

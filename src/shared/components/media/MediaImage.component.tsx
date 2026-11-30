@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import { SafeImage } from "@/shared/components/media/SafeImage.component";
+import { canOptimizeImage } from "@/shared/utils/media/canOptimizeImage";
 import { ProductImagePlaceholder } from "./ProductImagePlaceholder.component";
 import { LABELS } from "@/shared/constants/labels";
 import { cn } from "@/shared/utils/dom/cn";
@@ -33,7 +34,7 @@ function initialImageState(src?: string | null): ImageState {
 
 /**
  * Renders a media image, or the shared unavailable placeholder when `src` is
- * missing or the asset fails to load. Failure detection lives on the <Image>
+ * missing or the asset fails to load. Failure detection lives on the <SafeImage>
  * onError handler itself, so every image is fetched exactly once — no
  * pre-flight probe that would download lazy media twice.
  */
@@ -56,7 +57,10 @@ export function MediaImage({
     setState(initialImageState(src));
   }
 
-  const unavailable = !currentSrc || (state.src === currentSrc && state.failed);
+  const unavailable =
+    !currentSrc ||
+    !canOptimizeImage(currentSrc) ||
+    (state.src === currentSrc && state.failed);
 
   const handleError = () => {
     setState((prev) =>
@@ -78,7 +82,7 @@ export function MediaImage({
   }
 
   return (
-    <Image
+    <SafeImage
       src={currentSrc}
       alt={alt}
       fill

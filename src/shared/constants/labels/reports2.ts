@@ -65,6 +65,7 @@ export const reports2Labels = {
   nextSlide: "Next slide",
   chooseSlide: "Choose a slide",
   slideOfTotal: "Slide {index} of {total}",
+  slidePosition: "{index} / {total}",
   productImageView: "{name} - view {index}",
   productDetailsTabs: "Product details",
   decreaseQuantity: "Decrease quantity",

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { ImageIcon } from "lucide-react";
 import { Badge } from "@/shared/components/ui/badge";
 import { LABELS } from "@/shared/constants/labels";
@@ -72,7 +72,7 @@ export function PromoBannersList({
               <div className="flex items-center gap-3.5 min-w-0 flex-1">
                 <div className="relative h-14 w-24 sm:h-16 sm:w-28 shrink-0 overflow-hidden rounded-md border border-line bg-surface-muted">
                   {banner.imageUrl ? (
-                    <Image
+                    <SafeImage
                       src={banner.imageUrl}
                       alt={banner.title}
                       fill

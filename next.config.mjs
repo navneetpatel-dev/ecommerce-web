@@ -1,20 +1,11 @@
 import bundleAnalyzer from "@next/bundle-analyzer";
+import { remoteImagePatterns } from "./src/shared/config/imageHosts.mjs";
 
 const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
 });
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:9000";
-
-function hostnameOf(url) {
-  try {
-    return new URL(url).hostname;
-  } catch {
-    return null;
-  }
-}
-
-const apiHostname = hostnameOf(apiUrl);
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -44,21 +35,8 @@ const contentSecurityPolicy = [
   "object-src 'none'",
 ].join("; ");
 
-/**
- * Image-optimizer allowlist. The optimizer proxies any host listed here, so
- * this is deliberately closed (never `**`): seed/demo media and the auth
- * brand art live on Unsplash, production uploads on the backend's S3 public
- * base, and localhost serves local development. Fronting S3 with a custom
- * CDN domain? Add its hostname to this list too.
- */
-const remotePatterns = [
-  { protocol: "https", hostname: "images.unsplash.com" },
-  { protocol: "https", hostname: "**.amazonaws.com" },
-  { protocol: "http", hostname: "localhost" },
-  ...(apiHostname && apiHostname !== "localhost"
-    ? [{ protocol: "https", hostname: apiHostname }]
-    : []),
-];
+/** Image-optimizer allowlist, shared with the components that draw pictures. */
+const remotePatterns = remoteImagePatterns(apiUrl);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

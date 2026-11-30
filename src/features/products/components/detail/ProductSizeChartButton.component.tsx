@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { Button } from "@/shared/components/ui/button";
 import {
   Dialog,
@@ -41,7 +41,7 @@ export function ProductSizeChartButton({
         <DialogHeader>
           <DialogTitle>{LABELS.sizeChart}</DialogTitle>
         </DialogHeader>
-        <Image
+        <SafeImage
           src={url}
           alt={formatLabel(LABELS.sizeChartForProduct, { name: productName })}
           width={1200}

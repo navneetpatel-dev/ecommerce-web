@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { useImageFallback } from "@/shared/hooks/media/useImageFallback.hook";
 import { vendorStripStyles } from "../../styles/orders/vendorOrderComponents.styles";
 
@@ -16,22 +16,24 @@ interface VendorLogoProps {
  */
 export function VendorLogo({ logoUrl, businessName }: VendorLogoProps) {
   const { showImage, handleError } = useImageFallback(logoUrl);
+  const initial = (
+    <span className={vendorStripStyles.avatar}>{businessName.charAt(0)}</span>
+  );
 
   return (
     <span className={vendorStripStyles.logoFrame} aria-hidden>
       {showImage && logoUrl ? (
-        <Image
+        <SafeImage
           src={logoUrl}
           alt=""
           width={20}
           height={20}
           onError={handleError}
           className={vendorStripStyles.logo}
+          fallback={initial}
         />
       ) : (
-        <span className={vendorStripStyles.avatar}>
-          {businessName.charAt(0)}
-        </span>
+        initial
       )}
     </span>
   );

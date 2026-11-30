@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 
 interface ProductModerationGalleryProps {
@@ -36,7 +36,7 @@ export function ProductModerationGallery({
   return (
     <div className="space-y-2">
       <div className="relative aspect-video w-full overflow-hidden rounded-md border border-line bg-paper">
-        <Image
+        <SafeImage
           src={currentImage}
           alt={productName}
           fill
@@ -58,7 +58,7 @@ export function ProductModerationGallery({
                   : "border-line opacity-75 hover:opacity-100"
               }`}
             >
-              <Image
+              <SafeImage
                 src={imgUrl}
                 alt={`Photo ${idx + 1}`}
                 fill

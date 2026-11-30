@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { ArrowUpRight } from "lucide-react";
 import { LABELS } from "@/shared/constants/labels";
 import type { Category } from "@/shared/api/types";
@@ -36,7 +36,7 @@ export function CategoryMoreCard({
       {hasMosaic ? (
         <CategoryMosaic urls={mosaicUrls} />
       ) : (
-        <Image
+        <SafeImage
           src={BROWSE_MORE_FALLBACK}
           alt=""
           fill

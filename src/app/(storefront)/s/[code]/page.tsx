@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
+import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import {
   fetchShortLink,
@@ -43,7 +43,7 @@ export default async function ShortLinkRedirectPage({ params }: Props) {
       <div className="w-full max-w-md rounded-xl border border-line bg-surface p-6 shadow-sm text-center">
         {imageUrl ? (
           <div className="mx-auto mb-4 h-32 w-32 overflow-hidden rounded-lg border border-line bg-surface-raised">
-            <Image
+            <SafeImage
               src={imageUrl}
               alt={name}
               width={128}

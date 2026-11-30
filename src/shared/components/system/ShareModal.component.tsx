@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useId, type ReactNode, type FocusEvent } from "react";
-import Image from "next/image";
+import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { Copy, Check, ShoppingBag } from "lucide-react";
 import {
   Dialog,
@@ -78,7 +78,7 @@ export function ShareModal({
         <div className="mt-3 flex items-center gap-3 rounded-lg border border-line bg-surface-raised p-3">
           {imageUrl && !imgError ? (
             <div className="h-14 w-14 shrink-0 overflow-hidden rounded-md border border-line bg-surface">
-              <Image
+              <SafeImage
                 src={imageUrl}
                 alt={title}
                 width={56}

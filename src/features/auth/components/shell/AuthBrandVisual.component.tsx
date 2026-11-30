@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { cn } from "@/shared/utils/dom/cn";
 import { authBrandVisualStyles as styles } from "../../styles/shell/authBrandVisual.styles";
 
@@ -27,7 +27,7 @@ export function AuthBrandVisual({ className }: { className?: string }) {
       <div className={styles.visualColumn}>
         {COLLAGE_IMAGES.map(({ src, alt, className: frameClassName }) => (
           <div key={src} className={cn(styles.visualCard, frameClassName)}>
-            <Image
+            <SafeImage
               src={src}
               alt={alt}
               fill
