@@ -2,12 +2,15 @@
 
 import {
   Controller,
+  useWatch,
   type ControllerRenderProps,
   type UseFormReturn,
 } from "react-hook-form";
 import type { CouponFormInput } from "../../../schemas/coupons/coupons.schema";
 import { LABELS } from "@/shared/constants/labels";
 import { DateTimePicker } from "@/shared/components/DateTimePicker";
+import { parseValue } from "@/shared/utils/date-time-picker/utils";
+import { istStartOfDay } from "@/shared/utils/formatting/istDate";
 import type { ComponentProps } from "react";
 import {
   NumberInput,
@@ -153,27 +156,53 @@ export function ControlledDateTimePicker({
   name,
   ...pickerProps
 }: ControlledDateTimePickerProps) {
+  const startDate = useWatch({
+    control: form.control,
+    name: "startDate",
+    disabled: name === "startDate",
+  });
+  const start = parseValue(startDate);
+  const resolvedMin =
+    pickerProps.min ??
+    (name === "startDate"
+      ? istStartOfDay().toISOString()
+      : start
+        ? new Date(start.getTime() + 1).toISOString()
+        : istStartOfDay().toISOString());
+
   return (
     <Controller
       name={name}
       control={form.control}
       render={({ field }) => (
-        <BoundDateTimePicker field={field} pickerProps={pickerProps} />
+        <BoundDateTimePicker
+          form={form}
+          name={name}
+          field={field}
+          pickerProps={{ ...pickerProps, min: resolvedMin }}
+        />
       )}
     />
   );
 }
 
 function BoundDateTimePicker({
+  form,
+  name,
   field,
   pickerProps,
 }: {
+  form: UseFormReturn<CouponFormInput>;
+  name: DateTimeFieldName;
   field: ControllerRenderProps<CouponFormInput, DateTimeFieldName>;
   pickerProps: Omit<DateTimePickerProps, "value" | "onChange">;
 }) {
   const handleChange = (iso: string) => {
     field.onChange(iso);
     field.onBlur();
+    if (name === "startDate" && form.getValues("endDate")) {
+      void form.trigger("endDate");
+    }
   };
 
   return (

@@ -1,4 +1,5 @@
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
+import { istDateString } from "@/shared/utils/formatting/istDate";
 import {
   GIFT_CARD_MAX_AMOUNT_INR,
   GIFT_CARD_MIN_AMOUNT_INR,
@@ -7,11 +8,18 @@ import {
 export type GiftCardPurchaseField =
   "amount" | "recipientEmail" | "recipientName" | "message" | "expiresAt";
 
+export type GiftCardIssueField = GiftCardPurchaseField | "reason";
+
 export interface GiftCardPurchaseFormValues {
   amount: number | undefined;
   recipientEmail: string;
   recipientName: string;
   message: string;
+}
+
+export interface GiftCardIssueFormValues extends GiftCardPurchaseFormValues {
+  reason: string;
+  expiresAt: string;
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -88,6 +96,49 @@ export function validateGiftCardPurchaseForm(
 
   const messageError = validateGiftCardMessage(values.message);
   if (messageError) errors.message = messageError;
+
+  return errors;
+}
+
+export function validateGiftCardIssueReason(
+  reason: string,
+): string | undefined {
+  const trimmed = reason.trim();
+  if (!trimmed) return "Issuance reason is required";
+  if (trimmed.length < 3) return "Give a reason (at least 3 characters)";
+  if (trimmed.length > 500) return "Reason must be 500 characters or fewer";
+  return undefined;
+}
+
+export function validateGiftCardExpiryDate(
+  expiresAt: string,
+): string | undefined {
+  const trimmed = expiresAt.trim();
+  if (!trimmed) return "Expiry date is required";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return "Select a valid expiry date";
+  const parsed = Date.parse(`${trimmed}T23:59:59.999+05:30`);
+  if (Number.isNaN(parsed)) return "Select a valid expiry date";
+  if (trimmed <= istDateString()) return "Expiry date must be in the future";
+  const maxDate = new Date();
+  maxDate.setFullYear(maxDate.getFullYear() + 10);
+  if (parsed > maxDate.getTime()) {
+    return "Expiry date cannot be more than 10 years from now";
+  }
+  return undefined;
+}
+
+export function validateGiftCardIssueForm(
+  values: GiftCardIssueFormValues,
+  bounds?: { minAmountInr?: number; maxAmountInr?: number },
+): Partial<Record<GiftCardIssueField, string>> {
+  const errors: Partial<Record<GiftCardIssueField, string>> =
+    validateGiftCardPurchaseForm(values, bounds);
+
+  const reasonError = validateGiftCardIssueReason(values.reason);
+  if (reasonError) errors.reason = reasonError;
+
+  const expiryError = validateGiftCardExpiryDate(values.expiresAt);
+  if (expiryError) errors.expiresAt = expiryError;
 
   return errors;
 }

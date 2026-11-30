@@ -26,11 +26,7 @@ interface GiftCardLifecycleActionsProps {
     refund?: boolean,
   ) => Promise<void>;
   onRetryRefund: (id: string) => Promise<void>;
-  onResend: (
-    id: string,
-    recipientEmail?: string,
-    reason?: string,
-  ) => Promise<void>;
+  onResend: (id: string, reason?: string) => Promise<void>;
   onExtendExpiry: (
     id: string,
     expiresAt: string,
@@ -45,7 +41,6 @@ export function GiftCardLifecycleActions({
   onResend,
   onExtendExpiry,
 }: GiftCardLifecycleActionsProps) {
-  const [resendEmail, setResendEmail] = useState(card.recipientEmail);
   const [timelineOpen, setTimelineOpen] = useState(false);
   const [timelineLoading, setTimelineLoading] = useState(false);
   const [timelineError, setTimelineError] = useState<string | null>(null);
@@ -69,7 +64,7 @@ export function GiftCardLifecycleActions({
 
   const canExtend =
     (card.status === "ACTIVE" || card.status === "EXPIRED") &&
-    card.paid !== false &&
+    (card.paid !== false || card.issuanceSource === "ADMIN_ISSUED") &&
     !card.redeemedAt;
 
   const canRetryRefund =
@@ -84,14 +79,11 @@ export function GiftCardLifecycleActions({
           dialogVariant="info"
           tone="neutral"
           title={`Resend gift card ${card.code}`}
-          description="Send the gift card email again, or update the recipient email before resending."
+          description="Send the gift card email again to the recipient."
           confirmLabel="Resend email"
           reasonLabel="Reason (optional)"
-          reasonHint="e.g. Customer reported typo in recipient email"
-          onOpen={() => setResendEmail(card.recipientEmail)}
-          onConfirm={(reason) =>
-            onResend(card.id, resendEmail.trim() || undefined, reason)
-          }
+          reasonHint="e.g. Customer lost original email"
+          onConfirm={(reason) => onResend(card.id, reason)}
         >
           <FormFieldFrame
             label="Recipient email"
@@ -100,8 +92,8 @@ export function GiftCardLifecycleActions({
             <Input
               id={`gc-resend-${card.id}`}
               type="email"
-              value={resendEmail}
-              onChange={(e) => setResendEmail(e.target.value)}
+              value={card.recipientEmail}
+              disabled
             />
           </FormFieldFrame>
         </AdminConfirmAction>

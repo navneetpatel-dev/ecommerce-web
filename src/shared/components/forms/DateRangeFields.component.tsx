@@ -47,6 +47,7 @@ export function DateRangeFields({
             id={fromId}
             mode="date"
             value={from}
+            maxDate={to || undefined}
             onChange={onFromChange}
             placeholder={LABELS.pickDate}
             disabled={disabled}
@@ -63,6 +64,7 @@ export function DateRangeFields({
             id={toId}
             mode="date"
             value={to}
+            min={from || undefined}
             onChange={onToChange}
             placeholder={LABELS.pickDate}
             disabled={disabled}

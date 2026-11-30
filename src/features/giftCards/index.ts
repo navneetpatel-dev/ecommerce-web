@@ -17,6 +17,7 @@ export {
   useRetryGiftCardRefund,
   useAdminResendGiftCard,
   useExtendGiftCardExpiry,
+  useAdminIssueGiftCard,
   useGiftCardConfig,
 } from "./api/gift-cards/giftCards.queries";
 export { useGiftCardPurchase } from "./hooks/purchase/useGiftCardPurchase.hook";
@@ -26,9 +27,11 @@ export {
 } from "./constants/gift-cards/giftCards.constants";
 export {
   validateGiftCardPurchaseForm,
+  validateGiftCardIssueForm,
   GIFT_CARD_RECIPIENT_NAME_MAX,
   GIFT_CARD_MESSAGE_MAX,
   type GiftCardPurchaseField,
+  type GiftCardIssueField,
 } from "./utils/purchase/giftCardPurchaseValidation";
 export type {
   AdminGiftCardListParams,

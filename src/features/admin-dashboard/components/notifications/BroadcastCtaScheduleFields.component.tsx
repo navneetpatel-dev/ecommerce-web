@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarClock, ExternalLink, Link2 } from "lucide-react";
+import { DateTimePicker } from "@/shared/components/DateTimePicker";
 import { Input } from "@/shared/components/ui/input";
 import { isValidHttpUrl } from "@/shared/utils/validation/isValidHttpUrl";
 import type { BroadcastBuilderState } from "../../types/notifications/broadcastBuilder.types";
@@ -81,11 +82,11 @@ export function BroadcastCtaScheduleFields({
       )}
 
       {state.scheduleEnabled && (
-        <Input
-          type="datetime-local"
-          className="h-9"
-          value={state.scheduledAt}
-          onChange={(e) => patch({ scheduledAt: e.target.value })}
+        <DateTimePicker
+          mode="datetime"
+          min={new Date().toISOString()}
+          value={state.scheduledAt || undefined}
+          onChange={(iso) => patch({ scheduledAt: iso })}
         />
       )}
     </div>

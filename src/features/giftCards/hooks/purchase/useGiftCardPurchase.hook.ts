@@ -15,13 +15,13 @@ import {
 import { getFormLevelApiError } from "@/shared/utils/api-errors/applyApiFormErrors";
 import {
   giftCardsApi,
-  type AdminIssueGiftCardPayload,
+  type PurchaseGiftCardPayload,
 } from "../../api/gift-cards/giftCards.api";
 import type { GiftCardPurchaseField } from "../../utils/purchase/giftCardPurchaseValidation";
 
 type PurchasePhase = "idle" | "opening" | "verifying";
 
-export function useGiftCardPurchase(createCheckout = giftCardsApi.purchase) {
+export function useGiftCardPurchase() {
   const [phase, setPhase] = useState<PurchasePhase>("idle");
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<
@@ -40,7 +40,7 @@ export function useGiftCardPurchase(createCheckout = giftCardsApi.purchase) {
   }, []);
 
   const purchase = useCallback(
-    async (payload: AdminIssueGiftCardPayload): Promise<boolean> => {
+    async (payload: PurchaseGiftCardPayload): Promise<boolean> => {
       setError(null);
       setFieldErrors({});
       setSuccessAmount(null);
@@ -48,7 +48,7 @@ export function useGiftCardPurchase(createCheckout = giftCardsApi.purchase) {
       setPhase("opening");
 
       try {
-        const checkout = await createCheckout(payload);
+        const checkout = await giftCardsApi.purchase(payload);
         await loadRazorpayScript();
         if (!window.Razorpay) {
           throw new Error("Payment could not start. Please try again.");
@@ -122,7 +122,7 @@ export function useGiftCardPurchase(createCheckout = giftCardsApi.purchase) {
         return false;
       }
     },
-    [createCheckout],
+    [],
   );
 
   return {

@@ -13,6 +13,7 @@ import {
 import {
   giftCardsApi,
   type AdminGiftCardListParams,
+  type AdminIssueGiftCardPayload,
   type MyGiftCardsSide,
 } from "./giftCards.api";
 
@@ -87,13 +88,8 @@ export function useRetryGiftCardRefund() {
 export function useAdminResendGiftCard() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: {
-      id: string;
-      recipientEmail?: string;
-      reason?: string;
-    }) =>
+    mutationFn: (input: { id: string; reason?: string }) =>
       giftCardsApi.adminResend(input.id, {
-        recipientEmail: input.recipientEmail,
         reason: input.reason,
       }),
     onSuccess: () => {
@@ -107,6 +103,17 @@ export function useExtendGiftCardExpiry() {
   return useMutation({
     mutationFn: (input: { id: string; expiresAt: string; reason: string }) =>
       giftCardsApi.adminExtendExpiry(input.id, input.expiresAt, input.reason),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: giftCardsKeys.admin() });
+    },
+  });
+}
+
+export function useAdminIssueGiftCard() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: AdminIssueGiftCardPayload) =>
+      giftCardsApi.adminIssue(payload),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: giftCardsKeys.admin() });
     },

@@ -70,21 +70,15 @@ export function useAdminGiftCardsPage() {
     setPage(1);
   }, []);
 
-  const handlePurchasedFromChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      setPurchasedFrom(event.target.value);
-      setPage(1);
-    },
-    [],
-  );
+  const handlePurchasedFromChange = useCallback((value: string) => {
+    setPurchasedFrom(value);
+    setPage(1);
+  }, []);
 
-  const handlePurchasedToChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      setPurchasedTo(event.target.value);
-      setPage(1);
-    },
-    [],
-  );
+  const handlePurchasedToChange = useCallback((value: string) => {
+    setPurchasedTo(value);
+    setPage(1);
+  }, []);
 
   const handleMinAmountChange = useCallback((value: number | undefined) => {
     setMinAmount(value);
@@ -128,8 +122,8 @@ export function useAdminGiftCardsPage() {
   );
 
   const handleResend = useCallback(
-    async (id: string, recipientEmail?: string, reason?: string) => {
-      await resend.mutateAsync({ id, recipientEmail, reason });
+    async (id: string, reason?: string) => {
+      await resend.mutateAsync({ id, reason });
       notifySuccess("Gift card email resent");
     },
     [resend],

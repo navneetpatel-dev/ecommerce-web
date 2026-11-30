@@ -1,6 +1,7 @@
 "use client";
 
 import { FormFieldFrame, FormSection } from "@/shared/components/forms";
+import { DateTimePicker } from "@/shared/components/DateTimePicker";
 import { Input } from "@/shared/components/ui/input";
 import {
   Select,
@@ -59,11 +60,12 @@ export function MaintenanceSettingsSection({
         label={LABELS.settingsMaintenanceUntil}
         htmlFor="platform-maintenance-until"
       >
-        <Input
+        <DateTimePicker
           id="platform-maintenance-until"
-          type="datetime-local"
-          value={section.untilValue}
-          onChange={section.handleUntilChange}
+          mode="datetime"
+          min={new Date().toISOString()}
+          value={form.maintenanceUntil ?? undefined}
+          onChange={section.handleUntilIsoChange}
         />
       </FormFieldFrame>
       <FormFieldFrame

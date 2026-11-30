@@ -37,7 +37,16 @@ export function buildAdminGiftCardColumns(): DataTableColumn<GiftCardView>[] {
       id: "status",
       header: LABELS.giftCardStatus,
       truncate: false,
-      cell: (row) => <StatusBadge status={row.status} />,
+      cell: (row) => (
+        <div className="flex flex-col items-start gap-1">
+          <StatusBadge status={row.status} />
+          {row.issuanceSource === "ADMIN_ISSUED" ? (
+            <span className="text-caption text-muted-foreground">
+              Complimentary
+            </span>
+          ) : null}
+        </div>
+      ),
     },
     {
       id: "buyer",

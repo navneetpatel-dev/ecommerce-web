@@ -1,6 +1,7 @@
 "use client";
 
 import type { ChangeEvent } from "react";
+import { DateTimePicker } from "@/shared/components/DateTimePicker";
 import { Input } from "@/shared/components/ui/input";
 import { NumberInput } from "@/shared/components/forms/NumberInput.component";
 import {
@@ -28,8 +29,8 @@ interface AdminGiftCardsFiltersProps {
   onSearchChange: (event: ChangeEvent<HTMLInputElement>) => void;
   onStatusChange: (value: string) => void;
   onExpiringWithinDaysChange: (value: string) => void;
-  onPurchasedFromChange: (event: ChangeEvent<HTMLInputElement>) => void;
-  onPurchasedToChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  onPurchasedFromChange: (value: string) => void;
+  onPurchasedToChange: (value: string) => void;
   onMinAmountChange: (value: number | undefined) => void;
   onMaxAmountChange: (value: number | undefined) => void;
   onClear: () => void;
@@ -116,19 +117,21 @@ export function AdminGiftCardsFilters({
           label="Issued from"
           htmlFor="admin-gift-cards-filter-from"
         >
-          <Input
+          <DateTimePicker
             id="admin-gift-cards-filter-from"
-            type="date"
+            mode="date"
             value={purchasedFrom}
+            maxDate={purchasedTo || undefined}
             onChange={onPurchasedFromChange}
           />
         </FormFieldFrame>
 
         <FormFieldFrame label="Issued to" htmlFor="admin-gift-cards-filter-to">
-          <Input
+          <DateTimePicker
             id="admin-gift-cards-filter-to"
-            type="date"
+            mode="date"
             value={purchasedTo}
+            min={purchasedFrom || undefined}
             onChange={onPurchasedToChange}
           />
         </FormFieldFrame>

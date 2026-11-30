@@ -27,6 +27,8 @@ export function useMaintenanceSettingsSection({
     onMaintenanceMessageChange(event.target.value);
   const handleUntilChange = (event: ChangeEvent<HTMLInputElement>) =>
     onMaintenanceUntilChange(fromLocalInputValue(event.target.value));
+  const handleUntilIsoChange = (iso: string) =>
+    onMaintenanceUntilChange(iso || null);
 
   return {
     enabledValue: form.maintenanceEnabled ? "true" : "false",
@@ -34,5 +36,6 @@ export function useMaintenanceSettingsSection({
     handleEnabledChange,
     handleMessageChange,
     handleUntilChange,
+    handleUntilIsoChange,
   };
 }

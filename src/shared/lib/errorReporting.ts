@@ -104,6 +104,7 @@ function isIgnorableWindowError(event: ErrorEvent): boolean {
   const msg = event.message?.trim() ?? "";
   if (!event.error && !msg) return true;
   if (/^ResizeObserver loop/i.test(msg)) return true;
+  if (/^Script error\.?$/i.test(msg)) return true;
   return false;
 }
 

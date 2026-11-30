@@ -48,7 +48,8 @@ export type PurchaseGiftCardPayload = {
 };
 
 export type AdminIssueGiftCardPayload = PurchaseGiftCardPayload & {
-  expiresAt?: string | null;
+  reason: string;
+  expiresAt: string;
 };
 
 export type GiftCardStatus = GiftCardPublicView["status"];
@@ -72,6 +73,8 @@ export type GiftCardView = {
   razorpayRefundId?: string | null;
   cancelledAt?: string | null;
   cancelReason?: string | null;
+  issuanceSource?: "PURCHASED" | "ADMIN_ISSUED";
+  issueReason?: string | null;
   purchaser?: GiftCardPerson;
   redeemer?: GiftCardPerson;
 };
@@ -121,8 +124,6 @@ export type AdminGiftCardListParams = {
 export const giftCardsApi = {
   purchase: (payload: PurchaseGiftCardPayload) =>
     apiClient.post<GiftCardCheckout>(API.giftCards.purchase, payload),
-  adminIssue: (payload: AdminIssueGiftCardPayload) =>
-    apiClient.post<GiftCardCheckout>(API.giftCards.adminIssue, payload),
   verify: (payload: RazorpaySignaturePayload & { giftCardId?: string }) =>
     apiClient.post<GiftCardVerifyResult>(API.giftCards.verify, payload),
   redeem: (code: string) =>
@@ -152,6 +153,8 @@ export const giftCardsApi = {
   },
   adminLiability: () =>
     apiClient.get<GiftCardLiability>(API.giftCards.adminLiability),
+  adminIssue: (payload: AdminIssueGiftCardPayload) =>
+    apiClient.post<GiftCardView>(API.giftCards.adminIssue, payload),
   adminCancel: (id: string, reason: string, refund = false) =>
     apiClient.post<GiftCardView>(API.giftCards.adminCancel(id), {
       reason,
@@ -159,10 +162,8 @@ export const giftCardsApi = {
     }),
   adminRetryRefund: (id: string) =>
     apiClient.post<GiftCardView>(API.giftCards.adminRetryRefund(id), {}),
-  adminResend: (
-    id: string,
-    payload: { recipientEmail?: string; reason?: string },
-  ) => apiClient.post<GiftCardView>(API.giftCards.adminResend(id), payload),
+  adminResend: (id: string, payload: { reason?: string }) =>
+    apiClient.post<GiftCardView>(API.giftCards.adminResend(id), payload),
   adminExtendExpiry: (id: string, expiresAt: string, reason: string) =>
     apiClient.post<GiftCardView>(API.giftCards.adminExtendExpiry(id), {
       expiresAt,
