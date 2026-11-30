@@ -54,7 +54,7 @@ export function ProductDescriptionCard({
           <h4 className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
             Key Highlights
           </h4>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-body-xs text-ink">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-caption text-ink">
             {highlights.map((item, idx) => (
               <li
                 key={idx}

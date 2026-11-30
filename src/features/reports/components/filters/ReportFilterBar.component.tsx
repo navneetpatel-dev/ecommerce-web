@@ -22,7 +22,6 @@ interface ReportFilterBarProps {
   catalog: ReportCatalogItem[];
   reportType: string;
   onReportTypeChange: (type: string) => void;
-  labelForKey: (key: string) => string;
   from: string;
   to: string;
   onFromChange: (value: string) => void;
@@ -53,7 +52,6 @@ export function ReportFilterBar({
   catalog,
   reportType,
   onReportTypeChange,
-  labelForKey,
   from,
   to,
   onFromChange,
@@ -95,7 +93,6 @@ export function ReportFilterBar({
   const selectedItem = catalog.find((item) => item.type === reportType);
   const { activeCount, summaryText } = reportFilterSummary({
     selectedItem,
-    labelForKey,
     from,
     to,
     vendorId,
@@ -118,7 +115,6 @@ export function ReportFilterBar({
           catalog={catalog}
           reportType={reportType}
           onReportTypeChange={onReportTypeChange}
-          labelForKey={labelForKey}
           disabled={controlsDisabled}
           disabledHint={filterHint}
         />

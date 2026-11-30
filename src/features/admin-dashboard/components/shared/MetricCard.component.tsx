@@ -1,4 +1,5 @@
 import { cn } from "@/shared/utils/dom/cn";
+import { fitFigureStyle } from "@/shared/utils/display/fitFigure";
 import { analyticsStyles } from "../../styles/analytics/analyticsComponents.styles";
 
 interface MetricCardProps {
@@ -25,6 +26,7 @@ export function MetricCard({
           analyticsStyles.metricCardValue,
           highlight && analyticsStyles.metricCardValueHighlight,
         )}
+        style={fitFigureStyle(value)}
       >
         {value}
       </p>

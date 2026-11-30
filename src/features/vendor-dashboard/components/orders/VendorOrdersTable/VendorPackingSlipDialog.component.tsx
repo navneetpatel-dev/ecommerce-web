@@ -62,7 +62,7 @@ export function VendorPackingSlipDialog({
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <div className="flex flex-wrap items-center justify-between gap-2 pr-6">
-              <DialogTitle className="text-heading-sm font-semibold text-ink flex items-center gap-2">
+              <DialogTitle className="text-h3 font-semibold text-ink flex items-center gap-2">
                 <Package className="h-5 w-5 text-amber-500" />
                 <span>{`Packing Slip • Order #${refCode}`}</span>
               </DialogTitle>
@@ -86,7 +86,7 @@ export function VendorPackingSlipDialog({
                 {address?.recipientName ?? customer?.name ?? "Customer"}
               </p>
               {(address?.recipientPhone ?? "") && (
-                <p className="text-body-xs text-ink-muted">
+                <p className="text-caption text-ink-muted">
                   Phone: {address?.recipientPhone}
                 </p>
               )}
@@ -103,7 +103,7 @@ export function VendorPackingSlipDialog({
                     .join(", ")}
                 </p>
               ) : (
-                <p className="mt-1 text-body-xs text-ink-muted italic">
+                <p className="mt-1 text-caption text-ink-muted italic">
                   Address details available upon checkout dispatch sync.
                 </p>
               )}
@@ -132,7 +132,7 @@ export function VendorPackingSlipDialog({
                               .join(" • ")}
                           </p>
                         )}
-                      <p className="text-body-xs text-ink-muted">
+                      <p className="text-caption text-ink-muted">
                         Qty: {item.quantity} ×{" "}
                         {formatInr(item.displayUnitPrice ?? item.unitPrice)}
                       </p>

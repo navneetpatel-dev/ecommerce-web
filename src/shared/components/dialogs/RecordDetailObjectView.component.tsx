@@ -178,7 +178,7 @@ export function RecordDetailObjectView({
             <dt className="text-xs font-medium text-ink-muted shrink-0 max-w-[42%] truncate">
               {fieldLabel(k)}
             </dt>
-            <dd className="text-body-xs font-medium text-ink text-right min-w-0 break-words">
+            <dd className="text-caption font-medium text-ink text-right min-w-0 break-words">
               {formatObjectFieldValue(k, val, nestedLevel)}
             </dd>
           </div>

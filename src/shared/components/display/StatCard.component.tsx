@@ -9,6 +9,7 @@ import { cn } from "@/shared/utils/dom/cn";
 import type { LucideIcon } from "lucide-react";
 import { ReactNode } from "react";
 
+import { fitFigureStyle } from "@/shared/utils/display/fitFigure";
 import { statCardStyles } from "../../styles/display/displayComponents.styles";
 
 interface StatCardProps {
@@ -35,6 +36,7 @@ export function StatCard({
     <Skeleton className={statCardStyles.skeleton} />
   ) : (
     <p
+      style={fitFigureStyle(value)}
       className={cn(
         statCardStyles.value,
         statCardStyles.sizes[size],

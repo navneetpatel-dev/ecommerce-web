@@ -79,6 +79,7 @@ export const vendorApi = {
       status: filters?.status,
       search: filters?.search,
       categoryId: filters?.categoryId,
+      includeDescendants: filters?.categoryId ? true : undefined,
       inStock: filters?.inStock,
       minPrice: filters?.minPrice,
       maxPrice: filters?.maxPrice,

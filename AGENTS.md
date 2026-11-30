@@ -104,6 +104,7 @@ All React components across `web/` must adhere to strict separation of concerns 
 
 **## 11. Accessibility & Formatting Conventions**
 
+- Text sizes are the theme's (`--text-*` in `globals.css`): `text-caption` (12px) for small meta text, `text-body-sm`, `text-body`, `text-body-lg`, `text-h1`–`text-h3`, `text-display-*`. A size that is not defined silently renders at the surrounding size; `scripts/check-type-scale.mjs` enforces it, and every new size also goes in `FONT_SIZE_TOKENS` (`shared/utils/dom/cn.ts`).
 - Every shell `<main>` carries `id={MAIN_CONTENT_ID}` (from `shared/constants/a11y/landmarks`) and `tabIndex={-1}`: the skip link and the route announcer both target it. `npm run lint` fails otherwise (`scripts/check-page-structure.mjs`).
 - Every feature with a `pages/` directory, and every `src/app` route that renders `<main>`, must render an `<h1>` (visually hidden is fine). Same guard.
 - Client-side navigation is announced by `RouteAnnouncer` and focus moves into the page body. Do not add a second announcer; put page-specific copy in the page's own `<h1>`.

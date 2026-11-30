@@ -90,7 +90,7 @@ export function RecordDetailHeader({ record, title }: RecordDetailHeaderProps) {
           <DialogTitle className={styles.title}>
             <span className="truncate">{title}</span>
           </DialogTitle>
-          <DialogDescription className="text-body-xs text-ink-muted">
+          <DialogDescription className="text-caption text-ink-muted">
             {LABELS.recordDetailsHint}
           </DialogDescription>
 

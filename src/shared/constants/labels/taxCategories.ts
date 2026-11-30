@@ -86,9 +86,12 @@ export const taxCategoriesLabels = {
     "Also change the web address (this breaks existing links to the old one)",
   categorySlugKept: "The web address stays /{slug}.",
   // Archive / delete impact
-  categoryImpactArchive:
-    "{name}. Products: {products}. Subcategories: {children}. Archiving hides it from the shop: its listings leave sale and each affected seller is emailed their names.",
-  categoryImpactArchiveCascade: "Active subcategories also archived: {count}.",
+  categoryArchiveLeaves: "It leaves the shop, with everything under it.",
+  categoryArchiveLive: "Listings leaving sale",
+  categoryArchiveWaiting: "Paused or awaiting approval",
+  categoryArchiveSellers: "Sellers emailed their listing names",
+  categoryArchiveSubcategories: "Subcategories also archived",
+  categoryImpactFailed: "Could not check what this affects.",
   categoryImpactDelete:
     "{name} will be deleted for good. Products: {products}. Subcategories: {children}. It can only be deleted when both are 0.",
   categoryImpactTaxRule:
@@ -102,9 +105,7 @@ export const taxCategoriesLabels = {
   categoryImpactLoading: "Checking what this affects…",
   archiveCategory: "Archive",
   reactivateCategory: "Reactivate",
-  confirmArchiveCategoryTitle: "Archive this category?",
-  confirmArchiveCategoryBody:
-    'Archive "{name}"? It will leave navigation and filters. {count} product(s) stay visible via direct links.',
+  confirmArchiveCategoryNamed: "Archive {name}?",
   confirmReactivateCategoryTitle: "Reactivate this category?",
   confirmReactivateCategoryBody:
     'Restore "{name}" to active navigation and filters?',

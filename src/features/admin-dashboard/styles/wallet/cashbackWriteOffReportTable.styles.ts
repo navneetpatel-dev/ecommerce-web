@@ -6,12 +6,12 @@ export const cashbackWriteOffReportTableStyles = {
   summaryTitle: "font-display text-body font-semibold text-ink",
   metricGrid: "grid gap-3.5 sm:grid-cols-2",
   metricCard:
-    "rounded-lg border border-line bg-paper/50 p-4 transition-all duration-200 hover:border-line-strong hover:bg-brand-subtle/40",
+    "@container rounded-lg border border-line bg-paper/50 p-4 transition-all duration-200 hover:border-line-strong hover:bg-brand-subtle/40",
   metricLabel:
-    "text-body-xs font-medium uppercase tracking-wider text-ink-muted",
+    "text-caption font-medium uppercase tracking-wider text-ink-muted",
   metricValue: (variant?: "default" | "success" | "danger") =>
     cn(
-      "mt-1.5 text-xl font-bold tabular-nums tracking-tight",
+      "fit-figure mt-1.5 font-bold tabular-nums tracking-tight [--figure-max:1.25rem]",
       variant === "success" && "text-success",
       variant === "danger" && "text-danger",
       variant === "default" && "text-ink",
@@ -29,7 +29,7 @@ export const cashbackWriteOffReportTableStyles = {
   cellStandard: "px-4 py-3 tabular-nums text-ink",
   cellBadgeContainer: "px-4 py-3",
   badge:
-    "inline-flex items-center rounded-full bg-paper px-2 py-0.5 text-body-xs font-medium text-ink border border-line",
+    "inline-flex items-center rounded-full bg-paper px-2 py-0.5 text-caption font-medium text-ink border border-line",
   emptyContainer:
     "flex flex-col items-center justify-center rounded-lg border border-dashed border-line bg-paper/30 py-8 px-4 text-center",
   emptyText: "text-body text-ink-muted",

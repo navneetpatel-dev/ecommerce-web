@@ -14,7 +14,7 @@ export const adminWalletRechargePanelStyles = {
   cellNum: "px-4 py-3 tabular-nums text-ink",
   cellBadge: "px-4 py-3",
   badge:
-    "inline-flex items-center rounded-full bg-paper px-2 py-0.5 text-body-xs font-medium text-ink border border-line",
+    "inline-flex items-center rounded-full bg-paper px-2 py-0.5 text-caption font-medium text-ink border border-line",
   cellMuted: "px-4 py-3 text-ink-muted",
   tableEmpty:
     "flex flex-col items-center justify-center rounded-lg border border-dashed border-line bg-paper/30 py-8 px-4 text-center",

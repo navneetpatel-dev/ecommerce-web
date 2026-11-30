@@ -118,7 +118,7 @@ export function VendorReturnDisputeDialog({
               />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-body-xs font-medium text-ink">
+              <p className="text-caption font-medium text-ink">
                 Evidence preview
               </p>
               <p className="text-[11px] text-ink-muted truncate">

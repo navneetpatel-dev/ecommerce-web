@@ -28,6 +28,7 @@ export function formatReportCell(
   if (columnKey === "reconStatus" && typeof value === "string") {
     return PG_RECON_STATUS_LABELS[value] ?? value;
   }
+  if (format === "boolean") return value ? LABELS.yes : LABELS.no;
   if (format === "currency") {
     const n = Number(value);
     return Number.isFinite(n) ? formatInrExact(n) : String(value);

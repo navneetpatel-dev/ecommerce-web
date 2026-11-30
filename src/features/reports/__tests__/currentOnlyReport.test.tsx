@@ -7,6 +7,7 @@ import { reportFilterSummary } from "../utils/filters/reportFilterSummary";
 const item = (currentOnly: boolean) => ({
   type: "vendor-inventory",
   labelKey: "reportVendorInventory",
+  label: "Inventory / stock report",
   audience: "vendor_owner",
   financial: false,
   vendorScoped: true,
@@ -21,7 +22,6 @@ const bar = (currentOnly: boolean) => {
       catalog={[item(currentOnly)]}
       reportType="vendor-inventory"
       onReportTypeChange={noop}
-      labelForKey={String}
       from="2026-11-01"
       to="2026-11-02"
       onFromChange={noop}
@@ -66,7 +66,6 @@ describe("a report that shows the present", () => {
   it("does not count or name dates that do nothing", () => {
     const summary = reportFilterSummary({
       selectedItem: item(true),
-      labelForKey: String,
       from: "2026-11-01",
       to: "2026-11-02",
       vendorId: "",

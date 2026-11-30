@@ -16,7 +16,7 @@ import { Plus } from "lucide-react";
 import { LABELS } from "@/shared/constants/labels";
 import { PRODUCT_STATUS } from "@/shared/constants/statuses";
 import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
-import { useCategories } from "@/features/categories";
+import { CategoryTreeSelectItems, useCategories } from "@/features/categories";
 import type { ProductsTableHeaderProps } from "../../../types/products/ProductsTable-types";
 import { productsTableHeaderStyles as styles } from "../../../styles/products/productsTable.styles";
 import { ProductsTablePriceSortRow } from "./ProductsTablePriceSortRow.component";
@@ -135,11 +135,7 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value={ALL_OPTION}>All Categories</SelectItem>
-                  {categories?.map((c) => (
-                    <SelectItem key={c.id} value={c.id}>
-                      {c.name}
-                    </SelectItem>
-                  ))}
+                  <CategoryTreeSelectItems categories={categories} />
                 </SelectContent>
               </Select>
             </FormFieldFrame>

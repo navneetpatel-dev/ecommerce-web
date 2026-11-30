@@ -17,6 +17,8 @@ export type ReportColumnMeta = {
 export type ReportCatalogItem = {
   type: string;
   labelKey: string;
+  /** The report's display name, from the server. */
+  label: string;
   audience: string;
   financial: boolean;
   vendorScoped: boolean;

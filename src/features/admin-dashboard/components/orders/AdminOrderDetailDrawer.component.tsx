@@ -53,7 +53,7 @@ export function AdminOrderDetailDrawer({
       <DialogContent className="max-w-3xl">
         <DialogHeader>
           <div className="flex flex-wrap items-center justify-between gap-2 pr-6">
-            <DialogTitle className="text-heading-sm font-semibold text-ink">
+            <DialogTitle className="text-h3 font-semibold text-ink">
               {`Order #${refCode}${customerLabel}`}
             </DialogTitle>
             <div className="flex items-center gap-2">
@@ -79,7 +79,7 @@ export function AdminOrderDetailDrawer({
                   {address.recipientName ?? "—"}
                 </p>
                 {address.recipientPhone && (
-                  <p className="text-body-xs text-ink-muted">
+                  <p className="text-caption text-ink-muted">
                     {address.recipientPhone}
                   </p>
                 )}
@@ -106,7 +106,7 @@ export function AdminOrderDetailDrawer({
                   key={sub.id}
                   className="rounded-lg border border-line bg-surface p-3 space-y-2"
                 >
-                  <div className="flex items-center justify-between text-body-xs font-medium text-ink-muted border-b border-line/50 pb-1.5">
+                  <div className="flex items-center justify-between text-caption font-medium text-ink-muted border-b border-line/50 pb-1.5">
                     <span>{sub.vendor?.businessName ?? "Vendor"}</span>
                     <Badge variant="outline" className="text-[10px]">
                       {sub.status}
@@ -134,7 +134,7 @@ export function AdminOrderDetailDrawer({
                             <p className="truncate font-medium text-ink">
                               {item.productName}
                             </p>
-                            <p className="text-body-xs text-ink-muted">
+                            <p className="text-caption text-ink-muted">
                               {LABELS.quantity}: {item.quantity} ×{" "}
                               {formatInr(
                                 item.displayUnitPrice ?? item.unitPrice,

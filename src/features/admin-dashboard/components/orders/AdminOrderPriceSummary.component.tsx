@@ -48,13 +48,13 @@ export function AdminOrderPriceSummary({ order }: AdminOrderPriceSummaryProps) {
             </dd>
           </div>
         )}
-        <div className="flex justify-between border-t border-line/60 pt-2 text-body-base font-semibold text-ink">
+        <div className="flex justify-between border-t border-line/60 pt-2 text-body font-semibold text-ink">
           <dt>{LABELS.total}</dt>
           <dd>{formatInr(order.totalAmount)}</dd>
         </div>
       </dl>
       {order.paymentMethod && (
-        <p className="mt-2 border-t border-line/40 pt-2 text-body-xs text-ink-muted">
+        <p className="mt-2 border-t border-line/40 pt-2 text-caption text-ink-muted">
           {LABELS.paymentMethod}: {order.paymentMethod}
         </p>
       )}

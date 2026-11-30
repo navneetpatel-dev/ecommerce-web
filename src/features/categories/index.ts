@@ -17,6 +17,7 @@ export type {
 export { CategoryCard } from "./components/browse/CategoryCard.component";
 export { CategoryMoreCard } from "./components/browse/CategoryMoreCard.component";
 export { CategoryIcon } from "./components/browse/CategoryIcon.component";
+export { CategoryTreeSelectItems } from "./components/select/CategoryTreeSelectItems.component";
 export { CategoriesMegaMenu } from "./components/mega-menu/CategoriesMegaMenu/index";
 export { CategoriesPage } from "./pages/browse/CategoriesPage.page";
 export { CategoryPlpPage } from "./pages/plp/CategoryPlpPage.page";

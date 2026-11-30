@@ -1,12 +1,12 @@
 export const analyticsStyles = {
   // MetricCard
   metricCardBase:
-    "rounded-lg border border-line bg-paper/50 p-4 transition-all duration-200 hover:border-line-strong hover:bg-brand-subtle/40",
+    "@container rounded-lg border border-line bg-paper/50 p-4 transition-all duration-200 hover:border-line-strong hover:bg-brand-subtle/40",
   metricCardHighlight: "border-brand/30 bg-brand/[0.04]",
   metricCardTitle:
-    "text-body-xs font-medium uppercase tracking-wider text-ink-muted",
+    "text-caption font-medium uppercase tracking-wider text-ink-muted",
   metricCardValue:
-    "mt-1.5 text-xl font-bold tabular-nums tracking-tight text-ink",
+    "fit-figure mt-1.5 font-bold tabular-nums tracking-tight text-ink [--figure-max:1.25rem]",
   metricCardValueHighlight: "text-brand",
 
   // AnalyticsMetricsGrid
@@ -67,12 +67,12 @@ export const analyticsStyles = {
   trendSuccess: "text-success",
   trendDanger: "text-danger",
   trendMuted: "text-ink-muted",
-  metricCardContent: "flex flex-col gap-3 p-5",
+  metricCardContent: "@container flex flex-col gap-3 p-5",
   metricHeader: "flex items-start justify-between gap-3",
   metricTitle: "text-body-sm font-medium text-ink-muted",
   metricIcon: "h-4 w-4",
   metricValue:
-    "font-mono text-[1.5rem] font-semibold tracking-tight text-ink sm:text-[1.625rem]",
+    "fit-figure font-mono font-semibold tracking-tight text-ink sm:[--figure-max:1.625rem]",
   metricFooter: "flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.75rem]",
   metricFaint: "text-ink-faint",
 } as const;

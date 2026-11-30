@@ -118,7 +118,7 @@ export function InAppNotificationsBell() {
 
           <div className="max-h-80 overflow-y-auto divide-y divide-line/50">
             {items.length === 0 ? (
-              <p className="px-4 py-8 text-center text-body-xs text-ink-muted">
+              <p className="px-4 py-8 text-center text-caption text-ink-muted">
                 No notifications yet.
               </p>
             ) : (
@@ -131,7 +131,7 @@ export function InAppNotificationsBell() {
                   )}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-body-xs font-semibold text-ink">
+                    <p className="text-caption font-semibold text-ink">
                       {item.title}
                     </p>
                     {!item.isRead && (

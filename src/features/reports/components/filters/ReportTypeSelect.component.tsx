@@ -15,7 +15,6 @@ interface ReportTypeSelectProps {
   catalog: ReportCatalogItem[];
   reportType: string;
   onReportTypeChange: (type: string) => void;
-  labelForKey: (key: string) => string;
   disabled: boolean;
   disabledHint: string;
 }
@@ -25,13 +24,12 @@ export function ReportTypeSelect({
   catalog,
   reportType,
   onReportTypeChange,
-  labelForKey,
   disabled,
   disabledHint,
 }: ReportTypeSelectProps) {
   const reportTypeItems = catalog.map((item) => (
     <SelectItem key={item.type} value={item.type}>
-      {labelForKey(item.labelKey)}
+      {item.label}
     </SelectItem>
   ));
   const selectedValue = reportType || undefined;

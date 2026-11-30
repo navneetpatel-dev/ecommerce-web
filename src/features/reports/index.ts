@@ -17,7 +17,6 @@ export {
 export {
   defaultRange,
   normalizeExportFormat,
-  labelForKey,
   type ExportFileFormat,
 } from "./hooks/table/useReportHubHelpers/index";
 export { getReportExportErrorMessage } from "./utils/export/reportExportErrorMessage";

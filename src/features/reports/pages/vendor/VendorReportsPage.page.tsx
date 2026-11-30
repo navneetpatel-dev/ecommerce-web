@@ -54,7 +54,6 @@ export function VendorReportsPage() {
           catalog={hub.catalog}
           reportType={hub.reportType}
           onReportTypeChange={hub.setReportType}
-          labelForKey={hub.labelForKey}
           from={hub.from}
           to={hub.to}
           onFromChange={hub.setFrom}

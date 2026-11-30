@@ -30,7 +30,7 @@ export function useAdminArchiveCategoryAction({
   const icon = isArchived ? ArchiveRestore : Archive;
   const title = isArchived
     ? LABELS.confirmReactivateCategoryTitle
-    : LABELS.confirmArchiveCategoryTitle;
+    : formatLabel(LABELS.confirmArchiveCategoryNamed, { name: category.name });
 
   const nextStatus = isArchived
     ? CATEGORY_STATUS.ACTIVE
@@ -47,11 +47,11 @@ export function useAdminArchiveCategoryAction({
     onDone();
   };
 
-  const archivedBodyText = isArchived
+  const description = isArchived
     ? formatLabel(LABELS.confirmReactivateCategoryBody, {
         name: category.name,
       })
-    : null;
+    : LABELS.categoryArchiveLeaves;
 
   return {
     isArchived,
@@ -60,7 +60,7 @@ export function useAdminArchiveCategoryAction({
     tone,
     icon,
     title,
-    archivedBodyText,
+    description,
     handleConfirm,
   };
 }

@@ -14,7 +14,7 @@ import { PRODUCT_STATUS } from "@/shared/constants/statuses";
 import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { LABELS } from "@/shared/constants/labels";
 import { CollapsibleTableFilters } from "@/shared/components/filters";
-import { useCategories } from "@/features/categories";
+import { CategoryTreeSelectItems, useCategories } from "@/features/categories";
 import { AdminProductsPriceSortRow } from "./AdminProductsPriceSortRow.component";
 import { AdminVendorFilterSelect } from "./AdminVendorFilterSelect.component";
 
@@ -134,11 +134,7 @@ export function AdminProductsFilters(props: AdminProductsFiltersProps) {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={ALL_OPTION}>All Categories</SelectItem>
-                {categories?.map((c) => (
-                  <SelectItem key={c.id} value={c.id}>
-                    {c.name}
-                  </SelectItem>
-                ))}
+                <CategoryTreeSelectItems categories={categories} />
               </SelectContent>
             </Select>
           </FormFieldFrame>

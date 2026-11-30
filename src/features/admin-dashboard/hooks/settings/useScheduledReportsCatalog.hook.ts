@@ -1,11 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  reportsEngineApi,
-  labelForKey,
-  type ReportCatalogItem,
-} from "@/features/reports";
+import { reportsEngineApi, type ReportCatalogItem } from "@/features/reports";
 
 export type ScheduledReportTypeOption = {
   type: string;
@@ -33,7 +29,7 @@ export function useScheduledReportsCatalog() {
           )
           .map((item) => ({
             type: item.type,
-            label: labelForKey(item.labelKey),
+            label: item.label,
             audience: item.audience,
             financial: item.financial,
           }));

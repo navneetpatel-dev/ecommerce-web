@@ -105,7 +105,7 @@ export function ProductPricingPoliciesCard({
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
                 Delivery Note
               </span>
-              <p className="text-body-xs text-ink leading-relaxed">
+              <p className="text-caption text-ink leading-relaxed">
                 {deliveryNote}
               </p>
             </div>
@@ -115,7 +115,7 @@ export function ProductPricingPoliciesCard({
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
                 Return Policy Note
               </span>
-              <p className="text-body-xs text-ink leading-relaxed">
+              <p className="text-caption text-ink leading-relaxed">
                 {returnNote}
               </p>
             </div>

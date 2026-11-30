@@ -10,7 +10,7 @@ export const adminSettlementReportsPanelStyles = {
   reconIcon: "size-4 text-brand",
   reconTitle: "font-display text-body font-semibold text-ink",
   reconBadgeBase:
-    "inline-flex items-center rounded-full px-2.5 py-0.5 text-body-xs font-medium",
+    "inline-flex items-center rounded-full px-2.5 py-0.5 text-caption font-medium",
   reconBadgeBalanced: "bg-success/10 text-success border border-success/20",
   reconBadgeMismatch: "bg-danger/10 text-danger border border-danger/20",
   reconDiffText: "text-body-sm font-medium text-danger",
@@ -20,7 +20,7 @@ export const adminSettlementReportsPanelStyles = {
   vendorsHeaderLeft: "flex items-center gap-2",
   vendorsTitle: "font-display text-body font-semibold text-ink",
   vendorsCountBadge:
-    "rounded-full bg-paper px-2 py-0.5 text-body-xs text-ink-muted border border-line",
+    "rounded-full bg-paper px-2 py-0.5 text-caption text-ink-muted border border-line",
   tableScroll: "overflow-x-auto rounded-lg border border-line bg-surface",
   table: "min-w-full text-left text-[0.875rem]",
   thead: "border-b border-line bg-paper/70 text-ink-muted",
@@ -31,5 +31,5 @@ export const adminSettlementReportsPanelStyles = {
   cellNum: "px-4 py-3 tabular-nums text-ink",
   cellBadge: "px-4 py-3",
   badge:
-    "inline-flex items-center rounded-full bg-paper px-2 py-0.5 text-body-xs font-medium text-ink border border-line",
+    "inline-flex items-center rounded-full bg-paper px-2 py-0.5 text-caption font-medium text-ink border border-line",
 } as const;

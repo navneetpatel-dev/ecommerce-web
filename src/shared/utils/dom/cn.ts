@@ -11,9 +11,13 @@ const FONT_SIZE_TOKENS = [
   "display-lg",
   "display-md",
   "display-sm",
+  "h1",
+  "h2",
+  "h3",
   "body-lg",
   "body",
   "body-sm",
+  "caption",
   "label",
   "mono",
 ];

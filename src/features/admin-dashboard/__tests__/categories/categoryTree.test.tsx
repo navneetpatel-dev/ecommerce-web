@@ -12,7 +12,7 @@ import {
   CategoryGstCell,
   CategoryNameCell,
 } from "../../components/categories/CategoriesTable/CategoryCells.component";
-import { ArchiveDescription } from "../../components/categories/AdminArchiveCategoryAction/ArchiveDescription.component";
+import { DeleteCategoryDescription } from "../../components/categories/AdminArchiveCategoryAction/DeleteCategoryDescription.component";
 import { useCategoriesReorder } from "../../hooks/categories/useCategoriesReorder.hook";
 
 afterEach(() => vi.restoreAllMocks());
@@ -80,24 +80,17 @@ describe("archive and delete confirmation text", () => {
     productCount: 7,
     ownTaxRule: { id: "r", gstPercentage: 12 },
     gstAfterRuleRemoved: null,
+    archive: {
+      liveListings: 0,
+      waitingListings: 0,
+      sellers: 0,
+      subcategories: 0,
+    },
   };
-
-  it("archive says what it touches, including active subcategories", async () => {
-    vi.spyOn(categoriesApi, "impact").mockResolvedValue(impact);
-    render(<ArchiveDescription categoryId="c" name="Home" />);
-    await waitFor(() =>
-      expect(
-        screen.getByText(/Products: 7\. Subcategories: 3\./),
-      ).toBeInTheDocument(),
-    );
-    expect(
-      screen.getByText(/Active subcategories also archived: 2\./),
-    ).toBeInTheDocument();
-  });
 
   it("delete mentions the tax rule that goes with it", async () => {
     vi.spyOn(categoriesApi, "impact").mockResolvedValue(impact);
-    render(<ArchiveDescription categoryId="c" name="Home" mode="delete" />);
+    render(<DeleteCategoryDescription categoryId="c" name="Home" />);
     await waitFor(() =>
       expect(
         screen.getByText(/12% GST\) will be deleted with it/),

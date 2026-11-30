@@ -109,7 +109,7 @@ export function RecordDetailPermissionList({
                     onClick={() => handleCopyOne(entry.full)}
                     title={isCopied ? "Copied!" : `Copy ${entry.full}`}
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-body-xs font-medium transition-opacity hover:opacity-85 cursor-pointer",
+                      "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-caption font-medium transition-opacity hover:opacity-85 cursor-pointer",
                       actionBadgeTone(entry.action),
                     )}
                   >

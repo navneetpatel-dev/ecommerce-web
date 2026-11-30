@@ -45,6 +45,7 @@
   --text-body-lg: 1.0625rem;
   --text-body: 0.9375rem;
   --text-body-sm: 0.8125rem;
+  --text-caption: 0.75rem;
   --text-label: 0.8125rem;
   --text-mono: 0.8125rem;
   --text-eyebrow: 0.75rem;
@@ -204,6 +205,7 @@
   --text-body-lg: var(--text-body-lg);
   --text-body: var(--text-body);
   --text-body-sm: var(--text-body-sm);
+  --text-caption: var(--text-caption);
 
   --shadow-elevation-1: var(--elevation-1);
   --shadow-elevation-2: var(--elevation-2);
@@ -379,6 +381,18 @@ html::-webkit-scrollbar-track {
 
 .text-eyebrow-brand {
   color: var(--brand);
+}
+
+/* A tile's headline figure: --figure-max in size, smaller only when its --figure-chars characters
+   would not fit the width of the tile (an `@container`). A tabular digit is about 0.62em wide.
+   Below 14px it wraps rather than shrinking further. */
+@utility fit-figure {
+  font-size: clamp(
+    0.875rem,
+    calc(100cqi / (var(--figure-chars, 8) * 0.62)),
+    var(--figure-max, 1.5rem)
+  );
+  overflow-wrap: anywhere;
 }
 
 /* Card hairline shadow (Rule 5/29): named once here instead of an arbitrary

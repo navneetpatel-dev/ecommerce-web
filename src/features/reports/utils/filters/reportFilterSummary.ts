@@ -3,7 +3,6 @@ import type { ReportCatalogItem } from "../../api/table/reportsEngine.api";
 
 interface ReportFilterValues {
   selectedItem?: ReportCatalogItem;
-  labelForKey: (key: string) => string;
   from: string;
   to: string;
   vendorId: string;
@@ -14,7 +13,6 @@ interface ReportFilterValues {
 /** How many report filters are set, and the one-line summary shown when they are folded. */
 export function reportFilterSummary({
   selectedItem,
-  labelForKey,
   from,
   to,
   vendorId,
@@ -27,7 +25,7 @@ export function reportFilterSummary({
     v.trim(),
   ).length;
   const summaryText = [
-    selectedItem ? labelForKey(selectedItem.labelKey) : "",
+    selectedItem?.label ?? "",
     dates.some(Boolean) ? `${from || "…"} – ${to || "…"}` : "",
     vendorId ? LABELS.reportVendor : "",
     categoryId ? LABELS.reportCategory : "",

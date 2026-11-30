@@ -3,9 +3,9 @@
 import { FilterSidebar } from "@/features/products/components/filters/FilterSidebar.component";
 import { ProductCompareBar } from "@/features/products/components/compare/ProductCompareBar.component";
 import { ProductCompareSection } from "@/features/products/components/compare/ProductCompareSection.component";
-import { useCategories } from "@/features/categories";
 import { suggestionHref, useSearchDidYouMean } from "@/features/search";
 import { useProductListing } from "../../../hooks/listing/useProductListing.hook";
+import { useListingCategoryName } from "../../../hooks/listing/useListingCategoryName.hook";
 import { useAppliedFilterChips } from "../../../hooks/filters/useAppliedFilterChips.hook";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { MobileActionBar } from "@/shared/components/listing/MobileActionBar.component";
@@ -52,10 +52,7 @@ export function ProductListingPage() {
     updateFilterDebounced,
     facets,
   } = listing;
-  const { data: categories } = useCategories();
-  const categoryName = categories?.find(
-    (category) => category.id === filters.categoryId,
-  )?.name;
+  const categoryName = useListingCategoryName(filters.categoryId);
   const empty = getListingEmptyState(filters, categoryName);
   const heading = getListingHeading(filters, categoryName);
   const chips = useAppliedFilterChips({

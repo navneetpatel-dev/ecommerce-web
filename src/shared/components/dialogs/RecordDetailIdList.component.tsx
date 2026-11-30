@@ -58,7 +58,7 @@ export function RecordDetailIdList({ title, items }: RecordDetailIdListProps) {
         <button
           type="button"
           onClick={() => setShowAll(true)}
-          className="inline-flex items-center rounded-full bg-brand/10 px-2.5 py-0.5 text-body-xs font-semibold text-brand hover:bg-brand/20 transition-colors cursor-pointer"
+          className="inline-flex items-center rounded-full bg-brand/10 px-2.5 py-0.5 text-caption font-semibold text-brand hover:bg-brand/20 transition-colors cursor-pointer"
         >
           +{hiddenCount} more
         </button>

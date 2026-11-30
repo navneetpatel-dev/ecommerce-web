@@ -8,7 +8,7 @@ import { AdminConfirmAction } from "../../components/shared/AdminConfirmAction.c
 import { AdminEditCategoryAction } from "../../components/categories/AdminEditCategoryAction.component";
 import { AdminCategoryAttributesAction } from "../../components/categories/AdminCategoryAttributesAction.component";
 import { AdminArchiveCategoryAction } from "../../components/categories/AdminArchiveCategoryAction.component";
-import { ArchiveDescription } from "../../components/categories/AdminArchiveCategoryAction/ArchiveDescription.component";
+import { DeleteCategoryDescription } from "../../components/categories/AdminArchiveCategoryAction/DeleteCategoryDescription.component";
 
 /** What an admin can do with one category row: edit, attributes, archive and delete. */
 export function useCategoryRowActions(reload: () => void) {
@@ -30,11 +30,7 @@ export function useCategoryRowActions(reload: () => void) {
           dialogVariant="danger"
           title={LABELS.confirmDeleteCategoryTitle}
           description={
-            <ArchiveDescription
-              categoryId={row.id}
-              name={row.name}
-              mode="delete"
-            />
+            <DeleteCategoryDescription categoryId={row.id} name={row.name} />
           }
           onConfirm={deleteCategoryFor(row.id)}
         />

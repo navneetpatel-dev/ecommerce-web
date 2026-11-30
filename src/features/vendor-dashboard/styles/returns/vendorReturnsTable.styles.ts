@@ -28,6 +28,6 @@ export const vendorReturnsTableStyles = {
   restockedText: "text-body-sm text-ink-muted",
   mobileCardActions: "mt-3",
   disputeBadge:
-    "text-body-xs font-semibold text-warning-foreground bg-warning-subtle px-2 py-0.5 rounded border border-warning/30",
+    "text-caption font-semibold text-warning-foreground bg-warning-subtle px-2 py-0.5 rounded border border-warning/30",
   dialogFormStack: "space-y-4",
 } as const;

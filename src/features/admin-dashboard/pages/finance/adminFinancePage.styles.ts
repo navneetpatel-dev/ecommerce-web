@@ -16,7 +16,7 @@ export const adminFinancePageStyles = {
   overviewCardHeader: "space-y-2",
   overviewCardIconWrapper:
     "flex size-9 items-center justify-center rounded-md border border-line bg-paper text-ink",
-  overviewCardTitle: "text-body-base font-semibold text-ink",
+  overviewCardTitle: "text-body font-semibold text-ink",
   overviewCardDescription: "text-body-sm text-ink-muted",
   overviewCardFooter: "mt-4 pt-3 border-t border-line/60 flex justify-end",
 } as const;

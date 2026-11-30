@@ -11,6 +11,14 @@ export type CategoryImpact = {
   secondaryCount?: number;
   ownTaxRule: { id: string; gstPercentage: number } | null;
   gstAfterRuleRemoved: number | null;
+  /** What archiving it, with everything under it, would reach. */
+  archive: {
+    liveListings: number;
+    /** Paused or awaiting approval. */
+    waitingListings: number;
+    sellers: number;
+    subcategories: number;
+  };
 };
 
 export type CategoryWriteBody = {

@@ -37,7 +37,7 @@ export function ProductSpecsCard({ product }: ProductSpecsCardProps) {
             <dt className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted/80 truncate">
               {specKey}
             </dt>
-            <dd className="text-body-xs font-medium text-ink break-words">
+            <dd className="text-caption font-medium text-ink break-words">
               {String(specVal)}
             </dd>
           </div>

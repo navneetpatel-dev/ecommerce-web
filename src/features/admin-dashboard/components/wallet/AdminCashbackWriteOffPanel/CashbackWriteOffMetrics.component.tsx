@@ -1,6 +1,7 @@
 "use client";
 
 import { LABELS } from "@/shared/constants/labels";
+import { fitFigureStyle } from "@/shared/utils/display/fitFigure";
 import { cashbackWriteOffReportTableStyles as styles } from "../../../styles/wallet/cashbackWriteOffReportTable.styles";
 
 interface MetricCardProps {
@@ -13,7 +14,9 @@ function MetricCard({ label, value, variant = "default" }: MetricCardProps) {
   return (
     <div className={styles.metricCard}>
       <p className={styles.metricLabel}>{label}</p>
-      <p className={styles.metricValue(variant)}>{value}</p>
+      <p className={styles.metricValue(variant)} style={fitFigureStyle(value)}>
+        {value}
+      </p>
     </div>
   );
 }

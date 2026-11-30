@@ -70,6 +70,7 @@ export const adminApi = {
     params: PaginationQuery & {
       search?: string;
       categoryId?: string;
+      includeDescendants?: boolean;
       vendorId?: string;
       inStock?: boolean;
       minPrice?: number;

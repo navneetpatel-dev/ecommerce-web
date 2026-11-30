@@ -37,7 +37,7 @@ export function ProductModerationSpecs({ specs }: ProductModerationSpecsProps) {
       <h4 className="text-body-sm font-semibold text-ink">
         {LABELS.productPreviewSpecifications}
       </h4>
-      <dl className="grid grid-cols-2 gap-2 text-body-xs">
+      <dl className="grid grid-cols-2 gap-2 text-caption">
         {entries.map(([key, val]) => (
           <div key={key} className="rounded border border-line/40 p-2">
             <dt className="text-ink-muted">{key}</dt>

@@ -89,7 +89,7 @@ export function EmailTemplateEmptyState({
                 key={tpl.type}
                 type="button"
                 onClick={() => onSelect(tpl.type)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-3 py-1.5 text-body-xs font-medium text-ink hover:border-brand/50 hover:bg-brand-subtle transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-3 py-1.5 text-caption font-medium text-ink hover:border-brand/50 hover:bg-brand-subtle transition-colors cursor-pointer"
               >
                 <span className="font-mono text-[11px] text-brand">
                   {tpl.type}

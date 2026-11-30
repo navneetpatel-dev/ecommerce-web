@@ -52,6 +52,7 @@ export function useProductListFilters() {
     () => ({
       search: search || undefined,
       categoryId: categoryId || undefined,
+      includeDescendants: categoryId ? true : undefined,
       vendorId: vendorId || undefined,
       inStock: inStock === "true" || inStock === "in_stock" ? true : undefined,
       minPrice: minPrice ? Number(minPrice) : undefined,

@@ -81,6 +81,6 @@ export const vendorShopSettingsFormStyles = {
   uploadTitle: "text-body font-semibold text-ink",
   uploadSubtitle: "text-body-sm text-ink-muted",
 
-  bankDetailsMismatchText: "mt-1 text-body-xs text-danger",
+  bankDetailsMismatchText: "mt-1 text-caption text-danger",
   ifscInput: "uppercase",
 } as const;

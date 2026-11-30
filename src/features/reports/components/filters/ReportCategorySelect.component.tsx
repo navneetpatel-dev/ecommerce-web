@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from "@/shared/components/ui/select";
 import { LABELS } from "@/shared/constants/labels";
-import { useCategories } from "@/features/categories";
+import { CategoryTreeSelectItems, useCategories } from "@/features/categories";
 
 interface ReportCategorySelectProps {
   value: string;
@@ -40,11 +40,7 @@ export function ReportCategorySelect({
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="all">{LABELS.allCategories}</SelectItem>
-          {categories.map((category) => (
-            <SelectItem key={category.id} value={category.id}>
-              {category.name}
-            </SelectItem>
-          ))}
+          <CategoryTreeSelectItems categories={categories} />
         </SelectContent>
       </Select>
     </FormFieldFrame>

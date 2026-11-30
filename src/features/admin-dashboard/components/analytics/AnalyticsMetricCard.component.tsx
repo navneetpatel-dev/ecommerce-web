@@ -4,6 +4,7 @@ import type { LucideIcon } from "lucide-react";
 import { Card, CardContent } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/dom/cn";
 import { LABELS } from "@/shared/constants/labels";
+import { fitFigureStyle } from "@/shared/utils/display/fitFigure";
 import { analyticsStyles } from "../../styles/analytics/analyticsComponents.styles";
 
 interface AnalyticsMetricCardProps {
@@ -48,7 +49,12 @@ export function AnalyticsMetricCard({
             <Icon className={analyticsStyles.metricIcon} aria-hidden />
           </span>
         </div>
-        <p className={analyticsStyles.metricValue}>{value}</p>
+        <p
+          className={analyticsStyles.metricValue}
+          style={fitFigureStyle(value)}
+        >
+          {value}
+        </p>
         {(hint || trend != null) && (
           <div className={analyticsStyles.metricFooter}>
             {trend != null && (

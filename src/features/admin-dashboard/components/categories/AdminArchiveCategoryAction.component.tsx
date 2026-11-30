@@ -1,7 +1,7 @@
 "use client";
 
 import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
-import { ArchiveDescription } from "./AdminArchiveCategoryAction/ArchiveDescription.component";
+import { ArchiveCategoryFigures } from "./AdminArchiveCategoryAction/ArchiveCategoryFigures.component";
 import { useAdminArchiveCategoryAction } from "../../hooks/categories/useAdminArchiveCategoryAction.hook";
 
 interface AdminArchiveCategoryActionProps {
@@ -20,14 +20,12 @@ export function AdminArchiveCategoryAction({
     tone,
     icon,
     title,
-    archivedBodyText,
+    description,
     handleConfirm,
   } = useAdminArchiveCategoryAction({ category, onDone });
 
-  const description = isArchived ? (
-    archivedBodyText
-  ) : (
-    <ArchiveDescription categoryId={category.id} name={category.name} />
+  const figures = isArchived ? null : (
+    <ArchiveCategoryFigures categoryId={category.id} />
   );
 
   return (
@@ -39,6 +37,8 @@ export function AdminArchiveCategoryAction({
       title={title}
       description={description}
       onConfirm={handleConfirm}
-    />
+    >
+      {figures}
+    </AdminConfirmAction>
   );
 }

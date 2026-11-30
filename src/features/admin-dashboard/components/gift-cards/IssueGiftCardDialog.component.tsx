@@ -138,7 +138,7 @@ export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
             {error ? (
               <p
                 role="alert"
-                className="text-body-xs font-medium text-destructive"
+                className="text-caption font-medium text-destructive"
               >
                 {error}
               </p>

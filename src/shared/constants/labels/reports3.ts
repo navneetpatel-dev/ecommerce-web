@@ -67,8 +67,6 @@ export const reports3Labels = {
   walletStatement: "Wallet statement",
   exportAuditLog: "Export audit log",
   auditLogExportHint: "Download audit entries for the selected date range.",
-  reportVendorPayoutReconciliation: "Vendor payout reconciliation",
-  reportNewsletterSubscribers: "Newsletter subscribers",
   exportVendorSettlements: "Export vendor settlements",
   exportReconciliation: "Export reconciliation",
   subscribedAt: "Subscribed at",

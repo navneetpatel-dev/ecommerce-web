@@ -34,9 +34,9 @@ export const emptyCartStateStyles = {
 
 export const statCardStyles = {
   sizes: {
-    sm: "text-[length:min(1.375rem,15cqi)]",
-    md: "text-[length:min(1.75rem,15cqi)]",
-    lg: "text-[length:min(1.75rem,15cqi)]",
+    sm: "[--figure-max:1.375rem]",
+    md: "[--figure-max:1.75rem]",
+    lg: "[--figure-max:1.75rem]",
   },
   /** The figure shrinks with its tile, so a long amount never spills out of a phone-width card. */
   content: "@container",
@@ -44,7 +44,7 @@ export const statCardStyles = {
   titleTone: "text-body-sm font-normal text-ink-muted",
   icon: "h-4 w-4 text-ink-faint",
   skeleton: "h-10 w-32",
-  value: "font-mono font-bold [overflow-wrap:anywhere]",
+  value: "fit-figure font-mono font-bold",
 } as const;
 
 export const ratingStarsStyles = {

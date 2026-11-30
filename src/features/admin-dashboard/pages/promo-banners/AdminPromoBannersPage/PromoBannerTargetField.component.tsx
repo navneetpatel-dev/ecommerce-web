@@ -15,7 +15,7 @@ import {
   PROMO_BANNER_LINK_TYPE,
   type PromoBannerLinkType,
 } from "@/shared/constants/statuses";
-import { useCategories } from "@/features/categories";
+import { CategoryTreeSelectItems, useCategories } from "@/features/categories";
 import { useAdminVendorsList } from "../../../api/analytics/admin.queries";
 import { promoBannerSectionStyles } from "./adminPromoBanners.styles";
 
@@ -71,11 +71,7 @@ export function PromoBannerTargetField({
             <SelectValue placeholder={LABELS.selectCategory} />
           </SelectTrigger>
           <SelectContent>
-            {categories.map((c) => (
-              <SelectItem key={c.id} value={c.id}>
-                {c.name}
-              </SelectItem>
-            ))}
+            <CategoryTreeSelectItems categories={categories} />
           </SelectContent>
         </Select>
       </FormFieldFrame>

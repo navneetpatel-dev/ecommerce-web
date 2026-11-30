@@ -117,7 +117,7 @@ export function InfiniteSearchSelect<T>({
                       setQuery("");
                       if (!multiple) setOpen(false);
                     }}
-                    className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-body-xs hover:bg-surface-muted cursor-pointer"
+                    className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-caption hover:bg-surface-muted cursor-pointer"
                   >
                     <span className="truncate font-medium text-ink">
                       {getLabel(item)}
@@ -147,7 +147,7 @@ export function InfiniteSearchSelect<T>({
           {selected.map((item) => (
             <span
               key={getId(item)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-1 text-body-xs text-ink"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-1 text-caption text-ink"
             >
               <span>{getLabel(item)}</span>
               <IconCloseButton

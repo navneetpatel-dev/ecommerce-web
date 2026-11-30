@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
-import { defaultRange, labelForKey } from "./useReportHubHelpers/index";
+import { defaultRange } from "./useReportHubHelpers/index";
 import {
   reportsEngineApi,
   type ReportRunResult,
@@ -117,7 +117,6 @@ export function useReportHub(options?: { preferAudience?: string }) {
     exporting: exportHub.exporting,
     exportingFormat: exportHub.exportingFormat,
     controlsDisabled: exportHub.controlsDisabled,
-    labelForKey,
     setPage: (nextPage: number) => load(nextPage, false),
   };
 }
