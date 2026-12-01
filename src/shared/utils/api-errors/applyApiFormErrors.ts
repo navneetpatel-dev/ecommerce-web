@@ -29,11 +29,12 @@ export function applyApiErrorsToForm<T extends FieldValues>(
 export function getFormLevelApiError(
   error: unknown,
   fallback: string,
+  showFieldErrors = false,
 ): string | null {
   if (!error) return null;
   if (error instanceof ApiError) {
     const parsed = parseApiFieldErrors(error.details);
-    if (Object.keys(parsed).length > 0) return null;
+    if (Object.keys(parsed).length > 0 && !showFieldErrors) return null;
   }
   return getApiErrorMessage(error, fallback);
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Tabs } from "@/shared/components/ui/tabs";
 import { useUrlTabState } from "@/shared/hooks/navigation/useUrlTabState.hook";
 import { adminSectionTabsStyles } from "../../../styles/shared/adminSectionTabs.styles";
@@ -13,6 +14,11 @@ export interface AdminSectionTabsProps {
   title: string;
   description?: string;
   defaultValue: string;
+  value?: string;
+  onValueChange?: (value: string) => void;
+  headerAction?: ReactNode;
+  tabsRight?: ReactNode;
+  compactTabs?: boolean;
   tabs: AdminSectionTabItem[];
   className?: string;
 }
@@ -22,30 +28,53 @@ export function AdminSectionTabs({
   title,
   description,
   defaultValue,
+  value,
+  onValueChange,
+  headerAction,
+  tabsRight,
+  compactTabs = false,
   tabs,
   className,
 }: AdminSectionTabsProps) {
   // In the URL, so Back from a detail page returns to the same tab.
-  const [tab, setTab] = useUrlTabState(
+  const [urlTab, setUrlTab] = useUrlTabState(
     tabs.map((item) => item.value),
     defaultValue,
   );
+  const activeTab = value ?? urlTab;
+  const handleTabChange = onValueChange ?? setUrlTab;
 
   return (
     <div className={adminSectionTabsStyles.root(className)}>
-      <header className={adminSectionTabsStyles.header}>
-        <h1 className={adminSectionTabsStyles.title}>{title}</h1>
-        {description ? (
-          <p className={adminSectionTabsStyles.description}>{description}</p>
-        ) : null}
+      <header
+        className={
+          headerAction
+            ? adminSectionTabsStyles.headerWithAction
+            : adminSectionTabsStyles.header
+        }
+      >
+        <div className={adminSectionTabsStyles.headerCopy}>
+          <h1 className={adminSectionTabsStyles.title}>{title}</h1>
+          {description ? (
+            <p className={adminSectionTabsStyles.description}>{description}</p>
+          ) : null}
+        </div>
+        {headerAction}
       </header>
 
       <Tabs
-        value={tab}
-        onValueChange={setTab}
+        value={activeTab}
+        onValueChange={handleTabChange}
         className={adminSectionTabsStyles.tabsRoot}
       >
-        <AdminSectionTabTriggersList tabs={tabs} />
+        {tabsRight ? (
+          <div className={adminSectionTabsStyles.tabsBarRow}>
+            <AdminSectionTabTriggersList tabs={tabs} compact={compactTabs} />
+            <div className={adminSectionTabsStyles.tabsRight}>{tabsRight}</div>
+          </div>
+        ) : (
+          <AdminSectionTabTriggersList tabs={tabs} compact={compactTabs} />
+        )}
         <AdminSectionTabPanelsList tabs={tabs} />
       </Tabs>
     </div>

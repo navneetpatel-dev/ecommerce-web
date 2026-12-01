@@ -159,13 +159,19 @@ export function useResendVerificationByEmail() {
 }
 
 export function useChangePassword() {
+  const router = useRouter();
   return useMutation({
     mutationFn: (input: { currentPassword: string; newPassword: string }) =>
       authApi.changePassword(input),
-    onSuccess: () => {
-      const { currentUser, accessToken, setSession } = useAuthStore.getState();
-      if (currentUser?.mustChangePassword && accessToken) {
-        setSession(accessToken, { ...currentUser, mustChangePassword: false });
+    onSuccess: (result) => {
+      if (result.session) {
+        useAuthStore
+          .getState()
+          .setSession(result.session.accessToken, result.session.user);
+        persistSession(result.session.accessToken, result.session.user);
+      } else if (result.signInRequired) {
+        useAuthStore.getState().clearSession();
+        router.replace("/login");
       }
     },
   });

@@ -1,11 +1,15 @@
 import type { ReactNode } from "react";
 import { DataTable } from "@/shared/components/DataTable";
+import type { TableExportAction } from "@/shared/types/data-table/types";
 import { LABELS } from "@/shared/constants/labels";
 import type { AdminDataRow } from "../../../hooks/shared/useAdminDataList.hook";
 import { useAdminDataListView } from "../../../hooks/shared/useAdminDataListView.hook";
 
 export interface AdminDataListViewProps {
   title: string;
+  tableId?: string;
+  exportFilename?: string;
+  exportActions?: TableExportAction[];
   rows: AdminDataRow[];
   loading: boolean;
   /** Background reload in progress — rows stay mounted with a status hint. */
@@ -33,6 +37,9 @@ export interface AdminDataListViewProps {
 
 export function AdminDataListView({
   title,
+  tableId,
+  exportFilename,
+  exportActions,
   rows,
   loading,
   refreshing,
@@ -80,7 +87,9 @@ export function AdminDataListView({
       onRowClick={onRowClick}
       fetchRowDetail={fetchRowDetail}
       detailFieldLinks={detailFieldLinks}
-      tableId={`admin-${title.toLowerCase().replace(/\s+/g, "-")}`}
+      exportFilename={exportFilename}
+      exportActions={exportActions}
+      tableId={tableId ?? `admin-${title.toLowerCase().replace(/\s+/g, "-")}`}
       enableColumnVisibility
       enableDensityToggle
       enableExport

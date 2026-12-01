@@ -15,3 +15,7 @@ export {
 export { VendorRegisterPage } from "./pages/register/VendorRegisterPage.page";
 export { VendorsIndexPage } from "./pages/index/VendorsIndexPage.page";
 export { VendorStorefrontPage } from "./pages/storefront/VendorStorefrontPage.page";
+
+export { VendorCategoryPicker } from "./components/category-picker/VendorCategoryPicker.component";
+export type { CategoryFetcher } from "./components/category-picker/vendorCategoryPicker.types";
+export { useVendorDocumentPreview } from "./hooks/register/useVendorDocumentPreview.hook";

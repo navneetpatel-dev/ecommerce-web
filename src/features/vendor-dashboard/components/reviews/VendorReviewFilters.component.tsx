@@ -1,8 +1,6 @@
 "use client";
 
-import { LABELS } from "@/shared/constants/labels";
 import { FormFieldFrame } from "@/shared/components/forms";
-import { SearchInput } from "@/shared/components/ui/SearchInput.component";
 import {
   Select,
   SelectContent,
@@ -10,7 +8,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/shared/components/ui/select";
-import { CollapsibleTableFilters } from "@/shared/components/filters";
+import {
+  ResponsiveFiltersPanel,
+  ResponsiveSearchBar,
+} from "@/shared/components/filters";
+import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import type { VendorReviewFilterState } from "../../hooks/reviews/useVendorReviewFilters.hook";
 
 interface VendorReviewFiltersProps {
@@ -19,10 +21,7 @@ interface VendorReviewFiltersProps {
 }
 
 /** Search, star rating and reply status. */
-export function VendorReviewFilters({
-  filters,
-  total,
-}: VendorReviewFiltersProps) {
+export function VendorReviewFilters({ filters }: VendorReviewFiltersProps) {
   const {
     search,
     setSearch,
@@ -30,46 +29,48 @@ export function VendorReviewFilters({
     setRating,
     responseStatus,
     setResponseStatus,
-    activeCount,
     handleClear,
-    filteredReviews,
   } = filters;
 
-  return (
-    <div className="mb-4">
-      <CollapsibleTableFilters
-        activeCount={activeCount}
-        onClear={handleClear}
-        resultCount={{
-          count: filteredReviews.length,
-          total,
-        }}
-      >
-        <div className="flex flex-wrap items-end gap-3">
-          <FormFieldFrame
-            label={LABELS.search ?? "Search"}
-            htmlFor="vendor-reviews-search"
-            className="w-72"
-          >
-            <SearchInput
-              id="vendor-reviews-search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              onClear={() => setSearch("")}
-              placeholder="Search reviewer, product, or review text..."
-            />
-          </FormFieldFrame>
+  const responsive = useResponsiveTableFilters({
+    onSearchChange: setSearch,
+    onClear: handleClear,
+  });
 
-          <FormFieldFrame
-            label="Rating"
-            htmlFor="vendor-reviews-rating"
-            className="w-40"
-          >
+  const activeFilterCount = (rating ? 1 : 0) + (responseStatus ? 1 : 0);
+
+  const searchBar = (
+    <ResponsiveSearchBar
+      id="vendor-reviews-search"
+      value={search}
+      placeholder="Search reviewer, product, or review text..."
+      onChange={responsive.handleSearchInputChange}
+      onClear={responsive.handleSearchClear}
+      onOpenMobileFilters={responsive.handleOpenMobileSheet}
+      activeFilterCount={activeFilterCount}
+      showShortcutHint
+    />
+  );
+
+  return (
+    <div className="mb-4 space-y-3 sm:space-y-4">
+      <ResponsiveFiltersPanel
+        title="Filters"
+        activeFilterCount={activeFilterCount}
+        desktopOpen={responsive.desktopOpen}
+        mobileSheetOpen={responsive.mobileSheetOpen}
+        onToggleDesktop={responsive.handleToggleDesktop}
+        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onClear={handleClear}
+        searchBar={searchBar}
+      >
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 items-end">
+          <FormFieldFrame label="Rating" htmlFor="vendor-reviews-rating">
             <Select
               value={rating}
               onValueChange={(val) => setRating(val === "ALL" ? "" : val)}
             >
-              <SelectTrigger id="vendor-reviews-rating">
+              <SelectTrigger id="vendor-reviews-rating" className="h-10">
                 <SelectValue placeholder="All ratings" />
               </SelectTrigger>
               <SelectContent>
@@ -83,18 +84,14 @@ export function VendorReviewFilters({
             </Select>
           </FormFieldFrame>
 
-          <FormFieldFrame
-            label="Response"
-            htmlFor="vendor-reviews-status"
-            className="w-40"
-          >
+          <FormFieldFrame label="Response" htmlFor="vendor-reviews-status">
             <Select
               value={responseStatus}
               onValueChange={(val) =>
                 setResponseStatus(val === "ALL" ? "" : val)
               }
             >
-              <SelectTrigger id="vendor-reviews-status">
+              <SelectTrigger id="vendor-reviews-status" className="h-10">
                 <SelectValue placeholder="All" />
               </SelectTrigger>
               <SelectContent>
@@ -105,7 +102,7 @@ export function VendorReviewFilters({
             </Select>
           </FormFieldFrame>
         </div>
-      </CollapsibleTableFilters>
+      </ResponsiveFiltersPanel>
     </div>
   );
 }

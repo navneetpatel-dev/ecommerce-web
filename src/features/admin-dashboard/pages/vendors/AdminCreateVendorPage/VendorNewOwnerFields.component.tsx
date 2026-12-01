@@ -74,6 +74,7 @@ export function VendorNewOwnerFields({
               <input
                 id="vendor-onboarding-invite"
                 type="radio"
+                className={styles.radioInput}
                 name="onboardingMode"
                 checked={!isPasswordMode}
                 onChange={selectInviteMode}
@@ -89,6 +90,7 @@ export function VendorNewOwnerFields({
               <input
                 id="vendor-onboarding-password"
                 type="radio"
+                className={styles.radioInput}
                 name="onboardingMode"
                 checked={isPasswordMode}
                 onChange={selectPasswordMode}

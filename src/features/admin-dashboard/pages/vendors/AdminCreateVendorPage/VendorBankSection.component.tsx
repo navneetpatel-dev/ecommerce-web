@@ -1,5 +1,7 @@
 "use client";
 
+import { Landmark } from "lucide-react";
+import { AdminCreationSection } from "../../../components/shared/AdminCreationSection.component";
 import type { UseFormReturn } from "react-hook-form";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { CheckboxField } from "@/shared/components/forms/CheckboxField.component";
@@ -26,8 +28,11 @@ export function VendorBankSection({
   } = form;
 
   return (
-    <section className={styles.section}>
-      <h2 className={styles.sectionTitle}>3. Bank & Commercial Details</h2>
+    <AdminCreationSection
+      title="Payouts & commercial details"
+      hint="Bank details for settlements and store payment preferences."
+      icon={Landmark}
+    >
       <div className={styles.gridTwo}>
         <FormFieldFrame
           label="Bank Name"
@@ -96,6 +101,6 @@ export function VendorBankSection({
         checked={codEnabled}
         onCheckedChange={handleCodEnabledChange}
       />
-    </section>
+    </AdminCreationSection>
   );
 }

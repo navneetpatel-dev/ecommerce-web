@@ -22,6 +22,7 @@ export function useInfiniteSelectPages({
 }: UseInfiniteSelectPagesParams) {
   const [options, setOptions] = useState<InfiniteSingleSelectOption[]>([]);
   const [page, setPage] = useState(0);
+  const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadError, setLoadError] = useState(false);
@@ -61,6 +62,7 @@ export function useInfiniteSelectPages({
         );
         setPage(result.page);
         setTotalPages(Math.max(1, result.totalPages));
+        setTotal(result.total);
         setLoadError(false);
       } catch {
         if (requestId !== requestIdRef.current) return;
@@ -82,12 +84,14 @@ export function useInfiniteSelectPages({
       return;
     }
     let cancelled = false;
+    const abort = new AbortController();
     const requestId = ++requestIdRef.current;
 
     void (async () => {
       try {
         const result = await fetchPageRef.current({
           page: 1,
+          signal: abort.signal,
           limit: pageSize,
           search: searchable && debouncedQuery ? debouncedQuery : undefined,
         });
@@ -104,6 +108,7 @@ export function useInfiniteSelectPages({
         );
         setPage(result.page);
         setTotalPages(Math.max(1, result.totalPages));
+        setTotal(result.total);
         setLoadError(false);
       } catch {
         if (cancelled || requestId !== requestIdRef.current) return;
@@ -120,6 +125,7 @@ export function useInfiniteSelectPages({
 
     return () => {
       cancelled = true;
+      abort.abort();
     };
   }, [
     open,
@@ -134,6 +140,7 @@ export function useInfiniteSelectPages({
     options,
     page,
     totalPages,
+    total,
     loadingMore,
     loadError,
     hasMore: page > 0 && page < totalPages,

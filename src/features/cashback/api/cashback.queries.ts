@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import {
   cashbackApi,
+  type CashbackAdminListParams,
   type CashbackOfferInput,
   type PageParams,
 } from "./cashback.api";
@@ -12,7 +13,7 @@ export const cashbackKeys = {
   history: (params: PageParams) =>
     [...cashbackKeys.all, "history", params] as const,
   admin: () => [...cashbackKeys.all, "admin"] as const,
-  adminList: (params: PageParams) =>
+  adminList: (params: CashbackAdminListParams) =>
     [...cashbackKeys.admin(), "list", params] as const,
 };
 
@@ -36,7 +37,7 @@ export function useCashbackHistory(params: PageParams) {
   });
 }
 
-export function useAdminCashbackOffers(params: PageParams) {
+export function useAdminCashbackOffers(params: CashbackAdminListParams) {
   return useQuery({
     queryKey: cashbackKeys.adminList(params),
     queryFn: () => cashbackApi.adminList(params),

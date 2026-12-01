@@ -1,71 +1,57 @@
-import { CheckboxField } from "@/shared/components/forms/CheckboxField.component";
 import { FormFieldFrame, FormSection } from "@/shared/components/forms";
-import { LABELS } from "@/shared/constants/labels";
+import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.component";
+import { VendorCategoryPicker } from "../../category-picker/VendorCategoryPicker.component";
 import type { VendorDocumentType } from "@/shared/constants/statuses";
 import { vendorDocumentTypeLabel } from "@/shared/utils/formatting/vendorDocumentTypeLabel";
-import { cn } from "@/shared/utils/dom/cn";
-import type { Category } from "@/shared/api/types";
 import { vendorRegisterFormStyles as styles } from "../../../styles/register/vendorRegisterForm.styles";
-
-interface VendorRegisterCategoriesSectionProps {
-  categories: Category[];
-  selectedSet: Set<string>;
-  onToggleCategory: (id: string) => void;
+interface Props {
+  categoryIds: string[];
+  onToggleCategory: (id: string, checked: boolean) => void;
   requiredDocs: VendorDocumentType[];
   errorMessage?: string;
+  loading: boolean;
+  previewError: unknown;
+  retryPreview: () => void;
 }
-
+function Documents({ items }: { items: VendorDocumentType[] }) {
+  return items.map((type) => (
+    <li key={type}>{vendorDocumentTypeLabel(type)}</li>
+  ));
+}
 export function VendorRegisterCategoriesSection({
-  categories,
-  selectedSet,
+  categoryIds,
   onToggleCategory,
   requiredDocs,
   errorMessage,
-}: VendorRegisterCategoriesSectionProps) {
-  const toggleCategoryFor = (categoryId: string) => () =>
-    onToggleCategory(categoryId);
-
+  loading,
+  previewError,
+  retryPreview,
+}: Props) {
   return (
     <FormSection
-      title={LABELS.vendorRegisterSectionCategories}
-      hint={LABELS.vendorRegisterSectionCategoriesHint}
+      title="Selling categories"
+      hint="Choose categories at any level of the hierarchy."
       columns={1}
     >
-      <FormFieldFrame
-        label={LABELS.vendorCategories}
-        hint={LABELS.vendorCategoriesHint}
-        error={errorMessage}
-      >
-        <div
-          role="group"
-          aria-label={LABELS.vendorCategories}
-          className={cn(
-            styles.categoryList,
-            errorMessage ? styles.borderDanger : styles.borderLine,
-          )}
-        >
-          {categories.map((category) => (
-            <CheckboxField
-              key={category.id}
-              id={`vendor-register-category-${category.id}`}
-              checked={selectedSet.has(category.id)}
-              onCheckedChange={toggleCategoryFor(category.id)}
-              label={category.name}
-            />
-          ))}
-        </div>
+      <FormFieldFrame label="Categories" required error={errorMessage}>
+        <VendorCategoryPicker
+          selectedIds={categoryIds}
+          onChange={onToggleCategory}
+        />
       </FormFieldFrame>
-
-      {requiredDocs.length > 0 ? (
-        <div className={styles.requiredDocsCard}>
-          <p className={styles.requiredDocsTitle}>{LABELS.requiredDocuments}</p>
-          <ul className={styles.requiredDocsList}>
-            {requiredDocs.map((type) => (
-              <li key={type}>{vendorDocumentTypeLabel(type)}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      <QueryErrorAlert
+        fallback="Could not load document requirements"
+        error={previewError}
+        onRetry={retryPreview}
+      />
+      <div className={styles.requiredDocsCard} role="status">
+        <p className={styles.requiredDocsTitle}>
+          {loading ? "Checking document requirements…" : "Required documents"}
+        </p>
+        <ul className={styles.requiredDocsList}>
+          <Documents items={requiredDocs} />
+        </ul>
+      </div>
     </FormSection>
   );
 }

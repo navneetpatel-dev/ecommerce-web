@@ -37,6 +37,10 @@ export const categoriesApi = {
     params: PaginationQuery & {
       search?: string;
       status?: string;
+      level?: string;
+      codEnabled?: string;
+      hasProducts?: string;
+      gstSource?: string;
       excludeId?: string;
     } = {},
   ): Promise<PaginatedList<Category>> => {
@@ -45,6 +49,10 @@ export const categoriesApi = {
     if (params.limit) q.set("limit", String(params.limit));
     if (params.search) q.set("search", params.search);
     if (params.status) q.set("status", params.status);
+    if (params.level) q.set("level", params.level);
+    if (params.codEnabled) q.set("codEnabled", params.codEnabled);
+    if (params.hasProducts) q.set("hasProducts", params.hasProducts);
+    if (params.gstSource) q.set("gstSource", params.gstSource);
     if (params.excludeId) q.set("excludeId", params.excludeId);
     const res = await apiClient.getWithResponse<Category[]>(
       API.categories.admin(q.toString()),

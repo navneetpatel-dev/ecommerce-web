@@ -31,6 +31,7 @@ vi.mock(
       typeof import("@/features/giftCards/api/gift-cards/giftCards.queries")
     >()),
     useGiftCardConfig: () => ({ minAmountInr: 100, maxAmountInr: 10_000 }),
+    useAdminIssueGiftCard: () => ({ mutateAsync: issue, isPending: false }),
   }),
 );
 
@@ -52,7 +53,11 @@ vi.mock("@/features/giftCards/hooks/purchase/useGiftCardPurchase.hook", () => ({
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date("2026-11-20T12:00:00Z"));
-  issue.mockReset().mockResolvedValue(true);
+  issue.mockReset().mockResolvedValue({
+    code: "FIXTURE",
+    amount: 500,
+    recipientEmail: "gift@example.com",
+  });
 });
 
 afterEach(() => vi.useRealTimers());
@@ -98,41 +103,41 @@ describe("gift card expiry calendars", () => {
     );
   });
 
-  it.each([false, true])(
-    "issues with no expiry or the chosen calendar date (set: %s)",
-    async (withDate) => {
-      const user = userEvent.setup();
-      render(<IssueGiftCardDialog />);
-      await user.click(
-        screen.getByRole("button", { name: LABELS.issueGiftCard }),
-      );
-      await user.type(
-        screen.getByRole("textbox", { name: LABELS.giftCardRecipientEmail }),
-        "gift@example.com",
-      );
+  it("requires a future expiry before issuing the gift card", async () => {
+    const user = userEvent.setup();
+    render(<IssueGiftCardDialog />);
+    await user.click(
+      screen.getByRole("button", { name: LABELS.issueGiftCard }),
+    );
+    await user.type(
+      screen.getByRole("textbox", { name: LABELS.giftCardRecipientEmail }),
+      "gift@example.com",
+    );
 
-      const expiry = screen.getByRole("button", {
-        name: LABELS.giftCardOptionalExpiry,
-      });
-      expect(expiry).toHaveTextContent(LABELS.giftCardNoExpiry);
-      await user.click(expiry);
-      expect(screen.getByRole("button", { name: "18" })).toBeDisabled();
-      await user.click(screen.getByRole("button", { name: "24" }));
-      if (!withDate)
-        await user.click(
-          screen.getByRole("button", { name: LABELS.giftCardClearExpiry }),
-        );
+    await user.type(
+      screen.getByLabelText(/Issuance reason/),
+      "Support request fixture",
+    );
+    const expiry = screen.getByRole("button", {
+      name: "Expiry date",
+    });
+    expect(expiry).toHaveTextContent("Pick date");
+    expect(
+      screen.getAllByRole("button", { name: LABELS.issueGiftCard }).at(-1),
+    ).toBeDisabled();
+    await user.click(expiry);
+    expect(screen.getByRole("button", { name: "18" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "24" }));
 
-      const buttons = screen.getAllByRole("button", {
-        name: LABELS.issueGiftCard,
-      });
-      await user.click(buttons.at(-1)!);
-      expect(issue).toHaveBeenCalledExactlyOnceWith(
-        expect.objectContaining({
-          recipientEmail: "gift@example.com",
-          expiresAt: withDate ? "2026-11-24" : null,
-        }),
-      );
-    },
-  );
+    const buttons = screen.getAllByRole("button", {
+      name: LABELS.issueGiftCard,
+    });
+    await user.click(buttons.at(-1)!);
+    expect(issue).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        recipientEmail: "gift@example.com",
+        expiresAt: "2026-11-24",
+      }),
+    );
+  });
 });

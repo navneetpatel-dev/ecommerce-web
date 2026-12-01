@@ -21,8 +21,16 @@ import { CategoriesFilters } from "../CategoriesFilters.component";
 export interface CategoriesFilterState {
   search: string;
   status: string;
+  level: string;
+  codEnabled: string;
+  hasProducts: string;
+  gstSource: string;
   onSearchChange: (value: string) => void;
   onStatusChange: (value: string) => void;
+  onLevelChange: (value: string) => void;
+  onCodEnabledChange: (value: string) => void;
+  onHasProductsChange: (value: string) => void;
+  onGstSourceChange: (value: string) => void;
   onClear: () => void;
 }
 
@@ -45,7 +53,14 @@ export function CategoriesTable({
   actions,
   filters,
 }: CategoriesTableProps) {
-  const hasFilters = Boolean(filters.search.trim() || filters.status);
+  const hasFilters = Boolean(
+    filters.search.trim() ||
+    filters.status ||
+    filters.level ||
+    filters.codEnabled ||
+    filters.hasProducts ||
+    filters.gstSource,
+  );
 
   const { rows, ids, sensors, reorderError, onDragEnd } = useCategoriesReorder(
     categories,
@@ -66,14 +81,8 @@ export function CategoriesTable({
   );
 
   return (
-    <div>
-      <CategoriesFilters
-        search={filters.search}
-        status={filters.status}
-        onSearchChange={filters.onSearchChange}
-        onStatusChange={filters.onStatusChange}
-        onClear={filters.onClear}
-      />
+    <div className={categoriesTableStyles.wrapper}>
+      <CategoriesFilters {...filters} />
       <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}

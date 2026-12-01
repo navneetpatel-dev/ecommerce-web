@@ -34,10 +34,12 @@ export interface VendorDetail extends VendorInfo {
     mustChangePassword?: boolean;
     inviteRevokedAt?: string | null;
     hasPassword: boolean;
+    hasGoogleAccount?: boolean;
     status: string;
     lastInvite?: {
       type: string;
       status: string;
+      errorCategory?: string | null;
       sentAt: string | null;
       createdAt: string;
     } | null;

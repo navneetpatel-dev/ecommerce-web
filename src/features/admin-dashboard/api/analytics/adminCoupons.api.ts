@@ -24,6 +24,11 @@ export const adminCouponsApi = {
       search?: string;
       vendorScoped?: boolean;
       type?: string;
+      discountBearer?: string;
+      stackable?: string;
+      showInOffers?: string;
+      startFrom?: string;
+      endTo?: string;
       batchId?: string;
       excludeBatches?: boolean;
     } = {},
@@ -37,6 +42,11 @@ export const adminCouponsApi = {
         search: params.search,
         vendorScoped: params.vendorScoped,
         type: params.type,
+        discountBearer: params.discountBearer,
+        stackable: params.stackable,
+        showInOffers: params.showInOffers,
+        startFrom: params.startFrom,
+        endTo: params.endTo,
         batchId: params.batchId,
         excludeBatches: params.excludeBatches,
       }),

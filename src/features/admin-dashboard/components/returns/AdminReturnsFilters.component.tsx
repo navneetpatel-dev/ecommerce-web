@@ -1,86 +1,147 @@
 "use client";
 
-import type { ChangeEvent } from "react";
-import { Input } from "@/shared/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/select";
-import { FormFieldFrame } from "@/shared/components/forms";
 import { LABELS } from "@/shared/constants/labels";
-import { RETURN_STATUS } from "@/shared/constants/statuses";
+import { RETURN_REASON, RETURN_STATUS } from "@/shared/constants/statuses";
 import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
-import { CollapsibleTableFilters } from "@/shared/components/filters";
+import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
+import { dateRangeToolbarStyles } from "@/shared/styles/forms/dateRangeToolbar.styles";
+import {
+  ResponsiveFiltersPanel,
+  ResponsiveSearchBar,
+} from "@/shared/components/filters";
+import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
+import { AdminSelectFilterField } from "../shared/AdminSelectFilterField.component";
+import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 
 export interface AdminReturnsFiltersProps {
   search: string;
   status: string;
+  type?: string;
+  reasonCode?: string;
+  createdFrom?: string;
+  createdTo?: string;
   onSearchChange: (value: string) => void;
   onStatusChange: (value: string) => void;
+  onTypeChange?: (value: string) => void;
+  onReasonCodeChange?: (value: string) => void;
+  onCreatedFromChange?: (value: string) => void;
+  onCreatedToChange?: (value: string) => void;
   onClear: () => void;
 }
 
-const RETURN_STATUS_LIST = Object.values(RETURN_STATUS);
+const STATUS_OPTIONS = Object.values(RETURN_STATUS).map((value) => ({
+  value,
+  label: formatStatusLabel(value),
+}));
+
+const TYPE_OPTIONS = [
+  { value: "REFUND", label: "Refund" },
+  { value: "EXCHANGE", label: "Exchange" },
+] as const;
+
+const REASON_OPTIONS = Object.values(RETURN_REASON).map((value) => ({
+  value,
+  label: formatStatusLabel(value),
+}));
 
 export function AdminReturnsFilters({
   search,
   status,
+  type = "",
+  reasonCode = "",
+  createdFrom = "",
+  createdTo = "",
   onSearchChange,
   onStatusChange,
+  onTypeChange,
+  onReasonCodeChange,
+  onCreatedFromChange,
+  onCreatedToChange,
   onClear,
 }: AdminReturnsFiltersProps) {
-  const handleSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
-    onSearchChange(e.target.value);
-  };
+  const responsive = useResponsiveTableFilters({
+    onSearchChange,
+    onClear,
+  });
 
-  const handleStatusChange = (val: string) => {
-    onStatusChange(val === "ALL" ? "" : val);
-  };
+  const activeFilterCount = [
+    status && status !== "ALL" ? status : "",
+    type,
+    reasonCode,
+    createdFrom,
+    createdTo,
+  ].filter(Boolean).length;
 
-  const activeCount =
-    (search.trim() ? 1 : 0) + (status && status !== "ALL" ? 1 : 0);
+  const searchBar = (
+    <ResponsiveSearchBar
+      id="admin-returns-filter-search"
+      value={search}
+      placeholder={LABELS.searchReturnsPlaceholder}
+      onChange={responsive.handleSearchInputChange}
+      onClear={responsive.handleSearchClear}
+      onOpenMobileFilters={responsive.handleOpenMobileSheet}
+      activeFilterCount={activeFilterCount}
+      showShortcutHint
+    />
+  );
 
   return (
-    <CollapsibleTableFilters
-      title={LABELS.returnsFiltersTitle}
-      activeCount={activeCount}
-      onClear={onClear}
-    >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 items-end">
-        <FormFieldFrame
-          label={LABELS.searchReturnsLabel}
-          htmlFor="admin-returns-filter-search"
-        >
-          <Input
-            id="admin-returns-filter-search"
-            value={search}
-            onChange={handleSearchChange}
-            placeholder={LABELS.searchReturnsPlaceholder}
-          />
-        </FormFieldFrame>
+    <div className={styles.pageStack}>
+      <ResponsiveFiltersPanel
+        title={LABELS.returnsFiltersTitle}
+        activeFilterCount={activeFilterCount}
+        desktopOpen={responsive.desktopOpen}
+        mobileSheetOpen={responsive.mobileSheetOpen}
+        onToggleDesktop={responsive.handleToggleDesktop}
+        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onClear={onClear}
+        searchBar={searchBar}
+      >
+        <div className={styles.filterPanelStack}>
+          <div className={styles.filterGridThree}>
+            <AdminSelectFilterField
+              id="admin-returns-filter-status"
+              label={LABELS.returnStatus}
+              value={status === "ALL" ? "" : status}
+              allLabel={LABELS.allReturnStatuses}
+              options={STATUS_OPTIONS}
+              onChange={onStatusChange}
+            />
+            {onTypeChange ? (
+              <AdminSelectFilterField
+                id="admin-returns-filter-type"
+                label="Return Type"
+                value={type}
+                allLabel="All Types"
+                options={TYPE_OPTIONS}
+                onChange={onTypeChange}
+              />
+            ) : null}
+            {onReasonCodeChange ? (
+              <AdminSelectFilterField
+                id="admin-returns-filter-reason"
+                label="Reason"
+                value={reasonCode}
+                allLabel="All Reasons"
+                options={REASON_OPTIONS}
+                onChange={onReasonCodeChange}
+              />
+            ) : null}
+          </div>
 
-        <FormFieldFrame
-          label={LABELS.returnStatus}
-          htmlFor="admin-returns-filter-status"
-        >
-          <Select value={status || "ALL"} onValueChange={handleStatusChange}>
-            <SelectTrigger id="admin-returns-filter-status">
-              <SelectValue placeholder={LABELS.allReturnStatuses} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="ALL">{LABELS.allReturnStatuses}</SelectItem>
-              {RETURN_STATUS_LIST.map((s) => (
-                <SelectItem key={s} value={s}>
-                  {formatStatusLabel(s)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </FormFieldFrame>
-      </div>
-    </CollapsibleTableFilters>
+          {onCreatedFromChange && onCreatedToChange ? (
+            <DateRangeFields
+              from={createdFrom}
+              to={createdTo}
+              onFromChange={onCreatedFromChange}
+              onToChange={onCreatedToChange}
+              fromId="admin-returns-filter-from"
+              toId="admin-returns-filter-to"
+              className={dateRangeToolbarStyles.dateFields}
+            />
+          ) : null}
+        </div>
+      </ResponsiveFiltersPanel>
+    </div>
   );
 }

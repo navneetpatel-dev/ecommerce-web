@@ -5,15 +5,23 @@ import type { AdminSectionTabItem } from "../../../types/shared/adminSectionTabs
 
 interface AdminSectionTabTriggersListProps {
   tabs: AdminSectionTabItem[];
+  compact?: boolean;
 }
 
 export function AdminSectionTabTriggersList({
   tabs,
+  compact = false,
 }: AdminSectionTabTriggersListProps) {
   return (
-    <TabsList className={adminSectionTabsStyles.tabsList}>
+    <TabsList
+      className={
+        compact
+          ? adminSectionTabsStyles.tabsListCompact
+          : adminSectionTabsStyles.tabsList
+      }
+    >
       {tabs.map((tab) => (
-        <AdminSectionTabTrigger key={tab.value} tab={tab} />
+        <AdminSectionTabTrigger key={tab.value} tab={tab} compact={compact} />
       ))}
     </TabsList>
   );

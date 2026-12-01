@@ -25,6 +25,7 @@ export function useInfiniteSelectOptions({
 
   const {
     options,
+    total,
     page,
     loadingMore,
     loadError,
@@ -56,8 +57,13 @@ export function useInfiniteSelectOptions({
     listLength: options.length,
   });
 
+  const retry = () => {
+    void loadMore(Math.max(1, page + 1));
+  };
   return {
     options,
+    total,
+    retry,
     query,
     setQuery,
     resetQuery,

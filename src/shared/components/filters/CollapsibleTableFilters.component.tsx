@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ChevronDown, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Button } from "@/shared/components/ui/button";
+import { BottomSheet } from "@/shared/containers/dialogs";
 import { cn } from "@/shared/utils/dom/cn";
-import { useFilterHotkey } from "../../hooks/filters/useFilterHotkey.hook";
+import { useCollapsibleTableFilters } from "../../hooks/filters/useCollapsibleTableFilters.hook";
 
 export interface CollapsibleTableFiltersProps {
   /** Optional title for the toggle button, defaults to "Filters". */
@@ -51,18 +52,32 @@ export function CollapsibleTableFilters({
   enableHotkey = true,
   resultCount,
 }: CollapsibleTableFiltersProps) {
-  const [openState, setOpenState] = useState(defaultOpen);
-  const isOpen = open ?? openState;
-  const setIsOpen = useCallback(
-    (next: boolean) => {
-      setOpenState(next);
-      onOpenChange?.(next);
-    },
-    [onOpenChange],
-  );
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const { containerRef, isOpen, isDesktop, handleToggle, handleCloseSheet } =
+    useCollapsibleTableFilters({
+      defaultOpen,
+      open,
+      onOpenChange,
+      enableHotkey,
+      children,
+    });
 
-  useFilterHotkey(enableHotkey, containerRef, setIsOpen);
+  const sheetFooter = (
+    <>
+      {Boolean(activeCount && activeCount > 0) && onClear ? (
+        <Button
+          type="button"
+          variant="outline"
+          onClick={onClear}
+          className="flex-1"
+        >
+          Clear all
+        </Button>
+      ) : null}
+      <Button type="button" onClick={handleCloseSheet} className="flex-1">
+        Done
+      </Button>
+    </>
+  );
 
   return (
     <div ref={containerRef} className={cn("space-y-3 mb-4", className)}>
@@ -72,7 +87,7 @@ export function CollapsibleTableFilters({
             type="button"
             variant={isOpen ? "secondary" : "outline"}
             size="sm"
-            onClick={() => setIsOpen(!isOpen)}
+            onClick={handleToggle}
             aria-expanded={isOpen}
             className="h-9 gap-2 text-body-sm font-medium transition-all"
           >
@@ -136,7 +151,7 @@ export function CollapsibleTableFilters({
       </div>
 
       <AnimatePresence initial={false}>
-        {isOpen && (
+        {isOpen && isDesktop && (
           <motion.div
             key="collapsible-filters-drawer"
             initial={{ opacity: 0, height: 0 }}
@@ -164,6 +179,18 @@ export function CollapsibleTableFilters({
           </motion.div>
         )}
       </AnimatePresence>
+
+      {!isDesktop && (
+        <BottomSheet
+          open={isOpen}
+          onClose={handleCloseSheet}
+          title={title}
+          footer={sheetFooter}
+          hideFrom="lg"
+        >
+          <div className="space-y-4">{children}</div>
+        </BottomSheet>
+      )}
     </div>
   );
 }

@@ -2,30 +2,32 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { LABELS } from "@/shared/constants/labels";
-import {
-  PROMO_BANNER_LINK_TYPE,
-  PROMO_BANNER_STATUS,
-} from "@/shared/constants/statuses";
+import { PROMO_BANNER_LINK_TYPE } from "@/shared/constants/statuses";
 import type { PromoBanner } from "@/shared/api/types";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
-import { homepageAdminApi } from "../../../api/promo-banners/homepage.api";
+import {
+  homepageAdminApi,
+  type PromoBannerListParams,
+} from "../../../api/promo-banners/homepage.api";
 import { usePromoBannerCreateForm } from "./usePromoBannerCreateForm.hook";
 import { usePromoBannerEdit } from "./usePromoBannerEdit.hook";
+import { usePromoBannerStatusActions } from "./usePromoBannerStatusActions.hook";
 
 /** List + create/delete/activate flows; inline editing has its own hook. */
-export function usePromoBanners() {
+export function usePromoBanners(listParams: PromoBannerListParams = {}) {
   const createForm = usePromoBannerCreateForm();
 
   const [banners, setBanners] = useState<PromoBanner[]>([]);
+  const [paginationMeta, setPaginationMeta] = useState({
+    page: 1,
+    limit: 20,
+    total: 0,
+    totalPages: 1,
+  });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [createSaving, setCreateSaving] = useState(false);
-  const [activationTarget, setActivationTarget] = useState<PromoBanner | null>(
-    null,
-  );
-  const [activationError, setActivationError] = useState<string | null>(null);
-  const [activatingId, setActivatingId] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<PromoBanner | null>(null);
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -34,11 +36,29 @@ export function usePromoBanners() {
     setIsCreateOpen((prev) => !prev);
   }, []);
 
+  const { page, limit, search, status, linkType, hasImage, startFrom, endTo } =
+    listParams;
+
   const load = useCallback(() => {
     return homepageAdminApi
-      .listBanners()
-      .then((rows) => {
-        setBanners(rows);
+      .listBanners({
+        page,
+        limit,
+        search,
+        status,
+        linkType,
+        hasImage,
+        startFrom,
+        endTo,
+      })
+      .then((res) => {
+        setBanners(res.items);
+        setPaginationMeta({
+          page: res.page,
+          limit: res.limit,
+          total: res.total,
+          totalPages: res.totalPages,
+        });
         setError(null);
       })
       .catch((err) => {
@@ -46,7 +66,7 @@ export function usePromoBanners() {
         setBanners([]);
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [page, limit, search, status, linkType, hasImage, startFrom, endTo]);
 
   // Action refreshes flip the loading state; the mount call relies on the
   // initial `true` so `load` itself never setState-synchronously.
@@ -119,46 +139,15 @@ export function usePromoBanners() {
     void runDelete(deleteTarget);
   };
 
-  const requestActivation = (banner: PromoBanner) => {
-    setActivationError(null);
-    setActivationTarget(banner);
-  };
-
-  const cancelActivation = () => {
-    if (activatingId) return;
-    setActivationTarget(null);
-  };
-
-  const handleActivationOpenChange = (open: boolean) => {
-    if (!open) cancelActivation();
-  };
-
-  const confirmActivation = async () => {
-    if (!activationTarget || activatingId) return;
-    setMessage(null);
-    setActivationError(null);
-    setActivatingId(activationTarget.id);
-    try {
-      await homepageAdminApi.updateBanner(activationTarget.id, {
-        status: PROMO_BANNER_STATUS.ACTIVE,
-      });
-      setMessage(LABELS.promoBannerSaved);
-      setActivationTarget(null);
-      await load();
-    } catch (err) {
-      setActivationError(
-        getApiErrorMessage(err, LABELS.couldNotActivatePromoBanner),
-      );
-    } finally {
-      setActivatingId(null);
-    }
-  };
+  const statusActions = usePromoBannerStatusActions(load, setMessage);
 
   const edit = usePromoBannerEdit({ onSaved: load, onMessage: setMessage });
 
   return {
     ...createForm,
     banners,
+    paginationMeta,
+    reload,
     loading,
     error,
     message,
@@ -171,6 +160,12 @@ export function usePromoBanners() {
     setEditTitle: edit.setEditTitle,
     editImageUrl: edit.editImageUrl,
     setEditImageUrl: edit.setEditImageUrl,
+    editLinkType: edit.editLinkType,
+    setEditLinkType: edit.setEditLinkType,
+    editLinkTargetId: edit.editLinkTargetId,
+    setEditLinkTargetId: edit.setEditLinkTargetId,
+    editLinkUrl: edit.editLinkUrl,
+    setEditLinkUrl: edit.setEditLinkUrl,
     editStatus: edit.editStatus,
     setEditStatus: edit.setEditStatus,
     editPriority: edit.editPriority,
@@ -181,13 +176,7 @@ export function usePromoBanners() {
     cancelDelete,
     handleDeleteOpenChange,
     confirmDelete,
-    activationTarget,
-    activationError,
-    requestActivation,
-    cancelActivation,
-    handleActivationOpenChange,
-    confirmActivation,
-    activatingId,
+    ...statusActions,
     startEdit: edit.startEdit,
     cancelEdit: edit.cancelEdit,
     onSaveEdit: edit.onSaveEdit,

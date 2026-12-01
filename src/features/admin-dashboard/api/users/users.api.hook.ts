@@ -37,12 +37,33 @@ export interface AdminCreateUserPayload {
 }
 
 export const adminUsersApi = {
+  ownerCandidates: async (params: {
+    page: number;
+    limit: number;
+    search?: string;
+    id?: string;
+    signal?: AbortSignal;
+  }) => {
+    const { signal, ...query } = params;
+    return unwrapPaginatedList(
+      await apiClient.getWithResponse<
+        Pick<CurrentUser, "id" | "name" | "email">[]
+      >(`/api/users/vendor-owner-candidates?${buildSearchParams(query)}`, {
+        signal,
+      }),
+    );
+  },
   list: async (
     params: PaginationQuery & {
       status?: string;
       roleId?: string;
       search?: string;
       unlinkedOnly?: boolean;
+      accountType?: "unlinked" | "vendor_linked";
+      emailVerified?: string;
+      emailMarketingConsent?: string;
+      createdFrom?: string;
+      createdTo?: string;
     } = {},
   ): Promise<PaginatedList<CurrentUser>> => {
     const res = await apiClient.getWithResponse<CurrentUser[]>(
@@ -54,13 +75,27 @@ export const adminUsersApi = {
           roleId: params.roleId,
           search: params.search,
           unlinkedOnly: params.unlinkedOnly,
+          accountType: params.accountType,
+          emailVerified: params.emailVerified,
+          emailMarketingConsent: params.emailMarketingConsent,
+          createdFrom: params.createdFrom,
+          createdTo: params.createdTo,
         }).toString(),
       ),
     );
     return unwrapPaginatedList(res);
   },
-  create: (payload: AdminCreateUserPayload) =>
-    apiClient.post<CurrentUser>(API.users.create, payload),
+  create: (payload: AdminCreateUserPayload, operationKey?: string) =>
+    apiClient.post<
+      CurrentUser & {
+        creation?: {
+          outcome: "CREATED" | "RESTORED";
+          notification: { state: string; id?: string };
+        };
+      }
+    >(API.users.create, payload, {
+      headers: operationKey ? { "Idempotency-Key": operationKey } : {},
+    }),
   resendInvite: (id: string) =>
     apiClient.post<{ kind: "SETUP" | "VERIFICATION" }>(
       API.users.resendInvite(id),

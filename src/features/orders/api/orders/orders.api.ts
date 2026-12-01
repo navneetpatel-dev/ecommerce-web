@@ -14,13 +14,24 @@ export const ordersApi = {
     page = 1,
     limit = DEFAULT_PAGE_LIMIT,
     userId?: string,
-    options?: { status?: string; search?: string },
+    options?: {
+      status?: string;
+      paymentStatus?: string;
+      paymentMethod?: string;
+      createdFrom?: string;
+      createdTo?: string;
+      search?: string;
+    },
   ) => {
     const query = buildSearchParams({
       page,
       limit,
       userId,
       status: options?.status,
+      paymentStatus: options?.paymentStatus,
+      paymentMethod: options?.paymentMethod,
+      createdFrom: options?.createdFrom,
+      createdTo: options?.createdTo,
       search: options?.search,
     }).toString();
     const res = await apiClient.getWithResponse<Order[]>(

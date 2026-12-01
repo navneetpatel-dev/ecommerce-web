@@ -5,9 +5,13 @@ import type { AdminSectionTabItem } from "../../../types/shared/adminSectionTabs
 
 interface AdminSectionTabTriggerProps {
   tab: AdminSectionTabItem;
+  compact?: boolean;
 }
 
-export function AdminSectionTabTrigger({ tab }: AdminSectionTabTriggerProps) {
+export function AdminSectionTabTrigger({
+  tab,
+  compact = false,
+}: AdminSectionTabTriggerProps) {
   const hasCount = typeof tab.count === "number" && tab.count > 0;
   const countDisplay =
     tab.count && tab.count > 99 ? LABELS.countOverflow : tab.count;
@@ -15,16 +19,29 @@ export function AdminSectionTabTrigger({ tab }: AdminSectionTabTriggerProps) {
   return (
     <TabsTrigger
       value={tab.value}
-      className={adminSectionTabsStyles.tabTrigger}
+      className={
+        compact
+          ? adminSectionTabsStyles.tabTriggerCompact
+          : adminSectionTabsStyles.tabTrigger
+      }
     >
       <span>{tab.label}</span>
       {hasCount ? (
-        <span
-          aria-label={String(tab.count)}
-          className={adminSectionTabsStyles.badge}
-        >
-          {countDisplay}
-        </span>
+        compact ? (
+          <span
+            aria-label={String(tab.count)}
+            className={adminSectionTabsStyles.inlineCount}
+          >
+            ({countDisplay})
+          </span>
+        ) : (
+          <span
+            aria-label={String(tab.count)}
+            className={adminSectionTabsStyles.badge}
+          >
+            {countDisplay}
+          </span>
+        )
       ) : null}
     </TabsTrigger>
   );

@@ -36,6 +36,10 @@ export function useVendorRegisterPage() {
     resolver: zodResolver(VendorRegisterSchema),
     defaultValues: {
       businessName: "",
+      bankName: "",
+      accountHolderName: "",
+      accountNumber: "",
+      ifscCode: "",
       categoryIds: [],
       description: "",
       gstNumber: "",

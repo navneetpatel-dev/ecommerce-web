@@ -1,32 +1,35 @@
 "use client";
 
+import { VendorDocumentPreview } from "./VendorDocumentPreview.component";
+import { VendorCreationEntitySelect } from "./VendorCreationSelects.component";
+import { Store } from "lucide-react";
+import { AdminCreationSection } from "../../../components/shared/AdminCreationSection.component";
 import type { UseFormReturn } from "react-hook-form";
-import type { Category } from "@/shared/api/types";
+import { VendorCategoryPicker } from "@/features/vendors";
 import { FormFieldFrame } from "@/shared/components/forms";
-import { CheckboxField } from "@/shared/components/forms/CheckboxField.component";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
-import {
-  VENDOR_ENTITY_TYPE_VALUES,
-  type VendorDocumentType,
-} from "@/shared/constants/statuses";
-import { vendorEntityTypeLabel } from "@/shared/utils/formatting/vendorEntityTypeLabel";
+import { type VendorDocumentType } from "@/shared/constants/statuses";
 import type { AdminCreateVendorFormValues } from "./adminCreateVendor.schema";
 import { adminCreateVendorPageStyles as styles } from "./AdminCreateVendorPage.styles";
 
 interface VendorBusinessSectionProps {
   form: UseFormReturn<AdminCreateVendorFormValues>;
-  categories: Category[];
   selectedCategoryIds: string[];
   requiredDocs: VendorDocumentType[];
+  documentPreviewLoading: boolean;
+  documentPreviewError: unknown;
+  retryDocumentPreview: () => void;
   toggleCategory: (categoryId: string, checked: boolean) => void;
 }
 
 export function VendorBusinessSection({
   form,
-  categories,
   selectedCategoryIds,
   requiredDocs,
+  documentPreviewLoading,
+  documentPreviewError,
+  retryDocumentPreview,
   toggleCategory,
 }: VendorBusinessSectionProps) {
   const {
@@ -35,8 +38,11 @@ export function VendorBusinessSection({
   } = form;
 
   return (
-    <section className={styles.section}>
-      <h2 className={styles.sectionTitle}>2. Business & Categories</h2>
+    <AdminCreationSection
+      title="Business & categories"
+      hint="The business identity and the categories it will sell in."
+      icon={Store}
+    >
       <div className={styles.gridTwo}>
         <FormFieldFrame
           label="Business Name"
@@ -50,16 +56,11 @@ export function VendorBusinessSection({
         </FormFieldFrame>
         <FormFieldFrame
           label="Entity Type"
+          htmlFor="vendor-entity-type"
           error={errors.entityType?.message}
           required
         >
-          <select className={styles.selectInput} {...register("entityType")}>
-            {VENDOR_ENTITY_TYPE_VALUES.map((value) => (
-              <option key={value} value={value}>
-                {vendorEntityTypeLabel(value)}
-              </option>
-            ))}
-          </select>
+          <VendorCreationEntitySelect form={form} />
         </FormFieldFrame>
       </div>
 
@@ -105,33 +106,20 @@ export function VendorBusinessSection({
         error={errors.categoryIds?.message}
         required
       >
-        <div className={styles.categoryGrid}>
-          {categories.map((cat) => (
-            <CheckboxField
-              key={cat.id}
-              id={`vendor-cat-${cat.id}`}
-              label={cat.name}
-              checked={selectedCategoryIds.includes(cat.id)}
-              onCheckedChange={(checked) => toggleCategory(cat.id, checked)}
-            />
-          ))}
-        </div>
+        <VendorCategoryPicker
+          selectedIds={selectedCategoryIds}
+          onChange={toggleCategory}
+        />
       </FormFieldFrame>
 
-      {requiredDocs.length > 0 ? (
-        <div className={styles.kycPreviewBox}>
-          <div className={styles.kycPreviewTitle}>
-            Required KYC Documents for this configuration:
-          </div>
-          <div className={styles.kycPreviewList}>
-            {requiredDocs.map((doc) => (
-              <span key={doc} className={styles.kycBadge}>
-                {doc}
-              </span>
-            ))}
-          </div>
-        </div>
+      {selectedCategoryIds.length > 0 ? (
+        <VendorDocumentPreview
+          documents={requiredDocs}
+          loading={documentPreviewLoading}
+          error={documentPreviewError}
+          onRetry={retryDocumentPreview}
+        />
       ) : null}
-    </section>
+    </AdminCreationSection>
   );
 }

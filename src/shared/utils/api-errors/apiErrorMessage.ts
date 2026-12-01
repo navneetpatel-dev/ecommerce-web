@@ -58,6 +58,16 @@ export function parseApiFieldErrors(details: unknown): Record<string, string> {
 
   const record = details as Record<string, unknown>;
 
+  if (
+    record.pathErrors &&
+    typeof record.pathErrors === "object" &&
+    Object.keys(record.pathErrors).length
+  ) {
+    return flattenFieldMap(
+      record.pathErrors as Record<string, string[] | undefined>,
+    );
+  }
+
   if (record.fieldErrors && typeof record.fieldErrors === "object") {
     return flattenFieldMap(
       record.fieldErrors as Record<string, string[] | undefined>,

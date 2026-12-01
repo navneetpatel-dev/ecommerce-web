@@ -46,6 +46,9 @@ export interface GstPricePreview {
 
 /** One category of the product form's picker, with its GST (own or inherited). */
 export interface CategoryPickerItem {
+  parentId?: string | null;
+  childCount?: number;
+  ancestors?: Array<{ id: string; name: string }>;
   id: string;
   name: string;
   depth: number;

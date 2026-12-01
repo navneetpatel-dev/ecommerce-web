@@ -1,7 +1,5 @@
 "use client";
 
-import { type ChangeEvent } from "react";
-import { SearchInput } from "@/shared/components/ui/SearchInput.component";
 import {
   Select,
   SelectContent,
@@ -10,11 +8,16 @@ import {
   SelectValue,
 } from "@/shared/components/ui/select";
 import { FormFieldFrame } from "@/shared/components/forms";
-import { CollapsibleTableFilters } from "@/shared/components/filters";
-import { LABELS } from "@/shared/constants/labels";
+import {
+  ResponsiveFiltersPanel,
+  ResponsiveSearchBar,
+} from "@/shared/components/filters";
+import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import { shippingRatesLabels } from "@/shared/constants/labels/shippingRates";
 import { SHIPPING_METHOD } from "@/shared/constants/statuses";
 import type { ShippingZoneOption } from "../../hooks/shipping/useAdminShippingRatesPage";
+import { AdminVendorFilterSelect } from "../vendors/AdminVendorFilterSelect.component";
+import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 
 export interface AdminShippingRatesFiltersProps {
   search: string;
@@ -26,7 +29,9 @@ export interface AdminShippingRatesFiltersProps {
   vendorId: string;
   onVendorIdChange: (value: string) => void;
   zones: ShippingZoneOption[];
-  vendors: Array<{ id: string; name: string }>;
+  vendors?: Array<{ id: string; name: string }>;
+  hideSearchBar?: boolean;
+  externalResponsive?: ReturnType<typeof useResponsiveTableFilters>;
   onClear: () => void;
 }
 
@@ -40,89 +45,99 @@ export function AdminShippingRatesFilters({
   vendorId,
   onVendorIdChange,
   zones,
-  vendors,
+  hideSearchBar = false,
+  externalResponsive,
   onClear,
 }: AdminShippingRatesFiltersProps) {
-  const activeCount =
-    (search.trim() ? 1 : 0) +
+  const internalResponsive = useResponsiveTableFilters({
+    onSearchChange,
+    onClear,
+  });
+  const responsive = externalResponsive ?? internalResponsive;
+
+  const handleVendorChange = (value: string) => {
+    onVendorIdChange(value || "ALL");
+  };
+
+  const activeFilterCount =
     (zoneId !== "ALL" ? 1 : 0) +
     (method !== "ALL" ? 1 : 0) +
     (vendorId !== "ALL" ? 1 : 0);
 
-  const handleSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
-    onSearchChange(e.target.value);
-  };
-
   return (
-    <CollapsibleTableFilters activeCount={activeCount} onClear={onClear}>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 items-end">
-        <FormFieldFrame
-          label={LABELS.search}
-          htmlFor="admin-shipping-rates-filter-search"
-        >
-          <SearchInput
-            id="admin-shipping-rates-filter-search"
-            value={search}
-            onChange={handleSearchChange}
-            onClear={() => onSearchChange("")}
-            placeholder="Search rates by zone, vendor, or method..."
+    <div className={styles.pageStack}>
+      {!hideSearchBar ? (
+        <ResponsiveSearchBar
+          id="admin-shipping-rates-filter-search"
+          value={search}
+          placeholder="Search rates by zone, vendor, or method..."
+          onChange={responsive.handleSearchInputChange}
+          onClear={responsive.handleSearchClear}
+          onOpenMobileFilters={responsive.handleOpenMobileSheet}
+          activeFilterCount={activeFilterCount}
+          showShortcutHint
+        />
+      ) : null}
+
+      <ResponsiveFiltersPanel
+        title="Filters"
+        activeFilterCount={activeFilterCount}
+        desktopOpen={responsive.desktopOpen}
+        mobileSheetOpen={responsive.mobileSheetOpen}
+        onToggleDesktop={responsive.handleToggleDesktop}
+        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onClear={onClear}
+      >
+        <div className={styles.filterGridThree}>
+          <FormFieldFrame
+            label={shippingRatesLabels.zone}
+            htmlFor="admin-shipping-rates-filter-zone"
+          >
+            <Select value={zoneId} onValueChange={onZoneIdChange}>
+              <SelectTrigger
+                id="admin-shipping-rates-filter-zone"
+                className={styles.filterSelectTrigger}
+              >
+                <SelectValue placeholder="All Zones" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="ALL">All Zones</SelectItem>
+                {zones.map((z) => (
+                  <SelectItem key={z.id} value={z.id}>
+                    {z.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </FormFieldFrame>
+
+          <FormFieldFrame
+            label={shippingRatesLabels.method}
+            htmlFor="admin-shipping-rates-filter-method"
+          >
+            <Select value={method} onValueChange={onMethodChange}>
+              <SelectTrigger
+                id="admin-shipping-rates-filter-method"
+                className={styles.filterSelectTrigger}
+              >
+                <SelectValue placeholder="All Methods" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="ALL">All Methods</SelectItem>
+                <SelectItem value={SHIPPING_METHOD.STANDARD}>
+                  Standard
+                </SelectItem>
+                <SelectItem value={SHIPPING_METHOD.EXPRESS}>Express</SelectItem>
+              </SelectContent>
+            </Select>
+          </FormFieldFrame>
+
+          <AdminVendorFilterSelect
+            value={vendorId === "ALL" ? "" : vendorId}
+            onChange={handleVendorChange}
           />
-        </FormFieldFrame>
-
-        <FormFieldFrame
-          label={shippingRatesLabels.zone}
-          htmlFor="admin-shipping-rates-filter-zone"
-        >
-          <Select value={zoneId} onValueChange={onZoneIdChange}>
-            <SelectTrigger id="admin-shipping-rates-filter-zone">
-              <SelectValue placeholder="All Zones" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="ALL">All Zones</SelectItem>
-              {zones.map((z) => (
-                <SelectItem key={z.id} value={z.id}>
-                  {z.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </FormFieldFrame>
-
-        <FormFieldFrame
-          label={shippingRatesLabels.method}
-          htmlFor="admin-shipping-rates-filter-method"
-        >
-          <Select value={method} onValueChange={onMethodChange}>
-            <SelectTrigger id="admin-shipping-rates-filter-method">
-              <SelectValue placeholder="All Methods" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="ALL">All Methods</SelectItem>
-              <SelectItem value={SHIPPING_METHOD.STANDARD}>Standard</SelectItem>
-              <SelectItem value={SHIPPING_METHOD.EXPRESS}>Express</SelectItem>
-            </SelectContent>
-          </Select>
-        </FormFieldFrame>
-
-        <FormFieldFrame
-          label={shippingRatesLabels.vendorOptional}
-          htmlFor="admin-shipping-rates-filter-vendor"
-        >
-          <Select value={vendorId} onValueChange={onVendorIdChange}>
-            <SelectTrigger id="admin-shipping-rates-filter-vendor">
-              <SelectValue placeholder="All Vendors" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="ALL">All Vendors (Platform)</SelectItem>
-              {vendors.map((v) => (
-                <SelectItem key={v.id} value={v.id}>
-                  {v.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </FormFieldFrame>
-      </div>
-    </CollapsibleTableFilters>
+        </div>
+      </ResponsiveFiltersPanel>
+    </div>
   );
 }

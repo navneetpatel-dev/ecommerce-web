@@ -1,8 +1,6 @@
 "use client";
 
-import type { ChangeEvent } from "react";
 import { Button } from "@/shared/components/ui/button";
-import { Input } from "@/shared/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -11,7 +9,11 @@ import {
   SelectValue,
 } from "@/shared/components/ui/select";
 import { FormFieldFrame } from "@/shared/components/forms";
-import { CollapsibleTableFilters } from "@/shared/components/filters";
+import {
+  ResponsiveFiltersPanel,
+  ResponsiveSearchBar,
+} from "@/shared/components/filters";
+import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import { Plus } from "lucide-react";
 import { LABELS } from "@/shared/constants/labels";
 import { PRODUCT_STATUS } from "@/shared/constants/statuses";
@@ -50,13 +52,17 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
   } = props;
 
   const { data: categories } = useCategories();
+  const handleClear = () => onClear?.();
+  const responsive = useResponsiveTableFilters({
+    onSearchChange,
+    onClear: handleClear,
+  });
 
   const handleSelect = (setter?: (val: string) => void) => (val: string) => {
     setter?.(val === ALL_OPTION ? "" : val);
   };
 
-  const activeCount =
-    (search.trim() ? 1 : 0) +
+  const activeFilterCount =
     (status && status !== ALL_OPTION ? 1 : 0) +
     (categoryId ? 1 : 0) +
     (inStock ? 1 : 0) +
@@ -72,34 +78,37 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
           <p className={styles.hint}>{LABELS.vendorProductsHint}</p>
         </div>
         {onAddProduct && (
-          <Button
-            size="sm"
-            type="button"
-            fullWidth="mobile"
-            onClick={onAddProduct}
-          >
-            <Plus aria-hidden /> {LABELS.addProduct}
+          <Button size="sm" type="button" onClick={onAddProduct}>
+            <Plus aria-hidden />
+            <span className="sm:hidden">Create</span>
+            <span className="hidden sm:inline">{LABELS.addProduct}</span>
           </Button>
         )}
       </div>
 
-      <CollapsibleTableFilters activeCount={activeCount} onClear={onClear}>
+      <ResponsiveFiltersPanel
+        title="Filters"
+        activeFilterCount={activeFilterCount}
+        desktopOpen={responsive.desktopOpen}
+        mobileSheetOpen={responsive.mobileSheetOpen}
+        onToggleDesktop={responsive.handleToggleDesktop}
+        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onClear={handleClear}
+        searchBar={
+          <ResponsiveSearchBar
+            id="vendor-products-search"
+            value={search}
+            placeholder={LABELS.searchProducts}
+            onChange={responsive.handleSearchInputChange}
+            onClear={responsive.handleSearchClear}
+            onOpenMobileFilters={responsive.handleOpenMobileSheet}
+            activeFilterCount={activeFilterCount}
+            showShortcutHint
+          />
+        }
+      >
         <div className="space-y-3.5">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 items-end">
-            <FormFieldFrame
-              label={LABELS.search}
-              htmlFor="vendor-products-search"
-            >
-              <Input
-                id="vendor-products-search"
-                placeholder={LABELS.searchProducts}
-                value={search}
-                onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                  onSearchChange(e.target.value)
-                }
-              />
-            </FormFieldFrame>
-
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 items-end">
             <FormFieldFrame
               label={LABELS.status}
               htmlFor="vendor-products-status"
@@ -108,7 +117,7 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
                 value={status || ALL_OPTION}
                 onValueChange={handleSelect(onStatusChange)}
               >
-                <SelectTrigger id="vendor-products-status">
+                <SelectTrigger id="vendor-products-status" className="h-10">
                   <SelectValue placeholder="All Statuses" />
                 </SelectTrigger>
                 <SelectContent>
@@ -130,7 +139,7 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
                 value={categoryId || ALL_OPTION}
                 onValueChange={handleSelect(onCategoryChange)}
               >
-                <SelectTrigger id="vendor-products-category">
+                <SelectTrigger id="vendor-products-category" className="h-10">
                   <SelectValue placeholder="All Categories" />
                 </SelectTrigger>
                 <SelectContent>
@@ -145,7 +154,7 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
                 value={inStock || ALL_OPTION}
                 onValueChange={handleSelect(onInStockChange)}
               >
-                <SelectTrigger id="vendor-products-stock">
+                <SelectTrigger id="vendor-products-stock" className="h-10">
                   <SelectValue placeholder="All Inventory" />
                 </SelectTrigger>
                 <SelectContent>
@@ -168,7 +177,7 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
             onSortChange={onSortChange}
           />
         </div>
-      </CollapsibleTableFilters>
+      </ResponsiveFiltersPanel>
     </div>
   );
 }

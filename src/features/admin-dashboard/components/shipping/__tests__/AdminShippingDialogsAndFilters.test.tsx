@@ -95,7 +95,7 @@ describe("Shipping Module Modals and Filters", () => {
   });
 
   describe("AdminShippingZonesFilters", () => {
-    it("renders collapsible filter bar and triggers search change", async () => {
+    it("renders search bar directly and triggers clear search", async () => {
       const user = userEvent.setup();
       const onSearchChange = vi.fn();
       const onClear = vi.fn();
@@ -108,16 +108,14 @@ describe("Shipping Module Modals and Filters", () => {
         />,
       );
 
-      // Open collapsible filter bar
-      const filterButton = screen.getByRole("button", { name: /^filters/i });
-      expect(filterButton).toBeInTheDocument();
-      await user.click(filterButton);
-
       const searchInput = screen.getByPlaceholderText(
         "Search zones by name, state, or pincode prefix...",
       );
       expect(searchInput).toBeInTheDocument();
       expect(searchInput).toHaveValue("North");
+
+      await user.click(screen.getByRole("button", { name: /clear search/i }));
+      expect(onSearchChange).toHaveBeenCalledWith("");
     });
   });
 

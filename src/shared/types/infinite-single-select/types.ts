@@ -9,6 +9,7 @@ export type InfiniteSingleSelectOption = {
 };
 
 export type InfiniteSingleSelectPageQuery = {
+  signal?: AbortSignal;
   page: number;
   limit: number;
   search?: string;

@@ -1,80 +1,153 @@
 "use client";
 
-import Link from "next/link";
-import { Store } from "lucide-react";
+import { Plus, Store } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
-import { AdminDataPage } from "../shared/AdminDataPage.page";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
+import { ResponsiveSearchBar } from "@/shared/components/filters";
+import { LABELS } from "@/shared/constants/labels";
+import { AdminDataPage } from "../shared/AdminDataPage.page";
+import { AdminCreateVendorDialog } from "./AdminCreateVendorPage/AdminCreateVendorDialog.component";
 import { VendorApprovalQueue } from "./VendorApprovalQueue.page";
 import { AdminSectionTabs } from "../../components/shared/AdminSectionTabs.component";
 import { AdminVendorsFilters } from "../../components/vendors/AdminVendorsFilters.component";
 import { useAdminVendorsPage } from "../../hooks/vendors/useAdminVendorsPage";
-import { adminPagesStyles } from "../shared/adminPages.styles";
-import { adminCreateUserDialogStyles } from "../../components/users/AdminCreateUserDialog/AdminCreateUserDialog.styles";
-import { LABELS } from "@/shared/constants/labels";
+import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 
-export function AdminVendorsPage() {
-  const page = useAdminVendorsPage();
+export function AdminVendorsPage({
+  initialCreateOpen = false,
+}: { initialCreateOpen?: boolean } = {}) {
+  const page = useAdminVendorsPage(initialCreateOpen);
 
-  const allVendors = (
-    <div className={adminPagesStyles.stack6}>
-      <AdminVendorsFilters {...page.filters} />
+  const createVendorButton = (
+    <RequirePermission permission={PERMISSIONS.VENDOR_MANAGE}>
+      <Button
+        type="button"
+        onClick={page.openCreateDialog}
+        className={styles.createButton}
+      >
+        <Plus className={styles.createIconMobile} aria-hidden />
+        <Store className={styles.createIconDesktop} aria-hidden />
+        <span className={styles.createLabelMobile}>Create</span>
+        <span className={styles.createLabelDesktop}>Create Vendor</span>
+      </Button>
+    </RequirePermission>
+  );
+
+  const allVendorsSearchBar = (
+    <ResponsiveSearchBar
+      id="admin-vendors-filter-search"
+      value={page.filters.search}
+      placeholder="Search vendors..."
+      onChange={page.filters.handleSearchInputChange}
+      onClear={page.filters.handleSearchClear}
+      onOpenMobileFilters={page.filters.handleOpenMobileSheet}
+      activeFilterCount={page.filters.activeFilterCount}
+      showShortcutHint
+    />
+  );
+
+  const pendingVendorsSearchBar = (
+    <ResponsiveSearchBar
+      id="vendor-approval-filter-search"
+      value={page.approvalQueue.search}
+      placeholder="Search pending vendors..."
+      onChange={page.pendingFilters.handleSearchInputChange}
+      onClear={page.pendingFilters.handleSearchClear}
+      onOpenMobileFilters={page.pendingFilters.handleOpenMobileSheet}
+      activeFilterCount={page.approvalQueue.kycFilter ? 1 : 0}
+      showShortcutHint
+    />
+  );
+
+  const allVendorsPanel = (
+    <div className={styles.pageStack}>
+      {!page.showApprovalQueue ? allVendorsSearchBar : null}
+      <AdminVendorsFilters
+        status={page.filters.status}
+        entityType={page.filters.entityType}
+        kycVerified={page.filters.kycVerified}
+        codEnabled={page.filters.codEnabled}
+        payoutFrequency={page.filters.payoutFrequency}
+        state={page.filters.state}
+        createdFrom={page.filters.createdFrom}
+        createdTo={page.filters.createdTo}
+        activeFilterCount={page.filters.activeFilterCount}
+        onStatusChange={page.filters.onStatusChange}
+        onEntityTypeChange={page.filters.onEntityTypeChange}
+        onKycVerifiedChange={page.filters.onKycVerifiedChange}
+        onCodEnabledChange={page.filters.onCodEnabledChange}
+        onPayoutFrequencyChange={page.filters.onPayoutFrequencyChange}
+        onStateChange={page.filters.onStateChange}
+        onCreatedFromChange={page.filters.onCreatedFromChange}
+        onCreatedToChange={page.filters.onCreatedToChange}
+        onClearFilters={page.filters.onClearFilters}
+        desktopOpen={page.filters.desktopOpen}
+        mobileSheetOpen={page.filters.mobileSheetOpen}
+        onToggleDesktop={page.filters.handleToggleDesktop}
+        onCloseMobileSheet={page.filters.handleCloseMobileSheet}
+      />
       <AdminDataPage
         title={page.title}
         permission={page.permission}
         load={page.load}
         actions={page.actions}
         columnKeys={page.columnKeys}
-        hideTitle={page.showApprovalQueue}
+        hideTitle
         fetchRowDetail={page.fetchDetail}
       />
     </div>
   );
 
-  const hasFilter = Boolean(page.filters.search);
-  const defaultTab =
-    page.filters.status === "PENDING"
-      ? "pending"
-      : hasFilter || page.filters.status
-        ? "all"
-        : page.pendingCount > 0
-          ? "pending"
-          : "all";
-
   return (
     <RequirePermission permission={page.gatePermission}>
-      <div className={adminPagesStyles.stack6}>
-        <RequirePermission permission={PERMISSIONS.VENDOR_MANAGE}>
-          <div className={adminCreateUserDialogStyles.headerActions}>
-            <Button asChild>
-              <Link href="/admin/vendors/new">
-                <Store size={16} aria-hidden />
-                Create Vendor
-              </Link>
-            </Button>
-          </div>
-        </RequirePermission>
+      <div className={styles.pageStack}>
+        {page.createDialogOpen && (
+          <AdminCreateVendorDialog onClose={page.closeCreateDialog} />
+        )}
+
         {page.showApprovalQueue ? (
           <AdminSectionTabs
             title={page.title}
-            defaultValue={defaultTab}
+            defaultValue={page.defaultTab}
+            value={page.activeTab}
+            onValueChange={page.setActiveTab}
+            headerAction={createVendorButton}
+            compactTabs
+            tabsRight={
+              page.activeTab === "pending"
+                ? pendingVendorsSearchBar
+                : allVendorsSearchBar
+            }
             tabs={[
+              {
+                value: "all",
+                label: LABELS.allVendors,
+                count: page.allCount,
+                content: allVendorsPanel,
+              },
               {
                 value: "pending",
                 label: LABELS.pendingReview,
                 count: page.pendingCount,
-                content: <VendorApprovalQueue />,
-              },
-              {
-                value: "all",
-                label: LABELS.allVendors,
-                content: allVendors,
+                content: (
+                  <VendorApprovalQueue
+                    queue={page.approvalQueue}
+                    filters={page.pendingFilters}
+                    hideSearchBar
+                  />
+                ),
               },
             ]}
           />
         ) : (
-          allVendors
+          <>
+            <header className={styles.headerRow}>
+              <h1 className={styles.title}>{page.title}</h1>
+              {createVendorButton}
+            </header>
+            {allVendorsPanel}
+          </>
         )}
       </div>
     </RequirePermission>

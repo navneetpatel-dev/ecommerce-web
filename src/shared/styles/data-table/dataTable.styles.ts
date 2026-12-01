@@ -19,11 +19,16 @@ export const dataTableDesktopStyles = {
 } as const;
 
 export const dataTableHeaderStyles = {
-  container: "flex flex-wrap items-center justify-between gap-3",
+  container: "flex flex-wrap items-center justify-between gap-2 sm:gap-3",
   titleGroup: "min-w-0 space-y-1",
   title:
     "font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl",
-  buttonGroup: "sm:shrink-0",
+  buttonGroup:
+    "flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 sm:shrink-0",
+  compactIconButton:
+    "h-9 w-9 p-0 sm:w-auto sm:px-3 gap-1.5 text-body-sm font-medium",
+  desktopOnlyButton:
+    "hidden lg:inline-flex h-9 gap-1.5 text-body-sm font-medium",
 } as const;
 
 export const dataTableMobileStyles = {

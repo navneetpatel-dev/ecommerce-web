@@ -4,14 +4,17 @@ import { InventoryFilters, useStockList } from "@/features/inventory";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { LABELS } from "@/shared/constants/labels";
 import { AdminDataPage } from "../shared/AdminDataPage.page";
-import { adminPagesStyles } from "../shared/adminPages.styles";
+import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 
 /** Every seller's stock, with whose it is. */
 export function AdminInventoryPage() {
   const stock = useStockList("admin");
 
   return (
-    <div className={adminPagesStyles.stack6}>
+    <div className={styles.pageStack}>
+      <header className={styles.headerRow}>
+        <h1 className={styles.title}>{LABELS.inventory}</h1>
+      </header>
       <InventoryFilters {...stock.filters} />
       <AdminDataPage
         title={LABELS.inventory}
@@ -20,6 +23,7 @@ export function AdminInventoryPage() {
         columnKeys={stock.columnKeys}
         cellOverrides={stock.cellOverrides}
         actions={stock.actions}
+        hideTitle
         fetchRowDetail={fetchRowDetail}
       />
     </div>

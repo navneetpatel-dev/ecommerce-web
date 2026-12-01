@@ -37,11 +37,20 @@ export function useAccountPage() {
     isWorkspaceProfilePath(pathname) || isWorkspaceRole(role);
 
   const sections = useMemo(() => {
+    if (currentUser?.mustChangePassword)
+      return accountSectionsForRole(role).filter(
+        (section) => section.id === "security",
+      );
     if (isWorkspaceRole(role)) return accountSectionsForRole(role);
     if (onWorkspaceProfileSurface) return workspaceAccountSections();
     if (!authBootstrapped) return [];
     return accountSectionsForRole(role);
-  }, [authBootstrapped, onWorkspaceProfileSurface, role]);
+  }, [
+    authBootstrapped,
+    onWorkspaceProfileSurface,
+    role,
+    currentUser?.mustChangePassword,
+  ]);
 
   const defaultSection =
     isCustomerRole(role) || (!role && !onWorkspaceProfileSurface)

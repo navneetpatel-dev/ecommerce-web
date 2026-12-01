@@ -17,3 +17,11 @@ export {
   type ActiveFilterTagsProps,
   type ActiveFilterTag,
 } from "./ActiveFilterTags.component";
+export {
+  ResponsiveSearchBar,
+  type ResponsiveSearchBarProps,
+} from "./ResponsiveSearchBar.component";
+export {
+  ResponsiveFiltersPanel,
+  type ResponsiveFiltersPanelProps,
+} from "./ResponsiveFiltersPanel.component";

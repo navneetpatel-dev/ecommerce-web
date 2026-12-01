@@ -1,3 +1,4 @@
+import { notifySuccess } from "@/shared/stores/notifications/toast.store";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 import { vendorsApi } from "../../api/directory/vendors.api";
@@ -28,28 +29,44 @@ export function useVendorRegistration() {
         description: body.description,
         panHolderName: body.panHolderName,
         bankAccountHolderName: body.bankAccountHolderName,
-        bankDetails: {},
+        bankDetails: {
+          bankName: body.bankName,
+          accountHolderName: body.accountHolderName,
+          accountNumber: body.accountNumber,
+          ifscCode: body.ifscCode,
+        },
       });
 
-      // Role upgraded to VENDOR_OWNER on the server — refresh client session.
-      const refreshed = await authApi.refresh();
-      const me = await authApi.me();
-      const previous = useAuthStore.getState().currentUser;
-      const nextUser: CurrentUser = {
-        ...previous,
-        ...me,
-        phone: me.phone ?? previous?.phone ?? null,
-        emailVerified: me.emailVerified ?? previous?.emailVerified ?? false,
-      };
-      setSession(refreshed.accessToken, nextUser);
-      persistSession(refreshed.accessToken, nextUser);
-
+      // Creation has committed. A session-refresh failure must not invite another registration.
+      let signInRequired = false;
+      try {
+        const refreshed = await authApi.refresh();
+        const me = await authApi.me();
+        setSession(refreshed.accessToken, me);
+        persistSession(refreshed.accessToken, me);
+      } catch {
+        signInRequired = true;
+        useAuthStore.getState().clearSession();
+      }
       if (result.nameMismatchWarning && typeof window !== "undefined") {
-        sessionStorage.setItem(STORAGE_KEYS.KYC_NAME_MISMATCH_WARNING, "1");
+        try {
+          sessionStorage.setItem(STORAGE_KEYS.KYC_NAME_MISMATCH_WARNING, "1");
+        } catch {
+          /* Advisory only. */
+        }
       }
 
-      return result;
+      return { ...result, signInRequired };
     },
-    onSuccess: () => navigate(router, PATHS.vendor.shopSettings),
+    onSuccess: (result) => {
+      if (result.signInRequired)
+        notifySuccess("Store created. Sign in again to complete its setup.");
+      navigate(
+        router,
+        result.signInRequired
+          ? PATHS.loginWithRedirect(PATHS.vendor.shopSettings)
+          : PATHS.vendor.shopSettings,
+      );
+    },
   });
 }

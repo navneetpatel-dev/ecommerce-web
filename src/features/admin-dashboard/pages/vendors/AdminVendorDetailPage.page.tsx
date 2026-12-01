@@ -1,4 +1,6 @@
 "use client";
+import { creationOnboardingStatus } from "../../utils/creationOnboardingStatus";
+import { creationDeliveryStatus } from "../../utils/creationDeliveryStatus";
 
 import { RecordDetailRelations } from "@/shared/components/dialogs/RecordDetailRelations.component";
 import Link from "next/link";
@@ -80,17 +82,8 @@ function AdminVendorDetailContent() {
   const handleRevokeOwnerInvite = () => {
     revokeOwnerInvite.mutate();
   };
-  const canResendOwnerInvite = Boolean(
-    vendor.owner &&
-    vendor.owner.status !== "BLOCKED" &&
-    (!vendor.owner.hasPassword || !vendor.owner.emailVerified),
-  );
-  const canRevokeOwnerInvite = Boolean(
-    vendor.owner &&
-    vendor.owner.status !== "BLOCKED" &&
-    !vendor.owner.hasPassword &&
-    !vendor.owner.inviteRevokedAt,
-  );
+  const { canResend: canResendOwnerInvite, canRevoke: canRevokeOwnerInvite } =
+    creationOnboardingStatus(vendor.owner);
 
   return (
     <div className={adminPagesStyles.pageRoot}>
@@ -134,7 +127,9 @@ function AdminVendorDetailContent() {
           ) : (
             "Unlinked"
           )}
-          {vendor.owner && !vendor.owner.hasPassword
+          {vendor.owner &&
+          !vendor.owner.hasPassword &&
+          !vendor.owner.hasGoogleAccount
             ? " — Pending password setup"
             : vendor.owner && !vendor.owner.emailVerified
               ? " — Email not verified"
@@ -146,6 +141,10 @@ function AdminVendorDetailContent() {
           {vendor.createdByUser
             ? `${vendor.createdByUser.name} (${vendor.createdByUser.email})`
             : "Self-registered"}
+        </span>
+        <span>
+          {" · "}Onboarding email:{" "}
+          {creationDeliveryStatus(vendor.owner?.lastInvite)}
         </span>
         {canResendOwnerInvite ? (
           <>

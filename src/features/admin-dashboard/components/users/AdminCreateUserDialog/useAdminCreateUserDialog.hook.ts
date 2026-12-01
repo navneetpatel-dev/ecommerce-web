@@ -1,112 +1,17 @@
 "use client";
+import { describeUserCreationFooter } from "./adminCreateUser.review";
 
-import { useCallback, useEffect, useState } from "react";
+import { setCreationValue } from "../../../utils/shared/setCreationValue";
+import { useCallback, useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
-import { z } from "zod";
-import { ApiError } from "@/shared/types/apiError.types";
-import { phoneField } from "@/shared/schemas/phone.schema";
-import { normalisePhoneNumber } from "@/shared/utils/validation/phoneNumber";
-import { useApiFormErrors } from "@/shared/hooks/forms/useApiFormErrors.hook";
-import { notifySuccess } from "@/shared/stores/notifications/toast.store";
-import { adminUsersApi } from "../../../api/users/users.api.hook";
-import { adminUserKeys } from "../../../api/users/users.queries";
 
-const AdminCreateUserFormSchema = z
-  .object({
-    name: z.string().trim().min(1, "Name is required").max(120),
-    email: z.string().trim().email("Enter a valid email address"),
-    phone: phoneField,
-    onboardingMode: z.enum(["INVITE", "PASSWORD"]),
-    password: z.string().optional(),
-    emailVerified: z.boolean(),
-    mustChangePassword: z.boolean(),
-    restoreIfDeleted: z.boolean(),
-    addInitialAddress: z.boolean(),
-    addressLine1: z.string().optional(),
-    addressLine2: z.string().optional(),
-    addressCity: z.string().optional(),
-    addressState: z.string().optional(),
-    addressPincode: z.string().optional(),
-    emailMarketingConsent: z.boolean(),
-  })
-  .superRefine((data, ctx) => {
-    if (data.onboardingMode === "PASSWORD") {
-      if (!data.password || data.password.length < 8) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["password"],
-          message: "Password must be at least 8 characters",
-        });
-      } else if (data.password.length > 128) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["password"],
-          message: "Password must be at most 128 characters",
-        });
-      }
-    }
-    if (data.addInitialAddress) {
-      if (!data.addressLine1?.trim()) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["addressLine1"],
-          message: "Address line 1 is required",
-        });
-      } else if (data.addressLine1.trim().length > 255) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["addressLine1"],
-          message: "Address line 1 must be at most 255 characters",
-        });
-      }
-      if (data.addressLine2 && data.addressLine2.trim().length > 255) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["addressLine2"],
-          message: "Address line 2 must be at most 255 characters",
-        });
-      }
-      if (!data.addressCity?.trim()) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["addressCity"],
-          message: "City is required",
-        });
-      } else if (data.addressCity.trim().length > 100) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["addressCity"],
-          message: "City must be at most 100 characters",
-        });
-      }
-      if (!data.addressState?.trim()) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["addressState"],
-          message: "State is required",
-        });
-      } else if (data.addressState.trim().length > 100) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["addressState"],
-          message: "State must be at most 100 characters",
-        });
-      }
-      if (!data.addressPincode || !/^\d{6}$/.test(data.addressPincode.trim())) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["addressPincode"],
-          message: "Enter a valid 6-digit pincode",
-        });
-      }
-    }
-  });
-
-export type AdminCreateUserFormValues = z.infer<
-  typeof AdminCreateUserFormSchema
->;
+import {
+  AdminCreateUserFormSchema,
+  type AdminCreateUserFormValues,
+} from "./adminCreateUser.schema";
+import { useAdminCreateUserSubmission } from "./useAdminCreateUserSubmission.hook";
+export type { AdminCreateUserFormValues } from "./adminCreateUser.schema";
 
 interface UseAdminCreateUserDialogProps {
   open: boolean;
@@ -119,7 +24,6 @@ export function useAdminCreateUserDialog({
   onOpenChange,
   onCreated,
 }: UseAdminCreateUserDialogProps) {
-  const qc = useQueryClient();
   const form = useForm<AdminCreateUserFormValues>({
     resolver: zodResolver(AdminCreateUserFormSchema),
     mode: "onTouched",
@@ -142,14 +46,11 @@ export function useAdminCreateUserDialog({
     },
   });
 
-  const [submitError, setSubmitError] = useState<unknown>(null);
-  const [deletedAccountPrompt, setDeletedAccountPrompt] = useState(false);
-  const { formLevelError } = useApiFormErrors(
+  const submission = useAdminCreateUserSubmission(
     form,
-    submitError,
-    "Could not create user",
+    onOpenChange,
+    onCreated,
   );
-
   const onboardingMode = useWatch({
     control: form.control,
     name: "onboardingMode",
@@ -175,106 +76,62 @@ export function useAdminCreateUserDialog({
     name: "emailMarketingConsent",
   });
 
+  const { reset: resetSubmission } = submission;
   const handleCancel = useCallback(() => {
     form.reset();
-    setSubmitError(null);
-    setDeletedAccountPrompt(false);
+    resetSubmission();
     onOpenChange(false);
-  }, [form, onOpenChange]);
+  }, [form, onOpenChange, resetSubmission]);
 
   useEffect(() => {
     if (!open) form.reset();
   }, [open, form]);
 
   const handleSelectInvite = useCallback(
-    () => form.setValue("onboardingMode", "INVITE", { shouldValidate: true }),
+    () => setCreationValue(form, "onboardingMode", "INVITE"),
     [form],
   );
   const handleSelectPassword = useCallback(
-    () => form.setValue("onboardingMode", "PASSWORD", { shouldValidate: true }),
+    () => setCreationValue(form, "onboardingMode", "PASSWORD"),
     [form],
   );
   const handleEmailVerifiedChange = useCallback(
-    (checked: boolean) => form.setValue("emailVerified", checked),
+    (checked: boolean) => setCreationValue(form, "emailVerified", checked),
     [form],
   );
   const handleMustChangePasswordChange = useCallback(
-    (checked: boolean) => form.setValue("mustChangePassword", checked),
+    (checked: boolean) => setCreationValue(form, "mustChangePassword", checked),
     [form],
   );
   const handleRestoreChange = useCallback(
-    (checked: boolean) => form.setValue("restoreIfDeleted", checked),
+    (checked: boolean) => setCreationValue(form, "restoreIfDeleted", checked),
     [form],
   );
   const handleAddInitialAddressChange = useCallback(
-    (checked: boolean) => form.setValue("addInitialAddress", checked),
+    (checked: boolean) => setCreationValue(form, "addInitialAddress", checked),
     [form],
   );
   const handleMarketingChange = useCallback(
-    (checked: boolean) => form.setValue("emailMarketingConsent", checked),
+    (checked: boolean) =>
+      setCreationValue(form, "emailMarketingConsent", checked),
     [form],
   );
-
-  const onSubmit = form.handleSubmit(async (values) => {
-    setSubmitError(null);
-    try {
-      const phone = values.phone ? normalisePhoneNumber(values.phone) : null;
-      await adminUsersApi.create({
-        name: values.name.trim(),
-        email: values.email.trim(),
-        phone: phone || null,
-        onboardingMode: values.onboardingMode,
-        ...(values.onboardingMode === "PASSWORD"
-          ? {
-              password: values.password,
-              emailVerified: values.emailVerified,
-              mustChangePassword: values.mustChangePassword,
-            }
-          : {}),
-        restoreIfDeleted: values.restoreIfDeleted,
-        ...(values.addInitialAddress
-          ? {
-              initialAddress: {
-                line1: values.addressLine1!.trim(),
-                line2: values.addressLine2?.trim() || null,
-                city: values.addressCity!.trim(),
-                state: values.addressState!.trim(),
-                pincode: values.addressPincode!.trim(),
-              },
-            }
-          : {}),
-        emailMarketingConsent: values.emailMarketingConsent,
-      });
-
-      notifySuccess(
-        values.restoreIfDeleted
-          ? "Deleted account restored and onboarded"
-          : values.onboardingMode === "INVITE"
-            ? "User created and setup invite email sent"
-            : "User created successfully",
-      );
-      void qc.invalidateQueries({ queryKey: adminUserKeys.all });
-      setDeletedAccountPrompt(false);
-      onOpenChange(false);
-      onCreated();
-    } catch (err) {
-      if (err instanceof ApiError && err.code === "DELETED_ACCOUNT_EXISTS") {
-        setDeletedAccountPrompt(true);
-      }
-      setSubmitError(err);
-    }
-  });
 
   return {
     form,
     onboardingMode,
+    isPasswordMode: onboardingMode === "PASSWORD",
+    footerNote: describeUserCreationFooter(onboardingMode, restoreIfDeleted),
+    submitLabel: restoreIfDeleted ? "Restore & Onboard User" : "Create User",
     emailVerified,
     mustChangePassword,
     restoreIfDeleted,
     addInitialAddress,
     emailMarketingConsent,
-    deletedAccountPrompt,
-    rootError: formLevelError,
+    deletedAccountPrompt: submission.deletedAccountPrompt,
+    rootError: submission.rootError,
+    operation: submission.operation,
+    recoverCreated: submission.recoverCreated,
     submitting: form.formState.isSubmitting,
     handleCancel,
     handleSelectInvite,
@@ -284,6 +141,9 @@ export function useAdminCreateUserDialog({
     handleRestoreChange,
     handleAddInitialAddressChange,
     handleMarketingChange,
-    onSubmit,
+    onSubmit: submission.onSubmit,
+    disabledReason: submission.disabledReason,
+    confirmationDescription: submission.confirmationDescription,
+    confirmationTitle: restoreIfDeleted ? "Restore user?" : "Create user?",
   };
 }

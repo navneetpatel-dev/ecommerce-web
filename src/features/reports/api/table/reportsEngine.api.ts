@@ -48,6 +48,8 @@ export type ReportFiltersInput = {
   vendorId?: string;
   categoryId?: string;
   status?: string;
+  entityType?: string;
+  actor?: string;
 };
 
 function buildQuery(filters: ReportFiltersInput & { format?: string }) {
@@ -59,6 +61,8 @@ function buildQuery(filters: ReportFiltersInput & { format?: string }) {
   if (filters.vendorId) params.set("vendorId", filters.vendorId);
   if (filters.categoryId) params.set("categoryId", filters.categoryId);
   if (filters.status) params.set("status", filters.status);
+  if (filters.entityType) params.set("entityType", filters.entityType);
+  if (filters.actor) params.set("actor", filters.actor);
   if (filters.format) params.set("format", filters.format);
   return params.toString();
 }

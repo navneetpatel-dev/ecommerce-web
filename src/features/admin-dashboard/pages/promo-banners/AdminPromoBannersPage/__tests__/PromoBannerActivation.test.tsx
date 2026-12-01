@@ -45,15 +45,28 @@ function renderBannersPage() {
 }
 
 async function openActivation(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(await screen.findByRole("button", { name: "More actions" }));
+  const triggers = await screen.findAllByRole("button", {
+    name: "More actions",
+  });
+  await user.click(triggers[0]);
   await user.click(await screen.findByRole("button", { name: "Activate" }));
   return screen.findByRole("dialog", { name: "Activate this banner?" });
+}
+
+function paged(items: PromoBanner[]) {
+  return {
+    items,
+    page: 1,
+    limit: 20,
+    total: items.length,
+    totalPages: 1,
+  };
 }
 
 describe("Promo banner activation", () => {
   beforeEach(() => {
     vi.resetAllMocks();
-    listBanners.mockResolvedValue([banner]);
+    listBanners.mockResolvedValue(paged([banner]));
   });
 
   it("updates the selected banner only after confirmation", async () => {
@@ -70,7 +83,7 @@ describe("Promo banner activation", () => {
     expect(updateBanner).not.toHaveBeenCalled();
 
     const reopenedDialog = await openActivation(user);
-    listBanners.mockResolvedValue([activeBanner]);
+    listBanners.mockResolvedValue(paged([activeBanner]));
     await user.click(
       within(reopenedDialog).getByRole("button", { name: "Activate" }),
     );
@@ -78,7 +91,7 @@ describe("Promo banner activation", () => {
     expect(updateBanner).toHaveBeenCalledExactlyOnceWith(banner.id, {
       status: "ACTIVE",
     });
-    expect(await screen.findByText("ACTIVE", { exact: true })).toBeVisible();
+    expect((await screen.findAllByText(/^active$/i))[0]).toBeVisible();
     expect(reopenedDialog).not.toBeInTheDocument();
   });
 
@@ -95,9 +108,9 @@ describe("Promo banner activation", () => {
     expect(await within(dialog).findByRole("alert")).toBeVisible();
     expect(listBanners).toHaveBeenCalledTimes(1);
 
-    listBanners.mockResolvedValue([activeBanner]);
+    listBanners.mockResolvedValue(paged([activeBanner]));
     await user.click(confirm);
-    expect(await screen.findByText("ACTIVE", { exact: true })).toBeVisible();
+    expect((await screen.findAllByText(/^active$/i))[0]).toBeVisible();
     expect(dialog).not.toBeInTheDocument();
   });
 });

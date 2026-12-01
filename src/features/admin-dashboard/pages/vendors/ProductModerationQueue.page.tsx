@@ -7,9 +7,22 @@ import { useProductModerationQueue } from "../../hooks/vendors/useProductModerat
 import { ProductModerationTable } from "../../components/vendors/ProductModerationTable.component";
 import { AdminProductsFilters } from "../../components/vendors/AdminProductsFilters.component";
 import { LABELS } from "@/shared/constants/labels";
+import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
+import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 
-export function ProductModerationQueue() {
-  const queue = useProductModerationQueue();
+export interface ProductModerationQueueProps {
+  queue?: ReturnType<typeof useProductModerationQueue>;
+  responsive?: ReturnType<typeof useResponsiveTableFilters>;
+  hideSearchBar?: boolean;
+}
+
+export function ProductModerationQueue({
+  queue: externalQueue,
+  responsive: externalResponsive,
+  hideSearchBar = false,
+}: ProductModerationQueueProps = {}) {
+  const internalQueue = useProductModerationQueue();
+  const queue = externalQueue ?? internalQueue;
 
   if (!queue.isLoading && queue.pagination.total === 0 && !queue.hasFilters) {
     return (
@@ -22,8 +35,12 @@ export function ProductModerationQueue() {
   }
 
   return (
-    <div className="space-y-4">
-      <AdminProductsFilters {...queue.filters} />
+    <div className={styles.pageStack}>
+      <AdminProductsFilters
+        {...queue.filters}
+        hideSearchBar={hideSearchBar}
+        externalResponsive={externalResponsive}
+      />
 
       <ProductModerationTable
         products={queue.products}

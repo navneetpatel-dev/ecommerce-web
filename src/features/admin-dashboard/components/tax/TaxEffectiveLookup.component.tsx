@@ -11,17 +11,25 @@ export function TaxEffectiveLookup() {
 
   return (
     <section className={styles.lookup} aria-labelledby="tax-lookup-title">
-      <h2 id="tax-lookup-title" className={styles.lookupTitle}>
-        {LABELS.taxLookupTitle}
-      </h2>
-      <p className={styles.lookupBody}>{LABELS.taxLookupBody}</p>
-      <CategoryPickerSelect
-        value={lookup.category?.id ?? ""}
-        selected={lookup.category}
-        onSelect={lookup.selectCategory}
-        onClear={lookup.clear}
-        noneLabel={LABELS.selectCategory}
-      />
+      <div className={styles.lookupRow}>
+        <div className={styles.lookupCopy}>
+          <h2 id="tax-lookup-title" className={styles.lookupTitle}>
+            {LABELS.taxLookupTitle}
+          </h2>
+          <p className={styles.lookupBody}>{LABELS.taxLookupBody}</p>
+        </div>
+
+        <div className={styles.lookupPicker}>
+          <CategoryPickerSelect
+            value={lookup.category?.id ?? ""}
+            selected={lookup.category}
+            onSelect={lookup.selectCategory}
+            onClear={lookup.clear}
+            noneLabel={LABELS.selectCategory}
+          />
+        </div>
+      </div>
+
       {lookup.error ? (
         <p role="alert" className={styles.lookupBody}>
           {lookup.error}

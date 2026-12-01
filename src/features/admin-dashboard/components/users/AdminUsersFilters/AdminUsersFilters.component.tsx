@@ -1,112 +1,134 @@
 "use client";
 
-import { SearchInput } from "@/shared/components/ui/SearchInput.component";
+import type { ChangeEventHandler } from "react";
 import {
-  Select,
-  SelectContent,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/select";
-import { FormFieldFrame } from "@/shared/components/forms";
-import { CollapsibleTableFilters } from "@/shared/components/filters";
+  ResponsiveFiltersPanel,
+  ResponsiveSearchBar,
+} from "@/shared/components/filters";
 import { adminUsersFiltersLabels } from "@/shared/constants/labels/adminUsersFilters";
-import {
-  UserStatusOptionsList,
-  ALL_STATUSES_VALUE,
-} from "./UserStatusOptionsList.component";
-import {
-  UserRoleOptionsList,
-  ALL_ROLES_VALUE,
-} from "./UserRoleOptionsList.component";
+import { ALL_STATUSES_VALUE } from "./UserStatusOptionsList.component";
+import { ALL_ROLES_VALUE } from "./UserRoleOptionsList.component";
 import { useAdminUsersFiltersHandlers } from "../../../hooks/users/useAdminUsersFiltersHandlers.hook";
+import { AdminUsersFilterFields } from "./AdminUsersFilterFields.component";
+import { adminHeaderLayoutStyles as styles } from "../../../styles/shared/adminHeaderLayout.styles";
 
 export type AdminUsersFiltersProps = {
   search: string;
   status: string;
   roleId: string;
+  accountType: string;
+  emailVerified: string;
+  emailMarketingConsent: string;
+  createdFrom: string;
+  createdTo: string;
   roles: { id: string; name: string }[];
   onSearchChange: (value: string) => void;
   onStatusChange: (value: string) => void;
   onRoleIdChange: (value: string) => void;
+  onAccountTypeChange: (value: string) => void;
+  onEmailVerifiedChange: (value: string) => void;
+  onMarketingConsentChange: (value: string) => void;
+  onCreatedFromChange: (value: string) => void;
+  onCreatedToChange: (value: string) => void;
   onClear: () => void;
+  desktopOpen: boolean;
+  mobileSheetOpen: boolean;
+  handleSearchInputChange: ChangeEventHandler<HTMLInputElement>;
+  handleSearchClear: () => void;
+  handleToggleDesktop: () => void;
+  handleOpenMobileSheet: () => void;
+  handleCloseMobileSheet: () => void;
 };
 
 export function AdminUsersFilters({
   search,
   status,
   roleId,
+  accountType,
+  emailVerified,
+  emailMarketingConsent,
+  createdFrom,
+  createdTo,
   roles,
   onSearchChange,
   onStatusChange,
   onRoleIdChange,
+  onAccountTypeChange,
+  onEmailVerifiedChange,
+  onMarketingConsentChange,
+  onCreatedFromChange,
+  onCreatedToChange,
   onClear,
+  desktopOpen,
+  mobileSheetOpen,
+  handleSearchInputChange,
+  handleSearchClear,
+  handleToggleDesktop,
+  handleOpenMobileSheet,
+  handleCloseMobileSheet,
 }: AdminUsersFiltersProps) {
-  const { handleSearchChange, handleStatusChange, handleRoleIdChange } =
+  const { handleStatusChange, handleRoleIdChange } =
     useAdminUsersFiltersHandlers({
       onSearchChange,
       onStatusChange,
       onRoleIdChange,
+      onAccountTypeChange,
+      onEmailVerifiedChange,
+      onMarketingConsentChange,
     });
 
-  const activeCount =
-    (search.trim() ? 1 : 0) +
+  const activeFilterCount =
     (status && status !== ALL_STATUSES_VALUE ? 1 : 0) +
-    (roleId && roleId !== ALL_ROLES_VALUE ? 1 : 0);
+    (roleId && roleId !== ALL_ROLES_VALUE ? 1 : 0) +
+    (accountType ? 1 : 0) +
+    (emailVerified ? 1 : 0) +
+    (emailMarketingConsent ? 1 : 0) +
+    (createdFrom ? 1 : 0) +
+    (createdTo ? 1 : 0);
+
+  const searchBar = (
+    <ResponsiveSearchBar
+      id="admin-users-filter-search"
+      value={search}
+      placeholder={adminUsersFiltersLabels.usersSearchPlaceholder}
+      onChange={handleSearchInputChange}
+      onClear={handleSearchClear}
+      onOpenMobileFilters={handleOpenMobileSheet}
+      activeFilterCount={activeFilterCount}
+      showShortcutHint
+    />
+  );
 
   return (
-    <CollapsibleTableFilters
-      title={adminUsersFiltersLabels.usersFilters}
-      activeCount={activeCount}
-      onClear={onClear}
-    >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 items-end">
-        <FormFieldFrame
-          label={adminUsersFiltersLabels.usersSearch}
-          htmlFor="admin-users-filter-search"
-        >
-          <SearchInput
-            id="admin-users-filter-search"
-            value={search}
-            onChange={handleSearchChange}
-            onClear={() => onSearchChange("")}
-            placeholder={adminUsersFiltersLabels.usersSearchPlaceholder}
-          />
-        </FormFieldFrame>
-
-        <FormFieldFrame
-          label={adminUsersFiltersLabels.usersStatus}
-          htmlFor="admin-users-filter-status"
-        >
-          <Select
-            value={status || ALL_STATUSES_VALUE}
-            onValueChange={handleStatusChange}
-          >
-            <SelectTrigger id="admin-users-filter-status">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <UserStatusOptionsList />
-            </SelectContent>
-          </Select>
-        </FormFieldFrame>
-
-        <FormFieldFrame
-          label={adminUsersFiltersLabels.usersRole}
-          htmlFor="admin-users-filter-role"
-        >
-          <Select
-            value={roleId || ALL_ROLES_VALUE}
-            onValueChange={handleRoleIdChange}
-          >
-            <SelectTrigger id="admin-users-filter-role">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <UserRoleOptionsList roles={roles} />
-            </SelectContent>
-          </Select>
-        </FormFieldFrame>
-      </div>
-    </CollapsibleTableFilters>
+    <div className={styles.pageStack}>
+      <ResponsiveFiltersPanel
+        title={adminUsersFiltersLabels.usersFilters}
+        activeFilterCount={activeFilterCount}
+        desktopOpen={desktopOpen}
+        mobileSheetOpen={mobileSheetOpen}
+        onToggleDesktop={handleToggleDesktop}
+        onCloseMobileSheet={handleCloseMobileSheet}
+        onClear={onClear}
+        searchBar={searchBar}
+      >
+        <AdminUsersFilterFields
+          status={status}
+          roleId={roleId}
+          accountType={accountType}
+          emailVerified={emailVerified}
+          emailMarketingConsent={emailMarketingConsent}
+          createdFrom={createdFrom}
+          createdTo={createdTo}
+          roles={roles}
+          onStatusChange={handleStatusChange}
+          onRoleIdChange={handleRoleIdChange}
+          onAccountTypeChange={onAccountTypeChange}
+          onEmailVerifiedChange={onEmailVerifiedChange}
+          onMarketingConsentChange={onMarketingConsentChange}
+          onCreatedFromChange={onCreatedFromChange}
+          onCreatedToChange={onCreatedToChange}
+        />
+      </ResponsiveFiltersPanel>
+    </div>
   );
 }

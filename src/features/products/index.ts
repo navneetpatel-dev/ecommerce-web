@@ -43,6 +43,7 @@ export { PlatformListedBadge } from "./components/product-editor/PlatformListedB
 export { ProductCustomerPreviewDialog } from "./components/preview/ProductCustomerPreviewDialog.component";
 export { SORT_OPTIONS } from "./hooks/listing/useProductListing.hook";
 export type {
+  CategoryPickerItem,
   ProductFilters,
   ProductListResponse,
   BulkImportRowResult,

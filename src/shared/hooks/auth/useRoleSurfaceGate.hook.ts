@@ -1,5 +1,9 @@
 "use client";
 
+import {
+  profileBasePathForRole,
+  profilePathForRole,
+} from "@/shared/utils/navigation/profilePaths";
 import { useEffect, useMemo } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
@@ -31,6 +35,9 @@ export function useRoleSurfaceGate(): UseRoleSurfaceGateResult {
   const accessToken = useAuthStore((s) => s.accessToken);
   const currentUser = useAuthStore((s) => s.currentUser);
   const role = currentUser?.role;
+  const requiresPassword = Boolean(currentUser?.mustChangePassword);
+  const credentialPath = profileBasePathForRole(role);
+  const credentialAllowed = !requiresPassword || pathname === credentialPath;
   const isImpersonating = Boolean(currentUser?.impersonatedBy);
 
   const authenticated = Boolean(accessToken && role);
@@ -41,9 +48,23 @@ export function useRoleSurfaceGate(): UseRoleSurfaceGateResult {
   );
 
   useEffect(() => {
-    if (!authBootstrapped || allowed) return;
+    if (!authBootstrapped) return;
+    if (requiresPassword && !credentialAllowed) {
+      router.replace(profilePathForRole(role, "security"));
+      return;
+    }
+    if (allowed) return;
     router.replace(deniedAccessRedirect(pathname, role, authenticated));
-  }, [allowed, authBootstrapped, authenticated, pathname, role, router]);
+  }, [
+    allowed,
+    authBootstrapped,
+    authenticated,
+    pathname,
+    role,
+    router,
+    requiresPassword,
+    credentialAllowed,
+  ]);
 
   // Avoid flashing the wrong role's UI while deciding / redirecting.
   if (!authBootstrapped) {
@@ -52,6 +73,7 @@ export function useRoleSurfaceGate(): UseRoleSurfaceGateResult {
       surface,
     };
   }
+  if (!credentialAllowed) return { shouldRender: false, surface };
   if (!allowed && surface !== "auth") return { shouldRender: false, surface };
   return { shouldRender: true, surface };
 }

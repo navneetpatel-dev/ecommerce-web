@@ -27,10 +27,11 @@ describe("TableExportDropdown", () => {
 
     await user.click(exportBtn);
 
-    expect(screen.getByText("CSV (.csv)")).toBeInTheDocument();
-    expect(screen.getByText("Excel Compatible (.csv)")).toBeInTheDocument();
-    expect(screen.getByText("JSON (.json)")).toBeInTheDocument();
-    expect(screen.getByText("TSV for Sheets (.tsv)")).toBeInTheDocument();
+    expect(screen.getByText("Excel")).toBeInTheDocument();
+    expect(screen.getByText("PDF")).toBeInTheDocument();
+    expect(screen.queryByText(/CSV/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/JSON/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/TSV/i)).not.toBeInTheDocument();
   });
 
   it("calls custom onExport with selected rows when selection is active", async () => {
@@ -49,9 +50,9 @@ describe("TableExportDropdown", () => {
     const exportBtn = screen.getByRole("button", { name: "Export table data" });
     await user.click(exportBtn);
 
-    const csvOption = screen.getByText("CSV (.csv)");
-    await user.click(csvOption);
+    const excelOption = screen.getByText("Excel");
+    await user.click(excelOption);
 
-    expect(handleExport).toHaveBeenCalledWith("csv", [rows[0]]);
+    expect(handleExport).toHaveBeenCalledWith("excel", [rows[0]]);
   });
 });

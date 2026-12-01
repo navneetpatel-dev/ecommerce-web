@@ -1,6 +1,7 @@
 import { cn } from "@/shared/utils/dom/cn";
 
 export const categoriesTableStyles = {
+  wrapper: "space-y-4",
   sortableHandle: cn(
     "h-auto min-h-0 max-h-none w-auto cursor-grab touch-none px-0",
     "text-ink-faint hover:bg-transparent hover:text-ink active:cursor-grabbing",

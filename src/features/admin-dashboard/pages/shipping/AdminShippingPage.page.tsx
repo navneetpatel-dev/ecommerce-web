@@ -4,63 +4,121 @@ import { Plus } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
 import { shippingRatesLabels } from "@/shared/constants/labels/shippingRates";
+import { ResponsiveSearchBar } from "@/shared/components/filters";
+import { useUrlTabState } from "@/shared/hooks/navigation/useUrlTabState.hook";
+import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import { AdminDataPage } from "../shared/AdminDataPage.page";
 import { AdminSectionTabs } from "../../components/shared/AdminSectionTabs.component";
 import { AdminShippingZoneDialog } from "../../components/shipping/AdminShippingZoneDialog.component";
 import { AdminShippingRateDialog } from "../../components/shipping/AdminShippingRateDialog.component";
-import { AdminShippingZonesFilters } from "../../components/shipping/AdminShippingZonesFilters.component";
 import { AdminShippingRatesFilters } from "../../components/shipping/AdminShippingRatesFilters.component";
 import { RtoQueuePanel } from "../../components/shipping/RtoQueuePanel.component";
 import { useAdminShippingPage } from "../../hooks/shipping/useAdminShippingPage";
 import { useAdminShippingRatesPage } from "../../hooks/shipping/useAdminShippingRatesPage";
 import { adminPagesStyles } from "../shared/adminPages.styles";
+import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 
 export function AdminShippingPage() {
   const page = useAdminShippingPage();
   const ratesPage = useAdminShippingRatesPage();
+  const [activeTab, setActiveTab] = useUrlTabState(
+    ["zones", "rates", "rto"],
+    "zones",
+  );
+
+  const zonesResponsive = useResponsiveTableFilters({
+    onSearchChange: page.setSearch,
+    onClear: page.onClearFilters,
+  });
+  const ratesResponsive = useResponsiveTableFilters({
+    onSearchChange: ratesPage.setSearch,
+    onClear: ratesPage.onClearFilters,
+  });
+
+  const ratesActiveCount =
+    (ratesPage.zoneFilter !== "ALL" ? 1 : 0) +
+    (ratesPage.methodFilter !== "ALL" ? 1 : 0) +
+    (ratesPage.vendorFilter !== "ALL" ? 1 : 0);
+
+  const zonesSearchBar = (
+    <ResponsiveSearchBar
+      id="admin-shipping-zones-filter-search"
+      value={page.search}
+      placeholder="Search zones by name, state, or pincode prefix..."
+      onChange={zonesResponsive.handleSearchInputChange}
+      onClear={zonesResponsive.handleSearchClear}
+      onOpenMobileFilters={zonesResponsive.handleOpenMobileSheet}
+      showFilterButton={false}
+      showShortcutHint
+    />
+  );
+
+  const ratesSearchBar = (
+    <ResponsiveSearchBar
+      id="admin-shipping-rates-filter-search"
+      value={ratesPage.search}
+      placeholder="Search rates by zone, vendor, or method..."
+      onChange={ratesResponsive.handleSearchInputChange}
+      onClear={ratesResponsive.handleSearchClear}
+      onOpenMobileFilters={ratesResponsive.handleOpenMobileSheet}
+      activeFilterCount={ratesActiveCount}
+      showShortcutHint
+    />
+  );
+
+  const headerAction =
+    activeTab === "zones" ? (
+      <Button
+        type="button"
+        onClick={() => page.setIsCreateOpen(true)}
+        className={styles.createButton}
+      >
+        <Plus className="size-4" aria-hidden />
+        <span className={styles.createLabelMobile}>Add Zone</span>
+        <span className={styles.createLabelDesktop}>
+          {LABELS.addShippingZone}
+        </span>
+      </Button>
+    ) : activeTab === "rates" ? (
+      <Button
+        type="button"
+        onClick={() => ratesPage.setIsCreateOpen(true)}
+        className={styles.createButton}
+      >
+        <Plus className="size-4" aria-hidden />
+        <span className={styles.createLabelMobile}>Add Rate</span>
+        <span className={styles.createLabelDesktop}>
+          {shippingRatesLabels.addShippingRate}
+        </span>
+      </Button>
+    ) : null;
 
   return (
     <AdminSectionTabs
       title={LABELS.shipping}
       defaultValue="zones"
+      value={activeTab}
+      onValueChange={setActiveTab}
+      headerAction={headerAction}
+      compactTabs
+      tabsRight={
+        activeTab === "zones"
+          ? zonesSearchBar
+          : activeTab === "rates"
+            ? ratesSearchBar
+            : undefined
+      }
       tabs={[
         {
           value: "zones",
           label: LABELS.shippingZonesTab,
           content: (
             <div className={adminPagesStyles.stack5}>
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="space-y-0.5">
-                  <h2 className="text-body font-semibold tracking-tight text-ink">
-                    {LABELS.shippingZonesTab}
-                  </h2>
-                  <p className="text-body-sm text-ink-muted">
-                    Configure geographic delivery zones by state coverage or
-                    pincode prefix.
-                  </p>
-                </div>
-                <Button
-                  type="button"
-                  onClick={() => page.setIsCreateOpen(true)}
-                  className="gap-2"
-                >
-                  <Plus className="size-4" aria-hidden />
-                  <span>{LABELS.addShippingZone}</span>
-                </Button>
-              </div>
-
               <AdminShippingZoneDialog
                 open={page.isCreateOpen}
                 onOpenChange={page.setIsCreateOpen}
                 {...page.form}
               />
-
-              <AdminShippingZonesFilters
-                search={page.search}
-                onSearchChange={page.setSearch}
-                onClear={page.onClearFilters}
-              />
-
               <AdminDataPage
                 title={page.title}
                 titleLevel={2}
@@ -78,32 +136,11 @@ export function AdminShippingPage() {
           label: LABELS.shippingRatesTab,
           content: (
             <div className={adminPagesStyles.stack5}>
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="space-y-0.5">
-                  <h2 className="text-body font-semibold tracking-tight text-ink">
-                    {shippingRatesLabels.shippingRates}
-                  </h2>
-                  <p className="text-body-sm text-ink-muted">
-                    Configure rate rules, weight thresholds, transit speeds, and
-                    delivery fees.
-                  </p>
-                </div>
-                <Button
-                  type="button"
-                  onClick={() => ratesPage.setIsCreateOpen(true)}
-                  className="gap-2"
-                >
-                  <Plus className="size-4" aria-hidden />
-                  <span>{shippingRatesLabels.addShippingRate}</span>
-                </Button>
-              </div>
-
               <AdminShippingRateDialog
                 open={ratesPage.isCreateOpen}
                 onOpenChange={ratesPage.setIsCreateOpen}
                 {...ratesPage.form}
               />
-
               <AdminShippingRatesFilters
                 search={ratesPage.search}
                 onSearchChange={ratesPage.setSearch}
@@ -115,9 +152,10 @@ export function AdminShippingPage() {
                 onVendorIdChange={ratesPage.setVendorFilter}
                 zones={ratesPage.zones}
                 vendors={ratesPage.vendors}
+                hideSearchBar
+                externalResponsive={ratesResponsive}
                 onClear={ratesPage.onClearFilters}
               />
-
               <AdminDataPage
                 title={ratesPage.title}
                 titleLevel={2}

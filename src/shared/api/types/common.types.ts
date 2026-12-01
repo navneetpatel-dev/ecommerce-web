@@ -15,9 +15,11 @@ export interface CurrentUser {
   mustChangePassword?: boolean;
   inviteRevokedAt?: string | null;
   hasPassword?: boolean;
+  hasGoogleAccount?: boolean;
   lastInvite?: {
     type: string;
     status: string;
+    errorCategory?: string | null;
     sentAt: string | null;
     createdAt: string;
   } | null;

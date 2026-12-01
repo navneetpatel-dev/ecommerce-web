@@ -1,5 +1,5 @@
 "use client";
-
+import { useCurrentAccountRefresh } from "./useCurrentAccountRefresh.hook";
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
@@ -12,41 +12,9 @@ import {
 } from "@/shared/api/client/sessionAdapter";
 import { refreshSessionOrThrow } from "@/shared/api/client/internal/sessionRefresh";
 import { STORAGE_KEYS } from "@/shared/constants/storage/storage";
-import { PATHS } from "@/shared/constants/paths/paths";
 import { isDefinitiveAuthFailure } from "@/shared/utils/auth/authSessionError";
-import type { CurrentUser } from "@/shared/api/types";
+import { restoreImpersonationOrigin } from "../../utils/bootstrap/impersonationSession";
 import { decodeJwtPayload } from "../../utils/bootstrap/jwtClaims";
-
-function readStashedImpersonationSession(): {
-  accessToken: string;
-  user: CurrentUser;
-} | null {
-  if (typeof window === "undefined") return null;
-  const raw = window.localStorage.getItem(
-    STORAGE_KEYS.IMPERSONATION_ORIGINAL_SESSION,
-  );
-  if (!raw) return null;
-  try {
-    const stashed = JSON.parse(raw) as {
-      accessToken?: string;
-      user?: CurrentUser;
-    };
-    if (!stashed.accessToken || !stashed.user) return null;
-    return { accessToken: stashed.accessToken, user: stashed.user };
-  } catch {
-    return null;
-  }
-}
-
-function restoreImpersonationOrigin(): boolean {
-  const stashed = readStashedImpersonationSession();
-  if (!stashed) return false;
-  window.localStorage.removeItem(STORAGE_KEYS.IMPERSONATION_ORIGINAL_SESSION);
-  useAuthStore.getState().setSession(stashed.accessToken, stashed.user);
-  persistSessionUser(stashed.user);
-  window.location.assign(PATHS.admin.root);
-  return true;
-}
 
 /**
  * Restores the persisted user snapshot and reports whether one existed. That
@@ -87,6 +55,7 @@ export const storeSessionAdapter = {
 };
 
 export function useAuthBootstrap() {
+  useCurrentAccountRefresh();
   const setSession = useAuthStore((s) => s.setSession);
   const clearSession = useAuthStore((s) => s.clearSession);
   const setAuthBootstrapped = useAuthStore((s) => s.setAuthBootstrapped);

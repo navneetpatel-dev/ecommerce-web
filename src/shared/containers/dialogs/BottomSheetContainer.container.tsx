@@ -8,6 +8,7 @@ interface BottomSheetContainerProps {
   onClose: () => void;
   title?: string;
   children: React.ReactNode;
+  footer?: React.ReactNode;
   hideFrom?: "md" | "lg" | "xl";
 }
 
@@ -16,6 +17,7 @@ export function BottomSheetContainer({
   onClose,
   title,
   children,
+  footer,
   hideFrom,
 }: BottomSheetContainerProps) {
   useBodyScrollLock(open);
@@ -25,6 +27,7 @@ export function BottomSheetContainer({
       open={open}
       onClose={onClose}
       title={title}
+      footer={footer}
       hideFrom={hideFrom}
     >
       {children}

@@ -45,6 +45,15 @@ export type DataTablePaginationProps = {
   onPageSizeChange?: (pageSize: number) => void;
 };
 
+export interface TableExportAction {
+  id: string;
+  label: string;
+  format?: "excel" | "pdf" | "csv";
+  disabled?: boolean;
+  loading?: boolean;
+  onClick: () => void;
+}
+
 export type DataTableProps<T> = {
   columns: DataTableColumn<T>[];
   rows: T[];
@@ -119,6 +128,8 @@ export type DataTableProps<T> = {
     ReactNode | ((selectedIds: string[], deselectAll: () => void) => ReactNode);
   /** Whether to show the multi-format export dropdown in the header */
   enableExport?: boolean;
+  /** Optional server-backed export actions (e.g. Excel/PDF) appended to the export dropdown */
+  exportActions?: TableExportAction[];
   /** Custom export file name prefix */
   exportFilename?: string;
   /** Whether the table header sticks to the top during vertical scroll (default true) */

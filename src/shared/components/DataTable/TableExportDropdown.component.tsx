@@ -1,14 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Download, FileJson, FileSpreadsheet, FileText } from "lucide-react";
+import { Download, FileSpreadsheet, FileText } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/shared/components/ui/popover";
-import type { DataTableColumn } from "../../types/data-table/types";
+import type {
+  DataTableColumn,
+  TableExportAction,
+} from "../../types/data-table/types";
 import {
   downloadTable,
   type ExportFormat,
@@ -23,6 +26,7 @@ export interface TableExportDropdownProps<T> {
   getRowId?: (row: T, index: number) => string;
   filename?: string;
   className?: string;
+  exportActions?: TableExportAction[];
   onExport?: (format: ExportFormat, rowsToExport: T[]) => void;
 }
 
@@ -33,6 +37,7 @@ export function TableExportDropdown<T>({
   getRowId,
   filename = "table-export",
   className,
+  exportActions: _exportActions,
   onExport,
 }: TableExportDropdownProps<T>) {
   const [open, setOpen] = useState(false);
@@ -78,11 +83,14 @@ export function TableExportDropdown<T>({
           type="button"
           size="sm"
           variant="outline"
-          className={className ?? "h-9 gap-1.5 text-body-sm font-medium"}
+          className={
+            className ??
+            "h-9 w-9 p-0 sm:w-auto sm:px-3 gap-1.5 text-body-sm font-medium"
+          }
           aria-label="Export table data"
         >
           <Download className="size-4 text-ink-muted" aria-hidden />
-          <span>Export</span>
+          <span className="hidden sm:inline">Export</span>
           {hasSelection ? (
             <span className="flex size-5 items-center justify-center rounded-full bg-brand/10 text-caption font-semibold text-brand">
               {selectedRows.length}
@@ -103,15 +111,6 @@ export function TableExportDropdown<T>({
 
         <button
           type="button"
-          onClick={() => handleExport("csv", hasSelection)}
-          className="flex w-full items-center gap-2.5 rounded px-2 py-1.5 text-body-sm text-ink hover:bg-surface-muted transition-colors text-left"
-        >
-          <FileText className="size-4 text-ink-muted" aria-hidden />
-          <span>CSV (.csv)</span>
-        </button>
-
-        <button
-          type="button"
           onClick={() => handleExport("excel", hasSelection)}
           className="flex w-full items-center gap-2.5 rounded px-2 py-1.5 text-body-sm text-ink hover:bg-surface-muted transition-colors text-left"
         >
@@ -119,31 +118,19 @@ export function TableExportDropdown<T>({
             className="size-4 text-emerald-600 dark:text-emerald-400"
             aria-hidden
           />
-          <span>Excel Compatible (.csv)</span>
+          <span>Excel</span>
         </button>
 
         <button
           type="button"
-          onClick={() => handleExport("json", hasSelection)}
-          className="flex w-full items-center gap-2.5 rounded px-2 py-1.5 text-body-sm text-ink hover:bg-surface-muted transition-colors text-left"
-        >
-          <FileJson
-            className="size-4 text-sky-600 dark:text-sky-400"
-            aria-hidden
-          />
-          <span>JSON (.json)</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => handleExport("tsv", hasSelection)}
+          onClick={() => handleExport("pdf", hasSelection)}
           className="flex w-full items-center gap-2.5 rounded px-2 py-1.5 text-body-sm text-ink hover:bg-surface-muted transition-colors text-left"
         >
           <FileText
-            className="size-4 text-amber-600 dark:text-amber-400"
+            className="size-4 text-rose-600 dark:text-rose-400"
             aria-hidden
           />
-          <span>TSV for Sheets (.tsv)</span>
+          <span>PDF</span>
         </button>
 
         {hasSelection ? (
@@ -151,7 +138,7 @@ export function TableExportDropdown<T>({
             <div className="my-1 border-t border-line" />
             <button
               type="button"
-              onClick={() => handleExport("csv", false)}
+              onClick={() => handleExport("excel", false)}
               className="flex w-full items-center justify-between rounded px-2 py-1.5 text-caption text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors text-left"
             >
               <span>Export all rows instead</span>

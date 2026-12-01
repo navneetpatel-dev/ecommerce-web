@@ -7,7 +7,8 @@ import {
 export const apiClient = {
   get: <T>(path: string, config?: RequestConfig) =>
     request<T>(path, {}, config),
-  getWithResponse: <T>(path: string) => requestWithResponse<T>(path),
+  getWithResponse: <T>(path: string, config?: RequestConfig) =>
+    requestWithResponse<T>(path, {}, config),
   post: <T>(path: string, body?: unknown, init?: RequestInit) =>
     request<T>(path, {
       method: "POST",

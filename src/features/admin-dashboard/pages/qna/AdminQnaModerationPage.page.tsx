@@ -2,7 +2,6 @@
 
 import { AdminDataPage } from "../shared/AdminDataPage.page";
 import { FormFieldFrame } from "@/shared/components/forms";
-import { Input } from "@/shared/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -10,39 +9,58 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/shared/components/ui/select";
-import { CollapsibleTableFilters } from "@/shared/components/filters";
-import { LABELS } from "@/shared/constants/labels";
+import {
+  ResponsiveFiltersPanel,
+  ResponsiveSearchBar,
+} from "@/shared/components/filters";
+import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import { useAdminQnaModerationPage } from "../../hooks/qna/useAdminQnaModerationPage";
-import { adminPagesStyles } from "../shared/adminPages.styles";
+import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 
 const ALL = "__ALL__";
 
 /** New and edited questions and answers awaiting a moderator's decision. */
 export function AdminQnaModerationPage() {
   const page = useAdminQnaModerationPage();
-  const activeCount = [
-    page.filters.search.trim(),
+  const responsive = useResponsiveTableFilters({
+    onSearchChange: page.filters.onSearchChange,
+    onClear: page.filters.onClear,
+  });
+
+  const activeFilterCount = [
     page.filters.kind,
     page.filters.submission,
     page.filters.authorType,
   ].filter(Boolean).length;
 
   return (
-    <div className={adminPagesStyles.stack5}>
-      <CollapsibleTableFilters
-        activeCount={activeCount}
-        onClear={page.filters.onClear}
-      >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 items-end">
-          <FormFieldFrame label={LABELS.search} htmlFor="qna-filter-search">
-            <Input
-              id="qna-filter-search"
-              value={page.filters.search}
-              onChange={(e) => page.filters.onSearchChange(e.target.value)}
-              placeholder="Search by question, answer, product..."
-            />
-          </FormFieldFrame>
+    <div className={styles.pageStack}>
+      <header className={styles.headerRow}>
+        <h1 className={styles.title}>{page.title}</h1>
+      </header>
 
+      <ResponsiveFiltersPanel
+        title="Filters"
+        activeFilterCount={activeFilterCount}
+        desktopOpen={responsive.desktopOpen}
+        mobileSheetOpen={responsive.mobileSheetOpen}
+        onToggleDesktop={responsive.handleToggleDesktop}
+        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onClear={page.filters.onClear}
+        searchBar={
+          <ResponsiveSearchBar
+            id="qna-filter-search"
+            value={page.filters.search}
+            placeholder="Search by question, answer, product..."
+            onChange={responsive.handleSearchInputChange}
+            onClear={responsive.handleSearchClear}
+            onOpenMobileFilters={responsive.handleOpenMobileSheet}
+            activeFilterCount={activeFilterCount}
+            showShortcutHint
+          />
+        }
+      >
+        <div className={styles.filterGridThree}>
           <FormFieldFrame label="Type" htmlFor="qna-filter-kind">
             <Select
               value={page.filters.kind || ALL}
@@ -50,7 +68,10 @@ export function AdminQnaModerationPage() {
                 page.filters.onKindChange(v === ALL ? "" : v)
               }
             >
-              <SelectTrigger id="qna-filter-kind">
+              <SelectTrigger
+                id="qna-filter-kind"
+                className={styles.filterSelectTrigger}
+              >
                 <SelectValue placeholder="All Types" />
               </SelectTrigger>
               <SelectContent>
@@ -68,7 +89,10 @@ export function AdminQnaModerationPage() {
                 page.filters.onSubmissionChange(v === ALL ? "" : v)
               }
             >
-              <SelectTrigger id="qna-filter-submission">
+              <SelectTrigger
+                id="qna-filter-submission"
+                className={styles.filterSelectTrigger}
+              >
                 <SelectValue placeholder="All Submissions" />
               </SelectTrigger>
               <SelectContent>
@@ -86,7 +110,10 @@ export function AdminQnaModerationPage() {
                 page.filters.onAuthorTypeChange(v === ALL ? "" : v)
               }
             >
-              <SelectTrigger id="qna-filter-author">
+              <SelectTrigger
+                id="qna-filter-author"
+                className={styles.filterSelectTrigger}
+              >
                 <SelectValue placeholder="All Authors" />
               </SelectTrigger>
               <SelectContent>
@@ -97,7 +124,7 @@ export function AdminQnaModerationPage() {
             </Select>
           </FormFieldFrame>
         </div>
-      </CollapsibleTableFilters>
+      </ResponsiveFiltersPanel>
 
       <AdminDataPage
         title={page.title}
@@ -106,6 +133,7 @@ export function AdminQnaModerationPage() {
         actions={page.actions}
         fetchRowDetail={page.fetchDetail}
         columnKeys={page.columnKeys}
+        hideTitle
       />
     </div>
   );

@@ -11,21 +11,36 @@ const BASE_URL = CLIENT_API_BASE_URL;
 
 export type RequestConfig = {
   timeoutMs?: number;
+  signal?: AbortSignal;
   /** Prevents infinite 401 → refresh → retry loops. */
   retriedAfter401?: boolean;
 };
 
-function fetchWithTimeout(
+async function fetchWithTimeout(
   path: string,
   options: RequestInit,
-  timeoutMs: number = API_TIMEOUT_MS,
+  timeoutMs = API_TIMEOUT_MS,
 ): Promise<Response> {
-  return fetch(`${BASE_URL}${path}`, {
-    ...options,
-    cache: "no-store",
-    credentials: "include",
-    signal: AbortSignal.timeout(timeoutMs),
-  });
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () =>
+      controller.abort(new DOMException("Request timed out", "TimeoutError")),
+    timeoutMs,
+  );
+  const abort = () => controller.abort(options.signal?.reason);
+  if (options.signal?.aborted) abort();
+  else options.signal?.addEventListener("abort", abort, { once: true });
+  try {
+    return await fetch(`${BASE_URL}${path}`, {
+      ...options,
+      cache: "no-store",
+      credentials: "include",
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timeout);
+    options.signal?.removeEventListener("abort", abort);
+  }
 }
 
 export async function request<T>(
@@ -39,6 +54,7 @@ export async function request<T>(
     path,
     {
       ...options,
+      signal: config?.signal ?? options.signal,
       headers: {
         "Content-Type": "application/json",
         ...(token ? { Authorization: `${BEARER_PREFIX}${token}` } : {}),
@@ -49,6 +65,8 @@ export async function request<T>(
   );
 
   if (res.status === 401) {
+    config?.signal?.throwIfAborted();
+    options.signal?.throwIfAborted();
     if (config?.retriedAfter401) {
       throw new ApiError(
         ERROR_CODES.UNAUTHORIZED,
@@ -78,6 +96,7 @@ export async function requestWithResponse<T>(
     path,
     {
       ...options,
+      signal: config?.signal ?? options.signal,
       headers: {
         "Content-Type": "application/json",
         ...(token ? { Authorization: `${BEARER_PREFIX}${token}` } : {}),
@@ -88,6 +107,8 @@ export async function requestWithResponse<T>(
   );
 
   if (res.status === 401) {
+    config?.signal?.throwIfAborted();
+    options.signal?.throwIfAborted();
     if (config?.retriedAfter401) {
       throw new ApiError(
         ERROR_CODES.UNAUTHORIZED,

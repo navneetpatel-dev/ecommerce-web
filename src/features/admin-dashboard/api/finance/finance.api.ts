@@ -21,9 +21,33 @@ export type CommissionInvoiceEntry = {
   issuedAt: string;
 };
 
+export type CommissionListParams = PaginationQuery & {
+  search?: string;
+  status?: string;
+  vendorId?: string;
+  from?: string;
+  to?: string;
+};
+
+export type CommissionInvoiceListParams = PaginationQuery & {
+  search?: string;
+  vendorId?: string;
+  from?: string;
+  to?: string;
+};
+
+export type PayoutListParams = PaginationQuery & {
+  search?: string;
+  status?: string;
+  paymentMethod?: string;
+  vendorId?: string;
+  from?: string;
+  to?: string;
+};
+
 export const commissionsApi = {
   list: async (
-    params: PaginationQuery = {},
+    params: CommissionListParams = {},
   ): Promise<PaginatedList<CommissionLedgerEntry>> => {
     const res = await apiClient.getWithResponse<CommissionLedgerEntry[]>(
       withQuery(API.commissions.list, params),
@@ -35,7 +59,7 @@ export const commissionsApi = {
       API.commissions.vendor(vendorId),
     ),
   listInvoices: async (
-    params: PaginationQuery = {},
+    params: CommissionInvoiceListParams = {},
   ): Promise<PaginatedList<CommissionInvoiceEntry>> => {
     const res = await apiClient.getWithResponse<CommissionInvoiceEntry[]>(
       withQuery(API.commissions.invoices, params),
@@ -51,7 +75,7 @@ export const commissionsApi = {
 
 export const payoutsApi = {
   list: async (
-    params: PaginationQuery = {},
+    params: PayoutListParams = {},
   ): Promise<PaginatedList<PayoutEntry>> => {
     const res = await apiClient.getWithResponse<PayoutEntry[]>(
       withQuery(API.payouts.list, params),

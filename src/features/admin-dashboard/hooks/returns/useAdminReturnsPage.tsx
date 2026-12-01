@@ -15,10 +15,26 @@ export type AdminReturnsPageModel = AdminListPageModel & {
   filters: AdminReturnsFiltersProps;
 };
 
+type ReturnFilterKey =
+  "search" | "status" | "type" | "reasonCode" | "createdFrom" | "createdTo";
+
+const RETURN_FILTER_KEYS: ReturnFilterKey[] = [
+  "search",
+  "status",
+  "type",
+  "reasonCode",
+  "createdFrom",
+  "createdTo",
+];
+
 export function useAdminReturnsPage(): AdminReturnsPageModel {
-  const urlFilters = useUrlFilterParams<"search" | "status">({ search: ["q"] });
+  const urlFilters = useUrlFilterParams<ReturnFilterKey>({ search: ["q"] });
   const search = urlFilters.get("search");
   const status = urlFilters.get("status");
+  const type = urlFilters.get("type");
+  const reasonCode = urlFilters.get("reasonCode");
+  const createdFrom = urlFilters.get("createdFrom");
+  const createdTo = urlFilters.get("createdTo");
   const debouncedSearch = useDebouncedValue(search.trim(), 350);
 
   const load = useCallback(
@@ -27,13 +43,17 @@ export function useAdminReturnsPage(): AdminReturnsPageModel {
         page,
         limit,
         status: status || undefined,
+        type: type || undefined,
+        reasonCode: reasonCode || undefined,
+        createdFrom: createdFrom || undefined,
+        createdTo: createdTo || undefined,
         search: debouncedSearch || undefined,
       }),
-    [debouncedSearch, status],
+    [debouncedSearch, status, type, reasonCode, createdFrom, createdTo],
   );
 
   const onClear = useCallback(() => {
-    urlFilters.clearAll(["search", "status"]);
+    urlFilters.clearAll(RETURN_FILTER_KEYS);
   }, [urlFilters]);
 
   const actions = useCallback(
@@ -75,8 +95,16 @@ export function useAdminReturnsPage(): AdminReturnsPageModel {
     filters: {
       search,
       status,
+      type,
+      reasonCode,
+      createdFrom,
+      createdTo,
       onSearchChange: urlFilters.set("search"),
       onStatusChange: urlFilters.set("status"),
+      onTypeChange: urlFilters.set("type"),
+      onReasonCodeChange: urlFilters.set("reasonCode"),
+      onCreatedFromChange: urlFilters.set("createdFrom"),
+      onCreatedToChange: urlFilters.set("createdTo"),
       onClear,
     },
   };

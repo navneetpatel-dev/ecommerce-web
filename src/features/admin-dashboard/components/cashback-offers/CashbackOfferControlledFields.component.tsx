@@ -2,12 +2,10 @@
 
 import {
   Controller,
-  useController,
   useWatch,
   type ControllerRenderProps,
   type UseFormReturn,
 } from "react-hook-form";
-import { DateTimePicker } from "@/shared/components/DateTimePicker";
 import { CheckboxField } from "@/shared/components/forms/CheckboxField.component";
 import {
   NumberInput,
@@ -17,14 +15,11 @@ import { Switch } from "@/shared/components/ui/switch";
 import { LABELS } from "@/shared/constants/labels";
 import { cn } from "@/shared/utils/dom/cn";
 import { adminCashbackOffersStyles as styles } from "../../styles/cashback-offers/adminCashbackOffers.styles";
-import { parseValue } from "@/shared/utils/date-time-picker/utils";
-import { istStartOfDay } from "@/shared/utils/formatting/istDate";
 import { CashbackCategoryMultiSelect } from "./CashbackCategoryMultiSelect.component";
 import type { CashbackOfferFormValues } from "../../schemas/cashback-offers/cashbackOfferForm.schema";
 
 type Form = UseFormReturn<CashbackOfferFormValues>;
 type NumberName = "percent" | "maxCashback" | "minOrderValue";
-type DateName = "startsAt" | "endsAt";
 
 interface OfferNumberProps extends Omit<
   NumberInputProps,
@@ -68,49 +63,7 @@ function BoundNumber({
   );
 }
 
-export function OfferDateTimePicker({
-  form,
-  name,
-  id,
-  error,
-}: {
-  form: Form;
-  name: DateName;
-  id: string;
-  error?: boolean;
-}) {
-  const { field } = useController({ name, control: form.control });
-  const startsAt = useWatch({
-    control: form.control,
-    name: "startsAt",
-    disabled: name === "startsAt",
-  });
-  const start = parseValue(startsAt);
-  const min =
-    name === "startsAt"
-      ? istStartOfDay().toISOString()
-      : start
-        ? new Date(start.getTime() + 1).toISOString()
-        : undefined;
-
-  const handleChange = (iso: string) => {
-    field.onChange(iso);
-    field.onBlur();
-    if (name === "startsAt" && form.getValues("endsAt")) {
-      void form.trigger("endsAt");
-    }
-  };
-  return (
-    <DateTimePicker
-      id={id}
-      mode="datetime"
-      min={min}
-      value={field.value || undefined}
-      onChange={handleChange}
-      error={error}
-    />
-  );
-}
+export { OfferDateTimePicker } from "./OfferDateTimePicker.component";
 
 export function OfferCategoriesField({
   form,

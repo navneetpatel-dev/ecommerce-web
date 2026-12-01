@@ -79,7 +79,17 @@ export const adminApi = {
   },
 
   vendors: async (
-    params: PaginationQuery & { search?: string; status?: string } = {},
+    params: PaginationQuery & {
+      search?: string;
+      status?: string;
+      entityType?: string;
+      kycVerified?: string;
+      codEnabled?: string;
+      payoutFrequency?: string;
+      state?: string;
+      createdFrom?: string;
+      createdTo?: string;
+    } = {},
   ): Promise<PaginatedList<VendorInfo>> => {
     const res = await apiClient.getWithResponse<VendorInfo[]>(
       API.vendors.list(buildSearchParams({ ...params }).toString()),
@@ -101,12 +111,14 @@ export const adminApi = {
     }),
   unsuspendVendor: (id: string) => apiClient.patch(API.vendors.unsuspend(id)),
   deleteVendor: (id: string) => apiClient.delete(API.vendors.delete(id)),
-  createVendor: (payload: AdminCreateVendorPayload) =>
+  createVendor: (payload: AdminCreateVendorPayload, operationKey?: string) =>
     apiClient.post<{
       vendor: VendorDetail;
       requiredDocumentTypes: string[];
       nameMismatchWarning: boolean;
-    }>(API.vendors.create, payload),
+    }>(API.vendors.create, payload, {
+      headers: operationKey ? { "Idempotency-Key": operationKey } : {},
+    }),
 
   pendingProducts: async (
     params: PaginationQuery & {

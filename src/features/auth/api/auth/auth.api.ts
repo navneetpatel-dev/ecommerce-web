@@ -32,7 +32,8 @@ export const authApi = {
     apiClient.post<AuthResponse>(API.auth.verifyOtp, { email, code }),
   register: (input: RegisterInput) =>
     apiClient.post<RegisterResponse>(API.auth.register, input),
-  me: () => apiClient.get<CurrentUser>(API.auth.me),
+  me: (signal?: AbortSignal) =>
+    apiClient.get<CurrentUser>(API.auth.me, { signal }),
   refresh: () => apiClient.post<{ accessToken: string }>(API.auth.refresh),
   logout: () => apiClient.post<{ message: string }>(API.auth.logout),
   forgotPassword: (email: string) =>
@@ -54,7 +55,11 @@ export const authApi = {
       { email },
     ),
   changePassword: (input: ChangePasswordInput) =>
-    apiClient.post<{ message: string }>(API.auth.changePassword, input),
+    apiClient.post<{
+      message: string;
+      session?: AuthResponse | null;
+      signInRequired?: boolean;
+    }>(API.auth.changePassword, input),
   /** Signed-in devices, this one first, a page at a time (B-44). */
   listSessions: async (page = 1): Promise<PaginatedList<AuthSession>> =>
     unwrapPaginatedList(

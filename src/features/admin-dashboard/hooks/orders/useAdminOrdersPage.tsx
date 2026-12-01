@@ -1,12 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import { useUrlQueryState } from "@/shared/hooks/navigation/useUrlQueryState.hook";
+import { useCallback } from "react";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { LABELS } from "@/shared/constants/labels";
 import { ordersApi } from "@/features/orders";
-import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
+import { useAdminOrderFilters } from "./useAdminOrderFilters.hook";
 import type { AdminDataRow } from "../shared/useAdminDataList.hook";
 import type { AdminListPageModel } from "../../types/shared/adminListPage.types";
 import type { AdminOrdersFiltersProps } from "../../components/orders/AdminOrdersFilters.component";
@@ -24,56 +22,67 @@ interface UseAdminOrdersPageProps {
 export function useAdminOrdersPage(
   props: UseAdminOrdersPageProps = {},
 ): AdminOrdersPageModel {
-  const searchParams = useSearchParams();
-  const { update } = useUrlQueryState();
-
-  const urlSearch = searchParams.get("search") ?? "";
-  const urlStatus = searchParams.get("status") ?? "";
-
-  const { initialSearch = urlSearch, initialStatus = urlStatus } = props;
-  const [search, setSearch] = useState(initialSearch);
-  const [status, setStatus] = useState(initialStatus);
-  const debouncedSearch = useDebouncedValue(search.trim(), 350);
-  // Sync from URL changes (e.g. browser back/forward)
-  useEffect(() => {
-    const nextSearch = searchParams.get("search") ?? "";
-    const nextStatus = searchParams.get("status") ?? "";
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSearch((prev) =>
-      prev.trim() !== nextSearch.trim() ? nextSearch : prev,
-    );
-    setStatus((prev) => (prev !== nextStatus ? nextStatus : prev));
-  }, [searchParams]);
-
-  // Sync to URL only when active filters actually differ from URL parameters
-  useEffect(() => {
-    const currentSearch = (searchParams.get("search") ?? "").trim();
-    const currentStatus = (searchParams.get("status") ?? "").trim();
-    const targetSearch = debouncedSearch.trim();
-    const targetStatus = status.trim();
-
-    if (currentSearch !== targetSearch || currentStatus !== targetStatus) {
-      update({
-        search: targetSearch || undefined,
-        status: targetStatus || undefined,
-      });
-    }
-  }, [debouncedSearch, status, searchParams, update]);
+  const {
+    search,
+    status,
+    paymentStatus,
+    paymentMethod,
+    createdFrom,
+    createdTo,
+    debouncedSearch,
+    setSearch,
+    setStatus,
+    setPaymentStatus,
+    setPaymentMethod,
+    setCreatedFrom,
+    setCreatedTo,
+    update,
+  } = useAdminOrderFilters(props);
 
   const load = useCallback(
     ({ page, limit }: { page: number; limit: number }) =>
       ordersApi.myOrders(page, limit, undefined, {
         status: status || undefined,
+        paymentStatus: paymentStatus || undefined,
+        paymentMethod: paymentMethod || undefined,
+        createdFrom: createdFrom || undefined,
+        createdTo: createdTo || undefined,
         search: debouncedSearch || undefined,
       }),
-    [debouncedSearch, status],
+    [
+      debouncedSearch,
+      status,
+      paymentStatus,
+      paymentMethod,
+      createdFrom,
+      createdTo,
+    ],
   );
 
   const onClear = useCallback(() => {
     setSearch("");
     setStatus("");
-    update({ search: undefined, status: undefined });
-  }, [update]);
+    setPaymentStatus("");
+    setPaymentMethod("");
+    setCreatedFrom("");
+    setCreatedTo("");
+    update({
+      search: undefined,
+      status: undefined,
+      paymentStatus: undefined,
+      paymentMethod: undefined,
+      createdFrom: undefined,
+      createdTo: undefined,
+    });
+  }, [
+    update,
+    setSearch,
+    setStatus,
+    setPaymentStatus,
+    setPaymentMethod,
+    setCreatedFrom,
+    setCreatedTo,
+  ]);
 
   const fetchDetail = useCallback(
     async (row: AdminDataRow) =>
@@ -101,8 +110,16 @@ export function useAdminOrdersPage(
     filters: {
       search,
       status,
+      paymentStatus,
+      paymentMethod,
+      createdFrom,
+      createdTo,
       onSearchChange: setSearch,
       onStatusChange: setStatus,
+      onPaymentStatusChange: setPaymentStatus,
+      onPaymentMethodChange: setPaymentMethod,
+      onCreatedFromChange: setCreatedFrom,
+      onCreatedToChange: setCreatedTo,
       onClear,
     },
   };

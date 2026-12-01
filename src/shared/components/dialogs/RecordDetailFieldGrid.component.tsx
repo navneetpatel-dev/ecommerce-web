@@ -107,7 +107,7 @@ export function RecordDetailFieldGrid({
   fields,
   record,
   fieldLinks,
-  onNavigate,
+  onNavigate: _onNavigate,
 }: RecordDetailFieldGridProps) {
   if (fields.length === 0) return null;
 
@@ -151,9 +151,9 @@ export function RecordDetailFieldGrid({
                 {linkHref ? (
                   <Link
                     href={linkHref}
-                    onClick={onNavigate}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-mono text-brand hover:underline"
-                    title="View email template"
                   >
                     <span>{String(field.value)}</span>
                     <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />

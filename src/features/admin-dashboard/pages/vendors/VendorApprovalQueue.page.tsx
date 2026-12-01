@@ -3,7 +3,6 @@
 import { ClipboardCheck } from "lucide-react";
 import { EmptyState } from "@/shared/components/display/EmptyState.component";
 import { FormFieldFrame } from "@/shared/components/forms";
-import { SearchInput } from "@/shared/components/ui/SearchInput.component";
 import {
   Select,
   SelectContent,
@@ -11,13 +10,34 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/shared/components/ui/select";
-import { CollapsibleTableFilters } from "@/shared/components/filters";
+import {
+  ResponsiveFiltersPanel,
+  ResponsiveSearchBar,
+} from "@/shared/components/filters";
+import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import { useVendorApprovalQueue } from "../../hooks/vendors/useVendorApprovalQueue.hook";
 import { VendorApprovalTable } from "../../components/vendors/VendorApprovalTable.component";
 import { LABELS } from "@/shared/constants/labels";
+import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 
-export function VendorApprovalQueue() {
-  const queue = useVendorApprovalQueue();
+export interface VendorApprovalQueueProps {
+  queue?: ReturnType<typeof useVendorApprovalQueue>;
+  filters?: ReturnType<typeof useResponsiveTableFilters>;
+  hideSearchBar?: boolean;
+}
+
+export function VendorApprovalQueue({
+  queue: externalQueue,
+  filters: externalFilters,
+  hideSearchBar = false,
+}: VendorApprovalQueueProps = {}) {
+  const internalQueue = useVendorApprovalQueue();
+  const queue = externalQueue ?? internalQueue;
+  const internalFilters = useResponsiveTableFilters({
+    onSearchChange: queue.onSearchChange,
+    onClear: queue.onClear,
+  });
+  const filterState = externalFilters ?? internalFilters;
 
   if (
     !queue.isLoading &&
@@ -34,30 +54,36 @@ export function VendorApprovalQueue() {
     );
   }
 
-  const activeCount = [queue.search.trim(), queue.kycFilter].filter(
-    Boolean,
-  ).length;
+  const activeFilterCount = queue.kycFilter ? 1 : 0;
+
+  const handleKycChange = (value: string) => {
+    queue.onKycFilterChange(value === "__ALL__" ? "" : value);
+  };
 
   return (
-    <div className="space-y-4">
-      <CollapsibleTableFilters
-        activeCount={activeCount}
+    <div className={styles.pageStack}>
+      {!hideSearchBar ? (
+        <ResponsiveSearchBar
+          id="vendor-approval-filter-search"
+          value={queue.search}
+          placeholder="Search by vendor name, store, email..."
+          onChange={filterState.handleSearchInputChange}
+          onClear={filterState.handleSearchClear}
+          onOpenMobileFilters={filterState.handleOpenMobileSheet}
+          activeFilterCount={activeFilterCount}
+        />
+      ) : null}
+
+      <ResponsiveFiltersPanel
+        title="Filters"
+        activeFilterCount={activeFilterCount}
+        desktopOpen={filterState.desktopOpen}
+        mobileSheetOpen={filterState.mobileSheetOpen}
+        onToggleDesktop={filterState.handleToggleDesktop}
+        onCloseMobileSheet={filterState.handleCloseMobileSheet}
         onClear={queue.onClear}
       >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 items-end">
-          <FormFieldFrame
-            label={LABELS.search}
-            htmlFor="vendor-approval-filter-search"
-          >
-            <SearchInput
-              id="vendor-approval-filter-search"
-              value={queue.search}
-              onChange={(e) => queue.onSearchChange(e.target.value)}
-              onClear={() => queue.onSearchChange("")}
-              placeholder="Search by vendor name, store, email..."
-            />
-          </FormFieldFrame>
-
+        <div className={styles.filterGridTwo}>
           <FormFieldFrame
             label={LABELS.status}
             htmlFor="vendor-approval-filter-status"
@@ -65,7 +91,7 @@ export function VendorApprovalQueue() {
             <Select disabled value="PENDING">
               <SelectTrigger
                 id="vendor-approval-filter-status"
-                className="cursor-not-allowed opacity-80"
+                className={styles.filterSelectDisabled}
               >
                 <SelectValue>Pending</SelectValue>
               </SelectTrigger>
@@ -81,11 +107,12 @@ export function VendorApprovalQueue() {
           >
             <Select
               value={queue.kycFilter || "__ALL__"}
-              onValueChange={(v) =>
-                queue.onKycFilterChange(v === "__ALL__" ? "" : v)
-              }
+              onValueChange={handleKycChange}
             >
-              <SelectTrigger id="vendor-approval-filter-kyc">
+              <SelectTrigger
+                id="vendor-approval-filter-kyc"
+                className={styles.filterSelectTrigger}
+              >
                 <SelectValue placeholder="All KYC Statuses" />
               </SelectTrigger>
               <SelectContent>
@@ -96,7 +123,7 @@ export function VendorApprovalQueue() {
             </Select>
           </FormFieldFrame>
         </div>
-      </CollapsibleTableFilters>
+      </ResponsiveFiltersPanel>
 
       <VendorApprovalTable
         vendors={queue.vendors}

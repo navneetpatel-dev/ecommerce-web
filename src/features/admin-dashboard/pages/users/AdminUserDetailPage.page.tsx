@@ -1,4 +1,6 @@
 "use client";
+import { creationOnboardingStatus } from "../../utils/creationOnboardingStatus";
+import { creationDeliveryStatus } from "../../utils/creationDeliveryStatus";
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -101,27 +103,15 @@ function AdminUserDetailContent() {
     ? `${user.createdByUser.name} (${user.createdByUser.email})`
     : "Self-registered";
 
-  const verificationDisplay = !user.hasPassword
-    ? user.inviteRevokedAt
-      ? "Pending password setup (invite revoked)"
-      : "Pending password setup"
-    : user.emailVerified
-      ? user.mustChangePassword
-        ? "Email verified (must change password)"
-        : "Email verified"
-      : "Email not verified";
+  const {
+    description: verificationDisplay,
+    canResend: canResendInvite,
+    canRevoke: canRevokeInvite,
+  } = creationOnboardingStatus(user);
 
   const lastInviteDisplay = user.lastInvite
-    ? `${user.lastInvite.status} (${formatOrderDate(user.lastInvite.sentAt ?? user.lastInvite.createdAt)})`
+    ? `${creationDeliveryStatus(user.lastInvite)} (${formatOrderDate(user.lastInvite.sentAt ?? user.lastInvite.createdAt)})`
     : "—";
-
-  const canResendInvite =
-    user.status !== "BLOCKED" &&
-    (user.hasPassword === false || !user.emailVerified);
-  const canRevokeInvite =
-    user.status !== "BLOCKED" &&
-    user.hasPassword === false &&
-    !user.inviteRevokedAt;
 
   return (
     <div className={adminUserDetailStyles.pageRoot}>

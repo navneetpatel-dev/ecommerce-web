@@ -49,13 +49,14 @@ export const bottomSheetViewStyles = {
   hideXl: "xl:hidden",
   backdrop: OVERLAY_BACKDROP,
   sheet:
-    "absolute bottom-0 left-[env(safe-area-inset-left,0px)] right-[env(safe-area-inset-right,0px)] flex max-h-[85dvh] flex-col rounded-t-lg bg-surface shadow-elevation-4 animate-slide-in-bottom max-md:landscape:max-h-[90dvh] md:max-h-[60dvh]",
+    "absolute bottom-0 left-[env(safe-area-inset-left,0px)] right-[env(safe-area-inset-right,0px)] flex max-h-[85dvh] flex-col rounded-t-2xl border-t border-line bg-surface shadow-elevation-4 max-md:landscape:max-h-[90dvh] md:max-h-[65dvh]",
   handleWrap: "flex items-center justify-center pt-3 pb-1",
   handle: "h-1 w-10 rounded-full bg-line",
   header: "flex items-center justify-between border-b border-line px-4 py-3",
   title: "text-[1.125rem] font-semibold text-ink",
   closeButton: "ml-auto",
   content: "flex-1 overflow-y-auto px-4 py-4",
+  footer: "flex items-center gap-2 border-t border-line bg-paper/60 px-4 py-3",
 } as const;
 
 export const recordDetailDialogStyles = {

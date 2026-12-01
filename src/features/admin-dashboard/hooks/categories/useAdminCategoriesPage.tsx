@@ -11,12 +11,30 @@ import type { Category } from "@/shared/api/types";
 import { useCategoryCreateDialog } from "./useCategoryCreateDialog.hook";
 import { useCategoryRowActions } from "./useCategoryRowActions";
 
+type CategoryFilterKey =
+  "search" | "status" | "level" | "codEnabled" | "hasProducts" | "gstSource";
+
+const CATEGORY_FILTER_KEYS: CategoryFilterKey[] = [
+  "status",
+  "level",
+  "codEnabled",
+  "hasProducts",
+  "gstSource",
+];
+
 export function useAdminCategoriesPage() {
-  const urlFilters = useUrlFilterParams<"search" | "status">({ search: ["q"] });
+  const urlFilters = useUrlFilterParams<CategoryFilterKey>({
+    search: ["q"],
+  });
   const search = urlFilters.get("search");
   const status = urlFilters.get("status");
+  const level = urlFilters.get("level");
+  const codEnabled = urlFilters.get("codEnabled");
+  const hasProducts = urlFilters.get("hasProducts");
+  const gstSource = urlFilters.get("gstSource");
   const debouncedSearch = useDebouncedValue(search.trim(), 350);
   const [listVersion, setListVersion] = useState(0);
+
   const load = useCallback(
     async ({ page, limit }: { page: number; limit: number }) => {
       void listVersion;
@@ -25,9 +43,21 @@ export function useAdminCategoriesPage() {
         limit,
         search: debouncedSearch || undefined,
         status: status || undefined,
+        level: level || undefined,
+        codEnabled: codEnabled || undefined,
+        hasProducts: hasProducts || undefined,
+        gstSource: gstSource || undefined,
       });
     },
-    [listVersion, debouncedSearch, status],
+    [
+      listVersion,
+      debouncedSearch,
+      status,
+      level,
+      codEnabled,
+      hasProducts,
+      gstSource,
+    ],
   );
 
   const list = useAdminDataList(load);
@@ -58,9 +88,17 @@ export function useAdminCategoriesPage() {
     filters: {
       search,
       status,
+      level,
+      codEnabled,
+      hasProducts,
+      gstSource,
       onSearchChange: urlFilters.set("search"),
       onStatusChange: urlFilters.set("status"),
-      onClear: () => urlFilters.clearAll(["search", "status"]),
+      onLevelChange: urlFilters.set("level"),
+      onCodEnabledChange: urlFilters.set("codEnabled"),
+      onHasProductsChange: urlFilters.set("hasProducts"),
+      onGstSourceChange: urlFilters.set("gstSource"),
+      onClear: () => urlFilters.clearAll(CATEGORY_FILTER_KEYS),
     },
   };
 }

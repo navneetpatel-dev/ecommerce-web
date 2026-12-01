@@ -105,7 +105,11 @@ export function VendorRegisterBasicsSection({
         <Textarea id="description" {...register("description")} />
       </FormFieldFrame>
 
-      <FormFieldFrame label={LABELS.gstNumberOptional} htmlFor="gstNumber">
+      <FormFieldFrame
+        label={LABELS.gstNumberOptional}
+        htmlFor="gstNumber"
+        error={errors.gstNumber?.message}
+      >
         <Input id="gstNumber" {...register("gstNumber")} />
       </FormFieldFrame>
     </FormSection>

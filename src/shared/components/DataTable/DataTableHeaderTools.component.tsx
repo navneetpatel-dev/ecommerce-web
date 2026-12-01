@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type {
   DataTableColumn,
   TableDensity,
+  TableExportAction,
 } from "../../types/data-table/types";
 import { ColumnVisibilityDropdown } from "./ColumnVisibilityDropdown.component";
 import { RowDensityToggle } from "./RowDensityToggle.component";
@@ -14,6 +15,7 @@ interface DataTableHeaderToolsProps<T> {
   enableDensityToggle: boolean;
   enableColumnVisibility: boolean;
   enableExport: boolean;
+  exportActions?: TableExportAction[];
   density: TableDensity;
   orderedColumns: DataTableColumn<T>[];
   visibleColumnIds: string[];
@@ -34,6 +36,7 @@ export function DataTableHeaderTools<T>({
   enableDensityToggle,
   enableColumnVisibility,
   enableExport,
+  exportActions,
   density,
   orderedColumns,
   visibleColumnIds,
@@ -68,6 +71,7 @@ export function DataTableHeaderTools<T>({
           rows={sortedRows}
           selectedIds={selectedIds}
           getRowId={getRowId}
+          exportActions={exportActions}
           filename={
             exportFilename ??
             (typeof title === "string"

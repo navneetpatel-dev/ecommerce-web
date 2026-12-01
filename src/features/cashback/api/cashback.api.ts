@@ -58,12 +58,21 @@ export type CashbackHistory = {
 
 export type PageParams = { page?: number; limit?: number };
 
+export type CashbackAdminListParams = PageParams & {
+  search?: string;
+  isActive?: string;
+  state?: string;
+  paymentMethod?: string;
+  startsFrom?: string;
+  endsTo?: string;
+};
+
 export const cashbackApi = {
   liveOffers: () => apiClient.get<CashbackOffer[]>(API.cashback.liveOffers),
   history: (params: PageParams) =>
     apiClient.get<CashbackHistory>(withQuery(API.cashback.history, params)),
   adminList: async (
-    params: PageParams,
+    params: CashbackAdminListParams,
   ): Promise<PaginatedList<CashbackOffer>> => {
     const res = await apiClient.getWithResponse<CashbackOffer[]>(
       withQuery(API.cashback.adminOffers, params),

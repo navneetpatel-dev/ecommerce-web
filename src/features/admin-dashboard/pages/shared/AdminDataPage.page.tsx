@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useCallback } from "react";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
 import type { PermissionKey } from "@/shared/constants/permissions/permissions";
+import type { TableExportAction } from "@/shared/types/data-table/types";
 import {
   useAdminDataList,
   type AdminDataRow,
@@ -27,6 +28,7 @@ interface AdminDataPageProps {
     string,
     (value: unknown, record: Record<string, unknown>) => string | null
   >;
+  exportActions?: TableExportAction[];
 }
 
 export function AdminDataPage({
@@ -41,6 +43,7 @@ export function AdminDataPage({
   onRowClick,
   fetchRowDetail,
   detailFieldLinks,
+  exportActions,
 }: AdminDataPageProps) {
   const stableLoad = useCallback<AdminListLoadFn>(
     (params) => load(params),
@@ -48,11 +51,14 @@ export function AdminDataPage({
   );
   const list = useAdminDataList(stableLoad);
   const displayTitle = hideTitle ? "" : title;
+  const derivedSlug = title.toLowerCase().replace(/\s+/g, "-");
 
   return (
     <RequirePermission permission={permission}>
       <AdminDataListView
         title={displayTitle}
+        tableId={derivedSlug ? `admin-${derivedSlug}` : undefined}
+        exportFilename={derivedSlug || undefined}
         titleLevel={titleLevel}
         rows={list.rows}
         loading={list.loading}
@@ -71,6 +77,7 @@ export function AdminDataPage({
         onRowClick={onRowClick}
         fetchRowDetail={fetchRowDetail}
         detailFieldLinks={detailFieldLinks}
+        exportActions={exportActions}
       />
     </RequirePermission>
   );

@@ -13,6 +13,8 @@ import {
   ADMIN_COMMISSION_INVOICE_COLUMN_KEYS,
   ADMIN_PAYOUT_COLUMN_KEYS,
 } from "../../constants/finance/adminFinanceColumns.constants";
+import type { AdminFinanceFiltersProps } from "../../components/finance/AdminFinanceFilters.component";
+import { useAdminFinanceFilters } from "./useAdminFinanceFilters.hook";
 import type { AdminDataRow } from "../shared/useAdminDataList.hook";
 import type { AdminListPageModel } from "../../types/shared/adminListPage.types";
 
@@ -20,26 +22,32 @@ export type AdminFinancePageModel = {
   commissions: AdminListPageModel;
   commissionInvoices: AdminListPageModel;
   payouts: AdminListPageModel;
+  commissionsFilters: AdminFinanceFiltersProps;
+  invoicesFilters: AdminFinanceFiltersProps;
+  payoutsFilters: AdminFinanceFiltersProps;
   payoutRevision: number;
   processPayouts: () => Promise<unknown>;
 };
 
 export function useAdminFinancePage(): AdminFinancePageModel {
   const [payoutRevision, setPayoutRevision] = useState(0);
+  const filters = useAdminFinanceFilters();
+  const { commissionsQuery, invoicesQuery, payoutsQuery } = filters;
+
   const loadCommissions = useCallback(
     ({ page, limit }: { page: number; limit: number }) =>
-      commissionsApi.list({ page, limit }),
-    [],
+      commissionsApi.list({ page, limit, ...commissionsQuery }),
+    [commissionsQuery],
   );
   const loadCommissionInvoices = useCallback(
     ({ page, limit }: { page: number; limit: number }) =>
-      commissionsApi.listInvoices({ page, limit }),
-    [],
+      commissionsApi.listInvoices({ page, limit, ...invoicesQuery }),
+    [invoicesQuery],
   );
   const loadPayouts = useCallback(
     ({ page, limit }: { page: number; limit: number }) =>
-      payoutsApi.list({ page, limit }),
-    [],
+      payoutsApi.list({ page, limit, ...payoutsQuery }),
+    [payoutsQuery],
   );
 
   const payoutActions = useCallback(
@@ -125,6 +133,9 @@ export function useAdminFinancePage(): AdminFinancePageModel {
       actions: payoutActions,
       columnKeys: [...ADMIN_PAYOUT_COLUMN_KEYS],
     },
+    commissionsFilters: filters.commissionsFilters,
+    invoicesFilters: filters.invoicesFilters,
+    payoutsFilters: filters.payoutsFilters,
     payoutRevision,
     processPayouts,
   };

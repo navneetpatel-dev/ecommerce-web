@@ -17,7 +17,17 @@ export function useAdminCouponsPage() {
   const [page, setPage] = useState(1);
   const resetPage = () => setPage(1);
   const listFilters = useAdminCouponFilters(resetPage);
-  const { search, status, type, vendorId } = listFilters.values;
+  const {
+    search,
+    status,
+    type,
+    vendorId,
+    discountBearer,
+    stackable,
+    showInOffers,
+    startFrom,
+    endTo,
+  } = listFilters.values;
   const { debouncedSearch } = listFilters;
 
   const [tab, setTab] = useUrlTabState(COUPON_TABS, "platform");
@@ -31,12 +41,29 @@ export function useAdminCouponsPage() {
       search: debouncedSearch || undefined,
       status: status || undefined,
       type: type || undefined,
+      discountBearer: discountBearer || undefined,
+      stackable: stackable || undefined,
+      showInOffers: showInOffers || undefined,
+      startFrom: startFrom || undefined,
+      endTo: endTo || undefined,
       vendorId: vendorScoped && vendorId ? vendorId : undefined,
       batchId: batchFilter?.id,
       // Bulk codes would bury everything else: shown only for a chosen batch.
       excludeBatches: !batchFilter && !vendorScoped,
     }),
-    [debouncedSearch, status, type, vendorScoped, vendorId, batchFilter],
+    [
+      debouncedSearch,
+      status,
+      type,
+      discountBearer,
+      stackable,
+      showInOffers,
+      startFrom,
+      endTo,
+      vendorScoped,
+      vendorId,
+      batchFilter,
+    ],
   );
 
   const { data, isLoading } = useAdminCoupons(
@@ -93,10 +120,20 @@ export function useAdminCouponsPage() {
       status,
       type,
       vendorId,
+      discountBearer,
+      stackable,
+      showInOffers,
+      startFrom,
+      endTo,
       onSearchChange: listFilters.onSearchChange,
       onStatusChange: listFilters.onStatusChange,
       onTypeChange: listFilters.onTypeChange,
       onVendorChange: vendorScoped ? listFilters.onVendorChange : undefined,
+      onDiscountBearerChange: listFilters.onDiscountBearerChange,
+      onStackableChange: listFilters.onStackableChange,
+      onShowInOffersChange: listFilters.onShowInOffersChange,
+      onStartFromChange: listFilters.onStartFromChange,
+      onEndToChange: listFilters.onEndToChange,
       onClear: listFilters.onClear,
     },
     open,

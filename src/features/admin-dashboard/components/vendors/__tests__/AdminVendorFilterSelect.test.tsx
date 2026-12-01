@@ -81,7 +81,7 @@ describe("AdminVendorFilterSelect, as the user sees it", () => {
   it("lists vendors, with details, for the Super Admin", async () => {
     signIn("SUPER_ADMIN", []);
     renderSelect();
-    await userEvent.click(screen.getByRole("button", { name: /All Vendors/ }));
+    await userEvent.click(screen.getByLabelText("Vendor"));
     expect(await screen.findByText("Acme Traders")).toBeVisible();
     expect(adminVendors).toHaveBeenCalled();
     expect(directory).not.toHaveBeenCalled();

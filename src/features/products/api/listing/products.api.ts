@@ -82,6 +82,7 @@ export const productsApi = {
     ),
   /** Vendor/admin: one page of the category picker (the tree, or a search), or one category by id. */
   categoryPicker: async (params: {
+    parentId?: string;
     page: number;
     limit: number;
     search?: string;

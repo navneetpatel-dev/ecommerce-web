@@ -9,6 +9,8 @@ interface CheckboxFieldProps {
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
   label: ReactNode;
+  /** Concise accessible name for labels containing rich category/media content. */
+  ariaLabel?: string;
   disabled?: boolean;
   className?: string;
   labelClassName?: string;
@@ -20,6 +22,7 @@ export function CheckboxField({
   checked,
   onCheckedChange,
   label,
+  ariaLabel,
   disabled,
   className,
   labelClassName,
@@ -40,6 +43,7 @@ export function CheckboxField({
     >
       <Checkbox
         id={id}
+        aria-label={ariaLabel}
         aria-invalid={fieldControl?.invalid ? true : undefined}
         aria-describedby={fieldControl?.describedById}
         checked={checked}

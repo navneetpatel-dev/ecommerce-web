@@ -2,7 +2,6 @@
 
 import { AdminDataPage } from "../shared/AdminDataPage.page";
 import { FormFieldFrame } from "@/shared/components/forms";
-import { Input } from "@/shared/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -10,37 +9,56 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/shared/components/ui/select";
-import { CollapsibleTableFilters } from "@/shared/components/filters";
-import { LABELS } from "@/shared/constants/labels";
+import {
+  ResponsiveFiltersPanel,
+  ResponsiveSearchBar,
+} from "@/shared/components/filters";
+import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import { useAdminReviewsPage } from "../../hooks/reviews/useAdminReviewsPage";
-import { adminPagesStyles } from "../shared/adminPages.styles";
+import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 
 const ALL = "__ALL__";
 
 export function AdminReviewsPage() {
   const page = useAdminReviewsPage();
-  const activeCount = [
-    page.filters.search.trim(),
+  const responsive = useResponsiveTableFilters({
+    onSearchChange: page.filters.onSearchChange,
+    onClear: page.filters.onClear,
+  });
+
+  const activeFilterCount = [
     page.filters.rating,
     page.filters.submission,
   ].filter(Boolean).length;
 
   return (
-    <div className={adminPagesStyles.stack5}>
-      <CollapsibleTableFilters
-        activeCount={activeCount}
-        onClear={page.filters.onClear}
-      >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 items-end">
-          <FormFieldFrame label={LABELS.search} htmlFor="reviews-filter-search">
-            <Input
-              id="reviews-filter-search"
-              value={page.filters.search}
-              onChange={(e) => page.filters.onSearchChange(e.target.value)}
-              placeholder="Search by product, customer, or content..."
-            />
-          </FormFieldFrame>
+    <div className={styles.pageStack}>
+      <header className={styles.headerRow}>
+        <h1 className={styles.title}>{page.title}</h1>
+      </header>
 
+      <ResponsiveFiltersPanel
+        title="Filters"
+        activeFilterCount={activeFilterCount}
+        desktopOpen={responsive.desktopOpen}
+        mobileSheetOpen={responsive.mobileSheetOpen}
+        onToggleDesktop={responsive.handleToggleDesktop}
+        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onClear={page.filters.onClear}
+        searchBar={
+          <ResponsiveSearchBar
+            id="reviews-filter-search"
+            value={page.filters.search}
+            placeholder="Search by product, customer, or content..."
+            onChange={responsive.handleSearchInputChange}
+            onClear={responsive.handleSearchClear}
+            onOpenMobileFilters={responsive.handleOpenMobileSheet}
+            activeFilterCount={activeFilterCount}
+            showShortcutHint
+          />
+        }
+      >
+        <div className={styles.filterGridTwo}>
           <FormFieldFrame label="Rating" htmlFor="reviews-filter-rating">
             <Select
               value={page.filters.rating || ALL}
@@ -48,7 +66,10 @@ export function AdminReviewsPage() {
                 page.filters.onRatingChange(v === ALL ? "" : v)
               }
             >
-              <SelectTrigger id="reviews-filter-rating">
+              <SelectTrigger
+                id="reviews-filter-rating"
+                className={styles.filterSelectTrigger}
+              >
                 <SelectValue placeholder="All Ratings" />
               </SelectTrigger>
               <SelectContent>
@@ -72,7 +93,10 @@ export function AdminReviewsPage() {
                 page.filters.onSubmissionChange(v === ALL ? "" : v)
               }
             >
-              <SelectTrigger id="reviews-filter-submission">
+              <SelectTrigger
+                id="reviews-filter-submission"
+                className={styles.filterSelectTrigger}
+              >
                 <SelectValue placeholder="All Submissions" />
               </SelectTrigger>
               <SelectContent>
@@ -84,7 +108,7 @@ export function AdminReviewsPage() {
             </Select>
           </FormFieldFrame>
         </div>
-      </CollapsibleTableFilters>
+      </ResponsiveFiltersPanel>
 
       <AdminDataPage
         title={page.title}
@@ -93,6 +117,7 @@ export function AdminReviewsPage() {
         actions={page.actions}
         fetchRowDetail={page.fetchDetail}
         columnKeys={page.columnKeys}
+        hideTitle
       />
     </div>
   );

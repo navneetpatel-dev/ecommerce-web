@@ -10,22 +10,18 @@ import {
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { NumberInput } from "@/shared/components/forms/NumberInput.component";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/select";
 import { LABELS } from "@/shared/constants/labels";
 import {
   UPLOAD_ENTITY,
   UPLOAD_PURPOSE,
 } from "@/shared/constants/uploads/uploads";
 import {
-  PROMO_BANNER_STATUS_VALUES,
+  PROMO_BANNER_LINK_TYPE,
+  type PromoBannerLinkType,
   type PromoBannerStatus,
 } from "@/shared/constants/statuses";
+import { PromoBannerSelectFields } from "./PromoBannerSelectFields.component";
+import { PromoBannerTargetField } from "./PromoBannerTargetField.component";
 import { promoBannerSectionStyles } from "./adminPromoBanners.styles";
 
 interface PromoBannerEditFormProps {
@@ -34,6 +30,12 @@ interface PromoBannerEditFormProps {
   onEditTitleChange: (value: string) => void;
   editImageUrl: string | null;
   onEditImageUploaded: (url: string | null) => void;
+  editLinkType?: PromoBannerLinkType;
+  onEditLinkTypeChange?: (value: PromoBannerLinkType) => void;
+  editLinkUrl?: string;
+  onEditLinkUrlChange?: (value: string) => void;
+  editLinkTargetId?: string;
+  onEditLinkTargetIdChange?: (value: string) => void;
   editStatus: PromoBannerStatus;
   onEditStatusChange: (value: PromoBannerStatus) => void;
   editPriority: string;
@@ -49,6 +51,12 @@ export function PromoBannerEditForm({
   onEditTitleChange,
   editImageUrl,
   onEditImageUploaded,
+  editLinkType = PROMO_BANNER_LINK_TYPE.URL,
+  onEditLinkTypeChange,
+  editLinkUrl = "",
+  onEditLinkUrlChange,
+  editLinkTargetId = "",
+  onEditLinkTargetIdChange,
   editStatus,
   onEditStatusChange,
   editPriority,
@@ -59,8 +67,6 @@ export function PromoBannerEditForm({
 }: PromoBannerEditFormProps) {
   const handleTitleChange = (event: ChangeEvent<HTMLInputElement>) =>
     onEditTitleChange(event.target.value);
-  const handleStatusChange = (value: string) =>
-    onEditStatusChange(value as PromoBannerStatus);
   const handlePriorityChange = (value: number | undefined) =>
     onEditPriorityChange(value == null ? "" : String(value));
 
@@ -91,20 +97,28 @@ export function PromoBannerEditForm({
           label={LABELS.replaceImage}
         />
       </FormFieldFrame>
-      <FormFieldFrame label={LABELS.promoBannerStatus}>
-        <Select value={editStatus} onValueChange={handleStatusChange}>
-          <SelectTrigger>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {PROMO_BANNER_STATUS_VALUES.map((value) => (
-              <SelectItem key={value} value={value}>
-                {value}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </FormFieldFrame>
+      {onEditLinkTypeChange &&
+      onEditLinkTargetIdChange &&
+      onEditLinkUrlChange ? (
+        <>
+          <div className={promoBannerSectionStyles.colSpan2}>
+            <PromoBannerSelectFields
+              linkType={editLinkType}
+              status={editStatus}
+              onLinkTypeChange={onEditLinkTypeChange}
+              onLinkTargetIdChange={onEditLinkTargetIdChange}
+              onStatusChange={onEditStatusChange}
+            />
+          </div>
+          <PromoBannerTargetField
+            linkType={editLinkType}
+            linkUrl={editLinkUrl}
+            onLinkUrlChange={onEditLinkUrlChange}
+            linkTargetId={editLinkTargetId}
+            onLinkTargetIdChange={onEditLinkTargetIdChange}
+          />
+        </>
+      ) : null}
       <FormFieldFrame label={LABELS.promoBannerPriority}>
         <NumberInput
           value={editPriority === "" ? undefined : Number(editPriority)}

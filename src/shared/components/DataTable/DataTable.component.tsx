@@ -53,6 +53,7 @@ export function DataTable<T>({
   onSelectionChange,
   bulkActions,
   enableExport = false,
+  exportActions,
   exportFilename,
   stickyHeader = true,
   enableKeyboardNavigation = true,
@@ -120,6 +121,7 @@ export function DataTable<T>({
       sortedRows={sortedRows}
       selectedIds={selectedIds}
       getRowId={getRowId}
+      exportActions={exportActions}
       exportFilename={exportFilename}
       title={title}
     />

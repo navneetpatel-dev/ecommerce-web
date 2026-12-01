@@ -51,8 +51,8 @@ export function useResendUserInvite(id: string) {
     onSuccess: (res) => {
       notifySuccess(
         res.kind === "SETUP"
-          ? "Setup password link sent to user"
-          : "Verification email sent to user",
+          ? "Setup email scheduled for user"
+          : "Verification email scheduled for user",
       );
       void qc.invalidateQueries({ queryKey: adminUserKeys.detail(id) });
     },

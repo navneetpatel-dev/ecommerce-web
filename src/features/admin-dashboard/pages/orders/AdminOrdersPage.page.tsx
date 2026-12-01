@@ -5,9 +5,9 @@ import { AdminDataPage } from "../shared/AdminDataPage.page";
 import { AdminOrdersFilters } from "../../components/orders/AdminOrdersFilters.component";
 import { AdminOrderDetailDrawer } from "../../components/orders/AdminOrderDetailDrawer.component";
 import { useAdminOrdersPage } from "../../hooks/orders/useAdminOrdersPage";
-import { adminPagesStyles } from "../shared/adminPages.styles";
 import type { AdminDataRow } from "../../hooks/shared/useAdminDataList.hook";
 import type { Order } from "@/shared/api/types";
+import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 
 export function AdminOrdersPage() {
   const page = useAdminOrdersPage();
@@ -22,7 +22,10 @@ export function AdminOrdersPage() {
   };
 
   return (
-    <div className={adminPagesStyles.stack6}>
+    <div className={styles.pageStack}>
+      <header className={styles.headerRow}>
+        <h1 className={styles.title}>{page.title}</h1>
+      </header>
       <AdminOrdersFilters {...page.filters} />
       <AdminDataPage
         title={page.title}
@@ -30,6 +33,7 @@ export function AdminOrdersPage() {
         load={page.load}
         actions={page.actions}
         columnKeys={page.columnKeys}
+        hideTitle
         onRowClick={handleRowClick}
         fetchRowDetail={page.fetchDetail}
       />

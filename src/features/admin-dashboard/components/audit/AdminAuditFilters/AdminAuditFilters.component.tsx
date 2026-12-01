@@ -1,6 +1,5 @@
 "use client";
 
-import { Input } from "@/shared/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -9,9 +8,10 @@ import {
 } from "@/shared/components/ui/select";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
-import { dateRangeToolbarStyles } from "@/shared/styles/forms/dateRangeToolbar.styles";
+import { ResponsiveFiltersPanel } from "@/shared/components/filters/ResponsiveFiltersPanel.component";
+import { ResponsiveSearchBar } from "@/shared/components/filters/ResponsiveSearchBar.component";
+import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import { auditFiltersLabels } from "@/shared/constants/labels/auditFilters";
-import { CollapsibleTableFilters } from "@/shared/components/filters";
 import {
   EntityTypeOptionsList,
   ALL_ENTITY_TYPES_VALUE,
@@ -44,23 +44,45 @@ export function AdminAuditFilters({
   onClear,
 }: AdminAuditFiltersProps) {
   const entitySelectValue = entityType || ALL_ENTITY_TYPES_VALUE;
-  const { handleEntityTypeChange, handleActorChange } =
-    useAdminAuditFiltersHandlers({ onEntityTypeChange, onActorChange });
+  const { handleEntityTypeChange } = useAdminAuditFiltersHandlers({
+    onEntityTypeChange,
+    onActorChange,
+  });
 
-  const activeCount =
+  const responsive = useResponsiveTableFilters({
+    onSearchChange: onActorChange,
+    onClear,
+  });
+
+  const activeFilterCount =
     (entityType && entityType !== ALL_ENTITY_TYPES_VALUE ? 1 : 0) +
-    (actor.trim() ? 1 : 0) +
     (from ? 1 : 0) +
     (to ? 1 : 0);
 
   return (
-    <CollapsibleTableFilters
+    <ResponsiveFiltersPanel
       title={auditFiltersLabels.auditFilters}
-      activeCount={activeCount}
+      activeFilterCount={activeFilterCount}
+      desktopOpen={responsive.desktopOpen}
+      mobileSheetOpen={responsive.mobileSheetOpen}
+      onToggleDesktop={responsive.handleToggleDesktop}
+      onCloseMobileSheet={responsive.handleCloseMobileSheet}
       onClear={onClear}
+      searchBar={
+        <ResponsiveSearchBar
+          id="audit-filter-actor"
+          value={actor}
+          onChange={responsive.handleSearchInputChange}
+          onClear={responsive.handleSearchClear}
+          placeholder={auditFiltersLabels.auditActorPlaceholder}
+          activeFilterCount={activeFilterCount}
+          onOpenMobileFilters={responsive.handleOpenMobileSheet}
+          showShortcutHint
+        />
+      }
     >
-      <div className="space-y-4">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 items-end">
+      <div className="flex flex-wrap items-end gap-3">
+        <div className="w-full sm:flex-1 sm:min-w-[12rem]">
           <FormFieldFrame
             label={auditFiltersLabels.auditEntityType}
             htmlFor="audit-filter-entity-type"
@@ -77,18 +99,6 @@ export function AdminAuditFilters({
               </SelectContent>
             </Select>
           </FormFieldFrame>
-
-          <FormFieldFrame
-            label={auditFiltersLabels.auditActor}
-            htmlFor="audit-filter-actor"
-          >
-            <Input
-              id="audit-filter-actor"
-              value={actor}
-              onChange={handleActorChange}
-              placeholder={auditFiltersLabels.auditActorPlaceholder}
-            />
-          </FormFieldFrame>
         </div>
 
         <DateRangeFields
@@ -98,9 +108,11 @@ export function AdminAuditFilters({
           onToChange={onToChange}
           fromId="audit-filter-from"
           toId="audit-filter-to"
-          className={dateRangeToolbarStyles.dateFields}
+          className="grid w-full grid-cols-2 gap-3 sm:flex sm:flex-[1.6] sm:min-w-[20rem] sm:flex-nowrap sm:items-end"
+          fromClassName="sm:flex-1"
+          toClassName="sm:flex-1"
         />
       </div>
-    </CollapsibleTableFilters>
+    </ResponsiveFiltersPanel>
   );
 }

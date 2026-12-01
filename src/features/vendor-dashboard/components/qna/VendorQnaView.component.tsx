@@ -5,7 +5,6 @@ import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
 import { LABELS } from "@/shared/constants/labels";
 import type { ProductQuestion } from "@/shared/api/types";
 import { FormFieldFrame } from "@/shared/components/forms";
-import { SearchInput } from "@/shared/components/ui/SearchInput.component";
 import {
   Select,
   SelectContent,
@@ -13,7 +12,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/shared/components/ui/select";
-import { CollapsibleTableFilters } from "@/shared/components/filters";
+import {
+  ResponsiveFiltersPanel,
+  ResponsiveSearchBar,
+} from "@/shared/components/filters";
+import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import { VendorQnaAnswerDialog } from "./VendorQnaAnswerDialog.component";
 import { VendorQnaList } from "./VendorQnaView/VendorQnaList.component";
 import { VendorQnaSkeletonList } from "./VendorQnaView/VendorQnaSkeletonList.component";
@@ -79,11 +82,15 @@ export function VendorQnaView({
     });
   }, [questions, debouncedSearch, status]);
 
-  const activeCount = (search.trim() ? 1 : 0) + (status ? 1 : 0);
   const handleClear = () => {
     setSearch("");
     setStatus("");
   };
+  const responsive = useResponsiveTableFilters({
+    onSearchChange: setSearch,
+    onClear: handleClear,
+  });
+  const activeFilterCount = status ? 1 : 0;
 
   const loadingContent = isLoading ? <VendorQnaSkeletonList /> : null;
 
@@ -116,42 +123,49 @@ export function VendorQnaView({
       </div>
 
       {questions.length > 0 && (
-        <CollapsibleTableFilters
-          activeCount={activeCount}
-          onClear={handleClear}
-          resultCount={{
-            count: filteredQuestions.length,
-            total: questions.length,
-          }}
-        >
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 items-end">
-            <FormFieldFrame label={LABELS.search} htmlFor="vendor-qna-search">
-              <SearchInput
+        <div className="space-y-3 sm:space-y-4">
+          <ResponsiveFiltersPanel
+            title="Filters"
+            activeFilterCount={activeFilterCount}
+            desktopOpen={responsive.desktopOpen}
+            mobileSheetOpen={responsive.mobileSheetOpen}
+            onToggleDesktop={responsive.handleToggleDesktop}
+            onCloseMobileSheet={responsive.handleCloseMobileSheet}
+            onClear={handleClear}
+            searchBar={
+              <ResponsiveSearchBar
                 id="vendor-qna-search"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                onClear={() => setSearch("")}
                 placeholder="Search questions, answers, or products..."
+                onChange={responsive.handleSearchInputChange}
+                onClear={responsive.handleSearchClear}
+                onOpenMobileFilters={responsive.handleOpenMobileSheet}
+                activeFilterCount={activeFilterCount}
+                showShortcutHint
               />
-            </FormFieldFrame>
-
-            <FormFieldFrame label={LABELS.status} htmlFor="vendor-qna-status">
-              <Select
-                value={status || "__ALL__"}
-                onValueChange={(val) => setStatus(val === "__ALL__" ? "" : val)}
-              >
-                <SelectTrigger id="vendor-qna-status">
-                  <SelectValue placeholder="All Statuses" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="__ALL__">All Questions</SelectItem>
-                  <SelectItem value="UNANSWERED">Unanswered</SelectItem>
-                  <SelectItem value="ANSWERED">Answered</SelectItem>
-                </SelectContent>
-              </Select>
-            </FormFieldFrame>
-          </div>
-        </CollapsibleTableFilters>
+            }
+          >
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 items-end">
+              <FormFieldFrame label={LABELS.status} htmlFor="vendor-qna-status">
+                <Select
+                  value={status || "__ALL__"}
+                  onValueChange={(val) =>
+                    setStatus(val === "__ALL__" ? "" : val)
+                  }
+                >
+                  <SelectTrigger id="vendor-qna-status" className="h-10">
+                    <SelectValue placeholder="All Statuses" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="__ALL__">All Questions</SelectItem>
+                    <SelectItem value="UNANSWERED">Unanswered</SelectItem>
+                    <SelectItem value="ANSWERED">Answered</SelectItem>
+                  </SelectContent>
+                </Select>
+              </FormFieldFrame>
+            </div>
+          </ResponsiveFiltersPanel>
+        </div>
       )}
 
       {loadingContent}

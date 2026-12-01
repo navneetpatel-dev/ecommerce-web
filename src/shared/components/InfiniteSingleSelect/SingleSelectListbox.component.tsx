@@ -1,5 +1,6 @@
 "use client";
 
+import { useFieldControl } from "@/shared/components/forms/fieldControl.context";
 import {
   forwardRef,
   type ButtonHTMLAttributes,
@@ -120,6 +121,7 @@ function ListHint({ children }: { children: React.ReactNode }) {
 }
 
 export function SearchField(props: {
+  id?: string;
   query: string;
   placeholder: string;
   disabled: boolean;
@@ -132,6 +134,7 @@ export function SearchField(props: {
   return (
     <div className={infiniteSingleSelectStyles.listbox.searchFieldContainer}>
       <Input
+        id={props.id}
         value={props.query}
         onChange={handleQueryChange}
         placeholder={props.placeholder}
@@ -158,11 +161,14 @@ export const TriggerButton = forwardRef<HTMLButtonElement, TriggerButtonProps>(
     { open, listboxId, label, error, muted, disabled, className, ...rest },
     ref,
   ) {
+    const field = useFieldControl();
     return (
       <button
         ref={ref}
         type="button"
         disabled={disabled}
+        id={rest.id ?? field?.controlId}
+        aria-describedby={field?.describedById}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listboxId}

@@ -1,5 +1,6 @@
 "use client";
 
+import { SelectPageStatus } from "./SelectPageStatus.component";
 import { useId, useState } from "react";
 import {
   Popover,
@@ -53,6 +54,8 @@ function InfiniteSingleSelectBody(props: InfiniteSingleSelectProps) {
 
   const {
     options,
+    total,
+    retry,
     query,
     setQuery,
     resetQuery,
@@ -157,6 +160,7 @@ function InfiniteSingleSelectBody(props: InfiniteSingleSelectProps) {
         >
           {showSearchField ? (
             <SearchField
+              id={`${listboxId}-search`}
               query={query}
               placeholder={searchPlaceholder}
               disabled={disabled}
@@ -180,6 +184,12 @@ function InfiniteSingleSelectBody(props: InfiniteSingleSelectProps) {
             onSelect={handleSelect}
             renderOption={renderOption}
             listClassName={listClassName}
+          />
+          <SelectPageStatus
+            total={total}
+            loaded={options.length}
+            error={loadError}
+            retry={retry}
           />
         </PopoverContent>
       </Popover>

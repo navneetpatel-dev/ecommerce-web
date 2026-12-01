@@ -1,9 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Maximize2, Minimize2 } from "lucide-react";
+import { Maximize2, Minimize2, RefreshCw } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
-import { ButtonGroup } from "@/shared/components/ui/button-group";
 import { PaginationResultSummary } from "@/shared/components/navigation/PaginationResultSummary.component";
 import { LABELS } from "@/shared/constants/labels";
 import { dataTableHeaderStyles } from "../../styles/data-table/dataTable.styles";
@@ -58,7 +57,7 @@ export function DataTableHeader({
           />
         ) : null}
       </div>
-      <ButtonGroup className={dataTableHeaderStyles.buttonGroup}>
+      <div className={dataTableHeaderStyles.buttonGroup}>
         {toolbar}
         {onToggleFullscreen ? (
           <Button
@@ -66,7 +65,7 @@ export function DataTableHeader({
             size="sm"
             variant="outline"
             onClick={onToggleFullscreen}
-            className="h-9 gap-1.5 text-body-sm font-medium"
+            className={dataTableHeaderStyles.desktopOnlyButton}
             aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
             title={
               isFullscreen ? "Exit fullscreen (Esc)" : "Fullscreen focus mode"
@@ -77,9 +76,7 @@ export function DataTableHeader({
             ) : (
               <Maximize2 className="size-4 text-ink-muted" aria-hidden />
             )}
-            <span className="hidden sm:inline">
-              {isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
-            </span>
+            <span>{isFullscreen ? "Exit Fullscreen" : "Fullscreen"}</span>
           </Button>
         ) : null}
         {onRefresh ? (
@@ -87,13 +84,16 @@ export function DataTableHeader({
             type="button"
             size="sm"
             variant="outline"
-            fullWidth="mobile"
             onClick={onRefresh}
+            aria-label={LABELS.refresh}
+            title={LABELS.refresh}
+            className={dataTableHeaderStyles.compactIconButton}
           >
-            {LABELS.refresh}
+            <RefreshCw className="size-4 text-ink-muted" aria-hidden />
+            <span className="hidden sm:inline">{LABELS.refresh}</span>
           </Button>
         ) : null}
-      </ButtonGroup>
+      </div>
     </div>
   );
 }

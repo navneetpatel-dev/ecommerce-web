@@ -1,7 +1,5 @@
 "use client";
 
-import { type ChangeEvent } from "react";
-import { Input } from "@/shared/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -13,7 +11,11 @@ import { FormFieldFrame } from "@/shared/components/forms";
 import { RETURN_STATUS } from "@/shared/constants/statuses";
 import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { LABELS } from "@/shared/constants/labels";
-import { CollapsibleTableFilters } from "@/shared/components/filters";
+import {
+  ResponsiveFiltersPanel,
+  ResponsiveSearchBar,
+} from "@/shared/components/filters";
+import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 
 export interface VendorReturnsFiltersProps {
   search: string;
@@ -32,53 +34,68 @@ export function VendorReturnsFilters({
   onStatusChange,
   onClear,
 }: VendorReturnsFiltersProps) {
-  const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
-    onSearchChange(event.target.value);
-  };
+  const responsive = useResponsiveTableFilters({
+    onSearchChange,
+    onClear,
+  });
 
   const handleSelectChange = (value: string) => {
     onStatusChange(value === ALL_STATUSES ? "" : value);
   };
 
-  const activeCount = (search.trim() ? 1 : 0) + (status ? 1 : 0);
+  const activeFilterCount = status ? 1 : 0;
+
+  const searchBar = (
+    <ResponsiveSearchBar
+      id="vendor-returns-filter-search"
+      value={search}
+      placeholder="Search by return ID, product, reason..."
+      onChange={responsive.handleSearchInputChange}
+      onClear={responsive.handleSearchClear}
+      onOpenMobileFilters={responsive.handleOpenMobileSheet}
+      activeFilterCount={activeFilterCount}
+      showShortcutHint
+    />
+  );
 
   return (
-    <CollapsibleTableFilters activeCount={activeCount} onClear={onClear}>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 items-end">
-        <FormFieldFrame
-          label={LABELS.search}
-          htmlFor="vendor-returns-filter-search"
-        >
-          <Input
-            id="vendor-returns-filter-search"
-            value={search}
-            onChange={handleInputChange}
-            placeholder="Search by return ID, product, reason..."
-          />
-        </FormFieldFrame>
-
-        <FormFieldFrame
-          label={LABELS.returnStatus}
-          htmlFor="vendor-returns-filter-status"
-        >
-          <Select
-            value={status || ALL_STATUSES}
-            onValueChange={handleSelectChange}
+    <div className="space-y-3 sm:space-y-4">
+      <ResponsiveFiltersPanel
+        title="Filters"
+        activeFilterCount={activeFilterCount}
+        desktopOpen={responsive.desktopOpen}
+        mobileSheetOpen={responsive.mobileSheetOpen}
+        onToggleDesktop={responsive.handleToggleDesktop}
+        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onClear={onClear}
+        searchBar={searchBar}
+      >
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 items-end">
+          <FormFieldFrame
+            label={LABELS.returnStatus}
+            htmlFor="vendor-returns-filter-status"
           >
-            <SelectTrigger id="vendor-returns-filter-status">
-              <SelectValue placeholder="All Return Statuses" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={ALL_STATUSES}>All Return Statuses</SelectItem>
-              {Object.values(RETURN_STATUS).map((s) => (
-                <SelectItem key={s} value={s}>
-                  {formatStatusLabel(s)}
+            <Select
+              value={status || ALL_STATUSES}
+              onValueChange={handleSelectChange}
+            >
+              <SelectTrigger id="vendor-returns-filter-status" className="h-10">
+                <SelectValue placeholder="All Return Statuses" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ALL_STATUSES}>
+                  All Return Statuses
                 </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </FormFieldFrame>
-      </div>
-    </CollapsibleTableFilters>
+                {Object.values(RETURN_STATUS).map((s) => (
+                  <SelectItem key={s} value={s}>
+                    {formatStatusLabel(s)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </FormFieldFrame>
+        </div>
+      </ResponsiveFiltersPanel>
+    </div>
   );
 }

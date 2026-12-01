@@ -3,11 +3,10 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { LABELS } from "@/shared/constants/labels";
-import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
-import { useUrlFilterParams } from "@/shared/hooks/navigation/useUrlFilterParams.hook";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import { adminUsersApi } from "../../api/users/users.api.hook";
 import { AdminUserRowActions } from "../../components/users/AdminUserRowActions.component";
+import { useAdminUsersFiltersState } from "./useAdminUsersFiltersState.hook";
 import type { AdminDataRow } from "../shared/useAdminDataList.hook";
 import type { AdminListPageModel } from "../../types/shared/adminListPage.types";
 import type { AdminUsersFiltersProps } from "../../components/users/AdminUsersFilters.component";
@@ -23,17 +22,11 @@ export type AdminUsersPageModel = AdminListPageModel & {
 
 export function useAdminUsersPage(): AdminUsersPageModel {
   const currentUserId = useAuthStore((s) => s.currentUser?.id);
-  const urlFilters = useUrlFilterParams<"search" | "status" | "roleId">({
-    search: ["q"],
-    roleId: ["role"],
-  });
-  const search = urlFilters.get("search");
-  const status = urlFilters.get("status");
-  const roleId = urlFilters.get("roleId");
+  const f = useAdminUsersFiltersState();
+
   const [roles, setRoles] = useState<{ id: string; name: string }[]>([]);
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [refreshNonce, setRefreshNonce] = useState(0);
-  const debouncedSearch = useDebouncedValue(search.trim(), 350);
 
   useEffect(() => {
     adminUsersApi
@@ -47,24 +40,32 @@ export function useAdminUsersPage(): AdminUsersPageModel {
       adminUsersApi.list({
         page,
         limit,
-        search: debouncedSearch || undefined,
-        status: status || undefined,
-        roleId: roleId || undefined,
+        search: f.debouncedSearch || undefined,
+        status: f.status || undefined,
+        roleId: f.roleId || undefined,
+        accountType:
+          f.accountType === "unlinked" || f.accountType === "vendor_linked"
+            ? f.accountType
+            : undefined,
+        emailVerified: f.emailVerified || undefined,
+        emailMarketingConsent: f.emailMarketingConsent || undefined,
+        createdFrom: f.createdFrom || undefined,
+        createdTo: f.createdTo || undefined,
       }),
-    [debouncedSearch, status, roleId],
+    [
+      f.debouncedSearch,
+      f.status,
+      f.roleId,
+      f.accountType,
+      f.emailVerified,
+      f.emailMarketingConsent,
+      f.createdFrom,
+      f.createdTo,
+    ],
   );
 
-  const openCreateDialog = () => {
-    setCreateDialogOpen(true);
-  };
-
-  const handleUserCreated = () => {
-    setRefreshNonce((n) => n + 1);
-  };
-
-  const onClear = useCallback(() => {
-    urlFilters.clearAll(["search", "status", "roleId"]);
-  }, [urlFilters]);
+  const openCreateDialog = () => setCreateDialogOpen(true);
+  const handleUserCreated = () => setRefreshNonce((n) => n + 1);
 
   const actions = useCallback(
     (row: AdminDataRow, reload: () => void): ReactNode => (
@@ -99,14 +100,31 @@ export function useAdminUsersPage(): AdminUsersPageModel {
     setCreateDialogOpen,
     handleUserCreated,
     filters: {
-      search,
-      status,
-      roleId,
       roles,
-      onSearchChange: urlFilters.set("search"),
-      onStatusChange: urlFilters.set("status"),
-      onRoleIdChange: urlFilters.set("roleId"),
-      onClear,
+      search: f.search,
+      status: f.status,
+      roleId: f.roleId,
+      accountType: f.accountType,
+      emailVerified: f.emailVerified,
+      emailMarketingConsent: f.emailMarketingConsent,
+      createdFrom: f.createdFrom,
+      createdTo: f.createdTo,
+      onSearchChange: f.onSearchChange,
+      onStatusChange: f.onStatusChange,
+      onRoleIdChange: f.onRoleIdChange,
+      onAccountTypeChange: f.onAccountTypeChange,
+      onEmailVerifiedChange: f.onEmailVerifiedChange,
+      onMarketingConsentChange: f.onMarketingConsentChange,
+      onCreatedFromChange: f.onCreatedFromChange,
+      onCreatedToChange: f.onCreatedToChange,
+      onClear: f.onClear,
+      desktopOpen: f.desktopOpen,
+      mobileSheetOpen: f.mobileSheetOpen,
+      handleSearchInputChange: f.handleSearchInputChange,
+      handleSearchClear: f.handleSearchClear,
+      handleToggleDesktop: f.handleToggleDesktop,
+      handleOpenMobileSheet: f.handleOpenMobileSheet,
+      handleCloseMobileSheet: f.handleCloseMobileSheet,
     },
   };
 }

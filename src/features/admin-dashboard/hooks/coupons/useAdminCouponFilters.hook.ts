@@ -3,7 +3,17 @@
 import { useUrlFilterParams } from "@/shared/hooks/navigation/useUrlFilterParams.hook";
 import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
 
-const FILTER_KEYS = ["search", "status", "type", "vendorId"] as const;
+const FILTER_KEYS = [
+  "search",
+  "status",
+  "type",
+  "vendorId",
+  "discountBearer",
+  "stackable",
+  "showInOffers",
+  "startFrom",
+  "endTo",
+] as const;
 type FilterKey = (typeof FILTER_KEYS)[number];
 
 /** The coupon list filters, kept in the URL; any change goes back to the first page. */
@@ -29,11 +39,21 @@ export function useAdminCouponFilters(resetPage: () => void) {
       status: urlFilters.get("status"),
       type: urlFilters.get("type"),
       vendorId: urlFilters.get("vendorId"),
+      discountBearer: urlFilters.get("discountBearer"),
+      stackable: urlFilters.get("stackable"),
+      showInOffers: urlFilters.get("showInOffers"),
+      startFrom: urlFilters.get("startFrom"),
+      endTo: urlFilters.get("endTo"),
     },
     onSearchChange: change("search"),
     onStatusChange: change("status"),
     onTypeChange: change("type"),
     onVendorChange: change("vendorId"),
+    onDiscountBearerChange: change("discountBearer"),
+    onStackableChange: change("stackable"),
+    onShowInOffersChange: change("showInOffers"),
+    onStartFromChange: change("startFrom"),
+    onEndToChange: change("endTo"),
     onClear: clear,
   };
 }

@@ -1,7 +1,8 @@
 import type { DataTableColumn } from "../../types/data-table/types";
 import { resolveCell } from "../../components/DataTable/utils.component";
+import { buildTablePdfBlob } from "./tablePdf";
 
-export type ExportFormat = "csv" | "excel" | "json" | "tsv";
+export type ExportFormat = "csv" | "excel" | "json" | "tsv" | "pdf";
 
 function extractCellText(content: unknown): string {
   if (content === null || content === undefined) return "";
@@ -27,8 +28,7 @@ function escapeCsvValue(val: string): string {
   return val;
 }
 
-function triggerDownload(content: string, filename: string, mimeType: string) {
-  const blob = new Blob([content], { type: mimeType });
+function triggerBlobDownload(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -37,6 +37,51 @@ function triggerDownload(content: string, filename: string, mimeType: string) {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+}
+
+function triggerDownload(content: string, filename: string, mimeType: string) {
+  triggerBlobDownload(new Blob([content], { type: mimeType }), filename);
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function buildExcelXml(headers: string[], rows: string[][]): string {
+  const headerCells = headers
+    .map(
+      (h) =>
+        `<Cell ss:StyleID="Header"><Data ss:Type="String">${escapeXml(h)}</Data></Cell>`,
+    )
+    .join("");
+  const dataRows = rows
+    .map((row) => {
+      const cells = row
+        .map(
+          (cell) =>
+            `<Cell><Data ss:Type="String">${escapeXml(cell)}</Data></Cell>`,
+        )
+        .join("");
+      return `<Row>${cells}</Row>`;
+    })
+    .join("");
+  return [
+    '<?xml version="1.0"?>',
+    '<?mso-application progid="Excel.Sheet"?>',
+    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">',
+    "<Styles>",
+    '<Style ss:ID="Header"><Font ss:Bold="1"/></Style>',
+    "</Styles>",
+    '<Worksheet ss:Name="Export">',
+    `<Table><Row>${headerCells}</Row>${dataRows}</Table>`,
+    "</Worksheet>",
+    "</Workbook>",
+  ].join("");
 }
 
 /** Builds the chosen file from the rows' text cells and hands it to the browser. */
@@ -83,18 +128,24 @@ export function downloadTable<T>(
       `${baseName}.tsv`,
       "text/tab-separated-values;charset=utf-8",
     );
+  } else if (format === "pdf") {
+    const blob = buildTablePdfBlob(baseName, headers, rowsData);
+    triggerBlobDownload(blob, `${baseName}.pdf`);
+  } else if (format === "excel") {
+    const xmlContent = buildExcelXml(headers, rowsData);
+    triggerDownload(
+      xmlContent,
+      `${baseName}.xls`,
+      "application/vnd.ms-excel;charset=utf-8",
+    );
   } else {
-    // CSV and Excel (CSV with UTF-8 BOM)
+    // CSV with UTF-8 BOM
     const csvLines = [
       headers.map(escapeCsvValue).join(","),
       ...rowsData.map((r) => r.map(escapeCsvValue).join(",")),
     ];
     const bom = "\uFEFF";
     const csvContent = bom + csvLines.join("\r\n");
-    triggerDownload(
-      csvContent,
-      `${baseName}.${format === "excel" ? "csv" : "csv"}`,
-      "text/csv;charset=utf-8",
-    );
+    triggerDownload(csvContent, `${baseName}.csv`, "text/csv;charset=utf-8");
   }
 }
