@@ -36,7 +36,7 @@ function DateFields({ start }: { start: Date }) {
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
-  vi.setSystemTime(new Date(2026, 10, 20, 12));
+  vi.setSystemTime(new Date("2026-11-20T12:00:00+05:30"));
 });
 
 afterEach(() => vi.useRealTimers());
@@ -47,7 +47,17 @@ describe("Cashback offer calendar limits", () => {
     const start = screen.getByRole("button", { name: /15 Nov 2026/ });
     await userEvent.click(start);
 
-    expect(screen.getByRole("button", { name: "19" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "18" })).toBeDisabled();
+    // The calendar uses the viewer's local dates; an IST midnight can fall on
+    // the preceding local date (for example 19 November at 18:30 in UTC).
+    const previousDay = screen.getByRole("button", { name: "19" });
+    const lastSlotBeforeToday = new Date(2026, 10, 19, 23, 55);
+    const indiaDayBoundary = new Date("2026-11-20T00:00:00+05:30");
+    if (lastSlotBeforeToday < indiaDayBoundary) {
+      expect(previousDay).toBeDisabled();
+    } else {
+      expect(previousDay).toBeEnabled();
+    }
     expect(screen.getByRole("button", { name: "20" })).toBeEnabled();
     expect(
       screen.getByRole("button", { name: LABELS.previousMonth }),
