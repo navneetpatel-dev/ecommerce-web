@@ -27,6 +27,7 @@ import type {
 } from "@/shared/constants/statuses";
 import { PromoBannerSelectFields } from "./PromoBannerSelectFields.component";
 import { PromoBannerTargetField } from "./PromoBannerTargetField.component";
+import { PROMO_BANNER_TITLE_MAX_LENGTH } from "./promoBannerValidation";
 
 export interface PromoBannerCreateDialogProps {
   open?: boolean;
@@ -109,10 +110,12 @@ export function PromoBannerCreateDialog({
           <FormFieldFrame
             label={LABELS.promoBannerTitle}
             htmlFor="banner-title"
+            counter={{ value: title, max: PROMO_BANNER_TITLE_MAX_LENGTH }}
           >
             <Input
               id="banner-title"
               value={title}
+              maxLength={PROMO_BANNER_TITLE_MAX_LENGTH}
               onChange={handleTitleChange}
               placeholder="e.g. Summer Flash Sale, 50% Off Electronics"
             />
@@ -127,7 +130,6 @@ export function PromoBannerCreateDialog({
               valueUrl={imageUrl}
               onUploaded={onImageUploaded}
               disabled={saving}
-              label={LABELS.promoBannerImage}
             />
           </FormFieldFrame>
 

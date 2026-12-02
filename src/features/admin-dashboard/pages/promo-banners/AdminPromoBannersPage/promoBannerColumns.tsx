@@ -9,20 +9,31 @@ import { resolvePromoBannerHref } from "@/features/home";
 import type { PromoBanner } from "@/shared/api/types";
 
 function BannerTitleCell({ banner }: { banner: PromoBanner }) {
-  const subtitle = banner.linkUrl ?? banner.linkSlug ?? banner.linkTargetId;
+  const subtitle =
+    banner.linkTargetName ?? banner.linkUrl ?? banner.linkSlug ?? null;
   const href = resolvePromoBannerHref(banner);
   return (
     <div className="flex min-w-0 items-center gap-3">
       <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded border border-line bg-paper">
         {banner.imageUrl ? (
-          <SafeImage
-            src={banner.imageUrl}
-            alt={banner.title}
-            fill
-            sizes="64px"
-            className="object-cover"
-            unoptimized
-          />
+          <a
+            href={banner.imageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(event) => event.stopPropagation()}
+            aria-label={LABELS.openInNewTab}
+            title={LABELS.openInNewTab}
+            className="block h-full w-full cursor-zoom-in"
+          >
+            <SafeImage
+              src={banner.imageUrl}
+              alt={banner.title}
+              fill
+              sizes="64px"
+              className="object-cover"
+              unoptimized
+            />
+          </a>
         ) : (
           <div className="flex h-full w-full items-center justify-center text-ink-muted">
             <ImageIcon className="size-4 opacity-50" aria-hidden />

@@ -31,7 +31,16 @@ function PreviewTile({ entry, card, isMain, onRemove }: PreviewTileProps) {
   const isVideo = isVideoUrl(entry.displayUrl);
 
   const media = isPdf ? (
-    LABELS.pdfPreview
+    <a
+      href={entry.displayUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={LABELS.openInNewTab}
+      title={LABELS.openInNewTab}
+      className="hover:underline"
+    >
+      {LABELS.pdfPreview}
+    </a>
   ) : isVideo ? (
     <video
       src={entry.displayUrl}
@@ -42,14 +51,23 @@ function PreviewTile({ entry, card, isMain, onRemove }: PreviewTileProps) {
       aria-label={LABELS.videoPreview}
     />
   ) : (
-    <MediaImage
-      src={entry.displayUrl}
-      alt=""
-      sizes={card ? "200px" : "64px"}
-      imageClassName={
-        card ? fileUploadCardStyles.tileImage : fileUploadStyles.imageElement
-      }
-    />
+    <a
+      href={entry.displayUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={LABELS.openInNewTab}
+      title={LABELS.openInNewTab}
+      className="block h-full w-full cursor-zoom-in"
+    >
+      <MediaImage
+        src={entry.displayUrl}
+        alt=""
+        sizes={card ? "200px" : "64px"}
+        imageClassName={
+          card ? fileUploadCardStyles.tileImage : fileUploadStyles.imageElement
+        }
+      />
+    </a>
   );
 
   const tileClass = !card

@@ -7,6 +7,7 @@ export type RelatedItem = {
   name: string;
   imageUrl: string | null;
   path?: string;
+  href?: string;
   unavailable?: boolean;
 };
 export type RecordRelation = {
@@ -90,8 +91,28 @@ export function getRecordRelations(
       record[`${base}Name`] ??
       record[`${kind}Name`] ??
       (typeof candidate === "string" ? candidate : null);
-    if (typeof name === "string" && ids.length === 1)
-      embedded.push({ id: ids[0], name, imageUrl: record[`${base}ImageUrl`] });
+    if (typeof name === "string" && ids.length === 1) {
+      const linkHref =
+        key === "linkTargetId"
+          ? kind === "product" && typeof record.linkSlug === "string"
+            ? `/products/${record.linkSlug}`
+            : kind === "vendor" && typeof record.linkSlug === "string"
+              ? `/vendors/${record.linkSlug}`
+              : kind === "category" && typeof record.linkPath === "string"
+                ? `/category/${record.linkPath}`
+                : undefined
+          : undefined;
+      embedded.push({
+        id: ids[0],
+        name,
+        imageUrl: record[`${base}ImageUrl`],
+        path:
+          key === "linkTargetId" && typeof record.linkPath === "string"
+            ? record.linkPath
+            : undefined,
+        href: linkHref,
+      });
+    }
     result.push({
       key,
       kind,
@@ -138,6 +159,7 @@ export function relatedItem(
     name: typeof name === "string" ? name : fallback,
     imageUrl: images[0] ?? null,
     path: typeof record.path === "string" ? record.path : undefined,
+    href: typeof record.href === "string" ? record.href : undefined,
   };
 }
 

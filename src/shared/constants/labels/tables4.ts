@@ -5,6 +5,7 @@ export const tables4Labels = {
   updateStock: "Update stock",
   promoBannerLinkTargetId: "Link target ID",
   promoBannerLinkUrl: "Link URL",
+  selectProduct: "Select a product",
   downloadFailed: "Could not download the file. Please try again.",
   sort: "Sort",
   compare: "Compare",

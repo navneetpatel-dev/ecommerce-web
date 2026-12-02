@@ -86,6 +86,8 @@ export interface PromoBanner {
   linkSlug?: string | null;
   /** Category banners: the full `a/b/c` path of the category page. */
   linkPath?: string | null;
+  linkTargetName?: string | null;
+  linkTargetUnavailable?: boolean;
   startDate: string | null;
   endDate: string | null;
   status: "DRAFT" | "ACTIVE" | "ARCHIVED";

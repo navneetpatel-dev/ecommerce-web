@@ -2,12 +2,9 @@
 
 import type { ChangeEvent } from "react";
 import { FileUpload } from "@/shared/components/FileUpload";
-import {
-  FormActions,
-  FormFieldFrame,
-  FormSection,
-} from "@/shared/components/forms";
+import { FormFieldFrame } from "@/shared/components/forms";
 import { Button } from "@/shared/components/ui/button";
+import { DialogFooter } from "@/shared/components/ui/dialog";
 import { Input } from "@/shared/components/ui/input";
 import { NumberInput } from "@/shared/components/forms/NumberInput.component";
 import { LABELS } from "@/shared/constants/labels";
@@ -23,6 +20,10 @@ import {
 import { PromoBannerSelectFields } from "./PromoBannerSelectFields.component";
 import { PromoBannerTargetField } from "./PromoBannerTargetField.component";
 import { promoBannerSectionStyles } from "./adminPromoBanners.styles";
+import {
+  PROMO_BANNER_TITLE_MAX_LENGTH,
+  getBannerLinkUrlError,
+} from "./promoBannerValidation";
 
 interface PromoBannerEditFormProps {
   bannerId: string;
@@ -69,64 +70,71 @@ export function PromoBannerEditForm({
     onEditTitleChange(event.target.value);
   const handlePriorityChange = (value: number | undefined) =>
     onEditPriorityChange(value == null ? "" : String(value));
+  const hasInvalidTarget =
+    editLinkType === PROMO_BANNER_LINK_TYPE.URL
+      ? Boolean(getBannerLinkUrlError(editLinkUrl))
+      : !editLinkTargetId.trim();
 
   return (
-    <FormSection
-      title={LABELS.promoBannerEditSection}
-      hint={LABELS.promoBannerEditSectionHint}
-      className={promoBannerSectionStyles.editSection}
-    >
-      <FormFieldFrame
-        label={LABELS.promoBannerTitle}
-        className={promoBannerSectionStyles.colSpan2}
-      >
-        <Input value={editTitle} onChange={handleTitleChange} />
-      </FormFieldFrame>
-      <FormFieldFrame
-        label={LABELS.promoBannerImage}
-        className={promoBannerSectionStyles.colSpan2}
-      >
-        <FileUpload
-          entityType={UPLOAD_ENTITY.BANNERS}
-          entityId={bannerId}
-          purpose={UPLOAD_PURPOSE.IMAGE}
-          accept="image/png,image/jpeg,image/webp"
-          valueUrl={editImageUrl}
-          onUploaded={onEditImageUploaded}
-          disabled={saving}
-          label={LABELS.replaceImage}
-        />
-      </FormFieldFrame>
-      {onEditLinkTypeChange &&
-      onEditLinkTargetIdChange &&
-      onEditLinkUrlChange ? (
-        <>
-          <div className={promoBannerSectionStyles.colSpan2}>
-            <PromoBannerSelectFields
-              linkType={editLinkType}
-              status={editStatus}
-              onLinkTypeChange={onEditLinkTypeChange}
-              onLinkTargetIdChange={onEditLinkTargetIdChange}
-              onStatusChange={onEditStatusChange}
-            />
-          </div>
-          <PromoBannerTargetField
-            linkType={editLinkType}
-            linkUrl={editLinkUrl}
-            onLinkUrlChange={onEditLinkUrlChange}
-            linkTargetId={editLinkTargetId}
-            onLinkTargetIdChange={onEditLinkTargetIdChange}
+    <>
+      <div className="grid grid-cols-1 gap-4 py-2 sm:grid-cols-2">
+        <FormFieldFrame
+          label={LABELS.promoBannerTitle}
+          className={promoBannerSectionStyles.colSpan2}
+          counter={{ value: editTitle, max: PROMO_BANNER_TITLE_MAX_LENGTH }}
+        >
+          <Input
+            value={editTitle}
+            maxLength={PROMO_BANNER_TITLE_MAX_LENGTH}
+            onChange={handleTitleChange}
           />
-        </>
-      ) : null}
-      <FormFieldFrame label={LABELS.promoBannerPriority}>
-        <NumberInput
-          value={editPriority === "" ? undefined : Number(editPriority)}
-          step={1}
-          onChange={handlePriorityChange}
-        />
-      </FormFieldFrame>
-      <FormActions className={promoBannerSectionStyles.colSpan2}>
+        </FormFieldFrame>
+        <FormFieldFrame
+          label={LABELS.promoBannerImage}
+          className={promoBannerSectionStyles.colSpan2}
+        >
+          <FileUpload
+            entityType={UPLOAD_ENTITY.BANNERS}
+            entityId={bannerId}
+            purpose={UPLOAD_PURPOSE.IMAGE}
+            accept="image/png,image/jpeg,image/webp"
+            valueUrl={editImageUrl}
+            onUploaded={onEditImageUploaded}
+            disabled={saving}
+            label={LABELS.replaceImage}
+          />
+        </FormFieldFrame>
+        {onEditLinkTypeChange &&
+        onEditLinkTargetIdChange &&
+        onEditLinkUrlChange ? (
+          <>
+            <div className={promoBannerSectionStyles.colSpan2}>
+              <PromoBannerSelectFields
+                linkType={editLinkType}
+                status={editStatus}
+                onLinkTypeChange={onEditLinkTypeChange}
+                onLinkTargetIdChange={onEditLinkTargetIdChange}
+                onStatusChange={onEditStatusChange}
+              />
+            </div>
+            <PromoBannerTargetField
+              linkType={editLinkType}
+              linkUrl={editLinkUrl}
+              onLinkUrlChange={onEditLinkUrlChange}
+              linkTargetId={editLinkTargetId}
+              onLinkTargetIdChange={onEditLinkTargetIdChange}
+            />
+          </>
+        ) : null}
+        <FormFieldFrame label={LABELS.promoBannerPriority}>
+          <NumberInput
+            value={editPriority === "" ? undefined : Number(editPriority)}
+            step={1}
+            onChange={handlePriorityChange}
+          />
+        </FormFieldFrame>
+      </div>
+      <DialogFooter className="flex items-center justify-end gap-3 pt-4 border-t border-line/80">
         <Button
           size="sm"
           variant="outline"
@@ -137,12 +145,14 @@ export function PromoBannerEditForm({
         </Button>
         <Button
           size="sm"
-          disabled={saving || !editImageUrl}
+          disabled={
+            saving || !editImageUrl || !editTitle.trim() || hasInvalidTarget
+          }
           onClick={onSaveEdit}
         >
           {LABELS.savePromoBanner}
         </Button>
-      </FormActions>
-    </FormSection>
+      </DialogFooter>
+    </>
   );
 }

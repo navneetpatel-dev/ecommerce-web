@@ -57,6 +57,7 @@ export function useRecordRelation(relation: RecordRelation) {
           ...resolved,
           name: resolved.name || preview?.name || relation.label,
           imageUrl: resolved.imageUrl ?? preview?.imageUrl ?? null,
+          href: resolved.href ?? preview?.href,
         }
       : (preview ?? {
           id,

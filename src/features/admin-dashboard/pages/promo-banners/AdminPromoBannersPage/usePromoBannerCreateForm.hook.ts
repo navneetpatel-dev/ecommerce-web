@@ -12,6 +12,7 @@ import {
   allRequiredFieldsMet,
   firstMissingRequiredHint,
 } from "@/shared/utils/validation/firstMissingRequiredHint";
+import { getBannerLinkUrlError } from "./promoBannerValidation";
 
 function newDraftId() {
   return crypto.randomUUID();
@@ -42,6 +43,11 @@ export function usePromoBannerCreateForm() {
     setPriority("0");
   };
 
+  const urlError =
+    linkType === PROMO_BANNER_LINK_TYPE.URL && linkUrl.trim()
+      ? getBannerLinkUrlError(linkUrl)
+      : null;
+
   const requiredChecks = useMemo(
     () => [
       { ok: Boolean(title.trim()), message: LABELS.enterPromoBannerTitle },
@@ -49,15 +55,15 @@ export function usePromoBannerCreateForm() {
       {
         ok:
           linkType === PROMO_BANNER_LINK_TYPE.URL
-            ? Boolean(linkUrl.trim())
+            ? !getBannerLinkUrlError(linkUrl)
             : Boolean(linkTargetId.trim()),
         message:
           linkType === PROMO_BANNER_LINK_TYPE.URL
-            ? LABELS.enterPromoBannerLinkUrl
+            ? (urlError ?? LABELS.enterPromoBannerLinkUrl)
             : LABELS.enterPromoBannerLinkTarget,
       },
     ],
-    [title, imageUrl, linkType, linkUrl, linkTargetId],
+    [title, imageUrl, linkType, linkUrl, linkTargetId, urlError],
   );
   const canSubmit = allRequiredFieldsMet(requiredChecks);
   const disableHint = firstMissingRequiredHint(requiredChecks) ?? "";

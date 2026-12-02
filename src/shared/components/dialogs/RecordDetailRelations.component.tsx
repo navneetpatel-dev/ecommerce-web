@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { ExternalLink } from "lucide-react";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { useRecordRelation } from "@/shared/hooks/dialogs/useRecordRelation.hook";
 import {
@@ -27,6 +29,17 @@ export function RelatedRecordCard({ item }: { item: RelatedItem }) {
           <p className={styles.path}>Deleted or inaccessible record</p>
         )}
       </div>
+      {item.href && (
+        <Link
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${item.name}`}
+          className="inline-flex items-center justify-center rounded-md p-1.5 text-brand hover:bg-brand/10 transition-colors"
+        >
+          <ExternalLink className="size-4" aria-hidden />
+        </Link>
+      )}
       <RecordDetailCopyButton value={item.id} label={`Copy ${item.name} ID`} />
     </div>
   );

@@ -98,4 +98,43 @@ describe("PromoBannerCreateDialog - Modal Dialog behavior", () => {
     await user.click(submitBtn);
     expect(onCreate).toHaveBeenCalledTimes(1);
   });
+
+  it("renders the Banner image label only once", () => {
+    renderWithClient(<PromoBannerCreateDialog {...defaultProps} open={true} />);
+    expect(screen.getAllByText("Banner image")).toHaveLength(1);
+  });
+
+  it("shows char counter and inline error for invalid link URL", () => {
+    renderWithClient(
+      <PromoBannerCreateDialog
+        {...defaultProps}
+        open={true}
+        linkType={PROMO_BANNER_LINK_TYPE.URL}
+        linkUrl="javascript:alert(1)"
+      />,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      /valid URL|relative path/i,
+    );
+    expect(screen.getByText(/19 \/ 255/)).toBeInTheDocument();
+  });
+
+  it("renders infinite-scroll picker combobox for PRODUCT, CATEGORY, and VENDOR", () => {
+    const expectedText = new Map([
+      [PROMO_BANNER_LINK_TYPE.PRODUCT, /select a product/i],
+      [PROMO_BANNER_LINK_TYPE.CATEGORY, /select category/i],
+      [PROMO_BANNER_LINK_TYPE.VENDOR, /select( a)? vendor/i],
+    ]);
+    for (const [linkType, textPattern] of expectedText) {
+      const { unmount } = renderWithClient(
+        <PromoBannerCreateDialog
+          {...defaultProps}
+          open={true}
+          linkType={linkType}
+        />,
+      );
+      expect(screen.getByText(textPattern)).toBeInTheDocument();
+      unmount();
+    }
+  });
 });

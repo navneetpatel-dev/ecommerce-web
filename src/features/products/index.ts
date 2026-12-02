@@ -36,6 +36,7 @@ export { useProductEditorState } from "./hooks/product-editor/useProductEditorSt
 export { ProductVariantsEditor } from "./components/product-editor/variants/ProductVariantsEditor.component";
 export type { VariantDraft } from "./utils/product-editor/variantDrafts";
 export { ProductCategorySelect as CategoryPickerSelect } from "./components/product-editor/ProductCategorySelect.component";
+export { pickerItemToCategory } from "./utils/product-editor/categoryGst";
 export type { CategoryOptionData } from "./types/product-editor/types";
 export { ProductCategoryOption } from "./components/product-editor/ProductCategoryOption.component";
 export { ProductVariantsDialog } from "./components/product-editor/variants/ProductVariantsDialog.component";

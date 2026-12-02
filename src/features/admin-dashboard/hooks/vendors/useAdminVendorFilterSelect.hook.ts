@@ -51,7 +51,15 @@ export function useAdminVendorFilterSelect({
       }
       const res = await vendorsApi.directory({ id: value, page: 1, limit: 1 });
       const found = res.items[0];
-      return found ? directoryItemToOption(found) : null;
+      if (found) return directoryItemToOption(found);
+      try {
+        const vendor = await apiClient.get<VendorInfo>(
+          API.vendors.detail(value),
+        );
+        return vendorInfoToOption(vendor);
+      } catch {
+        return null;
+      }
     },
     enabled: Boolean(value),
     staleTime: SELECTED_STALE_MS,

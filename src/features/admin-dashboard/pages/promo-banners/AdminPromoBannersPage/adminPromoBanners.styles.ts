@@ -11,7 +11,7 @@ export const adminPromoBannersPageStyles = {
 
 export const promoBannerSectionStyles = {
   colSpan2: "sm:col-span-2",
-  editSection: "w-full border-0 shadow-none",
+  editSection: "w-full shrink-0 overflow-visible border-0 shadow-none",
 } as const;
 
 export const promoBannersListStyles = {

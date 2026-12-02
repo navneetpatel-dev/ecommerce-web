@@ -53,10 +53,22 @@ export function SlideCopy({ slide, direction, reduceMotion }: SlideCopyProps) {
           variants={reduceMotion ? undefined : copyItem}
           className={styles.ctaGroup}
         >
-          <Link href={slide.ctaHref} className={styles.primaryCta}>
-            {slide.ctaLabel}
-            <ArrowRight size={16} strokeWidth={2} aria-hidden />
-          </Link>
+          {/^https?:\/\//i.test(slide.ctaHref) ? (
+            <a
+              href={slide.ctaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.primaryCta}
+            >
+              {slide.ctaLabel}
+              <ArrowRight size={16} strokeWidth={2} aria-hidden />
+            </a>
+          ) : (
+            <Link href={slide.ctaHref} className={styles.primaryCta}>
+              {slide.ctaLabel}
+              <ArrowRight size={16} strokeWidth={2} aria-hidden />
+            </Link>
+          )}
           {slide.secondaryCtaLabel && slide.secondaryCtaHref ? (
             <Link href={slide.secondaryCtaHref} className={styles.secondaryCta}>
               {slide.secondaryCtaLabel}

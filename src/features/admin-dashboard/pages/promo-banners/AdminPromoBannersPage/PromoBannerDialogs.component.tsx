@@ -5,6 +5,7 @@ import { StatusDialog } from "@/shared/components/dialogs/StatusDialog.component
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/shared/components/ui/dialog";
@@ -33,9 +34,12 @@ export function PromoBannerDialogs({ promo }: PromoBannerDialogsProps) {
           if (!open) promo.cancelEdit();
         }}
       >
-        <DialogContent className="max-w-2xl" aria-describedby={undefined}>
+        <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>{LABELS.promoBannerEditSection}</DialogTitle>
+            <DialogDescription>
+              {LABELS.promoBannerEditSectionHint}
+            </DialogDescription>
           </DialogHeader>
           {promo.editingId ? (
             <PromoBannerEditForm

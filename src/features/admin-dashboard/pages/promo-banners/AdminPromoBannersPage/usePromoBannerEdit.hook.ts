@@ -11,6 +11,7 @@ import type { PromoBanner } from "@/shared/api/types";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { LABELS } from "@/shared/constants/labels";
 import { homepageAdminApi } from "../../../api/promo-banners/homepage.api";
+import { getBannerLinkUrlError } from "./promoBannerValidation";
 
 export interface UsePromoBannerEditParams {
   /** Refreshes the banner list after a successful save. */
@@ -54,6 +55,16 @@ export function usePromoBannerEdit(params: UsePromoBannerEditParams) {
 
   const onSaveEdit = async () => {
     if (!editingId || !editTitle.trim() || !editImageUrl) return;
+    if (editLinkType === PROMO_BANNER_LINK_TYPE.URL) {
+      const linkErr = getBannerLinkUrlError(editLinkUrl);
+      if (linkErr) {
+        onMessage(linkErr);
+        return;
+      }
+    } else if (!editLinkTargetId.trim()) {
+      onMessage(LABELS.enterPromoBannerLinkTarget);
+      return;
+    }
     setSaving(true);
     onMessage(null);
     try {
