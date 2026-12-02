@@ -15,9 +15,8 @@ export function useProductCard(product: ProductListItem) {
   const discountPercent = product.discountPercent ?? 0;
 
   // Quick add never picks an option that is above its MRP.
-  const defaultVariantId = (
-    product.variants?.find((variant) => !variant.aboveMrp) ??
-    product.variants?.[0]
+  const defaultVariantId = product.variants?.find(
+    (variant) => !variant.aboveMrp,
   )?.id;
   const cartItem =
     cart?.items.find(

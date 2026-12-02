@@ -35,7 +35,19 @@ export async function createProductWithImages(
 
   let failedVariants = 0;
   let failedImages = 0;
-  let primaryAssigned = imageUrls.length > 0;
+  let primaryAssigned = false;
+
+  for (const url of imageUrls) {
+    try {
+      await productsApi.addImage(product.id, {
+        url,
+        isPrimary: !primaryAssigned,
+      });
+      primaryAssigned = true;
+    } catch {
+      failedImages += 1;
+    }
+  }
 
   for (const [index, variant] of variants.entries()) {
     try {
@@ -55,17 +67,6 @@ export async function createProductWithImages(
       }
     } catch {
       failedVariants += 1;
-    }
-  }
-
-  for (const [index, url] of imageUrls.entries()) {
-    try {
-      await productsApi.addImage(product.id, {
-        url,
-        isPrimary: index === 0,
-      });
-    } catch {
-      failedImages += 1;
     }
   }
 

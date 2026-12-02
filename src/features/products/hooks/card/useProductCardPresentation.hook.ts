@@ -34,7 +34,7 @@ export function useProductCard({
   const inCart = cartQuantity > 0;
   const canQuickAdd =
     showQuickAdd &&
-    Boolean(product.variants?.[0]?.id) &&
+    Boolean(product.variants?.some((variant) => !variant.aboveMrp)) &&
     resolveProductStock(product) > 0;
 
   const handleCompareCheckedChange = useCallback(() => {

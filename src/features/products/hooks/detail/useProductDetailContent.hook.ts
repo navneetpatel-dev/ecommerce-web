@@ -64,7 +64,9 @@ export function useProductDetailContent({
   // A real choice with nothing left: offer Notify me instead of a dead Add button.
   const isSoldOut =
     !needsOptionSelection && !variantUnavailable && displayStock === 0;
-  const purchaseBlocked = Boolean(!canAddToCart || deliveryBlocked);
+  const purchaseBlocked = Boolean(
+    !canAddToCart || deliveryBlocked || resolvedVariant?.aboveMrp,
+  );
   const addDisabled = Boolean(purchaseBlocked || isAddingToCart);
   const quantityDisabled = purchaseBlocked;
 
@@ -111,6 +113,7 @@ export function useProductDetailContent({
 
   const isStickyBarVisible =
     showStickyBar &&
+    !resolvedVariant?.aboveMrp &&
     (displayStock > 0 || needsOptionSelection || variantUnavailable);
 
   const handleReviewsClick = () => setDetailTab("reviews");

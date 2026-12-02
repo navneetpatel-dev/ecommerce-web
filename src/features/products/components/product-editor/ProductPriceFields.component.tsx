@@ -118,7 +118,7 @@ export function ProductPriceFields({
               ? undefined
               : Number(values.compareAtPrice)
           }
-          error={Boolean(getError("compareAtPrice"))}
+          error={Boolean(getError("compareAtPrice") ?? mrpError)}
           disabled={isPriceDisabled}
           onChange={handleCompareAtPriceChange}
         />

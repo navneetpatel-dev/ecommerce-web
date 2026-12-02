@@ -36,6 +36,7 @@ export function CompactCartLine(props: CompactCartLineProps) {
 
   const {
     available,
+    attrs,
     linePending,
     lineTotal,
     unavailableReasonText,
@@ -60,12 +61,15 @@ export function CompactCartLine(props: CompactCartLineProps) {
       </div>
 
       <div className={styles.compactGrid}>
-        <Link
-          href={PATHS.product(item.product.slug)}
-          className={styles.compactTitle}
-        >
-          {item.product.name}
-        </Link>
+        <div className="min-w-0">
+          <Link
+            href={PATHS.product(item.product.slug)}
+            className={styles.compactTitle}
+          >
+            {item.product.name}
+          </Link>
+          {attrs && <p className={styles.fullAttributes}>{attrs}</p>}
+        </div>
 
         <RemoveLineButton
           item={item}

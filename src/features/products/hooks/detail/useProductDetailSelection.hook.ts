@@ -38,6 +38,7 @@ export function useProductDetailSelection(
     selection.variantId ??
     (variants.length === 1 ? variants[0]?.id : null) ??
     null;
+  const resolvedVariant = variants.find((v) => v.id === resolvedVariantId);
   const selectedStock = selection.variantId
     ? Number(selection.currentStock || 0)
     : variants.length === 1
@@ -59,6 +60,7 @@ export function useProductDetailSelection(
   const canAddToCart =
     Boolean(product) &&
     Boolean(resolvedVariantId) &&
+    !resolvedVariant?.aboveMrp &&
     selectedStock > 0 &&
     !needsOptionSelection &&
     !variantUnavailable;
