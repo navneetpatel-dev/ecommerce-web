@@ -1,5 +1,6 @@
+import { renderCatalogHook } from "../renderCatalogHook";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { act, waitFor } from "@testing-library/react";
 import type { CurrentUser } from "@/shared/api/types";
 import { LABELS } from "@/shared/constants/labels";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
@@ -37,7 +38,7 @@ function signIn(role: CurrentUser["role"], vendorId: string | null) {
 }
 
 async function mount() {
-  const hook = renderHook(() =>
+  const hook = renderCatalogHook(() =>
     useProductVariantsDialog({ productId: "p1", open: true }),
   );
   await waitFor(() => expect(hook.result.current.rows).toHaveLength(1));

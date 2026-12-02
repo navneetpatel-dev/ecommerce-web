@@ -1,5 +1,7 @@
 "use client";
 
+import { useRefreshCatalog } from "./useRefreshCatalog.hook";
+
 import { useCallback, useState } from "react";
 import type { ProductDetail } from "@/shared/api/types";
 import { productsApi } from "../../api/listing/products.api";
@@ -25,6 +27,7 @@ export function useProductVariantsDialog({
   open,
   onChanged,
 }: Options) {
+  const refreshCatalog = useRefreshCatalog();
   const [product, setProduct] = useState<ProductDetail | null>(null);
   const {
     rows,
@@ -63,6 +66,7 @@ export function useProductVariantsDialog({
   const { busyKey, run } = useVariantAction(setError, async () => {
     changeReasonField.reset();
     await reload();
+    refreshCatalog();
     onChanged?.();
   });
 

@@ -1,7 +1,9 @@
 "use client";
 
+import { useRefreshCatalog } from "@/features/products";
+
 import { useEffect, useRef } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { usePermissions } from "@/shared/hooks/auth/usePermissions.hook";
 import { useRouteQueryDialog } from "@/shared/hooks/navigation/useRouteQueryDialog.hook";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
@@ -13,7 +15,7 @@ import { useVendorProductFormState } from "./useVendorProductFormState.hook";
 import { useVendorProductsListView } from "./useVendorProductsListView.hook";
 
 export function useVendorProductsPage() {
-  const router = useRouter();
+  const refreshCatalog = useRefreshCatalog();
   const searchParams = useSearchParams();
   const table = useVendorProductsTable();
   const { hasPermission } = usePermissions();
@@ -81,7 +83,7 @@ export function useVendorProductsPage() {
     setQuery,
     imagesProductId,
     variantsProductId,
-    refresh: () => router.refresh(),
+    refresh: refreshCatalog,
   });
 
   const showProductDialog =

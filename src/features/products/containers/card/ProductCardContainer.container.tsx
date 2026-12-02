@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { useProductCard } from "../../hooks/card/useProductCard.hook";
+import { useProductCardActions } from "../../hooks/card/useProductCardActions.hook";
 import { ProductCard } from "../../components/card/ProductCard.component";
 import { ProductVariantDialog } from "../../components/variants/ProductVariantDialog.component";
 import type { ProductListItem } from "@/shared/api/types";
@@ -9,6 +8,7 @@ import type { ProductListItem } from "@/shared/api/types";
 interface ProductCardContainerProps {
   product: ProductListItem;
   quickAddLabel?: string;
+  moveFromWishlist?: boolean;
   showWishlist?: boolean;
   showQuickAdd?: boolean;
   compareMode?: boolean;
@@ -19,6 +19,7 @@ interface ProductCardContainerProps {
 
 export function ProductCardContainer({
   product,
+  moveFromWishlist,
   quickAddLabel,
   showWishlist,
   showQuickAdd,
@@ -27,22 +28,14 @@ export function ProductCardContainer({
   compareAtLimit,
   onToggleCompare,
 }: ProductCardContainerProps) {
-  const [variantDialogOpen, setVariantDialogOpen] = useState(false);
-
-  const handleVariantConfirm = (variantId: string) => {
-    card.addToCart(variantId);
-    setVariantDialogOpen(false);
-  };
-  const card = useProductCard(product);
-  const requiresVariantSelection = (product.variants?.length ?? 0) > 1;
-
-  const handleAddToCart = () => {
-    if (card.cartQuantity === 0 && requiresVariantSelection) {
-      setVariantDialogOpen(true);
-      return;
-    }
-    card.addToCart();
-  };
+  const card = useProductCardActions(product, moveFromWishlist);
+  const {
+    variantDialogOpen,
+    setVariantDialogOpen,
+    requiresVariantSelection,
+    handleAddToCart,
+    handleVariantConfirm,
+  } = card;
 
   return (
     <>

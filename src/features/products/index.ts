@@ -79,3 +79,7 @@ export { ProductStatusSummary } from "./components/status/ProductStatusSummary.c
 export { ProductAboveMrpNote } from "./components/status/ProductAboveMrpNote.component";
 export { keepsLastItem } from "./utils/product-editor/listingRules";
 export { useDirtyFormHandlers } from "./hooks/product-editor/useDirtyFormHandlers.hook";
+
+export { useRefreshCatalog } from "./hooks/product-editor/useRefreshCatalog.hook";
+
+export { ProductImportPage } from "./pages/imports/ProductImportPage.page";

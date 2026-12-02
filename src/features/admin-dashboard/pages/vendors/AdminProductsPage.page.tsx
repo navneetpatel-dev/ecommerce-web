@@ -1,6 +1,5 @@
 "use client";
 
-import { PackagePlus, Plus } from "lucide-react";
 import { AdminDataPage } from "../shared/AdminDataPage.page";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
 import { ProductModerationQueue } from "./ProductModerationQueue.page";
@@ -12,11 +11,11 @@ import { useUrlTabState } from "@/shared/hooks/navigation/useUrlTabState.hook";
 import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import { ResponsiveSearchBar } from "@/shared/components/filters";
 import { LABELS } from "@/shared/constants/labels";
-import { Button } from "@/shared/components/ui/button";
 import {
   ProductCustomerPreviewDialog,
   ProductVariantsDialog,
 } from "@/features/products";
+import { AdminProductCreateActions } from "../../components/vendors/AdminProductCreateActions.component";
 import { AdminProductEditorDialog } from "../../components/vendors/AdminProductEditorDialog.component";
 import { SubmitOnBehalfDialog } from "../../components/vendors/SubmitOnBehalfDialog.component";
 import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
@@ -58,18 +57,7 @@ export function AdminProductsPage() {
   );
 
   const createButton = editor.canCreate ? (
-    <Button
-      type="button"
-      onClick={editor.openCreate}
-      className={styles.createButton}
-    >
-      <Plus className={styles.createIconMobile} aria-hidden />
-      <PackagePlus className={styles.createIconDesktop} aria-hidden />
-      <span className={styles.createLabelMobile}>Create</span>
-      <span className={styles.createLabelDesktop}>
-        {LABELS.addProductForVendor}
-      </span>
-    </Button>
+    <AdminProductCreateActions onCreate={editor.openCreate} />
   ) : null;
 
   const countFilters = (f: typeof page.filters) =>

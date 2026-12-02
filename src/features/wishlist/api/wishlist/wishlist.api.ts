@@ -7,6 +7,6 @@ export const wishlistApi = {
   add: (productId: string) =>
     apiClient.post<WishlistItem>(API.wishlist.items, { productId }),
   remove: (productId: string) => apiClient.delete(API.wishlist.item(productId)),
-  moveToCart: (productId: string) =>
-    apiClient.post(API.wishlist.moveToCart(productId)),
+  moveToCart: (productId: string, variantId?: string) =>
+    apiClient.post(API.wishlist.moveToCart(productId), { variantId }),
 };

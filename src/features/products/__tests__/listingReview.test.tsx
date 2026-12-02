@@ -1,4 +1,5 @@
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { renderCatalogHook } from "./renderCatalogHook";
+import { act, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LABELS } from "@/shared/constants/labels";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
@@ -44,7 +45,7 @@ const load = (status = "LIVE") =>
 async function editor(status?: string) {
   load(status);
   const close = vi.fn();
-  const view = renderHook(() =>
+  const view = renderCatalogHook(() =>
     useProductEditorState({
       mode: "edit",
       editId: "p1",
@@ -130,7 +131,7 @@ describe("a vendor changing the pricing of a listing on sale", () => {
     const save = vi
       .spyOn(productsApi, "updateVariant")
       .mockResolvedValue({} as never);
-    const { result } = renderHook(() =>
+    const { result } = renderCatalogHook(() =>
       useProductVariantsDialog({ productId: "p1", open: true }),
     );
     await waitFor(() => expect(result.current.rows).toHaveLength(1));

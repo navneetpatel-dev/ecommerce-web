@@ -1,3 +1,4 @@
+import { countCsvRecords } from "./countCsvRecords";
 export function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -22,10 +23,7 @@ export async function validateFilePickerFile(
   if (maxRows && (file.name.endsWith(".csv") || file.type.includes("csv"))) {
     try {
       const text = await file.text();
-      const lines = text
-        .split(/\r?\n/)
-        .filter((line) => line.trim().length > 0);
-      const rowCount = Math.max(0, lines.length - 1); // exclude header row
+      const rowCount = Math.max(0, countCsvRecords(text) - 1);
       if (rowCount > maxRows) {
         return `CSV file exceeds the ${maxRows}-row limit (found ${rowCount} rows).`;
       }

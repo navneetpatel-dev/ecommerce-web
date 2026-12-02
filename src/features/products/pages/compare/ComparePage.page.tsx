@@ -1,5 +1,6 @@
 "use client";
 
+import { CompareStatus } from "../../components/compare/CompareStatus.component";
 import { GitCompareArrows } from "lucide-react";
 import { EmptyState } from "@/shared/components/display/EmptyState.component";
 import { VisuallyHiddenHeading } from "@/shared/components/a11y/VisuallyHiddenHeading.component";
@@ -17,6 +18,7 @@ export function ComparePage() {
     return (
       <>
         <VisuallyHiddenHeading>{LABELS.comparePageTitle}</VisuallyHiddenHeading>
+        <CompareStatus compare={compare} />
         <EmptyState
           icon={GitCompareArrows}
           eyebrow={LABELS.compare}
@@ -32,6 +34,7 @@ export function ComparePage() {
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>{LABELS.comparePageTitle}</h1>
+      <CompareStatus compare={compare} />
       <ProductCompareSection products={compare.comparedProducts} />
     </div>
   );

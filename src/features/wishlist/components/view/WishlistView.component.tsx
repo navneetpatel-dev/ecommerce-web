@@ -122,6 +122,7 @@ export function WishlistView(props: WishlistViewProps) {
               <ProductCardContainer
                 product={product}
                 quickAddLabel={LABELS.moveToCart}
+                moveFromWishlist
                 showWishlist
               />
               {dropAmount != null ? (

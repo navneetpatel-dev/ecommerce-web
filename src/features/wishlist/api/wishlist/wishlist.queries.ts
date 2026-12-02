@@ -95,31 +95,20 @@ export function useRemoveFromWishlist() {
 export function useMoveToCart() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (productId: string) => wishlistApi.moveToCart(productId),
-    onMutate: async (productId) => {
-      await queryClient.cancelQueries({ queryKey: wishlistKeys.all });
-      const previous = queryClient.getQueryData<WishlistData>(wishlistKeys.all);
-      queryClient.setQueryData<WishlistData>(wishlistKeys.all, (current) => {
-        if (!current) return current;
-        return {
-          ...current,
-          items: current.items.filter((item) => item.productId !== productId),
-        };
-      });
-      return { previous };
-    },
-    onError: (error, _productId, context) => {
-      if (context?.previous) {
-        queryClient.setQueryData(wishlistKeys.all, context.previous);
-      }
+    mutationFn: ({
+      productId,
+      variantId,
+    }: {
+      productId: string;
+      variantId?: string;
+    }) => wishlistApi.moveToCart(productId, variantId),
+    onError: (error) => {
       notifyError(getApiErrorMessage(error, LABELS.genericActionFailed));
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: cartKeys.all });
-      useCartDrawerStore.getState().open();
-    },
-    onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: wishlistKeys.all });
+      useCartDrawerStore.getState().open();
     },
   });
 }

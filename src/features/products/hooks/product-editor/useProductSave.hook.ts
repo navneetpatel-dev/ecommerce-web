@@ -1,5 +1,5 @@
 "use client";
-
+import { useRefreshCatalog } from "./useRefreshCatalog.hook";
 import { useRef, useState } from "react";
 import { LABELS } from "@/shared/constants/labels";
 import {
@@ -23,7 +23,6 @@ import type {
   ProductSaveParams,
   ProductSaveOptions,
 } from "../../types/product-editor/editorState.types";
-
 export function useProductSave(params: ProductSaveParams) {
   const {
     mode,
@@ -45,6 +44,7 @@ export function useProductSave(params: ProductSaveParams) {
     setSubmitError,
     setApiFieldErrors,
   } = params;
+  const refreshCatalog = useRefreshCatalog();
   const [submitting, setSubmitting] = useState(false);
   const saving = useRef(false);
   const creation = useRef({
@@ -92,14 +92,6 @@ export function useProductSave(params: ProductSaveParams) {
     else await send();
   };
   const save = async (body: ProductWriteBody, opts: ProductSaveOptions) => {
-    const {
-      editing,
-      variants,
-      variantImages,
-      variantKeys,
-      reason,
-      goesToReview,
-    } = opts;
     if (saving.current) return;
     if (creation.current.key !== creationKey)
       creation.current = {
@@ -109,28 +101,30 @@ export function useProductSave(params: ProductSaveParams) {
     saving.current = true;
     setSubmitting(true);
     try {
-      if (editing && editId) {
+      if (opts.editing && editId) {
         await productsApi.update(editId, {
           ...body,
-          ...(reason ? { changeReason: reason } : {}),
+          ...(opts.reason ? { changeReason: opts.reason } : {}),
         });
       } else {
         await createProductWithImages(body, imageUrls, {
           onBehalf: requireVendor,
           vendorId: vendorId || undefined,
-          variants,
-          variantImages,
-          variantKeys,
+          variants: opts.variants,
+          variantImages: opts.variantImages,
+          variantKeys: opts.variantKeys,
           progress: creation.current.progress,
         });
       }
-      if (goesToReview) notifySuccess(LABELS.listingSentForReview);
+      if (opts.goesToReview) notifySuccess(LABELS.listingSentForReview);
       close();
       resetFormState();
+      refreshCatalog();
       onSaved();
     } catch (err: unknown) {
       if (err instanceof IncompleteProductCreation) {
         setSubmitError(err.summary);
+        refreshCatalog();
         onSaved();
         return;
       }

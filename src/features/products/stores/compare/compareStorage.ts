@@ -11,7 +11,21 @@ export function readStoredCompare(): ProductListItem[] {
     const raw = window.sessionStorage.getItem(STORAGE_KEYS.COMPARE_SELECTION);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as ProductListItem[]) : [];
+    return Array.isArray(parsed)
+      ? parsed
+          .flatMap((item: unknown) => {
+            const id =
+              typeof item === "string"
+                ? item
+                : item && typeof item === "object" && "id" in item
+                  ? item.id
+                  : null;
+            return typeof id === "string" && /^[0-9a-f-]{36}$/i.test(id)
+              ? [{ id } as ProductListItem]
+              : [];
+          })
+          .slice(0, 4)
+      : [];
   } catch {
     return [];
   }
@@ -25,7 +39,7 @@ export function writeStoredCompare(products: ProductListItem[]): void {
     }
     window.sessionStorage.setItem(
       STORAGE_KEYS.COMPARE_SELECTION,
-      JSON.stringify(products),
+      JSON.stringify(products.map((product) => product.id)),
     );
   } catch {
     /* Storage unavailable (private mode / quota) — the tray stays in memory. */

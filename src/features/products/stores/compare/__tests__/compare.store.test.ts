@@ -45,9 +45,16 @@ describe("compare store", () => {
   });
 
   it("persists the selection to sessionStorage and clears it", () => {
-    useCompareStore.getState().toggle(makeProduct("b"));
-    expect(readStoredCompare().map((p) => p.id)).toEqual(["b"]);
+    useCompareStore
+      .getState()
+      .toggle(makeProduct("00000000-0000-4000-8000-000000000001"));
+    expect(readStoredCompare().map((p) => p.id)).toEqual([
+      "00000000-0000-4000-8000-000000000001",
+    ]);
 
+    expect(
+      JSON.parse(window.sessionStorage.getItem("compareSelection")!),
+    ).toEqual(["00000000-0000-4000-8000-000000000001"]);
     useCompareStore.getState().clear();
     expect(readStoredCompare()).toEqual([]);
   });

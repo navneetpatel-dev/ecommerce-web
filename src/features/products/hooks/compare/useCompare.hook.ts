@@ -1,5 +1,7 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
+import { fetchComparedProducts } from "../../utils/compare/fetchComparedProducts";
 import { useEffect } from "react";
 import {
   MAX_COMPARED_PRODUCTS,
@@ -23,12 +25,29 @@ export function useCompare() {
     hydrate();
   }, [hydrate]);
 
+  const ids = products.map((product) => product.id);
+  const current = useQuery({
+    queryKey: ["products", "compare-public", ids],
+    queryFn: () => fetchComparedProducts(ids),
+    enabled: ids.length > 0,
+    staleTime: 0,
+    refetchOnWindowFocus: true,
+    refetchInterval: 30000,
+  });
+  const fresh = ids.length ? (current.data?.products ?? []) : [];
   return {
     compareMode: mode,
-    comparedProducts: products,
-    comparedIds: products.map((item) => item.id),
+    comparedProducts: fresh,
+    isRefreshing: current.isFetching,
+    unavailableCount: current.data?.unavailable ?? 0,
+    failedCount: current.data?.failed ?? 0,
+    retry: () => {
+      void current.refetch();
+    },
+    hasSelections: ids.length > 0,
+    comparedIds: ids,
     compareAtLimit: products.length >= MAX_COMPARED_PRODUCTS,
-    canCompare: products.length >= MIN_COMPARED_PRODUCTS,
+    canCompare: fresh.length >= MIN_COMPARED_PRODUCTS,
     toggleCompareMode: toggleMode,
     toggleCompareProduct: toggle,
     clearComparedProducts: clear,

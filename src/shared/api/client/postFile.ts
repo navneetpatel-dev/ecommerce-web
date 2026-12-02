@@ -7,10 +7,16 @@ import { ERROR_CODES } from "@/shared/constants/http/errors";
 /**
  * Multipart file upload — bypasses JSON Content-Type headers for multipart boundary.
  */
-export async function postFile<T>(path: string, file: File): Promise<T> {
+export async function postFile<T>(
+  path: string,
+  file: File,
+  fields: Record<string, string> = {},
+): Promise<T> {
   const token = getApiSessionAdapter().getAccessToken();
   const formData = new FormData();
   formData.append("file", file);
+  for (const [name, value] of Object.entries(fields))
+    formData.append(name, value);
 
   const res = await fetch(`${CLIENT_API_BASE_URL}${path}`, {
     method: "POST",

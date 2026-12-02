@@ -59,6 +59,8 @@ export const productsApi = {
     );
     return unwrapPaginatedList(res);
   },
+  publicDetail: (id: string) =>
+    apiClient.get<ProductDetail>(`${API.products.detail(id)}?view=shop`),
   detail: (slugOrId: string) =>
     apiClient.get<ProductDetail>(API.products.detail(slugOrId)),
   /** Vendor/admin. The GST-inclusive price customers see for a pre-GST price. */

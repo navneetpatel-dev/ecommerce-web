@@ -1,3 +1,4 @@
+import { useRefreshCatalog } from "@/features/products";
 import { useCallback, useEffect, useState } from "react";
 import { LABELS } from "@/shared/constants/labels";
 import { keepsLastItem, productsApi } from "@/features/products";
@@ -18,6 +19,7 @@ export function useVendorProductImages({
   open,
   onChanged,
 }: UseVendorProductImagesInput) {
+  const refreshCatalog = useRefreshCatalog();
   const [images, setImages] = useState<ProductImage[]>([]);
   const [variants, setVariants] = useState<ProductVariant[]>([]);
   const [variantId, setVariantId] = useState<string>("");
@@ -66,6 +68,7 @@ export function useVendorProductImages({
     try {
       await action();
       await load();
+      refreshCatalog();
       onChanged?.();
     } catch (err) {
       setError(getApiErrorMessage(err, LABELS.couldNotSaveProductImages));

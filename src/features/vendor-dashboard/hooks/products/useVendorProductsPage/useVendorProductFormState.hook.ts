@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRefreshCatalog } from "@/features/products";
 import { useProductEditorState } from "@/features/products";
 
 /** The vendor's product form: the shared editor state, refreshing the page after a save. */
@@ -9,9 +9,9 @@ export function useVendorProductFormState(options: {
   editId: string | null;
   close: () => void;
 }) {
-  const router = useRouter();
+  const refreshCatalog = useRefreshCatalog();
   return useProductEditorState({
     ...options,
-    onSaved: () => router.refresh(),
+    onSaved: refreshCatalog,
   });
 }
