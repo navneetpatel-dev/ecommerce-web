@@ -1,6 +1,7 @@
 import { fieldLabel } from "./recordDetails";
 import { UUID_REGEX } from "./recordDetailConstants";
 import { extractImageUrls } from "../media/imageField";
+export { relationHref } from "./relationHref";
 
 export type RelatedItem = {
   id: string;

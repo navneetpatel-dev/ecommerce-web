@@ -29,8 +29,8 @@ export type { ProductEditorStateOptions } from "../../types/product-editor/edito
 export function useProductEditorState(options: ProductEditorStateOptions) {
   const { mode } = options;
 
-  const [values, setValues] = useState<ProductListingFormValues>(() =>
-    emptyProductListingValues(),
+  const [values, setValues] = useState<ProductListingFormValues>(
+    emptyProductListingValues,
   );
   const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [draftUploadId, setDraftUploadId] = useState(() => crypto.randomUUID());
@@ -46,22 +46,17 @@ export function useProductEditorState(options: ProductEditorStateOptions) {
   const { reset: resetReason, clearError: clearReasonError } = reason;
   const [product, setProduct] = useState<ProductDetail | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const {
-    fieldErrors: apiFieldErrors,
-    setErrors: setApiFieldErrors,
-    clearAll: clearApiFieldErrors,
-  } = useManualFormFieldErrors<ProductListingFormField>();
+  const { fieldErrors, setErrors, clearAll } =
+    useManualFormFieldErrors<ProductListingFormField>();
   const [loading, setLoading] = useState(false);
-
   const { pricing, listingReview, review, priceFromVariants } =
     useEditorListingState(mode === "edit" ? product : null, values);
-
   const clearMessages = useCallback(() => {
     setSubmitError(null);
-    clearApiFieldErrors();
+    clearAll();
     setVariantErrors({});
     clearReasonError();
-  }, [clearApiFieldErrors, clearReasonError]);
+  }, [clearAll, clearReasonError]);
 
   const resetFormState = useCallback(
     (categoryId?: string) => {
@@ -114,8 +109,13 @@ export function useProductEditorState(options: ProductEditorStateOptions) {
     resetFormState,
     setVariantErrors,
     setSubmitError,
-    setApiFieldErrors,
+    setApiFieldErrors: setErrors,
   });
+
+  const onImagesChanged = (updated?: ProductDetail) => {
+    if (updated) setProduct(updated);
+    options.onSaved();
+  };
 
   return {
     values,
@@ -138,11 +138,12 @@ export function useProductEditorState(options: ProductEditorStateOptions) {
     reasonError: reason.error,
     handleReasonChange: reason.onChange,
     submitError,
-    apiFieldErrors,
+    apiFieldErrors: fieldErrors,
     submitting,
     loading,
     resetFormState,
     loadEditProduct,
     handleValidSubmit,
+    onImagesChanged,
   };
 }

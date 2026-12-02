@@ -16,6 +16,7 @@ import {
   validateVariantEdit,
   variantUpdateBody,
 } from "../../utils/product-editor/variantEdits";
+import { findDuplicateVariantErrors } from "../../utils/product-editor/variantDuplicates";
 import type { useListingReview } from "./useListingReview.hook";
 import type { usePriceChangeReason } from "./usePriceChangeReason.hook";
 
@@ -70,7 +71,12 @@ export function useVariantSaves({
     const draft = rows.find((row) => row.key === key);
     const original = product?.variants.find((variant) => variant.id === key);
     if (!draft || !original) return;
-    const errors = validateVariantEdit(draft, variantMessages(LABELS));
+    const siblings = [...rows, ...newRows].filter((r) => r.key !== key);
+    const dupErrors = findDuplicateVariantErrors([draft], siblings)[key];
+    const errors = {
+      ...validateVariantEdit(draft, variantMessages(LABELS)),
+      ...dupErrors,
+    };
     setRowErrors(Object.keys(errors).length ? { [key]: errors } : {});
     if (Object.keys(errors).length) return;
     const priceChanged = Number(draft.price) !== Number(original.price);
@@ -88,7 +94,12 @@ export function useVariantSaves({
   const saveNew = (key: string) => {
     const draft = newRows.find((row) => row.key === key);
     if (!draft) return;
-    const errors = validateVariantDraft(draft, variantMessages(LABELS));
+    const siblings = [...rows, ...newRows].filter((r) => r.key !== key);
+    const dupErrors = findDuplicateVariantErrors([draft], siblings)[key];
+    const errors = {
+      ...validateVariantDraft(draft, variantMessages(LABELS)),
+      ...dupErrors,
+    };
     if (Object.keys(errors).length) {
       setRowErrors((current) => ({ ...current, [key]: errors }));
       return;

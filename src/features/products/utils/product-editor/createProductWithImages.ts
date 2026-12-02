@@ -35,6 +35,7 @@ export async function createProductWithImages(
 
   let failedVariants = 0;
   let failedImages = 0;
+  let primaryAssigned = imageUrls.length > 0;
 
   for (const [index, variant] of variants.entries()) {
     try {
@@ -45,8 +46,9 @@ export async function createProductWithImages(
           await productsApi.addImage(product.id, {
             url,
             variantId: created.id,
-            isPrimary: false,
+            isPrimary: !primaryAssigned,
           });
+          primaryAssigned = true;
         } catch {
           failedImages += 1;
         }

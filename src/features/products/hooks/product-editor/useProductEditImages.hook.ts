@@ -13,7 +13,7 @@ interface UseProductEditImagesOptions {
   product?: ProductDetail | null;
   productId?: string;
   open?: boolean;
-  onChanged?: () => void;
+  onChanged?: (updated?: ProductDetail) => void;
 }
 
 /** Manages product images: list, add, replace, reassign variant, delete, set primary. */
@@ -42,13 +42,15 @@ export function useProductEditImages({
   }
 
   const reload = useCallback(async () => {
-    if (!productId) return;
+    if (!productId) return undefined;
     try {
       const loaded = await productsApi.detail(productId);
       setFreshProduct(loaded);
       setError(null);
+      return loaded;
     } catch (err) {
       setError(getApiErrorMessage(err, LABELS.couldNotLoadProduct));
+      return undefined;
     } finally {
       setLoading(false);
     }
@@ -86,8 +88,8 @@ export function useProductEditImages({
     setBusyId(busyKey);
     try {
       await action();
-      await reload();
-      onChanged?.();
+      const loaded = await reload();
+      onChanged?.(loaded);
     } catch (err) {
       setError(getApiErrorMessage(err, LABELS.couldNotSaveProductImages));
     } finally {

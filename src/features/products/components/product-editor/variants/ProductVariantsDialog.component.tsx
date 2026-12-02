@@ -96,6 +96,7 @@ export function ProductVariantsDialog({
               <ExistingVariantList
                 rows={dialog.rows}
                 variants={dialog.product?.variants}
+                images={dialog.product?.images}
                 errors={dialog.rowErrors}
                 busyKey={dialog.busyKey}
                 priceLocked={priceLocked}

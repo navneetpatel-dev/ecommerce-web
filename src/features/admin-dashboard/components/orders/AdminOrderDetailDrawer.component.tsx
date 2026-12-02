@@ -2,11 +2,12 @@
 
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { useQuery } from "@tanstack/react-query";
-import { ReceiptText } from "lucide-react";
+import { ExternalLink, ReceiptText } from "lucide-react";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
+import { PATHS } from "@/shared/constants/paths/paths";
 import { formatInr, shortOrderId } from "@/shared/utils/formatting/orderFormat";
 import { formatDateTime } from "@/shared/utils/formatting/formatDate";
 import { ordersApi, ordersKeys } from "@/features/orders";
@@ -31,10 +32,6 @@ export function AdminOrderDetailDrawer({
 
   if (!order) return null;
 
-  const handleOpenChange = (open: boolean) => {
-    if (!open) onClose();
-  };
-
   const active = detailQuery.data ?? order;
   const address = active.shippingAddress;
   const subOrders = active.subOrders ?? [];
@@ -45,7 +42,9 @@ export function AdminOrderDetailDrawer({
   return (
     <AppDialog
       open={Boolean(order)}
-      onOpenChange={handleOpenChange}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
       icon={ReceiptText}
       eyebrow="Order details"
       title={`Order #${refCode}${customerLabel}`}
@@ -54,6 +53,21 @@ export function AdminOrderDetailDrawer({
         <>
           <Badge variant="outline">{active.status}</Badge>
           <Badge variant="secondary">{active.paymentStatus}</Badge>
+          {(active.userId || active.customerName) && (
+            <a
+              href={
+                active.userId
+                  ? PATHS.admin.userDetail(active.userId)
+                  : `${PATHS.admin.users}?search=${encodeURIComponent(active.customerName ?? "")}`
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-0.5 text-caption font-medium text-brand hover:border-brand/50 hover:bg-brand-subtle transition-colors"
+            >
+              <span>{active.customerName ?? "Customer"}</span>
+              <ExternalLink className="size-3" aria-hidden />
+            </a>
+          )}
         </>
       }
       size="xl"
@@ -112,7 +126,19 @@ export function AdminOrderDetailDrawer({
                 className="rounded-lg border border-line bg-surface p-3 space-y-2"
               >
                 <div className="flex items-center justify-between text-caption font-medium text-ink-muted border-b border-line/50 pb-1.5">
-                  <span>{sub.vendor?.businessName ?? "Vendor"}</span>
+                  {sub.vendor?.id ? (
+                    <a
+                      href={PATHS.admin.vendorDetail(sub.vendor.id)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-brand hover:underline"
+                    >
+                      <span>{sub.vendor.businessName ?? "Vendor"}</span>
+                      <ExternalLink className="size-3" aria-hidden />
+                    </a>
+                  ) : (
+                    <span>{sub.vendor?.businessName ?? "Vendor"}</span>
+                  )}
                   <Badge variant="outline" className="text-[10px]">
                     {sub.status}
                   </Badge>
@@ -136,9 +162,20 @@ export function AdminOrderDetailDrawer({
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
-                          <p className="line-clamp-2 break-words font-medium text-ink">
-                            {item.productName}
-                          </p>
+                          <a
+                            href={`${PATHS.admin.products}?tab=all&search=${encodeURIComponent(item.productName)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-medium text-ink hover:text-brand hover:underline"
+                          >
+                            <p className="line-clamp-2 break-words">
+                              {item.productName}
+                            </p>
+                            <ExternalLink
+                              className="size-3 shrink-0 opacity-70"
+                              aria-hidden
+                            />
+                          </a>
                           <p className="text-caption text-ink-muted">
                             {LABELS.quantity}: {item.quantity} ×{" "}
                             {formatInr(item.displayUnitPrice ?? item.unitPrice)}

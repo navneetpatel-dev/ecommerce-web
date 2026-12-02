@@ -7,6 +7,7 @@ import {
   type VariantDraft,
   type VariantDraftErrors,
 } from "./variantDrafts";
+import { findDuplicateVariantErrors } from "./variantDuplicates";
 
 /** The filled variant rows as request bodies + draft image URLs, and validation errors. */
 export function collectVariants(rows: VariantDraft[]) {
@@ -15,6 +16,10 @@ export function collectVariants(rows: VariantDraft[]) {
   for (const row of filled) {
     const rowErrors = validateVariantDraft(row, variantMessages(LABELS));
     if (Object.keys(rowErrors).length) errors[row.key] = rowErrors;
+  }
+  const dupErrors = findDuplicateVariantErrors(filled);
+  for (const [key, dup] of Object.entries(dupErrors)) {
+    errors[key] = { ...dup, ...errors[key] };
   }
   const valid = Object.keys(errors).length === 0;
   return {

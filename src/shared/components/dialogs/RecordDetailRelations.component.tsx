@@ -23,7 +23,20 @@ export function RelatedRecordCard({ item }: { item: RelatedItem }) {
         />
       </div>
       <div className={styles.body}>
-        <p className={styles.name}>{item.name}</p>
+        <p className={styles.name}>
+          {item.href ? (
+            <Link
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-brand hover:underline"
+            >
+              {item.name}
+            </Link>
+          ) : (
+            item.name
+          )}
+        </p>
         {item.path && <p className={styles.path}>{item.path}</p>}
         {item.unavailable && (
           <p className={styles.path}>Deleted or inaccessible record</p>

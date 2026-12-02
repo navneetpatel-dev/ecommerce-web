@@ -5,7 +5,7 @@ import type {
   VariantDraftErrors,
 } from "../../../utils/product-editor/variantDrafts";
 
-import type { ProductVariant } from "@/shared/api/types";
+import type { ProductImage, ProductVariant } from "@/shared/api/types";
 import { ExistingVariantRow } from "./ExistingVariantRow.component";
 
 export function ExistingVariantList(props: {
@@ -13,6 +13,7 @@ export function ExistingVariantList(props: {
   errors: Record<string, VariantDraftErrors>;
   /** The saved variants, to flag the ones that are above the MRP. */
   variants?: ProductVariant[];
+  images?: ProductImage[];
   busyKey: string | null;
   priceLocked: boolean;
   canDelete: boolean;
@@ -26,6 +27,7 @@ export function ExistingVariantList(props: {
         <ExistingVariantRow
           key={row.key}
           draft={row}
+          imageUrl={props.images?.find((img) => img.variantId === row.key)?.url}
           errors={props.errors[row.key]}
           aboveMrp={
             props.variants?.find((variant) => variant.id === row.key)?.aboveMrp

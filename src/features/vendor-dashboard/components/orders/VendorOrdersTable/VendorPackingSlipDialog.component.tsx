@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Package, MapPin } from "lucide-react";
+import { ExternalLink, Package, MapPin } from "lucide-react";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
 import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { Button } from "@/shared/components/ui/button";
 import { Badge } from "@/shared/components/ui/badge";
 import { LABELS } from "@/shared/constants/labels";
+import { PATHS } from "@/shared/constants/paths/paths";
 import { formatInr } from "../../../utils/orders/vendorOrderFormat";
 import type { OrderItem } from "@/shared/api/types";
 import type { VendorSubOrder } from "../../../types/orders/vendorOrders.types";
@@ -130,9 +131,18 @@ export function VendorPackingSlipDialog({
                     className="flex items-center justify-between gap-4 p-3 text-body-sm"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="font-medium text-ink truncate">
-                        {item.productName}
-                      </p>
+                      <a
+                        href={`${PATHS.vendor.products}?search=${encodeURIComponent(item.productName)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-ink hover:text-brand hover:underline max-w-full"
+                      >
+                        <span className="truncate">{item.productName}</span>
+                        <ExternalLink
+                          className="size-3 shrink-0 opacity-70"
+                          aria-hidden
+                        />
+                      </a>
                       {item.variantAttributes &&
                         Object.keys(item.variantAttributes).length > 0 && (
                           <p className="text-[11px] text-ink-muted">

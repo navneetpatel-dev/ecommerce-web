@@ -6,7 +6,6 @@ import {
   applyApiErrorsToManualForm,
   getFormLevelApiError,
 } from "@/shared/utils/api-errors/applyApiFormErrors";
-import type { ProductDetail } from "@/shared/api/types";
 import { notifySuccess } from "@/shared/stores/notifications/toast.store";
 import { productsApi } from "../../api/listing/products.api";
 import type {
@@ -16,51 +15,29 @@ import type {
 import { createProductWithImages } from "../../utils/product-editor/createProductWithImages";
 import { pricingFieldsChanged } from "../../utils/product-editor/pricingChanges";
 import { collectVariants } from "../../utils/product-editor/collectVariants";
-import type {
-  VariantDraft,
-  VariantDraftErrors,
-} from "../../utils/product-editor/variantDrafts";
-import type { ProductEditorStateOptions } from "../../types/product-editor/editorState.types";
-
-interface ProductSaveParams extends ProductEditorStateOptions {
-  vendorId: string;
-  variantRows: VariantDraft[];
-  imageUrls: string[];
-  product: ProductDetail | null;
-  /** Whether a price change on this product needs a written reason. */
-  reasonRequired: boolean;
-  takeReason: () => string | null;
-  /** Whether a pricing change sends this listing back for approval, and the question to ask first. */
-  review: { applies: boolean; ask: (proceed: () => unknown) => void };
-  clearMessages: () => void;
-  resetFormState: () => void;
-  setVariantErrors: (errors: Record<string, VariantDraftErrors>) => void;
-  setSubmitError: (message: string | null) => void;
-  setApiFieldErrors: Parameters<
-    typeof applyApiErrorsToManualForm<ProductListingFormField>
-  >[1];
-}
+import type { ProductSaveParams } from "../../types/product-editor/editorState.types";
 
 /** Creating or updating the product once its form is valid. */
-export function useProductSave({
-  mode,
-  editId,
-  close,
-  onSaved,
-  requireVendor = false,
-  vendorId,
-  variantRows,
-  imageUrls,
-  product,
-  reasonRequired,
-  takeReason,
-  review,
-  clearMessages,
-  resetFormState,
-  setVariantErrors,
-  setSubmitError,
-  setApiFieldErrors,
-}: ProductSaveParams) {
+export function useProductSave(params: ProductSaveParams) {
+  const {
+    mode,
+    editId,
+    close,
+    onSaved,
+    requireVendor = false,
+    vendorId,
+    variantRows,
+    imageUrls,
+    product,
+    reasonRequired,
+    takeReason,
+    review,
+    clearMessages,
+    resetFormState,
+    setVariantErrors,
+    setSubmitError,
+    setApiFieldErrors,
+  } = params;
   const [submitting, setSubmitting] = useState(false);
 
   /** Undefined when no reason is needed, null when one is needed and missing. */
@@ -90,7 +67,6 @@ export function useProductSave({
 
     const reason = editing ? reasonFor(body) : undefined;
     if (reason === null) return;
-
     const goesToReview =
       editing &&
       product !== null &&
@@ -114,7 +90,7 @@ export function useProductSave({
       editing: boolean;
       variants: NonNullable<ReturnType<typeof variantsToCreate>>["bodies"];
       variantImages: string[][];
-      reason: string | undefined;
+      reason?: string;
       goesToReview: boolean;
     },
   ) => {

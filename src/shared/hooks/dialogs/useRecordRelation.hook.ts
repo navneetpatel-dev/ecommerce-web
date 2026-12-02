@@ -8,6 +8,7 @@ import {
 } from "@/shared/api/recordRelations.api";
 import {
   relatedItem,
+  relationHref,
   type RecordRelation,
 } from "@/shared/utils/formatting/recordRelations";
 
@@ -52,23 +53,30 @@ export function useRecordRelation(relation: RecordRelation) {
     const loading =
       (relation.kind === "category" && categories.isPending) ||
       queries[index].isFetching;
+    const displayName = resolved
+      ? resolved.name || preview?.name || relation.label
+      : preview?.name;
+    const fallbackHref = relationHref(relation.kind, id, embedded, displayName);
     return resolved
       ? {
           ...resolved,
-          name: resolved.name || preview?.name || relation.label,
+          name: displayName ?? relation.label,
           imageUrl: resolved.imageUrl ?? preview?.imageUrl ?? null,
-          href: resolved.href ?? preview?.href,
+          href: resolved.href ?? preview?.href ?? fallbackHref,
         }
-      : (preview ?? {
-          id,
-          name: loading
-            ? `Loading ${relation.kind}…`
-            : canResolveRecordRelation(relation.kind)
-              ? `Unavailable ${relation.kind}`
-              : `${fieldLabel(relation.kind)} reference`,
-          imageUrl: null,
-          unavailable: !loading && canResolveRecordRelation(relation.kind),
-        });
+      : preview
+        ? { ...preview, href: preview.href ?? fallbackHref }
+        : {
+            id,
+            name: loading
+              ? `Loading ${relation.kind}…`
+              : canResolveRecordRelation(relation.kind)
+                ? `Unavailable ${relation.kind}`
+                : `${fieldLabel(relation.kind)} reference`,
+            imageUrl: null,
+            href: !loading ? fallbackHref : undefined,
+            unavailable: !loading && canResolveRecordRelation(relation.kind),
+          };
   });
   return { items, copyAll: relation.ids.join(", ") };
 }

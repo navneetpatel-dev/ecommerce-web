@@ -1,8 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
+import { RowActionsContext } from "@/shared/components/DataTable/RowActions/rowActionsContext";
 import {
   StatusDialog,
   type StatusDialogVariant,
@@ -94,9 +95,10 @@ export function AdminConfirmAction({
     onConfirm,
   });
 
+  const inRowMenu = Boolean(useContext(RowActionsContext));
   const triggerButtonClassName = styles.triggerButton(
     resolvedTone,
-    inline,
+    inline || !inRowMenu,
     triggerClassName,
   );
   const confirmButtonLabel = confirmLabel ?? label;

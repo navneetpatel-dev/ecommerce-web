@@ -74,6 +74,9 @@ export interface ProductEditorFormProps {
   loading?: boolean;
   onChange: (patch: Partial<ProductListingFormValues>) => void;
   onImageUrlsChange: (urls: string[]) => void;
+  onImagesChanged?: (
+    updated?: import("@/shared/api/types").ProductDetail,
+  ) => void;
   onValidSubmit: (body: ProductWriteBody) => void;
   onCancel: () => void;
   /** Opens the customer preview of the product as it is in the form (a button at the bottom left). */

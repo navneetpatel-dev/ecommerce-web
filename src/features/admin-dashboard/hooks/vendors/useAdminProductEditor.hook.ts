@@ -102,6 +102,7 @@ export function useAdminProductEditor(onChanged: () => void) {
       loading: form.loading,
       onChange: handleFormChange,
       onImageUrlsChange: handleImageUrlsChange,
+      onImagesChanged: form.onImagesChanged,
       onValidSubmit: form.handleValidSubmit,
       pricingLock: form.pricing.lock,
       review: form.review,

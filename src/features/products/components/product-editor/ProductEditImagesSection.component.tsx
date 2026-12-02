@@ -30,7 +30,7 @@ interface ProductEditImagesSectionProps {
   productId?: string;
   open?: boolean;
   disabled?: boolean;
-  onChanged?: () => void;
+  onChanged?: (updated?: ProductDetail) => void;
 }
 
 /** Shared image manager: view all images, add, replace, reassign variant, delete, set primary. */

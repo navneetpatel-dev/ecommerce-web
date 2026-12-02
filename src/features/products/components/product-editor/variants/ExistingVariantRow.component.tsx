@@ -13,6 +13,7 @@ import { VariantFields } from "./VariantFields.component";
 
 interface ExistingVariantRowProps {
   draft: VariantDraft;
+  imageUrl?: string;
   errors?: VariantDraftErrors;
   aboveMrp?: boolean;
   busy: boolean;
@@ -26,6 +27,7 @@ interface ExistingVariantRowProps {
 /** A saved variant: SKU fixed, everything else editable, saved row by row. */
 export function ExistingVariantRow({
   draft,
+  imageUrl,
   errors,
   aboveMrp,
   busy,
@@ -67,7 +69,7 @@ export function ExistingVariantRow({
     </>
   );
   return (
-    <VariantCard title={draft.sku} actions={actions}>
+    <VariantCard title={draft.sku} imageUrl={imageUrl} actions={actions}>
       {aboveMrp ? (
         <p className={productStatusNoteStyles.rejection}>
           {LABELS.aboveMrpVariant}

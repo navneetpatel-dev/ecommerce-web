@@ -35,6 +35,7 @@ export function ProductEditorForm({
   loading = false,
   onChange,
   onImageUrlsChange,
+  onImagesChanged,
   onValidSubmit,
   onCancel,
   pricingLock,
@@ -81,9 +82,7 @@ export function ProductEditorForm({
     onValidSubmit,
   });
 
-  if (loading) {
-    return <ProductEditorFormSkeleton />;
-  }
+  if (loading) return <ProductEditorFormSkeleton />;
 
   const reviewDialog = review ? (
     <ListingReviewDialog confirm={review.confirm} />
@@ -114,7 +113,6 @@ export function ProductEditorForm({
           getError={getError}
           patchValues={patchValues}
         />
-
         <ProductPoliciesSection
           values={values}
           disabled={disabled}
@@ -123,7 +121,6 @@ export function ProductEditorForm({
           pricingLock={pricingLock}
           fieldNotes={review?.fieldNotes}
         />
-
         <ProductMediaSection
           values={values}
           draftUploadId={draftUploadId}
@@ -131,14 +128,12 @@ export function ProductEditorForm({
           getError={getError}
           patchValues={patchValues}
         />
-
         <ProductSeoSection
           values={values}
           disabled={disabled}
           getError={getError}
           patchValues={patchValues}
         />
-
         {showImages ? (
           <ProductImagesSection
             imageUrls={imageUrls}
@@ -151,6 +146,7 @@ export function ProductEditorForm({
           <ProductEditImagesSection
             product={savedProduct}
             disabled={disabled}
+            onChanged={onImagesChanged}
           />
         )}
 
