@@ -8,7 +8,6 @@ import { cn } from "@/shared/utils/dom/cn";
 
 export const VENDOR_ORDERS_TABLE_STYLES = {
   root: "space-y-4",
-  heading: "text-[1.375rem] font-semibold text-ink",
   emptyState:
     "rounded-md border border-line bg-surface p-4 px-4 py-14 text-center text-ink-muted",
   cellData: TABLE_DATA_CELL_CLASS,

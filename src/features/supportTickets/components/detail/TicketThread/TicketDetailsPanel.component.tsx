@@ -26,6 +26,7 @@ interface TicketDetailsPanelProps {
   showResolve: boolean;
   canReopen: boolean;
   canManage: boolean;
+  canClose: boolean;
   resolvePending: boolean;
   reopenPending: boolean;
   closePending: boolean;
@@ -150,7 +151,7 @@ export function TicketDetailsPanel(props: TicketDetailsPanelProps) {
           />
         ) : null}
 
-        {props.showResolve || props.canReopen || canManage ? (
+        {props.showResolve || props.canReopen || props.canClose ? (
           <div className={styles.actionsRow}>
             {props.showResolve ? (
               <Button
@@ -174,7 +175,7 @@ export function TicketDetailsPanel(props: TicketDetailsPanelProps) {
                 {LABELS.ticketReopen}
               </Button>
             ) : null}
-            {canManage ? (
+            {props.canClose ? (
               <Button
                 type="button"
                 variant="outline"

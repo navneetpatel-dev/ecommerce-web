@@ -47,9 +47,6 @@ export function VendorOrdersTable(props: VendorOrdersTableProps) {
   if (isEmpty) {
     return (
       <div className={VENDOR_ORDERS_TABLE_STYLES.root}>
-        <h2 className={VENDOR_ORDERS_TABLE_STYLES.heading}>
-          {LABELS.orderManagement}
-        </h2>
         <div className={VENDOR_ORDERS_TABLE_STYLES.emptyState}>
           {LABELS.noOrdersFound}
         </div>
@@ -59,10 +56,6 @@ export function VendorOrdersTable(props: VendorOrdersTableProps) {
 
   return (
     <div className={VENDOR_ORDERS_TABLE_STYLES.root}>
-      <h2 className={VENDOR_ORDERS_TABLE_STYLES.heading}>
-        {LABELS.orderManagement}
-      </h2>
-
       {/* Below lg: card list */}
       <VendorSubOrderCards
         rows={rows}

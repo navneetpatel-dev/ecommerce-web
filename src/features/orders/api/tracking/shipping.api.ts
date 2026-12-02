@@ -14,15 +14,23 @@ export interface TrackingLookupResult {
   preferredRedeliverySlot?: string | null;
   codAmount?: number | null;
   codCollected?: boolean;
+  subOrder?: { order?: { userId: string } | null } | null;
 }
+
+type RescheduledShipment = Omit<TrackingLookupResult, "lastUpdate"> & {
+  updatedAt: string;
+};
 
 export const shippingApi = {
   tracking: (trackingNumber: string) =>
     apiClient.get<TrackingLookupResult>(API.shipping.tracking(trackingNumber)),
   /** A day (tomorrow to 14 days ahead) and a window (B-45). */
-  reschedule: (trackingNumber: string, choice: RedeliveryChoice) =>
-    apiClient.post<TrackingLookupResult>(
-      API.shipping.reschedule(trackingNumber),
-      choice,
-    ),
+  reschedule: async (trackingNumber: string, choice: RedeliveryChoice) => {
+    const { updatedAt, ...shipment } =
+      await apiClient.post<RescheduledShipment>(
+        API.shipping.reschedule(trackingNumber),
+        choice,
+      );
+    return { ...shipment, lastUpdate: updatedAt };
+  },
 };

@@ -30,12 +30,7 @@ export function useSubOrderShipmentTracking(
   const isFailed = shipment.status === SHIPMENT_STATUS.FAILED;
   const isRtoInitiated = shipment.status === SHIPMENT_STATUS.RTO_INITIATED;
   const hasAttempts = Boolean(shipment.attempts?.length);
-  const hasCod = shipment.codAmount != null;
-
-  const codLabel =
-    shipment.codAmount != null
-      ? formatCodAmountLabel(shipment.codAmount, shipment.codCollected)
-      : null;
+  const codLabel = formatCodAmountLabel(shipment);
 
   const failureMessage = shipment.failureReason
     ? `Delivery attempt failed: ${shipment.failureReason}`
@@ -49,7 +44,6 @@ export function useSubOrderShipmentTracking(
     isFailed,
     isRtoInitiated,
     hasAttempts,
-    hasCod,
     codLabel,
     failureMessage,
   };

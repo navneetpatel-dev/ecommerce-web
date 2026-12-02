@@ -67,20 +67,20 @@ export function useTicketThreadState(ticket: SupportTicket, mode: RoleMode) {
 
   const canManage =
     mode === "admin" && hasPermission(PERMISSIONS.TICKET_MANAGE);
-  // The shopper can also mark their own ticket solved, and reopen a resolved
-  // or closed one within the window (B-48).
+  const isReporter = currentUserId === ticket.customerId;
   const canReopen =
     (ticket.status === SUPPORT_TICKET_STATUS.RESOLVED ||
       ticket.status === SUPPORT_TICKET_STATUS.CLOSED) &&
-    mode === "customer" &&
+    isReporter &&
     withinReopenWindow;
   const canRate =
-    mode === "customer" &&
+    isReporter &&
     ticket.customerSatisfactionRating == null &&
     (ticket.status === SUPPORT_TICKET_STATUS.RESOLVED ||
       (ticket.status === SUPPORT_TICKET_STATUS.CLOSED &&
         Boolean(ticket.resolvedAt)));
   const replyClosed = ticket.status === SUPPORT_TICKET_STATUS.CLOSED;
+  const canClose = !replyClosed && (canManage || isReporter);
   const replyNeedsReopen = ticket.status === SUPPORT_TICKET_STATUS.RESOLVED;
   const replyBlocked = replyClosed || replyNeedsReopen;
   const showResolve =
@@ -113,6 +113,8 @@ export function useTicketThreadState(ticket: SupportTicket, mode: RoleMode) {
     existingImageCount,
     existingVideoCount,
     canManage,
+    isReporter,
+    canClose,
     canReopen,
     canRate,
     replyBlocked,

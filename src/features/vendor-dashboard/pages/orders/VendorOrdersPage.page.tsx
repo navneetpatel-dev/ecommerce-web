@@ -19,6 +19,9 @@ export function VendorOrdersPage() {
 
   return (
     <RequirePermission permission={PERMISSIONS.SUBORDER_MANAGE}>
+      <h1 className={vendorPagesStyles.pageHeading}>
+        {LABELS.orderManagement}
+      </h1>
       <VendorOrdersFilters {...orders.filters} />
       {orders.statusError ? (
         <p role="alert" className={vendorPagesStyles.errorAlert}>

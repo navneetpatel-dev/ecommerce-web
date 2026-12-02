@@ -29,7 +29,6 @@ export function SubOrderShipmentTracking({
     isFailed,
     isRtoInitiated,
     hasAttempts,
-    hasCod,
     codLabel,
     failureMessage,
   } = useSubOrderShipmentTracking(shipment, orderId);
@@ -54,7 +53,7 @@ export function SubOrderShipmentTracking({
       {isOutForDelivery ? (
         <p className={styles.bannerNotice}>Your order is out for delivery.</p>
       ) : null}
-      {hasCod ? <p className={styles.codAmount}>{codLabel}</p> : null}
+      {codLabel ? <p className={styles.codAmount}>{codLabel}</p> : null}
       {hasAttempts && shipment.attempts ? (
         <ShipmentAttemptsList attempts={shipment.attempts} />
       ) : null}

@@ -1,6 +1,7 @@
 "use client";
 
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
+import { formatCodAmountLabel } from "@/features/orders";
 import { LABELS } from "@/shared/constants/labels";
 import type { SubOrderRow } from "../../../types/orders/vendorOrders.types";
 import { formatInr } from "../../../utils/orders/vendorOrderFormat";
@@ -27,6 +28,8 @@ export function VendorSubOrderCards(props: VendorSubOrderCardsProps) {
     )
       .replace(/^#/, "")
       .toUpperCase();
+    const shipment = row.subOrder.shipment;
+    const codLabel = shipment ? formatCodAmountLabel(shipment, "COD") : null;
     return (
       <li key={row.subOrder.id} className={VENDOR_ORDERS_TABLE_STYLES.cardItem}>
         <div className={VENDOR_ORDERS_TABLE_STYLES.cardHeader}>
@@ -47,15 +50,12 @@ export function VendorSubOrderCards(props: VendorSubOrderCardsProps) {
         <p className={VENDOR_ORDERS_TABLE_STYLES.cardSubtotal}>
           {formatInr(row.subOrder.subtotal)}
         </p>
-        {row.subOrder.shipment && (
+        {shipment && (
           <div className={VENDOR_ORDERS_TABLE_STYLES.cardShipmentWrap}>
-            <StatusBadge status={row.subOrder.shipment.status} />
-            {row.subOrder.shipment.codAmount != null && (
-              <p className={VENDOR_ORDERS_TABLE_STYLES.mutedText}>
-                COD: {formatInr(row.subOrder.shipment.codAmount)}{" "}
-                {row.subOrder.shipment.codCollected ? "(collected)" : "(due)"}
-              </p>
-            )}
+            <StatusBadge status={shipment.status} />
+            {codLabel ? (
+              <p className={VENDOR_ORDERS_TABLE_STYLES.mutedText}>{codLabel}</p>
+            ) : null}
           </div>
         )}
         {row.subOrder.returnRequests?.length ? (

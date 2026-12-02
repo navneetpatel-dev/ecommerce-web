@@ -2,7 +2,7 @@ import { memo } from "react";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { LABELS } from "@/shared/constants/labels";
 import type { SubOrderRow } from "../../../types/orders/vendorOrders.types";
-import { formatInr } from "../../../utils/orders/vendorOrderFormat";
+import { formatCodAmountLabel } from "@/features/orders";
 import { VENDOR_ORDERS_TABLE_STYLES } from "../../../styles/orders/vendorOrdersTable.styles";
 
 interface ShipmentCellProps {
@@ -21,18 +21,14 @@ export const ShipmentCell = memo(function ShipmentCell({
     );
   }
 
-  const hasCodAmount = shipment.codAmount != null;
-  const codCollectedLabel = shipment.codCollected ? "(collected)" : "(due)";
-  const codLine = hasCodAmount ? (
-    <p className={VENDOR_ORDERS_TABLE_STYLES.mutedText}>
-      COD: {formatInr(shipment.codAmount as number)} {codCollectedLabel}
-    </p>
-  ) : null;
+  const codLabel = formatCodAmountLabel(shipment, "COD");
 
   return (
     <div className={VENDOR_ORDERS_TABLE_STYLES.shipmentStack}>
       <StatusBadge status={shipment.status} />
-      {codLine}
+      {codLabel ? (
+        <p className={VENDOR_ORDERS_TABLE_STYLES.mutedText}>{codLabel}</p>
+      ) : null}
     </div>
   );
 });

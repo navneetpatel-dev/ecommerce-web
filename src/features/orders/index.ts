@@ -1,6 +1,7 @@
 // Orders feature — public API
 export { useMyOrders, useOrder, ordersKeys } from "./api/orders/orders.queries";
 export { formatInrCompact } from "./utils/detail/format";
+export { formatCodAmountLabel } from "./utils/tracking/codLabel";
 export { ordersApi, subOrdersApi } from "./api/orders/orders.api";
 export { OrderHistoryPage } from "./pages/list/OrderHistoryPage.page";
 export { OrderDetailPage } from "./pages/detail/OrderDetailPage.page";

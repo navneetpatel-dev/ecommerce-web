@@ -9,6 +9,7 @@ vi.mock("../../../api/tracking/shipping.api", () => ({
 import { shippingApi } from "../../../api/tracking/shipping.api";
 
 const tracking = vi.mocked(shippingApi.tracking);
+const reschedule = vi.mocked(shippingApi.reschedule);
 
 function resultWith(status: string) {
   return { status, trackingNumber: "TRK1" };
@@ -30,6 +31,7 @@ async function lookupTrackingNumber(
 beforeEach(() => {
   vi.useFakeTimers();
   tracking.mockReset();
+  reschedule.mockReset();
 });
 
 afterEach(() => {
@@ -80,5 +82,25 @@ describe("useTrackingLookup refresh", () => {
 
     expect(hook.result.current.result?.status).toBe("IN_TRANSIT");
     expect(hook.result.current.error).toBeNull();
+  });
+
+  it("refreshes and reschedules the displayed parcel while a new number is being typed", async () => {
+    tracking.mockResolvedValue(resultWith("FAILED") as never);
+    reschedule.mockResolvedValue(resultWith("IN_TRANSIT") as never);
+    const hook = renderHook(() => useTrackingLookup());
+    await lookupTrackingNumber(hook);
+
+    act(() => hook.result.current.setTrackingNumber("TRK2"));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(60_000);
+    });
+
+    expect(tracking).toHaveBeenLastCalledWith("TRK1");
+    const choice = { date: "2026-12-03", window: "MORNING" } as const;
+    await act(async () => {
+      await hook.result.current.reschedule(choice);
+    });
+
+    expect(reschedule).toHaveBeenCalledWith("TRK1", choice);
   });
 });

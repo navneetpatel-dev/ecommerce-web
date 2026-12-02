@@ -12,9 +12,8 @@ import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 const TRACKING_REFRESH_INTERVAL_MS = 60_000;
 
 /**
- * Customer-facing settled states. FAILED/RTO_INITIATED are not among them
- * (they are still actionable here via reschedule), and nothing
- * more will ever change on the page once one of these is showing.
+ * Stop polling once the shipment reaches a settled state. A failed delivery may
+ * be rescheduled, and a parcel returning to the seller can still arrive there.
  */
 const SETTLED_STATUSES = new Set(["DELIVERED", "RTO_DELIVERED", "CANCELLED"]);
 
@@ -38,11 +37,15 @@ export function useTrackingLookup() {
   };
 
   const reschedule = async (choice: RedeliveryChoice) => {
+    const activeNumber = result?.trackingNumber;
+    if (!activeNumber) return;
     setIsRescheduling(true);
     setError(null);
     try {
-      const data = await shippingApi.reschedule(trackingNumber, choice);
-      setResult(data);
+      const data = await shippingApi.reschedule(activeNumber, choice);
+      setResult((current) =>
+        current?.trackingNumber === activeNumber ? data : current,
+      );
     } catch (rescheduleError) {
       setError(
         getApiErrorMessage(rescheduleError, "Could not reschedule delivery."),
@@ -59,12 +62,14 @@ export function useTrackingLookup() {
    * replace a good status with an error banner.
    */
   useEffect(() => {
-    if (!result || SETTLED_STATUSES.has(result.status)) return;
+    if (!result?.trackingNumber || SETTLED_STATUSES.has(result.status)) return;
+    const activeNumber = result.trackingNumber;
 
     const refresh = async () => {
       if (document.visibilityState !== "visible") return;
       try {
-        setResult(await shippingApi.tracking(trackingNumber));
+        const updated = await shippingApi.tracking(activeNumber);
+        setResult((current) => (current === result ? updated : current));
       } catch {
         // Transient (offline, 5xx): keep the last known status on screen.
       }
@@ -75,7 +80,7 @@ export function useTrackingLookup() {
       TRACKING_REFRESH_INTERVAL_MS,
     );
     return () => window.clearInterval(timer);
-  }, [result, trackingNumber]);
+  }, [result]);
 
   return {
     trackingNumber,

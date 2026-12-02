@@ -1,16 +1,17 @@
 "use client";
 
+import { SHIPMENT_STATUS } from "@/shared/constants/statuses";
+import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import type { TrackingLookupResult } from "../../api/tracking/shipping.api";
 import { formatCodAmountLabel } from "../../utils/tracking/codLabel";
 
-const RESCHEDULABLE_STATUSES = ["FAILED", "RTO_INITIATED"];
-
 export function useTrackingResult(result: TrackingLookupResult) {
-  const canReschedule = RESCHEDULABLE_STATUSES.includes(result.status);
-  const codLabel =
-    result.codAmount != null
-      ? formatCodAmountLabel(result.codAmount, result.codCollected)
-      : null;
+  const userId = useAuthStore((state) => state.currentUser?.id);
+  const canReschedule =
+    result.status === SHIPMENT_STATUS.FAILED &&
+    userId != null &&
+    userId === result.subOrder?.order?.userId;
+  const codLabel = formatCodAmountLabel(result);
 
   return { canReschedule, codLabel };
 }

@@ -49,6 +49,8 @@ export function TicketThread({ ticket, mode }: Props) {
     existingVideoCount,
     useVirtual,
     canManage,
+    isReporter,
+    canClose,
     canReopen,
     canRate,
     replyBlocked,
@@ -76,7 +78,7 @@ export function TicketThread({ ticket, mode }: Props) {
     ? canReopen
       ? LABELS.ticketClosedCanReopenNotice
       : LABELS.ticketClosedNotice
-    : mode === "customer"
+    : isReporter
       ? LABELS.ticketMustReopenToReplyCustomer
       : LABELS.ticketMustReopenToReplyStaff;
 
@@ -140,6 +142,7 @@ export function TicketThread({ ticket, mode }: Props) {
               showResolve={showResolve}
               canReopen={canReopen}
               canManage={canManage}
+              canClose={canClose}
               resolvePending={resolve.isPending}
               reopenPending={reopen.isPending}
               closePending={close.isPending}
