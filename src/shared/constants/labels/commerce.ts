@@ -9,6 +9,10 @@ export const commerceLabels = {
   ratingOutOfFive: "Rated {value} out of 5",
   noReviewsYet: "No reviews",
   rateStar: "Rate {count} out of 5 stars",
+  productDraftVendorFixed:
+    "This saved draft already belongs to the original seller. Keep that seller selected to finish this draft.",
+  productDraftIncomplete:
+    "Your draft was saved, but some options or images failed. Keep this form open, correct the failed entries, and save again to retry. Completed items will be kept.",
   productImagesPartialFailure:
     "Product saved, but {count} image(s) could not be attached — add them from the product's images.",
   addToCart: "Add to cart",
@@ -65,6 +69,7 @@ export const commerceLabels = {
   taxInclusiveGst: "Inclusive of all taxes (GST {percent}%)",
   taxInclusiveEstimate: "Approx. ₹{amount} including GST",
   priceFrom: "From",
+  priceFromAllOptions: "From (including sold-out options)",
   hsnCodeLabel: "HSN {code}",
   warranty: "Warranty",
   warrantyManufacturer: "manufacturer warranty",

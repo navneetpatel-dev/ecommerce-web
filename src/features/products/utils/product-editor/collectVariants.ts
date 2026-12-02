@@ -23,6 +23,7 @@ export function collectVariants(rows: VariantDraft[]) {
   }
   const valid = Object.keys(errors).length === 0;
   return {
+    keys: filled.map((row) => row.key),
     errors,
     bodies: valid ? filled.map(toVariantBody) : null,
     variantImages: valid ? filled.map((row) => row.imageUrls ?? []) : [],

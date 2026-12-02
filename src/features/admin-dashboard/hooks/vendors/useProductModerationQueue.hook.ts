@@ -33,16 +33,19 @@ export function useProductModerationQueue() {
   // A Super Admin who prepared a listing is refused as approver; they may approve it with a reason.
   const [ownWorkId, setOwnWorkId] = useState<string | null>(null);
 
+  const [ownWorkRevision, setOwnWorkRevision] = useState<string>();
+
   const onApprove = useCallback(
-    async (id: string) => {
+    async (id: string, reviewRevision?: string) => {
       try {
-        await approve.mutateAsync({ id });
+        await approve.mutateAsync({ id, reviewRevision });
       } catch (err: unknown) {
         if (
           isSuperAdmin &&
           isApiErrorCode(err, ERROR_CODES.PRODUCT_APPROVER_NOT_INDEPENDENT)
         ) {
           setOwnWorkId(id);
+          setOwnWorkRevision(reviewRevision);
           return;
         }
         throw err;
@@ -55,17 +58,21 @@ export function useProductModerationQueue() {
   const onApproveOwnWork = useCallback(
     async (ownWorkReason: string) => {
       if (!ownWorkId) return;
-      await approve.mutateAsync({ id: ownWorkId, ownWorkReason });
+      await approve.mutateAsync({
+        id: ownWorkId,
+        ownWorkReason,
+        reviewRevision: ownWorkRevision,
+      });
       setOwnWorkId(null);
       list.reload();
     },
-    [approve, list, ownWorkId],
+    [approve, list, ownWorkId, ownWorkRevision],
   );
   const closeOwnWork = useCallback(() => setOwnWorkId(null), []);
 
   const onReject = useCallback(
-    async (id: string, note: string) => {
-      await reject.mutateAsync({ id, note });
+    async (id: string, note: string, reviewRevision?: string) => {
+      await reject.mutateAsync({ id, note, reviewRevision });
       list.reload();
     },
     [reject, list],

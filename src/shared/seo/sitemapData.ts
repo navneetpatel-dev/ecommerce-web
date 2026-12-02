@@ -29,19 +29,35 @@ export async function getCategoryPaths(): Promise<string[][]> {
 }
 
 /** Page size for sitemap vendor enumeration — loop until a short page. */
-const SITEMAP_VENDOR_PAGE_SIZE = 200;
+const SITEMAP_VENDOR_PAGE_SIZE = 100;
 /** Hard stop so an unbounded vendor list cannot hang the sitemap build. */
 const SITEMAP_MAX_VENDORS = 5_000;
 
 export async function getLiveVendorSlugs(): Promise<string[]> {
   const slugs: string[] = [];
   for (let page = 1; slugs.length < SITEMAP_MAX_VENDORS; page += 1) {
-    const data = await fetchSeoApi<{ items: Array<{ slug: string }> }>(
+    const data = await fetchSeoApi<Array<{ slug: string }>>(
       API.vendors.storefront(`page=${page}&limit=${SITEMAP_VENDOR_PAGE_SIZE}`),
     );
-    if (!data?.items?.length) break;
-    slugs.push(...data.items.map((vendor) => vendor.slug));
-    if (data.items.length < SITEMAP_VENDOR_PAGE_SIZE) break;
+    if (!data?.length) break;
+    slugs.push(...data.map((vendor) => vendor.slug));
+    if (data.length < SITEMAP_VENDOR_PAGE_SIZE) break;
   }
   return slugs;
+}
+
+/** The product API uses page numbers and returns an array inside its data envelope. */
+export async function getLiveProductSlugs(): Promise<string[]> {
+  const slugs = new Set<string>();
+  const pageSize = 100;
+  for (let page = 1; slugs.size < 50_000; page += 1) {
+    const products = await fetchSeoApi<Array<{ slug: string }>>(
+      API.products.list(`view=shop&limit=${pageSize}&page=${page}`),
+    );
+    if (!products?.length) break;
+    const previous = slugs.size;
+    for (const product of products) slugs.add(product.slug);
+    if (products.length < pageSize || slugs.size === previous) break;
+  }
+  return [...slugs].slice(0, 50_000);
 }

@@ -1,3 +1,4 @@
+import type { VariantWriteBody } from "../../api/listing/products.api";
 import type { ProductDetail } from "@/shared/api/types";
 import type { applyApiErrorsToManualForm } from "@/shared/utils/api-errors/applyApiFormErrors";
 import type { ProductListingFormField } from "../../schemas/listing-form/products.schema";
@@ -17,6 +18,7 @@ export interface ProductEditorStateOptions {
 }
 
 export interface ProductSaveParams extends ProductEditorStateOptions {
+  creationKey: string;
   vendorId: string;
   variantRows: VariantDraft[];
   imageUrls: string[];
@@ -31,4 +33,13 @@ export interface ProductSaveParams extends ProductEditorStateOptions {
   setApiFieldErrors: Parameters<
     typeof applyApiErrorsToManualForm<ProductListingFormField>
   >[1];
+}
+
+export interface ProductSaveOptions {
+  editing: boolean;
+  variants: VariantWriteBody[];
+  variantImages: string[][];
+  variantKeys: string[];
+  reason?: string;
+  goesToReview: boolean;
 }

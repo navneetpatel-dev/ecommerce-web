@@ -16,8 +16,12 @@ import { ReviewChanges } from "../ReviewChanges/ReviewChanges.component";
 interface ProductModerationPreviewModalProps {
   product: ProductDetail | null;
   onClose: () => void;
-  onApprove: (id: string) => void | Promise<unknown>;
-  onReject: (id: string, note: string) => void | Promise<unknown>;
+  onApprove: (id: string, reviewRevision?: string) => void | Promise<unknown>;
+  onReject: (
+    id: string,
+    note: string,
+    reviewRevision?: string,
+  ) => void | Promise<unknown>;
   rowBusy?: boolean;
 }
 
@@ -41,12 +45,16 @@ export function ProductModerationPreviewModal({
   };
 
   const handleApprove = async () => {
-    await onApprove(product.id);
+    await onApprove(product.id, (detailQuery.data ?? product).reviewRevision);
     onClose();
   };
 
   const handleReject = async (note?: string) => {
-    await onReject(product.id, note ?? "");
+    await onReject(
+      product.id,
+      note ?? "",
+      (detailQuery.data ?? product).reviewRevision,
+    );
     onClose();
   };
 

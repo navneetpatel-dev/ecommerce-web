@@ -12,7 +12,6 @@ import {
 } from "./fetchSeoApi";
 import { API } from "@/shared/constants/apiRoutes";
 import { PATHS } from "@/shared/constants/paths/paths";
-import { PRODUCT_STATUS } from "@/shared/constants/statuses";
 import { LABELS } from "@/shared/constants/labels";
 import { customerPrice } from "@/shared/utils/pricing/customerPrice";
 
@@ -126,30 +125,6 @@ export async function getCategories(): Promise<CategorySeoData[]> {
   }));
 }
 
-/** Page size for sitemap product enumeration — loop until a short page. */
-const SITEMAP_PRODUCT_PAGE_SIZE = 500;
-/** Hard stop so an unbounded catalog cannot hang the sitemap build. */
-const SITEMAP_MAX_PRODUCTS = 50_000;
-
-export async function getLiveProductSlugs(): Promise<string[]> {
-  const slugs: string[] = [];
-  for (
-    let offset = 0;
-    offset < SITEMAP_MAX_PRODUCTS;
-    offset += SITEMAP_PRODUCT_PAGE_SIZE
-  ) {
-    const data = await fetchSeoApi<{ items: BackendProduct[] }>(
-      API.products.list(
-        `status=${PRODUCT_STATUS.LIVE}&limit=${SITEMAP_PRODUCT_PAGE_SIZE}&offset=${offset}`,
-      ),
-    );
-    if (!data?.items?.length) break;
-    slugs.push(...data.items.map((p) => p.slug));
-    if (data.items.length < SITEMAP_PRODUCT_PAGE_SIZE) break;
-  }
-  return slugs;
-}
-
 export async function getCategorySlugs(): Promise<
   { name: string; slug: string }[]
 > {
@@ -166,3 +141,5 @@ export async function getCategorySlugs(): Promise<
   collect(categories);
   return result;
 }
+
+export { getLiveProductSlugs } from "./sitemapData";

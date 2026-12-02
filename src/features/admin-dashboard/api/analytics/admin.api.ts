@@ -149,14 +149,19 @@ export const adminApi = {
     apiClient.get<ReviewChange[]>(API.products.reviewChanges(id)),
 
   /** `ownWorkReason`: a Super Admin approving a listing they prepared themselves. */
-  approveProduct: (id: string, ownWorkReason?: string) =>
-    apiClient.post<{ message: string }>(
-      API.products.approve(id),
-      ownWorkReason ? { ownWorkReason } : {},
-    ),
-  rejectProduct: (id: string, rejectionNote: string) =>
+  approveProduct: (
+    id: string,
+    ownWorkReason?: string,
+    reviewRevision?: string,
+  ) =>
+    apiClient.post<{ message: string }>(API.products.approve(id), {
+      reviewRevision,
+      ...(ownWorkReason ? { ownWorkReason } : {}),
+    }),
+  rejectProduct: (id: string, rejectionNote: string, reviewRevision?: string) =>
     apiClient.post<{ message: string }>(API.products.reject(id), {
       rejectionNote,
+      reviewRevision,
     }),
   /** The vendor is emailed `reason`. */
   archiveProduct: (id: string, reason: string) =>

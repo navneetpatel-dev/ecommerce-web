@@ -10,7 +10,6 @@ import { useProductList } from "../../api/listing/products.queries";
 // Kept in sync with SortOptionsList.component.tsx's SORT_OPTIONS — see its comment for why
 // "Popular" isn't offered (byte-identical backend query to "Trending").
 export const SORT_OPTIONS = [
-  { value: "trending", label: "Trending" },
   { value: "newest", label: "Newest" },
   { value: "price_asc", label: "Price Low to High" },
   { value: "price_desc", label: "Price High to Low" },

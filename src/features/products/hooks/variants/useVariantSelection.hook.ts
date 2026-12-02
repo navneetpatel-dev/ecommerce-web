@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { selectableVariants } from "../../utils/variants/variantSelection/selectableVariants";
 import type { ProductVariant } from "@/shared/api/types";
 import {
   changedGroupsForOption,
@@ -23,14 +24,19 @@ interface VariantSelectionOptions {
 }
 
 export function useVariantSelection(
-  variants: ProductVariant[],
+  rawVariants: ProductVariant[],
   basePrice: number,
   baseStock: number,
   { initialVariantId }: VariantSelectionOptions = {},
 ) {
+  const variants = useMemo(
+    () => selectableVariants(rawVariants),
+    [rawVariants],
+  );
   const variantKey = useMemo(
-    () => variants.map((variant) => variant.id).join("|"),
-    [variants],
+    () =>
+      `${variants.map((variant) => `${variant.id}:${JSON.stringify(variant.attributes)}`).join("|")}:${initialVariantId ?? ""}`,
+    [variants, initialVariantId],
   );
   const [selectionState, setSelectionState] = useState(() => ({
     key: variantKey,

@@ -9,17 +9,26 @@ export function useProductModeration() {
     mutationFn: ({
       id,
       ownWorkReason,
+      reviewRevision,
     }: {
       id: string;
       ownWorkReason?: string;
-    }) => adminApi.approveProduct(id, ownWorkReason),
+      reviewRevision?: string;
+    }) => adminApi.approveProduct(id, ownWorkReason, reviewRevision),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: adminKeys.products.all }),
   });
 
   const reject = useMutation({
-    mutationFn: ({ id, note }: { id: string; note: string }) =>
-      adminApi.rejectProduct(id, note),
+    mutationFn: ({
+      id,
+      note,
+      reviewRevision,
+    }: {
+      id: string;
+      note: string;
+      reviewRevision?: string;
+    }) => adminApi.rejectProduct(id, note, reviewRevision),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: adminKeys.products.all }),
   });

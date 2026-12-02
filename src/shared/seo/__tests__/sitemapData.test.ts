@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getCategoryPaths, getLiveVendorSlugs } from "../sitemapData";
+import {
+  getCategoryPaths,
+  getLiveVendorSlugs,
+  getLiveProductSlugs,
+} from "../sitemapData";
 
 function mockApi(payload: unknown, ok = true) {
   vi.stubGlobal(
@@ -67,7 +71,7 @@ describe("getCategoryPaths", () => {
 
 describe("getLiveVendorSlugs", () => {
   it("stops after a short page instead of looping forever", async () => {
-    mockApi({ items: [{ slug: "loom-co" }, { slug: "kala-store" }] });
+    mockApi([{ slug: "loom-co" }, { slug: "kala-store" }]);
 
     await expect(getLiveVendorSlugs()).resolves.toEqual([
       "loom-co",
@@ -80,5 +84,31 @@ describe("getLiveVendorSlugs", () => {
     mockApi(null, false);
 
     await expect(getLiveVendorSlugs()).resolves.toEqual([]);
+  });
+});
+
+describe("getLiveProductSlugs", () => {
+  it("uses the API page limit and array envelope, and advances pages", async () => {
+    const first = Array.from({ length: 100 }, (_, index) => ({
+      slug: `product-${index}`,
+    }));
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ success: true, data: first }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ success: true, data: [{ slug: "last-product" }] }),
+      });
+    vi.stubGlobal("fetch", request);
+    expect(await getLiveProductSlugs()).toHaveLength(101);
+    expect(request.mock.calls[0][0]).toContain("view=shop&limit=100&page=1");
+    expect(request.mock.calls[1][0]).toContain("view=shop&limit=100&page=2");
+  });
+  it("degrades to an empty list on an unavailable product API", async () => {
+    mockApi(null, false);
+    await expect(getLiveProductSlugs()).resolves.toEqual([]);
   });
 });

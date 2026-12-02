@@ -16,6 +16,7 @@ export interface ProductListItem {
   showMrp?: boolean;
   /** True when variants sell at different prices: `basePrice` is the lowest ("From ₹…"). */
   hasPriceRange?: boolean;
+  fromPriceUnavailable?: boolean;
   /** The highest variant price (API-computed). */
   priceRangeMax?: number;
   brand?: string | null;
@@ -77,6 +78,7 @@ export interface ProductSecondaryCategory {
 }
 
 export interface ProductDetail extends ProductListItem {
+  reviewRevision?: string;
   description: string;
   specs?: Record<string, string>;
   highlights?: string[];

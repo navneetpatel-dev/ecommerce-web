@@ -2,13 +2,8 @@ import { SelectItem } from "@/shared/components/ui/select";
 import { LABELS } from "@/shared/constants/labels";
 import { RELEVANCE_SORT } from "../../../constants/listing/searchSort";
 
-// "Popular" is deliberately not offered here: the backend (products.repository.ts's
-// buildListOrder) maps trending/popular/rating to the identical `avgRating DESC, createdAt DESC`
-// query — no separate popularity signal (order/view counts) exists yet. Keeping both "Trending"
-// and "Popular" as user-selectable options would silently produce the same results for either
-// choice, reading as broken sorting. "Top Rated" stays: it genuinely does sort by rating.
+// Trending/popular remain API aliases; customer controls offer distinct sorts.
 export const SORT_OPTIONS = [
-  { value: "trending", labelKey: "sortTrending" as const },
   { value: "newest", labelKey: "sortNewest" as const },
   { value: "price_asc", labelKey: "sortPriceLowHigh" as const },
   { value: "price_desc", labelKey: "sortPriceHighLow" as const },

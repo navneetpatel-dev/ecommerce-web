@@ -2,7 +2,7 @@
 export const homeLabels = {
   featuredCollections: "Featured collections",
   featuredThisWeek: "Featured this week",
-  trendingNow: "Trending now",
+  trendingNow: "Top rated",
   pauseSlideshow: "Pause slideshow",
   playSlideshow: "Play slideshow",
   newsletter: "Newsletter",

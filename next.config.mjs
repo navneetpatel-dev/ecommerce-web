@@ -8,6 +8,7 @@ const withBundleAnalyzer = bundleAnalyzer({
 const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:9000";
 
 const isDev = process.env.NODE_ENV === "development";
+const configuredApiOrigin = new URL(apiUrl).origin;
 
 /**
  * Pragmatic CSP: keeps Next's inline runtime (theme bootstrap, hydration
@@ -26,7 +27,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https:",
   "media-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self' https: wss:${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https: wss: ${configuredApiOrigin}${isDev ? " ws:" : ""}`,
   "frame-src https://api.razorpay.com https://checkout.razorpay.com",
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",

@@ -98,6 +98,7 @@ export function useProductEditorState(options: ProductEditorStateOptions) {
 
   const { submitting, handleValidSubmit } = useProductSave({
     ...options,
+    creationKey: draftUploadId,
     vendorId,
     variantRows,
     imageUrls,

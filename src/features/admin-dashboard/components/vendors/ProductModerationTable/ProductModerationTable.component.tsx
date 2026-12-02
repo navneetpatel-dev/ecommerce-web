@@ -14,8 +14,12 @@ import type { ProductDetail } from "@/shared/api/types";
 
 export interface ProductModerationTableProps {
   products: ProductDetail[];
-  onApprove: (id: string) => void | Promise<unknown>;
-  onReject: (id: string, note: string) => void | Promise<unknown>;
+  onApprove: (id: string, reviewRevision?: string) => void | Promise<unknown>;
+  onReject: (
+    id: string,
+    note: string,
+    reviewRevision?: string,
+  ) => void | Promise<unknown>;
   isApproving?: boolean;
   isRejecting?: boolean;
   loading?: boolean;

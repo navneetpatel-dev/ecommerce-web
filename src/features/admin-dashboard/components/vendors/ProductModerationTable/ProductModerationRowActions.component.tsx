@@ -8,8 +8,12 @@ import type { ProductDetail } from "@/shared/api/types";
 interface ProductModerationRowActionsProps {
   product: ProductDetail;
   rowBusy: boolean;
-  onApprove: (id: string) => void | Promise<unknown>;
-  onReject: (id: string, note: string) => void | Promise<unknown>;
+  onApprove: (id: string, reviewRevision?: string) => void | Promise<unknown>;
+  onReject: (
+    id: string,
+    note: string,
+    reviewRevision?: string,
+  ) => void | Promise<unknown>;
   onPreview?: (product: ProductDetail) => void;
 }
 
@@ -21,13 +25,13 @@ export function ProductModerationRowActions({
 }: ProductModerationRowActionsProps) {
   // Returned to the dialog, which stays open and shows why when the API refuses.
   const handleApprove = useCallback(
-    () => onApprove(product.id),
-    [onApprove, product.id],
+    () => onApprove(product.id, product.reviewRevision),
+    [onApprove, product.id, product.reviewRevision],
   );
 
   const handleReject = useCallback(
-    (note?: string) => onReject(product.id, note ?? ""),
-    [onReject, product.id],
+    (note?: string) => onReject(product.id, note ?? "", product.reviewRevision),
+    [onReject, product.id, product.reviewRevision],
   );
 
   const approveDescription = formatLabel(LABELS.confirmApproveProductBody, {

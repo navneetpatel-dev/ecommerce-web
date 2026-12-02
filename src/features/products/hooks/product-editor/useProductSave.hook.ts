@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { LABELS } from "@/shared/constants/labels";
 import {
   applyApiErrorsToManualForm,
@@ -12,15 +12,22 @@ import type {
   ProductListingFormField,
   ProductWriteBody,
 } from "../../schemas/listing-form/products.schema";
-import { createProductWithImages } from "../../utils/product-editor/createProductWithImages";
+import {
+  createProductWithImages,
+  IncompleteProductCreation,
+  newProductCreationProgress,
+} from "../../utils/product-editor/createProductWithImages";
 import { pricingFieldsChanged } from "../../utils/product-editor/pricingChanges";
 import { collectVariants } from "../../utils/product-editor/collectVariants";
-import type { ProductSaveParams } from "../../types/product-editor/editorState.types";
+import type {
+  ProductSaveParams,
+  ProductSaveOptions,
+} from "../../types/product-editor/editorState.types";
 
-/** Creating or updating the product once its form is valid. */
 export function useProductSave(params: ProductSaveParams) {
   const {
     mode,
+    creationKey,
     editId,
     close,
     onSaved,
@@ -39,32 +46,32 @@ export function useProductSave(params: ProductSaveParams) {
     setApiFieldErrors,
   } = params;
   const [submitting, setSubmitting] = useState(false);
-
-  /** Undefined when no reason is needed, null when one is needed and missing. */
+  const saving = useRef(false);
+  const creation = useRef({
+    key: creationKey,
+    progress: newProductCreationProgress(),
+  });
   const reasonFor = (body: ProductWriteBody) =>
     reasonRequired && product && pricingFieldsChanged(product, body)
       ? takeReason()
       : undefined;
-
   const variantsToCreate = () => {
-    const { errors, bodies, variantImages } = collectVariants(variantRows);
+    const { errors, bodies, variantImages, keys } =
+      collectVariants(variantRows);
     setVariantErrors(errors);
-    return bodies === null ? null : { bodies, variantImages };
+    return bodies === null ? null : { bodies, variantImages, keys };
   };
-
   const handleValidSubmit = async (body: ProductWriteBody) => {
     clearMessages();
     const editing = mode === "edit" && Boolean(editId);
-
     if (!editing && requireVendor && !vendorId) {
       setSubmitError(LABELS.listForVendorRequired);
       return;
     }
     const collected = editing
-      ? { bodies: [], variantImages: [] }
+      ? { bodies: [], variantImages: [], keys: [] }
       : variantsToCreate();
     if (collected === null) return;
-
     const reason = editing ? reasonFor(body) : undefined;
     if (reason === null) return;
     const goesToReview =
@@ -77,24 +84,29 @@ export function useProductSave(params: ProductSaveParams) {
         editing,
         variants: collected.bodies,
         variantImages: collected.variantImages,
+        variantKeys: collected.keys,
         reason,
         goesToReview,
       });
     if (goesToReview) review.ask(send);
     else await send();
   };
-
-  const save = async (
-    body: ProductWriteBody,
-    opts: {
-      editing: boolean;
-      variants: NonNullable<ReturnType<typeof variantsToCreate>>["bodies"];
-      variantImages: string[][];
-      reason?: string;
-      goesToReview: boolean;
-    },
-  ) => {
-    const { editing, variants, variantImages, reason, goesToReview } = opts;
+  const save = async (body: ProductWriteBody, opts: ProductSaveOptions) => {
+    const {
+      editing,
+      variants,
+      variantImages,
+      variantKeys,
+      reason,
+      goesToReview,
+    } = opts;
+    if (saving.current) return;
+    if (creation.current.key !== creationKey)
+      creation.current = {
+        key: creationKey,
+        progress: newProductCreationProgress(),
+      };
+    saving.current = true;
     setSubmitting(true);
     try {
       if (editing && editId) {
@@ -108,6 +120,8 @@ export function useProductSave(params: ProductSaveParams) {
           vendorId: vendorId || undefined,
           variants,
           variantImages,
+          variantKeys,
+          progress: creation.current.progress,
         });
       }
       if (goesToReview) notifySuccess(LABELS.listingSentForReview);
@@ -115,6 +129,11 @@ export function useProductSave(params: ProductSaveParams) {
       resetFormState();
       onSaved();
     } catch (err: unknown) {
+      if (err instanceof IncompleteProductCreation) {
+        setSubmitError(err.summary);
+        onSaved();
+        return;
+      }
       const mapped = applyApiErrorsToManualForm<ProductListingFormField>(
         err,
         setApiFieldErrors,
@@ -123,9 +142,9 @@ export function useProductSave(params: ProductSaveParams) {
         mapped ? null : getFormLevelApiError(err, LABELS.couldNotSaveProduct),
       );
     } finally {
+      saving.current = false;
       setSubmitting(false);
     }
   };
-
   return { submitting, handleValidSubmit };
 }

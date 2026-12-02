@@ -34,7 +34,9 @@ export function CardDetails({
       <div className={CARD_DETAILS_STYLES.priceRow}>
         {product.hasPriceRange ? (
           <span className={CARD_DETAILS_STYLES.priceFrom}>
-            {LABELS.priceFrom}
+            {product.fromPriceUnavailable
+              ? LABELS.priceFromAllOptions
+              : LABELS.priceFrom}
           </span>
         ) : null}
         <span className={CARD_DETAILS_STYLES.basePrice}>
