@@ -90,25 +90,25 @@ export function AdminEditCategoryAction({
                 {error}
               </p>
             ) : null}
-            <FormActions>
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={closeEditor}
-                disabled={isPending}
-              >
-                {LABELS.cancel}
-              </Button>
-              <DisabledActionHint
-                disabled={!canSubmit || isPending}
-                message={LABELS.enterCategoryNameToSave}
-              >
-                <Button type="submit" disabled={!canSubmit || isPending}>
-                  {LABELS.save}
-                </Button>
-              </DisabledActionHint>
-            </FormActions>
           </AppDialogSection>
+          <FormActions>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={closeEditor}
+              disabled={isPending}
+            >
+              {LABELS.cancel}
+            </Button>
+            <DisabledActionHint
+              disabled={!canSubmit || isPending}
+              message={LABELS.enterCategoryNameToSave}
+            >
+              <Button type="submit" disabled={!canSubmit || isPending}>
+                {LABELS.save}
+              </Button>
+            </DisabledActionHint>
+          </FormActions>
         </form>
       </AppDialog>
     </>

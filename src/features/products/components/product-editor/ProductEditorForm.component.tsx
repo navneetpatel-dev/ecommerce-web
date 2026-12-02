@@ -1,6 +1,7 @@
 "use client";
 
 import { Eye } from "lucide-react";
+import { cn } from "@/shared/utils/dom/cn";
 import { Button } from "@/shared/components/ui/button";
 import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
 import { FormActions, FormStack } from "@/shared/components/forms";
@@ -9,6 +10,7 @@ import { ProductCatalogSection } from "./ProductCatalogSection.component";
 import { ListingReviewDialog } from "./ListingReviewDialog.component";
 import { ListingReviewNotice } from "./ListingReviewNotice.component";
 import { ProductDetailsSection } from "./ProductDetailsSection.component";
+import { ProductEditImagesSection } from "./ProductEditImagesSection.component";
 import { ProductImagesSection } from "./ProductImagesSection.component";
 import { ProductMediaSection } from "./ProductMediaSection.component";
 import { ProductPoliciesSection } from "./ProductPoliciesSection.component";
@@ -22,6 +24,7 @@ import type { ProductEditorFormProps } from "../../types/product-editor/types";
 
 export function ProductEditorForm({
   mode,
+  savedProduct = null,
   values,
   category,
   imageUrls,
@@ -48,7 +51,7 @@ export function ProductEditorForm({
     <Button
       type="button"
       variant="outline"
-      className={productEditorFormStyles.previewButton}
+      className={cn(productEditorFormStyles.previewButton, "w-full sm:w-auto")}
       onClick={onPreview}
     >
       <Eye aria-hidden />
@@ -136,7 +139,12 @@ export function ProductEditorForm({
             disabled={disabled}
             onImageUrlsChange={onImageUrlsChange}
           />
-        ) : null}
+        ) : (
+          <ProductEditImagesSection
+            product={savedProduct}
+            disabled={disabled}
+          />
+        )}
 
         {showImages && variants ? (
           <ProductVariantsEditor

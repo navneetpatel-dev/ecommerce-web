@@ -55,26 +55,23 @@ export const appDialogStyles = {
   fields:
     "min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-paper/40 p-4 sm:p-6",
   fieldsPlain:
-    "min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-paper/40 p-4 sm:p-6 space-y-5",
+    "app-dialog-scroll min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-paper/40 px-4 pt-4 sm:px-6 sm:pt-6 [--dialog-pad:1rem] sm:[--dialog-pad:1.5rem] space-y-5",
   fieldset: "m-0 min-w-0 space-y-5 border-0 p-0 disabled:opacity-70",
   footer:
-    "shrink-0 space-y-3 border-t border-line bg-surface px-4 py-4 sm:px-6",
+    "shrink-0 space-y-2 border-t border-line bg-surface px-4 py-2.5 sm:space-y-3 sm:px-6 sm:py-4",
   footerRow:
     "flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between",
   footerNote:
-    "flex items-start gap-2 text-caption leading-relaxed text-ink-muted [@media(max-height:500px)]:hidden",
+    "hidden sm:flex items-start gap-2 text-caption leading-relaxed text-ink-muted [@media(max-height:500px)]:hidden",
   noteIcon: "mt-0.5 size-3.5 shrink-0 text-brand",
-  actions:
-    "grid min-w-0 grid-cols-1 gap-2 min-[400px]:grid-cols-2 sm:ml-auto sm:max-w-md",
+  actions: "grid min-w-0 grid-cols-2 gap-2 sm:ml-auto sm:max-w-md",
   singleAction: "flex min-w-0 justify-end sm:ml-auto",
-  cancel:
-    "order-2 w-full whitespace-normal rounded-xl sm:order-1 min-[400px]:order-1",
+  cancel: "order-1 h-9 w-full whitespace-normal rounded-xl sm:h-10",
   submitWrap:
-    "order-1 block min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-brand/40 min-[400px]:order-2 sm:order-2",
+    "order-2 block min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
   disabledTooltip:
     "max-w-[min(26rem,calc(100vw-2rem))] whitespace-pre-line break-words rounded-xl px-4 py-3 text-caption leading-relaxed",
-  submit:
-    "order-1 w-full whitespace-normal rounded-xl shadow-sm sm:order-2 min-[400px]:order-2",
+  submit: "order-2 h-9 w-full whitespace-normal rounded-xl shadow-sm sm:h-10",
   buttonIcon: "size-4",
   section:
     "min-w-0 space-y-4 rounded-2xl border border-line/80 bg-surface p-4 shadow-xs sm:p-5",

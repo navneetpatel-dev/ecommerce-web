@@ -120,25 +120,25 @@ export function BulkGenerateDialog({ open, setOpen }: BulkGenerateDialogProps) {
                 {bulk.errorMessage}
               </p>
             ) : null}
-            <FormActions>
-              <DisabledActionHint
-                disabled={!bulk.canBulk}
-                message={LABELS.bulkGenerateHint}
-                className={styles.actionsWrapper}
-              >
-                <Button
-                  type="button"
-                  className={styles.submitButton}
-                  loading={bulk.isPending}
-                  disabled={!bulk.canBulk || bulk.isPending}
-                  onClick={bulk.submit}
-                >
-                  {LABELS.bulkGenerate}
-                </Button>
-              </DisabledActionHint>
-            </FormActions>
           </FormStack>
         </AppDialogSection>
+        <FormActions>
+          <DisabledActionHint
+            disabled={!bulk.canBulk}
+            message={LABELS.bulkGenerateHint}
+            className={styles.actionsWrapper}
+          >
+            <Button
+              type="button"
+              className={styles.submitButton}
+              loading={bulk.isPending}
+              disabled={!bulk.canBulk || bulk.isPending}
+              onClick={bulk.submit}
+            >
+              {LABELS.bulkGenerate}
+            </Button>
+          </DisabledActionHint>
+        </FormActions>
       </AppDialog>
       <DiscardChangesDialog
         open={guard.confirmOpen}

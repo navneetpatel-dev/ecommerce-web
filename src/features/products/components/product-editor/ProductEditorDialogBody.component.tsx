@@ -39,6 +39,7 @@ export function ProductEditorDialogBody({
     <>
       <ProductEditorForm
         mode={mode}
+        savedProduct={savedProduct}
         {...formProps}
         onCancel={onCancel}
         onPreview={openPreview}

@@ -57,6 +57,7 @@ export interface PricingLock {
 
 export interface ProductEditorFormProps {
   mode: "create" | "edit";
+  savedProduct?: import("@/shared/api/types").ProductDetail | null;
   values: ProductListingFormValues;
   /** The chosen category (the picker loads its own pages when opened) and how to record a choice. */
   category: {

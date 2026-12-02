@@ -73,31 +73,31 @@ function TaxRuleDialogBody({
           error={form.submitError}
           fallback={LABELS.couldNotCreateTaxRule}
         />
-        <FormActions>
-          <Button
-            type="button"
-            variant="secondary"
-            fullWidth="mobile"
-            disabled={form.saving}
-            onClick={onCancel}
-          >
-            {LABELS.cancel}
-          </Button>
-          <DisabledActionHint
-            disabled={form.saveBlockedReason !== null && !form.saving}
-            message={form.saveBlockedReason ?? ""}
-          >
-            <Button
-              type="submit"
-              fullWidth="mobile"
-              loading={form.saving}
-              disabled={form.saveBlockedReason !== null}
-            >
-              {LABELS.taxRuleSave}
-            </Button>
-          </DisabledActionHint>
-        </FormActions>
       </AppDialogSection>
+      <FormActions>
+        <Button
+          type="button"
+          variant="secondary"
+          fullWidth="mobile"
+          disabled={form.saving}
+          onClick={onCancel}
+        >
+          {LABELS.cancel}
+        </Button>
+        <DisabledActionHint
+          disabled={form.saveBlockedReason !== null && !form.saving}
+          message={form.saveBlockedReason ?? ""}
+        >
+          <Button
+            type="submit"
+            fullWidth="mobile"
+            loading={form.saving}
+            disabled={form.saveBlockedReason !== null}
+          >
+            {LABELS.taxRuleSave}
+          </Button>
+        </DisabledActionHint>
+      </FormActions>
     </form>
   );
 }

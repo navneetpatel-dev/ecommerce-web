@@ -72,24 +72,18 @@ export function AdminProductsPage() {
     </Button>
   ) : null;
 
-  const allActiveCount = [
-    page.filters.status,
-    page.filters.categoryId,
-    page.filters.vendorId,
-    page.filters.inStock,
-    page.filters.minPrice,
-    page.filters.maxPrice,
-    page.filters.sort,
-  ].filter(Boolean).length;
-
-  const pendingActiveCount = [
-    moderationQueue.filters.categoryId,
-    moderationQueue.filters.vendorId,
-    moderationQueue.filters.inStock,
-    moderationQueue.filters.minPrice,
-    moderationQueue.filters.maxPrice,
-    moderationQueue.filters.sort,
-  ].filter(Boolean).length;
+  const countFilters = (f: typeof page.filters) =>
+    [
+      f.status,
+      f.categoryId,
+      f.vendorId,
+      f.inStock,
+      f.minPrice,
+      f.maxPrice,
+      f.sort,
+    ].filter(Boolean).length;
+  const allActiveCount = countFilters(page.filters);
+  const pendingActiveCount = countFilters(moderationQueue.filters);
 
   const allSearchBar = (
     <ResponsiveSearchBar
@@ -135,17 +129,22 @@ export function AdminProductsPage() {
         fetchRowDetail={page.fetchDetail}
         cellOverrides={page.cellOverrides}
       />
-      <AdminProductEditorDialog {...editor.editorDialogProps} />
-      {editor.previewDialogProps ? (
-        <ProductCustomerPreviewDialog {...editor.previewDialogProps} />
-      ) : null}
-      {editor.variantsDialogProps ? (
-        <ProductVariantsDialog {...editor.variantsDialogProps} />
-      ) : null}
-      {editor.submitDialogProps ? (
-        <SubmitOnBehalfDialog {...editor.submitDialogProps} />
-      ) : null}
     </div>
+  );
+
+  const dialogs = (
+    <>
+      <AdminProductEditorDialog {...editor.editorDialogProps} />
+      {editor.previewDialogProps && (
+        <ProductCustomerPreviewDialog {...editor.previewDialogProps} />
+      )}
+      {editor.variantsDialogProps && (
+        <ProductVariantsDialog {...editor.variantsDialogProps} />
+      )}
+      {editor.submitDialogProps && (
+        <SubmitOnBehalfDialog {...editor.submitDialogProps} />
+      )}
+    </>
   );
 
   if (!page.showApprovalQueue) {
@@ -156,40 +155,44 @@ export function AdminProductsPage() {
           {createButton}
         </header>
         {catalog}
+        {dialogs}
       </div>
     );
   }
 
   return (
-    <AdminSectionTabs
-      title={page.title}
-      defaultValue={defaultTab}
-      value={activeTab}
-      onValueChange={setActiveTab}
-      headerAction={createButton}
-      compactTabs
-      tabsRight={activeTab === "pending" ? pendingSearchBar : allSearchBar}
-      tabs={[
-        {
-          value: "all",
-          label: LABELS.allProducts,
-          content: catalog,
-        },
-        {
-          value: "pending",
-          label: LABELS.pendingReview,
-          count: page.pendingCount,
-          content: (
-            <RequirePermission permission={page.approvePermission}>
-              <ProductModerationQueue
-                queue={moderationQueue}
-                responsive={pendingResponsive}
-                hideSearchBar
-              />
-            </RequirePermission>
-          ),
-        },
-      ]}
-    />
+    <>
+      <AdminSectionTabs
+        title={page.title}
+        defaultValue={defaultTab}
+        value={activeTab}
+        onValueChange={setActiveTab}
+        headerAction={createButton}
+        compactTabs
+        tabsRight={activeTab === "pending" ? pendingSearchBar : allSearchBar}
+        tabs={[
+          {
+            value: "all",
+            label: LABELS.allProducts,
+            content: catalog,
+          },
+          {
+            value: "pending",
+            label: LABELS.pendingReview,
+            count: page.pendingCount,
+            content: (
+              <RequirePermission permission={page.approvePermission}>
+                <ProductModerationQueue
+                  queue={moderationQueue}
+                  responsive={pendingResponsive}
+                  hideSearchBar
+                />
+              </RequirePermission>
+            ),
+          },
+        ]}
+      />
+      {dialogs}
+    </>
   );
 }
