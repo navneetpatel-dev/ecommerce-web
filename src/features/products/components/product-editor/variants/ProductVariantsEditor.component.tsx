@@ -15,6 +15,8 @@ import { VariantCategoryContext } from "./variantCategory.context";
 
 interface ProductVariantsEditorProps {
   rows: VariantDraft[];
+  draftUploadId?: string;
+  totalImagesCount?: number;
   errors: Record<string, VariantDraftErrors>;
   disabled: boolean;
   /** The chosen category, whose filters are offered as options. */
@@ -25,6 +27,8 @@ interface ProductVariantsEditorProps {
 /** Variants section of the create form: rows are saved after the product is created. */
 export function ProductVariantsEditor({
   rows,
+  draftUploadId,
+  totalImagesCount,
   errors,
   disabled,
   categoryId = "",
@@ -41,6 +45,8 @@ export function ProductVariantsEditor({
         <VariantCategoryContext.Provider value={categoryId}>
           <VariantDraftList
             rows={rows}
+            draftUploadId={draftUploadId}
+            totalImagesCount={totalImagesCount}
             errors={errors}
             disabled={disabled}
             onPatch={patchRow}

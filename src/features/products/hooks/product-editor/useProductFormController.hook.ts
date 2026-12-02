@@ -15,12 +15,14 @@ import {
   type ProductListingFormValues,
   type ProductWriteBody,
 } from "../../schemas/listing-form/products.schema";
+import { PRODUCT_FIELD_LIMITS } from "../../constants/listing-form/productFields";
 import { useGstPricePreview } from "../../api/listing/products.queries";
 import { buildPriceGuide } from "../../utils/product-editor/priceGuide";
 
 interface UseProductFormControllerOptions {
   values: ProductListingFormValues;
   loading: boolean;
+  totalImagesCount?: number;
   apiFieldErrors?: Partial<Record<ProductListingFormField, string>>;
   onChange: (patch: Partial<ProductListingFormValues>) => void;
   onValidSubmit: (body: ProductWriteBody) => void;
@@ -41,6 +43,7 @@ function focusFirstInvalidField() {
 export function useProductFormController({
   values,
   loading,
+  totalImagesCount = 0,
   apiFieldErrors = {},
   onChange,
   onValidSubmit,
@@ -65,6 +68,10 @@ export function useProductFormController({
     {
       ok: Boolean(values.description.trim()),
       message: LABELS.enterProductDescription,
+    },
+    {
+      ok: totalImagesCount <= PRODUCT_FIELD_LIMITS.IMAGES_MAX,
+      message: `At most ${PRODUCT_FIELD_LIMITS.IMAGES_MAX} images total per product (${totalImagesCount} selected).`,
     },
   ];
   const canSubmit = allRequiredFieldsMet(requiredChecks) && !loading;

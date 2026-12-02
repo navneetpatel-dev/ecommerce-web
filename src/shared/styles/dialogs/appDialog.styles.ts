@@ -1,4 +1,4 @@
-export type AppDialogSize = "sm" | "md" | "lg" | "xl" | "full";
+export type AppDialogSize = "sm" | "md" | "lg" | "xl" | "2xl" | "full";
 export type AppDialogTone = "brand" | "info" | "warning" | "danger";
 
 const sizeClasses: Record<AppDialogSize, string> = {
@@ -6,6 +6,7 @@ const sizeClasses: Record<AppDialogSize, string> = {
   md: "max-w-xl",
   lg: "max-w-2xl",
   xl: "max-w-3xl",
+  "2xl": "max-w-5xl",
   full: "w-screen sm:w-[96vw] max-w-7xl sm:max-w-7xl h-[100dvh] sm:h-[90dvh] max-h-[100dvh] sm:max-h-[90dvh] rounded-none sm:rounded-2xl",
 };
 

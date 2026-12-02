@@ -50,7 +50,7 @@ export function ProductVariantsDialog({
       eyebrow="Product variants"
       title={formatLabel(LABELS.variantsTitle, { name: productName })}
       description={LABELS.variantsBody}
-      size="xl"
+      size="2xl"
       hideFooter
     >
       <ListingReviewNotice notice={dialog.review.notice} />

@@ -12,32 +12,50 @@ interface CreateProductOptions {
   onBehalf?: boolean;
   vendorId?: string;
   variants?: readonly VariantWriteBody[];
+  variantImages?: readonly (readonly string[])[];
 }
 
 /**
- * Creates the product, then attaches its variants and draft images one by one. Failures are
- * isolated per item so one bad upload cannot hide the rest, and so the person is never tempted
- * to re-submit the form and create a duplicate product; the failed counts are surfaced instead.
+ * Creates the product, then attaches its variants, variant-linked images, and general draft images.
+ * Failures are isolated per item so one bad upload cannot hide the rest.
  */
 export async function createProductWithImages(
   body: ProductWriteBody,
   imageUrls: readonly string[],
-  { onBehalf = false, vendorId, variants = [] }: CreateProductOptions = {},
+  {
+    onBehalf = false,
+    vendorId,
+    variants = [],
+    variantImages = [],
+  }: CreateProductOptions = {},
 ): Promise<void> {
   const product = onBehalf
     ? await productsApi.createOnBehalf(vendorId, body)
     : await productsApi.create(body);
 
   let failedVariants = 0;
-  for (const variant of variants) {
+  let failedImages = 0;
+
+  for (const [index, variant] of variants.entries()) {
     try {
-      await productsApi.addVariant(product.id, variant);
+      const created = await productsApi.addVariant(product.id, variant);
+      const urls = variantImages[index] ?? [];
+      for (const url of urls) {
+        try {
+          await productsApi.addImage(product.id, {
+            url,
+            variantId: created.id,
+            isPrimary: false,
+          });
+        } catch {
+          failedImages += 1;
+        }
+      }
     } catch {
       failedVariants += 1;
     }
   }
 
-  let failedImages = 0;
   for (const [index, url] of imageUrls.entries()) {
     try {
       await productsApi.addImage(product.id, {

@@ -31,6 +31,7 @@ export {
   type ProductWriteBody,
 } from "./schemas/listing-form/products.schema";
 export { ProductEditorDialog } from "./components/product-editor/ProductEditorDialog.component";
+export { ProductEditImagesSection } from "./components/product-editor/ProductEditImagesSection.component";
 export { createProductWithImages } from "./utils/product-editor/createProductWithImages";
 export { useProductEditorState } from "./hooks/product-editor/useProductEditorState.hook";
 export { ProductVariantsEditor } from "./components/product-editor/variants/ProductVariantsEditor.component";

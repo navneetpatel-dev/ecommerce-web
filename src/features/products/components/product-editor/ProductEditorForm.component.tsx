@@ -47,6 +47,12 @@ export function ProductEditorForm({
 }: ProductEditorFormProps) {
   const disabled = submitting || loading;
   const showImages = mode === "create";
+  const variantImagesCount = showImages
+    ? (variants?.rows ?? []).reduce((n, r) => n + (r.imageUrls?.length ?? 0), 0)
+    : 0;
+  const totalImagesCount = showImages
+    ? imageUrls.length + variantImagesCount
+    : 0;
   const previewButton = onPreview ? (
     <Button
       type="button"
@@ -69,6 +75,7 @@ export function ProductEditorForm({
   } = useProductFormController({
     values,
     loading,
+    totalImagesCount,
     apiFieldErrors,
     onChange,
     onValidSubmit,
@@ -135,6 +142,7 @@ export function ProductEditorForm({
         {showImages ? (
           <ProductImagesSection
             imageUrls={imageUrls}
+            variantImagesCount={variantImagesCount}
             draftUploadId={draftUploadId}
             disabled={disabled}
             onImageUrlsChange={onImageUrlsChange}
@@ -149,6 +157,8 @@ export function ProductEditorForm({
         {showImages && variants ? (
           <ProductVariantsEditor
             rows={variants.rows}
+            draftUploadId={draftUploadId}
+            totalImagesCount={totalImagesCount}
             errors={variants.errors}
             disabled={disabled}
             categoryId={values.categoryId}

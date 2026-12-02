@@ -4,12 +4,20 @@ import { Star, Trash2 } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { FileUpload } from "@/shared/components/FileUpload";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/shared/components/ui/select";
 import { LABELS } from "@/shared/constants/labels";
 import {
   UPLOAD_ENTITY,
   UPLOAD_PURPOSE,
 } from "@/shared/constants/uploads/uploads";
 import type { ProductImage, ProductVariant } from "@/shared/api/types";
+import { ALL_PRODUCT_VARIANTS } from "../../hooks/product-editor/useProductEditImages.hook";
 import { productEditImagesStyles as styles } from "../../styles/product-editor/productEditImages.styles";
 
 interface ProductEditImageRowProps {
@@ -20,11 +28,12 @@ interface ProductEditImageRowProps {
   keepsLast?: boolean;
   disabled?: boolean;
   onReplaceImage: (imageId: string, url: string) => void;
+  onAssignVariant: (imageId: string, variantId: string | null) => void;
   onDeleteImage: (imageId: string) => void;
   onSetPrimary: (imageId: string) => void;
 }
 
-/** Single product image card inside Edit Product with primary, replace, and delete controls. */
+/** Single product image card with primary, variant assignment, replace, and delete controls. */
 export function ProductEditImageRow({
   image,
   variants,
@@ -33,13 +42,11 @@ export function ProductEditImageRow({
   keepsLast = false,
   disabled = false,
   onReplaceImage,
+  onAssignVariant,
   onDeleteImage,
   onSetPrimary,
 }: ProductEditImageRowProps) {
   const isBusy = disabled || busyId === image.id;
-  const variantSku = image.variantId
-    ? (variants.find((v) => v.id === image.variantId)?.sku ?? image.variantId)
-    : null;
 
   return (
     <li className={styles.card}>
@@ -58,13 +65,36 @@ export function ProductEditImageRow({
         ) : null}
       </div>
       <div className={styles.body}>
-        <div className={styles.meta}>
-          <p className={styles.metaText}>
-            {variantSku
-              ? `${LABELS.sku}: ${variantSku}`
-              : LABELS.productImageAllVariants}
-          </p>
-        </div>
+        {variants.length > 0 ? (
+          <Select
+            value={image.variantId ?? ALL_PRODUCT_VARIANTS}
+            disabled={isBusy}
+            onValueChange={(value) =>
+              onAssignVariant(
+                image.id,
+                value === ALL_PRODUCT_VARIANTS ? null : value,
+              )
+            }
+          >
+            <SelectTrigger aria-label={LABELS.productImageVariant}>
+              <SelectValue placeholder={LABELS.productImageAllVariants} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL_PRODUCT_VARIANTS}>
+                {LABELS.productImageAllVariants}
+              </SelectItem>
+              {variants.map((variant) => (
+                <SelectItem key={variant.id} value={variant.id}>
+                  {`${LABELS.sku}: ${variant.sku}`}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        ) : (
+          <div className={styles.meta}>
+            <p className={styles.metaText}>{LABELS.productImageAllVariants}</p>
+          </div>
+        )}
         <div className={styles.actions}>
           {image.isPrimary ? null : (
             <Button

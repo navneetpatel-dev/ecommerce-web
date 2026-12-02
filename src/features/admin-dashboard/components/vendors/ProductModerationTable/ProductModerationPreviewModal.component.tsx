@@ -67,8 +67,7 @@ export function ProductModerationPreviewModal({
       eyebrow="Pending product moderation"
       title={active.name}
       headerExtra={<StatusBadge status={active.status} />}
-      size="full"
-      contentClassName="max-w-4xl sm:max-w-4xl"
+      size="2xl"
       footer={
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Button

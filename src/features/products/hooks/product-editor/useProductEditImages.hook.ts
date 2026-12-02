@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import type { ProductDetail } from "@/shared/api/types";
@@ -9,32 +9,77 @@ import { keepsLastItem } from "../../utils/product-editor/listingRules";
 
 export const ALL_PRODUCT_VARIANTS = "__all__";
 
-/** Manages existing product images in Edit Product: list, add, replace, delete, set primary. */
-export function useProductEditImages(product: ProductDetail | null) {
-  const productId = product?.id ?? "";
+interface UseProductEditImagesOptions {
+  product?: ProductDetail | null;
+  productId?: string;
+  open?: boolean;
+  onChanged?: () => void;
+}
+
+/** Manages product images: list, add, replace, reassign variant, delete, set primary. */
+export function useProductEditImages({
+  product = null,
+  productId: explicitId,
+  open = true,
+  onChanged,
+}: UseProductEditImagesOptions) {
+  const productId = explicitId ?? product?.id ?? "";
   const [freshProduct, setFreshProduct] = useState<ProductDetail | null>(null);
-  const [syncedId, setSyncedId] = useState(productId);
+  const [syncedKey, setSyncedKey] = useState(`${productId}:${open}`);
+  const [loading, setLoading] = useState(() =>
+    Boolean(explicitId && !product && open),
+  );
   const [variantId, setVariantId] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  if (productId !== syncedId) {
-    setSyncedId(productId);
+  const key = `${productId}:${open}`;
+  if (key !== syncedKey) {
+    setSyncedKey(key);
     setFreshProduct(null);
     setError(null);
+    setLoading(Boolean(explicitId && !product && open));
   }
+
+  const reload = useCallback(async () => {
+    if (!productId) return;
+    try {
+      const loaded = await productsApi.detail(productId);
+      setFreshProduct(loaded);
+      setError(null);
+    } catch (err) {
+      setError(getApiErrorMessage(err, LABELS.couldNotLoadProduct));
+    } finally {
+      setLoading(false);
+    }
+  }, [productId]);
+
+  useEffect(() => {
+    if (!explicitId || product || !open) return;
+    let cancelled = false;
+    productsApi
+      .detail(explicitId)
+      .then((loaded) => {
+        if (cancelled) return;
+        setFreshProduct(loaded);
+        setError(null);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setError(getApiErrorMessage(err, LABELS.couldNotLoadProduct));
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [explicitId, product, open]);
 
   const active = freshProduct?.id === productId ? freshProduct : product;
   const images = active?.images ?? [];
   const variants = active?.variants ?? [];
   const status = active?.status ?? null;
-
-  const reload = useCallback(async () => {
-    if (!productId) return;
-    const loaded = await productsApi.detail(productId);
-    setFreshProduct(loaded);
-    setError(null);
-  }, [productId]);
 
   const runAction = async (busyKey: string, action: () => Promise<void>) => {
     if (!productId) return;
@@ -42,6 +87,7 @@ export function useProductEditImages(product: ProductDetail | null) {
     try {
       await action();
       await reload();
+      onChanged?.();
     } catch (err) {
       setError(getApiErrorMessage(err, LABELS.couldNotSaveProductImages));
     } finally {
@@ -63,6 +109,11 @@ export function useProductEditImages(product: ProductDetail | null) {
       await productsApi.replaceImage(imageId, { url });
     });
 
+  const onAssignVariant = (imageId: string, nextVariantId: string | null) =>
+    void runAction(imageId, async () => {
+      await productsApi.replaceImage(imageId, { variantId: nextVariantId });
+    });
+
   const onDeleteImage = (imageId: string) =>
     void runAction(imageId, async () => {
       await productsApi.deleteImage(imageId);
@@ -81,12 +132,14 @@ export function useProductEditImages(product: ProductDetail | null) {
     productId,
     images,
     variants,
+    loading,
     variantId,
     error,
     busyId,
     keepsLast: keepsLastItem(status, images.length),
     onAddImage,
     onReplaceImage,
+    onAssignVariant,
     onDeleteImage,
     onSetPrimary,
     handleVariantFilter,

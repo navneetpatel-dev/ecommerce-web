@@ -16,6 +16,8 @@ export interface VariantDraft {
   /** Grams; blank leaves the API's default. */
   weightGrams: string;
   lowStockAt: string;
+  /** Draft-only images attached to this variant when the product is created. */
+  imageUrls?: string[];
 }
 
 export interface VariantDraftErrors {
@@ -61,7 +63,12 @@ export function formatVariantOptions(
 
 /** A row nobody has touched is not an error: it is simply not a variant. */
 export function isBlankDraft(draft: VariantDraft): boolean {
-  return !draft.sku.trim() && !draft.price.trim() && !draft.options.trim();
+  return (
+    !draft.sku.trim() &&
+    !draft.price.trim() &&
+    !draft.options.trim() &&
+    (draft.imageUrls?.length ?? 0) === 0
+  );
 }
 
 /** Whether the options text fits the API's limits (count, name and value length). */

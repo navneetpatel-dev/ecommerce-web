@@ -141,8 +141,10 @@ export const productsApi = {
     productId: string,
     body: { url: string; isPrimary?: boolean; variantId?: string | null },
   ) => apiClient.post<ProductImage>(API.products.images(productId), body),
-  replaceImage: (imageId: string, body: { url: string; isPrimary?: boolean }) =>
-    apiClient.patch<ProductImage>(API.products.image(imageId), body),
+  replaceImage: (
+    imageId: string,
+    body: { url?: string; isPrimary?: boolean; variantId?: string | null },
+  ) => apiClient.patch<ProductImage>(API.products.image(imageId), body),
   deleteImage: (imageId: string) =>
     apiClient.delete(API.products.image(imageId)),
   setPrimaryImage: (imageId: string) =>

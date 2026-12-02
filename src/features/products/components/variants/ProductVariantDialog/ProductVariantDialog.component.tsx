@@ -2,6 +2,7 @@
 
 import { SlidersHorizontal } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
+import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
 import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
@@ -39,6 +40,15 @@ export function ProductVariantDialog({
     productSlug,
     onConfirm,
   });
+
+  const activeVariantId = selection.selectedVariant?.id ?? null;
+  const variantImageUrl =
+    (activeVariantId
+      ? product?.images?.find((img) => img.variantId === activeVariantId)?.url
+      : undefined) ??
+    product?.images?.[0]?.url ??
+    product?.imageUrl ??
+    null;
 
   return (
     <AppDialog
@@ -80,15 +90,39 @@ export function ProductVariantDialog({
             </span>
           </div>
         ) : product ? (
-          <VariantSelector
-            attributeGroups={selection.attributeGroups}
-            currentPrice={selection.currentPrice}
-            currentStock={selection.currentStock}
-            isAvailable={selection.isAvailable}
-            changesOtherChoices={selection.changesOtherChoices}
-            isActive={selection.isActive}
-            onSelectValue={selection.selectValue}
-          />
+          <div className="space-y-4">
+            {variantImageUrl ? (
+              <div className="flex items-center gap-3 rounded-xl border border-line/70 bg-paper/50 p-3">
+                <div className="relative size-16 shrink-0 overflow-hidden rounded-lg border border-line bg-paper">
+                  <MediaImage
+                    src={variantImageUrl}
+                    alt={productName}
+                    sizes="64px"
+                    imageClassName="object-cover"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-body-sm font-semibold text-ink">
+                    {productName}
+                  </p>
+                  {selection.selectedVariant?.sku ? (
+                    <p className="font-mono text-caption text-ink-muted">
+                      {LABELS.sku}: {selection.selectedVariant.sku}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
+            <VariantSelector
+              attributeGroups={selection.attributeGroups}
+              currentPrice={selection.currentPrice}
+              currentStock={selection.currentStock}
+              isAvailable={selection.isAvailable}
+              changesOtherChoices={selection.changesOtherChoices}
+              isActive={selection.isActive}
+              onSelectValue={selection.selectValue}
+            />
+          </div>
         ) : (
           <p className={productVariantDialogStyles.emptyText}>
             {LABELS.couldNotLoadProduct}

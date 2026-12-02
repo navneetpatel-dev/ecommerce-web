@@ -8,6 +8,8 @@ import { VariantDraftRow } from "./VariantDraftRow.component";
 
 interface VariantDraftListProps {
   rows: VariantDraft[];
+  draftUploadId?: string;
+  totalImagesCount?: number;
   errors: Record<string, VariantDraftErrors>;
   disabled: boolean;
   onPatch: (key: string, patch: Partial<VariantDraft>) => void;
@@ -16,6 +18,8 @@ interface VariantDraftListProps {
 
 export function VariantDraftList({
   rows,
+  draftUploadId,
+  totalImagesCount,
   errors,
   disabled,
   onPatch,
@@ -28,6 +32,8 @@ export function VariantDraftList({
           key={row.key}
           index={index}
           draft={row}
+          draftUploadId={draftUploadId}
+          totalImagesCount={totalImagesCount}
           errors={errors[row.key]}
           disabled={disabled}
           onPatch={onPatch}

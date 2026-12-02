@@ -12,6 +12,7 @@ import {
 
 interface ProductImagesSectionProps {
   imageUrls: string[];
+  variantImagesCount?: number;
   draftUploadId: string;
   disabled: boolean;
   onImageUrlsChange: (urls: string[]) => void;
@@ -19,10 +20,19 @@ interface ProductImagesSectionProps {
 
 export function ProductImagesSection({
   imageUrls,
+  variantImagesCount = 0,
   draftUploadId,
   disabled,
   onImageUrlsChange,
 }: ProductImagesSectionProps) {
+  const maxImages = PRODUCT_FIELD_LIMITS.IMAGES_MAX;
+  const totalImages = imageUrls.length + variantImagesCount;
+  const remainingForGeneral = Math.max(
+    imageUrls.length,
+    maxImages - variantImagesCount,
+  );
+  const overLimit = totalImages > maxImages;
+
   return (
     <FormSection
       title={LABELS.productFormSectionImages}
@@ -30,6 +40,14 @@ export function ProductImagesSection({
       columns={1}
       contentClassName={productEditorFormStyles.mediaSectionContent}
     >
+      <p className="text-caption text-ink-muted" aria-live="polite">
+        {`Total product images: ${totalImages} / ${maxImages} (shared across general & variant photos)`}
+      </p>
+      {overLimit ? (
+        <p role="alert" className="text-body-sm text-danger">
+          {`At most ${maxImages} images total per product (${totalImages} selected). Remove extra images before saving.`}
+        </p>
+      ) : null}
       <FileUpload
         mode="multiple"
         entityType={UPLOAD_ENTITY.PRODUCTS}
@@ -42,7 +60,7 @@ export function ProductImagesSection({
         disabled={disabled}
         variant="card"
         removable
-        maxFiles={PRODUCT_FIELD_LIMITS.IMAGES_MAX}
+        maxFiles={remainingForGeneral}
         markFirstAsMain
       />
     </FormSection>

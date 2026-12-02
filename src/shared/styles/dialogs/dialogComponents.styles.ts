@@ -61,7 +61,7 @@ export const bottomSheetViewStyles = {
 
 export const recordDetailDialogStyles = {
   content:
-    "sm:max-w-3xl lg:max-w-4xl max-h-[90dvh] p-0 gap-0 overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl animate-in fade-in-50 zoom-in-95",
+    "sm:max-w-3xl lg:max-w-5xl max-h-[90dvh] p-0 gap-0 overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl animate-in fade-in-50 zoom-in-95",
   header:
     "relative border-b border-line/70 bg-surface-subtle/30 px-5 py-4 sm:px-6 sm:py-5",
   title:

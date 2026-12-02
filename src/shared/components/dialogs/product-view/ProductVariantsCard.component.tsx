@@ -1,6 +1,7 @@
 "use client";
 
 import { ExternalLink, Layers } from "lucide-react";
+import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { RecordDetailCopyButton } from "../RecordDetailCopyButton.component";
@@ -31,6 +32,25 @@ export function ProductVariantsCard({ product }: ProductVariantsCardProps) {
 
   if (variants.length === 0) return null;
 
+  const imageByVariantId = new Map<string, string>();
+  if (Array.isArray(product.images)) {
+    for (const img of product.images) {
+      if (
+        img &&
+        typeof img === "object" &&
+        "variantId" in img &&
+        "url" in img &&
+        typeof (img as { variantId?: unknown }).variantId === "string" &&
+        typeof (img as { url?: unknown }).url === "string"
+      ) {
+        const vid = (img as { variantId: string }).variantId;
+        if (!imageByVariantId.has(vid)) {
+          imageByVariantId.set(vid, (img as { url: string }).url);
+        }
+      }
+    }
+  }
+
   return (
     <div className="rounded-2xl border border-line/80 bg-surface p-4 sm:p-5 shadow-xs space-y-3">
       <div className="flex items-center justify-between pb-2 border-b border-line/60">
@@ -54,43 +74,57 @@ export function ProductVariantsCard({ product }: ProductVariantsCardProps) {
               ? Object.entries(v.attributes)
               : [];
 
+          const thumbUrl = v.id ? imageByVariantId.get(v.id) : undefined;
+
           return (
             <div
               key={v.id ?? idx}
               className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl border border-line/60 bg-paper/60 hover:border-line transition-colors"
             >
-              <div className="space-y-1.5 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <a
-                    href={`${PATHS.admin.inventory}?search=${encodeURIComponent(sku)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={`Search ${sku} in Admin Inventory in new tab`}
-                    className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-ink bg-surface px-2 py-0.5 rounded border border-line hover:border-brand hover:text-brand hover:bg-brand-subtle transition-all"
-                  >
-                    <span>{sku}</span>
-                    <ExternalLink className="size-2.5 opacity-60" />
-                  </a>
-                  <RecordDetailCopyButton value={sku} label="Copy SKU" />
-
-                  {attributes.map(([attrKey, attrVal]) => (
-                    <span
-                      key={attrKey}
-                      className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-surface text-ink-muted border border-line"
+              <div className="flex items-start gap-3 min-w-0">
+                {thumbUrl ? (
+                  <div className="relative size-10 shrink-0 overflow-hidden rounded-lg border border-line bg-paper">
+                    <MediaImage
+                      src={thumbUrl}
+                      alt={sku}
+                      sizes="40px"
+                      imageClassName="object-cover"
+                    />
+                  </div>
+                ) : null}
+                <div className="space-y-1.5 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <a
+                      href={`${PATHS.admin.inventory}?search=${encodeURIComponent(sku)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`Search ${sku} in Admin Inventory in new tab`}
+                      className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-ink bg-surface px-2 py-0.5 rounded border border-line hover:border-brand hover:text-brand hover:bg-brand-subtle transition-all"
                     >
-                      <strong className="text-ink font-medium">
-                        {attrKey}:
-                      </strong>{" "}
-                      <span>{attrVal}</span>
-                    </span>
-                  ))}
-                </div>
+                      <span>{sku}</span>
+                      <ExternalLink className="size-2.5 opacity-60" />
+                    </a>
+                    <RecordDetailCopyButton value={sku} label="Copy SKU" />
 
-                {v.weightGrams != null && (
-                  <p className="text-[11px] text-ink-muted">
-                    Weight: {v.weightGrams}g
-                  </p>
-                )}
+                    {attributes.map(([attrKey, attrVal]) => (
+                      <span
+                        key={attrKey}
+                        className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-surface text-ink-muted border border-line"
+                      >
+                        <strong className="text-ink font-medium">
+                          {attrKey}:
+                        </strong>{" "}
+                        <span>{attrVal}</span>
+                      </span>
+                    ))}
+                  </div>
+
+                  {v.weightGrams != null && (
+                    <p className="text-[11px] text-ink-muted">
+                      Weight: {v.weightGrams}g
+                    </p>
+                  )}
+                </div>
               </div>
 
               <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">

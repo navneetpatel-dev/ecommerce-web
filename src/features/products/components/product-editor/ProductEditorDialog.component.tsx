@@ -63,7 +63,7 @@ export function ProductEditorDialog({
         description={
           mode === "edit" ? LABELS.editProductBody : LABELS.createProductBody
         }
-        size="xl"
+        size="2xl"
         hideFooter
       >
         <ProductEditorDialogBody

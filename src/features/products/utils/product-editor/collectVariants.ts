@@ -8,7 +8,7 @@ import {
   type VariantDraftErrors,
 } from "./variantDrafts";
 
-/** The filled variant rows as request bodies, and what is wrong with any incomplete one. */
+/** The filled variant rows as request bodies + draft image URLs, and validation errors. */
 export function collectVariants(rows: VariantDraft[]) {
   const filled = rows.filter((row) => !isBlankDraft(row));
   const errors: Record<string, VariantDraftErrors> = {};
@@ -17,5 +17,9 @@ export function collectVariants(rows: VariantDraft[]) {
     if (Object.keys(rowErrors).length) errors[row.key] = rowErrors;
   }
   const valid = Object.keys(errors).length === 0;
-  return { errors, bodies: valid ? filled.map(toVariantBody) : null };
+  return {
+    errors,
+    bodies: valid ? filled.map(toVariantBody) : null,
+    variantImages: valid ? filled.map((row) => row.imageUrls ?? []) : [],
+  };
 }

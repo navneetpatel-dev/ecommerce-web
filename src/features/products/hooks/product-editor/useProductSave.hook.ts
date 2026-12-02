@@ -70,9 +70,9 @@ export function useProductSave({
       : undefined;
 
   const variantsToCreate = () => {
-    const { errors, bodies } = collectVariants(variantRows);
+    const { errors, bodies, variantImages } = collectVariants(variantRows);
     setVariantErrors(errors);
-    return bodies;
+    return bodies === null ? null : { bodies, variantImages };
   };
 
   const handleValidSubmit = async (body: ProductWriteBody) => {
@@ -83,8 +83,10 @@ export function useProductSave({
       setSubmitError(LABELS.listForVendorRequired);
       return;
     }
-    const variants = editing ? [] : variantsToCreate();
-    if (variants === null) return;
+    const collected = editing
+      ? { bodies: [], variantImages: [] }
+      : variantsToCreate();
+    if (collected === null) return;
 
     const reason = editing ? reasonFor(body) : undefined;
     if (reason === null) return;
@@ -94,25 +96,29 @@ export function useProductSave({
       product !== null &&
       review.applies &&
       pricingFieldsChanged(product, body);
-    const send = () => save(body, { editing, variants, reason, goesToReview });
+    const send = () =>
+      save(body, {
+        editing,
+        variants: collected.bodies,
+        variantImages: collected.variantImages,
+        reason,
+        goesToReview,
+      });
     if (goesToReview) review.ask(send);
     else await send();
   };
 
   const save = async (
     body: ProductWriteBody,
-    {
-      editing,
-      variants,
-      reason,
-      goesToReview,
-    }: {
+    opts: {
       editing: boolean;
-      variants: NonNullable<ReturnType<typeof variantsToCreate>>;
+      variants: NonNullable<ReturnType<typeof variantsToCreate>>["bodies"];
+      variantImages: string[][];
       reason: string | undefined;
       goesToReview: boolean;
     },
   ) => {
+    const { editing, variants, variantImages, reason, goesToReview } = opts;
     setSubmitting(true);
     try {
       if (editing && editId) {
@@ -125,6 +131,7 @@ export function useProductSave({
           onBehalf: requireVendor,
           vendorId: vendorId || undefined,
           variants,
+          variantImages,
         });
       }
       if (goesToReview) notifySuccess(LABELS.listingSentForReview);

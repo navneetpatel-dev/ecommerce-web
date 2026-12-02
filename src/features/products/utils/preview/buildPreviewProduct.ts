@@ -39,16 +39,27 @@ const numberOrNull = (text: string) =>
 export function buildPreviewProduct(input: PreviewProductInput): ProductDetail {
   const { values, mode, saved, category, pricing } = input;
 
+  const rows = input.variantRows.filter((row) => !isBlankDraft(row));
+
   const images: ProductImage[] =
     mode === "edit" && saved
       ? saved.images
-      : input.imageUrls.map((url, index) => ({
-          id: `preview-image-${index}`,
-          url,
-          isPrimary: index === 0,
-        }));
+      : [
+          ...input.imageUrls.map((url, index) => ({
+            id: `preview-image-${index}`,
+            url,
+            isPrimary: index === 0,
+          })),
+          ...rows.flatMap((row) =>
+            (row.imageUrls ?? []).map((url, idx) => ({
+              id: `preview-variant-${row.key}-${idx}`,
+              url,
+              variantId: row.key,
+              isPrimary: false,
+            })),
+          ),
+        ];
 
-  const rows = input.variantRows.filter((row) => !isBlankDraft(row));
   const variants: ProductVariant[] =
     mode === "edit" && saved
       ? saved.variants

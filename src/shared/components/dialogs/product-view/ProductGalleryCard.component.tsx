@@ -10,18 +10,36 @@ interface ProductGalleryCardProps {
 interface ResolvedImage {
   url: string;
   isPrimary: boolean;
+  variantSku?: string;
 }
 
 function extractAllProductImages(
   product: Record<string, unknown>,
 ): ResolvedImage[] {
+  const variantSkuById = new Map<string, string>();
+  if (Array.isArray(product.variants)) {
+    for (const v of product.variants) {
+      if (v && typeof v === "object" && "id" in v && "sku" in v) {
+        const id = (v as { id?: unknown }).id;
+        const sku = (v as { sku?: unknown }).sku;
+        if (typeof id === "string" && typeof sku === "string") {
+          variantSkuById.set(id, sku);
+        }
+      }
+    }
+  }
+
   const images: ResolvedImage[] = [];
   const seen = new Set<string>();
 
-  const add = (url: unknown, isPrimary = false) => {
+  const add = (url: unknown, isPrimary = false, variantId?: unknown) => {
     if (typeof url === "string" && url.trim() && !seen.has(url.trim())) {
       seen.add(url.trim());
-      images.push({ url: url.trim(), isPrimary });
+      const variantSku =
+        typeof variantId === "string"
+          ? variantSkuById.get(variantId)
+          : undefined;
+      images.push({ url: url.trim(), isPrimary, variantSku });
     }
   };
 
@@ -34,7 +52,7 @@ function extractAllProductImages(
       if (typeof it === "string") {
         add(it, false);
       } else if (typeof it?.url === "string") {
-        add(it.url, Boolean(it.isPrimary));
+        add(it.url, Boolean(it.isPrimary), it.variantId);
       }
     }
   }
@@ -88,6 +106,11 @@ export function ProductGalleryCard({ product }: ProductGalleryCardProps) {
             {img.isPrimary && (
               <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-brand/90 backdrop-blur-xs text-[9px] font-bold text-white shadow-xs">
                 Primary
+              </span>
+            )}
+            {img.variantSku && (
+              <span className="absolute inset-x-1 bottom-1 truncate rounded bg-ink/80 px-1.5 py-0.5 text-center font-mono text-[9px] font-medium text-paper backdrop-blur-xs">
+                {img.variantSku}
               </span>
             )}
             <div className="absolute inset-0 bg-ink/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
