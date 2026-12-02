@@ -2,18 +2,12 @@
 
 import { SlidersHorizontal } from "lucide-react";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import { AttributesSortableList } from "./AttributesSortableList.component";
 import { AttributeFormFields } from "./AttributeFormFields.component";
 import { useAdminCategoryAttributesAction } from "../../../hooks/categories/useAdminCategoryAttributesAction.hook";
-import { adminCategoryAttributesActionStyles as styles } from "../../../styles/categories/adminCategoryAttributesAction.styles";
 
 interface AdminCategoryAttributesActionProps {
   categoryId: string;
@@ -53,20 +47,22 @@ export function AdminCategoryAttributesAction({
         onClick={handleOpen}
       />
 
-      <Dialog open={open} onOpenChange={handleOpenChange}>
-        <DialogContent className={styles.dialogContent}>
-          <DialogHeader>
-            <DialogTitle>
-              {LABELS.categoryAttributes} — {categoryName}
-            </DialogTitle>
-          </DialogHeader>
-          <DialogDescription className={styles.dialogDescription}>
-            {LABELS.categoryAttributesHint}
-          </DialogDescription>
-          <p className={styles.listHint}>
-            {LABELS.categoryAttributesReorderHint}
-          </p>
-
+      <AppDialog
+        open={open}
+        onOpenChange={handleOpenChange}
+        icon={SlidersHorizontal}
+        eyebrow="Catalog taxonomy"
+        title={`${LABELS.categoryAttributes} — ${categoryName}`}
+        description={LABELS.categoryAttributesHint}
+        size="xl"
+        submitting={loading}
+        hideFooter
+      >
+        <AppDialogSection
+          title="Existing attributes"
+          hint={LABELS.categoryAttributesReorderHint}
+          icon={SlidersHorizontal}
+        >
           <AttributesSortableList
             rows={rows}
             loading={loading}
@@ -74,7 +70,13 @@ export function AdminCategoryAttributesAction({
             onEdit={startEdit}
             onDelete={onDelete}
           />
+        </AppDialogSection>
 
+        <AppDialogSection
+          title={editingId ? "Edit attribute" : "Add attribute"}
+          hint="Configure attribute name, input type, and selectable options."
+          icon={SlidersHorizontal}
+        >
           <AttributeFormFields
             name={name}
             onNameChange={setName}
@@ -88,8 +90,8 @@ export function AdminCategoryAttributesAction({
             onReset={resetForm}
             onSave={onSave}
           />
-        </DialogContent>
-      </Dialog>
+        </AppDialogSection>
+      </AppDialog>
     </>
   );
 }

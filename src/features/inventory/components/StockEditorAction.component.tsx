@@ -1,18 +1,10 @@
 "use client";
 
-import { Package, Save } from "lucide-react";
-import { Button } from "@/shared/components/ui/button";
+import { Package } from "lucide-react";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
 import { Input } from "@/shared/components/ui/input";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-  DialogTrigger,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -33,54 +25,44 @@ export function StockEditorAction({ row, reload }: StockEditorActionProps) {
     name: row.productName,
     sku: row.sku,
   });
-  const errorMessage = editor.error ? (
-    <p role="alert" className={styles.editorError}>
-      {editor.error}
-    </p>
-  ) : null;
 
   return (
-    <Dialog open={editor.open} onOpenChange={editor.handleOpenChange}>
-      <DialogTrigger asChild>
+    <AppDialog
+      open={editor.open}
+      onOpenChange={editor.handleOpenChange}
+      trigger={
         <RowActionButton kind="edit" icon={Package} label={LABELS.editStock} />
-      </DialogTrigger>
-      <DialogContent className={styles.dialog}>
-        <form onSubmit={editor.handleSave}>
-          <DialogHeader>
-            <DialogTitle>{LABELS.updateStock}</DialogTitle>
-            <DialogDescription>{subject}</DialogDescription>
-          </DialogHeader>
-
-          <div className={styles.editorBody}>
-            <FormFieldFrame label={LABELS.stock} htmlFor={inputId}>
-              <Input
-                id={inputId}
-                type="text"
-                inputMode="numeric"
-                value={editor.stock}
-                onChange={editor.handleStockChange}
-                placeholder={String(row.stock)}
-              />
-            </FormFieldFrame>
-            {errorMessage}
-          </div>
-
-          <DialogFooter className={styles.editorFooter}>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={editor.handleCancel}
-            >
-              {LABELS.cancel}
-            </Button>
-            <Button type="submit" size="sm" loading={editor.pending}>
-              <Save className={styles.editorSaveIcon} aria-hidden />
-              <span>{LABELS.save}</span>
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+      }
+      icon={Package}
+      eyebrow="Inventory"
+      title={LABELS.updateStock}
+      description={subject}
+      size="sm"
+      submitting={editor.pending}
+      onSubmit={editor.handleSave}
+      submitLabel={LABELS.save}
+    >
+      <AppDialogSection
+        title="Available quantity"
+        hint="Enter the updated sellable stock count for this SKU."
+        icon={Package}
+      >
+        <FormFieldFrame label={LABELS.stock} htmlFor={inputId}>
+          <Input
+            id={inputId}
+            type="text"
+            inputMode="numeric"
+            value={editor.stock}
+            onChange={editor.handleStockChange}
+            placeholder={String(row.stock)}
+          />
+        </FormFieldFrame>
+        {editor.error ? (
+          <p role="alert" className={styles.editorError}>
+            {editor.error}
+          </p>
+        ) : null}
+      </AppDialogSection>
+    </AppDialog>
   );
 }

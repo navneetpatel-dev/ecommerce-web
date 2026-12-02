@@ -1,11 +1,8 @@
 "use client";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { TicketPercent } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { FormError } from "@/shared/components/forms/FormError.component";
 import { LABELS } from "@/shared/constants/labels";
 import type { Coupon } from "@/shared/api/types";
@@ -34,12 +31,24 @@ export function EditCouponDialog({
     if (!open) onClose();
   };
   return (
-    <Dialog open onOpenChange={handleOpenChange}>
-      <DialogContent className={styles.dialog} aria-describedby={undefined}>
-        <DialogHeader>
-          <DialogTitle>{LABELS.editCoupon}</DialogTitle>
-        </DialogHeader>
-        {vendorMode ? <p>{LABELS.couponEditNeedsApproval}</p> : null}
+    <AppDialog
+      open
+      onOpenChange={handleOpenChange}
+      icon={TicketPercent}
+      eyebrow="Coupons & discounts"
+      title={LABELS.editCoupon}
+      description={
+        vendorMode ? LABELS.couponEditNeedsApproval : `Editing ${coupon.code}`
+      }
+      size="xl"
+      submitting={edit.isPending}
+      hideFooter
+    >
+      <AppDialogSection
+        title="Coupon configuration"
+        hint={edit.keptTiersNote ?? "Update discount rules, limits, and dates."}
+        icon={TicketPercent}
+      >
         {edit.keptTiersNote ? (
           <p className={styles.keptTiersNote}>{edit.keptTiersNote}</p>
         ) : null}
@@ -58,7 +67,7 @@ export function EditCouponDialog({
             fallback={LABELS.couldNotSaveCoupon}
           />
         </form>
-      </DialogContent>
-    </Dialog>
+      </AppDialogSection>
+    </AppDialog>
   );
 }

@@ -2,20 +2,13 @@
 
 import { History } from "lucide-react";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import type { StockRow } from "@/shared/api/inventory.api";
 import type { StockViewer } from "../constants/stockViews";
 import { useStockHistory } from "../hooks/useStockHistory.hook";
-import { inventoryStyles as styles } from "../styles/inventory.styles";
 import { StockHistoryBody } from "./StockHistoryBody.component";
 
 interface StockHistoryActionProps {
@@ -32,21 +25,30 @@ export function StockHistoryAction({ row, viewer }: StockHistoryActionProps) {
   });
 
   return (
-    <Dialog open={history.open} onOpenChange={history.handleOpenChange}>
-      <DialogTrigger asChild>
+    <AppDialog
+      open={history.open}
+      onOpenChange={history.handleOpenChange}
+      trigger={
         <RowActionButton
           kind="view"
           icon={History}
           label={LABELS.stockHistory}
         />
-      </DialogTrigger>
-      <DialogContent className={styles.dialog}>
-        <DialogHeader>
-          <DialogTitle>{LABELS.stockHistory}</DialogTitle>
-          <DialogDescription>{subject}</DialogDescription>
-        </DialogHeader>
+      }
+      icon={History}
+      eyebrow="Inventory"
+      title={LABELS.stockHistory}
+      description={subject}
+      size="lg"
+      hideFooter
+    >
+      <AppDialogSection
+        title="Movement log"
+        hint="Chronological stock adjustments and order reservations."
+        icon={History}
+      >
         <StockHistoryBody history={history} />
-      </DialogContent>
-    </Dialog>
+      </AppDialogSection>
+    </AppDialog>
   );
 }

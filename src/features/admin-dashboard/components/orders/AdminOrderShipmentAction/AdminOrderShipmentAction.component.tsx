@@ -2,14 +2,8 @@
 
 import { Truck } from "lucide-react";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import type { AdminDataRow } from "../../../hooks/shared/useAdminDataList.hook";
 import { useAdminOrderShipmentAction } from "../../../hooks/orders/useAdminOrderShipmentAction.hook";
@@ -26,19 +20,28 @@ export function AdminOrderShipmentAction({
   const shipment = useAdminOrderShipmentAction(row);
 
   return (
-    <Dialog open={shipment.open} onOpenChange={shipment.handleOpenChange}>
-      <DialogTrigger asChild>
+    <AppDialog
+      open={shipment.open}
+      onOpenChange={shipment.handleOpenChange}
+      trigger={
         <RowActionButton
           icon={Truck}
           label={LABELS.viewShipment}
           onClick={shipment.handleOpen}
         />
-      </DialogTrigger>
-      <DialogContent className={styles.dialogContent}>
-        <DialogHeader>
-          <DialogTitle>{LABELS.shipmentDetails}</DialogTitle>
-          <DialogDescription>{LABELS.shipmentDetailsHint}</DialogDescription>
-        </DialogHeader>
+      }
+      icon={Truck}
+      eyebrow="Order fulfillment"
+      title={LABELS.shipmentDetails}
+      description={LABELS.shipmentDetailsHint}
+      size="xl"
+      hideFooter
+    >
+      <AppDialogSection
+        title="Shipments"
+        hint="Tracking numbers, carrier status, and refund retries."
+        icon={Truck}
+      >
         <AdminOrderShipmentList
           orderId={shipment.orderId}
           shipments={shipment.shipments}
@@ -50,7 +53,7 @@ export function AdminOrderShipmentAction({
         {shipment.retryError ? (
           <p className={styles.refundFailedText}>{shipment.retryError}</p>
         ) : null}
-      </DialogContent>
-    </Dialog>
+      </AppDialogSection>
+    </AppDialog>
   );
 }

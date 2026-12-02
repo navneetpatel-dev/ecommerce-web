@@ -1,15 +1,10 @@
 import type { ChangeEvent } from "react";
+import { RotateCcw } from "lucide-react";
 import type { OrderItem } from "@/shared/api/types";
 import { Button } from "@/shared/components/ui/button";
 import { DiscardChangesDialog } from "@/shared/components/dialogs/DiscardChangesDialog.component";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { FormError } from "@/shared/components/forms/FormError.component";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -70,20 +65,50 @@ export function SubOrderReturnDialog({
   onConfirmDiscard,
   onKeepEditing,
 }: SubOrderReturnDialogProps) {
+  const description = returnTarget?.productName
+    ? formatLabel(LABELS.requestReturnDescriptionItem, {
+        product: returnTarget.productName,
+      })
+    : LABELS.requestReturnDescription;
+
   return (
     <>
-      <Dialog open={Boolean(returnTarget)} onOpenChange={onDialogOpenChange}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{LABELS.requestReturnTitle}</DialogTitle>
-            <DialogDescription>
-              {returnTarget?.productName
-                ? formatLabel(LABELS.requestReturnDescriptionItem, {
-                    product: returnTarget.productName,
-                  })
-                : LABELS.requestReturnDescription}
-            </DialogDescription>
-          </DialogHeader>
+      <AppDialog
+        open={Boolean(returnTarget)}
+        onOpenChange={onDialogOpenChange}
+        icon={RotateCcw}
+        eyebrow="Order return"
+        title={LABELS.requestReturnTitle}
+        description={description}
+        size="lg"
+        submitting={isPending}
+        footer={
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <Button
+              type="button"
+              variant="outline"
+              className="rounded-xl"
+              onClick={onRequestClose}
+            >
+              {LABELS.cancelReturn}
+            </Button>
+            <Button
+              type="button"
+              className="rounded-xl"
+              loading={isPending}
+              disabled={!reason.trim() || !returnTarget}
+              onClick={onSubmitReturn}
+            >
+              {LABELS.submitReturn}
+            </Button>
+          </div>
+        }
+      >
+        <AppDialogSection
+          title="Return details"
+          hint="Select reason, resolution type, and optional photos."
+          icon={RotateCcw}
+        >
           <div className={SUB_ORDER_CARD_STYLES.returnDialogBody}>
             <SubOrderReturnFields
               quantityField={quantityField}
@@ -112,21 +137,8 @@ export function SubOrderReturnDialog({
               </p>
             ) : null}
           </div>
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={onRequestClose}>
-              {LABELS.cancelReturn}
-            </Button>
-            <Button
-              type="button"
-              loading={isPending}
-              disabled={!reason.trim() || !returnTarget}
-              onClick={onSubmitReturn}
-            >
-              {LABELS.submitReturn}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        </AppDialogSection>
+      </AppDialog>
 
       <DiscardChangesDialog
         open={discardOpen}

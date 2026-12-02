@@ -1,12 +1,8 @@
 "use client";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { FileCheck2 } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
 import { KycChecklistItems } from "./KycChecklistItems.component";
@@ -95,20 +91,28 @@ export function VendorKycDocumentsDialog({
 
   return (
     <>
-      <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className={styles.dialogContent}>
-          <DialogHeader>
-            <DialogTitle>{LABELS.kycChecklist}</DialogTitle>
-            <DialogDescription>{dialogSubtitle}</DialogDescription>
-          </DialogHeader>
-
+      <AppDialog
+        open={open}
+        onOpenChange={onOpenChange}
+        icon={FileCheck2}
+        eyebrow="Vendor verification"
+        title={LABELS.kycChecklist}
+        description={dialogSubtitle}
+        size="xl"
+        hideFooter
+      >
+        <AppDialogSection
+          title="KYC documents"
+          hint="Review, upload, verify, or reject vendor compliance documents."
+          icon={FileCheck2}
+        >
           {loadingText}
           {errorText}
           {actionErrorText}
           {emptyText}
           {checklistContent}
-        </DialogContent>
-      </Dialog>
+        </AppDialogSection>
+      </AppDialog>
 
       <KycConfirmDialogs
         vendorName={vendorName}

@@ -2,14 +2,8 @@
 
 import { useState } from "react";
 import { Package, MapPin } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { Button } from "@/shared/components/ui/button";
 import { Badge } from "@/shared/components/ui/badge";
 import { LABELS } from "@/shared/constants/labels";
@@ -58,24 +52,39 @@ export function VendorPackingSlipDialog({
         </span>
       </div>
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-2xl">
-          <DialogHeader>
-            <div className="flex flex-wrap items-center justify-between gap-2 pr-6">
-              <DialogTitle className="text-h3 font-semibold text-ink flex items-center gap-2">
-                <Package className="h-5 w-5 text-amber-500" />
-                <span>{`Packing Slip • Order #${refCode}`}</span>
-              </DialogTitle>
-              <Badge variant="outline">{subOrder.status}</Badge>
-            </div>
-            <DialogDescription className="text-body-sm text-ink-muted">
-              {subOrder.taxInvoiceNumber
-                ? `Invoice: ${subOrder.taxInvoiceNumber}`
-                : "Packing & shipping details"}
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="space-y-4 py-2">
+      <AppDialog
+        open={open}
+        onOpenChange={setOpen}
+        icon={Package}
+        eyebrow="Fulfillment"
+        title={`Packing Slip • Order #${refCode}`}
+        description={
+          subOrder.taxInvoiceNumber
+            ? `Invoice: ${subOrder.taxInvoiceNumber}`
+            : "Packing & shipping details"
+        }
+        headerExtra={<Badge variant="outline">{subOrder.status}</Badge>}
+        size="lg"
+        footer={
+          <div className="flex justify-end">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="rounded-xl"
+              onClick={() => setOpen(false)}
+            >
+              {LABELS.close}
+            </Button>
+          </div>
+        }
+      >
+        <AppDialogSection
+          title="Packing & delivery"
+          hint="Recipient address and line items to pack."
+          icon={MapPin}
+        >
+          <div className="space-y-4">
             {/* Delivery Destination */}
             <div className="rounded-lg border border-line bg-paper/40 p-4">
               <div className="flex items-center gap-2 text-body-sm font-semibold text-ink mb-1">
@@ -151,19 +160,8 @@ export function VendorPackingSlipDialog({
               <span>{formatInr(subOrder.subtotal)}</span>
             </div>
           </div>
-
-          <DialogFooter className="border-t border-line/60 pt-4">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setOpen(false)}
-            >
-              {LABELS.close}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        </AppDialogSection>
+      </AppDialog>
     </>
   );
 }

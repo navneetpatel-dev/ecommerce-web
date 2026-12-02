@@ -1,11 +1,8 @@
 "use client";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { Layers } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { RecordDetailObjectView } from "@/shared/components/dialogs/RecordDetailObjectView.component";
 import { RecordDetailCopyButton } from "@/shared/components/dialogs/RecordDetailCopyButton.component";
 import { Button } from "@/shared/components/ui/button";
@@ -38,23 +35,40 @@ export function CouponBatchDetailDialog({
   };
 
   return (
-    <Dialog open={Boolean(batchDetail)} onOpenChange={handleOpenChange}>
-      <DialogContent
-        className={couponsPageHeaderStyles.batchDialog}
-        aria-describedby={undefined}
-      >
-        <DialogHeader>
-          <DialogTitle>
-            {batchDetail?.name ?? LABELS.couponBatches}{" "}
-            {batchDetail && (
-              <RecordDetailCopyButton
-                value={batchDetail.id}
-                label="Copy batch ID"
-              />
-            )}
-          </DialogTitle>
-        </DialogHeader>
-        {batchDetail ? (
+    <AppDialog
+      open={Boolean(batchDetail)}
+      onOpenChange={handleOpenChange}
+      icon={Layers}
+      eyebrow="Coupon batch"
+      title={batchDetail?.name ?? LABELS.couponBatches}
+      headerExtra={
+        batchDetail ? (
+          <RecordDetailCopyButton
+            value={batchDetail.id}
+            label="Copy batch ID"
+          />
+        ) : undefined
+      }
+      size="xl"
+      footer={
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            className="rounded-xl"
+            onClick={onClose}
+          >
+            {LABELS.done}
+          </Button>
+        </div>
+      }
+    >
+      {batchDetail ? (
+        <AppDialogSection
+          title="Batch summary & codes"
+          hint="Generated codes, redemptions, and batch controls."
+          icon={Layers}
+        >
           <div className={couponsPageHeaderStyles.batchStack3}>
             <RecordDetailObjectView
               fieldKey="templateCouponConfig"
@@ -154,8 +168,8 @@ export function CouponBatchDetailDialog({
               ))}
             </ul>
           </div>
-        ) : null}
-      </DialogContent>
-    </Dialog>
+        </AppDialogSection>
+      ) : null}
+    </AppDialog>
   );
 }

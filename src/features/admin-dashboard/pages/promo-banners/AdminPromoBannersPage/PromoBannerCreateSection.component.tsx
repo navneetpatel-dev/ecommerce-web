@@ -8,14 +8,8 @@ import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { NumberInput } from "@/shared/components/forms/NumberInput.component";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import {
   UPLOAD_ENTITY,
@@ -94,19 +88,45 @@ export function PromoBannerCreateDialog({
     onPriorityChange(value == null ? "" : String(value));
 
   return (
-    <Dialog open={isDialogOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-2xl">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <ImagePlus className="size-5 text-brand" aria-hidden />
-            <span>{LABELS.promoBannerFormSection}</span>
-          </DialogTitle>
-          <DialogDescription>
-            {LABELS.promoBannerFormSectionHint}
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="space-y-4 py-2">
+    <AppDialog
+      open={isDialogOpen}
+      onOpenChange={handleOpenChange}
+      icon={ImagePlus}
+      eyebrow="Storefront merchandising"
+      title={LABELS.promoBannerFormSection}
+      description={LABELS.promoBannerFormSectionHint}
+      size="lg"
+      submitting={saving}
+      footer={
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            className="rounded-xl"
+            disabled={saving}
+            onClick={() => handleOpenChange(false)}
+          >
+            {LABELS.cancel}
+          </Button>
+          <DisabledActionHint disabled={!canSubmit} message={disableHint}>
+            <Button
+              type="button"
+              className="rounded-xl"
+              disabled={saving || !canSubmit}
+              onClick={onCreate}
+            >
+              {saving ? LABELS.loading : LABELS.createPromoBanner}
+            </Button>
+          </DisabledActionHint>
+        </div>
+      }
+    >
+      <AppDialogSection
+        title="Banner details"
+        hint="Upload artwork, set link destination, and choose priority."
+        icon={ImagePlus}
+      >
+        <div className="space-y-4">
           <FormFieldFrame
             label={LABELS.promoBannerTitle}
             htmlFor="banner-title"
@@ -169,28 +189,8 @@ export function PromoBannerCreateDialog({
             <p className="text-body-sm text-ink-muted">{disableHint}</p>
           ) : null}
         </div>
-
-        <DialogFooter className="flex items-center justify-end gap-3 pt-4 border-t border-line/80">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={saving}
-            onClick={() => handleOpenChange(false)}
-          >
-            {LABELS.cancel}
-          </Button>
-          <DisabledActionHint disabled={!canSubmit} message={disableHint}>
-            <Button
-              type="button"
-              disabled={saving || !canSubmit}
-              onClick={onCreate}
-            >
-              {saving ? LABELS.loading : LABELS.createPromoBanner}
-            </Button>
-          </DisabledActionHint>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      </AppDialogSection>
+    </AppDialog>
   );
 }
 

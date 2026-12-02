@@ -1,15 +1,10 @@
 "use client";
 
+import { Cookie } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { Button } from "@/shared/components/ui/button";
 import { Switch } from "@/shared/components/ui/switch";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
 import type { CookiePreferences } from "@/shared/hooks/cookies/useCookieBanner.hook";
 import { cookiePreferencesDialogStyles } from "../../styles/dialogs/cookieComponents.styles";
 
@@ -33,16 +28,35 @@ export function CookiePreferencesDialog({
   onAcceptAll,
 }: CookiePreferencesDialogProps) {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Cookie preferences</DialogTitle>
-          <DialogDescription>
-            Choose which cookies you allow. Necessary cookies are always on
-            because they keep the site working.
-          </DialogDescription>
-        </DialogHeader>
-
+    <AppDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      icon={Cookie}
+      eyebrow="Privacy settings"
+      title="Cookie preferences"
+      description="Choose which cookies you allow. Necessary cookies are always on because they keep the site working."
+      size="md"
+      footer={
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            className="rounded-xl"
+            onClick={onAcceptAll}
+          >
+            Accept all
+          </Button>
+          <Button type="button" className="rounded-xl" onClick={onSave}>
+            Save preferences
+          </Button>
+        </div>
+      }
+    >
+      <AppDialogSection
+        title="Cookie categories"
+        hint="Manage optional analytics and marketing preferences."
+        icon={Cookie}
+      >
         <div className={cookiePreferencesDialogStyles.stack}>
           <div className={cookiePreferencesDialogStyles.itemRow}>
             <div>
@@ -86,14 +100,7 @@ export function CookiePreferencesDialog({
             />
           </div>
         </div>
-
-        <DialogFooter>
-          <Button variant="secondary" onClick={onAcceptAll}>
-            Accept all
-          </Button>
-          <Button onClick={onSave}>Save preferences</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      </AppDialogSection>
+    </AppDialog>
   );
 }

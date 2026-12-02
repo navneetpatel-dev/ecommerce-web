@@ -1,20 +1,14 @@
 "use client";
 
-import { Pencil, Plus } from "lucide-react";
+import { BadgePercent, Pencil, Plus } from "lucide-react";
 import type { CashbackOffer } from "@/features/cashback";
 import { FormError } from "@/shared/components/forms";
 import { Button } from "@/shared/components/ui/button";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import { useCashbackOfferDialog } from "../../hooks/cashback-offers/useCashbackOfferDialog.hook";
-import { adminCashbackOffersStyles as styles } from "../../styles/cashback-offers/adminCashbackOffers.styles";
 import { CashbackOfferFormFields } from "./CashbackOfferFormFields.component";
 
 interface CashbackOfferDialogProps {
@@ -29,9 +23,11 @@ export function CashbackOfferDialog({
   const dialog = useCashbackOfferDialog(offer);
 
   return (
-    <Dialog open={dialog.open} onOpenChange={dialog.setOpen}>
-      <DialogTrigger asChild>
-        {offer ? (
+    <AppDialog
+      open={dialog.open}
+      onOpenChange={dialog.setOpen}
+      trigger={
+        offer ? (
           <RowActionButton
             kind="edit"
             icon={Pencil}
@@ -43,32 +39,29 @@ export function CashbackOfferDialog({
             <Plus aria-hidden />
             <span>{LABELS.cashbackOfferNew}</span>
           </Button>
-        )}
-      </DialogTrigger>
-      <DialogContent
-        className={styles.dialogContent}
-        aria-describedby={undefined}
+        )
+      }
+      icon={BadgePercent}
+      eyebrow="Promotions"
+      title={dialog.title}
+      description="Configure cashback percentage, eligibility caps, and active window."
+      size="lg"
+      submitting={dialog.isPending}
+      onSubmit={dialog.onSubmit}
+      submitLabel={LABELS.cashbackOfferSave}
+      submitDisabled={dialog.isPending}
+    >
+      <AppDialogSection
+        title="Offer details"
+        hint="Set reward rates, limits, and validity dates."
+        icon={BadgePercent}
       >
-        <DialogHeader>
-          <DialogTitle>{dialog.title}</DialogTitle>
-        </DialogHeader>
-        <form onSubmit={dialog.onSubmit} className={styles.form} noValidate>
-          <CashbackOfferFormFields form={dialog.form} />
-          <FormError
-            error={dialog.formLevelError}
-            fallback={LABELS.genericActionFailed}
-          />
-          <div className={styles.actions}>
-            <Button
-              type="submit"
-              loading={dialog.isPending}
-              disabled={dialog.isPending}
-            >
-              {LABELS.cashbackOfferSave}
-            </Button>
-          </div>
-        </form>
-      </DialogContent>
-    </Dialog>
+        <CashbackOfferFormFields form={dialog.form} />
+        <FormError
+          error={dialog.formLevelError}
+          fallback={LABELS.genericActionFailed}
+        />
+      </AppDialogSection>
+    </AppDialog>
   );
 }

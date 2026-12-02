@@ -9,12 +9,9 @@ import {
   FormSection,
   FormStack,
 } from "@/shared/components/forms";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
+import { Layers } from "lucide-react";
 import { NumberInput } from "@/shared/components/forms/NumberInput.component";
 import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
 import { CreateCouponForm } from "../CreateCouponForm.component";
@@ -55,11 +52,22 @@ export function BulkGenerateDialog({ open, setOpen }: BulkGenerateDialogProps) {
 
   return (
     <>
-      <Dialog open={open} onOpenChange={handleOpenChange}>
-        <DialogContent className={styles.dialog} aria-describedby={undefined}>
-          <DialogHeader>
-            <DialogTitle>{LABELS.bulkGenerateTitle}</DialogTitle>
-          </DialogHeader>
+      <AppDialog
+        open={open}
+        onOpenChange={handleOpenChange}
+        icon={Layers}
+        eyebrow="Bulk promotions"
+        title={LABELS.bulkGenerateTitle}
+        description="Generate a batch of unique coupon codes sharing a template."
+        size="xl"
+        submitting={bulk.isPending}
+        hideFooter
+      >
+        <AppDialogSection
+          title="Batch & template"
+          hint="Configure batch prefix, count, and shared discount rules."
+          icon={Layers}
+        >
           <FormStack>
             <FormSection
               title={LABELS.bulkCouponMetaSection}
@@ -130,8 +138,8 @@ export function BulkGenerateDialog({ open, setOpen }: BulkGenerateDialogProps) {
               </DisabledActionHint>
             </FormActions>
           </FormStack>
-        </DialogContent>
-      </Dialog>
+        </AppDialogSection>
+      </AppDialog>
       <DiscardChangesDialog
         open={guard.confirmOpen}
         onOpenChange={guard.handleConfirmOpenChange}

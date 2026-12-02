@@ -1,15 +1,9 @@
 "use client";
 
 import type { ChangeEvent, FormEvent } from "react";
-import { Button } from "@/shared/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { MapPinned } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { Input } from "@/shared/components/ui/input";
 import { FormError } from "@/shared/components/forms/FormError.component";
@@ -49,17 +43,27 @@ export function AdminShippingZoneDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>{LABELS.addShippingZone}</DialogTitle>
-          <DialogDescription>
-            Define a geographic shipping zone by state coverage or 3-digit
-            pincode prefixes.
-          </DialogDescription>
-        </DialogHeader>
-
-        <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+    <AppDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      icon={MapPinned}
+      eyebrow="Shipping configuration"
+      title={LABELS.addShippingZone}
+      description="Define a geographic shipping zone by state coverage or 3-digit pincode prefixes."
+      size="lg"
+      onSubmit={handleSubmit}
+      submitLabel={LABELS.addShippingZone}
+      submitDisabled={!canCreate}
+      disabledReason={
+        !canCreate ? "Enter a zone name to create this shipping zone." : null
+      }
+    >
+      <AppDialogSection
+        title="Zone coverage"
+        hint="Specify the zone name, states, and pincode prefixes."
+        icon={MapPinned}
+      >
+        <div className="space-y-4">
           <FormFieldFrame
             label={LABELS.zoneName}
             htmlFor="shipping-zone-dialog-name"
@@ -109,21 +113,8 @@ export function AdminShippingZoneDialog({
             error={createError}
             fallback={LABELS.couldNotCreateShippingZone}
           />
-
-          <DialogFooter className="flex items-center justify-end gap-3 pt-3 border-t border-line">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-            >
-              {LABELS.cancel}
-            </Button>
-            <Button type="submit" disabled={!canCreate}>
-              {LABELS.addShippingZone}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+        </div>
+      </AppDialogSection>
+    </AppDialog>
   );
 }

@@ -3,14 +3,9 @@
 import { useState } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { Button } from "@/shared/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/shared/components/ui/dialog";
-import { Plus, Bell, Layers } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
+import { Plus, Bell, Layers, TicketPercent } from "lucide-react";
 import { StatusDialog } from "@/shared/components/dialogs/StatusDialog.component";
 import { CreateCouponForm } from "../CreateCouponForm.component";
 import { FormError } from "@/shared/components/forms/FormError.component";
@@ -113,8 +108,10 @@ export function CouponsPageHeader(props: CouponsPageHeaderProps) {
       </Button>
       <BulkGenerateDialog open={bulkOpen} setOpen={setBulkOpen} />
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger asChild>
+      <AppDialog
+        open={open}
+        onOpenChange={setOpen}
+        trigger={
           <Button size="sm" className={layoutStyles.createButton}>
             <Plus className="size-4" aria-hidden />
             <span className={layoutStyles.createLabelMobile}>Create</span>
@@ -122,11 +119,21 @@ export function CouponsPageHeader(props: CouponsPageHeaderProps) {
               {LABELS.createCoupon}
             </span>
           </Button>
-        </DialogTrigger>
-        <DialogContent className={styles.dialog} aria-describedby={undefined}>
-          <DialogHeader>
-            <DialogTitle>{LABELS.createCoupon}</DialogTitle>
-          </DialogHeader>
+        }
+        icon={TicketPercent}
+        eyebrow="Promotions"
+        title={LABELS.createCoupon}
+        description="Configure discount type, usage limits, and eligibility rules."
+        size="xl"
+        submitting={isPending}
+        dirty={form.formState.isDirty}
+        hideFooter
+      >
+        <AppDialogSection
+          title="Coupon details"
+          hint="Set coupon code, discount value, and schedule."
+          icon={TicketPercent}
+        >
           <form
             onSubmit={form.handleSubmit(
               submitWithValidation,
@@ -140,8 +147,8 @@ export function CouponsPageHeader(props: CouponsPageHeaderProps) {
               fallback={LABELS.couldNotCreateCoupon}
             />
           </form>
-        </DialogContent>
-      </Dialog>
+        </AppDialogSection>
+      </AppDialog>
     </div>
   );
 

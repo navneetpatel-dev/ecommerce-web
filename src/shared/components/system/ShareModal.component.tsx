@@ -2,15 +2,9 @@
 
 import { useState, useId, type ReactNode, type FocusEvent } from "react";
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
-import { Copy, Check, ShoppingBag } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogTrigger,
-} from "@/shared/components/ui/dialog";
+import { Copy, Check, Share2, ShoppingBag } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
@@ -62,20 +56,24 @@ export function ShareModal({
   const inputId = useId();
 
   return (
-    <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-      {trigger ? <DialogTrigger asChild>{trigger}</DialogTrigger> : null}
-      <DialogContent className="max-w-xl">
-        <DialogHeader className="text-left">
-          <DialogTitle className="text-body-lg font-semibold text-ink">
-            {label}
-          </DialogTitle>
-          <DialogDescription className="text-body-sm text-ink-muted">
-            Share this link with friends or across social media.
-          </DialogDescription>
-        </DialogHeader>
-
+    <AppDialog
+      open={dialogOpen}
+      onOpenChange={setDialogOpen}
+      trigger={trigger}
+      icon={Share2}
+      eyebrow="Share"
+      title={label}
+      description="Share this link with friends or across social media."
+      size="md"
+      hideFooter
+    >
+      <AppDialogSection
+        title="Product preview"
+        hint="Shareable link and social options."
+        icon={ShoppingBag}
+      >
         {/* Product Snippet Preview */}
-        <div className="mt-3 flex items-center gap-3 rounded-lg border border-line bg-surface-raised p-3">
+        <div className="flex items-center gap-3 rounded-lg border border-line bg-surface-raised p-3">
           {imageUrl && !imgError ? (
             <div className="h-14 w-14 shrink-0 overflow-hidden rounded-md border border-line bg-surface">
               <SafeImage
@@ -166,7 +164,7 @@ export function ShareModal({
             hasNativeShare={hasNativeShare}
           />
         </div>
-      </DialogContent>
-    </Dialog>
+      </AppDialogSection>
+    </AppDialog>
   );
 }

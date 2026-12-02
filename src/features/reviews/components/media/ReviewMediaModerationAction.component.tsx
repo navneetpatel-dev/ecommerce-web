@@ -4,13 +4,8 @@ import { Images } from "lucide-react";
 import type { ReviewMediaItem } from "@/shared/api/types";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { reviewMediaGalleryStyles as styles } from "../../styles/media/reviewMediaGallery.styles";
@@ -27,22 +22,26 @@ export function ReviewMediaModerationAction({
   if (items.length === 0) return null;
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
+    <AppDialog
+      trigger={
         <RowActionButton
           icon={Images}
           label={formatLabel(LABELS.reviewMediaModerate, {
             count: items.length,
           })}
         />
-      </DialogTrigger>
-      <DialogContent
-        className={styles.moderationContent}
-        aria-describedby={undefined}
+      }
+      icon={Images}
+      eyebrow="Review moderation"
+      title={LABELS.reviewMediaViewerTitle}
+      size="xl"
+      hideFooter
+    >
+      <AppDialogSection
+        title="Submitted media"
+        hint={`${items.length} item${items.length === 1 ? "" : "s"} attached`}
+        icon={Images}
       >
-        <DialogHeader>
-          <DialogTitle>{LABELS.reviewMediaViewerTitle}</DialogTitle>
-        </DialogHeader>
         <ul className={styles.moderationList}>
           {items.map((item) => (
             <li key={item.url}>
@@ -67,7 +66,7 @@ export function ReviewMediaModerationAction({
             </li>
           ))}
         </ul>
-      </DialogContent>
-    </Dialog>
+      </AppDialogSection>
+    </AppDialog>
   );
 }

@@ -1,18 +1,13 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { MapPin } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
 import { DiscardChangesDialog } from "@/shared/components/dialogs/DiscardChangesDialog.component";
 import { LABELS } from "@/shared/constants/labels";
 import { useDiscardChangesGuard } from "@/shared/hooks/dialogs/useDiscardChangesGuard.hook";
 import type { Address, AddressInput } from "@/shared/api/types";
-import { AddressFormBody, addressFormDialogStyles } from "./AddressFormDialog";
+import { AddressFormBody } from "./AddressFormDialog";
 
 export interface AddressFormDialogProps {
   open: boolean;
@@ -60,27 +55,29 @@ export function AddressFormDialog({
 
   return (
     <>
-      <Dialog open={open} onOpenChange={handleDialogOpenChange}>
-        <DialogContent className={addressFormDialogStyles.dialogContent}>
-          <DialogHeader>
-            <DialogTitle>{heading}</DialogTitle>
-            <DialogDescription>
-              {description ?? LABELS.addressFormHint}
-            </DialogDescription>
-          </DialogHeader>
-          <AddressFormBody
-            key={`${open ? "open" : "closed"}:${address?.id ?? "new"}`}
-            address={address}
-            hasAddresses={hasAddresses}
-            isPending={isPending}
-            submitLabel={submitLabel}
-            onSubmit={onSubmit}
-            onClose={handleClose}
-            onRequestClose={handleRequestClose}
-            onDirtyChange={setIsDirty}
-          />
-        </DialogContent>
-      </Dialog>
+      <AppDialog
+        open={open}
+        onOpenChange={handleDialogOpenChange}
+        icon={MapPin}
+        eyebrow={address ? "Update address" : "New address"}
+        title={heading}
+        description={description ?? LABELS.addressFormHint}
+        size="lg"
+        submitting={isPending}
+        hideFooter
+      >
+        <AddressFormBody
+          key={`${open ? "open" : "closed"}:${address?.id ?? "new"}`}
+          address={address}
+          hasAddresses={hasAddresses}
+          isPending={isPending}
+          submitLabel={submitLabel}
+          onSubmit={onSubmit}
+          onClose={handleClose}
+          onRequestClose={handleRequestClose}
+          onDirtyChange={setIsDirty}
+        />
+      </AppDialog>
 
       <DiscardChangesDialog
         open={discard.confirmOpen}

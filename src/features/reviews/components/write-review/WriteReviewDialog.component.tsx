@@ -1,15 +1,9 @@
 "use client";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { Star } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
 import { LABELS } from "@/shared/constants/labels";
 import { ReviewFormContainer } from "../../containers/review-form/ReviewFormContainer.container";
-import { writeReviewDialogStyles as styles } from "../../styles/review-form/writeReviewDialog.styles";
 
 export interface WriteReviewTarget {
   orderItemId: string;
@@ -33,25 +27,24 @@ export function WriteReviewDialog({
   onSubmitted,
 }: WriteReviewDialogProps) {
   return (
-    <Dialog open={Boolean(target)} onOpenChange={onOpenChange}>
-      <DialogContent className={styles.content}>
-        <DialogHeader className={styles.header}>
-          <DialogTitle className={styles.title}>
-            {LABELS.writeAReview}
-          </DialogTitle>
-          <DialogDescription className={styles.description}>
-            {LABELS.writeReviewPrompt}
-          </DialogDescription>
-        </DialogHeader>
-        {target ? (
-          <ReviewFormContainer
-            orderItemId={target.orderItemId}
-            productId={target.productId}
-            productName={target.productName}
-            onSubmitted={onSubmitted}
-          />
-        ) : null}
-      </DialogContent>
-    </Dialog>
+    <AppDialog
+      open={Boolean(target)}
+      onOpenChange={onOpenChange}
+      icon={Star}
+      eyebrow="Product review"
+      title={LABELS.writeAReview}
+      description={LABELS.writeReviewPrompt}
+      size="lg"
+      hideFooter
+    >
+      {target ? (
+        <ReviewFormContainer
+          orderItemId={target.orderItemId}
+          productId={target.productId}
+          productName={target.productName}
+          onSubmitted={onSubmitted}
+        />
+      ) : null}
+    </AppDialog>
   );
 }

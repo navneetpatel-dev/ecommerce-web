@@ -1,14 +1,14 @@
 "use client";
 
-import { useCallback } from "react";
-import { Dialog, DialogContent } from "@/shared/components/ui/dialog";
+import { useCallback, type ComponentProps } from "react";
+import { Package } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
 import { DiscardChangesDialog } from "@/shared/components/dialogs/DiscardChangesDialog.component";
 import type { ProductDetail } from "@/shared/api/types";
+import { LABELS } from "@/shared/constants/labels";
 import { useDiscardChangesGuard } from "@/shared/hooks/dialogs/useDiscardChangesGuard.hook";
 import { ProductEditorDialogBody } from "./ProductEditorDialogBody.component";
 import type { ProductEditorForm } from "./ProductEditorForm.component";
-import { productEditorDialogStyles } from "../../styles/product-editor/productEditorForm.styles";
-import type { ComponentProps } from "react";
 
 type ProductEditorFormProps = ComponentProps<typeof ProductEditorForm>;
 
@@ -54,16 +54,25 @@ export function ProductEditorDialog({
 
   return (
     <>
-      <Dialog open={open} onOpenChange={handleOpenChange}>
-        <DialogContent className={productEditorDialogStyles.dialogContent}>
-          <ProductEditorDialogBody
-            mode={mode}
-            formProps={formProps}
-            onCancel={handleCancel}
-            savedProduct={savedProduct}
-          />
-        </DialogContent>
-      </Dialog>
+      <AppDialog
+        open={open}
+        onOpenChange={handleOpenChange}
+        icon={Package}
+        eyebrow={mode === "edit" ? "Catalog editing" : "Catalog onboarding"}
+        title={mode === "edit" ? LABELS.editProductTitle : LABELS.createProduct}
+        description={
+          mode === "edit" ? LABELS.editProductBody : LABELS.createProductBody
+        }
+        size="xl"
+        hideFooter
+      >
+        <ProductEditorDialogBody
+          mode={mode}
+          formProps={formProps}
+          onCancel={handleCancel}
+          savedProduct={savedProduct}
+        />
+      </AppDialog>
 
       <DiscardChangesDialog
         open={discard.confirmOpen}

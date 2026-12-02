@@ -1,14 +1,9 @@
 "use client";
 
+import { SlidersHorizontal } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import { VariantSelector } from "../VariantSelector.component";
 import { productVariantDialogStyles } from "../../../styles/variants/productVariantDialog.styles";
@@ -46,18 +41,37 @@ export function ProductVariantDialog({
   });
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        className={productVariantDialogStyles.dialogContent}
-        onOpenAutoFocus={handleOpenAutoFocus}
+    <AppDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      icon={SlidersHorizontal}
+      eyebrow="Product options"
+      title={LABELS.selectOptions}
+      description={productName}
+      size="md"
+      titleRef={titleRef}
+      onOpenAutoFocus={handleOpenAutoFocus}
+      hideFooter={!product}
+      footer={
+        product ? (
+          <div className="flex justify-end">
+            <Button
+              className={productVariantDialogStyles.confirmButton}
+              disabled={!canAdd}
+              loading={isAddingToCart}
+              onClick={handleConfirm}
+            >
+              {LABELS.addToCart}
+            </Button>
+          </div>
+        ) : undefined
+      }
+    >
+      <AppDialogSection
+        title="Choose variant"
+        hint="Select available options to add to your cart."
+        icon={SlidersHorizontal}
       >
-        <DialogHeader>
-          <DialogTitle ref={titleRef} tabIndex={-1}>
-            {LABELS.selectOptions}
-          </DialogTitle>
-          <DialogDescription>{productName}</DialogDescription>
-        </DialogHeader>
-
         {isLoading ? (
           <div className={productVariantDialogStyles.loaderWrapper}>
             <span className={productVariantDialogStyles.spinner} />
@@ -80,20 +94,7 @@ export function ProductVariantDialog({
             {LABELS.couldNotLoadProduct}
           </p>
         )}
-
-        {product ? (
-          <DialogFooter>
-            <Button
-              className={productVariantDialogStyles.confirmButton}
-              disabled={!canAdd}
-              loading={isAddingToCart}
-              onClick={handleConfirm}
-            >
-              {LABELS.addToCart}
-            </Button>
-          </DialogFooter>
-        ) : null}
-      </DialogContent>
-    </Dialog>
+      </AppDialogSection>
+    </AppDialog>
   );
 }

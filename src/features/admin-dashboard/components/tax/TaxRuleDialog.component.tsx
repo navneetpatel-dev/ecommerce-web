@@ -1,15 +1,11 @@
 "use client";
 
 import type { FormEvent } from "react";
+import { Percent } from "lucide-react";
 import type { CategoryOptionData } from "@/features/products";
 import { Button } from "@/shared/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
 import { FormActions } from "@/shared/components/forms";
 import { FormError } from "@/shared/components/forms/FormError.component";
@@ -50,52 +46,58 @@ function TaxRuleDialogBody({
 
   return (
     <form onSubmit={handleSubmit} className={styles.form}>
-      <TaxRuleFormFields
-        values={form.values}
-        category={form.category}
-        errors={form.errors}
-        nonStandardRate={form.nonStandardRate}
-        ratePercent={form.ratePercent}
-        disabled={form.saving}
-        isDefaultRule={rule?.isDefault}
-        onPatch={form.patch}
-        onSelectCategory={form.selectCategory}
-        onClearCategory={form.clearCategory}
-      />
-      <MrpImpactNotice impact={impact} />
-      <TaxChangeReasonField
-        value={form.reason}
-        disabled={form.saving}
-        onChange={form.changeReason}
-      />
-      <FormError
-        error={form.submitError}
-        fallback={LABELS.couldNotCreateTaxRule}
-      />
-      <FormActions>
-        <Button
-          type="button"
-          variant="secondary"
-          fullWidth="mobile"
+      <AppDialogSection
+        title="Tax rule configuration"
+        hint="Define GST rate, applicability, and change rationale."
+        icon={Percent}
+      >
+        <TaxRuleFormFields
+          values={form.values}
+          category={form.category}
+          errors={form.errors}
+          nonStandardRate={form.nonStandardRate}
+          ratePercent={form.ratePercent}
           disabled={form.saving}
-          onClick={onCancel}
-        >
-          {LABELS.cancel}
-        </Button>
-        <DisabledActionHint
-          disabled={form.saveBlockedReason !== null && !form.saving}
-          message={form.saveBlockedReason ?? ""}
-        >
+          isDefaultRule={rule?.isDefault}
+          onPatch={form.patch}
+          onSelectCategory={form.selectCategory}
+          onClearCategory={form.clearCategory}
+        />
+        <MrpImpactNotice impact={impact} />
+        <TaxChangeReasonField
+          value={form.reason}
+          disabled={form.saving}
+          onChange={form.changeReason}
+        />
+        <FormError
+          error={form.submitError}
+          fallback={LABELS.couldNotCreateTaxRule}
+        />
+        <FormActions>
           <Button
-            type="submit"
+            type="button"
+            variant="secondary"
             fullWidth="mobile"
-            loading={form.saving}
-            disabled={form.saveBlockedReason !== null}
+            disabled={form.saving}
+            onClick={onCancel}
           >
-            {LABELS.taxRuleSave}
+            {LABELS.cancel}
           </Button>
-        </DisabledActionHint>
-      </FormActions>
+          <DisabledActionHint
+            disabled={form.saveBlockedReason !== null && !form.saving}
+            message={form.saveBlockedReason ?? ""}
+          >
+            <Button
+              type="submit"
+              fullWidth="mobile"
+              loading={form.saving}
+              disabled={form.saveBlockedReason !== null}
+            >
+              {LABELS.taxRuleSave}
+            </Button>
+          </DisabledActionHint>
+        </FormActions>
+      </AppDialogSection>
     </form>
   );
 }
@@ -111,25 +113,24 @@ export function TaxRuleDialog({
   const handleCancel = () => onOpenChange(false);
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={styles.dialogContent}>
-        <DialogHeader>
-          <DialogTitle>
-            {rule ? LABELS.taxRuleEditTitle : LABELS.taxRuleAddTitle}
-          </DialogTitle>
-          <DialogDescription>
-            {rule ? LABELS.taxRuleEditBody : LABELS.taxRuleAddBody}
-          </DialogDescription>
-        </DialogHeader>
-        {open ? (
-          <TaxRuleDialogBody
-            rule={rule}
-            initialCategory={initialCategory}
-            onSaved={onSaved}
-            onCancel={handleCancel}
-          />
-        ) : null}
-      </DialogContent>
-    </Dialog>
+    <AppDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      icon={Percent}
+      eyebrow="Taxation"
+      title={rule ? LABELS.taxRuleEditTitle : LABELS.taxRuleAddTitle}
+      description={rule ? LABELS.taxRuleEditBody : LABELS.taxRuleAddBody}
+      size="lg"
+      hideFooter
+    >
+      {open ? (
+        <TaxRuleDialogBody
+          rule={rule}
+          initialCategory={initialCategory}
+          onSaved={onSaved}
+          onCancel={handleCancel}
+        />
+      ) : null}
+    </AppDialog>
   );
 }

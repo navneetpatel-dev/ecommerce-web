@@ -1,16 +1,10 @@
 "use client";
 
+import { PencilLine } from "lucide-react";
 import type { Review } from "@/shared/api/types";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
 import { LABELS } from "@/shared/constants/labels";
 import { EditReviewFormContainer } from "../../containers/review-edit/EditReviewFormContainer.container";
-import { writeReviewDialogStyles as styles } from "../../styles/review-form/writeReviewDialog.styles";
 
 interface EditReviewDialogProps {
   review: Review | null;
@@ -29,25 +23,24 @@ export function EditReviewDialog({
   productName,
 }: EditReviewDialogProps) {
   return (
-    <Dialog open={Boolean(review)} onOpenChange={onOpenChange}>
-      <DialogContent className={styles.content}>
-        <DialogHeader className={styles.header}>
-          <DialogTitle className={styles.title}>
-            {LABELS.editReviewTitle}
-          </DialogTitle>
-          <DialogDescription className={styles.description}>
-            {LABELS.editRemoderationHint}
-          </DialogDescription>
-        </DialogHeader>
-        {review ? (
-          <EditReviewFormContainer
-            review={review}
-            productName={review.product?.name ?? productName ?? ""}
-            onSaved={onSaved}
-            onDelete={onDelete}
-          />
-        ) : null}
-      </DialogContent>
-    </Dialog>
+    <AppDialog
+      open={Boolean(review)}
+      onOpenChange={onOpenChange}
+      icon={PencilLine}
+      eyebrow="Product review"
+      title={LABELS.editReviewTitle}
+      description={LABELS.editRemoderationHint}
+      size="lg"
+      hideFooter
+    >
+      {review ? (
+        <EditReviewFormContainer
+          review={review}
+          productName={review.product?.name ?? productName ?? ""}
+          onSaved={onSaved}
+          onDelete={onDelete}
+        />
+      ) : null}
+    </AppDialog>
   );
 }

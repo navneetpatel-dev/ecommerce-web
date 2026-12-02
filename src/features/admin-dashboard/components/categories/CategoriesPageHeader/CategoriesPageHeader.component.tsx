@@ -1,16 +1,11 @@
 "use client";
 
 import type { UseFormReturn } from "react-hook-form";
-import { Plus } from "lucide-react";
+import { FolderPlus, Plus } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import { AdminCategoryCreateForm } from "../AdminCategoryCreateForm.component";
 import type { CategoryFormInput } from "../../../schemas/categories/categories.schema";
@@ -47,20 +42,29 @@ export function CategoriesPageHeader({
         </p>
       </div>
       <ButtonGroup className={categoriesPageHeaderStyles.buttonGroup}>
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger asChild>
+        <AppDialog
+          open={open}
+          onOpenChange={setOpen}
+          trigger={
             <Button type="button" size="sm" fullWidth="mobile">
               <Plus aria-hidden />
               {LABELS.createCategory}
             </Button>
-          </DialogTrigger>
-          <DialogContent
-            className={categoriesPageHeaderStyles.dialogContent}
-            aria-describedby={undefined}
+          }
+          icon={FolderPlus}
+          eyebrow="Catalog taxonomy"
+          title={LABELS.createCategory}
+          description={LABELS.createCategoryHint}
+          size="lg"
+          submitting={isPending}
+          dirty={form.formState.isDirty}
+          hideFooter
+        >
+          <AppDialogSection
+            title="Category details"
+            hint="Set name, parent hierarchy, commission, and SEO metadata."
+            icon={FolderPlus}
           >
-            <DialogHeader>
-              <DialogTitle>{LABELS.createCategory}</DialogTitle>
-            </DialogHeader>
             <form
               onSubmit={handleSubmit}
               className={categoriesPageHeaderStyles.form}
@@ -71,8 +75,8 @@ export function CategoriesPageHeader({
                 error={error}
               />
             </form>
-          </DialogContent>
-        </Dialog>
+          </AppDialogSection>
+        </AppDialog>
       </ButtonGroup>
     </div>
   );

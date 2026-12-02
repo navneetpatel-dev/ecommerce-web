@@ -1,13 +1,8 @@
 "use client";
 
-import { Plus } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { Layers, Plus } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
@@ -48,28 +43,32 @@ export function ProductVariantsDialog({
   const priceLocked = dialog.pricing.lock.locked;
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={variantsEditorStyles.dialogContent}>
-        <DialogHeader>
-          <DialogTitle>
-            {formatLabel(LABELS.variantsTitle, { name: productName })}
-          </DialogTitle>
-          <DialogDescription>{LABELS.variantsBody}</DialogDescription>
-        </DialogHeader>
+    <AppDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      icon={Layers}
+      eyebrow="Product variants"
+      title={formatLabel(LABELS.variantsTitle, { name: productName })}
+      description={LABELS.variantsBody}
+      size="xl"
+      hideFooter
+    >
+      <ListingReviewNotice notice={dialog.review.notice} />
+      <ListingReviewDialog confirm={dialog.review.confirm} />
+      {dialog.error ? (
+        <p role="alert" className="text-sm text-danger">
+          {dialog.error}
+        </p>
+      ) : null}
+      {priceLocked && dialog.pricing.lock.hint ? (
+        <p className={variantsEditorStyles.empty}>{dialog.pricing.lock.hint}</p>
+      ) : null}
 
-        <ListingReviewNotice notice={dialog.review.notice} />
-        <ListingReviewDialog confirm={dialog.review.confirm} />
-        {dialog.error ? (
-          <p role="alert" className="text-sm text-danger">
-            {dialog.error}
-          </p>
-        ) : null}
-        {priceLocked && dialog.pricing.lock.hint ? (
-          <p className={variantsEditorStyles.empty}>
-            {dialog.pricing.lock.hint}
-          </p>
-        ) : null}
-
+      <AppDialogSection
+        title="Pricing & variants"
+        hint="Update SKUs, prices, stock, and variant options."
+        icon={Layers}
+      >
         <div className={variantsEditorStyles.reasonBox}>
           <PriceChangeReasonField
             disabled={dialog.busyKey !== null}
@@ -134,7 +133,7 @@ export function ProductVariantsDialog({
             </div>
           </div>
         )}
-      </DialogContent>
-    </Dialog>
+      </AppDialogSection>
+    </AppDialog>
   );
 }

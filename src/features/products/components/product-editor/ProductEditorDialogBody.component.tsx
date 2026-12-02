@@ -2,14 +2,7 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import {
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
-import { LABELS } from "@/shared/constants/labels";
 import type { ProductDetail } from "@/shared/api/types";
-import { productEditorDialogStyles as styles } from "../../styles/product-editor/productEditorForm.styles";
 import type { ProductEditorFormProps } from "../../types/product-editor/types";
 import { ProductEditorForm } from "./ProductEditorForm.component";
 
@@ -44,15 +37,6 @@ export function ProductEditorDialogBody({
 
   return (
     <>
-      <DialogHeader>
-        <DialogTitle>
-          {mode === "edit" ? LABELS.editProductTitle : LABELS.createProduct}
-        </DialogTitle>
-      </DialogHeader>
-      <DialogDescription className={styles.description}>
-        {mode === "edit" ? LABELS.editProductBody : LABELS.createProductBody}
-      </DialogDescription>
-
       <ProductEditorForm
         mode={mode}
         {...formProps}

@@ -2,13 +2,8 @@
 
 import { Archive, Check, FileEdit, Trash2 } from "lucide-react";
 import { StatusDialog } from "@/shared/components/dialogs/StatusDialog.component";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import {
@@ -28,19 +23,24 @@ interface PromoBannerDialogsProps {
 export function PromoBannerDialogs({ promo }: PromoBannerDialogsProps) {
   return (
     <>
-      <Dialog
+      <AppDialog
         open={Boolean(promo.editingId)}
         onOpenChange={(open) => {
           if (!open) promo.cancelEdit();
         }}
+        icon={FileEdit}
+        eyebrow="Storefront merchandising"
+        title={LABELS.promoBannerEditSection}
+        description={LABELS.promoBannerEditSectionHint}
+        size="lg"
+        submitting={promo.saving}
+        hideFooter
       >
-        <DialogContent className="max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>{LABELS.promoBannerEditSection}</DialogTitle>
-            <DialogDescription>
-              {LABELS.promoBannerEditSectionHint}
-            </DialogDescription>
-          </DialogHeader>
+        <AppDialogSection
+          title="Banner details"
+          hint="Update artwork, link target, status, and display priority."
+          icon={FileEdit}
+        >
           {promo.editingId ? (
             <PromoBannerEditForm
               bannerId={promo.editingId}
@@ -63,8 +63,8 @@ export function PromoBannerDialogs({ promo }: PromoBannerDialogsProps) {
               onSaveEdit={promo.onSaveEdit}
             />
           ) : null}
-        </DialogContent>
-      </Dialog>
+        </AppDialogSection>
+      </AppDialog>
 
       <StatusDialog
         icon={Check}

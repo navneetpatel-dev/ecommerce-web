@@ -1,15 +1,9 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { Button } from "@/shared/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { Truck } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { FormFieldFrame } from "@/shared/components/forms";
 import {
   Select,
@@ -90,17 +84,27 @@ export function AdminShippingRateDialog({
     onVendorIdChange(value === "all" ? "" : value);
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>{shippingRatesLabels.addShippingRate}</DialogTitle>
-          <DialogDescription>
-            Configure delivery charges, weight limits, transit speed, and free
-            shipping rules.
-          </DialogDescription>
-        </DialogHeader>
-
-        <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+    <AppDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      icon={Truck}
+      eyebrow="Shipping configuration"
+      title={shippingRatesLabels.addShippingRate}
+      description="Configure delivery charges, weight limits, transit speed, and free shipping rules."
+      size="lg"
+      onSubmit={handleSubmit}
+      submitLabel={shippingRatesLabels.addShippingRate}
+      submitDisabled={!canCreate}
+      disabledReason={
+        !canCreate ? "Select a zone and enter required rate details." : null
+      }
+    >
+      <AppDialogSection
+        title="Rate & eligibility"
+        hint="Define zone, weight bounds, price, and estimated delivery days."
+        icon={Truck}
+      >
+        <div className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <ShippingRateScopeFields
               zoneId={zoneId}
@@ -174,21 +178,8 @@ export function AdminShippingRateDialog({
             error={createError}
             fallback={shippingRatesLabels.couldNotCreateShippingRate}
           />
-
-          <DialogFooter className="flex items-center justify-end gap-3 pt-3 border-t border-line">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-            >
-              {LABELS.cancel}
-            </Button>
-            <Button type="submit" disabled={!canCreate}>
-              {shippingRatesLabels.addShippingRate}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+        </div>
+      </AppDialogSection>
+    </AppDialog>
   );
 }

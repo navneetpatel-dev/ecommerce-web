@@ -2,13 +2,9 @@
 
 import { Button } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
-import { Plus } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
+import { Plus, TicketPercent } from "lucide-react";
 import {
   CreateCouponForm,
   type CouponFormInput,
@@ -69,22 +65,33 @@ export function CouponsHeaderSection(props: CouponsHeaderSectionProps) {
         ) : null}
       </div>
       <ButtonGroup>
-        <Dialog open={open} onOpenChange={setOpen}>
-          <Button
-            type="button"
-            size="sm"
-            fullWidth="mobile"
-            onClick={handleOpenDialog}
+        <AppDialog
+          open={open}
+          onOpenChange={setOpen}
+          trigger={
+            <Button
+              type="button"
+              size="sm"
+              fullWidth="mobile"
+              onClick={handleOpenDialog}
+            >
+              <Plus aria-hidden /> {LABELS.createVendorCoupon}
+            </Button>
+          }
+          icon={TicketPercent}
+          eyebrow="Vendor promotions"
+          title={LABELS.createVendorCoupon}
+          description="Create a discount coupon for your store products."
+          size="xl"
+          submitting={isPending}
+          dirty={form.formState.isDirty}
+          hideFooter
+        >
+          <AppDialogSection
+            title="Coupon details"
+            hint="Set coupon code, discount value, and schedule."
+            icon={TicketPercent}
           >
-            <Plus aria-hidden /> {LABELS.createVendorCoupon}
-          </Button>
-          <DialogContent
-            className={couponsHeaderSectionStyles.dialogContent}
-            aria-describedby={undefined}
-          >
-            <DialogHeader>
-              <DialogTitle>{LABELS.createVendorCoupon}</DialogTitle>
-            </DialogHeader>
             <form onSubmit={form.handleSubmit(onSubmit, handleInvalidSubmit)}>
               <CreateCouponForm
                 form={form}
@@ -97,8 +104,8 @@ export function CouponsHeaderSection(props: CouponsHeaderSectionProps) {
                 fallback={LABELS.couldNotCreateCoupon}
               />
             </form>
-          </DialogContent>
-        </Dialog>
+          </AppDialogSection>
+        </AppDialog>
       </ButtonGroup>
     </div>
   );

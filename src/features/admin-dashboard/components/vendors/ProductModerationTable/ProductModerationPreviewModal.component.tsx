@@ -1,14 +1,8 @@
 "use client";
 
-import { IconCloseButton } from "@/shared/components/ui/icon-close-button";
 import { useQuery } from "@tanstack/react-query";
 import { Package } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogFooter,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
 import { Button } from "@/shared/components/ui/button";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { LABELS } from "@/shared/constants/labels";
@@ -66,45 +60,23 @@ export function ProductModerationPreviewModal({
   });
 
   return (
-    <Dialog open={Boolean(product)} onOpenChange={handleOpenChange}>
-      <DialogContent
-        className="max-h-[92vh] max-w-4xl p-0 flex flex-col gap-0 overflow-hidden sm:rounded-2xl border-line/80 shadow-2xl"
-        hideCloseButton
-      >
-        <div className="flex items-center justify-between border-b border-line/80 bg-surface-subtle/50 px-5 py-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-brand/10 text-brand shrink-0">
-              <Package className="size-5" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <DialogTitle className="text-base sm:text-lg font-bold text-ink truncate">
-                  {active.name}
-                </DialogTitle>
-                <StatusBadge status={active.status} />
-              </div>
-              <p className="text-xs text-ink-muted">
-                Pending Product Moderation Review
-              </p>
-            </div>
-          </div>
-          <IconCloseButton variant="dialog" onClick={onClose} />
-        </div>
-
-        <div className="overflow-y-auto px-5 py-5 space-y-4 max-h-[calc(92vh-140px)]">
-          <ReviewChanges productId={product.id} />
-          <ProductRecordDetailView
-            product={active as unknown as Record<string, unknown>}
-          />
-        </div>
-
-        <DialogFooter className="flex-wrap items-center justify-between gap-3 border-t border-line/80 bg-surface-subtle/30 px-5 py-3.5">
+    <AppDialog
+      open={Boolean(product)}
+      onOpenChange={handleOpenChange}
+      icon={Package}
+      eyebrow="Pending product moderation"
+      title={active.name}
+      headerExtra={<StatusBadge status={active.status} />}
+      size="full"
+      contentClassName="max-w-4xl sm:max-w-4xl"
+      footer={
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={onClose}
-            className="rounded-lg border-line-strong/80 hover:bg-brand-subtle hover:text-brand"
+            className="rounded-xl border-line-strong/80 hover:bg-brand-subtle hover:text-brand"
           >
             {LABELS.close}
           </Button>
@@ -136,8 +108,13 @@ export function ProductModerationPreviewModal({
               disabled={rowBusy}
             />
           </div>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </div>
+      }
+    >
+      <ReviewChanges productId={product.id} />
+      <ProductRecordDetailView
+        product={active as unknown as Record<string, unknown>}
+      />
+    </AppDialog>
   );
 }

@@ -1,11 +1,9 @@
 "use client";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { BarChart3 } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
+import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -39,14 +37,32 @@ export function CouponAnalyticsDialog(props: CouponAnalyticsDialogProps) {
     : null;
 
   return (
-    <Dialog open={Boolean(analyticsId)} onOpenChange={handleOpenChange}>
-      <DialogContent
-        className={couponAnalyticsDialogStyles.dialogContent}
-        aria-describedby={undefined}
+    <AppDialog
+      open={Boolean(analyticsId)}
+      onOpenChange={handleOpenChange}
+      icon={BarChart3}
+      eyebrow="Coupon performance"
+      title={LABELS.couponAnalytics}
+      description="Redemptions, absorbed discounts, and revenue impact."
+      size="lg"
+      footer={
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            className="rounded-xl"
+            onClick={close}
+          >
+            {LABELS.done}
+          </Button>
+        </div>
+      }
+    >
+      <AppDialogSection
+        title="Usage & revenue metrics"
+        hint="Live aggregated redemption performance."
+        icon={BarChart3}
       >
-        <DialogHeader>
-          <DialogTitle>{LABELS.couponAnalytics}</DialogTitle>
-        </DialogHeader>
         {analyticsLoading ? (
           <dl
             className={couponAnalyticsDialogStyles.statsList}
@@ -112,7 +128,7 @@ export function CouponAnalyticsDialog(props: CouponAnalyticsDialogProps) {
             {LABELS.couldNotLoadData}
           </p>
         )}
-      </DialogContent>
-    </Dialog>
+      </AppDialogSection>
+    </AppDialog>
   );
 }

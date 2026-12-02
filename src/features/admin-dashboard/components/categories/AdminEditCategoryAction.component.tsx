@@ -1,15 +1,10 @@
 "use client";
 
-import { Pencil } from "lucide-react";
+import { FolderEdit, Pencil } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
 import { FormActions } from "@/shared/components/forms";
 import { LABELS } from "@/shared/constants/labels";
@@ -66,15 +61,23 @@ export function AdminEditCategoryAction({
         onClick={openEditor}
       />
 
-      <Dialog open={open} onOpenChange={handleOpenChange}>
-        <DialogContent className={styles.dialogContent}>
-          <DialogHeader>
-            <DialogTitle>{LABELS.editCategoryTitle}</DialogTitle>
-          </DialogHeader>
-          <DialogDescription className={styles.dialogDescription}>
-            {LABELS.editCategoryBody}
-          </DialogDescription>
-          <form onSubmit={onSubmit} className={styles.form}>
+      <AppDialog
+        open={open}
+        onOpenChange={handleOpenChange}
+        icon={FolderEdit}
+        eyebrow="Catalog taxonomy"
+        title={LABELS.editCategoryTitle}
+        description={LABELS.editCategoryBody}
+        size="xl"
+        submitting={isPending}
+        hideFooter
+      >
+        <form onSubmit={onSubmit} className={styles.form}>
+          <AppDialogSection
+            title="Category settings"
+            hint="Update hierarchy, commission, return policy, and tax rules."
+            icon={FolderEdit}
+          >
             <AdminCategoryFormFields
               form={form}
               excludeCategoryId={category.id}
@@ -105,9 +108,9 @@ export function AdminEditCategoryAction({
                 </Button>
               </DisabledActionHint>
             </FormActions>
-          </form>
-        </DialogContent>
-      </Dialog>
+          </AppDialogSection>
+        </form>
+      </AppDialog>
     </>
   );
 }

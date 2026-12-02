@@ -1,11 +1,9 @@
 "use client";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { BarChart3 } from "lucide-react";
+import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
+import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
 import type { Coupon, CouponAnalytics } from "@/shared/api/types";
@@ -30,17 +28,32 @@ export function CouponsAnalyticsDialog({
   };
 
   return (
-    <Dialog open={Boolean(analyticsCoupon)} onOpenChange={handleOpenChange}>
-      <DialogContent
-        className={styles.dialogContent}
-        aria-describedby={undefined}
+    <AppDialog
+      open={Boolean(analyticsCoupon)}
+      onOpenChange={handleOpenChange}
+      icon={BarChart3}
+      eyebrow="Coupon performance"
+      title={`${LABELS.couponAnalytics}${analyticsCoupon ? ` — ${analyticsCoupon.code}` : ""}`}
+      description="Redemptions, discount funding cost, and revenue impact."
+      size="lg"
+      footer={
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            className="rounded-xl"
+            onClick={onClose}
+          >
+            {LABELS.done}
+          </Button>
+        </div>
+      }
+    >
+      <AppDialogSection
+        title="Usage & revenue metrics"
+        hint="Live aggregated redemption performance."
+        icon={BarChart3}
       >
-        <DialogHeader>
-          <DialogTitle>
-            {LABELS.couponAnalytics}
-            {analyticsCoupon ? ` — ${analyticsCoupon.code}` : ""}
-          </DialogTitle>
-        </DialogHeader>
         {loading ? (
           <dl
             className={styles.analyticsList}
@@ -104,7 +117,7 @@ export function CouponsAnalyticsDialog({
         ) : (
           <p className={styles.dialogTextMuted}>{LABELS.couldNotLoadData}</p>
         )}
-      </DialogContent>
-    </Dialog>
+      </AppDialogSection>
+    </AppDialog>
   );
 }
