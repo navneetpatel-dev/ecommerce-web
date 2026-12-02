@@ -126,6 +126,13 @@ describe("Route Permissions Mapping", () => {
       expect(vendorPermissionsForPath("/vendor/dashboard/coupons")).toEqual(
         PERMISSIONS.PRODUCT_CREATE,
       );
+      expect(vendorPermissionsForPath("/vendor/dashboard/bug-reports")).toEqual(
+        [
+          PERMISSIONS.PRODUCT_CREATE,
+          PERMISSIONS.PRODUCT_UPDATE,
+          PERMISSIONS.SUBORDER_MANAGE,
+        ],
+      );
       expect(
         vendorPermissionsForPath("/vendor/dashboard/shop-settings"),
       ).toEqual(PERMISSIONS.PAYOUT_VIEW);

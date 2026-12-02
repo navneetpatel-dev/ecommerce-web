@@ -16,11 +16,32 @@ import {
   Users,
 } from "lucide-react";
 import { useThemePalette } from "@/shared/hooks/theme/useThemePalette.hook";
+import { useAuthStore } from "@/shared/stores/auth/auth.store";
+import { ROLES } from "@/shared/constants/labels";
+import { PATHS } from "@/shared/constants/paths/paths";
 import type { CommandItem } from "../../types/command-palette/types";
 
 /** Everything the command palette can open or do. */
 export function useCommandPaletteCommands(): CommandItem[] {
   const { mode, toggleMode } = useThemePalette();
+  const currentUser = useAuthStore((state) => state.currentUser);
+  const role = currentUser?.role;
+  const isAdmin = role === ROLES.SUPER_ADMIN;
+  const isVendor = role === ROLES.VENDOR_OWNER;
+
+  const ticketsPath = isAdmin
+    ? PATHS.admin.supportTickets
+    : isVendor
+      ? PATHS.vendor.supportTickets
+      : PATHS.supportTickets;
+  const bugReportsPath = isAdmin
+    ? PATHS.admin.bugReports
+    : isVendor
+      ? PATHS.vendor.bugReports
+      : PATHS.bugReports;
+  const newTicketPath = isVendor
+    ? PATHS.vendor.supportTicketNew
+    : PATHS.supportTicketNew;
 
   return useMemo(
     () => [
@@ -29,70 +50,70 @@ export function useCommandPaletteCommands(): CommandItem[] {
         title: "Orders Management",
         category: "Navigation",
         icon: ShoppingBag,
-        path: "/admin/orders",
+        path: PATHS.admin.orders,
       },
       {
         id: "nav-users",
         title: "Users & Customers",
         category: "Navigation",
         icon: Users,
-        path: "/admin/users",
+        path: PATHS.admin.users,
       },
       {
         id: "nav-products",
         title: "Products & Moderation",
         category: "Navigation",
         icon: Package,
-        path: "/admin/products",
+        path: PATHS.admin.products,
       },
       {
         id: "nav-shipping",
         title: "Shipping & RTO Operations",
         category: "Navigation",
         icon: Truck,
-        path: "/admin/shipping",
+        path: PATHS.admin.shipping,
       },
       {
         id: "nav-tickets",
         title: "Support Tickets",
         category: "Navigation",
         icon: Headphones,
-        path: "/support/tickets",
+        path: ticketsPath,
       },
       {
         id: "nav-bugs",
         title: "Bug Reports",
         category: "Navigation",
         icon: Bug,
-        path: "/bug-reports",
+        path: bugReportsPath,
       },
       {
         id: "nav-coupons",
         title: "Coupons & Discounts",
         category: "Navigation",
         icon: Ticket,
-        path: "/admin/coupons",
+        path: PATHS.admin.coupons,
       },
       {
         id: "nav-categories",
         title: "Categories Management",
         category: "Navigation",
         icon: Boxes,
-        path: "/admin/categories",
+        path: PATHS.admin.categories,
       },
       {
         id: "action-new-ticket",
         title: "Create Support Ticket",
         category: "Quick Actions",
         icon: Plus,
-        path: "/support/tickets/new",
+        path: newTicketPath,
       },
       {
         id: "action-new-product",
         title: "Add New Product",
         category: "Quick Actions",
         icon: Plus,
-        path: "/vendor/products/new",
+        path: PATHS.vendor.productCreateQuery,
       },
       {
         id: "action-toggle-theme",
@@ -106,9 +127,9 @@ export function useCommandPaletteCommands(): CommandItem[] {
         title: "Help & Documentation",
         category: "System",
         icon: LifeBuoy,
-        path: "/help",
+        path: PATHS.help,
       },
     ],
-    [mode, toggleMode],
+    [mode, toggleMode, ticketsPath, bugReportsPath, newTicketPath],
   );
 }

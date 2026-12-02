@@ -9,5 +9,8 @@
 export { CustomerBugReportsPage } from "./pages/customer/CustomerBugReportsPage.page";
 export { CustomerNewBugReportPage } from "./pages/customer/CustomerNewBugReportPage.page";
 export { CustomerBugReportDetailPage } from "./pages/customer/CustomerBugReportDetailPage.page";
+export { VendorBugReportsPage } from "./pages/vendor/VendorBugReportsPage.page";
+export { VendorNewBugReportPage } from "./pages/vendor/VendorNewBugReportPage.page";
+export { VendorBugReportDetailPage } from "./pages/vendor/VendorBugReportDetailPage.page";
 export { AdminBugReportsPage } from "./pages/admin/AdminBugReportsPage.page";
 export { AdminBugReportDetailPage } from "./pages/admin/AdminBugReportDetailPage.page";

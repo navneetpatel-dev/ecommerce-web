@@ -136,5 +136,8 @@ export const PATHS = {
     supportTickets: "/vendor/dashboard/support-tickets",
     supportTicket: (id: string) => `/vendor/dashboard/support-tickets/${id}`,
     supportTicketNew: "/vendor/dashboard/support-tickets/new",
+    bugReports: "/vendor/dashboard/bug-reports",
+    bugReport: (id: string) => `/vendor/dashboard/bug-reports/${id}`,
+    bugReportNew: "/vendor/dashboard/bug-reports/new",
   },
 } as const;

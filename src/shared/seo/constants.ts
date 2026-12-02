@@ -114,6 +114,9 @@ export const WORKSPACE_PAGE_COPY = {
   "/vendor/dashboard/support-tickets/[id]": {
     title: "Vendor support ticket detail",
   },
+  "/vendor/dashboard/bug-reports": { title: "Vendor bug reports" },
+  "/vendor/dashboard/bug-reports/new": { title: "Report a bug" },
+  "/vendor/dashboard/bug-reports/[id]": { title: "Vendor bug report detail" },
 } as const;
 
 /**
