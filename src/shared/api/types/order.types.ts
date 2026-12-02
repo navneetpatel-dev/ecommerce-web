@@ -58,6 +58,7 @@ export interface Shipment {
   codAmount?: number | null;
   codCollected?: boolean;
   preferredRedeliverySlot?: string | null;
+  redeliveryConfirmedAt?: string | null;
   attempts?: Array<{
     id: string;
     attemptNumber: number;

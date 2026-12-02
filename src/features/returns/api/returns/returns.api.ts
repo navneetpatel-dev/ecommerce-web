@@ -110,6 +110,24 @@ export const returnsApi = {
   /** Puts a picked-up return's units back into sellable stock (once; never automatic). */
   restock: (id: string) =>
     apiClient.post<ReturnRequest>(API.returns.restock(id)),
+  recordFailedPickup: (
+    id: string,
+    outcome: "RETRY" | "CLOSE",
+    reason: string,
+  ) =>
+    apiClient.post<ReturnRequest>(`${API.returns.detail(id)}/pickup-failed`, {
+      outcome,
+      reason,
+    }),
+  dispatchReplacement: (id: string, trackingNumber: string) =>
+    apiClient.post<ReturnRequest>(
+      `${API.returns.detail(id)}/replacement/dispatch`,
+      { trackingNumber },
+    ),
+  deliverReplacement: (id: string) =>
+    apiClient.post<ReturnRequest>(
+      `${API.returns.detail(id)}/replacement/deliver`,
+    ),
   dispute: (
     id: string,
     body: { reason: string; description: string; evidenceUrls?: string[] },

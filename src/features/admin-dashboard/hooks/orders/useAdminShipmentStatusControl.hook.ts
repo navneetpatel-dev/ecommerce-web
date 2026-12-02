@@ -22,6 +22,7 @@ interface UseAdminShipmentStatusControlArgs {
   shipmentId: string;
   status: string;
   isCashOnDelivery: boolean;
+  uncollectedCodAmount?: number | null;
 }
 
 /** Moving one parcel on by hand: delivered (with COD cash or not), failed attempt, RTO, received back. */
@@ -30,6 +31,7 @@ export function useAdminShipmentStatusControl({
   shipmentId,
   status,
   isCashOnDelivery,
+  uncollectedCodAmount,
 }: UseAdminShipmentStatusControlArgs) {
   const queryClient = useQueryClient();
   const options = useMemo(() => nextAdminShipmentStatuses(status), [status]);
@@ -61,6 +63,17 @@ export function useAdminShipmentStatusControl({
   const blocker = adminShipmentStatusBlocker({ nextStatus, reason });
   const askReason = nextStatus === "FAILED";
   const askCodCollected = nextStatus === "DELIVERED" && isCashOnDelivery;
+  const canReconcileCod =
+    status === "DELIVERED" && uncollectedCodAmount != null;
+  const handleReconcileCod = () => {
+    if (!canReconcileCod || !reason.trim() || !codCollected) return;
+    update.mutate({
+      status: "DELIVERED",
+      codCollected: true,
+      codCollectedAmount: uncollectedCodAmount,
+      reason: reason.trim(),
+    });
+  };
 
   const handleStatusChange = useCallback((value: string) => {
     setNextStatus(value as AdminShipmentStatus);
@@ -90,6 +103,13 @@ export function useAdminShipmentStatusControl({
 
   return {
     hasOptions: options.length > 0,
+    canReconcileCod,
+    canSubmitReconciliation:
+      canReconcileCod &&
+      Boolean(reason.trim()) &&
+      codCollected &&
+      !update.isPending,
+    handleReconcileCod,
     options,
     nextStatus: nextStatus ?? "",
     reason,

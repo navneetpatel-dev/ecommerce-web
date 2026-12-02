@@ -32,6 +32,13 @@ export function buildReturnRowActions(
   const name = adminRowLabel(row);
   const status = String(row.status ?? "");
   const exchange = row.type === "EXCHANGE";
+  const disputeBlocksRefund =
+    row.disputeStatus === "PENDING" || row.disputeStatus === "UPHELD";
+  const refundCanBeReleased =
+    !exchange &&
+    status === RETURN_STATUS.RECEIVED &&
+    row.disputeStatus === "REJECTED" &&
+    row.refundStatus === REFUND_STATUS.NONE;
   const buttons: ReactNode[] = [];
 
   const transitionTo = (next: ReturnStatus) => () =>
@@ -50,6 +57,20 @@ export function buildReturnRowActions(
   const handleMarkReceived = transitionTo(RETURN_STATUS.RECEIVED);
   const handleCloseReturn = transitionTo(RETURN_STATUS.CLOSED);
   const handleRestock = () => returnsApi.restock(String(row.id)).then(reload);
+  const handleRetryPickup = (reason?: string) =>
+    returnsApi
+      .recordFailedPickup(String(row.id), "RETRY", reason ?? "")
+      .then(reload);
+  const handleCloseFailedPickup = (reason?: string) =>
+    returnsApi
+      .recordFailedPickup(String(row.id), "CLOSE", reason ?? "")
+      .then(reload);
+  const handleDeliverReplacement = () =>
+    returnsApi.deliverReplacement(String(row.id)).then(reload);
+  const handleDispatchReplacement = (trackingNumber?: string) =>
+    returnsApi
+      .dispatchReplacement(String(row.id), trackingNumber ?? "")
+      .then(reload);
 
   const handleDeleteReturn = () =>
     returnsApi.delete(String(row.id)).then(reload);
@@ -134,15 +155,107 @@ export function buildReturnRowActions(
         icon={PackageCheck}
         dialogVariant="success"
         title={LABELS.confirmMarkReceivedTitle}
-        description={formatLabel(LABELS.confirmMarkReceivedBody, { name })}
+        description={formatLabel(
+          disputeBlocksRefund
+            ? LABELS.confirmDisputedReceiptBody
+            : LABELS.confirmMarkReceivedBody,
+          { name },
+        )}
         onConfirm={handleMarkReceived}
       />,
     );
   }
 
   if (
-    status === RETURN_STATUS.RECEIVED ||
-    (status === RETURN_STATUS.REFUNDED && row.receivedAt)
+    status === RETURN_STATUS.PICKUP_SCHEDULED &&
+    !disputeBlocksRefund &&
+    row.refundStatus === REFUND_STATUS.NONE
+  ) {
+    buttons.push(
+      <AdminConfirmAction
+        key="retry-pickup"
+        label={LABELS.returnRetryPickup}
+        title={LABELS.returnRetryPickup}
+        description={formatLabel(LABELS.returnRetryPickupBody, { name })}
+        icon={Truck}
+        requireReason
+        reasonLabel={LABELS.returnFailedPickupReason}
+        reasonHint={LABELS.returnFailedPickupReason}
+        reasonLimits={REJECTION_LIMITS}
+        onConfirm={handleRetryPickup}
+      />,
+      <AdminConfirmAction
+        key="failed-pickup-close"
+        label={LABELS.returnCloseFailedPickup}
+        title={LABELS.returnCloseFailedPickup}
+        description={formatLabel(LABELS.returnCloseFailedPickupBody, { name })}
+        icon={CircleX}
+        dialogVariant="danger"
+        tone="danger"
+        requireReason
+        reasonLabel={LABELS.returnFailedPickupReason}
+        reasonHint={LABELS.returnFailedPickupReason}
+        reasonLimits={REJECTION_LIMITS}
+        onConfirm={handleCloseFailedPickup}
+      />,
+    );
+  }
+
+  if (
+    exchange &&
+    status === RETURN_STATUS.RECEIVED &&
+    !disputeBlocksRefund &&
+    !row.replacementDeliveredAt
+  ) {
+    buttons.push(
+      row.replacementShippedAt ? (
+        <AdminConfirmAction
+          key="replacement-deliver"
+          label={LABELS.returnDeliverReplacement}
+          title={LABELS.returnDeliverReplacement}
+          description={formatLabel(LABELS.returnDeliverReplacementBody, {
+            name,
+          })}
+          icon={PackageCheck}
+          onConfirm={handleDeliverReplacement}
+        />
+      ) : (
+        <AdminConfirmAction
+          key="replacement-dispatch"
+          label={LABELS.returnDispatchReplacement}
+          title={LABELS.returnDispatchReplacement}
+          description={LABELS.returnDispatchReplacementBody}
+          icon={Truck}
+          requireReason
+          reasonLabel={LABELS.returnReplacementTrackingNumber}
+          reasonHint={LABELS.trackingNumberPlaceholder}
+          reasonLimits={{ min: 1, max: 120 }}
+          onConfirm={handleDispatchReplacement}
+        />
+      ),
+    );
+  }
+
+  if (refundCanBeReleased) {
+    buttons.push(
+      <AdminConfirmAction
+        key="release-refund"
+        label={LABELS.returnReleaseRefund}
+        icon={RotateCcw}
+        dialogVariant="warning"
+        title={LABELS.confirmReleaseRefundTitle}
+        description={formatLabel(LABELS.confirmReleaseRefundBody, { name })}
+        onConfirm={transitionTo(RETURN_STATUS.REFUNDED)}
+      />,
+    );
+  }
+
+  if (
+    !disputeBlocksRefund &&
+    !refundCanBeReleased &&
+    (!exchange || Boolean(row.replacementDeliveredAt)) &&
+    (status === RETURN_STATUS.RECEIVED ||
+      (status === RETURN_STATUS.REFUNDED && row.receivedAt))
   ) {
     buttons.push(
       <AdminConfirmAction
@@ -158,7 +271,7 @@ export function buildReturnRowActions(
   }
 
   // Never automatic: restock only what is fit to resell, once the item is picked up.
-  if (row.receivedAt && !row.restockedAt) {
+  if (row.receivedAt && !row.restockedAt && !disputeBlocksRefund) {
     buttons.push(
       <AdminConfirmAction
         key="restock"
@@ -175,7 +288,11 @@ export function buildReturnRowActions(
   buttons.push(...buildReturnDisputeActions(row, reload));
 
   // Only a request nothing came of (never approved): the rest carry refunds and notes.
-  if (status === RETURN_STATUS.REQUESTED || status === RETURN_STATUS.REJECTED) {
+  if (
+    (status === RETURN_STATUS.REQUESTED || status === RETURN_STATUS.REJECTED) &&
+    !row.disputedAt &&
+    Number(row.pickupFailureCount ?? 0) === 0
+  ) {
     buttons.push(
       <AdminConfirmAction
         key="delete"

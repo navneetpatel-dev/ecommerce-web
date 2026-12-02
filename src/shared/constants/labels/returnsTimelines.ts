@@ -31,6 +31,27 @@ export const returnsTimelinesLabels = {
   confirmCloseReturnBody: 'Close return "{name}" after receipt?',
   retryRefund: "Retry refund",
   confirmRetryRefundTitle: "Retry bank refund?",
+  returnReleaseRefund: "Release refund",
+  confirmReleaseRefundTitle: "Release the customer refund?",
+  confirmReleaseRefundBody:
+    "Issue the refund for {name} after the dispute was rejected.",
+  confirmDisputedReceiptBody:
+    "Record receipt for {name}. The refund stays on hold until the dispute is resolved.",
+  returnRetryPickup: "Record failed pickup and retry",
+  returnCloseFailedPickup: "Close failed pickup without refund",
+  returnFailedPickupReason: "Why did the pickup fail?",
+  returnRetryPickupBody:
+    "Record the failed attempt for {name} and reopen pickup scheduling.",
+  returnCloseFailedPickupBody: "Close {name} without issuing a refund.",
+  returnDispatchReplacement: "Dispatch replacement",
+  returnDispatchReplacementBody:
+    "Record the tracking number once the replacement has left for the customer.",
+  returnDeliverReplacement: "Confirm replacement delivery",
+  returnDeliverReplacementBody:
+    "Confirm the customer received the replacement for {name}.",
+  returnReplacementInTransit: "Replacement dispatched",
+  returnReplacementDelivered: "Replacement delivered",
+  returnReplacementTrackingNumber: "Replacement tracking number",
   confirmRetryRefundBody: "Retry the failed Razorpay refund for {name}.",
   returnRefundToBank: " · {amount} to bank",
   returnRefundToWallet: " · {amount} to wallet",

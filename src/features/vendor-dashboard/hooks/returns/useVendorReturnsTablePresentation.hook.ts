@@ -25,6 +25,7 @@ export interface VendorReturnRowViewModel {
   canDispute: boolean;
   isDisputed: boolean;
   disputeStatus: string | null;
+  canDispatchReplacement?: boolean;
 }
 
 function pickupLabelFor(row: ReturnRequest): string {
@@ -71,7 +72,9 @@ export function useVendorReturnsTablePresentation(returns: ReturnRequest[]) {
           images: imagesFor(row),
           photoCount: row.photoCount ?? row.photoUrls?.length ?? 0,
           canRestock:
-            Boolean(row.receivedAt) && !row.restockedAt && !row.disputedAt,
+            Boolean(row.receivedAt) &&
+            !row.restockedAt &&
+            (!row.disputedAt || row.disputeStatus === "REJECTED"),
           restocked: Boolean(row.restockedAt),
           canDispute:
             mayDispute &&
@@ -81,6 +84,13 @@ export function useVendorReturnsTablePresentation(returns: ReturnRequest[]) {
             !row.restockedAt,
           isDisputed: Boolean(row.disputedAt) || Boolean(row.disputeStatus),
           disputeStatus: row.disputeStatus ?? null,
+          canDispatchReplacement:
+            row.type === "EXCHANGE" &&
+            row.status === RETURN_STATUS.RECEIVED &&
+            !row.replacementShippedAt &&
+            !row.replacementDeliveredAt &&
+            row.disputeStatus !== "PENDING" &&
+            row.disputeStatus !== "UPHELD",
         };
       }),
     [returns, mayDispute],

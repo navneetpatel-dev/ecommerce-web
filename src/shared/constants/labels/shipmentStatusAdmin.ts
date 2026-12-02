@@ -22,6 +22,10 @@ export const shipmentStatusAdminLabels = {
   shipmentFailureReasonLabel: "Why did the attempt fail?",
   shipmentFailureReasonPlaceholder: "e.g. Customer not at home",
   shipmentCodCollectedLabel: "Cash on delivery collected",
+  shipmentCodReferenceLabel: "Collection evidence or reference",
+  shipmentConfirmCodAmountLabel:
+    "I confirm {amount} was collected for this parcel",
+  shipmentReconcileCod: "Record COD collection",
   shipmentCodCollectedHint:
     "Tick only when the courier collected the cash. Left unticked, the order stays unpaid.",
   shipmentStatusUpdated: "Shipment status updated.",

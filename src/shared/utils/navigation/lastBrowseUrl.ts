@@ -6,10 +6,12 @@
 
 const STORAGE_KEY = "ecommerce:lastBrowseUrl";
 
-/** Paths that should not overwrite the last browsed URL (the report/ticket forms themselves). */
+/** Helpdesk navigation must not overwrite the affected page. */
 const EXCLUDED_PATH_PREFIXES = [
-  "/support/tickets/new",
-  "/support/bug-reports/new",
+  "/support/tickets",
+  "/support/bug-reports",
+  "/vendor/dashboard/bug-reports",
+  "/vendor/dashboard/support-tickets",
 ];
 
 function isExcludedPath(pathname: string): boolean {
@@ -21,7 +23,10 @@ export function captureBrowseUrl(pathname: string): void {
   if (typeof window === "undefined") return;
   if (isExcludedPath(pathname)) return;
   try {
-    window.sessionStorage.setItem(STORAGE_KEY, window.location.href);
+    window.sessionStorage.setItem(
+      STORAGE_KEY,
+      `${window.location.origin}${pathname}`,
+    );
   } catch {
     // sessionStorage may be unavailable (e.g. private browsing) — safe to ignore.
   }

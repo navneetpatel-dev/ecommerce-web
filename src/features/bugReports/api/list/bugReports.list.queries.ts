@@ -56,11 +56,12 @@ export function useBugReport(id: string) {
 
 export function useBugCommentsInfinite(
   id: string,
+  mode: "reporter" | "admin",
   options: { enabled?: boolean } = {},
 ) {
   const authEnabled = useBugQueryEnabled();
   return useInfiniteQuery({
-    queryKey: bugReportKeys.comments(id),
+    queryKey: [...bugReportKeys.comments(id), mode],
     queryFn: ({ pageParam }) =>
       bugReportsApi.listComments(id, {
         limit: DEFAULT_PAGE_LIMIT,

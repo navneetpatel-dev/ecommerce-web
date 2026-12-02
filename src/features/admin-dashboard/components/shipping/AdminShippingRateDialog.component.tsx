@@ -33,6 +33,9 @@ export interface AdminShippingRateDialogProps {
   vendorId: string;
   zones: ShippingZoneOption[];
   createError?: string | null;
+  editing?: boolean;
+  submitting?: boolean;
+  currentVendorName?: string;
   onZoneIdChange: (value: string) => void;
   onMethodChange: (value: "STANDARD" | "EXPRESS") => void;
   onMinWeightGramsChange: (value: string) => void;
@@ -57,6 +60,9 @@ export function AdminShippingRateDialog({
   vendorId,
   zones,
   createError = null,
+  editing = false,
+  submitting = false,
+  currentVendorName,
   onZoneIdChange,
   onMethodChange,
   onMinWeightGramsChange,
@@ -69,6 +75,11 @@ export function AdminShippingRateDialog({
 }: AdminShippingRateDialogProps) {
   const { data: vendorsData } = useAdminVendorsList();
   const vendors = vendorsData?.items ?? [];
+  const showCurrentVendor =
+    vendorId && !vendors.some((vendor) => vendor.id === vendorId);
+  const title = editing
+    ? shippingRatesLabels.editShippingRate
+    : shippingRatesLabels.addShippingRate;
 
   const canCreate = Boolean(
     zoneId && maxWeightGrams.trim() && price.trim() && estimatedDays.trim(),
@@ -89,11 +100,12 @@ export function AdminShippingRateDialog({
       onOpenChange={onOpenChange}
       icon={Truck}
       eyebrow="Shipping configuration"
-      title={shippingRatesLabels.addShippingRate}
+      title={title}
       description="Configure delivery charges, weight limits, transit speed, and free shipping rules."
       size="lg"
       onSubmit={handleSubmit}
-      submitLabel={shippingRatesLabels.addShippingRate}
+      submitLabel={editing ? LABELS.save : title}
+      submitting={submitting}
       submitDisabled={!canCreate}
       disabledReason={
         !canCreate ? "Select a zone and enter required rate details." : null
@@ -164,6 +176,11 @@ export function AdminShippingRateDialog({
                   <SelectItem value="all">
                     {shippingRatesLabels.allVendorsDefault}
                   </SelectItem>
+                  {showCurrentVendor && (
+                    <SelectItem value={vendorId}>
+                      {currentVendorName || vendorId}
+                    </SelectItem>
+                  )}
                   {vendors.map((vendor) => (
                     <SelectItem key={vendor.id} value={vendor.id}>
                       {vendor.businessName}
@@ -176,7 +193,11 @@ export function AdminShippingRateDialog({
 
           <FormError
             error={createError}
-            fallback={shippingRatesLabels.couldNotCreateShippingRate}
+            fallback={
+              editing
+                ? shippingRatesLabels.couldNotUpdateShippingRate
+                : shippingRatesLabels.couldNotCreateShippingRate
+            }
           />
         </div>
       </AppDialogSection>

@@ -9,12 +9,12 @@ import {
 } from "../../api/list/bugReports.queries";
 import type { BugReport } from "../../api/list/bugReports.api";
 
-/** Owns the internal bug-report comments thread and composer state (Rule 12). */
-export function useBugComments(report: BugReport, enabled: boolean) {
-  const commentsQuery = useBugCommentsInfinite(report.id, { enabled });
+export function useBugComments(report: BugReport, mode: "reporter" | "admin") {
+  const commentsQuery = useBugCommentsInfinite(report.id, mode);
   const addComment = useAddBugComment(report.id);
   const [comment, setComment] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [reporterVisible, setReporterVisible] = useState(false);
 
   const comments = useMemo(
     () =>
@@ -24,15 +24,22 @@ export function useBugComments(report: BugReport, enabled: boolean) {
     [commentsQuery.data, report.comments],
   );
 
-  const onAddComment = async () => {
+  const submit = async (stillHappening: boolean) => {
     setError(null);
     try {
-      await addComment.mutateAsync(comment.trim());
+      await addComment.mutateAsync({
+        body: comment.trim(),
+        reporterVisible,
+        stillHappening,
+      });
       setComment("");
+      setReporterVisible(false);
     } catch (err) {
       setError(getApiErrorMessage(err, LABELS.bugCouldNotComment));
     }
   };
+  const onAddComment = () => submit(false);
+  const onStillHappening = () => submit(true);
 
   return {
     comment,
@@ -42,5 +49,8 @@ export function useBugComments(report: BugReport, enabled: boolean) {
     commentsQuery,
     addComment,
     onAddComment,
+    onStillHappening,
+    reporterVisible,
+    setReporterVisible,
   };
 }

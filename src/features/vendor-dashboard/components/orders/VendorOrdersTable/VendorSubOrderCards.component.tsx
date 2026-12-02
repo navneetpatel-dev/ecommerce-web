@@ -1,6 +1,7 @@
 "use client";
 
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
+import { redeliveryStatusLabel } from "@/shared/utils/orders/redeliveryStatusLabel";
 import { formatCodAmountLabel } from "@/features/orders";
 import { LABELS } from "@/shared/constants/labels";
 import type { SubOrderRow } from "../../../types/orders/vendorOrders.types";
@@ -30,6 +31,7 @@ export function VendorSubOrderCards(props: VendorSubOrderCardsProps) {
       .toUpperCase();
     const shipment = row.subOrder.shipment;
     const codLabel = shipment ? formatCodAmountLabel(shipment, "COD") : null;
+    const redeliveryLabel = shipment ? redeliveryStatusLabel(shipment) : null;
     return (
       <li key={row.subOrder.id} className={VENDOR_ORDERS_TABLE_STYLES.cardItem}>
         <div className={VENDOR_ORDERS_TABLE_STYLES.cardHeader}>
@@ -55,6 +57,11 @@ export function VendorSubOrderCards(props: VendorSubOrderCardsProps) {
             <StatusBadge status={shipment.status} />
             {codLabel ? (
               <p className={VENDOR_ORDERS_TABLE_STYLES.mutedText}>{codLabel}</p>
+            ) : null}
+            {redeliveryLabel ? (
+              <p className={VENDOR_ORDERS_TABLE_STYLES.mutedText}>
+                {redeliveryLabel}
+              </p>
             ) : null}
           </div>
         )}

@@ -73,6 +73,7 @@ export function AdminOrderShipmentItem({
           shipmentId={shipment.shipmentId}
           status={shipment.status}
           isCashOnDelivery={shipment.isCashOnDelivery}
+          uncollectedCodAmount={shipment.uncollectedCodAmount}
         />
       ) : null}
     </li>

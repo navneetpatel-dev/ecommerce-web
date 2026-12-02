@@ -54,6 +54,7 @@ export const ticketsLabels = {
   ticketAssigneesEmpty: "No eligible assignees found.",
   ticketAssignedToId: "Assignee",
   ticketRate: "Rate this resolution",
+  ticketRatingValue: "{value} of 5 stars",
   ticketRateSubmit: "Submit rating",
   ticketRatedThanks: "Thanks for your feedback.",
   ticketLoadEarlier: "Load earlier messages",

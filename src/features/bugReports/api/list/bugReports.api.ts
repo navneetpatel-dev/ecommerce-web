@@ -33,6 +33,7 @@ export type BugComment = {
   authorId: string;
   authorName: string | null;
   body: string;
+  reporterVisible?: boolean;
   createdAt: string;
 };
 
@@ -59,6 +60,7 @@ export type BugReport = {
   status: BugReportStatus;
   duplicateOfId: string | null;
   duplicateOfReportNumber?: string | null;
+  duplicateOfStatus?: BugReportStatus | null;
   assignedToId: string | null;
   assignedToName: string | null;
   affectedModule: BugAffectedModule;
@@ -186,6 +188,8 @@ export const bugReportsApi = {
       ),
     ),
 
-  addComment: (id: string, body: string) =>
-    apiClient.post<BugComment>(API.bugReports.comments(id), { body }),
+  addComment: (
+    id: string,
+    body: { body: string; reporterVisible?: boolean; stillHappening?: boolean },
+  ) => apiClient.post<BugComment>(API.bugReports.comments(id), body),
 };

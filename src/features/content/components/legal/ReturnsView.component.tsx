@@ -21,7 +21,11 @@ export function ReturnsView() {
         <li>Wait for approval from support or the seller</li>
         <li>Schedule pickup if required</li>
         <li>Item received and inspected</li>
-        <li>Refund issued to the original payment method</li>
+        <li>
+          Cash on delivery (COD) refunds are credited to your marketplace
+          wallet. For prepaid orders, the online payment goes back to the
+          original payment method and any wallet points go back to your wallet.
+        </li>
       </ol>
       <div className={styles.actionsRow}>
         <Button asChild>

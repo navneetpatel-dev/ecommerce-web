@@ -65,6 +65,7 @@ export const tablesLabels = {
   newsletterCouldNotSubscribe:
     "Could not subscribe right now. Try again or contact support.",
   trackingNumber: "Tracking number",
+  updateTrackingNumber: "Update tracking number",
   trackingHeading: "Track Shipment",
   trackingResultTitle: "Tracking Result",
   trackingViaCarrier: "via {carrier}",

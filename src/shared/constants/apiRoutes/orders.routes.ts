@@ -53,6 +53,9 @@ export const shippingRoutes = {
   reschedule: (trackingNumber: string) =>
     `/api/shipping/tracking/${trackingNumber}/reschedule`,
   adminRtoShipments: "/api/shipping/admin/rto-shipments",
+  adminRedeliveries: "/api/shipping/admin/redeliveries",
+  confirmRedelivery: (shipmentId: string) =>
+    `/api/shipping/admin/redeliveries/${shipmentId}/confirm`,
   adminShipmentStatus: (shipmentId: string) =>
     `/api/shipping/admin/shipments/${shipmentId}/status`,
 } as const;

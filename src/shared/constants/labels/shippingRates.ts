@@ -5,8 +5,12 @@
  * NEEDED"). Keep flat string keys so the merge is a drop-in later.
  */
 export const shippingRatesLabels = {
+  repairWeightBand: "Repair weight band",
+  repairWeightBandBody:
+    "Enter a positive maximum weight at least as high as the minimum for this rate.",
   shippingRates: "Shipping Rates",
   addShippingRate: "Add shipping rate",
+  editShippingRate: "Edit shipping rate",
   zone: "Zone",
   selectZone: "Select a zone",
   method: "Method",
@@ -23,6 +27,7 @@ export const shippingRatesLabels = {
   selectVendor: "Select a vendor",
   couldNotLoadShippingRates: "Could not load shipping rates.",
   couldNotCreateShippingRate: "Could not create shipping rate.",
+  couldNotUpdateShippingRate: "Could not update shipping rate.",
   selectZoneToCreateRate: "Select a zone to continue.",
   deleteShippingRate: "Delete shipping rate",
   deleteShippingRateConfirm:

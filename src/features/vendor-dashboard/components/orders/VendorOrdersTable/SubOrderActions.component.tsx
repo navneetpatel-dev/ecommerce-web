@@ -14,7 +14,10 @@ import { TableRowActions } from "@/shared/components/DataTable/TableRowActions.c
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
 import { LABELS } from "@/shared/constants/labels";
 import { AdminConfirmAction } from "@/features/admin-dashboard";
-import { SUB_ORDER_STATUS_OPTION_LABELS } from "../../../constants/orders/subOrderStatuses";
+import {
+  SUB_ORDER_STATUS_OPTION_LABELS,
+  SUB_ORDER_STATUS_SHIPPED,
+} from "../../../constants/orders/subOrderStatuses";
 import { useSubOrderActions } from "../../../hooks/orders/useSubOrderActions.hook";
 import { useSubOrderEditorFocus } from "../../../hooks/orders/useSubOrderEditorFocus.hook";
 import { ShipTrackingNumberFields } from "./ShipTrackingNumberFields.component";
@@ -43,6 +46,7 @@ export function SubOrderActions(props: SubOrderActionsProps) {
   const actions = useSubOrderActions(props);
   const rootRef = useSubOrderEditorFocus(actions.isEditing);
   const showTracking = actions.pendingShipment || actions.shipOnly;
+  const correctingTracking = props.status === SUB_ORDER_STATUS_SHIPPED;
 
   const error = statusError ? (
     <p role="alert" className={VENDOR_ORDERS_TABLE_STYLES.actionsError}>
@@ -67,7 +71,11 @@ export function SubOrderActions(props: SubOrderActionsProps) {
             <RowActionButton
               kind="edit"
               icon={Pencil}
-              label={LABELS.updateStatus}
+              label={
+                correctingTracking
+                  ? LABELS.updateTrackingNumber
+                  : LABELS.updateStatus
+              }
               onClick={actions.startEditing}
             />
           ) : null}
@@ -98,6 +106,7 @@ export function SubOrderActions(props: SubOrderActionsProps) {
       <div ref={rootRef} className={VENDOR_ORDERS_TABLE_STYLES.actionsRoot}>
         <ShipTrackingNumberFields
           trackingId={actions.trackingId}
+          correctingTracking={correctingTracking}
           onTrackingIdChange={actions.setTrackingId}
           onConfirm={actions.confirmShipment}
           onCancel={actions.cancelEditing}

@@ -17,6 +17,13 @@ export interface CreateShippingRateBody {
   vendorId?: string;
 }
 
+type UpdateShippingRateBody = Partial<
+  Omit<CreateShippingRateBody, "freeShippingThreshold" | "vendorId"> & {
+    freeShippingThreshold: number | null;
+    vendorId: string | null;
+  }
+>;
+
 /** Statuses an admin may move a shipment to (backend `ADMIN_SHIPMENT_STATUSES`). */
 export type AdminShipmentStatus =
   | "IN_TRANSIT"
@@ -32,6 +39,7 @@ export interface AdminShipmentStatusBody {
   reason?: string;
   /** Required when marking a cash-on-delivery parcel DELIVERED. */
   codCollected?: boolean;
+  codCollectedAmount?: number;
 }
 
 /** A parcel returning to (or already back with) the seller, from GET /shipping/admin/rto-shipments. */
@@ -49,7 +57,15 @@ export interface RtoQueueShipment {
 
 export const adminShippingKeys = {
   rtoQueue: ["admin", "shipping", "rto-queue"] as const,
+  redeliveryQueue: ["admin", "shipping", "redelivery-queue"] as const,
 };
+
+export interface PendingRedelivery {
+  id: string;
+  trackingNumber: string;
+  carrier: string;
+  preferredRedeliverySlot: string;
+}
 
 export const adminShippingApi = {
   zones: async (
@@ -78,11 +94,15 @@ export const adminShippingApi = {
     apiClient.get<Record<string, unknown>[]>(API.shipping.adminRates),
   createRate: (body: CreateShippingRateBody) =>
     apiClient.post<Record<string, unknown>>(API.shipping.createRate, body),
-  updateRate: (id: string, body: Partial<CreateShippingRateBody>) =>
+  updateRate: (id: string, body: UpdateShippingRateBody) =>
     apiClient.patch<Record<string, unknown>>(API.shipping.rate(id), body),
   deleteRate: (id: string) => apiClient.delete(API.shipping.rate(id)),
   rtoShipments: () =>
     apiClient.get<RtoQueueShipment[]>(API.shipping.adminRtoShipments),
+  redeliveries: () =>
+    apiClient.get<PendingRedelivery[]>(API.shipping.adminRedeliveries),
+  confirmRedelivery: (id: string, slot: string) =>
+    apiClient.post(API.shipping.confirmRedelivery(id), { slot }),
   updateShipmentStatus: (shipmentId: string, body: AdminShipmentStatusBody) =>
     apiClient.patch<unknown>(
       API.shipping.adminShipmentStatus(shipmentId),

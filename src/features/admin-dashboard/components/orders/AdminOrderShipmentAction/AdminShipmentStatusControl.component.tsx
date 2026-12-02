@@ -10,6 +10,8 @@ import {
 } from "@/shared/components/ui/select";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { LABELS } from "@/shared/constants/labels";
+import { formatInr } from "@/shared/utils/formatting/orderFormat";
+import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { useAdminShipmentStatusControl } from "../../../hooks/orders/useAdminShipmentStatusControl.hook";
 import { adminOrderShipmentActionStyles as styles } from "../../../styles/orders/adminOrderShipmentAction.styles";
 import { AdminShipmentStatusOptions } from "./AdminShipmentStatusOptions.component";
@@ -19,12 +21,53 @@ interface AdminShipmentStatusControlProps {
   shipmentId: string;
   status: string;
   isCashOnDelivery: boolean;
+  uncollectedCodAmount?: number | null;
 }
 
 export function AdminShipmentStatusControl(
   props: AdminShipmentStatusControlProps,
 ) {
   const control = useAdminShipmentStatusControl(props);
+
+  if (control.canReconcileCod) {
+    return (
+      <div className={styles.statusControl}>
+        <FormFieldFrame
+          label={LABELS.shipmentCodReferenceLabel}
+          htmlFor={control.reasonFieldId}
+          required
+        >
+          <Textarea
+            id={control.reasonFieldId}
+            value={control.reason}
+            maxLength={500}
+            onChange={control.handleReasonChange}
+          />
+        </FormFieldFrame>
+        <CheckboxField
+          id={control.codFieldId}
+          checked={control.codCollected}
+          onCheckedChange={control.handleCodCollectedChange}
+          label={formatLabel(LABELS.shipmentConfirmCodAmountLabel, {
+            amount: formatInr(props.uncollectedCodAmount),
+          })}
+        />
+        {control.error ? (
+          <p role="alert" className={styles.refundFailedText}>
+            {control.error}
+          </p>
+        ) : null}
+        <Button
+          type="button"
+          size="sm"
+          disabled={!control.canSubmitReconciliation}
+          onClick={control.handleReconcileCod}
+        >
+          {LABELS.shipmentReconcileCod}
+        </Button>
+      </div>
+    );
+  }
 
   if (!control.hasOptions) {
     return (

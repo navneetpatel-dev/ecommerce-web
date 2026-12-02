@@ -8,6 +8,7 @@ import { VENDOR_ORDERS_TABLE_STYLES } from "../../../styles/orders/vendorOrdersT
 
 interface ShipTrackingNumberFieldsProps {
   trackingId: string;
+  correctingTracking: boolean;
   onTrackingIdChange: (value: string) => void;
   onConfirm: () => void;
   onCancel: () => void;
@@ -16,6 +17,7 @@ interface ShipTrackingNumberFieldsProps {
 /** Tracking-number capture shown on the row before a vendor confirms "Ship". */
 export function ShipTrackingNumberFields({
   trackingId,
+  correctingTracking,
   onTrackingIdChange,
   onConfirm,
   onCancel,
@@ -43,13 +45,15 @@ export function ShipTrackingNumberFields({
           disabled={!trimmed}
           onClick={onConfirm}
         >
-          {LABELS.orderActionShip}
+          {correctingTracking
+            ? LABELS.updateTrackingNumber
+            : LABELS.orderActionShip}
         </Button>
         <Button size="sm" variant="outline" onClick={onCancel}>
           {LABELS.cancel}
         </Button>
       </div>
-      {!trimmed ? (
+      {!trimmed && !correctingTracking ? (
         <p className={VENDOR_ORDERS_TABLE_STYLES.trackingText}>
           {LABELS.trackingNumberRequiredToShip}
         </p>

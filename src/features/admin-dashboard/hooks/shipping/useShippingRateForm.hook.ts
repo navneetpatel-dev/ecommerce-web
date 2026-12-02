@@ -5,23 +5,38 @@ import {
   adminShippingApi,
   type CreateShippingRateBody,
 } from "@/features/admin-dashboard/api/shipping/shipping.api";
+import type { AdminShippingRateRecord } from "../../utils/shipping/ratesFilters.utils";
 
-/** Create-shipping-rate form state, split out to keep useAdminShippingRatesPage under the line ceiling. */
-export function useShippingRateForm(onCreated: () => void) {
-  const [zoneId, setZoneId] = useState("");
-  const [method, setMethod] = useState<"STANDARD" | "EXPRESS">("STANDARD");
-  const [minWeightGrams, setMinWeightGrams] = useState("0");
-  const [maxWeightGrams, setMaxWeightGrams] = useState("");
-  const [price, setPrice] = useState("");
-  const [estimatedDays, setEstimatedDays] = useState("");
-  const [freeShippingThreshold, setFreeShippingThreshold] = useState("");
-  const [vendorId, setVendorId] = useState("");
+export function useShippingRateForm(
+  onSaved: () => void,
+  rate?: AdminShippingRateRecord,
+) {
+  const [zoneId, setZoneId] = useState(rate?.zoneId ?? "");
+  const [method, setMethod] = useState<"STANDARD" | "EXPRESS">(
+    rate?.method === "EXPRESS" ? "EXPRESS" : "STANDARD",
+  );
+  const [minWeightGrams, setMinWeightGrams] = useState(
+    String(rate?.minWeightGrams ?? 0),
+  );
+  const [maxWeightGrams, setMaxWeightGrams] = useState(
+    String(rate?.maxWeightGrams ?? ""),
+  );
+  const [price, setPrice] = useState(String(rate?.price ?? ""));
+  const [estimatedDays, setEstimatedDays] = useState(
+    String(rate?.estimatedDays ?? ""),
+  );
+  const [freeShippingThreshold, setFreeShippingThreshold] = useState(
+    String(rate?.freeShippingThreshold ?? ""),
+  );
+  const [vendorId, setVendorId] = useState(rate?.vendorId ?? "");
   const [createError, setCreateError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const onSubmit = useCallback(
     async (e: FormEvent) => {
       e.preventDefault();
       if (
+        submitting ||
         !zoneId ||
         !maxWeightGrams.trim() ||
         !price.trim() ||
@@ -30,6 +45,7 @@ export function useShippingRateForm(onCreated: () => void) {
         return;
       }
       setCreateError(null);
+      setSubmitting(true);
       const body: CreateShippingRateBody = {
         zoneId,
         method,
@@ -44,21 +60,34 @@ export function useShippingRateForm(onCreated: () => void) {
       if (vendorId.trim()) body.vendorId = vendorId.trim();
 
       try {
-        await adminShippingApi.createRate(body);
-        setMaxWeightGrams("");
-        setPrice("");
-        setEstimatedDays("");
-        setFreeShippingThreshold("");
-        setVendorId("");
-        setMinWeightGrams("0");
-        onCreated();
+        if (rate?.id != null) {
+          await adminShippingApi.updateRate(String(rate.id), {
+            ...body,
+            minWeightGrams: body.minWeightGrams ?? 0,
+            freeShippingThreshold: body.freeShippingThreshold ?? null,
+            vendorId: body.vendorId ?? null,
+          });
+        } else {
+          await adminShippingApi.createRate(body);
+          setMaxWeightGrams("");
+          setPrice("");
+          setEstimatedDays("");
+          setFreeShippingThreshold("");
+          setVendorId("");
+          setMinWeightGrams("0");
+        }
+        onSaved();
       } catch (err) {
         setCreateError(
           getApiErrorMessage(
             err,
-            shippingRatesLabels.couldNotCreateShippingRate,
+            rate
+              ? shippingRatesLabels.couldNotUpdateShippingRate
+              : shippingRatesLabels.couldNotCreateShippingRate,
           ),
         );
+      } finally {
+        setSubmitting(false);
       }
     },
     [
@@ -70,7 +99,9 @@ export function useShippingRateForm(onCreated: () => void) {
       estimatedDays,
       freeShippingThreshold,
       vendorId,
-      onCreated,
+      onSaved,
+      rate,
+      submitting,
     ],
   );
 
@@ -84,6 +115,7 @@ export function useShippingRateForm(onCreated: () => void) {
     freeShippingThreshold,
     vendorId,
     createError,
+    submitting,
     onZoneIdChange: setZoneId,
     onMethodChange: setMethod,
     onMinWeightGramsChange: setMinWeightGrams,

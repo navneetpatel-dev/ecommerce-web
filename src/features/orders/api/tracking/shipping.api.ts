@@ -12,6 +12,7 @@ export interface TrackingLookupResult {
   failureReason?: string | null;
   failedAttemptCount?: number;
   preferredRedeliverySlot?: string | null;
+  redeliveryConfirmedAt?: string | null;
   codAmount?: number | null;
   codCollected?: boolean;
   subOrder?: { order?: { userId: string } | null } | null;

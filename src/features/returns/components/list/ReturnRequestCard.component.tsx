@@ -56,6 +56,22 @@ export function ReturnRequestCard({ row }: ReturnRequestCardProps) {
               <RefundBreakdown row={row} />
             </div>
           ) : null}
+          {!hasRefundAmount && row.refundCustomerMessage ? (
+            <p className={styles.refundMuted}>{row.refundCustomerMessage}</p>
+          ) : null}
+          {row.replacementTrackingNumber ? (
+            <p className={styles.subMeta}>
+              {row.replacementDeliveredAt
+                ? LABELS.returnReplacementDelivered
+                : LABELS.returnReplacementInTransit}
+              {" · "}
+              {LABELS.returnReplacementTrackingNumber}{" "}
+              {row.replacementTrackingNumber}
+            </p>
+          ) : null}
+          {row.pickupFailureReason ? (
+            <p className={styles.subMeta}>{row.pickupFailureReason}</p>
+          ) : null}
           {creditNoteLine ? (
             <p className={styles.creditNote}>{creditNoteLine}</p>
           ) : null}

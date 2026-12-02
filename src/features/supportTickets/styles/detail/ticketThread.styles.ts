@@ -88,9 +88,10 @@ export const ticketThreadStyles = {
   ratingHint: "mt-1 text-[0.75rem] text-ink-muted",
   ratingRow: "mt-3 flex flex-wrap items-center gap-3",
   ratingStars: "flex gap-0.5",
-  starBtn:
-    "inline-flex min-h-11 items-center justify-center rounded-sm p-0.5 transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50",
-  starTransition: "transition-colors",
+  starOption:
+    "relative inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm p-0.5 has-focus-visible:ring-2 has-focus-visible:ring-brand/50",
+  starInput: "sr-only",
+  starIcon: "transition-colors",
   starActive: "fill-brand text-brand",
   starInactive: "fill-transparent text-ink-muted/50",
   starBannerInactive: "fill-transparent text-ink-muted/40",

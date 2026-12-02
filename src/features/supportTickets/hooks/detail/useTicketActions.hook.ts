@@ -108,6 +108,7 @@ export function useTicketRating(rate: ReturnType<typeof useRateSupportTicket>) {
     setRatingError(null);
     try {
       await rate.mutateAsync(Number(rating));
+      setRating("5");
     } catch (err) {
       setRatingError(getApiErrorMessage(err, LABELS.ticketCouldNotRate));
     }

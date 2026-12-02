@@ -46,20 +46,26 @@ export function BugReportDetail({
             duplicateOfHref={duplicateOfHref}
           />
 
-          {mode === "admin" ? (
-            <BugCommentsSection
-              comments={actions.comments}
-              isLoading={actions.commentsQuery.isLoading}
-              hasNextPage={Boolean(actions.commentsQuery.hasNextPage)}
-              isFetchingNextPage={actions.commentsQuery.isFetchingNextPage}
-              onLoadMore={actions.commentsQuery.fetchNextPage}
-              comment={actions.comment}
-              onCommentChange={actions.setComment}
-              addPending={actions.addComment.isPending}
-              error={actions.error}
-              onAdd={actions.onAddComment}
-            />
-          ) : null}
+          <BugCommentsSection
+            admin={mode === "admin"}
+            reporterVisible={actions.reporterVisible}
+            onReporterVisibleChange={actions.setReporterVisible}
+            onStillHappening={
+              actions.canReportStillHappening
+                ? actions.onStillHappening
+                : undefined
+            }
+            comments={actions.comments}
+            isLoading={actions.commentsQuery.isLoading}
+            hasNextPage={Boolean(actions.commentsQuery.hasNextPage)}
+            isFetchingNextPage={actions.commentsQuery.isFetchingNextPage}
+            onLoadMore={actions.commentsQuery.fetchNextPage}
+            comment={actions.comment}
+            onCommentChange={actions.setComment}
+            addPending={actions.addComment.isPending}
+            error={actions.error}
+            onAdd={actions.onAddComment}
+          />
         </div>
 
         <aside className={bugReportDetailStyles.asideCol}>
@@ -75,6 +81,7 @@ export function BugReportDetail({
               verifyPending={actions.verify.isPending}
               actionError={actions.actionError}
               onVerify={actions.onVerify}
+              automaticallyVerified={actions.automaticallyVerified}
             />
 
             {mode === "reporter" ? (

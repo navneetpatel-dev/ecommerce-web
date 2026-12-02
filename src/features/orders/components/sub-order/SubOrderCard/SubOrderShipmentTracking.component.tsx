@@ -10,6 +10,7 @@ import { subOrderShipmentTrackingStyles as styles } from "../../../styles/sub-or
 import { useSubOrderShipmentTracking } from "../../../hooks/sub-order/useSubOrderShipmentTracking.hook";
 import type { RedeliveryChoice } from "@/shared/utils/orders/redeliveryOptions";
 import { ShipmentAttemptsList } from "./ShipmentAttemptsList.component";
+import { redeliveryStatusLabel } from "@/shared/utils/orders/redeliveryStatusLabel";
 
 interface SubOrderShipmentTrackingProps {
   shipment: Shipment;
@@ -35,6 +36,7 @@ export function SubOrderShipmentTracking({
 
   const handleRescheduleSubmit = (choice: RedeliveryChoice) =>
     void submitReschedule(choice);
+  const redeliveryLabel = redeliveryStatusLabel(shipment);
 
   return (
     <div className={styles.root}>
@@ -72,6 +74,8 @@ export function SubOrderShipmentTracking({
             </p>
           ) : null}
         </div>
+      ) : redeliveryLabel ? (
+        <p className={styles.bannerNotice}>{redeliveryLabel}</p>
       ) : null}
       {isRtoInitiated ? (
         <p className={styles.warningNoticeWithMargin}>

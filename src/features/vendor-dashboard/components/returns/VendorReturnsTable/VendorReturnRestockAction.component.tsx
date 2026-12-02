@@ -4,7 +4,7 @@ import {
   RecordDetailMenu,
   RecordDetailRowAction,
 } from "@/shared/components/dialogs/RecordDetailRowAction.component";
-import { Flag, PackagePlus } from "lucide-react";
+import { Flag, PackagePlus, Truck } from "lucide-react";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { TableRowActions } from "@/shared/components/DataTable/TableRowActions.component";
@@ -31,9 +31,10 @@ export function VendorReturnRestockAction({
     handleDisputeOpenChange,
     handleRestock,
     handleDisputeSubmit,
+    handleDispatchReplacement,
   } = useVendorReturnRestockAction({ row });
 
-  if (row.restocked) {
+  if (row.restocked && !row.canDispatchReplacement) {
     return (
       <>
         <span className={styles.restockedText}>{LABELS.returnRestocked}</span>
@@ -42,7 +43,7 @@ export function VendorReturnRestockAction({
     );
   }
 
-  if (row.isDisputed) {
+  if (row.isDisputed && !row.canRestock && !row.canDispatchReplacement) {
     const disputeLabel =
       row.disputeStatus === "PENDING"
         ? "Under Review"
@@ -62,7 +63,7 @@ export function VendorReturnRestockAction({
     );
   }
 
-  if (!row.canRestock && !row.canDispute) {
+  if (!row.canRestock && !row.canDispute && !row.canDispatchReplacement) {
     return <RecordDetailMenu record={row.record} />;
   }
 
@@ -70,6 +71,19 @@ export function VendorReturnRestockAction({
     <>
       <TableRowActions>
         {row.record && <RecordDetailRowAction record={row.record} />}
+        {row.canDispatchReplacement ? (
+          <AdminConfirmAction
+            label={LABELS.returnDispatchReplacement}
+            title={LABELS.returnDispatchReplacement}
+            description={LABELS.returnDispatchReplacementBody}
+            icon={Truck}
+            requireReason
+            reasonLabel={LABELS.returnReplacementTrackingNumber}
+            reasonHint={LABELS.trackingNumberPlaceholder}
+            reasonLimits={{ min: 1, max: 120 }}
+            onConfirm={handleDispatchReplacement}
+          />
+        ) : null}
         {row.canRestock ? (
           <AdminConfirmAction
             label={LABELS.returnRestock}

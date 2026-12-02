@@ -8,6 +8,7 @@ import { adminShippingApi } from "@/features/admin-dashboard/api/shipping/shippi
 import { vendorsApi } from "@/features/vendors";
 import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
 import { AdminConfirmAction } from "../../components/shared/AdminConfirmAction.component";
+import { AdminEditShippingRateAction } from "../../components/shipping/AdminEditShippingRateAction.component";
 import { useShippingRateForm } from "./useShippingRateForm.hook";
 import {
   filterShippingRatesRows,
@@ -106,19 +107,45 @@ export function useAdminShippingRatesPage(): AdminShippingRatesPageModel {
   }, []);
 
   const actions = useCallback(
-    (row: { id?: string | number }, reload: () => void) => (
-      <AdminConfirmAction
-        label={LABELS.delete}
-        dialogVariant="danger"
-        tone="danger"
-        title={shippingRatesLabels.deleteShippingRate}
-        description={shippingRatesLabels.deleteShippingRateConfirm}
-        onConfirm={() =>
-          adminShippingApi.deleteRate(String(row.id)).then(reload)
-        }
-      />
-    ),
-    [],
+    (row: AdminShippingRateRecord, reload: () => void) => {
+      const repair = (value?: string) =>
+        adminShippingApi
+          .updateRate(String(row.id), { maxWeightGrams: Number(value) })
+          .then(reload);
+      return (
+        <>
+          {row.invalidWeightBand === true ? (
+            <AdminConfirmAction
+              label={shippingRatesLabels.repairWeightBand}
+              title={shippingRatesLabels.repairWeightBand}
+              description={shippingRatesLabels.repairWeightBandBody}
+              requireReason
+              reasonLabel={shippingRatesLabels.maxWeightGrams}
+              reasonHint={shippingRatesLabels.repairWeightBandBody}
+              reasonLimits={{ min: 1, max: 10 }}
+              onConfirm={repair}
+            />
+          ) : row.id != null ? (
+            <AdminEditShippingRateAction
+              row={row}
+              zones={zones}
+              onSaved={reload}
+            />
+          ) : null}
+          <AdminConfirmAction
+            label={LABELS.delete}
+            dialogVariant="danger"
+            tone="danger"
+            title={shippingRatesLabels.deleteShippingRate}
+            description={shippingRatesLabels.deleteShippingRateConfirm}
+            onConfirm={() =>
+              adminShippingApi.deleteRate(String(row.id)).then(reload)
+            }
+          />
+        </>
+      );
+    },
+    [zones],
   );
 
   return {

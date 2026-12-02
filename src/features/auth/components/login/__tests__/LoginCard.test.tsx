@@ -36,6 +36,13 @@ function LoginCardTestHarness() {
 }
 
 describe("LoginCard - Use email code instead validation", () => {
+  it("uses POST for native submission before the client is ready", () => {
+    render(<LoginCardTestHarness />);
+    expect(
+      screen.getByRole("button", { name: LABELS.logIn }).closest("form"),
+    ).toHaveAttribute("method", "post");
+  });
+
   beforeEach(() => {
     mockPush.mockClear();
     mockReplace.mockClear();

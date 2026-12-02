@@ -68,7 +68,7 @@ export function LoginCard({
         </p>
       }
     >
-      <form onSubmit={onFormSubmit} className={AUTH_FORM_ROOT}>
+      <form method="post" onSubmit={onFormSubmit} className={AUTH_FORM_ROOT}>
         {sessionExpired ? (
           <p role="status" className={AUTH_SESSION_EXPIRED_NOTICE}>
             {LABELS.sessionExpired}

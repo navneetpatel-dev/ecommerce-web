@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback } from "@/shared/components/ui/avatar";
 import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { FormError } from "@/shared/components/forms/FormError.component";
-import { FormFieldFrame } from "@/shared/components/forms";
+import { CheckboxField, FormFieldFrame } from "@/shared/components/forms";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { TextEyebrow } from "@/shared/components/display/TextEyebrow.component";
 import { LABELS } from "@/shared/constants/labels";
@@ -29,6 +29,10 @@ interface BugCommentsSectionProps {
   addPending: boolean;
   error: string | null;
   onAdd: () => void;
+  admin: boolean;
+  reporterVisible: boolean;
+  onReporterVisibleChange: (value: boolean) => void;
+  onStillHappening?: () => void;
 }
 
 /** Internal admin comments thread with add-comment composer. */
@@ -40,10 +44,7 @@ export function BugCommentsSection(props: BugCommentsSectionProps) {
   return (
     <section className={bugReportPanelsStyles.panelRoot}>
       <div className={bugReportPanelsStyles.panelHeader}>
-        <TextEyebrow brand>{LABELS.bugInternalComments}</TextEyebrow>
-        <p className={bugReportPanelsStyles.panelSubtitle}>
-          {LABELS.bugInternalCommentsHint}
-        </p>
+        <TextEyebrow brand>{LABELS.bugConversation}</TextEyebrow>
       </div>
 
       <div className={bugReportPanelsStyles.panelBodyPadded}>
@@ -66,7 +67,7 @@ export function BugCommentsSection(props: BugCommentsSectionProps) {
           </div>
         ) : props.comments.length === 0 ? (
           <p className={bugReportPanelsStyles.commentsEmpty}>
-            {LABELS.bugNoCommentsYet}
+            {LABELS.bugConversationEmpty}
           </p>
         ) : (
           <ul className={bugReportPanelsStyles.commentsList}>
@@ -85,6 +86,9 @@ export function BugCommentsSection(props: BugCommentsSectionProps) {
                     <div className={bugReportPanelsStyles.commentMeta}>
                       <span className={bugReportPanelsStyles.commentAuthor}>
                         {name}
+                        {props.admin && !c.reporterVisible
+                          ? ` · ${LABELS.bugInternalComments}`
+                          : null}
                       </span>
                       <span className={bugReportPanelsStyles.commentTime}>
                         {formatOrderDate(c.createdAt)}
@@ -118,7 +122,11 @@ export function BugCommentsSection(props: BugCommentsSectionProps) {
           <Textarea
             value={props.comment}
             onChange={handleCommentChange}
-            placeholder={LABELS.bugCommentPlaceholder}
+            placeholder={
+              props.admin && !props.reporterVisible
+                ? LABELS.bugCommentPlaceholder
+                : LABELS.bugPublicCommentPlaceholder
+            }
             rows={3}
             className={bugReportPanelsStyles.commentTextarea}
             maxLength={BUG_COMMENT_MAX}
@@ -130,11 +138,29 @@ export function BugCommentsSection(props: BugCommentsSectionProps) {
             })}
           </p>
         </FormFieldFrame>
+        {props.admin ? (
+          <CheckboxField
+            id="bug-comment-reporter-visible"
+            label={LABELS.bugShareWithReporter}
+            checked={props.reporterVisible}
+            onCheckedChange={props.onReporterVisibleChange}
+          />
+        ) : null}
         <FormError
           error={props.error ? new Error(props.error) : null}
           fallback={LABELS.bugCouldNotComment}
         />
         <div className={bugReportPanelsStyles.commentActions}>
+          {props.onStillHappening ? (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={!props.comment.trim() || props.addPending}
+              onClick={props.onStillHappening}
+            >
+              {LABELS.bugStillHappening}
+            </Button>
+          ) : null}
           <Button
             type="button"
             loading={props.addPending}

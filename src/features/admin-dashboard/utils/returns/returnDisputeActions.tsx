@@ -14,7 +14,10 @@ export function buildReturnDisputeActions(
   if (row.disputeStatus !== "PENDING") return [];
 
   const disputeReason =
-    String(row.disputeReason ?? "") || LABELS.returnReasonDamaged;
+    typeof row.disputeReason === "string" ? row.disputeReason.trim() : "";
+  const upholdDescription = disputeReason
+    ? formatLabel(LABELS.upholdDisputeBody, { reason: disputeReason })
+    : LABELS.upholdDisputeMissingReason;
 
   return [
     <AdminConfirmAction
@@ -23,9 +26,7 @@ export function buildReturnDisputeActions(
       icon={Gavel}
       dialogVariant="warning"
       title={LABELS.upholdDisputeTitle}
-      description={formatLabel(LABELS.upholdDisputeBody, {
-        reason: disputeReason,
-      })}
+      description={upholdDescription}
       requireReason
       onConfirm={(notes) =>
         returnsApi

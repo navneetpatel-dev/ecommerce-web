@@ -13,6 +13,7 @@ import { AdminShippingZoneDialog } from "../../components/shipping/AdminShipping
 import { AdminShippingRateDialog } from "../../components/shipping/AdminShippingRateDialog.component";
 import { AdminShippingRatesFilters } from "../../components/shipping/AdminShippingRatesFilters.component";
 import { RtoQueuePanel } from "../../components/shipping/RtoQueuePanel.component";
+import { RedeliveryQueuePanel } from "../../components/shipping/RedeliveryQueuePanel.component";
 import { useAdminShippingPage } from "../../hooks/shipping/useAdminShippingPage";
 import { useAdminShippingRatesPage } from "../../hooks/shipping/useAdminShippingRatesPage";
 import { adminPagesStyles } from "../shared/adminPages.styles";
@@ -22,7 +23,7 @@ export function AdminShippingPage() {
   const page = useAdminShippingPage();
   const ratesPage = useAdminShippingRatesPage();
   const [activeTab, setActiveTab] = useUrlTabState(
-    ["zones", "rates", "rto"],
+    ["zones", "rates", "redelivery", "rto"],
     "zones",
   );
 
@@ -167,6 +168,11 @@ export function AdminShippingPage() {
               />
             </div>
           ),
+        },
+        {
+          value: "redelivery",
+          label: LABELS.redeliveryQueue,
+          content: <RedeliveryQueuePanel />,
         },
         {
           value: "rto",

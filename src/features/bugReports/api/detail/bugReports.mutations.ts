@@ -77,15 +77,15 @@ export function useVerifyBug(id: string) {
 
 export function useAddBugComment(id: string) {
   const queryClient = useQueryClient();
+  const invalidate = useInvalidateBugDetail(id);
   return useMutation({
-    mutationFn: (body: string) => bugReportsApi.addComment(id, body),
+    mutationFn: (body: Parameters<typeof bugReportsApi.addComment>[1]) =>
+      bugReportsApi.addComment(id, body),
     onSuccess: () => {
       void queryClient.invalidateQueries({
         queryKey: bugReportKeys.comments(id),
       });
-      void queryClient.invalidateQueries({
-        queryKey: bugReportKeys.detail(id),
-      });
+      invalidate();
     },
   });
 }

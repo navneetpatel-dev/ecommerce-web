@@ -18,6 +18,7 @@ import {
   formatDateTime,
 } from "@/shared/utils/formatting/formatDate";
 import { useTrackingResult } from "../../hooks/tracking/useTrackingResult.hook";
+import { redeliveryStatusLabel } from "@/shared/utils/orders/redeliveryStatusLabel";
 
 export function TrackingResult({
   result,
@@ -29,6 +30,7 @@ export function TrackingResult({
   isRescheduling?: boolean;
 }) {
   const { canReschedule, codLabel } = useTrackingResult(result);
+  const redeliveryLabel = redeliveryStatusLabel(result);
 
   return (
     <Card>
@@ -78,6 +80,8 @@ export function TrackingResult({
             isPending={isRescheduling}
             prompt={LABELS.trackingRedeliveryPrompt}
           />
+        ) : redeliveryLabel ? (
+          <p className={ordersComponentsStyles.detailText}>{redeliveryLabel}</p>
         ) : null}
       </CardContent>
     </Card>

@@ -34,7 +34,7 @@ export function useBugReportActions(
   const updateStatus = useUpdateBugStatus(report.id);
   const duplicate = useMarkBugDuplicate(report.id);
   const wontFix = useWontFixBug(report.id);
-  const commentsState = useBugComments(report, mode === "admin");
+  const commentsState = useBugComments(report, mode);
   const triageForm = useBugTriageForm(report);
 
   const [status, setStatus] = useState<BugReportStatus>(
@@ -78,6 +78,19 @@ export function useBugReportActions(
   }
 
   const progress = useMemo(() => statusTimeline(report), [report]);
+  const canReportStillHappening =
+    mode === "reporter" &&
+    (report.status === BUG_REPORT_STATUS.FIXED ||
+      report.status === BUG_REPORT_STATUS.VERIFIED);
+  const automaticallyVerified =
+    report.verifiedAt != null &&
+    Boolean(
+      report.timeline?.some(
+        (event) =>
+          event.action === "BUG_REPORT_AUTO_VERIFIED" &&
+          new Date(event.createdAt) >= new Date(report.verifiedAt!),
+      ),
+    );
   const isNewReport = triageForm.isNewReport;
   const canEditAssignment =
     isNewReport || ASSIGNMENT_EDITABLE_STATUSES.includes(report.status);
@@ -131,6 +144,8 @@ export function useBugReportActions(
     canMarkDuplicate,
     canWontFix,
     progress,
+    canReportStillHappening,
+    automaticallyVerified,
     isNewReport,
     canEditAssignment,
     verify,

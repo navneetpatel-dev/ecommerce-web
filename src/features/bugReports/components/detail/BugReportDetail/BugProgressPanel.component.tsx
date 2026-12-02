@@ -18,6 +18,7 @@ interface BugProgressPanelProps {
   verifyPending: boolean;
   actionError: string | null;
   onVerify: () => void;
+  automaticallyVerified: boolean;
 }
 
 /** Progress track, timeline rows and the reporter verify-fixed callout. */
@@ -35,6 +36,11 @@ export function BugProgressPanel(props: BugProgressPanelProps) {
       </div>
       <div className={bugReportPanelsStyles.panelBodyRelaxed}>
         <ProgressTrack steps={progress} />
+        {props.automaticallyVerified ? (
+          <p className={bugReportPanelsStyles.panelSubtitleSmall}>
+            {LABELS.bugAutomaticallyVerified}
+          </p>
+        ) : null}
         <div className={bugReportPanelsStyles.panelSectionDividerLarge}>
           <TextEyebrow>{LABELS.bugTimeline}</TextEyebrow>
           <dl className={bugReportPanelsStyles.timelineList}>

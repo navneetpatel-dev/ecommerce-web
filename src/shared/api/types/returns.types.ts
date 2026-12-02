@@ -20,6 +20,10 @@ export interface ReturnRequest {
   /** An exchange's replacement is held out of stock from this moment. */
   replacementReservedAt?: string | null;
   replacementDeliveredAt?: string | null;
+  replacementTrackingNumber?: string | null;
+  replacementShippedAt?: string | null;
+  pickupFailureCount?: number;
+  pickupFailureReason?: string | null;
   photoUrls?: string[];
   photoCount?: number;
   refundMethod?: RefundMethod | null;

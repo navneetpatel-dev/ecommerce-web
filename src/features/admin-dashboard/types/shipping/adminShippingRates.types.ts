@@ -27,6 +27,7 @@ export type AdminShippingRatesPageModel = AdminListPageModel & {
     vendorId: string;
     zones: ShippingZoneOption[];
     createError: string | null;
+    submitting: boolean;
     onZoneIdChange: (value: string) => void;
     onMethodChange: (value: "STANDARD" | "EXPRESS") => void;
     onMinWeightGramsChange: (value: string) => void;

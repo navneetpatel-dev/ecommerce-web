@@ -32,6 +32,8 @@ export const returnsLabels = {
   upholdDispute: "Uphold Dispute",
   upholdDisputeTitle: "Uphold Seller Return Dispute",
   upholdDisputeBody: 'The seller reported: "{reason}". Uphold seller dispute?',
+  upholdDisputeMissingReason:
+    "No seller reason is recorded for this dispute. Uphold the dispute?",
   upholdDisputeDefaultNotes: "Dispute upheld by platform admin",
   rejectDispute: "Reject Dispute",
   rejectDisputeTitle: "Reject Seller Return Dispute",

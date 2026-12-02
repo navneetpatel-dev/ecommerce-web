@@ -5,6 +5,7 @@ import { BUG_REPORT_STATUS } from "@/shared/constants/statuses";
 import type { BugReport } from "../../../api/list/bugReports.api";
 import { AttachmentGrid } from "./BugAttachmentGrid.component";
 import { bugReportDetailStyles } from "../../../styles/detail/bugReportDetail.styles";
+import { BUG_STATUS_LABEL } from "../../../utils/detail/labels";
 
 /** Description card: description, steps, attachments, wont-fix/duplicate notes. */
 export function BugDescriptionSection({
@@ -68,6 +69,13 @@ export function BugDescriptionSection({
                 {report.duplicateOfReportNumber ?? LABELS.bugReport}
               </span>
             )}
+            {report.duplicateOfStatus ? (
+              <span className={bugReportDetailStyles.descTextMono}>
+                {" · "}
+                {LABELS.bugLinkedReportStatus}{" "}
+                {BUG_STATUS_LABEL[report.duplicateOfStatus]}
+              </span>
+            ) : null}
           </p>
         ) : null}
       </div>
