@@ -1,3 +1,4 @@
+import { isProductPrice } from "./productPrice";
 import {
   PRODUCT_FIELD_LIMITS,
   VARIANT_LIMITS,
@@ -120,10 +121,10 @@ export function validateVariantDraft(
   ) {
     errors.sku = messages.skuInvalid;
   }
-  if (draft.price.trim() === "" || !(Number(draft.price) >= 1)) {
-    errors.price = messages.price;
-  } else if (Number(draft.price) > PRODUCT_FIELD_LIMITS.PRICE_MAX) {
+  if (Number(draft.price) > PRODUCT_FIELD_LIMITS.PRICE_MAX) {
     errors.price = messages.priceTooHigh;
+  } else if (!isProductPrice(draft.price)) {
+    errors.price = messages.price;
   }
   if (Number(draft.stock) > VARIANT_LIMITS.STOCK_MAX) {
     errors.stock = messages.stockTooHigh;

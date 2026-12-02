@@ -30,3 +30,15 @@ describe("the HSN code on a listing", () => {
     }
   });
 });
+
+describe("stored money precision", () => {
+  it("accepts whole paise and rejects values that the database would round", () => {
+    for (const field of ["price", "compareAtPrice"] as const) {
+      const schema = ProductListingFormSchema.shape[field];
+      for (const value of ["1", "12.34", "10000000"])
+        expect(schema.safeParse(value).success, value).toBe(true);
+      for (const value of ["0.001", "0.99", "1.001"])
+        expect(schema.safeParse(value).success, value).toBe(false);
+    }
+  });
+});

@@ -56,6 +56,23 @@ describe("variant drafts", () => {
     ).toEqual({});
   });
 
+  it("rejects prices with fractions of a paise", () => {
+    for (const price of ["0.001", "1.001"]) {
+      expect(
+        validateVariantDraft(
+          { ...emptyVariantDraft(), sku: "S1", price },
+          messages,
+        ).price,
+      ).toBe(messages.price);
+    }
+    expect(
+      validateVariantDraft(
+        { ...emptyVariantDraft(), sku: "S1", price: "12.34" },
+        messages,
+      ).price,
+    ).toBeUndefined();
+  });
+
   it("builds the request body: trimmed SKU, numeric price, whole non-negative stock", () => {
     expect(
       toVariantBody({

@@ -50,7 +50,7 @@ export const productsApi = {
     });
     if (filters.attrs) {
       for (const [key, values] of Object.entries(filters.attrs)) {
-        if (values.length) params.set(key, values.join(","));
+        for (const value of values) params.append(key, value);
       }
     }
     const query = params.toString();

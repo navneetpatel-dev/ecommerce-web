@@ -31,7 +31,7 @@ export const searchRoutes = {
     if (params.rating != null) sp.set("rating", String(params.rating));
     if (params.sort) sp.set("sort", params.sort);
     for (const [key, values] of Object.entries(params.attrs ?? {})) {
-      if (values.length) sp.set(key, values.join(","));
+      for (const value of values) sp.append(key, value);
     }
     return `/api/search?${sp.toString()}`;
   },

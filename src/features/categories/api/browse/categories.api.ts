@@ -104,7 +104,7 @@ export const categoriesApi = {
   ) => {
     const q = new URLSearchParams();
     for (const [key, values] of Object.entries(selected)) {
-      if (values.length) q.set(key, values.join(","));
+      for (const value of values) q.append(key, value);
     }
     for (const [key, value] of Object.entries(narrowing)) {
       if (value !== undefined && value !== "" && value !== false) {

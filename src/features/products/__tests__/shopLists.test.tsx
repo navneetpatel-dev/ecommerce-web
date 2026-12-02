@@ -1,3 +1,4 @@
+import { categoriesApi } from "@/features/categories";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -57,7 +58,29 @@ describe("product lists", () => {
     expect(path).toBe("/api/search");
     expect(query.get("sort")).toBe("price_desc");
     expect(query.get("rating")).toBe("4");
-    expect(query.get("colour")).toBe("Red,Blue");
+    expect(query.getAll("colour")).toEqual(["Red", "Blue"]);
+  });
+
+  it("keeps commas inside choices for browse, search and facet-count requests", async () => {
+    const attrs = { material: ["Cotton, Linen", "Silk"] };
+    await productsApi.list({ categoryId: "c1", attrs });
+    expect(
+      new URLSearchParams(paths[0]!.split("?")[1]).getAll("material"),
+    ).toEqual(attrs.material);
+    paths = [];
+    const search = await shopRequest({
+      search: "shirt",
+      categoryId: "c1",
+      attrs,
+    });
+    expect(search.query.getAll("material")).toEqual(attrs.material);
+    const get = vi.spyOn(apiClient, "get").mockResolvedValue({} as never);
+    await categoriesApi.facets("c1", attrs);
+    expect(
+      new URLSearchParams(get.mock.calls[0]![0].split("?")[1]).getAll(
+        "material",
+      ),
+    ).toEqual(attrs.material);
   });
 
   /** A shop page that called the API itself would show a seller their own drafts again. */

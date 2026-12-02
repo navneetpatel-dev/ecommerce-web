@@ -1,3 +1,4 @@
+import { isProductPrice } from "../../../utils/product-editor/productPrice";
 import { z } from "zod";
 import { LABELS } from "@/shared/constants/labels";
 import { PRODUCT_FIELD_LIMITS } from "../../../constants/listing-form/productFields";
@@ -31,7 +32,7 @@ export const ProductListingFormSchema = z
       .string()
       .trim()
       .min(1, LABELS.enterProductPrice)
-      .refine((value) => Number(value) >= 1, LABELS.enterProductPrice)
+      .refine(isProductPrice, LABELS.enterProductPrice)
       .refine(
         (value) => Number(value) <= PRODUCT_FIELD_LIMITS.PRICE_MAX,
         LABELS.priceTooHigh,
@@ -40,7 +41,7 @@ export const ProductListingFormSchema = z
       .string()
       .trim()
       .refine(
-        (value) => !value || Number(value) >= 1,
+        (value) => !value || isProductPrice(value),
         LABELS.enterProductCompareAtPrice,
       )
       .refine(
