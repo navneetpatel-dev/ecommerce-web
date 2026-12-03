@@ -4,8 +4,13 @@ export const filterSidebarStyles = {
   stockToggle: "py-3",
   aside: (className?: string) =>
     cn(className ?? "hidden w-64 shrink-0 xl:block"),
-  container: "sticky top-[88px] space-y-5",
-  header: "flex items-end justify-between gap-3 border-b border-line pb-3",
+  container: (showHeading: boolean) =>
+    cn("space-y-5", showHeading && "sticky top-[88px]"),
+  header: (showHeading: boolean) =>
+    cn(
+      "flex items-end gap-3 border-b border-line pb-3",
+      showHeading ? "justify-between" : "justify-end",
+    ),
   headerEyebrow: "mb-1",
   headerTitle: "text-body-lg font-semibold text-ink",
   clearAllButton:

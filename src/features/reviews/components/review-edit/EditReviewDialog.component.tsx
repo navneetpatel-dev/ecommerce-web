@@ -27,7 +27,6 @@ export function EditReviewDialog({
       open={Boolean(review)}
       onOpenChange={onOpenChange}
       icon={PencilLine}
-      eyebrow="Product review"
       title={LABELS.editReviewTitle}
       description={LABELS.editRemoderationHint}
       size="lg"

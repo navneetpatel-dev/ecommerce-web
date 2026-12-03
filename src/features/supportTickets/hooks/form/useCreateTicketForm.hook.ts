@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useId, useMemo, useState } from "react";
+import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import { LABELS } from "@/shared/constants/labels";
 import {
   SUPPORT_TICKET_CATEGORY,
@@ -26,11 +27,13 @@ import type { TicketField } from "../../types/form/types";
 
 interface UseCreateTicketFormParams {
   successHref: (id: string) => string;
+  targetVendorId?: string;
 }
 
-export function useCreateTicketForm({
-  successHref,
-}: UseCreateTicketFormParams) {
+export function useCreateTicketForm(params: UseCreateTicketFormParams) {
+  const { successHref, targetVendorId } = params;
+  const ownVendorId = useAuthStore((state) => state.currentUser?.vendorId);
+  const sellerId = targetVendorId ?? ownVendorId ?? undefined;
   const draftId = useMemo(() => crypto.randomUUID(), []);
   const [subjectId, descId] = [useId(), useId()];
   const [subject, setSubject] = useState("");
@@ -44,25 +47,24 @@ export function useCreateTicketForm({
   const { clearAll, clearField, setErrors, getError, hasError } =
     useManualFormFieldErrors<TicketField>();
 
-  const hasOrder = Boolean(relatedOrderId.trim());
+  const hasOrder = !sellerId && Boolean(relatedOrderId.trim());
   const orderVendors = useOrderVendors(
     relatedOrderId,
     category,
     hasOrder,
     setRelatedVendorId,
   );
-  const fetchOrdersPage = useFetchOrdersPage();
+  const fetchOrdersPage = useFetchOrdersPage(sellerId);
   const fetchVendorsPage = useFetchVendorsPage();
   const showDirectoryVendorPicker =
-    !hasOrder && category === SUPPORT_TICKET_CATEGORY.VENDOR;
+    !sellerId && !hasOrder && category === SUPPORT_TICKET_CATEGORY.VENDOR;
   const showOrderVendorPicker = hasOrder && orderVendors.length > 1;
-  const showVendorSection =
-    showDirectoryVendorPicker ||
-    showOrderVendorPicker ||
-    (hasOrder && orderVendors.length === 1);
   const hasSingleOrderVendor = hasOrder && orderVendors.length === 1;
+  const showVendorSection =
+    showDirectoryVendorPicker || showOrderVendorPicker || hasSingleOrderVendor;
   const vendorRequired =
-    category === SUPPORT_TICKET_CATEGORY.VENDOR || orderVendors.length > 1;
+    !sellerId &&
+    (category === SUPPORT_TICKET_CATEGORY.VENDOR || orderVendors.length > 1);
 
   const requiredChecks = useMemo(
     () => [
@@ -114,6 +116,7 @@ export function useCreateTicketForm({
     clearAll,
     setErrors,
     successHref,
+    targetVendorId,
   });
 
   return {

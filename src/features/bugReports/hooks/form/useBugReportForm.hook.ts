@@ -18,8 +18,8 @@ import {
 import { useUnsavedChanges } from "@/shared/hooks/forms/useUnsavedChanges.hook";
 
 export interface UseBugReportFormParams {
-  /** Builds the post-submit redirect target from the created bug id. */
   successHref: (id: string) => string;
+  targetVendorId?: string;
 }
 
 /**
@@ -29,7 +29,7 @@ export interface UseBugReportFormParams {
 export function useBugReportForm(params: UseBugReportFormParams) {
   const { successHref } = params;
   const router = useRouter();
-  const create = useCreateBugReport();
+  const create = useCreateBugReport(params.targetVendorId);
   const [clientError, setClientError] = useState<string | null>(null);
   const capturedPageUrl = useRef(readLastBrowseUrl());
 

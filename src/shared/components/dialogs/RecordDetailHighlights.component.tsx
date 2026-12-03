@@ -56,9 +56,13 @@ export function RecordDetailHighlights({
   if (highlights.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+    <div
+      data-dialog-section="surface"
+      className="grid grid-cols-2 sm:grid-cols-4 gap-3"
+    >
       {highlights.map((h) => (
         <div
+          data-dialog-section="flat"
           key={h.key}
           className="flex flex-col justify-between gap-1 rounded-xl bg-paper/65 px-3.5 py-2.5"
         >

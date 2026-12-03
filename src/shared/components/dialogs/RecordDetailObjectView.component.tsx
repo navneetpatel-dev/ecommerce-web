@@ -67,7 +67,7 @@ export function RecordDetailObjectView({
 }: RecordDetailObjectViewProps) {
   const view = useRecordDetailObject(value, fieldKey);
   return (
-    <section className={styles.stack}>
+    <section data-dialog-section="surface" className={styles.stack}>
       {(view.title || view.id) && (
         <div className={styles.heading}>
           <span>{view.title}</span>

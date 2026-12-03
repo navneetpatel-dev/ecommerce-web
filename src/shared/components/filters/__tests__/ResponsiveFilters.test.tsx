@@ -1,10 +1,19 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ResponsiveSearchBar } from "../ResponsiveSearchBar.component";
 import { ResponsiveFiltersPanel } from "../ResponsiveFiltersPanel.component";
 import { useResponsiveTableFilters } from "../../../hooks/filters/useResponsiveTableFilters.hook";
+
+const breakpoint = vi.hoisted(() => ({ desktop: true }));
+vi.mock("../../../hooks/ui/useIsDesktopBreakpoint.hook", () => ({
+  useIsDesktopBreakpoint: () => breakpoint.desktop,
+}));
+
+beforeEach(() => {
+  breakpoint.desktop = true;
+});
 
 function ResponsiveFilterHarness({
   initialStatus = "",
@@ -83,6 +92,7 @@ describe("ResponsiveSearchBar & ResponsiveFiltersPanel", () => {
   });
 
   it("opens bottom-to-top filter modal on mobile filter button click and closes on Done", async () => {
+    breakpoint.desktop = false;
     const user = userEvent.setup();
     render(<ResponsiveFilterHarness initialStatus="APPROVED" />);
 
@@ -93,16 +103,20 @@ describe("ResponsiveSearchBar & ResponsiveFiltersPanel", () => {
     ).toBeInTheDocument();
     expect(screen.getByTestId("filter-controls")).toBeInTheDocument();
 
+    expect(document.body.style.overflow).toBe("hidden");
+
     await user.click(screen.getByRole("button", { name: /done/i }));
 
     await waitFor(() => {
       expect(
         screen.queryByRole("dialog", { name: /filters/i }),
       ).not.toBeInTheDocument();
+      expect(document.body.style.overflow).toBe("");
     });
   });
 
   it("clears active filters from Clear all button inside bottom sheet", async () => {
+    breakpoint.desktop = false;
     const onClearSpy = vi.fn();
     const user = userEvent.setup();
     render(
@@ -116,5 +130,36 @@ describe("ResponsiveSearchBar & ResponsiveFiltersPanel", () => {
     await user.click(screen.getByRole("button", { name: /clear all/i }));
 
     expect(onClearSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("mounts a single search field and filter panel when the viewport changes", () => {
+    const handlers = {
+      onToggleDesktop: vi.fn(),
+      onCloseMobileSheet: vi.fn(),
+      onClear: vi.fn(),
+    };
+    const renderPanel = () => (
+      <ResponsiveFiltersPanel
+        {...handlers}
+        desktopOpen
+        mobileSheetOpen
+        searchBar={<input aria-label="Shared search" />}
+      >
+        <input aria-label="Shared filter" />
+      </ResponsiveFiltersPanel>
+    );
+    const view = render(renderPanel());
+    expect(
+      screen.getAllByRole("textbox", { name: "Shared search" }),
+    ).toHaveLength(1);
+    expect(
+      screen.getAllByRole("textbox", { name: "Shared filter" }),
+    ).toHaveLength(1);
+
+    breakpoint.desktop = false;
+    view.rerender(renderPanel());
+    expect(screen.getAllByLabelText("Shared search")).toHaveLength(1);
+    expect(screen.getAllByLabelText("Shared filter")).toHaveLength(1);
+    expect(screen.getByRole("dialog", { name: "Filters" })).toBeInTheDocument();
   });
 });

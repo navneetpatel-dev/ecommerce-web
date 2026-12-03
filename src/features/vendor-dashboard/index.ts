@@ -17,3 +17,11 @@ export { VendorShopSettingsPage } from "./pages/shop-settings/VendorShopSettings
 export { PayoutsPage } from "./pages/payouts/PayoutsPage.page";
 export { ProductsTable } from "./pages/products/ProductsTable.page";
 export { VendorAnalyticsPage } from "./pages/analytics/VendorAnalyticsPage.page";
+export { VendorAnalyticsPanel } from "./components/analytics/VendorAnalyticsPanel.component";
+export { VendorSummaryGrid } from "./components/overview/VendorSummaryGrid.component";
+export { VendorSettlementReportPanel } from "./components/payouts/VendorSettlementReportPanel.component";
+export { VendorLowStockWidget } from "./components/products/VendorLowStockWidget.component";
+export { VendorProductImagesDialog } from "./components/products/VendorProductImagesDialog.component";
+export { VendorReturnDisputeDialog } from "./components/returns/VendorReturnDisputeDialog.component";
+export { VendorReturnPhotosCell } from "./components/returns/VendorReturnsTable/VendorReturnPhotosCell.component";
+export { useVendorOverview } from "./hooks/overview/useVendorOverview.hook";

@@ -4,7 +4,6 @@ import type { OrderItem } from "@/shared/api/types";
 import { Button } from "@/shared/components/ui/button";
 import { DiscardChangesDialog } from "@/shared/components/dialogs/DiscardChangesDialog.component";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { FormError } from "@/shared/components/forms/FormError.component";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -77,7 +76,6 @@ export function SubOrderReturnDialog({
         open={Boolean(returnTarget)}
         onOpenChange={onDialogOpenChange}
         icon={RotateCcw}
-        eyebrow="Order return"
         title={LABELS.requestReturnTitle}
         description={description}
         size="lg"
@@ -104,40 +102,32 @@ export function SubOrderReturnDialog({
           </div>
         }
       >
-        <AppDialogSection
-          title="Return details"
-          hint="Select reason, resolution type, and optional photos."
-          icon={RotateCcw}
-        >
-          <div className={SUB_ORDER_CARD_STYLES.returnDialogBody}>
-            <SubOrderReturnFields
-              quantityField={quantityField}
-              reasonCode={reasonCode}
-              reason={reason}
-              returnType={returnType}
-              photoUrls={photoUrls}
-              draftUploadId={draftUploadId}
-              onReasonCodeSelect={onReasonCodeSelect}
-              onReasonInput={onReasonInput}
-              onReturnTypeSelect={onReturnTypeSelect}
-              onPhotoUrlsChange={onPhotoUrlsChange}
-            />
-            <SubOrderReturnEstimate
-              orderItemId={returnTarget?.id ?? null}
-              returnQuantity={
-                quantityField?.value ?? returnTarget?.quantity ?? 1
-              }
-              reasonCode={reasonCode}
-              enabled={returnType === "REFUND"}
-            />
-            <FormError error={error} fallback={LABELS.couldNotSubmitReturn} />
-            {isSuccess ? (
-              <p className={SUB_ORDER_CARD_STYLES.returnSuccessText}>
-                {LABELS.returnRequestedSuccess}
-              </p>
-            ) : null}
-          </div>
-        </AppDialogSection>
+        <div className={SUB_ORDER_CARD_STYLES.returnDialogBody}>
+          <SubOrderReturnFields
+            quantityField={quantityField}
+            reasonCode={reasonCode}
+            reason={reason}
+            returnType={returnType}
+            photoUrls={photoUrls}
+            draftUploadId={draftUploadId}
+            onReasonCodeSelect={onReasonCodeSelect}
+            onReasonInput={onReasonInput}
+            onReturnTypeSelect={onReturnTypeSelect}
+            onPhotoUrlsChange={onPhotoUrlsChange}
+          />
+          <SubOrderReturnEstimate
+            orderItemId={returnTarget?.id ?? null}
+            returnQuantity={quantityField?.value ?? returnTarget?.quantity ?? 1}
+            reasonCode={reasonCode}
+            enabled={returnType === "REFUND"}
+          />
+          <FormError error={error} fallback={LABELS.couldNotSubmitReturn} />
+          {isSuccess ? (
+            <p className={SUB_ORDER_CARD_STYLES.returnSuccessText}>
+              {LABELS.returnRequestedSuccess}
+            </p>
+          ) : null}
+        </div>
       </AppDialog>
 
       <DiscardChangesDialog

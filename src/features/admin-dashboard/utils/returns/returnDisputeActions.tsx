@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { returnsApi } from "@/features/returns";
+import { RETURN_STATUS } from "@/shared/constants/statuses";
+import { AdminInitiateReturnDispute } from "../../components/returns/AdminInitiateReturnDispute.component";
 import { AdminConfirmAction } from "../../components/shared/AdminConfirmAction.component";
 import type { AdminDataRow } from "../../hooks/shared/useAdminDataList.hook";
 
@@ -11,7 +13,21 @@ export function buildReturnDisputeActions(
   row: AdminDataRow,
   reload: () => void,
 ): ReactNode[] {
-  if (row.disputeStatus !== "PENDING") return [];
+  if (row.disputeStatus !== "PENDING") {
+    if (
+      row.disputedAt ||
+      (!row.receivedAt && row.status !== RETURN_STATUS.PICKUP_SCHEDULED)
+    )
+      return [];
+    return [
+      <AdminInitiateReturnDispute
+        key="initiate-dispute"
+        id={String(row.id)}
+        name={String(row.productName ?? LABELS.thisItem)}
+        reload={reload}
+      />,
+    ];
+  }
 
   const disputeReason =
     typeof row.disputeReason === "string" ? row.disputeReason.trim() : "";

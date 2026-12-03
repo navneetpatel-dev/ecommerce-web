@@ -1,5 +1,6 @@
 "use client";
 
+import { ShippingZonePicker } from "./ShippingZonePicker.component";
 import { FormFieldFrame } from "@/shared/components/forms";
 import {
   Select,
@@ -33,23 +34,11 @@ export function ShippingRateScopeFields({
 
   return (
     <>
-      <FormFieldFrame
-        label={shippingRatesLabels.zone}
-        htmlFor="shipping-rate-dialog-zone"
-      >
-        <Select value={zoneId} onValueChange={onZoneIdChange}>
-          <SelectTrigger id="shipping-rate-dialog-zone">
-            <SelectValue placeholder={shippingRatesLabels.selectZone} />
-          </SelectTrigger>
-          <SelectContent>
-            {zones.map((zone) => (
-              <SelectItem key={zone.id} value={zone.id}>
-                {zone.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </FormFieldFrame>
+      <ShippingZonePicker
+        value={zoneId}
+        onChange={onZoneIdChange}
+        current={zones.find((zone) => zone.id === zoneId)}
+      />
 
       <FormFieldFrame
         label={shippingRatesLabels.method}

@@ -91,6 +91,7 @@ export function CashbackWriteOffReportTable({
         writtenOffTotal={writtenOffTotal}
       />
       <DataTable
+        detailPresentation="writeOff"
         ariaLabel={LABELS.cashbackWriteOffTableAria}
 
         columns={COLUMNS}

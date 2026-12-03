@@ -50,6 +50,7 @@ export type {
   ProductListResponse,
   BulkImportRowResult,
 } from "./api/listing/products.api";
+export { FiltersBottomSheet as ProductFiltersBottomSheet } from "./pages/listing/ProductListingPage/FiltersBottomSheet.component";
 export { FilterSidebar } from "./components/filters/FilterSidebar.component";
 export { SortBar } from "./components/sort/SortBar.component";
 export { RecentlyViewedSection } from "./components/related/RecentlyViewedSection.component";

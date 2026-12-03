@@ -26,7 +26,7 @@ interface ImageGalleryStageProps {
   hasMultiple: boolean;
   safeIndex: number;
   galleryLength: number;
-  onOpenLightbox: () => void;
+  onOpenLightbox: (event: MouseEvent<HTMLButtonElement>) => void;
   onPrev: () => void;
   onNext: () => void;
   edges: GalleryEdges;

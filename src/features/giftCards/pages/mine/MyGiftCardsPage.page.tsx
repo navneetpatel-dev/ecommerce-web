@@ -16,6 +16,16 @@ import {
 } from "../../utils/mine/giftCardColumns";
 import { myGiftCardsPageStyles as styles } from "./myGiftCardsPage.styles";
 
+const purchasedDetailFields = [
+  "recipientName",
+  "recipientEmail",
+  "purchasedAt",
+  "expiresAt",
+  "redeemedAt",
+  "cancelledAt",
+  "refundStatus",
+] as const;
+const redeemedDetailFields = ["redeemedAt"] as const;
 const purchasedColumns = buildPurchasedGiftCardColumns();
 const redeemedColumns = buildRedeemedGiftCardColumns();
 const getRowId = (row: GiftCardView) => row.id;
@@ -44,10 +54,12 @@ export function MyGiftCardsPage() {
       </header>
 
       <DataTable
+        detailPresentation="giftCardSent"
         title={LABELS.giftCardsPurchased}
         titleLevel={2}
         columns={purchasedColumns}
         rows={page.purchased}
+        detailFields={purchasedDetailFields}
         getRowId={getRowId}
         loading={page.loading}
         error={page.error}
@@ -59,10 +71,12 @@ export function MyGiftCardsPage() {
       <InfiniteLoadMore {...page.purchasedPaging} />
 
       <DataTable
+        detailPresentation="giftCardRedeemed"
         title={LABELS.giftCardsRedeemedByYou}
         titleLevel={2}
         columns={redeemedColumns}
         rows={page.redeemed}
+        detailFields={redeemedDetailFields}
         getRowId={getRowId}
         loading={page.redeemedLoading}
         emptyMessage={LABELS.giftCardsRedeemedEmpty}

@@ -59,7 +59,7 @@ export function CouponsTable({
         columns={columns}
         rows={coupons}
         loading={loading}
-        emptyMessage={readOnly ? LABELS.noVendorCoupons : LABELS.noCoupons}
+        emptyMessage={allowReject ? LABELS.noVendorCoupons : LABELS.noCoupons}
         getRowId={(row) => row.id}
         pagination={pagination}
         actions={renderActions}
@@ -82,6 +82,8 @@ export function CouponsTable({
           coupon={rowActions.editCoupon}
           onClose={closeEdit}
           onSave={rowActions.saveCoupon}
+          vendorMode={Boolean(rowActions.editCoupon.vendorId)}
+          vendorId={rowActions.editCoupon.vendorId}
         />
       ) : null}
 

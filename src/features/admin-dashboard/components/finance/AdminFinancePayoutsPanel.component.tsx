@@ -23,6 +23,7 @@ export function AdminFinancePayoutsPanel({
     <div className={adminFinancePageStyles.payoutsStack}>
       <AdminFinanceFilters {...filters} />
       <AdminDataPage
+        detailPresentation="payout"
         key={payoutRevision}
         title={payouts.title}
         permission={payouts.permission}

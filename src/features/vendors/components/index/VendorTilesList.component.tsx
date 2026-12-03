@@ -1,3 +1,4 @@
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
@@ -21,12 +22,13 @@ export function VendorTilesList({ vendors }: { vendors: StorefrontVendor[] }) {
     <ul className={styles.gridList}>
       {vendors.map((vendor) => (
         <li key={vendor.id} className={styles.gridItem}>
-          <Link
-            href={PATHS.vendorPage(vendor.slug)}
-            className={styles.tileLink}
-          >
+          <div className={styles.tileLink}>
             <div className={styles.tileRow}>
-              <span className={styles.logoWrapper}>
+              <ImageViewerTrigger
+                src={vendor.logoUrl}
+                title={vendor.businessName}
+                className={styles.logoWrapper}
+              >
                 {vendor.logoUrl ? (
                   <MediaImage
                     src={vendor.logoUrl}
@@ -41,7 +43,7 @@ export function VendorTilesList({ vendors }: { vendors: StorefrontVendor[] }) {
                     {vendorInitials(vendor.businessName) || "V"}
                   </span>
                 )}
-              </span>
+              </ImageViewerTrigger>
               <span className={styles.tileContent}>
                 <span className={styles.vendorName}>{vendor.businessName}</span>
                 {vendor.description ? (
@@ -51,11 +53,15 @@ export function VendorTilesList({ vendors }: { vendors: StorefrontVendor[] }) {
                 ) : null}
               </span>
             </div>
-            <span className={styles.visitShopRow}>
+            <Link
+              href={PATHS.vendorPage(vendor.slug)}
+              className={styles.visitShopRow}
+              aria-label={vendor.businessName}
+            >
               {LABELS.visitShop}
               <ArrowRight className={styles.arrowIcon} />
-            </span>
-          </Link>
+            </Link>
+          </div>
         </li>
       ))}
     </ul>

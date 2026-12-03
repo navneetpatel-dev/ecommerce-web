@@ -176,7 +176,9 @@ export function CartDrawer({
             </div>
           </div>
 
-          <div className={styles.scrollArea}>{bodyContent}</div>
+          <div data-dialog-section-container className={styles.scrollArea}>
+            {bodyContent}
+          </div>
 
           {summaryElement}
         </motion.aside>

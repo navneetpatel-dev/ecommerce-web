@@ -1,5 +1,7 @@
 "use client";
 
+import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
+
 import type { ChangeEvent } from "react";
 
 import { Gauge } from "lucide-react";
@@ -20,6 +22,10 @@ function displayValue(name: string, value: number): string {
   return `${Math.round(value)} ms`;
 }
 
+function getDetailRecord(row: WebVitalSummaryRow) {
+  return Promise.resolve({ ...row, p75: displayValue(row.name, row.p75) });
+}
+
 export function AdminWebVitalsPage() {
   const page = useAdminWebVitalsPage();
 
@@ -35,6 +41,7 @@ export function AdminWebVitalsPage() {
     },
     {
       id: "page",
+      accessor: "path",
       header: LABELS.webVitalsColPage,
       className: adminPagesStyles.colMuted,
       truncate: false,
@@ -48,6 +55,7 @@ export function AdminWebVitalsPage() {
     },
     {
       id: "samples",
+      accessor: "sampleCount",
       header: LABELS.webVitalsColSamples,
       className: adminPagesStyles.colMuted,
       cell: (row) => row.sampleCount,
@@ -73,16 +81,15 @@ export function AdminWebVitalsPage() {
       </header>
 
       <CollapsibleTableFilters activeCount={activeCount} onClear={handleClear}>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 items-end">
+        <div className={filterFieldGridStyles.four}>
           <DateRangeFields
+            layout="inline"
             from={page.from}
             to={page.to}
             onFromChange={page.setFrom}
             onToChange={page.setTo}
             fromId="web-vitals-from"
             toId="web-vitals-to"
-            fromClassName={adminPagesStyles.dateRangeInput}
-            toClassName={adminPagesStyles.dateRangeInput}
           />
           <FormFieldFrame
             label={LABELS.webVitalsPathFilterLabel}
@@ -109,10 +116,12 @@ export function AdminWebVitalsPage() {
       </CollapsibleTableFilters>
 
       <DataTable
+        detailPresentation="metric"
         ariaLabel={LABELS.webVitalsTableAria}
 
         columns={columns}
         rows={page.rows}
+        fetchRowDetail={getDetailRecord}
         loading={page.loading}
         error={page.error}
         emptyMessage={LABELS.webVitalsEmpty}

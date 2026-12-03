@@ -10,10 +10,6 @@ export const reviewMediaGalleryStyles = {
   playBadge:
     "absolute inset-0 flex items-center justify-center bg-ink/30 text-paper",
   playIcon: "size-6",
-  viewerContent: "max-w-3xl",
-  viewerHeader:
-    "flex-row items-center justify-between gap-3 space-y-0 pr-10 text-left sm:text-left",
-  viewerTitle: "min-w-0 text-[1.0625rem] sm:text-[1.125rem]",
   counter:
     "shrink-0 rounded-full border border-line bg-surface px-2.5 py-0.5 text-body-sm tabular-nums text-ink-muted",
   // Swipe sideways on touch; vertical scrolling stays with the page.
@@ -30,6 +26,5 @@ export const reviewMediaGalleryStyles = {
   strip: "flex gap-2 overflow-x-auto pb-1",
   stripThumb: `${thumbBase} size-14 shrink-0 border-line opacity-70 hover:opacity-100`,
   stripThumbSelected: `${thumbBase} size-14 shrink-0 border-brand ring-2 ring-brand`,
-  moderationContent: "max-h-[90dvh] max-w-3xl",
   moderationList: "space-y-3",
 } as const;

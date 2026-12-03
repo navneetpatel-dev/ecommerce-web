@@ -19,6 +19,7 @@ export function useRowDetailFetcher<T>({
   const [error, setError] = useState<string | null>(null);
 
   const requestRef = useRef(0);
+  const indexRef = useRef(0);
   const cacheRef = useRef<
     Map<string, { row: T; record: Record<string, unknown> }>
   >(new Map());
@@ -26,6 +27,7 @@ export function useRowDetailFetcher<T>({
   const openRow = useCallback(
     (row: T, index: number) => {
       const requestId = ++requestRef.current;
+      indexRef.current = index;
       setDetailRow(row);
       setError(null);
 
@@ -48,16 +50,19 @@ export function useRowDetailFetcher<T>({
         return;
       }
 
-      setDetailRecord(toDetailRecord(row));
+      const summary = toDetailRecord(row);
+      setDetailRecord(summary);
       setIsLoading(true);
 
       fetchRowDetail(row)
         .then((fullRecord) => {
           if (requestId !== requestRef.current) return;
+          // Some detail endpoints supply the record without list-only aggregates.
+          const enrichedRecord = { ...summary, ...fullRecord };
           if (rowKey) {
-            cacheRef.current.set(rowKey, { row, record: fullRecord });
+            cacheRef.current.set(rowKey, { row, record: enrichedRecord });
           }
-          setDetailRecord(fullRecord);
+          setDetailRecord(enrichedRecord);
           setIsLoading(false);
         })
         .catch((err: unknown) => {
@@ -79,8 +84,13 @@ export function useRowDetailFetcher<T>({
     setError(null);
   }, []);
 
+  const retry = useCallback(() => {
+    if (detailRow != null) openRow(detailRow, indexRef.current);
+  }, [detailRow, openRow]);
+
   return {
     detailRow,
+    retry,
     detailRecord,
     isLoading,
     error,

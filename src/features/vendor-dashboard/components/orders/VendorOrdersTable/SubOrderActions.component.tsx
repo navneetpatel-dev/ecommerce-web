@@ -24,6 +24,8 @@ import { ShipTrackingNumberFields } from "./ShipTrackingNumberFields.component";
 import { SubOrderStatusOptions } from "./SubOrderStatusOptions.component";
 import { VENDOR_ORDERS_TABLE_STYLES } from "../../../styles/orders/vendorOrdersTable.styles";
 
+import { getVendorOrderDetails } from "../../../utils/orders/vendorOrderDetails";
+
 interface SubOrderActionsProps {
   record?: object;
   subOrderId: string;
@@ -54,11 +56,28 @@ export function SubOrderActions(props: SubOrderActionsProps) {
     </p>
   ) : null;
 
+  const detailFooter = canDownloadInvoice ? (
+    <Button
+      type="button"
+      loading={actions.invoicePending}
+      onClick={actions.handleDownloadInvoice}
+    >
+      {LABELS.downloadTaxInvoice}
+    </Button>
+  ) : undefined;
+
   if (!actions.isEditing) {
     return (
       <div ref={rootRef} className={VENDOR_ORDERS_TABLE_STYLES.actionsRoot}>
         <TableRowActions>
-          {props.record && <RecordDetailRowAction record={props.record} />}
+          {props.record && (
+            <RecordDetailRowAction
+              detailPresentation="vendorOrder"
+              fetchRecord={getVendorOrderDetails}
+              record={props.record}
+              detailFooter={detailFooter}
+            />
+          )}
           {canDownloadInvoice ? (
             <RowActionButton
               icon={Download}

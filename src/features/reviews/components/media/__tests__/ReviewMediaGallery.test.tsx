@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { ReviewMediaItem } from "@/shared/api/types";
 import { ReviewMediaGallery } from "../ReviewMediaGallery.component";
@@ -7,9 +13,10 @@ const photo = (n: number): ReviewMediaItem =>
   ({ type: "IMAGE", url: `https://example.com/p${n}.jpg` }) as ReviewMediaItem;
 
 describe("ReviewMediaGallery viewer", () => {
-  it("steps through every item and disables the arrows at each end", () => {
+  it("steps through every item and restores focus to the opening thumbnail", async () => {
     render(<ReviewMediaGallery media={[photo(1), photo(2), photo(3)]} />);
-    fireEvent.click(screen.getByRole("button", { name: "Open photo 1" }));
+    const opener = screen.getByRole("button", { name: "Open photo 1" });
+    fireEvent.click(opener);
     const dialog = screen.getByRole("dialog");
     const prev = within(dialog).getByRole("button", {
       name: "Previous photo or video",
@@ -35,9 +42,11 @@ describe("ReviewMediaGallery viewer", () => {
     expect(within(dialog).getByText("3 / 3")).toBeInTheDocument();
 
     fireEvent.click(
-      within(dialog).getByRole("button", { name: "Show item 1 of 3" }),
+      within(dialog).getByRole("tab", { name: "Show item 1 of 3" }),
     );
     expect(within(dialog).getByText("1 / 3")).toBeInTheDocument();
+    fireEvent.keyDown(dialog, { key: "Escape" });
+    await waitFor(() => expect(opener).toHaveFocus());
   });
 
   it("shows no arrows or counter for a single photo", () => {

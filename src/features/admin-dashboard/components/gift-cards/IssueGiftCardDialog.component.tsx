@@ -2,7 +2,6 @@
 import { Gift, Plus } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import { useIssueGiftCardDialog } from "../../hooks/gift-cards/useIssueGiftCardDialog.hook";
 import { IssueGiftCardFields } from "./IssueGiftCardFields.component";
@@ -26,7 +25,6 @@ export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
         </Button>
       }
       icon={Gift}
-      eyebrow="Gift cards"
       title={LABELS.issueGiftCardTitle}
       description="Issue an active complimentary gift card directly without payment."
       size="md"
@@ -38,13 +36,7 @@ export function IssueGiftCardDialog({ onSuccess }: IssueGiftCardDialogProps) {
         !canSubmit ? "Enter a valid amount and recipient details." : null
       }
     >
-      <AppDialogSection
-        title="Gift card details"
-        hint="Specify value, recipient, and optional message."
-        icon={Gift}
-      >
-        <IssueGiftCardFields vm={vm} />
-      </AppDialogSection>
+      <IssueGiftCardFields vm={vm} />
     </AppDialog>
   );
 }

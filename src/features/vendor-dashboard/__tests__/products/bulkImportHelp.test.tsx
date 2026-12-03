@@ -1,7 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { LABELS } from "@/shared/constants/labels";
+import { describe, expect, it } from "vitest";
 import { VendorBulkImportDialog } from "../../components/products/VendorBulkImportDialog.component";
 import { BULK_IMPORT_COLUMNS } from "../../constants/products/bulkImport";
 import { bulkImportSample } from "../../utils/products/bulkImportSample";
@@ -13,30 +11,11 @@ const cells = (line: string) =>
     .map((match) => match[1]!);
 
 describe("bulk import help", () => {
-  afterEach(() => vi.restoreAllMocks());
-
-  it("names every column and offers a sample file", async () => {
-    const created = vi.fn(() => "blob:sample");
-    URL.createObjectURL = created;
-    URL.revokeObjectURL = vi.fn();
-    const click = vi
-      .spyOn(HTMLAnchorElement.prototype, "click")
-      .mockImplementation(() => undefined);
-    render(<VendorBulkImportDialog />);
-    const user = userEvent.setup();
-    await user.click(
-      screen.getByRole("button", { name: LABELS.bulkImportProducts }),
-    );
-    const dialog = screen.getByRole("dialog");
-    for (const column of BULK_IMPORT_COLUMNS) {
-      expect(dialog.textContent).toContain(column);
-    }
-    expect(dialog).toHaveTextContent("separate them with |");
-    await user.click(
-      screen.getByRole("button", { name: LABELS.bulkImportDownloadSample }),
-    );
-    expect(created).toHaveBeenCalled();
-    expect(click).toHaveBeenCalled();
+  it("opens the durable import workspace from the vendor catalog", () => {
+    render(<VendorBulkImportDialog onImported={() => undefined} />);
+    expect(
+      screen.getByRole("link", { name: "Import products" }),
+    ).toHaveAttribute("href", "/vendor/dashboard/products/import");
   });
 
   it("gives a sample whose row fills known columns only", () => {

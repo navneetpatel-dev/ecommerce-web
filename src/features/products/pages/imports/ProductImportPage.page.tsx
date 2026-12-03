@@ -14,7 +14,7 @@ export function ProductImportPage({
 }: {
   platform?: boolean;
 }) {
-  const w = useImportWorkspace();
+  const w = useImportWorkspace(platform);
   const path = platform ? "/admin/products" : "/vendor/dashboard/products";
   const locked = ["QUEUED", "RUNNING"].includes(w.job.data?.status || "");
   return (

@@ -83,7 +83,7 @@ export function RecordDetailListView({
     const visibleTags = showAllTags ? items : items.slice(0, 18);
     const hiddenCount = items.length - visibleTags.length;
     return (
-      <section className="space-y-2.5">
+      <section data-dialog-section="surface" className="space-y-2.5">
         {title && (
           <div className="flex items-center justify-between pb-2 border-b border-line/60">
             <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
@@ -135,6 +135,7 @@ export function RecordDetailListView({
 
   return (
     <section
+      data-dialog-section="surface"
       className={
         nestedLevel === 0
           ? "space-y-2.5 w-full"
@@ -152,7 +153,10 @@ export function RecordDetailListView({
           </span>
         </div>
       )}
-      <div className="divide-y divide-line/50 rounded-xl bg-paper/40 px-4">
+      <div
+        data-dialog-section="flat"
+        className="divide-y divide-line/50 rounded-xl bg-paper/40 px-4"
+      >
         {items.map((item, idx) => {
           if (!item || typeof item !== "object") {
             return (

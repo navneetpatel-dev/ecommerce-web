@@ -29,10 +29,7 @@ export function CategoryMoreCard({
     useCategoryMoreCardPresentation(overflowCategories, moreCount);
 
   return (
-    <Link
-      href={href}
-      className={categoryCardStyles.cardLink(hasMosaic, className)}
-    >
+    <div className={categoryCardStyles.cardLink(hasMosaic, className)}>
       {hasMosaic ? (
         <CategoryMosaic urls={mosaicUrls} />
       ) : (
@@ -50,7 +47,7 @@ export function CategoryMoreCard({
 
       <span className={categoryCardStyles.moreBadge}>{countBadgeLabel}</span>
 
-      <div className={categoryCardStyles.labelRow}>
+      <Link href={href} className={categoryCardStyles.labelRow}>
         <span className={categoryCardStyles.moreTitle}>
           {LABELS.browseCategories}
         </span>
@@ -59,7 +56,7 @@ export function CategoryMoreCard({
           strokeWidth={1.5}
           aria-hidden
         />
-      </div>
-    </Link>
+      </Link>
+    </div>
   );
 }

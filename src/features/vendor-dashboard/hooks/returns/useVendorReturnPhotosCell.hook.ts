@@ -1,5 +1,6 @@
-import { useCallback, useState } from "react";
+import { useState, type MouseEvent } from "react";
 import type { ProductImage } from "@/shared/api/types";
+import { useImageViewerTrigger } from "@/shared/hooks/image-gallery/useImageViewerTrigger.hook";
 import { returnsApi } from "@/features/returns";
 
 export function useVendorReturnPhotosCell(
@@ -7,17 +8,15 @@ export function useVendorReturnPhotosCell(
   returnId?: string,
   photoCount = 0,
 ) {
-  const [open, setOpen] = useState(false);
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const viewer = useImageViewerTrigger(0);
   const [loadedImages, setLoadedImages] = useState<ProductImage[]>(images);
   const [loading, setLoading] = useState(false);
 
   const totalCount = images.length > 0 ? images.length : photoCount;
   const isEmpty = totalCount === 0;
 
-  const handleOpen = useCallback(() => {
-    setSelectedIndex(0);
-    setOpen(true);
+  const handleOpen = (event: MouseEvent<HTMLButtonElement>) => {
+    viewer.handleOpen(event);
     if (loadedImages.length === 0 && returnId && photoCount > 0) {
       setLoading(true);
       returnsApi
@@ -33,26 +32,19 @@ export function useVendorReturnPhotosCell(
         .catch(() => {})
         .finally(() => setLoading(false));
     }
-  }, [loadedImages.length, returnId, photoCount]);
-
-  const handleOpenChange = useCallback((next: boolean) => {
-    setOpen(next);
-  }, []);
-
-  const handleSelect = useCallback((index: number) => {
-    setSelectedIndex(index);
-  }, []);
+  };
 
   const activeImages = loadedImages.length > 0 ? loadedImages : images;
 
   return {
-    open,
-    selectedIndex,
+    open: viewer.open,
+    selectedIndex: viewer.selectedIndex,
     isEmpty,
     loading,
     images: activeImages,
     handleOpen,
-    handleOpenChange,
-    handleSelect,
+    handleOpenChange: viewer.setOpen,
+    handleSelect: viewer.setSelectedIndex,
+    restoreFocus: viewer.restoreFocus,
   };
 }

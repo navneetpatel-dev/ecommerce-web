@@ -23,7 +23,9 @@ const VendorRevenueChartCard = dynamic(
   { loading: () => <SkeletonChartCard bodyHeight="h-64 sm:h-72" /> },
 );
 
-export function VendorAnalyticsPanel() {
+export function VendorAnalyticsPanel({
+  targetVendorId,
+}: { targetVendorId?: string } = {}) {
   const {
     chartData,
     colors,
@@ -34,7 +36,7 @@ export function VendorAnalyticsPanel() {
     topProducts,
     onTimePercent,
     latePercent,
-  } = useVendorAnalyticsPanel();
+  } = useVendorAnalyticsPanel(targetVendorId);
 
   if (isLoading) return <SkeletonGrid count={3} aspect="h-40" />;
 

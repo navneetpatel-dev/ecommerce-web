@@ -8,6 +8,7 @@ import type { CategoryFacet } from "@/shared/api/types";
 import { productListingPageStyles } from "./productListingPage.styles";
 
 interface FiltersBottomSheetProps {
+  idPrefix?: string;
   open: boolean;
   onClose: () => void;
   minPrice?: number;
@@ -22,6 +23,7 @@ interface FiltersBottomSheetProps {
 }
 
 export function FiltersBottomSheet({
+  idPrefix = "mobile",
   open,
   onClose,
   minPrice,
@@ -35,9 +37,23 @@ export function FiltersBottomSheet({
   onToggleFacet,
 }: FiltersBottomSheetProps) {
   return (
-    <BottomSheet open={open} onClose={onClose} title={LABELS.filters}>
+    <BottomSheet
+      open={open}
+      onClose={onClose}
+      title={LABELS.filters}
+      hideFrom="xl"
+      footer={
+        <Button
+          className={productListingPageStyles.filterSubmitButton}
+          onClick={onClose}
+        >
+          {LABELS.showResults}
+        </Button>
+      }
+    >
       <FilterSidebar
-        idPrefix="mobile"
+        idPrefix={idPrefix}
+        showHeading={false}
         className={productListingPageStyles.filterSidebarFull}
         minPrice={minPrice}
         maxPrice={maxPrice}
@@ -49,12 +65,6 @@ export function FiltersBottomSheet({
         facetSelections={facetSelections}
         onToggleFacet={onToggleFacet}
       />
-      <Button
-        className={productListingPageStyles.filterSubmitButton}
-        onClick={onClose}
-      >
-        {LABELS.showResults}
-      </Button>
     </BottomSheet>
   );
 }

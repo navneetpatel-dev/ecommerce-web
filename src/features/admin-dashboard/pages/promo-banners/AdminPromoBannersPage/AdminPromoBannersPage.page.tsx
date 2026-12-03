@@ -133,6 +133,7 @@ export function AdminPromoBannersPage() {
         />
 
         <DataTable
+          detailPresentation="banner"
           ariaLabel={LABELS.promoBanners}
           columns={columns}
           rows={promo.banners}

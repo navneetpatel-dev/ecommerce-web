@@ -1,5 +1,6 @@
 "use client";
 
+import { broadcastModalStyles } from "../../styles/notifications/broadcastModal.styles";
 import { CalendarClock, ExternalLink, Link2 } from "lucide-react";
 import { DateTimePicker } from "@/shared/components/DateTimePicker";
 import { Input } from "@/shared/components/ui/input";
@@ -19,7 +20,7 @@ export function BroadcastCtaScheduleFields({
   const ctaUrlValid = isValidHttpUrl(state.ctaUrl);
 
   return (
-    <div className="rounded-xl border border-line/70 bg-paper/40 p-3.5 space-y-3">
+    <div data-dialog-section="surface" className={broadcastModalStyles.section}>
       <div className="flex flex-wrap items-center gap-4 text-xs">
         <label className="inline-flex items-center gap-2 cursor-pointer text-ink font-medium">
           <input

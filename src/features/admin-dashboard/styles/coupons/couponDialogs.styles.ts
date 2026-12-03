@@ -12,7 +12,7 @@ export const couponDialogStyles = {
   batchChipText: "min-w-0 break-words",
   batchStatusMessage: "text-body-sm text-success",
   batchStatusError: "text-body-sm text-danger",
-  rejectionNote: "rounded-md border border-line p-2 text-body-sm text-ink",
+  rejectionNote: "border-t border-line/60 pt-3 text-body-sm text-ink",
   actions: "flex flex-wrap gap-2",
   keptTiersNote: "text-body-sm text-ink-muted",
 } as const;

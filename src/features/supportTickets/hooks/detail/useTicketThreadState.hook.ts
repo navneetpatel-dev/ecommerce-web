@@ -68,28 +68,27 @@ export function useTicketThreadState(ticket: SupportTicket, mode: RoleMode) {
   const canManage =
     mode === "admin" && hasPermission(PERMISSIONS.TICKET_MANAGE);
   const isReporter = currentUserId === ticket.customerId;
-  const canReopen =
-    (ticket.status === SUPPORT_TICKET_STATUS.RESOLVED ||
-      ticket.status === SUPPORT_TICKET_STATUS.CLOSED) &&
-    isReporter &&
-    withinReopenWindow;
-  const canRate =
-    isReporter &&
-    ticket.customerSatisfactionRating == null &&
-    (ticket.status === SUPPORT_TICKET_STATUS.RESOLVED ||
-      (ticket.status === SUPPORT_TICKET_STATUS.CLOSED &&
-        Boolean(ticket.resolvedAt)));
+  const mayActForReporter =
+    isReporter || Boolean(canManage && ticket.sellerIsReporter);
   const replyClosed = ticket.status === SUPPORT_TICKET_STATUS.CLOSED;
-  const canClose = !replyClosed && (canManage || isReporter);
   const replyNeedsReopen = ticket.status === SUPPORT_TICKET_STATUS.RESOLVED;
+  const canReopen =
+    mayActForReporter &&
+    withinReopenWindow &&
+    (replyClosed || replyNeedsReopen);
+  const canRate =
+    mayActForReporter &&
+    ticket.customerSatisfactionRating == null &&
+    (replyNeedsReopen || (replyClosed && Boolean(ticket.resolvedAt)));
+  const canClose = !replyClosed && (canManage || isReporter);
   const replyBlocked = replyClosed || replyNeedsReopen;
   const showResolve =
     ticket.status === SUPPORT_TICKET_STATUS.OPEN ||
     ticket.status === SUPPORT_TICKET_STATUS.IN_PROGRESS ||
     ticket.status === SUPPORT_TICKET_STATUS.REOPENED;
 
-  const onSendReply = async () => {
-    const sent = await replyState.onSend(attachments, replyBlocked);
+  const sendReply = async (asVendor = false) => {
+    const sent = await replyState.onSend(attachments, replyBlocked, asVendor);
     if (sent) setAttachments([]);
   };
 
@@ -120,7 +119,9 @@ export function useTicketThreadState(ticket: SupportTicket, mode: RoleMode) {
     replyBlocked,
     replyClosed,
     showResolve,
-    onSendReply,
+    onSendReply: () => sendReply(),
+    onSendReplyAsVendor:
+      canManage && ticket.relatedVendorId ? () => sendReply(true) : undefined,
     onResolve: actionHandler(
       () => actions.resolve.mutateAsync(),
       LABELS.ticketCouldNotResolve,

@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { IconCloseButton } from "@/shared/components/ui/icon-close-button";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
+import { humanizeKey } from "@/shared/utils/formatting/recordDetails";
 import { AdminDataPage } from "../../pages/shared/AdminDataPage.page";
 import type { NotificationLogFilters } from "../../api/notifications/notifications.api";
 import type { useAdminNotificationsPage } from "../../hooks/notifications/useAdminNotificationsPage.hook";
@@ -28,6 +29,16 @@ const renderRowActions = (row: AdminDataRow, reload: () => void) => (
     reload={reload}
   />
 );
+
+async function getNotificationDetails(row: AdminDataRow) {
+  return {
+    ...row,
+    title:
+      typeof row.type === "string"
+        ? humanizeKey(row.type.toLowerCase())
+        : undefined,
+  };
+}
 
 interface NotificationLogsTabProps {
   filters: NotificationLogFilters;
@@ -62,6 +73,7 @@ export function NotificationLogsTab({
       </div>
 
       <AdminDataPage
+        detailPresentation="notification"
         title="Notification logs"
         hideTitle
         permission={PERMISSIONS.SETTINGS_MANAGE}
@@ -99,9 +111,7 @@ export function NotificationLogsTab({
           type: (val, rec) => emailTemplateHref(val, rec.channel),
         }}
         actions={renderRowActions}
-        fetchRowDetail={async (row) =>
-          row as unknown as Record<string, unknown>
-        }
+        fetchRowDetail={getNotificationDetails}
       />
     </>
   );

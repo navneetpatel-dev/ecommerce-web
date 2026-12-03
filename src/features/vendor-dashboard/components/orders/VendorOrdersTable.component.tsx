@@ -55,7 +55,7 @@ export function VendorOrdersTable(props: VendorOrdersTableProps) {
   }
 
   return (
-    <div className={VENDOR_ORDERS_TABLE_STYLES.root}>
+    <div className={VENDOR_ORDERS_TABLE_STYLES.root} data-row-focus-scope="">
       {/* Below lg: card list */}
       <VendorSubOrderCards
         rows={rows}

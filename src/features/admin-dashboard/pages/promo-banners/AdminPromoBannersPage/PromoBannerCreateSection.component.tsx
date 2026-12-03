@@ -9,7 +9,6 @@ import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { NumberInput } from "@/shared/components/forms/NumberInput.component";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import {
   UPLOAD_ENTITY,
@@ -92,7 +91,6 @@ export function PromoBannerCreateDialog({
       open={isDialogOpen}
       onOpenChange={handleOpenChange}
       icon={ImagePlus}
-      eyebrow="Storefront merchandising"
       title={LABELS.promoBannerFormSection}
       description={LABELS.promoBannerFormSectionHint}
       size="lg"
@@ -121,75 +119,69 @@ export function PromoBannerCreateDialog({
         </div>
       }
     >
-      <AppDialogSection
-        title="Banner details"
-        hint="Upload artwork, set link destination, and choose priority."
-        icon={ImagePlus}
-      >
-        <div className="space-y-4">
-          <FormFieldFrame
-            label={LABELS.promoBannerTitle}
-            htmlFor="banner-title"
-            counter={{ value: title, max: PROMO_BANNER_TITLE_MAX_LENGTH }}
-          >
-            <Input
-              id="banner-title"
-              value={title}
-              maxLength={PROMO_BANNER_TITLE_MAX_LENGTH}
-              onChange={handleTitleChange}
-              placeholder="e.g. Summer Flash Sale, 50% Off Electronics"
-            />
-          </FormFieldFrame>
+      <div className="space-y-4">
+        <FormFieldFrame
+          label={LABELS.promoBannerTitle}
+          htmlFor="banner-title"
+          counter={{ value: title, max: PROMO_BANNER_TITLE_MAX_LENGTH }}
+        >
+          <Input
+            id="banner-title"
+            value={title}
+            maxLength={PROMO_BANNER_TITLE_MAX_LENGTH}
+            onChange={handleTitleChange}
+            placeholder="e.g. Summer Flash Sale, 50% Off Electronics"
+          />
+        </FormFieldFrame>
 
-          <FormFieldFrame label={LABELS.promoBannerImage}>
-            <FileUpload
-              entityType={UPLOAD_ENTITY.BANNERS}
-              entityId={draftId}
-              purpose={UPLOAD_PURPOSE.IMAGE}
-              accept="image/png,image/jpeg,image/webp"
-              valueUrl={imageUrl}
-              onUploaded={onImageUploaded}
-              disabled={saving}
-            />
-          </FormFieldFrame>
+        <FormFieldFrame label={LABELS.promoBannerImage}>
+          <FileUpload
+            entityType={UPLOAD_ENTITY.BANNERS}
+            entityId={draftId}
+            purpose={UPLOAD_PURPOSE.IMAGE}
+            accept="image/png,image/jpeg,image/webp"
+            valueUrl={imageUrl}
+            onUploaded={onImageUploaded}
+            disabled={saving}
+          />
+        </FormFieldFrame>
 
-          <PromoBannerSelectFields
+        <PromoBannerSelectFields
+          linkType={linkType}
+          status={status}
+          onLinkTypeChange={onLinkTypeChange}
+          onLinkTargetIdChange={onLinkTargetIdChange}
+          onStatusChange={onStatusChange}
+        />
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <PromoBannerTargetField
             linkType={linkType}
-            status={status}
-            onLinkTypeChange={onLinkTypeChange}
+            linkUrl={linkUrl}
+            onLinkUrlChange={onLinkUrlChange}
+            linkTargetId={linkTargetId}
             onLinkTargetIdChange={onLinkTargetIdChange}
-            onStatusChange={onStatusChange}
           />
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <PromoBannerTargetField
-              linkType={linkType}
-              linkUrl={linkUrl}
-              onLinkUrlChange={onLinkUrlChange}
-              linkTargetId={linkTargetId}
-              onLinkTargetIdChange={onLinkTargetIdChange}
+          <FormFieldFrame
+            label={LABELS.promoBannerPriority}
+            htmlFor="banner-priority"
+          >
+            <NumberInput
+              id="banner-priority"
+              value={priority === "" ? undefined : Number(priority)}
+              step={1}
+              onChange={handlePriorityChange}
             />
-
-            <FormFieldFrame
-              label={LABELS.promoBannerPriority}
-              htmlFor="banner-priority"
-            >
-              <NumberInput
-                id="banner-priority"
-                value={priority === "" ? undefined : Number(priority)}
-                step={1}
-                onChange={handlePriorityChange}
-              />
-            </FormFieldFrame>
-          </div>
-
-          {message ? (
-            <p className="text-body-sm font-medium text-ink">{message}</p>
-          ) : disableHint && !canSubmit ? (
-            <p className="text-body-sm text-ink-muted">{disableHint}</p>
-          ) : null}
+          </FormFieldFrame>
         </div>
-      </AppDialogSection>
+
+        {message ? (
+          <p className="text-body-sm font-medium text-ink">{message}</p>
+        ) : disableHint && !canSubmit ? (
+          <p className="text-body-sm text-ink-muted">{disableHint}</p>
+        ) : null}
+      </div>
     </AppDialog>
   );
 }

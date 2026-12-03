@@ -31,6 +31,18 @@ export const productQnaApi = {
     };
   },
   forVendorMe: () => apiClient.get<ProductQuestion[]>(API.productQna.vendorMe),
+  forAdminVendor: (vendorId: string) =>
+    apiClient.get<ProductQuestion[]>(API.productQna.adminVendor(vendorId)),
+  answerForVendor: (vendorId: string, questionId: string, answer: string) =>
+    apiClient.post<ProductAnswer>(
+      API.productQna.adminVendorAnswer(vendorId, questionId),
+      { answer },
+    ),
+  editAnswerForVendor: (vendorId: string, answerId: string, answer: string) =>
+    apiClient.patch<ProductAnswer>(
+      API.productQna.adminVendorEditAnswer(vendorId, answerId),
+      { answer },
+    ),
   ask: (body: { productId: string; question: string }) =>
     apiClient.post<ProductQuestion>(API.productQna.ask, body),
   /** C-01: only the seller or a shopper who received the product may answer. */

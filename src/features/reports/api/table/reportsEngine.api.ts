@@ -123,6 +123,11 @@ export const reportsEngineApi = {
       API.reports.customerOrderSubInvoice(orderId, subOrderId),
       buildTaxInvoiceFilenameFallback(orderId),
     ),
+  adminSubOrderInvoice: (subOrderId: string) =>
+    downloadFile(
+      API.reports.adminSubOrderInvoice(subOrderId),
+      `gst-tax-invoice_suborder-${subOrderId.slice(0, 8)}.pdf`,
+    ),
   vendorSubOrderInvoice: (subOrderId: string) =>
     downloadFile(
       API.reports.vendorSubOrderInvoice(subOrderId),

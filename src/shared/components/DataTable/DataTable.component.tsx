@@ -5,6 +5,7 @@ import { LABELS } from "@/shared/constants/labels";
 import { cn } from "@/shared/utils/dom/cn";
 import { dataTableStyles } from "../../styles/data-table/dataTable.styles";
 import { DataTableBody } from "./DataTableBody.component";
+import { columnFieldKey } from "./utils.component";
 import { DataTableDetailDialog } from "./DataTableDetailDialog.component";
 import { DataTableFooter } from "./DataTableFooter.component";
 import { DataTableHeader } from "./DataTableHeader.component";
@@ -40,6 +41,8 @@ export function DataTable<T>({
   showViewButton,
   fetchRowDetail,
   detailFieldLinks,
+  detailFields,
+  detailPresentation,
   onRowClick,
   tableId,
   enableColumnVisibility = false,
@@ -130,6 +133,7 @@ export function DataTable<T>({
   return (
     <TooltipProvider delayDuration={250}>
       <section
+        data-row-focus-scope=""
         aria-busy={loading || refreshing || undefined}
         className={cn(
           dataTableStyles.section,
@@ -190,9 +194,14 @@ export function DataTable<T>({
         />
 
         <DataTableDetailDialog
+          detailPresentation={detailPresentation}
           enabled={rowDetails}
           detail={detail}
           fieldLinks={detailFieldLinks}
+          approvedFields={[
+            ...columns.map(columnFieldKey),
+            ...(detailFields ?? []),
+          ]}
         />
       </section>
     </TooltipProvider>

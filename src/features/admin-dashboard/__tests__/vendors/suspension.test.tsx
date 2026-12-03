@@ -111,11 +111,12 @@ describe("a suspended seller's open order parts", () => {
     });
   });
 
-  it("are the seller's own otherwise: no actions", () => {
-    item(part("CONFIRMED", false));
+  it("offers fulfillment for an active seller and hides it after delivery", () => {
+    const active = item(part("CONFIRMED", false));
     expect(
-      screen.queryByRole("button", { name: LABELS.markShipped }),
-    ).toBeNull();
+      screen.getByRole("button", { name: LABELS.markShipped }),
+    ).toBeVisible();
+    active.unmount();
     item(part("DELIVERED", true));
     expect(
       screen.queryByRole("button", { name: LABELS.markShipped }),

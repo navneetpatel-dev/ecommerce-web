@@ -38,6 +38,8 @@ export const reviewsRoutes = {
   moderation: "/api/reviews/moderation",
   respond: (id: string) => `/api/reviews/${id}/respond`,
   vendorMe: "/api/reviews/vendor/me",
+  adminVendor: (id: string) =>
+    `/api/reviews/admin/vendor/${encodeURIComponent(id)}`,
 } as const;
 
 export const shippingRoutes = {
@@ -46,6 +48,7 @@ export const shippingRoutes = {
   zones: "/api/shipping/zones",
   zone: (id: string) => `/api/shipping/zones/${id}`,
   adminRates: "/api/shipping/rates/admin",
+  adminRatesPage: "/api/shipping/admin/rates/page",
   createRate: "/api/shipping/rates",
   rate: (id: string) => `/api/shipping/rates/${id}`,
   tracking: (trackingNumber: string) =>
@@ -53,6 +56,7 @@ export const shippingRoutes = {
   reschedule: (trackingNumber: string) =>
     `/api/shipping/tracking/${trackingNumber}/reschedule`,
   adminRtoShipments: "/api/shipping/admin/rto-shipments",
+  adminRtoDetail: (id: string) => `/api/shipping/admin/rto-shipments/${id}`,
   adminRedeliveries: "/api/shipping/admin/redeliveries",
   confirmRedelivery: (shipmentId: string) =>
     `/api/shipping/admin/redeliveries/${shipmentId}/confirm`,

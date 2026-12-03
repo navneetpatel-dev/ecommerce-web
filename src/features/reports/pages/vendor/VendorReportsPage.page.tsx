@@ -83,6 +83,10 @@ export function VendorReportsPage() {
         <ReportTable
           onRetry={handleRetry}
           result={hub.result}
+          reportLabel={
+            hub.catalog.find((entry) => entry.type === hub.result?.reportType)
+              ?.label
+          }
           loading={hub.loading}
           error={hub.error}
           onPageChange={hub.setPage}

@@ -1,8 +1,8 @@
 "use client";
 
+import { SignedDocumentImageViewer } from "@/features/vendors";
 import { FileCheck2 } from "lucide-react";
-import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
+import { ViewDetailsDialog } from "@/shared/components/dialogs/ViewDetailsDialog.component";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
 import { KycChecklistItems } from "./KycChecklistItems.component";
@@ -24,6 +24,7 @@ export function VendorKycDocumentsDialog({
   onOpenChange,
 }: VendorKycDocumentsDialogProps) {
   const {
+    documentPreview,
     items,
     isComplete,
     loading,
@@ -91,29 +92,23 @@ export function VendorKycDocumentsDialog({
 
   return (
     <>
-      <AppDialog
+      <ViewDetailsDialog
         open={open}
         onOpenChange={onOpenChange}
         icon={FileCheck2}
-        eyebrow="Vendor verification"
         title={LABELS.kycChecklist}
         description={dialogSubtitle}
         size="xl"
         hideFooter
       >
-        <AppDialogSection
-          title="KYC documents"
-          hint="Review, upload, verify, or reject vendor compliance documents."
-          icon={FileCheck2}
-        >
-          {loadingText}
-          {errorText}
-          {actionErrorText}
-          {emptyText}
-          {checklistContent}
-        </AppDialogSection>
-      </AppDialog>
+        {loadingText}
+        {errorText}
+        {actionErrorText}
+        {emptyText}
+        {checklistContent}
+      </ViewDetailsDialog>
 
+      <SignedDocumentImageViewer preview={documentPreview} />
       <KycConfirmDialogs
         vendorName={vendorName}
         mode={mode}

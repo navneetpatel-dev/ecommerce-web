@@ -7,8 +7,9 @@ import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import type { ProductQuestion } from "@/shared/api/types";
 
-export function useVendorQnaPage() {
-  const vendorId = useAuthStore((state) => state.currentUser?.vendorId);
+export function useVendorQnaPage(targetVendorId?: string) {
+  const ownVendorId = useAuthStore((state) => state.currentUser?.vendorId);
+  const vendorId = targetVendorId ?? ownVendorId;
   const [questions, setQuestions] = useState<ProductQuestion[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -19,8 +20,11 @@ export function useVendorQnaPage() {
 
     let cancelled = false;
 
-    void productQnaApi
-      .forVendorMe()
+    void (
+      targetVendorId
+        ? productQnaApi.forAdminVendor(targetVendorId)
+        : productQnaApi.forVendorMe()
+    )
       .then((items) => {
         if (!cancelled) {
           setQuestions(items);
@@ -40,12 +44,14 @@ export function useVendorQnaPage() {
     return () => {
       cancelled = true;
     };
-  }, [vendorId]);
+  }, [targetVendorId, vendorId]);
 
   const handleAnswer = async (questionId: string, answer: string) => {
     setSubmitting(true);
     try {
-      const created = await productQnaApi.answer(questionId, { answer });
+      const created = await (targetVendorId
+        ? productQnaApi.answerForVendor(targetVendorId, questionId, answer)
+        : productQnaApi.answer(questionId, { answer }));
       setQuestions((prev) =>
         prev.map((q) => {
           if (q.id !== questionId) return q;
@@ -72,7 +78,9 @@ export function useVendorQnaPage() {
   const handleUpdateAnswer = async (answerId: string, answer: string) => {
     setSubmitting(true);
     try {
-      const updated = await productQnaApi.updateAnswer(answerId, { answer });
+      const updated = await (targetVendorId
+        ? productQnaApi.editAnswerForVendor(targetVendorId, answerId, answer)
+        : productQnaApi.updateAnswer(answerId, { answer }));
       setQuestions((prev) =>
         prev.map((q) => {
           const hasAnswer = q.answers?.some((a) => a.id === answerId);
@@ -90,8 +98,21 @@ export function useVendorQnaPage() {
     }
   };
 
+  const handleDeleteAnswer = async (answerId: string) => {
+    await productQnaApi.deleteAnswer(answerId);
+    setQuestions((prev) =>
+      prev.map((question) => ({
+        ...question,
+        answers: (question.answers ?? []).filter(
+          (answer) => answer.id !== answerId,
+        ),
+      })),
+    );
+  };
+
   return {
     questions,
+    handleDeleteAnswer,
     isLoading: vendorId ? isLoading : false,
     loadError,
     submitting,

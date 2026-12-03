@@ -1,16 +1,17 @@
 export const cartDrawerStyles = {
   backdrop: "fixed inset-0 bg-overlay z-50",
   drawer:
-    "fixed right-0 top-0 z-50 flex h-full w-[min(100vw,24rem)] flex-col overflow-hidden border-l border-line bg-surface-raised pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] shadow-elevation-4 overscroll-contain",
+    "fixed right-0 top-0 z-50 flex h-full w-full flex-col overflow-hidden sm:max-w-sm sm:border-l sm:border-line bg-surface-raised pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] shadow-elevation-4 overscroll-contain",
   header:
     "flex items-center justify-between px-4 h-14 border-b border-line shrink-0",
   title: "text-[1.125rem] font-semibold",
   headerActions: "flex items-center gap-1",
-  scrollArea: "min-h-0 flex-1 space-y-4 overflow-auto overscroll-contain p-4",
+  scrollArea:
+    "min-h-0 flex-1 space-y-4 overflow-auto overscroll-contain p-4 [--dialog-section-base:var(--surface-raised)]",
   skeletonContainer: "space-y-3",
   skeletonItem: "h-20 w-full rounded-md",
-  vendorGroupsList: "divide-y divide-line",
-  vendorGroup: "space-y-1 py-3 first:pt-0 last:pb-0",
+  vendorGroupsList: "min-w-0",
+  vendorGroup: "space-y-1",
 
   // Drawer Summary styles
   summaryContainer:

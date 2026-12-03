@@ -1,5 +1,7 @@
 "use client";
 
+import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
+
 import { FormFieldFrame } from "@/shared/components/forms";
 import {
   Select,
@@ -64,13 +66,13 @@ export function VendorReviewFilters({ filters }: VendorReviewFiltersProps) {
         onClear={handleClear}
         searchBar={searchBar}
       >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 items-end">
+        <div className={filterFieldGridStyles.two}>
           <FormFieldFrame label="Rating" htmlFor="vendor-reviews-rating">
             <Select
               value={rating}
               onValueChange={(val) => setRating(val === "ALL" ? "" : val)}
             >
-              <SelectTrigger id="vendor-reviews-rating" className="h-10">
+              <SelectTrigger id="vendor-reviews-rating">
                 <SelectValue placeholder="All ratings" />
               </SelectTrigger>
               <SelectContent>
@@ -91,7 +93,7 @@ export function VendorReviewFilters({ filters }: VendorReviewFiltersProps) {
                 setResponseStatus(val === "ALL" ? "" : val)
               }
             >
-              <SelectTrigger id="vendor-reviews-status" className="h-10">
+              <SelectTrigger id="vendor-reviews-status">
                 <SelectValue placeholder="All" />
               </SelectTrigger>
               <SelectContent>

@@ -84,6 +84,7 @@ export interface ProductEditorFormProps {
   /** A vendor editing an approved listing: the notice, the changed figures and the question. */
   review?: {
     notice: string | null;
+    reviewOption?: { checked: boolean; onChange: (checked: boolean) => void };
     fieldNotes: Partial<
       Record<import("@/features/products").ProductListingFormField, string>
     >;

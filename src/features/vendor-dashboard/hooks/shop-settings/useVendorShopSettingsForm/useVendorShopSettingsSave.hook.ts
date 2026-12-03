@@ -15,6 +15,7 @@ import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 export type { ShopSettingsSaveOverride } from "./shopSettingsPayload";
 
 interface UseVendorShopSettingsSaveOptions extends ShopSettingsSnapshot {
+  targetVendorId?: string;
   applyShop: (shop: Awaited<ReturnType<typeof vendorApi.getMyShop>>) => void;
   setReturnShippingFee: (value: number | null) => void;
 }
@@ -60,8 +61,10 @@ export function useVendorShopSettingsSave(
       override && ("categoryIds" in override || "entityType" in override),
     );
 
-    vendorApi
-      .updateMyShop(payload)
+    const request = options.targetVendorId
+      ? vendorApi.updateShopById(options.targetVendorId, payload)
+      : vendorApi.updateMyShop(payload);
+    request
       .then((shop) => {
         options.applyShop(shop);
         setChecklistKey((key) => key + 1);

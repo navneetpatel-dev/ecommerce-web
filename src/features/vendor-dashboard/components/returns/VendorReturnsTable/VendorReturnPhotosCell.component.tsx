@@ -37,6 +37,7 @@ export function VendorReturnPhotosCell({
       <ImageGalleryLightbox
         open={photos.open}
         onOpenChange={photos.handleOpenChange}
+        onCloseAutoFocus={photos.restoreFocus}
         images={photos.images}
         selectedIndex={photos.selectedIndex}
         onSelect={photos.handleSelect}

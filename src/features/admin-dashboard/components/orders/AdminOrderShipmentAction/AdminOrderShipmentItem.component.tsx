@@ -1,3 +1,5 @@
+import { Download } from "lucide-react";
+import { useAdminSubOrderInvoice } from "../../../hooks/orders/useAdminSubOrderInvoice.hook";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
@@ -30,9 +32,15 @@ export function AdminOrderShipmentItem({
     formatInr(shipment.refundAmount),
   );
   const handleRetryRefund = () => onRetryRefund(shipment.id);
+  const { downloadInvoice, downloadingInvoice } = useAdminSubOrderInvoice(
+    shipment.id,
+  );
+  const canManagePart = ["PENDING", "CONFIRMED", "SHIPPED"].includes(
+    shipment.subOrderStatus,
+  );
 
   return (
-    <li className={styles.itemCard}>
+    <li data-dialog-section="surface" className={styles.itemCard}>
       <div className={styles.itemHeader}>
         <p className={styles.vendorName}>
           {shipment.vendorName || LABELS.shipment}
@@ -64,8 +72,26 @@ export function AdminOrderShipmentItem({
           ) : null}
         </div>
       ) : null}
-      {shipment.awaitsPlatform ? (
-        <SellerPartActions orderId={orderId} subOrderId={shipment.id} />
+      {shipment.taxInvoiceNumber ? (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          loading={downloadingInvoice}
+          onClick={downloadInvoice}
+        >
+          <Download aria-hidden />
+          {LABELS.downloadTaxInvoice}
+        </Button>
+      ) : null}
+      {canManagePart ? (
+        <SellerPartActions
+          orderId={orderId}
+          subOrderId={shipment.id}
+          status={shipment.subOrderStatus}
+          trackingNumber={shipment.trackingNumber}
+          sellerSuspended={shipment.awaitsPlatform}
+        />
       ) : null}
       {shipment.shipmentId ? (
         <AdminShipmentStatusControl

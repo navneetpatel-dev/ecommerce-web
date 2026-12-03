@@ -16,6 +16,10 @@ export const vendorsRoutes = {
   delete: (id: string) => `/api/vendors/${id}`,
   dashboardSummary: "/api/vendors/dashboard/summary",
   dashboardAnalytics: "/api/vendors/dashboard/analytics",
+  adminDashboardSummary: (id: string) =>
+    `/api/vendors/${encodeURIComponent(id)}/dashboard/summary`,
+  adminDashboardAnalytics: (id: string) =>
+    `/api/vendors/${encodeURIComponent(id)}/dashboard/analytics`,
   register: "/api/vendors/register",
   documentRequirements: (query = "") =>
     `/api/vendors/document-requirements${query ? `?${query}` : ""}`,

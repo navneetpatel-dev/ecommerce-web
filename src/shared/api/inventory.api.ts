@@ -33,6 +33,7 @@ function mapLowStockRow(row: LowStockVariantResponse): LowStockInventoryRow {
 }
 
 export type LowStockQuery = {
+  vendorId?: string;
   page?: number;
   limit?: number;
   search?: string;
@@ -93,6 +94,7 @@ function mapStockRow(row: StockVariantResponse): StockRow {
 }
 
 export type StockQuery = {
+  vendorId?: string;
   page?: number;
   limit?: number;
   search?: string;

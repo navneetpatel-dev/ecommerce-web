@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { Store } from "lucide-react";
 import Link from "next/link";
 import { useVendorStorefrontPage } from "../../hooks/storefront/useVendorStorefrontPage.hook";
@@ -45,6 +46,13 @@ export function VendorStorefrontPage({ slug }: VendorStorefrontPageProps) {
     );
   }
 
+  const vendorMedia = [
+    ...new Set(
+      [vendor.bannerUrl, vendor.logoUrl].filter((url): url is string =>
+        Boolean(url),
+      ),
+    ),
+  ].map((url) => ({ id: url, url }));
   const logoFallback = (
     <div className={styles.logoFallback}>
       <Store size={24} className={styles.storeIcon} strokeWidth={1.25} />
@@ -77,15 +85,24 @@ export function VendorStorefrontPage({ slug }: VendorStorefrontPageProps) {
 
       {vendor.bannerUrl ? (
         <div className={styles.bannerContainer}>
-          <MediaImage
-            src={vendor.bannerUrl}
-            alt={vendor.businessName}
-            unavailableLabel={LABELS.imageNotAvailable}
-            sizes="100vw"
-            className={styles.bannerMedia}
-            imageClassName={styles.bannerMediaImage}
-            priority
-          />
+          <ImageViewerTrigger
+            items={vendorMedia}
+            index={vendorMedia.findIndex(
+              (item) => item.url === vendor.bannerUrl,
+            )}
+            title={vendor.businessName}
+            className="absolute inset-0 block size-full"
+          >
+            <MediaImage
+              src={vendor.bannerUrl}
+              alt={vendor.businessName}
+              unavailableLabel={LABELS.imageNotAvailable}
+              sizes="100vw"
+              className={styles.bannerMedia}
+              imageClassName={styles.bannerMediaImage}
+              priority
+            />
+          </ImageViewerTrigger>
         </div>
       ) : (
         <div aria-hidden className={styles.bannerFallbackGlow} />
@@ -95,14 +112,23 @@ export function VendorStorefrontPage({ slug }: VendorStorefrontPageProps) {
         <header className={styles.header}>
           {vendor.logoUrl ? (
             <div className={styles.logoContainer}>
-              <SafeImage
-                src={vendor.logoUrl}
-                alt={vendor.businessName}
-                fill
-                className={styles.logoImage}
-                sizes="64px"
-                fallback={logoFallback}
-              />
+              <ImageViewerTrigger
+                items={vendorMedia}
+                index={vendorMedia.findIndex(
+                  (item) => item.url === vendor.logoUrl,
+                )}
+                title={vendor.businessName}
+                className="absolute inset-0 block size-full"
+              >
+                <SafeImage
+                  src={vendor.logoUrl}
+                  alt={vendor.businessName}
+                  fill
+                  className={styles.logoImage}
+                  sizes="64px"
+                  fallback={logoFallback}
+                />
+              </ImageViewerTrigger>
             </div>
           ) : (
             logoFallback

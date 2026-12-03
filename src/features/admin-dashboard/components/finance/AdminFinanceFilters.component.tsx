@@ -1,5 +1,7 @@
 "use client";
 
+import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
+
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
 import { ResponsiveFiltersPanel } from "@/shared/components/filters/ResponsiveFiltersPanel.component";
 import { ResponsiveSearchBar } from "@/shared/components/filters/ResponsiveSearchBar.component";
@@ -84,9 +86,18 @@ export function AdminFinanceFilters({
         />
       }
     >
-      <div className="flex flex-wrap items-end gap-3">
+      <div className={filterFieldGridStyles.three}>
+        <DateRangeFields
+          from={from}
+          to={to}
+          onFromChange={onFromChange}
+          onToChange={onToChange}
+          fromId={`${idPrefix}-from`}
+          toId={`${idPrefix}-to`}
+          layout="inline"
+        />
         {statusOptions && onStatusChange ? (
-          <div className="w-full sm:flex-1 sm:min-w-[10.5rem]">
+          <div>
             <AdminSelectFilterField
               id={`${idPrefix}-status`}
               label="Status"
@@ -98,7 +109,7 @@ export function AdminFinanceFilters({
           </div>
         ) : null}
         {paymentMethodOptions && onPaymentMethodChange ? (
-          <div className="w-full sm:flex-1 sm:min-w-[10.5rem]">
+          <div>
             <AdminSelectFilterField
               id={`${idPrefix}-payment-method`}
               label="Payment Method"
@@ -109,20 +120,9 @@ export function AdminFinanceFilters({
             />
           </div>
         ) : null}
-        <div className="w-full sm:flex-1 sm:min-w-[12rem]">
+        <div>
           <AdminVendorFilterSelect value={vendorId} onChange={onVendorChange} />
         </div>
-        <DateRangeFields
-          from={from}
-          to={to}
-          onFromChange={onFromChange}
-          onToChange={onToChange}
-          fromId={`${idPrefix}-from`}
-          toId={`${idPrefix}-to`}
-          className="grid w-full grid-cols-2 gap-3 sm:flex sm:flex-[1.6] sm:min-w-[20rem] sm:flex-nowrap sm:items-end"
-          fromClassName="sm:flex-1"
-          toClassName="sm:flex-1"
-        />
       </div>
     </ResponsiveFiltersPanel>
   );

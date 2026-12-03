@@ -91,6 +91,7 @@ export function AdminCashbackWriteOffPanel() {
       <div className={styles.filterCard}>
         <div className={styles.filterGrid}>
           <DateRangeFields
+            layout="inline"
             from={from}
             to={to}
             onFromChange={setFrom}

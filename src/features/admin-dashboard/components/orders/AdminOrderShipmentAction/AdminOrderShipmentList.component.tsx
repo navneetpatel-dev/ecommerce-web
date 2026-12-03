@@ -27,7 +27,7 @@ export function AdminOrderShipmentList({
         className="space-y-3 py-2"
         data-testid="admin-order-shipments-skeleton"
       >
-        <div className="rounded-lg border border-line bg-paper/40 p-4 space-y-2">
+        <div className={styles.itemCard}>
           <div className="flex justify-between items-center">
             <Skeleton className="h-4 w-28" />
             <Skeleton className="h-5 w-20 rounded-full" />

@@ -30,6 +30,26 @@ describe("archiving a vendor's listing", () => {
     expect(screen.getByRole("dialog")).not.toHaveTextContent("Kettle House");
   });
 
+  it.each([
+    ["LIVE", LABELS.pauseListing, API.products.pause("p1")],
+    ["PAUSED", LABELS.resumeListing, API.products.resume("p1")],
+  ])(
+    "uses the listing status transition for %s",
+    async (status, label, path) => {
+      const post = vi.spyOn(apiClient, "post").mockResolvedValue({} as never);
+      const reload = vi.fn();
+      const { result } = renderHook(() => useAdminProductRowActions(editor));
+      render(
+        <>{result.current({ id: "p1", status, name: "Kettle" }, reload)}</>,
+      );
+      const user = userEvent.setup();
+      await user.click(screen.getByRole("button", { name: label }));
+      await user.click(screen.getAllByRole("button", { name: label }).at(-1)!);
+      expect(post).toHaveBeenCalledWith(path, {});
+      expect(reload).toHaveBeenCalled();
+    },
+  );
+
   it("asks for a reason of at least 10 characters and sends it", async () => {
     const post = vi.spyOn(apiClient, "post").mockResolvedValue({} as never);
     const reload = vi.fn();

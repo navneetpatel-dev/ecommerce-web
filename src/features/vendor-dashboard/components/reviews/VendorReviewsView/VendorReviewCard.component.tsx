@@ -34,7 +34,7 @@ export function VendorReviewCard({
 
   return (
     <article className={styles.card}>
-      <RecordDetailMenu record={review} />
+      <RecordDetailMenu detailPresentation="review" record={review} />
       <div className={styles.reviewHeader}>
         <div>
           <p className={styles.cardTitle}>

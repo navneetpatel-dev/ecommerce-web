@@ -43,7 +43,7 @@ function applyStatusToList(
   };
 }
 
-export function useVendorOrderManagement() {
+export function useVendorOrderManagement(targetVendorId?: string) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
@@ -57,8 +57,9 @@ export function useVendorOrderManagement() {
     () => ({
       search: debouncedSearch || undefined,
       status: status || undefined,
+      vendorId: targetVendorId,
     }),
-    [debouncedSearch, status],
+    [debouncedSearch, status, targetVendorId],
   );
 
   const { data, isLoading } = useQuery({

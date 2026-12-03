@@ -2,6 +2,7 @@
 
 import { RecordDetailRelations } from "../RecordDetailRelations.component";
 import { useState } from "react";
+import { VendorProductDetailSummary } from "./VendorProductDetailSummary.component";
 import { ProductHeroCard } from "./ProductHeroCard.component";
 import { ProductGalleryCard } from "./ProductGalleryCard.component";
 import { ProductDescriptionCard } from "./ProductDescriptionCard.component";
@@ -18,6 +19,8 @@ import {
 
 interface ProductRecordDetailViewProps {
   product: Record<string, unknown>;
+  showProductTitle?: boolean;
+  audience?: "admin" | "vendor";
 }
 
 export function isProductRecord(record: Record<string, unknown>): boolean {
@@ -49,14 +52,32 @@ export function isProductRecord(record: Record<string, unknown>): boolean {
 
 export function ProductRecordDetailView({
   product,
+  showProductTitle = true,
+  audience = "admin",
 }: ProductRecordDetailViewProps) {
   const [categoryModal, setCategoryModal] =
     useState<CategoryModalTarget | null>(null);
 
+  if (audience === "vendor") {
+    return (
+      <>
+        <VendorProductDetailSummary product={product} />
+        <ProductVariantsCard product={product} audience="vendor" />
+        <ProductSpecsCard product={product} />
+        <ProductDescriptionCard product={product} audience="vendor" />
+        <ProductGalleryCard product={product} />
+      </>
+    );
+  }
+
   return (
     <>
       <div className="space-y-4 sm:space-y-5">
-        <ProductHeroCard product={product} onCategoryClick={setCategoryModal} />
+        <ProductHeroCard
+          product={product}
+          onCategoryClick={setCategoryModal}
+          showTitle={showProductTitle}
+        />
         <ProductGalleryCard product={product} />
         <RecordDetailRelations record={product} />
         <ProductDescriptionCard product={product} />

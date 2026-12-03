@@ -20,7 +20,7 @@ export function RecordDetailSystemSection({
   if (fields.length === 0) return null;
 
   return (
-    <div className="border-t border-line/60 pt-3">
+    <div data-dialog-section="surface" className="border-t border-line/60 pt-3">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
@@ -38,7 +38,10 @@ export function RecordDetailSystemSection({
       </button>
 
       {open && (
-        <dl className="mt-2.5 divide-y divide-line/40 rounded-xl bg-paper/45 px-4 py-1">
+        <dl
+          data-dialog-section="flat"
+          className="mt-2.5 divide-y divide-line/40 rounded-xl bg-paper/45 px-4 py-1"
+        >
           {fields.map((f) => {
             const formatted =
               typeof f.value === "boolean"

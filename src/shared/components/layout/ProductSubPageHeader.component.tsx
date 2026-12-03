@@ -1,3 +1,4 @@
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
@@ -27,11 +28,10 @@ export function ProductSubPageHeader({
         {LABELS.backToProduct}
       </Link>
       <header className={styles.header}>
-        <Link
-          href={productHref}
+        <ImageViewerTrigger
+          src={imageUrl}
+          title={productName}
           className={styles.headerThumb}
-          tabIndex={-1}
-          aria-hidden
         >
           <MediaImage
             src={imageUrl}
@@ -39,7 +39,7 @@ export function ProductSubPageHeader({
             sizes="64px"
             imageClassName={styles.headerThumbImage}
           />
-        </Link>
+        </ImageViewerTrigger>
         <div className={styles.headerText}>
           <p className={styles.eyebrow}>{eyebrow}</p>
           <h1 className={styles.title}>{title}</h1>

@@ -13,7 +13,10 @@ import {
 } from "../../utils/table/reportColumns";
 import { reportTableStyles as styles } from "../../styles/table/reportTable.styles";
 
+import { reportDetailLayout } from "../../utils/table/reportDetailLayout";
+
 interface ReportTableProps {
+  reportLabel?: string;
   result: ReportRunResult | null;
   loading: boolean;
   error: string | null;
@@ -32,6 +35,7 @@ export function ReportTable({
   error,
   onPageChange,
   onRetry,
+  reportLabel,
 }: ReportTableProps) {
   const filteredColumns = visibleReportColumns(result?.columns ?? []).filter(
     shouldIncludeReportColumn,
@@ -76,12 +80,16 @@ export function ReportTable({
     <p className={styles.mismatchNotice}>{mismatchMessage}</p>
   ) : null;
   const rows = result?.rows ?? [];
+  const detailPresentation =
+    result &&
+    reportDetailLayout(result.reportType, filteredColumns, reportLabel);
   const onRefresh = error ? onRetry : undefined;
 
   return (
     <div className={styles.container}>
       {mismatchNotice}
       <DataTable
+        detailPresentation={detailPresentation || undefined}
         ariaLabel={LABELS.reportTableAria}
 
         columns={columns}

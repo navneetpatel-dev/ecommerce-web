@@ -1,7 +1,22 @@
 "use client";
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import Link from "next/link";
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
+import { FormFieldFrame } from "@/shared/components/forms";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/shared/components/ui/select";
+import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
 import { Button } from "@/shared/components/ui/button";
+import {
+  ViewDetailsDialog,
+  ViewDetailsFacts,
+  ViewDetailsSection,
+} from "@/shared/components/dialogs/ViewDetailsDialog.component";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import type {
   ImportGroup,
@@ -54,15 +69,22 @@ function VariantPreview({ group }: { group: ImportGroup }) {
   ));
 }
 function AssignedImages({ group }: { group: ImportGroup }) {
+  const items = group.images.map(({ url, filename }, index) => ({
+    id: String(index),
+    url,
+    alt: filename,
+  }));
   return group.images.map((image, index) => (
     <figure key={`${image.filename}:${image.sku || ""}`}>
-      <SafeImage
-        src={image.url}
-        alt={`${group.name}: ${image.filename}`}
-        width={160}
-        height={160}
-        className={s.image}
-      />
+      <ImageViewerTrigger items={items} index={index} title={group.name}>
+        <SafeImage
+          src={image.url}
+          alt={`${group.name}: ${image.filename}`}
+          width={160}
+          height={160}
+          className={s.image}
+        />
+      </ImageViewerTrigger>
       <figcaption className={s.filename}>
         {index === 0 ? "Primary · " : ""}
         {image.filename} · {image.sku || "All variants"}
@@ -70,6 +92,60 @@ function AssignedImages({ group }: { group: ImportGroup }) {
     </figure>
   ));
 }
+
+function ImportResultDetails({
+  group,
+  productPath,
+}: Pick<Props, "productPath"> & { group: ImportGroup }) {
+  const draftHref = group.productId
+    ? `${productPath}?edit=${group.productId}`
+    : null;
+  const facts = [
+    { label: "Status", value: group.status },
+    { label: "Product key", value: group.key },
+    { label: "Category", value: group.category },
+    { label: "Source rows", value: group.lines.join(", ") },
+  ];
+
+  return (
+    <ViewDetailsDialog
+      title={group.name}
+      description="Product import result"
+      size="xl"
+      trigger={
+        <Button
+          variant="outline"
+          size="sm"
+          aria-label={`View import result for ${group.name}`}
+        >
+          View result details
+        </Button>
+      }
+    >
+      <ViewDetailsSection title="Import details">
+        <ViewDetailsFacts facts={facts} />
+      </ViewDetailsSection>
+      {group.variants.length > 0 && (
+        <ViewDetailsSection title="Variants">
+          <ul className={s.list}>
+            <VariantPreview group={group} />
+          </ul>
+        </ViewDetailsSection>
+      )}
+      {group.issues.length > 0 || group.warnings.length > 0 || group.error ? (
+        <ViewDetailsSection title="Validation and warnings">
+          <GroupIssues group={group} />
+        </ViewDetailsSection>
+      ) : null}
+      {draftHref ? (
+        <Link href={draftHref} className={s.link}>
+          View created draft
+        </Link>
+      ) : null}
+    </ViewDetailsDialog>
+  );
+}
+
 function GroupCards({ groups, draft, assign, disabled, productPath }: Props) {
   return groups.map((group) => (
     <article className={s.group} key={group.key}>
@@ -81,7 +157,10 @@ function GroupCards({ groups, draft, assign, disabled, productPath }: Props) {
             {group.lines.join(", ")}
           </p>
         </div>
-        <span className={s.badge}>{group.status}</span>
+        <div className={s.controls}>
+          <span className={s.badge}>{group.status}</span>
+          <ImportResultDetails group={group} productPath={productPath} />
+        </div>
       </div>
       {group.product ? (
         <p className={s.hint}>
@@ -124,21 +203,23 @@ export function ImportPreview(props: Props) {
       <h2 id="import-preview-title" className={s.heading}>
         4. Review products and variants
       </h2>
-      <label className={s.label}>
-        Show results
-        <select
-          className={s.input}
-          value={page.filter}
-          onChange={page.chooseFilter}
-        >
-          <option value="all">All products</option>
-          <option value="READY">Ready</option>
-          <option value="BLOCKED">Needs correction</option>
-          <option value="CREATED">Created</option>
-          <option value="FAILED">Failed to create</option>
-          <option value="PENDING">Pending</option>
-        </select>
-      </label>
+      <div className={filterFieldGridStyles.three}>
+        <FormFieldFrame label="Show results" htmlFor="import-preview-filter">
+          <Select value={page.filter} onValueChange={page.chooseFilter}>
+            <SelectTrigger id="import-preview-filter">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All products</SelectItem>
+              <SelectItem value="READY">Ready</SelectItem>
+              <SelectItem value="BLOCKED">Needs correction</SelectItem>
+              <SelectItem value="CREATED">Created</SelectItem>
+              <SelectItem value="FAILED">Failed to create</SelectItem>
+              <SelectItem value="PENDING">Pending</SelectItem>
+            </SelectContent>
+          </Select>
+        </FormFieldFrame>
+      </div>
       <p role="status" className={s.hint}>
         {page.count} products · Page {page.currentPage} of {page.totalPages}
       </p>

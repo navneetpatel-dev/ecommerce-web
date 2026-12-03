@@ -16,6 +16,8 @@ import { LABELS } from "@/shared/constants/labels";
 import type { WalletTransaction } from "@/shared/api/types";
 import { walletTransactionsTableStyles as styles } from "../../styles/transactions/walletTransactionsTable.styles";
 import { useWalletTransactionFilters } from "../../hooks/transactions/useWalletTransactionFilters.hook";
+import { useWalletTransactionDetails } from "../../hooks/transactions/useWalletTransactionDetails.hook";
+import { WalletTransactionDetails } from "./WalletTransactionDetails.component";
 import { walletTransactionColumns } from "./walletTransactionColumns.component";
 
 interface WalletTransactionsTableProps {
@@ -60,6 +62,7 @@ export function WalletTransactionsTable({
     handleClear,
     filteredTransactions,
   } = useWalletTransactionFilters(transactions);
+  const details = useWalletTransactionDetails();
 
   return (
     <div className="space-y-4">
@@ -103,7 +106,8 @@ export function WalletTransactionsTable({
         error={error}
         emptyMessage={LABELS.walletNoTransactions}
         onRefresh={onRetry}
-        rowDetails
+        rowDetails={false}
+        onRowClick={details.openTransaction}
         showViewButton
         tableLayout="fixed"
         getRowId={(row) => row.id}
@@ -129,6 +133,12 @@ export function WalletTransactionsTable({
         }}
         actionsHeader={LABELS.actions}
       />
+      {details.transaction ? (
+        <WalletTransactionDetails
+          transaction={details.transaction}
+          onOpenChange={details.handleOpenChange}
+        />
+      ) : null}
     </div>
   );
 }

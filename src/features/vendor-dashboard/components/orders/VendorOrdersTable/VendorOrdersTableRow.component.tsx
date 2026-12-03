@@ -33,7 +33,7 @@ export const VendorOrdersTableRow = memo(function VendorOrdersTableRow({
     .toUpperCase();
 
   return (
-    <TableRow>
+    <TableRow data-row-focus-key={row.subOrder.id}>
       <TableCell className={VENDOR_ORDERS_TABLE_STYLES.cellDataOrder}>
         <div className="flex flex-col">
           <span className="font-semibold text-ink">{`#${refCode}`}</span>

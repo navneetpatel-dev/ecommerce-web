@@ -17,6 +17,7 @@ export function AdminAuditPage() {
         </header>
         <AdminAuditFilters {...page.filters} />
         <AdminDataPage
+          detailPresentation="audit"
           title={page.title}
           permission={page.permission}
           load={page.load}

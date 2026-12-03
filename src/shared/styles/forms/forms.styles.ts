@@ -14,8 +14,9 @@ export const checkboxFieldStyles = {
 } as const;
 
 export const dateRangeFieldsStyles = {
-  wrapper: "contents",
-  field: "w-full sm:w-44",
+  paired: "grid min-w-0 grid-cols-1 items-start gap-4 sm:grid-cols-2",
+  inline: "contents",
+  field: "w-full",
 } as const;
 
 export const formFieldFrameStyles = {

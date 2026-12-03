@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, type ReactNode } from "react";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { LABELS } from "@/shared/constants/labels";
 import { returnsApi } from "@/features/returns";
 import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
 import { useUrlFilterParams } from "@/shared/hooks/navigation/useUrlFilterParams.hook";
+import { VendorReturnPhotosCell } from "@/features/vendor-dashboard";
 import { buildReturnRowActions } from "../../utils/returns/returnRowActions";
 import type { AdminDataRow } from "../shared/useAdminDataList.hook";
 import type { AdminListPageModel } from "../../types/shared/adminListPage.types";
@@ -13,6 +14,7 @@ import type { AdminReturnsFiltersProps } from "../../components/returns/AdminRet
 
 export type AdminReturnsPageModel = AdminListPageModel & {
   filters: AdminReturnsFiltersProps;
+  cellOverrides: Record<string, (row: AdminDataRow) => ReactNode>;
 };
 
 type ReturnFilterKey =
@@ -77,6 +79,15 @@ export function useAdminReturnsPage(): AdminReturnsPageModel {
     load,
     actions,
     fetchDetail,
+    cellOverrides: {
+      photoCount: (row) => (
+        <VendorReturnPhotosCell
+          returnId={String(row.id)}
+          productName={String(row.productName ?? LABELS.thisItem)}
+          photoCount={Number(row.photoCount ?? 0)}
+        />
+      ),
+    },
     columnKeys: [
       "returnReference",
       "orderReference",
@@ -87,6 +98,7 @@ export function useAdminReturnsPage(): AdminReturnsPageModel {
       "status",
       "refundStatus",
       "disputeStatus",
+      "photoCount",
       "refundAmount",
       "creditNoteNumber",
       "debitNoteNumber",

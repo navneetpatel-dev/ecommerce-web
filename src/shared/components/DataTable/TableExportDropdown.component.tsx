@@ -22,6 +22,8 @@ export type { ExportFormat } from "../../utils/data-table/downloadTable";
 export interface TableExportDropdownProps<T> {
   columns: DataTableColumn<T>[];
   rows: T[];
+  totalRows?: number;
+  disabled?: boolean;
   selectedIds?: string[];
   getRowId?: (row: T, index: number) => string;
   filename?: string;
@@ -33,6 +35,8 @@ export interface TableExportDropdownProps<T> {
 export function TableExportDropdown<T>({
   columns,
   rows,
+  totalRows = rows.length,
+  disabled = false,
   selectedIds,
   getRowId,
   filename = "table-export",
@@ -87,6 +91,7 @@ export function TableExportDropdown<T>({
             className ??
             "h-9 w-9 p-0 sm:w-auto sm:px-3 gap-1.5 text-body-sm font-medium"
           }
+          disabled={disabled}
           aria-label="Export table data"
         >
           <Download className="size-4 text-ink-muted" aria-hidden />
@@ -106,7 +111,7 @@ export function TableExportDropdown<T>({
         <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
           {hasSelection
             ? `Export Selected (${selectedRows.length})`
-            : `Export All (${rows.length})`}
+            : `Export All (${totalRows})`}
         </p>
 
         <button

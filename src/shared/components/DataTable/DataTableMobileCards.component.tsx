@@ -71,6 +71,7 @@ export function DataTableMobileCards<T>({
         return (
           <li
             key={rowId}
+            data-row-focus-key={rowId}
             data-state={isSelected ? "selected" : undefined}
             className={cn(
               dataTableMobileStyles.card,

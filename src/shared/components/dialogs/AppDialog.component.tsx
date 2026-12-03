@@ -20,15 +20,13 @@ import type { AppDialogProps } from "./appDialog.types";
 export type { AppDialogProps };
 
 /**
- * Unified generic modal shell matching the User & Vendor creation modal design:
- * gradient emblem header, scrollable paper body, sticky footer, and dirty-state guard.
+ * Responsive modal with a scrollable body, persistent actions, and a dirty-state guard.
  */
 export function AppDialog({
   open,
   onOpenChange,
   trigger,
   icon: Icon,
-  eyebrow,
   title,
   description,
   headerExtra,
@@ -50,6 +48,8 @@ export function AppDialog({
   hideCloseButton,
   titleRef,
   onOpenAutoFocus,
+  onCloseAutoFocus,
+  onKeyDown,
   contentClassName,
   bodyClassName,
   children,
@@ -112,19 +112,16 @@ export function AppDialog({
           closeButtonPlacement="corner"
           hideCloseButton={hideCloseButton ?? submitting}
           onOpenAutoFocus={onOpenAutoFocus}
+          onCloseAutoFocus={onCloseAutoFocus}
+          onKeyDown={onKeyDown}
           {...(!description ? { "aria-describedby": undefined } : {})}
         >
-          <DialogHeader className={cn(styles.header, styles.toneHeader[tone])}>
+          <DialogHeader className={styles.header}>
             <div className={styles.headingRow}>
               <div className={cn(styles.emblem, styles.toneEmblem[tone])}>
                 <Icon className={styles.icon} aria-hidden />
               </div>
               <div className={styles.headingCopy}>
-                {eyebrow ? (
-                  <p className={cn(styles.eyebrow, styles.toneEyebrow[tone])}>
-                    {eyebrow}
-                  </p>
-                ) : null}
                 <DialogTitle
                   ref={titleRef}
                   tabIndex={titleRef ? -1 : undefined}

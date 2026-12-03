@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { ExternalLink, Package, MapPin } from "lucide-react";
-import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
+import { ViewDetailsDialog } from "@/shared/components/dialogs/ViewDetailsDialog.component";
 import { Button } from "@/shared/components/ui/button";
 import { Badge } from "@/shared/components/ui/badge";
 import { LABELS } from "@/shared/constants/labels";
@@ -36,28 +35,23 @@ export function VendorPackingSlipDialog({
     items.length > 1
       ? `${primaryItemName} (+${items.length - 1} more)`
       : primaryItemName;
+  const handleClose = () => setOpen(false);
 
   return (
-    <>
-      <div className="flex flex-col items-start gap-1">
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="text-left font-medium text-ink hover:text-amber-500 hover:underline max-w-[200px] truncate cursor-pointer text-body-sm"
-          title="Click to view packing slip & delivery address"
-        >
-          {itemSummary}
-        </button>
-        <span className="text-[11px] text-ink-muted">
-          {itemCount} {itemCount === 1 ? "unit" : "units"}
-        </span>
-      </div>
-
-      <AppDialog
+    <div className="flex flex-col items-start gap-1">
+      <ViewDetailsDialog
         open={open}
         onOpenChange={setOpen}
+        trigger={
+          <button
+            type="button"
+            className="text-left font-medium text-ink hover:text-amber-500 hover:underline max-w-[200px] truncate cursor-pointer text-body-sm"
+            title="Click to view packing slip & delivery address"
+          >
+            {itemSummary}
+          </button>
+        }
         icon={Package}
-        eyebrow="Fulfillment"
         title={`Packing Slip • Order #${refCode}`}
         description={
           subOrder.taxInvoiceNumber
@@ -73,105 +67,102 @@ export function VendorPackingSlipDialog({
               variant="outline"
               size="sm"
               className="rounded-xl"
-              onClick={() => setOpen(false)}
+              onClick={handleClose}
             >
               {LABELS.close}
             </Button>
           </div>
         }
       >
-        <AppDialogSection
-          title="Packing & delivery"
-          hint="Recipient address and line items to pack."
-          icon={MapPin}
-        >
-          <div className="space-y-4">
-            {/* Delivery Destination */}
-            <div className="rounded-lg border border-line bg-paper/40 p-4">
-              <div className="flex items-center gap-2 text-body-sm font-semibold text-ink mb-1">
-                <MapPin className="h-4 w-4 text-emerald-600" />
-                <h4>Delivery Address</h4>
-              </div>
-              <p className="text-body-sm font-medium text-ink">
-                {address?.recipientName ?? customer?.name ?? "Customer"}
+        <div className="space-y-4">
+          {/* Delivery Destination */}
+          <div data-dialog-section="surface">
+            <div className="flex items-center gap-2 text-body-sm font-semibold text-ink mb-1">
+              <MapPin className="h-4 w-4 text-emerald-600" />
+              <h4>Delivery Address</h4>
+            </div>
+            <p className="text-body-sm font-medium text-ink">
+              {address?.recipientName ?? customer?.name ?? "Customer"}
+            </p>
+            {(address?.recipientPhone ?? "") && (
+              <p className="text-caption text-ink-muted">
+                Phone: {address?.recipientPhone}
               </p>
-              {(address?.recipientPhone ?? "") && (
-                <p className="text-caption text-ink-muted">
-                  Phone: {address?.recipientPhone}
-                </p>
-              )}
-              {address ? (
-                <p className="mt-1 text-body-sm text-ink-muted">
-                  {[
-                    address.line1,
-                    address.line2,
-                    address.city,
-                    address.state,
-                    address.pincode,
-                  ]
-                    .filter(Boolean)
-                    .join(", ")}
-                </p>
-              ) : (
-                <p className="mt-1 text-caption text-ink-muted italic">
-                  Address details available upon checkout dispatch sync.
-                </p>
-              )}
-            </div>
+            )}
+            {address ? (
+              <p className="mt-1 text-body-sm text-ink-muted">
+                {[
+                  address.line1,
+                  address.line2,
+                  address.city,
+                  address.state,
+                  address.pincode,
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
+              </p>
+            ) : (
+              <p className="mt-1 text-caption text-ink-muted italic">
+                Address details available upon checkout dispatch sync.
+              </p>
+            )}
+          </div>
 
-            {/* Items to Pack */}
-            <div className="space-y-2">
-              <h4 className="text-body-sm font-semibold text-ink">
-                Items to Pack ({items.length})
-              </h4>
-              <div className="divide-y divide-line/60 rounded-lg border border-line bg-surface">
-                {items.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-center justify-between gap-4 p-3 text-body-sm"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <a
-                        href={`${PATHS.vendor.products}?search=${encodeURIComponent(item.productName)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-ink hover:text-brand hover:underline max-w-full"
-                      >
-                        <span className="truncate">{item.productName}</span>
-                        <ExternalLink
-                          className="size-3 shrink-0 opacity-70"
-                          aria-hidden
-                        />
-                      </a>
-                      {item.variantAttributes &&
-                        Object.keys(item.variantAttributes).length > 0 && (
-                          <p className="text-[11px] text-ink-muted">
-                            {Object.entries(item.variantAttributes)
-                              .map(([k, v]) => `${k}: ${v}`)
-                              .join(" • ")}
-                          </p>
-                        )}
-                      <p className="text-caption text-ink-muted">
-                        Qty: {item.quantity} ×{" "}
-                        {formatInr(item.displayUnitPrice ?? item.unitPrice)}
-                      </p>
-                    </div>
-                    <span className="font-semibold text-ink">
-                      {formatInr(item.lineTotal)}
-                    </span>
+          {/* Items to Pack */}
+          <div data-dialog-section="surface" className="space-y-2">
+            <h4 className="text-body-sm font-semibold text-ink">
+              Items to Pack ({items.length})
+            </h4>
+            <div data-dialog-section className="divide-y divide-line/60">
+              {items.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex items-center justify-between gap-4 p-3 text-body-sm"
+                >
+                  <div className="min-w-0 flex-1">
+                    <a
+                      href={`${PATHS.vendor.products}?search=${encodeURIComponent(item.productName)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-ink hover:text-brand hover:underline max-w-full"
+                    >
+                      <span className="truncate">{item.productName}</span>
+                      <ExternalLink
+                        className="size-3 shrink-0 opacity-70"
+                        aria-hidden
+                      />
+                    </a>
+                    {item.variantAttributes &&
+                      Object.keys(item.variantAttributes).length > 0 && (
+                        <p className="text-[11px] text-ink-muted">
+                          {Object.entries(item.variantAttributes)
+                            .map(([k, v]) => `${k}: ${v}`)
+                            .join(" • ")}
+                        </p>
+                      )}
+                    <p className="text-caption text-ink-muted">
+                      Qty: {item.quantity} ×{" "}
+                      {formatInr(item.displayUnitPrice ?? item.unitPrice)}
+                    </p>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Subtotal */}
-            <div className="flex justify-between border-t border-line/60 pt-3 text-body-sm font-semibold text-ink">
-              <span>Subtotal</span>
-              <span>{formatInr(subOrder.subtotal)}</span>
+                  <span className="font-semibold text-ink">
+                    {formatInr(item.lineTotal)}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
-        </AppDialogSection>
-      </AppDialog>
-    </>
+
+          {/* Subtotal */}
+          <div className="flex justify-between border-t border-line/60 pt-3 text-body-sm font-semibold text-ink">
+            <span>Subtotal</span>
+            <span>{formatInr(subOrder.subtotal)}</span>
+          </div>
+        </div>
+      </ViewDetailsDialog>
+      <span className="text-[11px] text-ink-muted">
+        {itemCount} {itemCount === 1 ? "unit" : "units"}
+      </span>
+    </div>
   );
 }

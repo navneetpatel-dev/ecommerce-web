@@ -23,6 +23,7 @@ export interface ProductListItem {
   avgRating: number;
   reviewCount: number;
   imageUrl: string;
+  images?: ProductImage[];
   stock: number;
   vendor: VendorInfo;
   isWishlisted?: boolean;

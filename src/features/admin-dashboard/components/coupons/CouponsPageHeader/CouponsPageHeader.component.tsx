@@ -4,10 +4,9 @@ import { useState } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { Button } from "@/shared/components/ui/button";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { Plus, Bell, Layers, TicketPercent } from "lucide-react";
 import { StatusDialog } from "@/shared/components/dialogs/StatusDialog.component";
-import { CreateCouponForm } from "../CreateCouponForm.component";
+import { CouponCreateFields } from "./CouponCreateFields.component";
 import { FormError } from "@/shared/components/forms/FormError.component";
 import type { CouponFormInput } from "../../../schemas/coupons/coupons.schema";
 import { LABELS } from "@/shared/constants/labels";
@@ -25,6 +24,9 @@ interface CouponsPageHeaderProps {
   isPending: boolean;
   formLevelError?: string | null;
   hideTitle?: boolean;
+  vendorMode?: boolean;
+  ownerId?: string;
+  onOwnerChange?: (id: string) => void;
 }
 
 export function CouponsPageHeader(props: CouponsPageHeaderProps) {
@@ -36,6 +38,9 @@ export function CouponsPageHeader(props: CouponsPageHeaderProps) {
     isPending,
     formLevelError = null,
     hideTitle = false,
+    vendorMode = false,
+    ownerId = "",
+    onOwnerChange,
   } = props;
   const [bulkOpen, setBulkOpen] = useState(false);
   const [alertConfirmOpen, setAlertConfirmOpen] = useState(false);
@@ -121,7 +126,6 @@ export function CouponsPageHeader(props: CouponsPageHeaderProps) {
           </Button>
         }
         icon={TicketPercent}
-        eyebrow="Promotions"
         title={LABELS.createCoupon}
         description="Configure discount type, usage limits, and eligibility rules."
         size="xl"
@@ -129,58 +133,39 @@ export function CouponsPageHeader(props: CouponsPageHeaderProps) {
         dirty={form.formState.isDirty}
         hideFooter
       >
-        <AppDialogSection
-          title="Coupon details"
-          hint="Set coupon code, discount value, and schedule."
-          icon={TicketPercent}
+        <form
+          onSubmit={form.handleSubmit(
+            submitWithValidation,
+            handleInvalidSubmit,
+          )}
+          className={styles.form}
         >
-          <form
-            onSubmit={form.handleSubmit(
-              submitWithValidation,
-              handleInvalidSubmit,
-            )}
-            className={styles.form}
-          >
-            <CreateCouponForm form={form} isPending={isPending} />
-            <FormError
-              error={formLevelError}
-              fallback={LABELS.couldNotCreateCoupon}
-            />
-          </form>
-        </AppDialogSection>
+          <CouponCreateFields
+            form={form}
+            isPending={isPending}
+            vendorMode={vendorMode}
+            ownerId={ownerId}
+            onOwnerChange={onOwnerChange}
+          />
+          <FormError
+            error={formLevelError}
+            fallback={LABELS.couldNotCreateCoupon}
+          />
+        </form>
       </AppDialog>
     </div>
   );
 
-  if (hideTitle) {
-    return (
-      <div className="space-y-2">
-        {actionButtons}
-        {notifyAlerts.isSuccess ? (
-          <p className={styles.statusMuted} aria-live="polite">
-            {(notifyAlerts.data?.notified ?? 0) > 0
-              ? formatLabel(LABELS.couponAlertsSent, {
-                  count: String(notifyAlerts.data?.notified ?? 0),
-                })
-              : LABELS.couponAlertsNoneSent}
-          </p>
-        ) : null}
-        {notifyAlerts.isError ? (
-          <p className={styles.statusError} role="alert">
-            {LABELS.couponAlertsFailed}
-          </p>
-        ) : null}
-      </div>
-    );
-  }
-
   return (
-    <div className={styles.root}>
-      <div className={layoutStyles.headerRow}>
-        <h1 className={layoutStyles.title}>{LABELS.coupons}</h1>
-        {actionButtons}
-      </div>
-
+    <div className={hideTitle ? "space-y-2" : styles.root}>
+      {hideTitle ? (
+        actionButtons
+      ) : (
+        <div className={layoutStyles.headerRow}>
+          <h1 className={layoutStyles.title}>{LABELS.coupons}</h1>
+          {actionButtons}
+        </div>
+      )}
       {notifyAlerts.isSuccess ? (
         <p className={styles.statusMuted} aria-live="polite">
           {(notifyAlerts.data?.notified ?? 0) > 0

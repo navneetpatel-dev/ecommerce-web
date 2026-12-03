@@ -1,5 +1,7 @@
 "use client";
 
+import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
+
 import { CollapsibleTableFilters } from "@/shared/components/filters";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { SearchInput } from "@/shared/components/ui/SearchInput.component";
@@ -53,7 +55,7 @@ export function TicketFilters({ showVendorId = true }: TicketFiltersProps) {
         handleClear();
       }}
     >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 items-end">
+      <div className={filterFieldGridStyles.four}>
         <FormFieldFrame label={LABELS.search} htmlFor="ticket-filter-search">
           <SearchInput
             id="ticket-filter-search"

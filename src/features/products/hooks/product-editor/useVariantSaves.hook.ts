@@ -84,10 +84,10 @@ export function useVariantSaves({
     if (changeReason === null) return;
     reasonField.clearError();
     sendPrice(priceChanged, key, () =>
-      productsApi.updateVariant(
-        key,
-        variantUpdateBody(draft, original, changeReason),
-      ),
+      productsApi.updateVariant(key, {
+        ...variantUpdateBody(draft, original, changeReason),
+        ...(priceChanged && review.optedIn ? { sendForReview: true } : {}),
+      }),
     );
   };
 
@@ -113,6 +113,7 @@ export function useVariantSaves({
       productsApi.addVariant(productId, {
         ...toVariantBody(draft),
         ...(changeReason ? { changeReason } : {}),
+        ...(review.optedIn ? { sendForReview: true } : {}),
       }),
     );
   };

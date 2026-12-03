@@ -9,7 +9,6 @@ interface Props {
   open: boolean;
   title: string;
   description: string;
-  eyebrow: string;
   icon: LucideIcon;
   submitLabel: string;
   footerNote: string;
@@ -27,7 +26,6 @@ export function AdminCreationDialog({
   open,
   title,
   description,
-  eyebrow,
   icon: Icon,
   submitLabel,
   footerNote,
@@ -54,7 +52,6 @@ export function AdminCreationDialog({
           if (!next) onCancel();
         }}
         icon={Icon}
-        eyebrow={eyebrow}
         title={title}
         description={description}
         size="xl"

@@ -5,7 +5,9 @@ import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { VendorReviewsView } from "../../components/reviews/VendorReviewsView.component";
 import { useVendorReviewsPage } from "../../hooks/reviews/useVendorReviewsPage.hook";
 
-export function VendorReviewsPage() {
+export function VendorReviewsPage({
+  targetVendorId,
+}: { targetVendorId?: string } = {}) {
   const {
     reviews,
     isLoading,
@@ -13,13 +15,20 @@ export function VendorReviewsPage() {
     submitting,
     handleRespond,
     handleFlagReview,
-  } = useVendorReviewsPage();
+  } = useVendorReviewsPage(targetVendorId);
 
   return (
-    <RequirePermission permission={PERMISSIONS.REVIEW_RESPOND}>
+    <RequirePermission
+      permission={
+        targetVendorId
+          ? PERMISSIONS.REVIEW_MODERATE
+          : PERMISSIONS.REVIEW_RESPOND
+      }
+    >
       <VendorReviewsView
         reviews={reviews}
         isLoading={isLoading}
+        embedded={Boolean(targetVendorId)}
         loadError={loadError}
         submitting={submitting}
         onRespond={handleRespond}

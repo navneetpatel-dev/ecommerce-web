@@ -5,6 +5,7 @@ import { PATHS } from "@/shared/constants/paths/paths";
 import { LABELS } from "@/shared/constants/labels";
 import { QuantitySelector } from "@/shared/components/QuantitySelector";
 import { InlineAmountSkeleton } from "@/shared/components/Skeletons/InlineAmountSkeleton.component";
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { Badge } from "@/shared/components/ui/badge";
 import { MAX_CART_LINE_QUANTITY } from "@/shared/constants/cart/cart";
@@ -40,14 +41,12 @@ export function FullCartLine(props: FullCartLineProps) {
     handleSetToAvailable,
   } = useCartLineViewModel({ item, onUpdateQuantity });
 
-  const imageLinkTabIndex = available ? undefined : -1;
-
   return (
     <li className={styles.fullRoot(available)}>
-      <Link
-        href={PATHS.product(item.product.slug)}
+      <ImageViewerTrigger
+        src={item.product.imageUrl}
+        title={item.product.name}
         className={styles.fullImageLink(available)}
-        tabIndex={imageLinkTabIndex}
       >
         <MediaImage
           src={item.product.imageUrl}
@@ -55,7 +54,7 @@ export function FullCartLine(props: FullCartLineProps) {
           sizes="88px"
           imageClassName={styles.fullImage}
         />
-      </Link>
+      </ImageViewerTrigger>
 
       <div className={styles.fullDetailsColumn}>
         <div className={styles.fullHeaderRow}>

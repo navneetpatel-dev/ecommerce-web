@@ -1,6 +1,8 @@
 "use client";
 
-import { ExternalLink, Image as ImageIcon } from "lucide-react";
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
+import { productDetailSectionStyles } from "@/shared/styles/dialogs/dialogComponents.styles";
+import { Expand, Image as ImageIcon } from "lucide-react";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 
 interface ProductGalleryCardProps {
@@ -13,7 +15,7 @@ interface ResolvedImage {
   variantSku?: string;
 }
 
-function extractAllProductImages(
+export function extractAllProductImages(
   product: Record<string, unknown>,
 ): ResolvedImage[] {
   const variantSkuById = new Map<string, string>();
@@ -60,23 +62,16 @@ function extractAllProductImages(
   return images;
 }
 
-function safeExternalHref(url: string): string {
-  if (
-    url.startsWith("http://") ||
-    url.startsWith("https://") ||
-    url.startsWith("/")
-  ) {
-    return url;
-  }
-  return `https://${url}`;
-}
-
 export function ProductGalleryCard({ product }: ProductGalleryCardProps) {
   const images = extractAllProductImages(product);
   if (images.length === 0) return null;
+  const viewerItems = images.map((img) => ({ ...img, id: img.url }));
 
   return (
-    <div className="rounded-2xl border border-line/80 bg-surface p-4 sm:p-5 shadow-xs space-y-3">
+    <div
+      data-dialog-section="surface"
+      className={productDetailSectionStyles.denseSection}
+    >
       <div className="flex items-center justify-between pb-2 border-b border-line/60">
         <div className="flex items-center gap-2 text-ink font-semibold text-body-sm">
           <ImageIcon className="size-4 text-brand" aria-hidden />
@@ -89,12 +84,11 @@ export function ProductGalleryCard({ product }: ProductGalleryCardProps) {
 
       <div className="flex flex-wrap gap-3">
         {images.map((img, i) => (
-          <a
-            key={i}
-            href={safeExternalHref(img.url)}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="View full image in new tab"
+          <ImageViewerTrigger
+            key={img.url}
+            items={viewerItems}
+            index={i}
+            title={typeof product.name === "string" ? product.name : undefined}
             className="group relative size-24 sm:size-28 rounded-xl overflow-hidden border border-line bg-paper hover:border-brand/40 transition-all shadow-xs shrink-0"
           >
             <MediaImage
@@ -114,9 +108,9 @@ export function ProductGalleryCard({ product }: ProductGalleryCardProps) {
               </span>
             )}
             <div className="absolute inset-0 bg-ink/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
-              <ExternalLink className="size-4 drop-shadow" />
+              <Expand className="size-4 drop-shadow" aria-hidden />
             </div>
-          </a>
+          </ImageViewerTrigger>
         ))}
       </div>
     </div>

@@ -88,7 +88,13 @@ export function PurchasePanel({
   };
 
   return (
-    <div className={PRODUCT_DETAIL_CONTENT_STYLES.purchasePanelRoot}>
+    <div
+      className={
+        preview
+          ? PRODUCT_DETAIL_CONTENT_STYLES.previewPurchasePanel
+          : PRODUCT_DETAIL_CONTENT_STYLES.purchasePanelRoot
+      }
+    >
       {needsOptionSelection ? (
         <p className={PRODUCT_DETAIL_CONTENT_STYLES.helperText}>
           {LABELS.selectAllOptionsHint}

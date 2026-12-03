@@ -82,6 +82,7 @@ export function ListingResults({
         searching={searching}
         compareMode={compareMode}
         onToggleCompare={onToggleCompare}
+        hideSortOnMobile
       />
 
       <AppliedFilterChips chips={chips} />

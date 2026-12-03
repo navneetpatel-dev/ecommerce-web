@@ -77,7 +77,7 @@ export function ReviewForm({
 
       {/* One flat form: stacks in a dialog, splits into text | photos when wide. */}
       <div className={styles.layout}>
-        <div className={styles.mainColumn}>
+        <div data-dialog-section="surface" className={styles.mainColumn}>
           <FormFieldFrame label={LABELS.rating} error={errors.rating?.message}>
             <ReviewRatingStars
               rating={rating}
@@ -125,7 +125,7 @@ export function ReviewForm({
         </div>
 
         {showMedia ? (
-          <div className={styles.mediaColumn}>
+          <div data-dialog-section="surface" className={styles.mediaColumn}>
             <TicketAttachmentUploader
               entityType={UPLOAD_ENTITY.REVIEWS}
               entityId={draftId}

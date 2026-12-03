@@ -3,7 +3,6 @@
 import { Archive, Check, FileEdit, Trash2 } from "lucide-react";
 import { StatusDialog } from "@/shared/components/dialogs/StatusDialog.component";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import {
@@ -29,41 +28,34 @@ export function PromoBannerDialogs({ promo }: PromoBannerDialogsProps) {
           if (!open) promo.cancelEdit();
         }}
         icon={FileEdit}
-        eyebrow="Storefront merchandising"
         title={LABELS.promoBannerEditSection}
         description={LABELS.promoBannerEditSectionHint}
         size="lg"
         submitting={promo.saving}
         hideFooter
       >
-        <AppDialogSection
-          title="Banner details"
-          hint="Update artwork, link target, status, and display priority."
-          icon={FileEdit}
-        >
-          {promo.editingId ? (
-            <PromoBannerEditForm
-              bannerId={promo.editingId}
-              editTitle={promo.editTitle}
-              onEditTitleChange={promo.setEditTitle}
-              editImageUrl={promo.editImageUrl}
-              onEditImageUploaded={promo.setEditImageUrl}
-              editLinkType={promo.editLinkType as PromoBannerLinkType}
-              onEditLinkTypeChange={promo.setEditLinkType}
-              editLinkUrl={promo.editLinkUrl}
-              onEditLinkUrlChange={promo.setEditLinkUrl}
-              editLinkTargetId={promo.editLinkTargetId}
-              onEditLinkTargetIdChange={promo.setEditLinkTargetId}
-              editStatus={promo.editStatus as PromoBannerStatus}
-              onEditStatusChange={promo.setEditStatus}
-              editPriority={promo.editPriority}
-              onEditPriorityChange={promo.setEditPriority}
-              saving={promo.saving}
-              onCancelEdit={promo.cancelEdit}
-              onSaveEdit={promo.onSaveEdit}
-            />
-          ) : null}
-        </AppDialogSection>
+        {promo.editingId ? (
+          <PromoBannerEditForm
+            bannerId={promo.editingId}
+            editTitle={promo.editTitle}
+            onEditTitleChange={promo.setEditTitle}
+            editImageUrl={promo.editImageUrl}
+            onEditImageUploaded={promo.setEditImageUrl}
+            editLinkType={promo.editLinkType as PromoBannerLinkType}
+            onEditLinkTypeChange={promo.setEditLinkType}
+            editLinkUrl={promo.editLinkUrl}
+            onEditLinkUrlChange={promo.setEditLinkUrl}
+            editLinkTargetId={promo.editLinkTargetId}
+            onEditLinkTargetIdChange={promo.setEditLinkTargetId}
+            editStatus={promo.editStatus as PromoBannerStatus}
+            onEditStatusChange={promo.setEditStatus}
+            editPriority={promo.editPriority}
+            onEditPriorityChange={promo.setEditPriority}
+            saving={promo.saving}
+            onCancelEdit={promo.cancelEdit}
+            onSaveEdit={promo.onSaveEdit}
+          />
+        ) : null}
       </AppDialog>
 
       <StatusDialog

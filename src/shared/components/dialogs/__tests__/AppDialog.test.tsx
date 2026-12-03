@@ -7,7 +7,7 @@ import { AppDialog } from "../AppDialog.component";
 import { AppDialogSection } from "../AppDialogSection.component";
 
 describe("AppDialog", () => {
-  it("renders emblem header, eyebrow, description, section, and submits form", async () => {
+  it("renders a title, description, and named section, and submits the form", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
 
@@ -16,7 +16,6 @@ describe("AppDialog", () => {
         open
         onOpenChange={vi.fn()}
         icon={Store}
-        eyebrow="Catalog"
         title="Edit item"
         description="Update item details."
         onSubmit={onSubmit}
@@ -29,7 +28,9 @@ describe("AppDialog", () => {
       </AppDialog>,
     );
 
-    expect(screen.getByText("Catalog")).toBeInTheDocument();
+    expect(
+      screen.getByRole("dialog", { name: "Edit item" }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "Edit item" }),
     ).toBeInTheDocument();

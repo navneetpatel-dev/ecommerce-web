@@ -14,6 +14,7 @@ interface AdminVendorFilterSelectProps {
   allowNone?: boolean;
   required?: boolean;
   hint?: string;
+  currentLabel?: string;
 }
 
 export function AdminVendorFilterSelect({
@@ -25,6 +26,7 @@ export function AdminVendorFilterSelect({
   allowNone = true,
   required = false,
   hint,
+  currentLabel,
 }: AdminVendorFilterSelectProps) {
   const { fetchPage, pinnedOption, handleChange, resetKey } =
     useAdminVendorFilterSelect({ value, onChange, status });
@@ -35,7 +37,10 @@ export function AdminVendorFilterSelect({
         value={value}
         onChange={handleChange}
         fetchPage={fetchPage}
-        pinnedOption={pinnedOption}
+        pinnedOption={
+          pinnedOption ??
+          (currentLabel && value ? { id: value, label: currentLabel } : null)
+        }
         resetKey={resetKey}
         allowNone={allowNone}
         searchable

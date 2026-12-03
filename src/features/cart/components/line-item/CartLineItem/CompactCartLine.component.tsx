@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { QuantitySelector } from "@/shared/components/QuantitySelector/QuantitySelector.component";
-import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { PreviewableMediaImage } from "@/shared/components/ImageGallery/PreviewableMediaImage.component";
 import { InlineAmountSkeleton } from "@/shared/components/Skeletons/InlineAmountSkeleton.component";
 import { Badge } from "@/shared/components/ui/badge";
 import { MAX_CART_LINE_QUANTITY } from "@/shared/constants/cart/cart";
@@ -52,7 +52,7 @@ export function CompactCartLine(props: CompactCartLineProps) {
   return (
     <div className={styles.compactRoot(available)}>
       <div className={styles.compactImageWrapper(available)}>
-        <MediaImage
+        <PreviewableMediaImage
           src={item.product.imageUrl}
           alt={item.product.name}
           sizes="56px"

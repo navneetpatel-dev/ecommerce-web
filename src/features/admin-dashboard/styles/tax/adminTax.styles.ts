@@ -1,3 +1,5 @@
+import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
+
 export const adminTaxStyles = {
   dialogContent: "max-w-2xl",
   form: "flex flex-col gap-6",
@@ -24,5 +26,5 @@ export const adminTaxStyles = {
   lookupResult:
     "flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-line/60 bg-paper/50 px-3 py-2 text-body-sm text-ink",
   lookupRate: "text-[1.125rem] font-semibold tabular-nums text-brand",
-  filterGrid: "grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-3",
+  filterGrid: filterFieldGridStyles.three,
 } as const;

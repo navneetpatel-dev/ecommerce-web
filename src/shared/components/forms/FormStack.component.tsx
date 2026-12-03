@@ -10,6 +10,8 @@ interface FormStackProps {
 /** Vertical rhythm for multi-section dialog/page forms. */
 export function FormStack({ children, className }: FormStackProps) {
   return (
-    <div className={cn(formStackStyles.container, className)}>{children}</div>
+    <div data-form-stack className={cn(formStackStyles.container, className)}>
+      {children}
+    </div>
   );
 }

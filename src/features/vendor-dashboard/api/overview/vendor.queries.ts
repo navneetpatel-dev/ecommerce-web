@@ -33,8 +33,10 @@ export const vendorKeys = {
   },
   suborders: {
     all: ["vendor", "suborders"] as const,
-    page: (page: number, filters?: { status?: string; search?: string }) =>
-      [...vendorKeys.suborders.all, page, filters] as const,
+    page: (
+      page: number,
+      filters?: { status?: string; search?: string; vendorId?: string },
+    ) => [...vendorKeys.suborders.all, page, filters] as const,
   },
   returns: {
     all: ["vendor", "returns"] as const,
@@ -43,24 +45,28 @@ export const vendorKeys = {
   },
 };
 
-export function useVendorSummary() {
+export function useVendorSummary(targetVendorId?: string) {
   return useQuery({
-    queryKey: vendorKeys.summary(),
-    queryFn: () => vendorApi.summary(),
+    queryKey: targetVendorId
+      ? [...vendorKeys.summary(), targetVendorId]
+      : vendorKeys.summary(),
+    queryFn: () => vendorApi.summary(targetVendorId),
   });
 }
 
-export function useVendorAnalytics() {
+export function useVendorAnalytics(targetVendorId?: string) {
   return useQuery({
-    queryKey: vendorKeys.analytics(),
-    queryFn: () => vendorApi.analytics(),
+    queryKey: targetVendorId
+      ? [...vendorKeys.analytics(), targetVendorId]
+      : vendorKeys.analytics(),
+    queryFn: () => vendorApi.analytics(targetVendorId),
   });
 }
 
-export function useVendorLowStock(limit: number) {
+export function useVendorLowStock(limit: number, targetVendorId?: string) {
   return useQuery({
-    queryKey: [...vendorKeys.lowStock(), limit] as const,
-    queryFn: () => vendorApi.lowStock({ limit }),
+    queryKey: [...vendorKeys.lowStock(), limit, targetVendorId] as const,
+    queryFn: () => vendorApi.lowStock({ limit, vendorId: targetVendorId }),
   });
 }
 

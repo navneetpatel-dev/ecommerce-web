@@ -35,7 +35,7 @@ export function FilterSidebarRatingFilter({
   }, [onUpdateFilter]);
 
   return (
-    <AccordionItem value="rating">
+    <AccordionItem data-dialog-section="surface" value="rating">
       <AccordionTrigger>{LABELS.rating}</AccordionTrigger>
       <AccordionContent>
         <RadioGroup

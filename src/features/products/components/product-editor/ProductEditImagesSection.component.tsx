@@ -70,10 +70,12 @@ export function ProductEditImagesSection({
             <p className={styles.emptyState}>{LABELS.noProductImagesYet}</p>
           ) : (
             <ul className={styles.imageList}>
-              {vm.images.map((image) => (
+              {vm.images.map((image, index) => (
                 <ProductEditImageRow
                   key={image.id}
                   image={image}
+                  viewerItems={vm.images}
+                  viewerIndex={index}
                   variants={vm.variants}
                   productId={vm.productId}
                   busyId={vm.busyId}

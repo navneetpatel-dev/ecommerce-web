@@ -38,7 +38,7 @@ export function useCommissionInvoices(invoices: CommissionInvoiceEntry[]) {
     () =>
       invoices.map((invoice) => ({
         id: invoice.id,
-        record: invoice,
+        record: { ...invoice, invoiceNumber: invoice.number },
         number: invoice.number,
         formattedDate: formatDate(invoice.issuedAt),
         formattedAmount: formatInr(invoice.totalAmount),

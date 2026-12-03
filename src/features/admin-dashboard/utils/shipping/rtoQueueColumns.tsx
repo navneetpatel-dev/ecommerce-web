@@ -17,6 +17,12 @@ export function buildRtoQueueColumns(): DataTableColumn<RtoQueueShipment>[] {
       cell: (row) =>
         row.trackingNumber ? <CopyableText value={row.trackingNumber} /> : "—",
     },
+    { id: "carrier", header: LABELS.carrier, accessor: "carrier" },
+    {
+      id: "vendor",
+      header: "Vendor",
+      cell: (row) => row.subOrder?.vendor?.businessName ?? "—",
+    },
     {
       id: "status",
       header: LABELS.status,

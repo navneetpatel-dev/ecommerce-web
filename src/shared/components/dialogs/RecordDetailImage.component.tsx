@@ -1,12 +1,11 @@
 "use client";
 
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { isPdfUrl } from "@/shared/utils/file-upload/utils";
 import { LABELS } from "@/shared/constants/labels";
 import { extractMediaItems } from "@/shared/utils/media/imageField";
 import { recordDetailImageStyles } from "../../styles/dialogs/dialogComponents.styles";
-
-const stopLinkPropagation = (event: { stopPropagation: () => void }) =>
-  event.stopPropagation();
 
 interface RecordDetailImageProps {
   value: unknown;
@@ -21,6 +20,9 @@ export function RecordDetailImage({
   fieldKey = "",
 }: RecordDetailImageProps) {
   const items = extractMediaItems(value);
+  const viewerItems = items.flatMap((item, index) =>
+    isPdfUrl(item.url) ? [] : [{ ...item, id: String(index) }],
+  );
 
   if (items.length === 0) {
     return <span className={recordDetailImageStyles.dash}>—</span>;
@@ -29,18 +31,17 @@ export function RecordDetailImage({
   const isBanner =
     items.length === 1 &&
     items[0].kind === "image" &&
+    !isPdfUrl(items[0].url) &&
     (fieldKey.toLowerCase().includes("banner") ||
       fieldKey.toLowerCase().includes("cover"));
 
   if (isBanner) {
     return (
       <div className={recordDetailImageStyles.singleBannerContainer}>
-        <a
-          href={items[0].url}
-          target="_blank"
-          rel="noopener noreferrer"
+        <ImageViewerTrigger
+          items={viewerItems}
+          title={alt}
           className={recordDetailImageStyles.singleBannerLink}
-          onClick={stopLinkPropagation}
         >
           <div className={recordDetailImageStyles.singleBannerThumb}>
             <MediaImage
@@ -51,15 +52,25 @@ export function RecordDetailImage({
               imageClassName={recordDetailImageStyles.image}
             />
           </div>
-        </a>
+        </ImageViewerTrigger>
       </div>
     );
   }
 
   return (
     <div className={recordDetailImageStyles.container}>
-      {items.map((item) =>
-        item.kind === "video" ? (
+      {items.map((item, index) =>
+        isPdfUrl(item.url) ? (
+          <a
+            key={item.url}
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={recordDetailImageStyles.link}
+          >
+            {LABELS.pdfPreview}
+          </a>
+        ) : item.kind === "video" ? (
           <div key={item.url} className={recordDetailImageStyles.thumb}>
             <video
               src={item.url}
@@ -70,13 +81,12 @@ export function RecordDetailImage({
             />
           </div>
         ) : (
-          <a
-            key={item.url}
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
+          <ImageViewerTrigger
+            key={String(index)}
+            items={viewerItems}
+            index={viewerItems.findIndex(({ id }) => id === String(index))}
+            title={alt}
             className={recordDetailImageStyles.link}
-            onClick={stopLinkPropagation}
           >
             <div className={recordDetailImageStyles.thumb}>
               <MediaImage
@@ -87,7 +97,7 @@ export function RecordDetailImage({
                 imageClassName={recordDetailImageStyles.image}
               />
             </div>
-          </a>
+          </ImageViewerTrigger>
         ),
       )}
     </div>

@@ -51,7 +51,6 @@ export function AdminCategoryAttributesAction({
         open={open}
         onOpenChange={handleOpenChange}
         icon={SlidersHorizontal}
-        eyebrow="Catalog taxonomy"
         title={`${LABELS.categoryAttributes} — ${categoryName}`}
         description={LABELS.categoryAttributesHint}
         size="xl"
@@ -72,25 +71,19 @@ export function AdminCategoryAttributesAction({
           />
         </AppDialogSection>
 
-        <AppDialogSection
-          title={editingId ? "Edit attribute" : "Add attribute"}
-          hint="Configure attribute name, input type, and selectable options."
-          icon={SlidersHorizontal}
-        >
-          <AttributeFormFields
-            name={name}
-            onNameChange={setName}
-            type={type}
-            onTypeChange={setType}
-            options={options}
-            onOptionsChange={setOptions}
-            editingId={editingId}
-            error={error}
-            loading={loading}
-            onReset={resetForm}
-            onSave={onSave}
-          />
-        </AppDialogSection>
+        <AttributeFormFields
+          name={name}
+          onNameChange={setName}
+          type={type}
+          onTypeChange={setType}
+          options={options}
+          onOptionsChange={setOptions}
+          editingId={editingId}
+          error={error}
+          loading={loading}
+          onReset={resetForm}
+          onSave={onSave}
+        />
       </AppDialog>
     </>
   );

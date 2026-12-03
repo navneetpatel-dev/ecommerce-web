@@ -1,5 +1,5 @@
 "use client";
-import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { PreviewableMediaImage } from "@/shared/components/ImageGallery/PreviewableMediaImage.component";
 import { useRecordDetailItem } from "@/shared/hooks/dialogs/useRecordDetailItem.hook";
 import { recordRelationsStyles as styles } from "@/shared/styles/dialogs/recordRelations.styles";
 import { RecordDetailObjectView } from "./RecordDetailObjectView.component";
@@ -26,7 +26,7 @@ export function RecordDetailItemSummary({
     <div className={styles.stack}>
       <div className={styles.summary}>
         <div className={styles.image}>
-          <MediaImage
+          <PreviewableMediaImage
             src={view.summary.imageUrl}
             alt={view.summary.name}
             sizes="48px"

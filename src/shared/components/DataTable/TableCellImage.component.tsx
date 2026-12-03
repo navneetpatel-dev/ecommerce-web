@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { LABELS } from "@/shared/constants/labels";
 import { cn } from "@/shared/utils/dom/cn";
@@ -20,7 +21,9 @@ export function TableCellImage({
   className,
 }: TableCellImageProps) {
   return (
-    <div
+    <ImageViewerTrigger
+      src={src}
+      title={alt || undefined}
       className={cn(
         "relative shrink-0 overflow-hidden rounded bg-paper",
         sizeClass,
@@ -34,6 +37,6 @@ export function TableCellImage({
         sizes="40px"
         imageClassName="object-cover"
       />
-    </div>
+    </ImageViewerTrigger>
   );
 }

@@ -17,6 +17,7 @@ export function VendorInventoryPage() {
       </header>
       <InventoryFilters {...stock.filters} />
       <AdminDataPage
+        detailPresentation="inventory"
         title={LABELS.inventory}
         permission={PERMISSIONS.PRODUCT_UPDATE}
         load={stock.load}

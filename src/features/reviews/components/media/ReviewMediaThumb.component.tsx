@@ -1,4 +1,5 @@
 import { Play } from "lucide-react";
+import type { MouseEvent } from "react";
 import type { ReviewMediaItem } from "@/shared/api/types";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { LABELS } from "@/shared/constants/labels";
@@ -8,7 +9,7 @@ import { reviewMediaGalleryStyles as styles } from "../../styles/media/reviewMed
 interface ReviewMediaThumbProps {
   item: ReviewMediaItem;
   index: number;
-  onOpen: (index: number) => void;
+  onOpen: (index: number, trigger: HTMLButtonElement) => void;
   /** Inside the viewer: the strip marks the item on screen. */
   selection?: { selected: boolean; total: number };
 }
@@ -20,7 +21,8 @@ export function ReviewMediaThumb({
   selection,
 }: ReviewMediaThumbProps) {
   const isVideo = item.type === "VIDEO";
-  const handleClick = () => onOpen(index);
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) =>
+    onOpen(index, event.currentTarget);
   const label = selection
     ? formatLabel(LABELS.reviewMediaShow, {
         index: index + 1,

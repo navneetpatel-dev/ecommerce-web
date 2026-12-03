@@ -58,7 +58,6 @@ export function ProductEditorDialog({
         open={open}
         onOpenChange={handleOpenChange}
         icon={Package}
-        eyebrow={mode === "edit" ? "Catalog editing" : "Catalog onboarding"}
         title={mode === "edit" ? LABELS.editProductTitle : LABELS.createProduct}
         description={
           mode === "edit" ? LABELS.editProductBody : LABELS.createProductBody

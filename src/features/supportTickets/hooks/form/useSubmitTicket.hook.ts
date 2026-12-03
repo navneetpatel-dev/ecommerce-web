@@ -28,6 +28,7 @@ export interface SubmitTicketOptions {
   clearAll: () => void;
   setErrors: (errors: Partial<Record<TicketField, string>>) => void;
   successHref: (id: string) => string;
+  targetVendorId?: string;
 }
 
 export function useSubmitTicket(props: SubmitTicketOptions) {
@@ -44,7 +45,7 @@ export function useSubmitTicket(props: SubmitTicketOptions) {
     successHref,
   } = props;
   const router = useRouter();
-  const create = useCreateSupportTicket();
+  const create = useCreateSupportTicket(props.targetVendorId);
   const [apiError, setApiError] = useState<string | null>(null);
 
   const onSubmit = async (e: React.FormEvent) => {

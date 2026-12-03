@@ -17,19 +17,20 @@ import { bugReportFormStyles } from "../../styles/form/bugReportForm.styles";
 
 type Props = {
   successHref: (id: string) => string;
+  targetVendorId?: string;
   /** When true, omit the page H1 (parent already renders one). */
   hideTitle?: boolean;
 };
 
 export function BugReportForm(props: Props) {
-  const { successHref, hideTitle = false } = props;
+  const { successHref, targetVendorId, hideTitle = false } = props;
   const draftId = useMemo(() => crypto.randomUUID(), []);
 
   const titleId = useId();
   const descId = useId();
   const stepsId = useId();
 
-  const form = useBugReportForm({ successHref });
+  const form = useBugReportForm({ successHref, targetVendorId });
   const values = form.form.watch();
   const attachments = form.attachments;
 

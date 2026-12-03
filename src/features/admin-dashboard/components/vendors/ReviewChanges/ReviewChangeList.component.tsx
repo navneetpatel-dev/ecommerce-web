@@ -4,7 +4,7 @@ import { reviewChangesStyles as styles } from "../../../styles/vendors/reviewCha
 
 export function ReviewChangeList({ rows }: { rows: ReviewChangeRow[] }) {
   return (
-    <ul className={styles.box}>
+    <ul data-dialog-section="flat" className={styles.box}>
       {rows.map((row) => (
         <li key={row.key} className={styles.row}>
           <span className={styles.label}>{row.label}</span>

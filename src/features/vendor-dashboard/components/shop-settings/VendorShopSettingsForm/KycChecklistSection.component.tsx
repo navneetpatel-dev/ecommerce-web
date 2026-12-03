@@ -1,5 +1,6 @@
 "use client";
 
+import { SignedDocumentImageViewer } from "@/features/vendors";
 import { AlertCircle } from "lucide-react";
 import { FormSection } from "@/shared/components/forms";
 import { LABELS } from "@/shared/constants/labels";
@@ -14,14 +15,17 @@ interface KycChecklistSectionProps {
   vendorId: string;
   saving: boolean;
   checklistKey: number;
+  onBehalf?: boolean;
 }
 
 export function KycChecklistSection({
   vendorId,
   saving,
   checklistKey,
+  onBehalf,
 }: KycChecklistSectionProps) {
   const {
+    documentPreview,
     items,
     isComplete,
     checklistError,
@@ -34,7 +38,7 @@ export function KycChecklistSection({
     openKycDocument,
     onKycUploaded,
     toggleRow,
-  } = useKycChecklist({ vendorId, checklistKey });
+  } = useKycChecklist({ vendorId, checklistKey, onBehalf });
 
   const toggleFor = (documentType: VendorDocumentType) => () =>
     toggleRow(documentType);
@@ -95,6 +99,7 @@ export function KycChecklistSection({
           {kycMessage}
         </p>
       ) : null}
+      <SignedDocumentImageViewer preview={documentPreview} />
     </FormSection>
   );
 }

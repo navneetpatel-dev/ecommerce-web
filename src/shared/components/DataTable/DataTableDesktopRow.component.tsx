@@ -67,6 +67,7 @@ export function DataTableDesktopRow<T>({
   return (
     <TableRow
       key={rowId}
+      data-row-focus-key={rowId}
       data-state={isSelected ? "selected" : undefined}
       data-focused={isFocused ? "true" : undefined}
       className={cn(

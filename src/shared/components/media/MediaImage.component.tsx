@@ -15,6 +15,8 @@ interface MediaImageProps {
   /** Next/Image quality 1–100. Defaults to the Next.js default when omitted. */
   quality?: number;
   priority?: boolean;
+  unoptimized?: boolean;
+  draggable?: boolean;
   loading?: "lazy" | "eager";
   className?: string;
   imageClassName?: string;
@@ -45,6 +47,8 @@ export function MediaImage({
   sizes,
   quality,
   priority,
+  unoptimized,
+  draggable,
   loading,
   className,
   imageClassName,
@@ -89,6 +93,8 @@ export function MediaImage({
       sizes={sizes}
       quality={quality}
       priority={priority}
+      unoptimized={unoptimized}
+      draggable={draggable}
       loading={loading}
       className={cn(imageClassName, className)}
       onError={handleError}

@@ -4,7 +4,6 @@ import { FolderEdit, Pencil } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
 import { FormActions } from "@/shared/components/forms";
 import { LABELS } from "@/shared/constants/labels";
@@ -65,7 +64,6 @@ export function AdminEditCategoryAction({
         open={open}
         onOpenChange={handleOpenChange}
         icon={FolderEdit}
-        eyebrow="Catalog taxonomy"
         title={LABELS.editCategoryTitle}
         description={LABELS.editCategoryBody}
         size="xl"
@@ -73,24 +71,19 @@ export function AdminEditCategoryAction({
         hideFooter
       >
         <form onSubmit={onSubmit} className={styles.form}>
-          <AppDialogSection
-            title="Category settings"
-            hint="Update hierarchy, commission, return policy, and tax rules."
-            icon={FolderEdit}
-          >
-            <AdminCategoryFormFields
-              form={form}
-              excludeCategoryId={category.id}
-              idPrefix={`category-edit-${category.id}`}
-            />
-            <CategoryTaxSection categoryId={category.id} gst={category.gst} />
-            <CategoryRateImpactNotice rates={rates} disabled={isPending} />
-            {error ? (
-              <p role="alert" className={styles.errorMessage}>
-                {error}
-              </p>
-            ) : null}
-          </AppDialogSection>
+          <AdminCategoryFormFields
+            form={form}
+            excludeCategoryId={category.id}
+            idPrefix={`category-edit-${category.id}`}
+          />
+          <CategoryTaxSection categoryId={category.id} gst={category.gst} />
+          <CategoryRateImpactNotice rates={rates} disabled={isPending} />
+          {error ? (
+            <p role="alert" className={styles.errorMessage}>
+              {error}
+            </p>
+          ) : null}
+
           <FormActions>
             <Button
               type="button"

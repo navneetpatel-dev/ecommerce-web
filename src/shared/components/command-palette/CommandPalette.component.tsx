@@ -1,5 +1,6 @@
 "use client";
 
+import { commandPaletteStyles } from "./commandPalette.styles";
 import { Search } from "lucide-react";
 import { cn } from "@/shared/utils/dom/cn";
 import { useCommandPalette } from "../../hooks/command-palette/useCommandPalette.hook";
@@ -29,12 +30,12 @@ export function CommandPalette() {
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4 pt-[12vh] backdrop-blur-sm animate-in fade-in duration-150"
+      className={commandPaletteStyles.backdrop}
       onClick={() => setOpen(false)}
     >
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- only stops propagation to the backdrop */}
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface-raised shadow-elevation-3 animate-in zoom-in-95 duration-150"
+        className={commandPaletteStyles.panel}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search header */}

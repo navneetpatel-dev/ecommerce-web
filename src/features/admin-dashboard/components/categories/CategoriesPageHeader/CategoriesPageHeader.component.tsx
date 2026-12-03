@@ -5,7 +5,6 @@ import { FolderPlus, Plus } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import { AdminCategoryCreateForm } from "../AdminCategoryCreateForm.component";
 import type { CategoryFormInput } from "../../../schemas/categories/categories.schema";
@@ -52,7 +51,6 @@ export function CategoriesPageHeader({
             </Button>
           }
           icon={FolderPlus}
-          eyebrow="Catalog taxonomy"
           title={LABELS.createCategory}
           description={LABELS.createCategoryHint}
           size="lg"
@@ -60,22 +58,16 @@ export function CategoriesPageHeader({
           dirty={form.formState.isDirty}
           hideFooter
         >
-          <AppDialogSection
-            title="Category details"
-            hint="Set name, parent hierarchy, commission, and SEO metadata."
-            icon={FolderPlus}
+          <form
+            onSubmit={handleSubmit}
+            className={categoriesPageHeaderStyles.form}
           >
-            <form
-              onSubmit={handleSubmit}
-              className={categoriesPageHeaderStyles.form}
-            >
-              <AdminCategoryCreateForm
-                form={form}
-                isPending={isPending}
-                error={error}
-              />
-            </form>
-          </AppDialogSection>
+            <AdminCategoryCreateForm
+              form={form}
+              isPending={isPending}
+              error={error}
+            />
+          </form>
         </AppDialog>
       </ButtonGroup>
     </div>

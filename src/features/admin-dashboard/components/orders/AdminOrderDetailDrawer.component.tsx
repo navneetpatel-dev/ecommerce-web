@@ -1,9 +1,13 @@
 "use client";
 
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { useQuery } from "@tanstack/react-query";
 import { ExternalLink, ReceiptText } from "lucide-react";
-import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { AdminOrderOverview } from "./AdminOrderOverview.component";
+import { viewDetailsStyles } from "@/shared/styles/dialogs/viewDetails.styles";
+import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
+import { ViewDetailsDialog } from "@/shared/components/dialogs/ViewDetailsDialog.component";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
@@ -37,22 +41,26 @@ export function AdminOrderDetailDrawer({
   const subOrders = active.subOrders ?? [];
   const placedDate = active.createdAt ? formatDateTime(active.createdAt) : "—";
   const refCode = active.orderReference ?? shortOrderId(active.id);
-  const customerLabel = active.customerName ? ` • ${active.customerName}` : "";
+  const handleOpenChange = (open: boolean) => {
+    if (!open) onClose();
+  };
+  const retry = () => {
+    void detailQuery.refetch();
+  };
 
   return (
-    <AppDialog
+    <ViewDetailsDialog
       open={Boolean(order)}
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
+      onOpenChange={handleOpenChange}
       icon={ReceiptText}
-      eyebrow="Order details"
-      title={`Order #${refCode}${customerLabel}`}
-      description={`${placedDate} • ${LABELS.orderDetails}`}
+      title={`Order #${refCode.replace(/^#/, "")}`}
+      description={placedDate}
       headerExtra={
         <>
-          <Badge variant="outline">{active.status}</Badge>
-          <Badge variant="secondary">{active.paymentStatus}</Badge>
+          <Badge variant="outline">{formatStatusLabel(active.status)}</Badge>
+          <Badge variant="secondary">
+            {formatStatusLabel(active.paymentStatus)}
+          </Badge>
           {(active.userId || active.customerName) && (
             <a
               href={
@@ -70,7 +78,7 @@ export function AdminOrderDetailDrawer({
           )}
         </>
       }
-      size="xl"
+      size="2xl"
       footer={
         <div className="flex justify-end">
           <Button
@@ -85,46 +93,25 @@ export function AdminOrderDetailDrawer({
         </div>
       }
     >
-      {detailQuery.isLoading ? (
+      <AdminOrderOverview order={active} />
+      {detailQuery.isError ? (
+        <div role="alert" className={viewDetailsStyles.alert}>
+          Could not refresh order details.
+          <Button type="button" size="sm" variant="outline" onClick={retry}>
+            Retry
+          </Button>
+        </div>
+      ) : null}
+      {detailQuery.isLoading && !subOrders.length ? (
         <AdminOrderDetailDrawerSkeleton />
       ) : (
         <div className="space-y-5">
-          {address && (
-            <div className="rounded-lg border border-line bg-paper/40 p-4">
-              <h4 className="text-body-sm font-semibold text-ink">
-                {LABELS.addressFormSection}
-              </h4>
-              <p className="mt-1 text-body-sm font-medium text-ink">
-                {address.recipientName ?? "—"}
-              </p>
-              {address.recipientPhone && (
-                <p className="text-caption text-ink-muted">
-                  {address.recipientPhone}
-                </p>
-              )}
-              <p className="mt-1 text-body-sm text-ink-muted">
-                {[
-                  address.line1,
-                  address.line2,
-                  address.city,
-                  address.state,
-                  address.pincode,
-                ]
-                  .filter(Boolean)
-                  .join(", ")}
-              </p>
-            </div>
-          )}
-
-          <div className="space-y-3">
+          <div data-dialog-section="surface" className="space-y-3">
             <h4 className="text-body-sm font-semibold text-ink">
-              {LABELS.ordersColumnItems}
+              Fulfillment by vendor
             </h4>
             {subOrders.map((sub) => (
-              <div
-                key={sub.id}
-                className="rounded-lg border border-line bg-surface p-3 space-y-2"
-              >
+              <div key={sub.id} data-dialog-section className="space-y-2">
                 <div className="flex items-center justify-between text-caption font-medium text-ink-muted border-b border-line/50 pb-1.5">
                   {sub.vendor?.id ? (
                     <a
@@ -143,6 +130,13 @@ export function AdminOrderDetailDrawer({
                     {sub.status}
                   </Badge>
                 </div>
+                {sub.shipment?.trackingNumber ? (
+                  <p className={viewDetailsStyles.label}>
+                    {[sub.shipment.carrier, sub.shipment.trackingNumber]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                ) : null}
                 <div className="divide-y divide-line/40">
                   {sub.items?.map((item) => (
                     <div
@@ -152,13 +146,19 @@ export function AdminOrderDetailDrawer({
                       <div className="flex items-center gap-3 min-w-0 flex-1 basis-56">
                         {item.imageUrl && (
                           <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded border border-line bg-paper">
-                            <SafeImage
+                            <ImageViewerTrigger
                               src={item.imageUrl}
-                              alt={item.productName}
-                              fill
-                              sizes="40px"
-                              className="object-cover"
-                            />
+                              title={item.productName}
+                              className="absolute inset-0 block size-full"
+                            >
+                              <SafeImage
+                                src={item.imageUrl}
+                                alt={item.productName}
+                                fill
+                                sizes="40px"
+                                className="object-cover"
+                              />
+                            </ImageViewerTrigger>
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
@@ -192,9 +192,36 @@ export function AdminOrderDetailDrawer({
             ))}
           </div>
 
+          {address && (
+            <div data-dialog-section="surface">
+              <h4 className="text-body-sm font-semibold text-ink">
+                {LABELS.addressFormSection}
+              </h4>
+              <p className="mt-1 text-body-sm font-medium text-ink">
+                {address.recipientName ?? "—"}
+              </p>
+              {address.recipientPhone && (
+                <p className="text-caption text-ink-muted">
+                  {address.recipientPhone}
+                </p>
+              )}
+              <p className="mt-1 text-body-sm text-ink-muted">
+                {[
+                  address.line1,
+                  address.line2,
+                  address.city,
+                  address.state,
+                  address.pincode,
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
+              </p>
+            </div>
+          )}
+
           <AdminOrderPriceSummary order={active} />
         </div>
       )}
-    </AppDialog>
+    </ViewDetailsDialog>
   );
 }

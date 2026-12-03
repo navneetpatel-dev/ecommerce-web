@@ -4,7 +4,6 @@ import { LABELS } from "@/shared/constants/labels";
 import { COUPON_STATUS_VALUES } from "@/shared/constants/statuses";
 import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
-import { dateRangeToolbarStyles } from "@/shared/styles/forms/dateRangeToolbar.styles";
 import {
   ResponsiveFiltersPanel,
   ResponsiveSearchBar,
@@ -177,19 +176,18 @@ export function CouponsFilters({
                 onChange={onVendorChange}
               />
             ) : null}
+            {onStartFromChange && onEndToChange ? (
+              <DateRangeFields
+                from={startFrom}
+                to={endTo}
+                onFromChange={onStartFromChange}
+                onToChange={onEndToChange}
+                fromId="coupons-filter-start-from"
+                toId="coupons-filter-end-to"
+                layout="inline"
+              />
+            ) : null}
           </div>
-
-          {onStartFromChange && onEndToChange ? (
-            <DateRangeFields
-              from={startFrom}
-              to={endTo}
-              onFromChange={onStartFromChange}
-              onToChange={onEndToChange}
-              fromId="coupons-filter-start-from"
-              toId="coupons-filter-end-to"
-              className={dateRangeToolbarStyles.dateFields}
-            />
-          ) : null}
         </div>
       </ResponsiveFiltersPanel>
     </div>

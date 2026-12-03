@@ -88,8 +88,8 @@ export function buildShopSettingsPayload(
   }
 
   const payload: Record<string, unknown> = {
-    logoUrl: pick("logoUrl", shop.logoUrl),
-    bannerUrl: pick("bannerUrl", shop.bannerUrl),
+    logoUrl: pick("logoUrl", shop.logoUrl) ?? undefined,
+    bannerUrl: pick("bannerUrl", shop.bannerUrl) ?? undefined,
     ...categories,
   };
   payload.returnShippingFee = pick("returnShippingFee", shop.returnShippingFee);
@@ -97,6 +97,6 @@ export function buildShopSettingsPayload(
   payload.payoutFrequency = pick("payoutFrequency", shop.payoutFrequency);
   if (entityType) payload.entityType = entityType;
   const bank = pick("bankDetails", shop.bankDetails);
-  if (bank !== undefined) payload.bankDetails = bank;
+  if (bank != null) payload.bankDetails = bank;
   return payload;
 }

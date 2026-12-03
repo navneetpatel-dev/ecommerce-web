@@ -1,14 +1,12 @@
 "use client";
 
+import { ImageGalleryLightbox } from "@/shared/components/ImageGallery/ImageGalleryLightbox.component";
 import { Images } from "lucide-react";
+import { useRef, useState } from "react";
 import type { ReviewMediaItem } from "@/shared/api/types";
-import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
-import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
-import { reviewMediaGalleryStyles as styles } from "../../styles/media/reviewMediaGallery.styles";
 
 interface ReviewMediaModerationActionProps {
   media?: readonly ReviewMediaItem[] | null;
@@ -18,55 +16,47 @@ interface ReviewMediaModerationActionProps {
 export function ReviewMediaModerationAction({
   media,
 }: ReviewMediaModerationActionProps) {
+  const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(0);
+  const opener = useRef<HTMLElement | null>(null);
+  const openViewer = () => {
+    opener.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    setIndex(0);
+    setOpen(true);
+  };
+  const restoreFocus = (event: Event) => {
+    if (!opener.current?.isConnected) return;
+    event.preventDefault();
+    opener.current.focus({ preventScroll: true });
+  };
   const items = media ?? [];
   if (items.length === 0) return null;
+  const viewerItems = items.map((item, index) => ({
+    id: String(index),
+    url: item.url,
+    kind: item.type === "VIDEO" ? ("video" as const) : ("image" as const),
+  }));
 
   return (
-    <AppDialog
-      trigger={
-        <RowActionButton
-          icon={Images}
-          label={formatLabel(LABELS.reviewMediaModerate, {
-            count: items.length,
-          })}
-        />
-      }
-      icon={Images}
-      eyebrow="Review moderation"
-      title={LABELS.reviewMediaViewerTitle}
-      size="xl"
-      hideFooter
-    >
-      <AppDialogSection
-        title="Submitted media"
-        hint={`${items.length} item${items.length === 1 ? "" : "s"} attached`}
+    <>
+      <RowActionButton
         icon={Images}
-      >
-        <ul className={styles.moderationList}>
-          {items.map((item) => (
-            <li key={item.url}>
-              {item.type === "VIDEO" ? (
-                <video
-                  src={item.url}
-                  className={styles.viewerMedia}
-                  controls
-                  preload="metadata"
-                  playsInline
-                />
-              ) : (
-                <div className={styles.viewerFrame}>
-                  <MediaImage
-                    src={item.url}
-                    alt=""
-                    sizes="(min-width: 768px) 768px, 100vw"
-                    imageClassName={styles.viewerImage}
-                  />
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
-      </AppDialogSection>
-    </AppDialog>
+        label={formatLabel(LABELS.reviewMediaModerate, { count: items.length })}
+        onClick={openViewer}
+      />
+      <ImageGalleryLightbox
+        open={open}
+        onOpenChange={setOpen}
+        images={viewerItems}
+        selectedIndex={index}
+        onSelect={setIndex}
+        onCloseAutoFocus={restoreFocus}
+        productName={LABELS.reviewMediaViewerTitle}
+        reviewMedia
+      />
+    </>
   );
 }

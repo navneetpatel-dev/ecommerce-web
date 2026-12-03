@@ -10,7 +10,7 @@ export const vendorProductImagesDialogStyles = {
 } as const;
 
 export const productImageRowStyles = {
-  card: "flex flex-col overflow-hidden rounded-lg border border-line bg-surface",
+  card: "flex flex-col overflow-hidden rounded-lg bg-surface-raised",
   media: "relative aspect-square w-full overflow-hidden bg-paper",
   mediaImg: "object-cover",
   mainBadge:

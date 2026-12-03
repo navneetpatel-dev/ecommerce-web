@@ -5,22 +5,28 @@ import { LABELS } from "@/shared/constants/labels";
 import { filterSidebarStyles } from "../../../styles/filters/filterSidebar.styles";
 
 interface FilterSidebarHeaderProps {
+  showHeading: boolean;
   hasFilters: boolean;
   onClear: () => void;
 }
 
 export function FilterSidebarHeader({
+  showHeading,
   hasFilters,
   onClear,
 }: FilterSidebarHeaderProps) {
+  if (!showHeading && !hasFilters) return null;
+
   return (
-    <div className={filterSidebarStyles.header}>
-      <div>
-        <TextEyebrow className={filterSidebarStyles.headerEyebrow}>
-          {LABELS.refine}
-        </TextEyebrow>
-        <h2 className={filterSidebarStyles.headerTitle}>{LABELS.filters}</h2>
-      </div>
+    <div className={filterSidebarStyles.header(showHeading)}>
+      {showHeading ? (
+        <div>
+          <TextEyebrow className={filterSidebarStyles.headerEyebrow}>
+            {LABELS.refine}
+          </TextEyebrow>
+          <h2 className={filterSidebarStyles.headerTitle}>{LABELS.filters}</h2>
+        </div>
+      ) : null}
       {hasFilters ? (
         <Button
           type="button"

@@ -5,6 +5,4 @@ export const bulkGenerateDialogStyles = {
   dialog: "max-w-2xl",
   metaNameField: "sm:col-span-2",
   errorMessage: "text-body-sm text-danger",
-  actionsWrapper: "w-full",
-  submitButton: "w-full",
 } as const;

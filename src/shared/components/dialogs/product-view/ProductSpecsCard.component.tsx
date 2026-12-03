@@ -1,5 +1,6 @@
 "use client";
 
+import { productDetailSectionStyles } from "@/shared/styles/dialogs/dialogComponents.styles";
 import { Sliders } from "lucide-react";
 
 interface ProductSpecsCardProps {
@@ -17,7 +18,10 @@ export function ProductSpecsCard({ product }: ProductSpecsCardProps) {
   if (specs.length === 0) return null;
 
   return (
-    <div className="rounded-2xl border border-line/80 bg-surface p-4 sm:p-5 shadow-xs space-y-3">
+    <div
+      data-dialog-section="surface"
+      className={productDetailSectionStyles.denseSection}
+    >
       <div className="flex items-center justify-between pb-2 border-b border-line/60">
         <div className="flex items-center gap-2 text-ink font-semibold text-body-sm">
           <Sliders className="size-4 text-brand" aria-hidden />
@@ -30,10 +34,7 @@ export function ProductSpecsCard({ product }: ProductSpecsCardProps) {
 
       <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
         {specs.map(([specKey, specVal]) => (
-          <div
-            key={specKey}
-            className="flex flex-col gap-0.5 p-2.5 rounded-xl border border-line/50 bg-paper/60"
-          >
+          <div key={specKey} className={productDetailSectionStyles.spec}>
             <dt className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted/80 truncate">
               {specKey}
             </dt>

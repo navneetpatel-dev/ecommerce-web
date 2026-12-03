@@ -1,5 +1,6 @@
 "use client";
 
+import { productDetailSectionStyles } from "@/shared/styles/dialogs/dialogComponents.styles";
 import { Calendar, Percent, Shield } from "lucide-react";
 import type { CategoryModalTarget } from "./CategoryDetailModal.component";
 
@@ -40,10 +41,7 @@ export function ProductCategoryMetrics({
       {metrics.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {metrics.map((m) => (
-            <div
-              key={m.label}
-              className="p-3 rounded-xl border border-line/50 bg-paper/40 space-y-1"
-            >
+            <div key={m.label} className={productDetailSectionStyles.value}>
               <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
                 <m.Icon className="size-3" />
                 <span>{m.label}</span>

@@ -5,8 +5,11 @@ import { LABELS } from "@/shared/constants/labels";
 import type { AdminDataRow } from "../../../hooks/shared/useAdminDataList.hook";
 import { useAdminDataListView } from "../../../hooks/shared/useAdminDataListView.hook";
 
+import type { RecordDetailPresentation } from "@/shared/utils/formatting/recordDetailLayouts";
+
 export interface AdminDataListViewProps {
   title: string;
+  detailPresentation?: RecordDetailPresentation;
   tableId?: string;
   exportFilename?: string;
   exportActions?: TableExportAction[];
@@ -14,6 +17,7 @@ export interface AdminDataListViewProps {
   loading: boolean;
   /** Background reload in progress — rows stay mounted with a status hint. */
   refreshing?: boolean;
+  serverSorted?: boolean;
   error: string | null;
   onRefresh: () => void;
   page: number;
@@ -43,6 +47,7 @@ export function AdminDataListView({
   rows,
   loading,
   refreshing,
+  serverSorted = false,
   error,
   onRefresh,
   page,
@@ -57,6 +62,7 @@ export function AdminDataListView({
   titleLevel,
   onRowClick,
   fetchRowDetail,
+  detailPresentation,
   detailFieldLinks,
 }: AdminDataListViewProps) {
   const { columns, getRowId, renderActions } = useAdminDataListView(
@@ -71,6 +77,7 @@ export function AdminDataListView({
 
   return (
     <DataTable
+      detailPresentation={detailPresentation}
       title={title}
       titleLevel={titleLevel}
       columns={columns}
@@ -93,7 +100,7 @@ export function AdminDataListView({
       enableColumnVisibility
       enableDensityToggle
       enableExport
-      enableSorting
+      enableSorting={!serverSorted}
       enableFullscreen
     />
   );

@@ -25,4 +25,10 @@ export const productQnaRoutes = {
     `/api/product-qna/questions/${questionId}`,
   deleteAnswer: (answerId: string) => `/api/product-qna/answers/${answerId}`,
   vendorMe: "/api/product-qna/questions/vendor/me",
+  adminVendor: (vendorId: string) =>
+    `/api/product-qna/admin/vendor/${encodeURIComponent(vendorId)}/questions`,
+  adminVendorAnswer: (vendorId: string, questionId: string) =>
+    `/api/product-qna/admin/vendor/${encodeURIComponent(vendorId)}/questions/${encodeURIComponent(questionId)}/answers`,
+  adminVendorEditAnswer: (vendorId: string, answerId: string) =>
+    `/api/product-qna/admin/vendor/${encodeURIComponent(vendorId)}/answers/${encodeURIComponent(answerId)}`,
 };

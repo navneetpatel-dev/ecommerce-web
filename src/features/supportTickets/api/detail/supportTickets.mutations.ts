@@ -23,11 +23,11 @@ function useInvalidateTicket(id: string, includeMessages = false) {
   };
 }
 
-export function useCreateSupportTicket() {
+export function useCreateSupportTicket(targetVendorId?: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (body: CreateSupportTicketBody) =>
-      supportTicketsApi.create(body),
+      supportTicketsApi.create(body, targetVendorId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: supportTicketKeys.all });
     },
@@ -37,8 +37,11 @@ export function useCreateSupportTicket() {
 export function useReplySupportTicket(id: string) {
   const invalidate = useInvalidateTicket(id, true);
   return useMutation({
-    mutationFn: (body: ReplySupportTicketBody) =>
-      supportTicketsApi.reply(id, body),
+    mutationFn: ({
+      asVendor,
+      ...body
+    }: ReplySupportTicketBody & { asVendor?: boolean }) =>
+      supportTicketsApi.reply(id, body, asVendor),
     onSuccess: invalidate,
   });
 }

@@ -1,9 +1,11 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { AlertCircle } from "lucide-react";
+import { RecordDetailGroups } from "./RecordDetailGroups.component";
 import { RecordDetailRelations } from "./RecordDetailRelations.component";
 import { RecordDetailSkeleton } from "@/shared/components/dialogs/RecordDetailSkeleton.component";
-import { Dialog, DialogContent } from "@/shared/components/ui/dialog";
+import { ViewDetailsDialog } from "./ViewDetailsDialog.component";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
 import { recordDetailDialogStyles as styles } from "../../styles/dialogs/dialogComponents.styles";
@@ -23,6 +25,8 @@ import { useRecordDetailDialog } from "@/shared/hooks/dialogs/useRecordDetailDia
 import { recordRelationsStyles as relationStyles } from "@/shared/styles/dialogs/recordRelations.styles";
 import { RecordDetailSystemSection } from "./RecordDetailSystemSection.component";
 import { ProductRecordDetailView } from "./product-view/ProductRecordDetailView.component";
+import { RecordDetailLayoutSections } from "./RecordDetailLayoutSections.component";
+import type { RecordDetailPresentation } from "@/shared/utils/formatting/recordDetailLayouts";
 
 interface RecordDetailDialogProps {
   open: boolean;
@@ -31,6 +35,11 @@ interface RecordDetailDialogProps {
   loading?: boolean;
   error?: string | null;
   fieldLinks?: RecordDetailFieldLinks;
+  approvedFields?: readonly string[];
+  onRetry?: () => void;
+  productAudience?: "admin" | "vendor";
+  detailFooter?: ReactNode;
+  detailPresentation?: RecordDetailPresentation;
 }
 
 export function RecordDetailDialog({
@@ -40,6 +49,11 @@ export function RecordDetailDialog({
   loading = false,
   error = null,
   fieldLinks,
+  approvedFields,
+  onRetry,
+  productAudience,
+  detailPresentation,
+  detailFooter,
 }: RecordDetailDialogProps) {
   const {
     media,
@@ -50,66 +64,103 @@ export function RecordDetailDialog({
     system,
     title,
     isProduct,
+    audience,
     isEmpty,
     handleClose,
-  } = useRecordDetailDialog(record, onOpenChange);
+    presentationRecord,
+    groups,
+    plan,
+  } = useRecordDetailDialog(
+    record,
+    onOpenChange,
+    approvedFields,
+    productAudience,
+    detailPresentation,
+  );
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={styles.content}>
-        {record && !isProduct && (
-          <RecordDetailHeader record={record} title={title} />
-        )}
-
-        <div className={styles.scrollBody}>
-          {loading ? (
-            <RecordDetailSkeleton />
-          ) : isEmpty ? (
-            <p className={styles.emptyText}>{LABELS.noDetailFields}</p>
-          ) : isProduct ? (
-            <ProductRecordDetailView product={record!} />
-          ) : (
-            <>
-              {error && (
-                <div className={relationStyles.warning}>
-                  <AlertCircle className={relationStyles.warningIcon} />
-                  <span>Showing cached summary ({error})</span>
-                </div>
-              )}
-
-              <RecordDetailMediaList fields={media} />
-
-              {record && <RecordDetailHighlights record={record} />}
-              {record && <RecordDetailRelations record={record} />}
-
-              <RecordDetailSpotlight fields={spotlight} />
-
-              <RecordDetailFieldGrid
-                fields={properties}
-                record={record}
-                fieldLinks={fieldLinks}
-                onNavigate={handleClose}
-              />
-
-              <RecordDetailObjectList fields={objects} />
-              <RecordDetailArrayList fields={arrays} />
-
-              <RecordDetailSystemSection fields={system} />
-            </>
+    <ViewDetailsDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={title}
+      footer={detailFooter}
+      size={isProduct ? "2xl" : "xl"}
+      headerExtra={
+        presentationRecord && !isProduct ? (
+          <RecordDetailHeader
+            record={presentationRecord}
+            title={title}
+            hideStatus={plan?.summary.some(
+              (field) =>
+                field.key === "status" || field.key === "paymentStatus",
+            )}
+            hideDate={plan?.summary.some((field) => field.key === "createdAt")}
+          />
+        ) : null
+      }
+    >
+      {error ? (
+        <div role="alert" className={relationStyles.warning}>
+          <AlertCircle className={relationStyles.warningIcon} aria-hidden />
+          <span>{LABELS.recordDetails} could not be refreshed.</span>
+          {onRetry ? (
+            <Button type="button" variant="outline" size="sm" onClick={onRetry}>
+              Retry
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+      {loading && isEmpty ? <RecordDetailSkeleton /> : null}
+      {isEmpty ? (
+        <p hidden={loading} className={styles.emptyText}>
+          {LABELS.noDetailFields}
+        </p>
+      ) : isProduct ? (
+        <ProductRecordDetailView
+          product={record!}
+          showProductTitle={false}
+          audience={audience}
+        />
+      ) : (
+        <>
+          {plan && presentationRecord && (
+            <RecordDetailLayoutSections
+              plan={plan}
+              record={presentationRecord}
+              fieldLinks={fieldLinks}
+            />
           )}
-        </div>
+          <RecordDetailMediaList fields={media} />
 
-        <div className={styles.footer}>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={handleClose}
-          >
-            {LABELS.done}
-          </Button>
-        </div>
-      </DialogContent>
-    </Dialog>
+          {presentationRecord && !plan && (
+            <RecordDetailHighlights record={presentationRecord} />
+          )}
+          {presentationRecord && (
+            <RecordDetailRelations record={presentationRecord} />
+          )}
+
+          <RecordDetailSpotlight fields={spotlight} />
+
+          <RecordDetailFieldGrid
+            title={plan ? "Additional details" : undefined}
+            fields={properties}
+            record={presentationRecord}
+            fieldLinks={fieldLinks}
+            onNavigate={handleClose}
+          />
+          <RecordDetailGroups
+            groups={groups}
+            record={presentationRecord}
+            fieldLinks={fieldLinks}
+            onNavigate={handleClose}
+          />
+
+          <RecordDetailObjectList fields={objects} />
+          <RecordDetailArrayList fields={arrays} />
+
+          <RecordDetailSystemSection fields={system} />
+        </>
+      )}
+    </ViewDetailsDialog>
   );
 }

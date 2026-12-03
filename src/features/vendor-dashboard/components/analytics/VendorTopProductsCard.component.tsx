@@ -72,6 +72,7 @@ export function VendorTopProductsCard({
           </p>
         ) : (
           <DataTable
+            detailPresentation="topProduct"
             ariaLabel={LABELS.vendorTopProductsTableAria}
 
             columns={COLUMNS}

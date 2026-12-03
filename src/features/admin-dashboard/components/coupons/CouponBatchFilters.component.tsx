@@ -1,5 +1,7 @@
 "use client";
 
+import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
+
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
 import {
   ResponsiveFiltersPanel,
@@ -84,8 +86,17 @@ export function CouponBatchFilters({
         ) : undefined
       }
     >
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="w-full sm:flex-1 sm:min-w-[11rem]">
+      <div className={filterFieldGridStyles.three}>
+        <DateRangeFields
+          from={createdFrom}
+          to={createdTo}
+          onFromChange={onCreatedFromChange}
+          onToChange={onCreatedToChange}
+          fromId="coupon-batches-filter-from"
+          toId="coupon-batches-filter-to"
+          layout="inline"
+        />
+        <div>
           <AdminSelectFilterField
             id="coupon-batches-filter-expiry"
             label="Expiry Status"
@@ -95,7 +106,7 @@ export function CouponBatchFilters({
             onChange={onExpiryStatusChange}
           />
         </div>
-        <div className="w-full sm:flex-1 sm:min-w-[11rem]">
+        <div>
           <AdminSelectFilterField
             id="coupon-batches-filter-redemptions"
             label="Redemptions"
@@ -105,17 +116,6 @@ export function CouponBatchFilters({
             onChange={onRedemptionsChange}
           />
         </div>
-        <DateRangeFields
-          from={createdFrom}
-          to={createdTo}
-          onFromChange={onCreatedFromChange}
-          onToChange={onCreatedToChange}
-          fromId="coupon-batches-filter-from"
-          toId="coupon-batches-filter-to"
-          className="grid w-full grid-cols-2 gap-3 sm:flex sm:flex-[1.6] sm:min-w-[20rem] sm:flex-nowrap sm:items-end"
-          fromClassName="sm:flex-1"
-          toClassName="sm:flex-1"
-        />
       </div>
     </ResponsiveFiltersPanel>
   );

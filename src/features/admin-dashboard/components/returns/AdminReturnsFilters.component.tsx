@@ -4,7 +4,6 @@ import { LABELS } from "@/shared/constants/labels";
 import { RETURN_REASON, RETURN_STATUS } from "@/shared/constants/statuses";
 import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
-import { dateRangeToolbarStyles } from "@/shared/styles/forms/dateRangeToolbar.styles";
 import {
   ResponsiveFiltersPanel,
   ResponsiveSearchBar,
@@ -127,19 +126,18 @@ export function AdminReturnsFilters({
                 onChange={onReasonCodeChange}
               />
             ) : null}
+            {onCreatedFromChange && onCreatedToChange ? (
+              <DateRangeFields
+                from={createdFrom}
+                to={createdTo}
+                onFromChange={onCreatedFromChange}
+                onToChange={onCreatedToChange}
+                fromId="admin-returns-filter-from"
+                toId="admin-returns-filter-to"
+                layout="inline"
+              />
+            ) : null}
           </div>
-
-          {onCreatedFromChange && onCreatedToChange ? (
-            <DateRangeFields
-              from={createdFrom}
-              to={createdTo}
-              onFromChange={onCreatedFromChange}
-              onToChange={onCreatedToChange}
-              fromId="admin-returns-filter-from"
-              toId="admin-returns-filter-to"
-              className={dateRangeToolbarStyles.dateFields}
-            />
-          ) : null}
         </div>
       </ResponsiveFiltersPanel>
     </div>

@@ -2,7 +2,7 @@ import { memo } from "react";
 import Link from "next/link";
 import type { OrderItem } from "@/shared/api/types";
 import { Button } from "@/shared/components/ui/button";
-import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { PreviewableMediaImage } from "@/shared/components/ImageGallery/PreviewableMediaImage.component";
 import { LABELS } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -41,7 +41,7 @@ export const SubOrderCardItemRow = memo(function SubOrderCardItemRow({
   return (
     <li className={SUB_ORDER_CARD_ITEMS_STYLES.itemRow}>
       <div className={SUB_ORDER_CARD_ITEMS_STYLES.imageWrapper}>
-        <MediaImage
+        <PreviewableMediaImage
           src={item.imageUrl}
           alt={item.productName}
           sizes="88px"

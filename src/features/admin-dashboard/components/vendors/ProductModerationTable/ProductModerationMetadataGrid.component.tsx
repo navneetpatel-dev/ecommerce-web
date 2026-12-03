@@ -1,5 +1,6 @@
 "use client";
 
+import { moderationMetadataStyles } from "../../../styles/vendors/productModerationMetadata.styles";
 import { PlatformListedBadge } from "@/features/products";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
@@ -27,7 +28,7 @@ export function ProductModerationMetadataGrid({
 
   if (loading) {
     return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 rounded-md border border-line/60 bg-paper/40 p-3 text-body-sm">
+      <div data-dialog-section className={moderationMetadataStyles.grid}>
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="space-y-1">
             <Skeleton className="h-3 w-16" />
@@ -39,7 +40,7 @@ export function ProductModerationMetadataGrid({
   }
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 rounded-md border border-line/60 bg-paper/40 p-3 text-body-sm">
+    <div data-dialog-section className={moderationMetadataStyles.grid}>
       <div>
         <span className="font-medium text-ink-muted">
           {LABELS.productPreviewVendor}:

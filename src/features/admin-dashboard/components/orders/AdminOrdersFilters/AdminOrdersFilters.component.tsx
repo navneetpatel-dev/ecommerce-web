@@ -8,7 +8,6 @@ import {
 } from "@/shared/components/ui/select";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
-import { dateRangeToolbarStyles } from "@/shared/styles/forms/dateRangeToolbar.styles";
 import { LABELS } from "@/shared/constants/labels";
 import {
   ResponsiveFiltersPanel,
@@ -110,6 +109,18 @@ export function AdminOrdersFilters({
       >
         <div className={styles.filterPanelStack}>
           <div className={styles.filterGridThree}>
+            {onCreatedFromChange && onCreatedToChange ? (
+              <DateRangeFields
+                from={createdFrom}
+                to={createdTo}
+                onFromChange={onCreatedFromChange}
+                onToChange={onCreatedToChange}
+                fromId="admin-orders-filter-from"
+                toId="admin-orders-filter-to"
+                layout="inline"
+              />
+            ) : null}
+
             <FormFieldFrame
               label={LABELS.orderStatus}
               htmlFor="admin-orders-filter-status"
@@ -152,18 +163,6 @@ export function AdminOrdersFilters({
               />
             ) : null}
           </div>
-
-          {onCreatedFromChange && onCreatedToChange ? (
-            <DateRangeFields
-              from={createdFrom}
-              to={createdTo}
-              onFromChange={onCreatedFromChange}
-              onToChange={onCreatedToChange}
-              fromId="admin-orders-filter-from"
-              toId="admin-orders-filter-to"
-              className={dateRangeToolbarStyles.dateFields}
-            />
-          ) : null}
         </div>
       </ResponsiveFiltersPanel>
     </div>

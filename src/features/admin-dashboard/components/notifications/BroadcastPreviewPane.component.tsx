@@ -1,5 +1,6 @@
 "use client";
 
+import { broadcastModalStyles } from "../../styles/notifications/broadcastModal.styles";
 import { useState } from "react";
 import { Bell, Mail, Moon, Smartphone, Sun } from "lucide-react";
 import { cn } from "@/shared/utils/dom/cn";
@@ -42,8 +43,11 @@ export function BroadcastPreviewPane({
   );
 
   return (
-    <div className="flex flex-col rounded-xl border border-line/80 bg-surface overflow-hidden h-full min-h-[26rem] lg:min-h-0">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/80 px-3.5 py-2.5 bg-paper/60 shrink-0">
+    <div
+      data-dialog-section="surface"
+      className={broadcastModalStyles.previewPane}
+    >
+      <div className={broadcastModalStyles.previewToolbar}>
         <div className="inline-flex items-center rounded-lg border border-line bg-surface p-0.5 gap-0.5">
           {(
             [

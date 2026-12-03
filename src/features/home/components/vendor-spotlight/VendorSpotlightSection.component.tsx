@@ -1,3 +1,4 @@
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { RatingStars } from "@/shared/components/display/RatingStars.component";
@@ -75,12 +76,12 @@ export function VendorSpotlightSection({
 
       <div className={styles.grid}>
         {vendors.map((vendor) => (
-          <Link
-            key={vendor.id}
-            href={vendorHref(vendor)}
-            className={styles.card}
-          >
-            <div className={styles.mediaWrapper}>
+          <article key={vendor.id} className={styles.card}>
+            <ImageViewerTrigger
+              src={vendor.logoUrl || vendor.coverImageUrl}
+              title={vendor.businessName}
+              className={styles.mediaWrapper}
+            >
               {vendor.logoUrl || vendor.coverImageUrl ? (
                 <MediaImage
                   src={(vendor.logoUrl || vendor.coverImageUrl)!}
@@ -101,9 +102,9 @@ export function VendorSpotlightSection({
                   </span>
                 </div>
               )}
-            </div>
+            </ImageViewerTrigger>
 
-            <div className={styles.cardBody}>
+            <Link href={vendorHref(vendor)} className={styles.cardBody}>
               <div>
                 <h3 className={styles.vendorName}>{vendor.businessName}</h3>
                 <p className={styles.vendorKnownFor}>
@@ -118,8 +119,8 @@ export function VendorSpotlightSection({
                 count={vendor.avgRating > 0 ? undefined : 0}
                 size="sm"
               />
-            </div>
-          </Link>
+            </Link>
+          </article>
         ))}
       </div>
     </section>

@@ -38,7 +38,7 @@ export function VendorReturnRestockAction({
     return (
       <>
         <span className={styles.restockedText}>{LABELS.returnRestocked}</span>
-        <RecordDetailMenu record={row.record} />
+        <RecordDetailMenu detailPresentation="return" record={row.record} />
       </>
     );
   }
@@ -50,7 +50,7 @@ export function VendorReturnRestockAction({
         : (row.disputeStatus ?? "Disputed");
     return (
       <>
-        <RecordDetailMenu record={row.record} />
+        <RecordDetailMenu detailPresentation="return" record={row.record} />
         <StatusBadge
           status={
             row.disputeStatus === "PENDING"
@@ -64,13 +64,18 @@ export function VendorReturnRestockAction({
   }
 
   if (!row.canRestock && !row.canDispute && !row.canDispatchReplacement) {
-    return <RecordDetailMenu record={row.record} />;
+    return <RecordDetailMenu detailPresentation="return" record={row.record} />;
   }
 
   return (
     <>
       <TableRowActions>
-        {row.record && <RecordDetailRowAction record={row.record} />}
+        {row.record && (
+          <RecordDetailRowAction
+            detailPresentation="return"
+            record={row.record}
+          />
+        )}
         {row.canDispatchReplacement ? (
           <AdminConfirmAction
             label={LABELS.returnDispatchReplacement}

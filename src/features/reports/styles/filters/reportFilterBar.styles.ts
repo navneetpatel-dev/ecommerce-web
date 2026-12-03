@@ -1,5 +1,7 @@
+import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
+
 export const reportFilterBarStyles = {
-  grid: "grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-3",
+  grid: filterFieldGridStyles.three,
   dateField: "sm:w-full",
   currentOnly: "text-body-sm text-ink-muted sm:col-span-2",
   actionsWrapper:

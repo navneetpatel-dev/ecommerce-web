@@ -162,6 +162,7 @@ export function RechargeRowsTable({
       )}
 
       <DataTable
+        detailPresentation="recharge"
         ariaLabel={LABELS.walletRechargeTableAria}
         columns={COLUMNS}
         rows={filteredRows}

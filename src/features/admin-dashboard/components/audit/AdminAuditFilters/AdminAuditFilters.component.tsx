@@ -1,5 +1,7 @@
 "use client";
 
+import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
+
 import {
   Select,
   SelectContent,
@@ -81,8 +83,8 @@ export function AdminAuditFilters({
         />
       }
     >
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="w-full sm:flex-1 sm:min-w-[12rem]">
+      <div className={filterFieldGridStyles.three}>
+        <div>
           <FormFieldFrame
             label={auditFiltersLabels.auditEntityType}
             htmlFor="audit-filter-entity-type"
@@ -108,9 +110,7 @@ export function AdminAuditFilters({
           onToChange={onToChange}
           fromId="audit-filter-from"
           toId="audit-filter-to"
-          className="grid w-full grid-cols-2 gap-3 sm:flex sm:flex-[1.6] sm:min-w-[20rem] sm:flex-nowrap sm:items-end"
-          fromClassName="sm:flex-1"
-          toClassName="sm:flex-1"
+          layout="inline"
         />
       </div>
     </ResponsiveFiltersPanel>

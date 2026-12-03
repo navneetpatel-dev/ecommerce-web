@@ -46,6 +46,7 @@ export function ProductActions(props: ProductRowActionsProps) {
       <RecordDetailRowAction
         record={product}
         fetchRecord={fetchProductDetailRecord}
+        productAudience="vendor"
       />
       {onPreview ? (
         <RowActionButton

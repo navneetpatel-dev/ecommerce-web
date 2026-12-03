@@ -74,11 +74,11 @@ export function useBugCommentsInfinite(
 }
 
 /** Creates a bug report and refreshes both list surfaces. */
-export function useCreateBugReport() {
+export function useCreateBugReport(targetVendorId?: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: CreateBugReportInput) =>
-      bugReportsApi.create(input.body, input.pageUrl),
+      bugReportsApi.create(input.body, input.pageUrl, targetVendorId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: bugReportKeys.all });
     },

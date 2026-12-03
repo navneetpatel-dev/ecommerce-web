@@ -2,7 +2,6 @@
 
 import { Cookie } from "lucide-react";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { Button } from "@/shared/components/ui/button";
 import { Switch } from "@/shared/components/ui/switch";
 import type { CookiePreferences } from "@/shared/hooks/cookies/useCookieBanner.hook";
@@ -32,7 +31,6 @@ export function CookiePreferencesDialog({
       open={open}
       onOpenChange={onOpenChange}
       icon={Cookie}
-      eyebrow="Privacy settings"
       title="Cookie preferences"
       description="Choose which cookies you allow. Necessary cookies are always on because they keep the site working."
       size="md"
@@ -52,55 +50,58 @@ export function CookiePreferencesDialog({
         </div>
       }
     >
-      <AppDialogSection
-        title="Cookie categories"
-        hint="Manage optional analytics and marketing preferences."
-        icon={Cookie}
-      >
-        <div className={cookiePreferencesDialogStyles.stack}>
-          <div className={cookiePreferencesDialogStyles.itemRow}>
-            <div>
-              <p className={cookiePreferencesDialogStyles.title}>Necessary</p>
-              <p className={cookiePreferencesDialogStyles.description}>
-                Required for login, cart, checkout, and security.
-              </p>
-            </div>
-            <Switch
-              checked
-              disabled
-              aria-label="Necessary cookies always enabled"
-            />
+      <div className={cookiePreferencesDialogStyles.stack}>
+        <div
+          data-dialog-section="surface"
+          className={cookiePreferencesDialogStyles.itemRow}
+        >
+          <div>
+            <p className={cookiePreferencesDialogStyles.title}>Necessary</p>
+            <p className={cookiePreferencesDialogStyles.description}>
+              Required for login, cart, checkout, and security.
+            </p>
           </div>
-
-          <div className={cookiePreferencesDialogStyles.itemRow}>
-            <div>
-              <p className={cookiePreferencesDialogStyles.title}>Analytics</p>
-              <p className={cookiePreferencesDialogStyles.description}>
-                Helps us understand traffic and improve product discovery.
-              </p>
-            </div>
-            <Switch
-              checked={preferences.analytics}
-              onCheckedChange={onAnalyticsChange}
-              aria-label="Allow analytics cookies"
-            />
-          </div>
-
-          <div className={cookiePreferencesDialogStyles.itemRow}>
-            <div>
-              <p className={cookiePreferencesDialogStyles.title}>Marketing</p>
-              <p className={cookiePreferencesDialogStyles.description}>
-                Used for personalized offers and campaign measurement.
-              </p>
-            </div>
-            <Switch
-              checked={preferences.marketing}
-              onCheckedChange={onMarketingChange}
-              aria-label="Allow marketing cookies"
-            />
-          </div>
+          <Switch
+            checked
+            disabled
+            aria-label="Necessary cookies always enabled"
+          />
         </div>
-      </AppDialogSection>
+
+        <div
+          data-dialog-section="surface"
+          className={cookiePreferencesDialogStyles.itemRow}
+        >
+          <div>
+            <p className={cookiePreferencesDialogStyles.title}>Analytics</p>
+            <p className={cookiePreferencesDialogStyles.description}>
+              Helps us understand traffic and improve product discovery.
+            </p>
+          </div>
+          <Switch
+            checked={preferences.analytics}
+            onCheckedChange={onAnalyticsChange}
+            aria-label="Allow analytics cookies"
+          />
+        </div>
+
+        <div
+          data-dialog-section="surface"
+          className={cookiePreferencesDialogStyles.itemRow}
+        >
+          <div>
+            <p className={cookiePreferencesDialogStyles.title}>Marketing</p>
+            <p className={cookiePreferencesDialogStyles.description}>
+              Used for personalized offers and campaign measurement.
+            </p>
+          </div>
+          <Switch
+            checked={preferences.marketing}
+            onCheckedChange={onMarketingChange}
+            aria-label="Allow marketing cookies"
+          />
+        </div>
+      </div>
     </AppDialog>
   );
 }

@@ -1,6 +1,9 @@
 "use client";
 
-import { ExternalLink, Star } from "lucide-react";
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
+import { extractAllProductImages } from "./ProductGalleryCard.component";
+import { productDetailSectionStyles } from "@/shared/styles/dialogs/dialogComponents.styles";
+import { Expand, ExternalLink, Star } from "lucide-react";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { PRODUCT_STATUS } from "@/shared/constants/statuses";
@@ -11,6 +14,7 @@ import type { CategoryModalTarget } from "./CategoryDetailModal.component";
 
 interface ProductHeroCardProps {
   product: Record<string, unknown>;
+  showTitle?: boolean;
   onCategoryClick?: (target: CategoryModalTarget) => void;
 }
 
@@ -29,6 +33,7 @@ function resolveHeroImage(product: Record<string, unknown>): string | null {
 export function ProductHeroCard({
   product,
   onCategoryClick,
+  showTitle = true,
 }: ProductHeroCardProps) {
   const imageUrl = resolveHeroImage(product);
   const name = String(product.name ?? product.productName ?? "Product Details");
@@ -64,23 +69,25 @@ export function ProductHeroCard({
   const catalogUrl = isPending
     ? `${PATHS.admin.products}?tab=pending&search=${encodeURIComponent(name)}`
     : `${PATHS.admin.products}?tab=all&search=${encodeURIComponent(name)}`;
+  const viewerItems = extractAllProductImages(product).map((image) => ({
+    ...image,
+    id: image.url,
+  }));
   const storeUrl = isActive && slug ? PATHS.product(slug) : catalogUrl;
   const statusFilterUrl = isPending
     ? `${PATHS.admin.products}?tab=pending`
     : `${PATHS.admin.products}?tab=all&status=${status}`;
 
   return (
-    <div className="rounded-2xl border border-line/80 bg-gradient-to-b from-surface-subtle/60 to-surface p-4 sm:p-5 shadow-xs space-y-4">
+    <div
+      data-dialog-section="surface"
+      className={productDetailSectionStyles.summary}
+    >
       <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 items-start">
-        <a
-          href={storeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={
-            isActive
-              ? "Open product on storefront in new tab"
-              : "View product in Admin catalog in new tab"
-          }
+        <ImageViewerTrigger
+          src={imageUrl}
+          items={viewerItems.length ? viewerItems : undefined}
+          title={name}
           className="group relative size-20 sm:size-24 rounded-xl overflow-hidden border border-line bg-paper shrink-0 shadow-xs hover:border-brand/40 transition-colors"
         >
           <MediaImage
@@ -90,9 +97,9 @@ export function ProductHeroCard({
             imageClassName="object-cover group-hover:scale-105 transition-transform"
           />
           <div className="absolute inset-0 bg-ink/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
-            <ExternalLink className="size-4 drop-shadow" />
+            <Expand className="size-4 drop-shadow" aria-hidden />
           </div>
-        </a>
+        </ImageViewerTrigger>
 
         <div className="min-w-0 flex-1 space-y-2">
           <ProductHeroBadges
@@ -112,17 +119,19 @@ export function ProductHeroCard({
               label="Copy product ID"
             />
           )}
-          <h2 className="text-lg sm:text-xl font-bold text-ink tracking-tight line-clamp-2">
-            <a
-              href={storeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-brand hover:underline inline-flex items-center gap-1.5 transition-colors"
-            >
-              <span>{name}</span>
-              <ExternalLink className="size-4 opacity-60 inline shrink-0" />
-            </a>
-          </h2>
+          {showTitle && (
+            <h2 className="text-lg sm:text-xl font-bold text-ink tracking-tight line-clamp-2">
+              <a
+                href={storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-brand hover:underline inline-flex items-center gap-1.5 transition-colors"
+              >
+                <span>{name}</span>
+                <ExternalLink className="size-4 opacity-60 inline shrink-0" />
+              </a>
+            </h2>
+          )}
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted">
             {avgRating != null && avgRating > 0 && (
@@ -160,7 +169,7 @@ export function ProductHeroCard({
 
       <div className="pt-2 border-t border-line/60 flex items-center justify-between flex-wrap gap-2 text-xs">
         <span className="text-ink-muted">
-          Click title, image, brand, or vendor to open full view in new tab
+          Open the full product view in a new tab
         </span>
         <a
           href={storeUrl}

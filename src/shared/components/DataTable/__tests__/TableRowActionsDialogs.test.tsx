@@ -87,6 +87,44 @@ describe("TableRowActions dialogs", () => {
     );
   });
 
+  it("returns focus to the same row's alternate menu if the opener is hidden", async () => {
+    const user = userEvent.setup();
+    render(
+      <section data-row-focus-scope="">
+        <div data-row-focus-key="first" data-testid="desktop">
+          <TableRowActions>
+            <ConfirmingAction onConfirm={vi.fn()} />
+          </TableRowActions>
+        </div>
+        <div data-row-focus-key="second">
+          <TableRowActions>
+            <ConfirmingAction onConfirm={vi.fn()} />
+          </TableRowActions>
+        </div>
+        <div data-row-focus-key="first" data-testid="mobile">
+          <TableRowActions>
+            <ConfirmingAction onConfirm={vi.fn()} />
+          </TableRowActions>
+        </div>
+      </section>,
+    );
+    const desktop = within(screen.getByTestId("desktop")).getByRole("button", {
+      name: "More actions",
+    });
+    const mobile = within(screen.getByTestId("mobile")).getByRole("button", {
+      name: "More actions",
+    });
+    await user.click(desktop);
+    const menu = screen.getByRole("dialog", { name: "More actions" });
+    await user.click(within(menu).getByRole("button", { name: "Archive" }));
+
+    // jsdom has no responsive layout. A disabled button also refuses focus.
+    desktop.setAttribute("disabled", "");
+    await user.keyboard("{Escape}");
+
+    await waitFor(() => expect(mobile).toHaveFocus());
+  });
+
   it("works with a DialogTrigger around the action", async () => {
     const user = userEvent.setup();
     render(

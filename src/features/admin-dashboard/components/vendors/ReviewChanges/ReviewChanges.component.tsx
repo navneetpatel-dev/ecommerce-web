@@ -19,7 +19,7 @@ export function ReviewChanges({ productId }: { productId: string }) {
   if (rows.length === 0) return null;
 
   return (
-    <section className={styles.section}>
+    <section data-dialog-section="surface" className={styles.section}>
       <h3 className={styles.title}>{LABELS.reviewChangesTitle}</h3>
       <div aria-hidden className={styles.header}>
         <span>{LABELS.reviewWhatChanged}</span>

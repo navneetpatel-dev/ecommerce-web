@@ -3,7 +3,7 @@ import { ReviewMediaThumb } from "./ReviewMediaThumb.component";
 
 interface ReviewMediaThumbListProps {
   items: readonly ReviewMediaItem[];
-  onOpen: (index: number) => void;
+  onOpen: (index: number, trigger: HTMLButtonElement) => void;
   className: string;
   label: string;
   /** Set inside the viewer: the index on screen gets the selected ring. */

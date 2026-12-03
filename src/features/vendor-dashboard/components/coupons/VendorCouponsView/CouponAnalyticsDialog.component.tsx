@@ -1,8 +1,7 @@
 "use client";
 
 import { BarChart3 } from "lucide-react";
-import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
+import { ViewDetailsDialog } from "@/shared/components/dialogs/ViewDetailsDialog.component";
 import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
@@ -37,11 +36,10 @@ export function CouponAnalyticsDialog(props: CouponAnalyticsDialogProps) {
     : null;
 
   return (
-    <AppDialog
+    <ViewDetailsDialog
       open={Boolean(analyticsId)}
       onOpenChange={handleOpenChange}
       icon={BarChart3}
-      eyebrow="Coupon performance"
       title={LABELS.couponAnalytics}
       description="Redemptions, absorbed discounts, and revenue impact."
       size="lg"
@@ -58,77 +56,74 @@ export function CouponAnalyticsDialog(props: CouponAnalyticsDialogProps) {
         </div>
       }
     >
-      <AppDialogSection
-        title="Usage & revenue metrics"
-        hint="Live aggregated redemption performance."
-        icon={BarChart3}
-      >
-        {analyticsLoading ? (
-          <dl
-            className={couponAnalyticsDialogStyles.statsList}
-            data-testid="vendor-coupon-analytics-skeleton"
-          >
-            {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className={couponAnalyticsDialogStyles.statRow}>
-                <Skeleton className="h-4 w-32" />
-                <Skeleton className="h-4 w-20" />
-              </div>
-            ))}
-          </dl>
-        ) : analytics ? (
-          <dl className={couponAnalyticsDialogStyles.statsList}>
-            <div className={couponAnalyticsDialogStyles.statRow}>
-              <dt className={couponAnalyticsDialogStyles.statLabel}>
-                {LABELS.redemptionCount}
-              </dt>
-              <dd className={couponAnalyticsDialogStyles.statValue}>
-                {analytics.usedCount}
-              </dd>
+      {analyticsLoading ? (
+        <dl
+          className={couponAnalyticsDialogStyles.statsList}
+          data-testid="vendor-coupon-analytics-skeleton"
+        >
+          {[1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className={couponAnalyticsDialogStyles.statRow}>
+              <Skeleton className="h-4 w-32" />
+              <Skeleton className="h-4 w-20" />
             </div>
-            <div className={couponAnalyticsDialogStyles.statRow}>
-              <dt className={couponAnalyticsDialogStyles.statLabel}>
-                {LABELS.absorbedDiscounts}
-              </dt>
-              <dd className={couponAnalyticsDialogStyles.statValue}>
-                {formatInr(analytics.totalDiscount)}
-              </dd>
-            </div>
-            <div className={couponAnalyticsDialogStyles.statRow}>
-              <dt className={couponAnalyticsDialogStyles.statLabel}>
-                {LABELS.cashbackCredited}
-              </dt>
-              <dd className={couponAnalyticsDialogStyles.statValue}>
-                {formatInr(analytics.cashbackTotal)}
-              </dd>
-            </div>
-            <div className={couponAnalyticsDialogStyles.statRow}>
-              <dt className={couponAnalyticsDialogStyles.statLabel}>
-                {LABELS.revenueImpact}
-              </dt>
-              <dd className={couponAnalyticsDialogStyles.statValue}>
-                {formatInr(analytics.revenueImpact)}
-              </dd>
-            </div>
-            <div className={couponAnalyticsDialogStyles.statRow}>
-              <dt className={couponAnalyticsDialogStyles.statLabel}>
-                {LABELS.conversionRate}
-              </dt>
-              <dd className={couponAnalyticsDialogStyles.statValue}>
-                {analytics.limitUsedPercent == null
-                  ? "—"
-                  : `${analytics.limitUsedPercent}%`}
-              </dd>
-            </div>
-            <p className={couponAnalyticsDialogStyles.absorbedText}>
-              {absorbedCopy}
-            </p>
-          </dl>
-        ) : (
-          <p role="alert" className={couponAnalyticsDialogStyles.errorText}>
-            {LABELS.couldNotLoadData}
+          ))}
+        </dl>
+      ) : analytics ? (
+        <dl
+          data-dialog-section="surface"
+          className={couponAnalyticsDialogStyles.statsList}
+        >
+          <div className={couponAnalyticsDialogStyles.statRow}>
+            <dt className={couponAnalyticsDialogStyles.statLabel}>
+              {LABELS.redemptionCount}
+            </dt>
+            <dd className={couponAnalyticsDialogStyles.statValue}>
+              {analytics.usedCount}
+            </dd>
+          </div>
+          <div className={couponAnalyticsDialogStyles.statRow}>
+            <dt className={couponAnalyticsDialogStyles.statLabel}>
+              {LABELS.absorbedDiscounts}
+            </dt>
+            <dd className={couponAnalyticsDialogStyles.statValue}>
+              {formatInr(analytics.totalDiscount)}
+            </dd>
+          </div>
+          <div className={couponAnalyticsDialogStyles.statRow}>
+            <dt className={couponAnalyticsDialogStyles.statLabel}>
+              {LABELS.cashbackCredited}
+            </dt>
+            <dd className={couponAnalyticsDialogStyles.statValue}>
+              {formatInr(analytics.cashbackTotal)}
+            </dd>
+          </div>
+          <div className={couponAnalyticsDialogStyles.statRow}>
+            <dt className={couponAnalyticsDialogStyles.statLabel}>
+              {LABELS.revenueImpact}
+            </dt>
+            <dd className={couponAnalyticsDialogStyles.statValue}>
+              {formatInr(analytics.revenueImpact)}
+            </dd>
+          </div>
+          <div className={couponAnalyticsDialogStyles.statRow}>
+            <dt className={couponAnalyticsDialogStyles.statLabel}>
+              {LABELS.conversionRate}
+            </dt>
+            <dd className={couponAnalyticsDialogStyles.statValue}>
+              {analytics.limitUsedPercent == null
+                ? "—"
+                : `${analytics.limitUsedPercent}%`}
+            </dd>
+          </div>
+          <p className={couponAnalyticsDialogStyles.absorbedText}>
+            {absorbedCopy}
           </p>
-        )}
-      </AppDialogSection>
-    </AppDialog>
+        </dl>
+      ) : (
+        <p role="alert" className={couponAnalyticsDialogStyles.errorText}>
+          {LABELS.couldNotLoadData}
+        </p>
+      )}
+    </ViewDetailsDialog>
   );
 }

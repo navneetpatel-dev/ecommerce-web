@@ -64,6 +64,7 @@ export function VendorApprovalTable({
 
   return (
     <DataTable
+      detailPresentation="vendorApproval"
       ariaLabel={LABELS.vendorApprovalTableAria}
       columns={columns}
       rows={vendors}

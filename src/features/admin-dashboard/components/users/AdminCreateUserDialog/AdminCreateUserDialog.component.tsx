@@ -31,7 +31,6 @@ export function AdminCreateUserDialog({
     <AdminCreationDialog
       open={open}
       icon={UserPlus}
-      eyebrow="Customer onboarding"
       title="Create user"
       description="A thoughtful start for a new customer. Add their details and choose how they’ll access their account."
       submitLabel={vm.submitLabel}

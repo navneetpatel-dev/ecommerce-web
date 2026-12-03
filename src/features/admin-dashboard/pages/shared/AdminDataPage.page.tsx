@@ -12,6 +12,8 @@ import {
 } from "../../hooks/shared/useAdminDataList.hook";
 import { AdminDataListView } from "../../components/shared/AdminDataListView.component";
 
+import type { RecordDetailPresentation } from "@/shared/utils/formatting/recordDetailLayouts";
+
 interface AdminDataPageProps {
   title: string;
   permission: PermissionKey | PermissionKey[];
@@ -29,6 +31,7 @@ interface AdminDataPageProps {
     (value: unknown, record: Record<string, unknown>) => string | null
   >;
   exportActions?: TableExportAction[];
+  detailPresentation?: RecordDetailPresentation;
 }
 
 export function AdminDataPage({
@@ -42,6 +45,7 @@ export function AdminDataPage({
   titleLevel,
   onRowClick,
   fetchRowDetail,
+  detailPresentation,
   detailFieldLinks,
   exportActions,
 }: AdminDataPageProps) {
@@ -56,6 +60,7 @@ export function AdminDataPage({
   return (
     <RequirePermission permission={permission}>
       <AdminDataListView
+        detailPresentation={detailPresentation}
         title={displayTitle}
         tableId={derivedSlug ? `admin-${derivedSlug}` : undefined}
         exportFilename={derivedSlug || undefined}

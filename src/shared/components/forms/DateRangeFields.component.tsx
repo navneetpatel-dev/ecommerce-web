@@ -10,9 +10,13 @@ interface DateRangeFieldsProps {
   to: string;
   onFromChange: (value: string) => void;
   onToChange: (value: string) => void;
+  fromLabel?: string;
+  toLabel?: string;
   fromId?: string;
   toId?: string;
   className?: string;
+  /** Inline fields occupy cells in the surrounding filter grid. */
+  layout?: "paired" | "inline";
   fromClassName?: string;
   toClassName?: string;
   disabled?: boolean;
@@ -25,9 +29,12 @@ export function DateRangeFields({
   to,
   onFromChange,
   onToChange,
+  fromLabel = LABELS.reportDateFrom,
+  toLabel = LABELS.reportDateTo,
   fromId = "date-from",
   toId = "date-to",
   className,
+  layout = "paired",
   fromClassName,
   toClassName,
   disabled = false,
@@ -36,9 +43,9 @@ export function DateRangeFields({
   const hint = disabled ? disabledHint : "";
 
   return (
-    <div className={cn(dateRangeFieldsStyles.wrapper, className)}>
+    <div className={cn(dateRangeFieldsStyles[layout], className)}>
       <FormFieldFrame
-        label={LABELS.reportDateFrom}
+        label={fromLabel}
         htmlFor={fromId}
         className={cn(dateRangeFieldsStyles.field, fromClassName)}
       >
@@ -55,7 +62,7 @@ export function DateRangeFields({
         </DisabledActionHint>
       </FormFieldFrame>
       <FormFieldFrame
-        label={LABELS.reportDateTo}
+        label={toLabel}
         htmlFor={toId}
         className={cn(dateRangeFieldsStyles.field, toClassName)}
       >

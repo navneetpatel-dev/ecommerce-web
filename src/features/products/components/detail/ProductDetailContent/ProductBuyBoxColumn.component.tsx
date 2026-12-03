@@ -148,6 +148,7 @@ export function ProductBuyBoxColumn({
 
         <SellerPerksBlock
           product={product}
+          preview={preview}
           freeShippingThreshold={freeShippingThreshold}
           returnWindowDays={returnWindowDays}
           returnsAllowed={returnsAllowed}

@@ -1,3 +1,4 @@
+import { useSignedDocumentPreview } from "@/features/vendors";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LABELS } from "@/shared/constants/labels";
 import { VENDOR_DOCUMENT_CHECKLIST_STATUS } from "@/shared/constants/statuses";
@@ -8,11 +9,13 @@ import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 interface UseKycChecklistInput {
   vendorId: string;
   checklistKey: number;
+  onBehalf?: boolean;
 }
 
 export function useKycChecklist({
   vendorId,
   checklistKey,
+  onBehalf = false,
 }: UseKycChecklistInput) {
   const [items, setItems] = useState<KycChecklistItem[]>([]);
   const [isComplete, setIsComplete] = useState(false);
@@ -24,7 +27,9 @@ export function useKycChecklist({
   const loadChecklist = useCallback(async () => {
     if (!vendorId) return;
     try {
-      const checklist = await vendorsApi.getMyKycChecklist();
+      const checklist = await (onBehalf
+        ? vendorsApi.getKycChecklist(vendorId)
+        : vendorsApi.getMyKycChecklist());
       setItems(checklist.items);
       setIsComplete(checklist.isComplete);
       setChecklistError(null);
@@ -34,7 +39,7 @@ export function useKycChecklist({
       );
       setItems([]);
     }
-  }, [vendorId]);
+  }, [onBehalf, vendorId]);
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -42,10 +47,16 @@ export function useKycChecklist({
     });
   }, [loadChecklist, checklistKey]);
 
+  const documentPreview = useSignedDocumentPreview();
+
   const openKycDocument = async (documentId: string) => {
+    const opener = document.activeElement;
     try {
       const { url } = await vendorsApi.getDocumentViewUrl(documentId);
-      window.open(url, "_blank", "noopener,noreferrer");
+      const originalUrl = items.find(
+        (item) => item.documentId === documentId,
+      )?.url;
+      documentPreview.openDocument(documentId, url, originalUrl, opener);
     } catch (err) {
       setKycMessage(getApiErrorMessage(err, LABELS.couldNotOpenDocument));
     }
@@ -58,7 +69,10 @@ export function useKycChecklist({
     setKycSaving(true);
     setKycMessage(null);
     try {
-      await vendorsApi.uploadMyDocument({ type: documentType, url });
+      const document = { type: documentType, url };
+      await (onBehalf
+        ? vendorsApi.uploadDocument(vendorId, document)
+        : vendorsApi.uploadMyDocument(document));
       setKycMessage(LABELS.kycDocumentUploaded);
       await loadChecklist();
     } catch (err) {
@@ -86,6 +100,7 @@ export function useKycChecklist({
   };
 
   return {
+    documentPreview,
     items,
     isComplete,
     checklistError,

@@ -8,7 +8,6 @@ import {
 } from "@/shared/components/ui/select";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
-import { dateRangeToolbarStyles } from "@/shared/styles/forms/dateRangeToolbar.styles";
 import { adminUsersFiltersLabels } from "@/shared/constants/labels/adminUsersFilters";
 import { AdminSelectFilterField } from "../../shared/AdminSelectFilterField.component";
 import {
@@ -74,6 +73,15 @@ export function AdminUsersFilterFields({
   return (
     <div className={styles.filterPanelStack}>
       <div className={styles.filterGridThree}>
+        <DateRangeFields
+          from={createdFrom}
+          to={createdTo}
+          onFromChange={onCreatedFromChange}
+          onToChange={onCreatedToChange}
+          fromId="admin-users-filter-from"
+          toId="admin-users-filter-to"
+          layout="inline"
+        />
         <FormFieldFrame
           label={adminUsersFiltersLabels.usersStatus}
           htmlFor="admin-users-filter-status"
@@ -139,16 +147,6 @@ export function AdminUsersFilterFields({
           onChange={onMarketingConsentChange}
         />
       </div>
-
-      <DateRangeFields
-        from={createdFrom}
-        to={createdTo}
-        onFromChange={onCreatedFromChange}
-        onToChange={onCreatedToChange}
-        fromId="admin-users-filter-from"
-        toId="admin-users-filter-to"
-        className={dateRangeToolbarStyles.dateFields}
-      />
     </div>
   );
 }

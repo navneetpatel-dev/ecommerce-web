@@ -8,9 +8,10 @@ import type {
 import { useVendorShopSettingsData } from "./useVendorShopSettingsData.hook";
 import { useVendorShopSettingsSave } from "./useVendorShopSettingsSave.hook";
 
-export function useVendorShopSettingsForm() {
-  const data = useVendorShopSettingsData();
+export function useVendorShopSettingsForm(targetVendorId?: string) {
+  const data = useVendorShopSettingsData(targetVendorId);
   const saveApi = useVendorShopSettingsSave({
+    targetVendorId,
     entityType: data.entityType,
     categoryIds: data.categoryIds,
     returnShippingFee: data.returnShippingFee,

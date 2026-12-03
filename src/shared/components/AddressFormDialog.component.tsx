@@ -59,7 +59,6 @@ export function AddressFormDialog({
         open={open}
         onOpenChange={handleDialogOpenChange}
         icon={MapPin}
-        eyebrow={address ? "Update address" : "New address"}
         title={heading}
         description={description ?? LABELS.addressFormHint}
         size="lg"

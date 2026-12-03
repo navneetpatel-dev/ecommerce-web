@@ -76,12 +76,14 @@ export function useTicketReply(
   const onSend = async (
     attachments: TicketAttachmentInput[],
     blocked: boolean,
+    asVendor = false,
   ) => {
     if (!body.trim() || blocked) return false;
     setError(null);
     try {
       await reply.mutateAsync({
         body: body.trim(),
+        asVendor,
         attachmentUrls: attachments.map(({ url, type, durationSeconds }) => ({
           url,
           type,

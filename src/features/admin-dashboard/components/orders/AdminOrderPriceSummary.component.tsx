@@ -1,5 +1,6 @@
 "use client";
 
+import { taxDisplayLabel } from "@/shared/utils/formatting/taxDisplay";
 import { LABELS } from "@/shared/constants/labels";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import type { Order } from "@/shared/api/types";
@@ -13,7 +14,7 @@ export function AdminOrderPriceSummary({ order }: AdminOrderPriceSummaryProps) {
     order.itemsTotal ?? order.merchandiseSubtotal ?? order.totalAmount;
 
   return (
-    <div className="rounded-lg border border-line bg-paper/40 p-4">
+    <div data-dialog-section="surface">
       <h4 className="text-body-sm font-semibold text-ink">
         {LABELS.paymentSplitHeading}
       </h4>
@@ -42,7 +43,7 @@ export function AdminOrderPriceSummary({ order }: AdminOrderPriceSummaryProps) {
         )}
         {order.taxTotal != null && (
           <div className="flex justify-between text-ink-muted">
-            <dt>{LABELS.taxIgst}</dt>
+            <dt>{taxDisplayLabel(order.taxDisplayKey)}</dt>
             <dd className="font-medium text-ink">
               {formatInr(order.taxTotal)}
             </dd>

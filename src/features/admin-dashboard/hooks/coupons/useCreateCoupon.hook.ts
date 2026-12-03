@@ -9,30 +9,42 @@ import { adminKeys } from "../../api/analytics/admin.queries";
 import {
   CouponSchema,
   COUPON_FORM_DEFAULTS,
+  VENDOR_COUPON_FORM_DEFAULTS,
   toCouponCreateBody,
   type CouponFormInput,
 } from "../../schemas/coupons/coupons.schema";
 import { useUnsavedChanges } from "@/shared/hooks/forms/useUnsavedChanges.hook";
 
-export function useCreateCoupon() {
+export function useCreateCoupon(vendorMode = false) {
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
+  const [ownerId, setOwnerId] = useState("");
+  const defaults = vendorMode
+    ? VENDOR_COUPON_FORM_DEFAULTS
+    : COUPON_FORM_DEFAULTS;
 
   const form = useForm<CouponFormInput>({
     resolver: zodResolver(CouponSchema),
     mode: "onTouched",
     reValidateMode: "onChange",
-    defaultValues: COUPON_FORM_DEFAULTS,
+    defaultValues: defaults,
   });
 
   useUnsavedChanges(form.formState.isDirty);
 
   const createCoupon = useMutation({
-    mutationFn: (body: CouponFormInput) =>
-      adminApi.createCoupon(toCouponCreateBody(body)),
+    mutationFn: (values: CouponFormInput) => {
+      const body = toCouponCreateBody(values, {
+        forceVendorId: vendorMode ? ownerId : undefined,
+      });
+      return vendorMode
+        ? adminApi.createVendorCouponOnBehalf(ownerId, body)
+        : adminApi.createCoupon(body);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminKeys.coupons.all });
-      form.reset(COUPON_FORM_DEFAULTS);
+      form.reset(defaults);
+      setOwnerId("");
       setOpen(false);
     },
   });
@@ -46,10 +58,30 @@ export function useCreateCoupon() {
   const setDialogOpen = (next: boolean) => {
     setOpen(next);
     if (!next) {
-      form.reset(COUPON_FORM_DEFAULTS);
+      form.reset(defaults);
+      setOwnerId("");
       createCoupon.reset();
     }
   };
 
-  return { open, setOpen: setDialogOpen, createCoupon, form, formLevelError };
+  const changeOwner = (vendorId: string) => {
+    setOwnerId(vendorId);
+    form.setValue(
+      "applicableScopeIds",
+      form.getValues("applicableScopeType") === "vendor" && vendorId
+        ? [vendorId]
+        : [],
+    );
+    form.setValue("excludedProductIds", []);
+    form.setValue("bundleProductIds", []);
+  };
+  return {
+    open,
+    setOpen: setDialogOpen,
+    createCoupon,
+    form,
+    formLevelError,
+    ownerId,
+    changeOwner,
+  };
 }

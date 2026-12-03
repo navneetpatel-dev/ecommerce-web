@@ -85,7 +85,7 @@ export function SendTestConfirmDialog({
       }
     >
       <div className="space-y-3 text-xs">
-        <div className="rounded-xl border border-line bg-paper/55 divide-y divide-line/50 px-3.5">
+        <div data-dialog-section className="divide-y divide-line/50">
           <div className="flex justify-between gap-4 py-2">
             <span className="text-ink-muted">Recipient</span>
             <span className="font-medium text-ink">

@@ -1,9 +1,10 @@
 "use client";
 
+import { productDetailSectionStyles } from "@/shared/styles/dialogs/dialogComponents.styles";
 import { ChevronRight, ExternalLink, FolderTree } from "lucide-react";
-import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { ViewDetailsDialog } from "@/shared/components/dialogs/ViewDetailsDialog.component";
 import { Button } from "@/shared/components/ui/button";
-import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { PreviewableMediaImage } from "@/shared/components/ImageGallery/PreviewableMediaImage.component";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { LABELS } from "@/shared/constants/labels";
@@ -44,13 +45,11 @@ export function CategoryDetailModal({
   const parentName = typeof parent?.name === "string" ? parent.name : null;
 
   return (
-    <AppDialog
+    <ViewDetailsDialog
       open={Boolean(target)}
       onOpenChange={(open) => !open && onClose()}
       icon={FolderTree}
-      eyebrow="Category details"
       title={name}
-      description={description ?? undefined}
       size="xl"
       footer={
         <div className="flex justify-end">
@@ -66,10 +65,13 @@ export function CategoryDetailModal({
         </div>
       }
     >
-      <div className="rounded-2xl border border-line/80 bg-surface p-4 sm:p-5 shadow-xs space-y-4">
+      <div
+        data-dialog-section="surface"
+        className={productDetailSectionStyles.summary}
+      >
         <div className="flex flex-col sm:flex-row gap-4 items-start">
           <div className="relative size-16 sm:size-20 rounded-xl overflow-hidden border border-line bg-paper shrink-0">
-            <MediaImage
+            <PreviewableMediaImage
               src={imageUrl}
               alt={name}
               sizes="80px"
@@ -110,7 +112,6 @@ export function CategoryDetailModal({
                 <ChevronRight className="size-3" />
               </div>
             )}
-            <h2 className="text-lg sm:text-xl font-bold text-ink">{name}</h2>
             {slug && (
               <div className="flex items-center gap-1.5 font-mono text-xs text-ink-muted">
                 <span>slug: {slug}</span>
@@ -135,7 +136,7 @@ export function CategoryDetailModal({
         onSelectCategory={() => {}}
       />
 
-      <div className="rounded-2xl border border-line/80 bg-surface p-4 shadow-xs flex flex-wrap gap-2">
+      <div className={productDetailSectionStyles.links}>
         {categoryId && (
           <a
             href={`${PATHS.admin.products}?tab=all&categoryId=${categoryId}`}
@@ -157,6 +158,6 @@ export function CategoryDetailModal({
           <ExternalLink className="size-3.5" />
         </a>
       </div>
-    </AppDialog>
+    </ViewDetailsDialog>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { productDetailSectionStyles } from "@/shared/styles/dialogs/dialogComponents.styles";
 import {
   AlertTriangle,
   Clock,
@@ -68,7 +69,10 @@ export function ProductAuditMetaCard({ product }: ProductAuditMetaCardProps) {
   if (!hasAnyData) return null;
 
   return (
-    <div className="rounded-2xl border border-line/80 bg-surface p-4 sm:p-5 shadow-xs space-y-4">
+    <div
+      data-dialog-section="surface"
+      className={productDetailSectionStyles.section}
+    >
       {rejectionReason && (
         <div className="p-4 rounded-xl border border-danger/35 bg-danger-subtle space-y-1.5 shadow-xs">
           <div className="flex items-center gap-2 text-danger font-bold text-xs uppercase tracking-wider">
@@ -82,7 +86,7 @@ export function ProductAuditMetaCard({ product }: ProductAuditMetaCardProps) {
       )}
 
       {moderationNotes && (
-        <div className="p-3.5 rounded-xl border border-line/70 bg-paper/60 space-y-1">
+        <div className={productDetailSectionStyles.value}>
           <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
             Moderator Notes
           </span>
@@ -122,7 +126,7 @@ export function ProductAuditMetaCard({ product }: ProductAuditMetaCardProps) {
       )}
 
       {(seoTitle || seoDescription) && (
-        <div className="p-3.5 rounded-xl border border-line/50 bg-paper/40 space-y-1.5">
+        <div className={productDetailSectionStyles.value}>
           <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
             <Search className="size-3 text-brand" />
             <span>SEO Search Metadata</span>

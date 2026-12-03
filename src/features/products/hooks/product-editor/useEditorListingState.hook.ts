@@ -18,6 +18,7 @@ export function useEditorListingState(
   const listingReview = useListingReview(product);
   const review = {
     notice: listingReview.notice,
+    reviewOption: listingReview.reviewOption,
     fieldNotes:
       product && listingReview.applies ? reviewFieldNotes(product, values) : {},
     confirm: listingReview.confirm,

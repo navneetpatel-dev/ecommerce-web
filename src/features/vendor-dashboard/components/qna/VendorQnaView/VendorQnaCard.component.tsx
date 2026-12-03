@@ -1,5 +1,7 @@
 "use client";
 
+import { Trash2 } from "lucide-react";
+import { AdminConfirmAction } from "@/features/admin-dashboard";
 import { RecordDetailMenu } from "@/shared/components/dialogs/RecordDetailRowAction.component";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
@@ -10,15 +12,24 @@ import { vendorFeedbackViewsStyles as styles } from "../../../styles/reviews/ven
 interface VendorQnaCardProps {
   question: ProductQuestion;
   onOpenAnswer: (questionId: string) => void;
+  onDeleteAnswer?: (answerId: string) => Promise<void>;
 }
 
-export function VendorQnaCard({ question, onOpenAnswer }: VendorQnaCardProps) {
+export function VendorQnaCard({
+  question,
+  onOpenAnswer,
+  onDeleteAnswer,
+}: VendorQnaCardProps) {
   const handleOpenAnswer = () => onOpenAnswer(question.id);
   const vendorAnswer = question.answers?.find((a) => a.authorType === "VENDOR");
+  const deleteAnswer =
+    vendorAnswer && onDeleteAnswer
+      ? () => onDeleteAnswer(vendorAnswer.id)
+      : undefined;
 
   return (
     <article className={styles.card}>
-      <RecordDetailMenu record={question} />
+      <RecordDetailMenu detailPresentation="question" record={question} />
       {question.productName ? (
         <p className={styles.cardSubtitle}>{question.productName}</p>
       ) : null}
@@ -42,6 +53,18 @@ export function VendorQnaCard({ question, onOpenAnswer }: VendorQnaCardProps) {
             >
               Edit Answer
             </Button>
+            {deleteAnswer ? (
+              <AdminConfirmAction
+                inline
+                icon={Trash2}
+                label={LABELS.delete}
+                title="Delete this seller answer?"
+                description={LABELS.deleteAnswerBody}
+                dialogVariant="danger"
+                tone="danger"
+                onConfirm={deleteAnswer}
+              />
+            ) : null}
           </div>
         </div>
       ) : (

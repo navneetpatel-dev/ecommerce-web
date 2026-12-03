@@ -1,4 +1,5 @@
 import { RecordDetailRowAction } from "@/shared/components/dialogs/RecordDetailRowAction.component";
+import { Button } from "@/shared/components/ui/button";
 import { Download } from "lucide-react";
 import { TableRow, TableCell } from "@/shared/components/ui/table";
 import { TableRowActions } from "@/shared/components/DataTable/TableRowActions.component";
@@ -20,6 +21,16 @@ export function CommissionInvoiceTableRow({
     onDownload(invoice.id);
   };
 
+  const detailFooter = (
+    <Button
+      type="button"
+      loading={invoice.isDownloading}
+      onClick={handleDownloadClick}
+    >
+      {LABELS.downloadCommissionInvoice}
+    </Button>
+  );
+
   return (
     <TableRow>
       <TableCell className={styles.tableCellMono}>{invoice.number}</TableCell>
@@ -31,7 +42,13 @@ export function CommissionInvoiceTableRow({
       </TableCell>
       <TableCell className={styles.tableCellActions}>
         <TableRowActions>
-          {invoice.record && <RecordDetailRowAction record={invoice.record} />}
+          {invoice.record && (
+            <RecordDetailRowAction
+              detailPresentation="invoice"
+              record={invoice.record}
+              detailFooter={detailFooter}
+            />
+          )}
           <RowActionButton
             icon={Download}
             label={LABELS.downloadCommissionInvoice}

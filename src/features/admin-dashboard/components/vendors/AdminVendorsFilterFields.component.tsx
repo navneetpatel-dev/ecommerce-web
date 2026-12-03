@@ -4,7 +4,6 @@ import type { ChangeEvent } from "react";
 import { Input } from "@/shared/components/ui/input";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
-import { dateRangeToolbarStyles } from "@/shared/styles/forms/dateRangeToolbar.styles";
 import { VENDOR_ENTITY_TYPE, VENDOR_STATUS } from "@/shared/constants/statuses";
 import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { LABELS } from "@/shared/constants/labels";
@@ -130,17 +129,16 @@ export function AdminVendorsFilterFields({
             className={styles.filterInput}
           />
         </FormFieldFrame>
+        <DateRangeFields
+          from={createdFrom}
+          to={createdTo}
+          onFromChange={onCreatedFromChange}
+          onToChange={onCreatedToChange}
+          fromId="admin-vendors-filter-from"
+          toId="admin-vendors-filter-to"
+          layout="inline"
+        />
       </div>
-
-      <DateRangeFields
-        from={createdFrom}
-        to={createdTo}
-        onFromChange={onCreatedFromChange}
-        onToChange={onCreatedToChange}
-        fromId="admin-vendors-filter-from"
-        toId="admin-vendors-filter-to"
-        className={dateRangeToolbarStyles.dateFields}
-      />
     </div>
   );
 }

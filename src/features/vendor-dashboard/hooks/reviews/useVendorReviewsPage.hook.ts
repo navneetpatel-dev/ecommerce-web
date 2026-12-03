@@ -7,8 +7,9 @@ import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import type { Review } from "@/shared/api/types";
 
-export function useVendorReviewsPage() {
-  const vendorId = useAuthStore((state) => state.currentUser?.vendorId);
+export function useVendorReviewsPage(targetVendorId?: string) {
+  const ownVendorId = useAuthStore((state) => state.currentUser?.vendorId);
+  const vendorId = targetVendorId ?? ownVendorId;
   const [reviews, setReviews] = useState<Review[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -19,8 +20,11 @@ export function useVendorReviewsPage() {
 
     let cancelled = false;
 
-    void reviewsApi
-      .forVendorMe()
+    void (
+      targetVendorId
+        ? reviewsApi.forAdminVendor(targetVendorId)
+        : reviewsApi.forVendorMe()
+    )
       .then((items) => {
         if (!cancelled) {
           setReviews(items);
@@ -40,7 +44,7 @@ export function useVendorReviewsPage() {
     return () => {
       cancelled = true;
     };
-  }, [vendorId]);
+  }, [targetVendorId, vendorId]);
 
   const handleRespond = async (reviewId: string, response: string) => {
     setSubmitting(true);

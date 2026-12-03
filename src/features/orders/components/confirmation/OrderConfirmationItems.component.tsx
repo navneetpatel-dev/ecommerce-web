@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { PreviewableMediaImage } from "@/shared/components/ImageGallery/PreviewableMediaImage.component";
 import { VendorGroupHeader } from "@/shared/components/orders/VendorGroupHeader.component";
 import { VENDOR_GROUP_CARD } from "@/shared/styles/orders/vendorGroupStyles";
 import { PATHS } from "@/shared/constants/paths/paths";
@@ -26,7 +26,7 @@ function OrderLine({ item }: { item: OrderItem }) {
       {/* MediaImage renders <Image fill>, which is absolutely positioned —
           this wrapper must stay `relative` or the thumbnail escapes it. */}
       <div className={styles.lineMediaWrapper}>
-        <MediaImage
+        <PreviewableMediaImage
           src={item.imageUrl}
           alt={item.productName}
           sizes="88px"

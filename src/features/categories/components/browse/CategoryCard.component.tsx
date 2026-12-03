@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
@@ -23,19 +24,21 @@ export function CategoryCard({ category, className, href }: CategoryCardProps) {
   } = useCategoryCardPresentation({ category, href });
 
   return (
-    <Link
-      href={linkHref}
-      className={categoryCardStyles.cardLink(hasImage, className)}
-    >
-      <MediaImage
-        src={imageUrl}
-        alt=""
-        unavailableLabel={unavailableLabel}
-        sizes="(max-width: 640px) 50vw, (max-width: 1280px) 25vw, 20vw"
-        imageClassName={categoryCardStyles.image}
-        onUnavailableChange={handleUnavailableChange}
-      />
-
+    <div className={categoryCardStyles.cardLink(hasImage, className)}>
+      <ImageViewerTrigger
+        src={hasImage ? imageUrl : null}
+        title={category.name}
+        className={categoryCardStyles.preview}
+      >
+        <MediaImage
+          src={imageUrl}
+          alt=""
+          unavailableLabel={unavailableLabel}
+          sizes="(max-width: 640px) 50vw, (max-width: 1280px) 25vw, 20vw"
+          imageClassName={categoryCardStyles.image}
+          onUnavailableChange={handleUnavailableChange}
+        />
+      </ImageViewerTrigger>
       <div
         className={
           hasImage
@@ -45,14 +48,14 @@ export function CategoryCard({ category, className, href }: CategoryCardProps) {
         aria-hidden
       />
 
-      <div className={categoryCardStyles.labelRow}>
+      <Link href={linkHref} className={categoryCardStyles.labelRow}>
         <h3 className={categoryCardStyles.title(hasImage)}>{category.name}</h3>
         <ArrowUpRight
           className={categoryCardStyles.icon(hasImage)}
           strokeWidth={1.5}
           aria-hidden
         />
-      </div>
-    </Link>
+      </Link>
+    </div>
   );
 }

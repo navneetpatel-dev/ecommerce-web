@@ -2,22 +2,25 @@
 
 import { useEffect, useRef } from "react";
 import { motionSafeScrollBehavior } from "@/shared/utils/a11y/scrollMotion";
-import type { ProductImage } from "@/shared/api/types";
+import { Play } from "lucide-react";
+import type { ImageViewerItem } from "@/shared/types/imageViewer.types";
 import { Button } from "@/shared/components/ui/button";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { LABELS } from "@/shared/constants/labels";
 import { cn } from "@/shared/utils/dom/cn";
 import { scrollWithinContainer } from "@/shared/utils/dom/scrollWithinContainer";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
+import { imageLightboxStyles } from "../../styles/image-gallery/imageLightbox.styles";
 
 interface ImageGalleryThumbnailStripProps {
-  images: ProductImage[];
+  images: readonly ImageViewerItem[];
   selectedIndex: number;
   onSelect: (index: number) => void;
   productName: string;
   orientation?: "horizontal" | "vertical" | "responsive";
   className?: string;
   thumbClassName?: string;
+  reviewMedia?: boolean;
 }
 
 export function ImageGalleryThumbnailStrip({
@@ -28,6 +31,7 @@ export function ImageGalleryThumbnailStrip({
   orientation = "horizontal",
   className,
   thumbClassName,
+  reviewMedia = false,
 }: ImageGalleryThumbnailStripProps) {
   const stripRef = useRef<HTMLDivElement>(null);
 
@@ -51,7 +55,11 @@ export function ImageGalleryThumbnailStrip({
     <div
       ref={stripRef}
       role="tablist"
-      aria-label={LABELS.imageGalleryThumbnails}
+      aria-label={
+        reviewMedia
+          ? LABELS.reviewMediaViewerThumbs
+          : LABELS.imageGalleryThumbnails
+      }
       className={cn(
         "flex w-full min-w-0 gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         isHorizontal &&
@@ -79,21 +87,33 @@ export function ImageGalleryThumbnailStrip({
               ? "border-brand ring-1 ring-brand/40"
               : "border-line hover:border-ink/30",
           )}
-          aria-label={formatLabel(LABELS.productImageView, {
-            name: productName,
-            index: index + 1,
-          })}
+          aria-label={
+            reviewMedia
+              ? formatLabel(LABELS.reviewMediaShow, {
+                  index: index + 1,
+                  total: images.length,
+                })
+              : formatLabel(LABELS.productImageView, {
+                  name: productName,
+                  index: index + 1,
+                })
+          }
         >
-          <MediaImage
-            src={img.url}
-            alt={formatLabel(LABELS.productImageView, {
-              name: productName,
-              index: index + 1,
-            })}
-            unavailableLabel={LABELS.imageNotAvailable}
-            sizes="72px"
-            imageClassName="object-cover"
-          />
+          {img.kind === "video" ? (
+            <Play className={imageLightboxStyles.videoThumb} aria-hidden />
+          ) : (
+            <MediaImage
+              src={img.url}
+              alt={formatLabel(LABELS.productImageView, {
+                name: productName,
+                index: index + 1,
+              })}
+              unavailableLabel={LABELS.imageNotAvailable}
+              sizes="72px"
+              unoptimized={img.unoptimized}
+              imageClassName="object-cover"
+            />
+          )}
         </Button>
       ))}
     </div>

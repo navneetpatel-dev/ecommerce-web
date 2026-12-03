@@ -44,11 +44,24 @@ export type VendorShop = {
 };
 
 export const vendorApi = {
-  summary: () => apiClient.get<VendorSummary>(API.vendors.dashboardSummary),
-  analytics: () =>
-    apiClient.get<VendorAnalytics>(API.vendors.dashboardAnalytics),
+  summary: (target?: string) =>
+    apiClient.get<VendorSummary>(
+      target
+        ? API.vendors.adminDashboardSummary(target)
+        : API.vendors.dashboardSummary,
+    ),
+  analytics: (target?: string) =>
+    apiClient.get<VendorAnalytics>(
+      target
+        ? API.vendors.adminDashboardAnalytics(target)
+        : API.vendors.dashboardAnalytics,
+    ),
   lowStock: inventoryApi.lowStock,
   getMyShop: () => apiClient.get<VendorShop>(API.vendors.me),
+  getShopById: (id: string) =>
+    apiClient.get<VendorShop>(API.vendors.detail(id)),
+  updateShopById: (id: string, body: Record<string, unknown>) =>
+    apiClient.patch<VendorShop>(API.vendors.detail(id), body),
   updateMyShop: (body: {
     returnShippingFee?: number | null;
     logoUrl?: string | null;

@@ -11,7 +11,7 @@ import type { VendorEntityType } from "@/shared/constants/statuses";
 
 type ShopResponse = Awaited<ReturnType<typeof vendorApi.getMyShop>>;
 
-export function useVendorShopSettingsData() {
+export function useVendorShopSettingsData(targetVendorId?: string) {
   const [vendorId, setVendorId] = useState("");
   const [returnShippingFee, setReturnShippingFee] = useState<number | null>(
     null,
@@ -49,16 +49,27 @@ export function useVendorShopSettingsData() {
   }, []);
 
   useEffect(() => {
-    vendorApi
-      .getMyShop()
+    let active = true;
+    const load = targetVendorId
+      ? vendorApi.getShopById(targetVendorId)
+      : vendorApi.getMyShop();
+    load
       .then((shop) => {
+        if (!active) return;
         setVendorId(shop.id);
         setBusinessName(shop.businessName);
         applyShop(shop);
       })
-      .catch(() => setLoadError(LABELS.couldNotLoadVendorShopSettings))
-      .finally(() => setLoading(false));
-  }, [applyShop]);
+      .catch(() => {
+        if (active) setLoadError(LABELS.couldNotLoadVendorShopSettings);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [applyShop, targetVendorId]);
 
   return {
     vendorId,

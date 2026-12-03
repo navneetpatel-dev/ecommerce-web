@@ -4,7 +4,6 @@ import type { CashbackOffer } from "@/features/cashback";
 import { DataTable } from "@/shared/components/DataTable";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
-import { dateRangeToolbarStyles } from "@/shared/styles/forms/dateRangeToolbar.styles";
 import {
   ResponsiveFiltersPanel,
   ResponsiveSearchBar,
@@ -117,22 +116,22 @@ function AdminCashbackOffersContent() {
                 options={PAYMENT_OPTIONS}
                 onChange={page.filters.onPaymentMethodChange}
               />
+              <DateRangeFields
+                from={page.filters.startsFrom}
+                to={page.filters.endsTo}
+                onFromChange={page.filters.onStartsFromChange}
+                onToChange={page.filters.onEndsToChange}
+                fromId="cashback-offers-filter-from"
+                toId="cashback-offers-filter-to"
+                layout="inline"
+              />
             </div>
-
-            <DateRangeFields
-              from={page.filters.startsFrom}
-              to={page.filters.endsTo}
-              onFromChange={page.filters.onStartsFromChange}
-              onToChange={page.filters.onEndsToChange}
-              fromId="cashback-offers-filter-from"
-              toId="cashback-offers-filter-to"
-              className={dateRangeToolbarStyles.dateFields}
-            />
           </div>
         </ResponsiveFiltersPanel>
       </div>
 
       <DataTable
+        detailPresentation="cashbackOffer"
         ariaLabel={LABELS.cashbackOffersTableAria}
         columns={page.columns}
         rows={page.rows}

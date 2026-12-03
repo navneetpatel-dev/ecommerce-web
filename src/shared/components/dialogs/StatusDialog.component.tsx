@@ -33,6 +33,7 @@ export function StatusDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        mobileLayout="compact"
         className={isWide ? styles.contentWide : styles.content}
         bodyClassName={styles.body}
         closeButtonPlacement="corner"

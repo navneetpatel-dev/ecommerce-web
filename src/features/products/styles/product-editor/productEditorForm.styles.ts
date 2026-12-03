@@ -40,10 +40,8 @@ export const productEditorFormStyles = {
     "after:absolute after:left-0 after:top-1/2 after:h-px after:w-2 after:bg-line-strong/40 @[17rem]:after:w-3.5",
   colSpan2: "sm:col-span-2",
   detailsContent: "gap-x-6 gap-y-8",
-  pricingGroup:
-    "space-y-5 rounded-lg border border-line bg-paper/30 p-5 sm:col-span-2 sm:p-6",
-  pricePreview:
-    "space-y-2 rounded-lg border border-line bg-surface px-4 py-3.5",
+  pricingGroup: "min-w-0 space-y-5 border-t border-line/60 pt-5 sm:col-span-2",
+  pricePreview: "space-y-2 border-b border-line/50 py-3.5",
   pricePreviewTitle:
     "text-caption font-semibold uppercase tracking-wide text-ink-muted",
   pricePreviewLine: "flex flex-wrap items-center gap-x-3 gap-y-1.5",

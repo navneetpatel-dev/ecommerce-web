@@ -9,13 +9,32 @@ export type RecordDetailField = {
   key: string;
   label: string;
   value: unknown;
+  displayValue?: string;
 };
 
 export const isMoneyKey = (k: string): boolean => {
-  if (k === "priceBandThreshold") return true;
+  if (
+    k === "priceBandThreshold" ||
+    k === "maxCashback" ||
+    k === "minOrderValue" ||
+    k === "revenue" ||
+    k === "pendingNet" ||
+    k === "settledNet" ||
+    k === "payoutPaid" ||
+    k === "payoutFailed" ||
+    k === "amountInr" ||
+    k === "freeShippingThreshold" ||
+    k === "salesNet" ||
+    k === "discountCost" ||
+    k === "netPayout" ||
+    k === "shippingCost" ||
+    k === "shippingCharged" ||
+    k === "couponSavings"
+  )
+    return true;
   const lower = k.toLowerCase();
   if (
-    lower.includes("count") ||
+    lower.endsWith("count") ||
     lower.includes("quantity") ||
     lower.includes("rate") ||
     lower.includes("percent")
@@ -81,6 +100,7 @@ export function getRecordDetailTitle(record: Record<string, unknown>): string {
     record.businessName,
     record.productName,
     record.customerName,
+    record.invoiceNumber,
     record.vendorName,
     record.actorName,
     record.categoryName,

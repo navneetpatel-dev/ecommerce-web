@@ -6,7 +6,7 @@ export const vendorKycDocumentsDialogStyles = {
   emptyText: "py-6 text-center text-body text-ink-muted",
   list: "space-y-3",
   itemCard:
-    "group flex flex-col gap-3 rounded-lg border border-line bg-surface p-3.5 sm:p-4 transition-all hover:border-line-strong",
+    "group flex min-w-0 flex-col gap-3 border-b border-line/60 py-3.5 sm:py-4",
   itemHeader:
     "flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3",
   itemInfo: "flex min-w-0 items-center gap-3",

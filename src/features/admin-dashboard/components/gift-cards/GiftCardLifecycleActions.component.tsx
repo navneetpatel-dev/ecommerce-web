@@ -157,10 +157,7 @@ export function GiftCardLifecycleActions({
             </p>
           ) : (
             timelineEvents.map((ev) => (
-              <div
-                key={ev.id}
-                className="rounded-md border border-border/70 bg-muted/20 p-3 text-body-sm"
-              >
+              <div key={ev.id} data-dialog-section className="text-body-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-semibold text-foreground">
                     {ev.action.replace(/_/g, " ")}

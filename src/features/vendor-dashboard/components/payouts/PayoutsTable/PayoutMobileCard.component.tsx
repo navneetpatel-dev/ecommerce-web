@@ -13,7 +13,7 @@ export function PayoutMobileCard({ row }: PayoutMobileCardProps) {
       <div className={payoutsTableStyles.mobileCardHeader}>
         <p className={payoutsTableStyles.mobileCardPeriod}>{row.periodLabel}</p>
         <StatusBadge status={row.status} />
-        <RecordDetailMenu record={row.record} />
+        <RecordDetailMenu detailPresentation="payout" record={row.record} />
       </div>
       <p className={payoutsTableStyles.mobileCardAmount}>{row.amountLabel}</p>
       {row.breakdownLabel ? (

@@ -8,9 +8,9 @@ function formatShortDate(iso: string): string {
   return date.toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
 }
 
-export function useVendorAnalyticsPanel() {
+export function useVendorAnalyticsPanel(targetVendorId?: string) {
   const { analytics, isLoading, isError, error, refetch } =
-    useVendorAnalytics();
+    useVendorAnalytics(targetVendorId);
   const colors = useChartThemeColors();
 
   const chartData = useMemo(

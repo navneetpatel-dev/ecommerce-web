@@ -33,7 +33,12 @@ export function SortBottomSheet({
   const selected = shownSort(sort, searching);
 
   return (
-    <BottomSheet open={open} onClose={onClose} title={LABELS.sort}>
+    <BottomSheet
+      open={open}
+      onClose={onClose}
+      title={LABELS.sort}
+      hideFrom="xl"
+    >
       <div className={productListingPageStyles.sortOptionsList}>
         {options.map((option) => (
           <SelectableOptionButton

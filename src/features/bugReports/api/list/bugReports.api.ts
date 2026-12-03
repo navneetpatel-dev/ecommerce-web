@@ -111,9 +111,15 @@ export type BugListParams = {
 };
 
 export const bugReportsApi = {
-  create: (body: CreateBugReportBody, pageUrl?: string | null) =>
+  create: (
+    body: CreateBugReportBody,
+    pageUrl?: string | null,
+    targetVendorId?: string,
+  ) =>
     apiClient.post<BugReport>(
-      API.bugReports.root,
+      targetVendorId
+        ? API.bugReports.adminVendor(targetVendorId)
+        : API.bugReports.root,
       body,
       pageUrl ? { headers: { "X-Page-Url": pageUrl } } : undefined,
     ),

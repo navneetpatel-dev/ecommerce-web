@@ -2,7 +2,6 @@
 
 import { TicketPercent } from "lucide-react";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { FormError } from "@/shared/components/forms/FormError.component";
 import { LABELS } from "@/shared/constants/labels";
 import type { Coupon } from "@/shared/api/types";
@@ -35,7 +34,6 @@ export function EditCouponDialog({
       open
       onOpenChange={handleOpenChange}
       icon={TicketPercent}
-      eyebrow="Coupons & discounts"
       title={LABELS.editCoupon}
       description={
         vendorMode ? LABELS.couponEditNeedsApproval : `Editing ${coupon.code}`
@@ -44,30 +42,24 @@ export function EditCouponDialog({
       submitting={edit.isPending}
       hideFooter
     >
-      <AppDialogSection
-        title="Coupon configuration"
-        hint={edit.keptTiersNote ?? "Update discount rules, limits, and dates."}
-        icon={TicketPercent}
-      >
-        {edit.keptTiersNote ? (
-          <p className={styles.keptTiersNote}>{edit.keptTiersNote}</p>
-        ) : null}
-        <form onSubmit={edit.onSubmit}>
-          <CreateCouponForm
-            form={edit.form}
-            isPending={edit.isPending}
-            vendorMode={vendorMode}
-            vendorId={vendorId}
-            submitLabel={LABELS.saveCoupon}
-            editing
-            lockCodeAndType={coupon.usedCount > 0}
-          />
-          <FormError
-            error={edit.formLevelError}
-            fallback={LABELS.couldNotSaveCoupon}
-          />
-        </form>
-      </AppDialogSection>
+      {edit.keptTiersNote ? (
+        <p className={styles.keptTiersNote}>{edit.keptTiersNote}</p>
+      ) : null}
+      <form onSubmit={edit.onSubmit}>
+        <CreateCouponForm
+          form={edit.form}
+          isPending={edit.isPending}
+          vendorMode={vendorMode}
+          vendorId={vendorId}
+          submitLabel={LABELS.saveCoupon}
+          editing
+          lockCodeAndType={coupon.usedCount > 0}
+        />
+        <FormError
+          error={edit.formLevelError}
+          fallback={LABELS.couldNotSaveCoupon}
+        />
+      </form>
     </AppDialog>
   );
 }

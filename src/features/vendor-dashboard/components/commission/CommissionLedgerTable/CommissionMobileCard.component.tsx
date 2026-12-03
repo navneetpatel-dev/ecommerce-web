@@ -15,7 +15,7 @@ export function CommissionMobileCard({ row }: CommissionMobileCardProps) {
           {row.dateLabel}
         </p>
         <StatusBadge status={row.status} />
-        <RecordDetailMenu record={row.record} />
+        <RecordDetailMenu detailPresentation="commission" record={row.record} />
       </div>
       <dl className={commissionLedgerTableStyles.mobileGrid}>
         <div>

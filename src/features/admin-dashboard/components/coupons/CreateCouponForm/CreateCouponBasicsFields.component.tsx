@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { Controller } from "react-hook-form";
 import type { CouponFormInput } from "../../../schemas/coupons/coupons.schema";
@@ -36,9 +37,16 @@ export function CreateCouponBasicsFields({
   lockCodeAndType = false,
 }: CreateCouponBasicsFieldsProps) {
   const { register, control } = form;
+  const typeId = useId();
+  const discountBearerId = useId();
 
   return (
-    <FormSection title={LABELS.couponSectionBasics} columns={1}>
+    <FormSection
+      title={
+        hideCodeField ? LABELS.bulkCouponRules : LABELS.couponSectionBasics
+      }
+      columns={1}
+    >
       {!hideCodeField ? (
         <FormFieldFrame
           label={LABELS.couponCode}
@@ -57,53 +65,65 @@ export function CreateCouponBasicsFields({
         </FormFieldFrame>
       ) : null}
 
-      <FormFieldFrame
-        label={LABELS.couponType}
-        required
-        error={showError("type")}
+      <div
+        className={
+          hideCodeField
+            ? createCouponFormStyles.gridSm2
+            : createCouponFormStyles.basicsFields
+        }
       >
-        <Controller
-          name="type"
-          control={control}
-          render={({ field }) => (
-            <Select
-              value={field.value}
-              onValueChange={field.onChange}
-              disabled={lockCodeAndType}
-            >
-              <SelectTrigger
-                className={cn(
-                  hasError("type") && createCouponFormStyles.borderDanger,
-                )}
+        <FormFieldFrame
+          label={LABELS.couponType}
+          htmlFor={typeId}
+          required
+          error={showError("type")}
+        >
+          <Controller
+            name="type"
+            control={control}
+            render={({ field }) => (
+              <Select
+                value={field.value}
+                onValueChange={field.onChange}
+                disabled={lockCodeAndType}
               >
-                <SelectValue placeholder={LABELS.couponType} />
-              </SelectTrigger>
-              <SelectContent>
-                {COUPON_TYPES.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          )}
-        />
-      </FormFieldFrame>
+                <SelectTrigger
+                  id={typeId}
+                  className={cn(
+                    hasError("type") && createCouponFormStyles.borderDanger,
+                  )}
+                >
+                  <SelectValue placeholder={LABELS.couponType} />
+                </SelectTrigger>
+                <SelectContent>
+                  {COUPON_TYPES.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          />
+        </FormFieldFrame>
 
-      <FormFieldFrame
-        label={LABELS.discountBearer}
-        hint={LABELS.discountBearerHint}
-      >
-        <Input
-          value={
-            vendorMode
-              ? LABELS.discountBearerVendor
-              : LABELS.discountBearerPlatform
-          }
-          disabled
-          readOnly
-        />
-      </FormFieldFrame>
+        <FormFieldFrame
+          label={LABELS.discountBearer}
+          htmlFor={discountBearerId}
+          hint={LABELS.discountBearerHint}
+        >
+          <Input
+            id={discountBearerId}
+            value={
+              vendorMode
+                ? LABELS.discountBearerVendor
+                : LABELS.discountBearerPlatform
+            }
+            disabled
+            readOnly
+          />
+        </FormFieldFrame>
+      </div>
 
       <div className={createCouponFormStyles.gridSm2}>
         <FormFieldFrame

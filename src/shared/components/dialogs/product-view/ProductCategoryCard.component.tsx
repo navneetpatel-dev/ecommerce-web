@@ -1,5 +1,6 @@
 "use client";
 
+import { productDetailSectionStyles } from "@/shared/styles/dialogs/dialogComponents.styles";
 import { FolderTree, ExternalLink, ChevronRight } from "lucide-react";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
@@ -56,7 +57,10 @@ export function ProductCategoryCard({
   };
 
   return (
-    <div className="rounded-2xl border border-line/80 bg-surface p-4 sm:p-5 shadow-xs space-y-4">
+    <div
+      data-dialog-section="surface"
+      className={productDetailSectionStyles.section}
+    >
       <div className="flex items-center justify-between pb-3 border-b border-line/60 flex-wrap gap-2">
         <div className="flex items-center gap-2 text-ink font-semibold text-body-sm">
           <FolderTree className="size-4 text-brand" aria-hidden />
@@ -87,7 +91,7 @@ export function ProductCategoryCard({
         </div>
       </div>
 
-      <div className="p-3.5 rounded-xl border border-line/60 bg-paper/60 space-y-2">
+      <div className={productDetailSectionStyles.value}>
         <div className="flex items-center gap-2 flex-wrap">
           {parentName && (
             <div className="inline-flex items-center gap-1 text-xs text-ink-muted">

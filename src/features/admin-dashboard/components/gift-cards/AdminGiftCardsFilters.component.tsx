@@ -1,7 +1,7 @@
 "use client";
 
 import type { ChangeEvent } from "react";
-import { DateTimePicker } from "@/shared/components/DateTimePicker";
+import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
 import {
   Select,
   SelectContent,
@@ -103,6 +103,17 @@ export function AdminGiftCardsFilters({
         searchBar={searchBar}
       >
         <div className={styles.filterGridThree}>
+          <DateRangeFields
+            layout="inline"
+            fromLabel="Issued from"
+            toLabel="Issued to"
+            fromId="admin-gift-cards-filter-from"
+            toId="admin-gift-cards-filter-to"
+            from={purchasedFrom}
+            to={purchasedTo}
+            onFromChange={onPurchasedFromChange}
+            onToChange={onPurchasedToChange}
+          />
           <FormFieldFrame
             label={LABELS.status}
             htmlFor="admin-gift-cards-filter-status"
@@ -141,32 +152,6 @@ export function AdminGiftCardsFilters({
                 <SelectItem value="90">Next 90 days</SelectItem>
               </SelectContent>
             </Select>
-          </FormFieldFrame>
-
-          <FormFieldFrame
-            label="Issued from"
-            htmlFor="admin-gift-cards-filter-from"
-          >
-            <DateTimePicker
-              id="admin-gift-cards-filter-from"
-              mode="date"
-              value={purchasedFrom}
-              maxDate={purchasedTo || undefined}
-              onChange={onPurchasedFromChange}
-            />
-          </FormFieldFrame>
-
-          <FormFieldFrame
-            label="Issued to"
-            htmlFor="admin-gift-cards-filter-to"
-          >
-            <DateTimePicker
-              id="admin-gift-cards-filter-to"
-              mode="date"
-              value={purchasedTo}
-              min={purchasedFrom || undefined}
-              onChange={onPurchasedToChange}
-            />
           </FormFieldFrame>
 
           <GiftCardAmountFilters

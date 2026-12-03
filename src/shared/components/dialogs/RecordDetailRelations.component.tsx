@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { PreviewableMediaImage } from "@/shared/components/ImageGallery/PreviewableMediaImage.component";
 import { useRecordRelation } from "@/shared/hooks/dialogs/useRecordRelation.hook";
 import {
   getRecordRelations,
@@ -15,7 +15,7 @@ export function RelatedRecordCard({ item }: { item: RelatedItem }) {
   return (
     <div className={styles.card}>
       <div className={styles.image}>
-        <MediaImage
+        <PreviewableMediaImage
           src={item.imageUrl}
           alt={item.name}
           sizes="48px"
@@ -71,7 +71,11 @@ export function RecordDetailRelation({
 }) {
   const view = useRecordRelation(relation);
   return (
-    <section className={styles.section} aria-label={relation.label}>
+    <section
+      data-dialog-section="surface"
+      className={styles.section}
+      aria-label={relation.label}
+    >
       <div className={styles.heading}>
         <span>{relation.label}</span>
         <div className={styles.meta}>

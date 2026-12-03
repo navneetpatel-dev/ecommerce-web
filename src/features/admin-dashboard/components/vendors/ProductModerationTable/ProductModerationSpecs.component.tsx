@@ -1,5 +1,6 @@
 "use client";
 
+import { moderationMetadataStyles } from "../../../styles/vendors/productModerationMetadata.styles";
 import { LABELS } from "@/shared/constants/labels";
 
 interface ProductModerationSpecsProps {
@@ -39,7 +40,7 @@ export function ProductModerationSpecs({ specs }: ProductModerationSpecsProps) {
       </h4>
       <dl className="grid grid-cols-2 gap-2 text-caption">
         {entries.map(([key, val]) => (
-          <div key={key} className="rounded border border-line/40 p-2">
+          <div key={key} className={moderationMetadataStyles.spec}>
             <dt className="text-ink-muted">{key}</dt>
             <dd className="font-medium text-ink">{val}</dd>
           </div>

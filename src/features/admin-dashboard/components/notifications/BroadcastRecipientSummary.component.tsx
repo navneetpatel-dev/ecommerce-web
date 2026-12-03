@@ -1,5 +1,6 @@
 "use client";
 
+import { broadcastModalStyles } from "../../styles/notifications/broadcastModal.styles";
 import { Loader2, Users } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
@@ -30,8 +31,11 @@ export function BroadcastRecipientSummary({
   loadingMore,
 }: BroadcastRecipientSummaryProps) {
   return (
-    <div className="flex flex-col rounded-xl border border-line/80 bg-surface overflow-hidden h-full min-h-[20rem]">
-      <div className="border-b border-line/80 px-4 py-3.5 space-y-3 bg-paper/50 shrink-0">
+    <div
+      data-dialog-section="surface"
+      className={broadcastModalStyles.audiencePane}
+    >
+      <div className={broadcastModalStyles.audienceToolbar}>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-sm font-semibold text-ink">
             <Users className="size-4 text-brand shrink-0" />
@@ -54,10 +58,7 @@ export function BroadcastRecipientSummary({
               { label: "In-App", value: preview?.inAppEligible ?? 0 },
             ] as const
           ).map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-lg border border-line/60 bg-surface px-3 py-2"
-            >
+            <div key={stat.label} className={broadcastModalStyles.audienceStat}>
               <p className="text-[11px] text-ink-muted">{stat.label}</p>
               {previewLoading ? (
                 <Skeleton className="mt-1 h-5 w-12" />

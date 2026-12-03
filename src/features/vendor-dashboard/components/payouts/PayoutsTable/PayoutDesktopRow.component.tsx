@@ -24,7 +24,7 @@ export function PayoutDesktopRow({ row }: PayoutDesktopRowProps) {
       </TableCell>
       <TableCell className={payoutsTableStyles.desktopCell}>
         <StatusBadge status={row.status} />
-        <RecordDetailMenu record={row.record} />
+        <RecordDetailMenu detailPresentation="payout" record={row.record} />
       </TableCell>
       <TableCell className={payoutsTableStyles.desktopCellMuted}>
         {row.detailsLabel}

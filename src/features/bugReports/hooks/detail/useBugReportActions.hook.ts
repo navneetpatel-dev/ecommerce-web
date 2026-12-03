@@ -79,9 +79,8 @@ export function useBugReportActions(
 
   const progress = useMemo(() => statusTimeline(report), [report]);
   const canReportStillHappening =
-    mode === "reporter" &&
-    (report.status === BUG_REPORT_STATUS.FIXED ||
-      report.status === BUG_REPORT_STATUS.VERIFIED);
+    report.status === BUG_REPORT_STATUS.FIXED ||
+    report.status === BUG_REPORT_STATUS.VERIFIED;
   const automaticallyVerified =
     report.verifiedAt != null &&
     Boolean(

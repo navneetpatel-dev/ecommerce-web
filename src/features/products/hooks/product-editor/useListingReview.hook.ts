@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { LABELS } from "@/shared/constants/labels";
+import { LABELS, ROLES } from "@/shared/constants/labels";
 import { PRODUCT_STATUS } from "@/shared/constants/statuses";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import { isApprovedListing } from "../../utils/product-editor/listingRules";
@@ -18,15 +18,32 @@ export interface ReviewConfirm {
 /**
  * Mirrors the API's review rule: a vendor changing the pricing of an approved listing (on sale or
  * paused) sends it back for approval, so they are told on the form and asked before it is sent.
- * The platform's own edits are never sent back.
+ * Super Admin can opt in when editing a Vendor listing.
  */
 export function useListingReview(
-  product: { status?: string | null } | null | undefined,
+  product:
+    | { id?: string; vendorId?: string | null; status?: string | null }
+    | null
+    | undefined,
 ) {
-  const inOwnStore = Boolean(
-    useAuthStore((state) => state.currentUser)?.vendorId,
+  const user = useAuthStore((state) => state.currentUser);
+  const inOwnStore = Boolean(user?.vendorId);
+  const approved = isApprovedListing(product?.status);
+  const mayChooseReview = Boolean(
+    approved && product?.vendorId && user?.role === ROLES.SUPER_ADMIN,
   );
-  const applies = inOwnStore && isApprovedListing(product?.status);
+  const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
+  const optedIn = Boolean(
+    mayChooseReview && product?.id && selectedProduct === product.id,
+  );
+  const reviewOption = mayChooseReview
+    ? {
+        checked: optedIn,
+        onChange: (checked: boolean) =>
+          setSelectedProduct(checked ? (product?.id ?? null) : null),
+      }
+    : undefined;
+  const applies = approved && (inOwnStore || optedIn);
   const [pending, setPending] = useState<{ proceed: Proceed } | null>(null);
 
   const ask = useCallback((proceed: Proceed) => setPending({ proceed }), []);
@@ -49,5 +66,5 @@ export function useListingReview(
     cancel,
   };
 
-  return { applies, notice, ask, confirm };
+  return { applies, notice, ask, confirm, reviewOption, optedIn };
 }

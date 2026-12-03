@@ -11,7 +11,10 @@ import type {
 const root = "/api/products/imports";
 export const importApi = {
   fields: () => apiClient.get<ImportFields>(`${root}/fields`),
-  history: () => apiClient.get<ImportHistory[]>(root),
+  history: (vendorId?: string) =>
+    apiClient.get<ImportHistory[]>(
+      vendorId ? `${root}?vendorId=${encodeURIComponent(vendorId)}` : root,
+    ),
   get: (id: string) => apiClient.get<ImportSession>(`${root}/${id}`),
   create: (file: File, vendorId?: string) =>
     postFile<ImportSession>(root, file, vendorId ? { vendorId } : {}),

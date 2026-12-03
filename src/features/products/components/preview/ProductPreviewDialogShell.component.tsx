@@ -2,13 +2,7 @@
 
 import type { MouseEvent, ReactNode } from "react";
 import { Eye } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { ViewDetailsDialog } from "@/shared/components/dialogs/ViewDetailsDialog.component";
 import { LABELS } from "@/shared/constants/labels";
 import { productPreviewStyles as styles } from "../../styles/preview/productPreview.styles";
 
@@ -40,22 +34,19 @@ export function ProductPreviewDialogShell({
   children,
 }: ProductPreviewDialogShellProps) {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={styles.dialogContent}>
-        <DialogHeader className={styles.header}>
-          <DialogTitle className={styles.title}>
-            <Eye className={styles.titleIcon} aria-hidden />
-            {LABELS.customerPreviewTitle}
-          </DialogTitle>
-          <DialogDescription className={styles.description}>
-            {LABELS.customerPreviewBody}
-          </DialogDescription>
-        </DialogHeader>
-        {notice}
-        <div className={styles.page} onClickCapture={keepPreviewOnPage}>
-          {children}
-        </div>
-      </DialogContent>
-    </Dialog>
+    <ViewDetailsDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      icon={Eye}
+      title={LABELS.customerPreviewTitle}
+      description={LABELS.customerPreviewBody}
+      contentClassName={styles.dialogContent}
+      hideFooter
+    >
+      {notice}
+      <div className={styles.page} onClickCapture={keepPreviewOnPage}>
+        {children}
+      </div>
+    </ViewDetailsDialog>
   );
 }

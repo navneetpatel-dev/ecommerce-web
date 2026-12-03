@@ -21,6 +21,8 @@ export const PRODUCT_DETAIL_CONTENT_STYLES = {
 
   // SellerPerksBlock
   soldByCard: "rounded-lg border border-line bg-surface px-3 py-3",
+  previewSeller: "py-3",
+  previewPerk: "flex min-w-0 items-start gap-2.5 border-b border-line/60 py-3",
   soldByText: "text-body-sm text-ink-muted",
   soldByLink: "font-medium text-brand underline-offset-2 hover:underline",
   perksGrid: "grid gap-2.5 sm:grid-cols-2",
@@ -48,6 +50,7 @@ export const PRODUCT_DETAIL_CONTENT_STYLES = {
   // PurchasePanel
   purchasePanelRoot:
     "space-y-3 rounded-xl border border-line bg-paper/50 p-3 sm:p-4",
+  previewPurchasePanel: "min-w-0 space-y-3 py-3",
   helperText: "text-body-sm text-info",
   outOfStockStack: "space-y-2",
   actionRow:

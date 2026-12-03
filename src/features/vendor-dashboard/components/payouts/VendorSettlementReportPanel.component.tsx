@@ -16,7 +16,9 @@ import {
   SETTLEMENT_PANEL_TITLE,
 } from "../../styles/payouts/vendorSettlementReportPanel.styles";
 
-export function VendorSettlementReportPanel() {
+export function VendorSettlementReportPanel({
+  targetVendorId,
+}: { targetVendorId?: string } = {}) {
   const {
     vendorId,
     from,
@@ -34,7 +36,7 @@ export function VendorSettlementReportPanel() {
     exportExcel,
     exportCsv,
     exportPdf,
-  } = useVendorSettlementReportPanel();
+  } = useVendorSettlementReportPanel(targetVendorId);
 
   const isLoadDisabled = loading || !vendorId || controlsDisabled;
   const loadButtonHint = controlsDisabled

@@ -98,6 +98,7 @@ export function CategoriesTable({
             </p>
           ) : null}
           <DataTable
+            detailPresentation="category"
             ariaLabel={LABELS.categoriesTableAria}
             columns={columns}
             rows={rows}

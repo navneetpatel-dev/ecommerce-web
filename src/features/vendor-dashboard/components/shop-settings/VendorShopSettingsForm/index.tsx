@@ -27,6 +27,7 @@ interface VendorShopSettingsFormProps {
   entityType: VendorEntityType | null;
   categoryIds: string[];
   checklistKey: number;
+  onBehalf?: boolean;
   message?: string | null;
   saving: boolean;
   onReturnShippingFeeChange: (value: number | null) => void;
@@ -57,6 +58,7 @@ export function VendorShopSettingsForm({
   entityType,
   categoryIds,
   checklistKey,
+  onBehalf,
   message,
   saving,
   onReturnShippingFeeChange,
@@ -123,6 +125,7 @@ export function VendorShopSettingsForm({
           vendorId={vendorId}
           saving={saving}
           checklistKey={checklistKey}
+          onBehalf={onBehalf}
         />
 
         <FulfillmentSection

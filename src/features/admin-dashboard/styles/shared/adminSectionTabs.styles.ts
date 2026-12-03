@@ -21,6 +21,10 @@ export const adminSectionTabsStyles = {
     "flex h-10 w-full items-center gap-1 rounded-lg border border-line",
     "bg-paper p-1 lg:w-fit lg:shrink-0",
   ),
+  tabsListCompactWrapping: cn(
+    "flex h-auto min-h-10 w-full flex-wrap items-center gap-1 rounded-lg border border-line",
+    "bg-paper p-1 xl:h-10 xl:w-fit xl:shrink-0 xl:flex-nowrap",
+  ),
   tabTrigger: cn(
     "group gap-2 rounded-sm border-0 border-b-0 px-4 py-2.5 text-body-sm",
     "text-ink-muted hover:text-ink",

@@ -1,47 +1,43 @@
 "use client";
 
 import { useState, useCallback, type FormEvent, type ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useShippingList } from "./useShippingList.hook";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
-import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
-import { adminShippingApi } from "@/features/admin-dashboard/api/shipping/shipping.api";
+import {
+  adminShippingApi,
+  adminShippingKeys,
+} from "@/features/admin-dashboard/api/shipping/shipping.api";
 import { AdminConfirmAction } from "../../components/shared/AdminConfirmAction.component";
 import { AdminEditShippingZoneAction } from "../../components/shipping/AdminEditShippingZoneAction.component";
 import { adminRowLabel } from "../../utils/shared/adminRowLabel";
 import { parseCsv } from "../../utils/shipping/csvField";
-import { filterZones } from "../../utils/shipping/filterZones";
 import type { AdminDataRow } from "../shared/useAdminDataList.hook";
-import type { AdminListPageModel } from "../../types/shared/adminListPage.types";
 
-export type AdminShippingPageModel = AdminListPageModel & {
-  isCreateOpen: boolean;
-  setIsCreateOpen: (open: boolean) => void;
-  search: string;
-  setSearch: (value: string) => void;
-  onClearFilters: () => void;
-  form: {
-    name: string;
-    states: string;
-    pincodePrefixes: string;
-    createError: string | null;
-    onNameChange: (value: string) => void;
-    onStatesChange: (value: string) => void;
-    onPincodePrefixesChange: (value: string) => void;
-    onSubmit: (e: FormEvent) => Promise<void>;
-  };
-};
-
-export function useAdminShippingPage(): AdminShippingPageModel {
+export function useAdminShippingPage(enabled: boolean) {
+  const queryClient = useQueryClient();
+  const invalidateZones = useCallback(
+    () =>
+      queryClient.invalidateQueries({
+        queryKey: adminShippingKeys.zoneOptions,
+      }),
+    [queryClient],
+  );
   const [name, setName] = useState("");
   const [states, setStates] = useState("");
   const [pincodePrefixes, setPincodePrefixes] = useState("");
   const [createError, setCreateError] = useState<string | null>(null);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
-  const [search, setSearch] = useState("");
-  const debouncedSearch = useDebouncedValue(search.trim(), 350);
-  const [listVersion, setListVersion] = useState(0);
+  const list = useShippingList({
+    key: adminShippingKeys.zones,
+    load: adminShippingApi.zones,
+    enabled,
+  });
+  const refresh = list.refresh;
+  const openCreate = () => setIsCreateOpen(true);
 
   const handleCreate = useCallback(
     async (e: FormEvent) => {
@@ -58,42 +54,30 @@ export function useAdminShippingPage(): AdminShippingPageModel {
         setStates("");
         setPincodePrefixes("");
         setIsCreateOpen(false);
-        setListVersion((version) => version + 1);
+        void refresh();
+        void invalidateZones();
       } catch (err) {
         setCreateError(
           getApiErrorMessage(err, LABELS.couldNotCreateShippingZone),
         );
       }
     },
-    [name, states, pincodePrefixes],
+    [name, states, pincodePrefixes, invalidateZones, refresh],
   );
-
-  const load = useCallback(
-    async ({ page, limit }: { page: number; limit: number }) => {
-      void page;
-      void limit;
-      void listVersion;
-      const res = await adminShippingApi.zones({ page: 1, limit: 100 });
-      let items = res.items;
-      if (debouncedSearch) items = filterZones(items, debouncedSearch);
-      return items;
-    },
-    [listVersion, debouncedSearch],
-  );
-
-  const onClearFilters = useCallback(() => {
-    setSearch("");
-  }, []);
 
   const actions = useCallback(
     (row: AdminDataRow, reload: () => void): ReactNode => {
+      const onSaved = () => {
+        void invalidateZones();
+        reload();
+      };
       const deleteZone = () =>
-        adminShippingApi.deleteZone(String(row.id)).then(reload);
+        adminShippingApi.deleteZone(String(row.id)).then(onSaved);
 
       const label = adminRowLabel(row);
       return (
         <>
-          <AdminEditShippingZoneAction row={row} onSaved={reload} />
+          <AdminEditShippingZoneAction row={row} onSaved={onSaved} />
           <AdminConfirmAction
             label={LABELS.delete}
             dialogVariant="danger"
@@ -106,15 +90,14 @@ export function useAdminShippingPage(): AdminShippingPageModel {
         </>
       );
     },
-    [],
+    [invalidateZones],
   );
 
   return {
     isCreateOpen,
     setIsCreateOpen,
-    search,
-    setSearch,
-    onClearFilters,
+    openCreate,
+    list,
     form: {
       name,
       states,
@@ -127,7 +110,6 @@ export function useAdminShippingPage(): AdminShippingPageModel {
     },
     title: LABELS.shipping,
     permission: PERMISSIONS.SHIPPING_MANAGE,
-    load,
     actions,
     columnKeys: ["name", "states", "pincodePrefixes"],
   };

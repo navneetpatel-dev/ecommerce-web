@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ChevronDown, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Button } from "@/shared/components/ui/button";
+import { useIsDesktopBreakpoint } from "../../hooks/ui/useIsDesktopBreakpoint.hook";
 import { BottomSheet } from "@/shared/containers/dialogs";
 import { responsiveTableFiltersStyles as styles } from "../../styles/filters/responsiveTableFilters.styles";
 
@@ -53,6 +54,7 @@ export function ResponsiveFiltersPanel({
   searchBar,
   children,
 }: ResponsiveFiltersPanelProps) {
+  const isDesktop = useIsDesktopBreakpoint();
   const sheetFooter = (
     <>
       {activeFilterCount > 0 ? (
@@ -77,70 +79,72 @@ export function ResponsiveFiltersPanel({
 
   return (
     <>
-      {searchBar ? (
+      {!isDesktop && searchBar ? (
         <div className={styles.mobileSearchWrap}>{searchBar}</div>
       ) : null}
 
-      <div className={styles.desktopWrapper}>
-        <div className={styles.desktopTriggerRow}>
-          <div className={styles.desktopTriggerGroup}>
-            <Button
-              type="button"
-              variant={desktopOpen ? "secondary" : "outline"}
-              size="sm"
-              onClick={onToggleDesktop}
-              aria-expanded={desktopOpen}
-              className={styles.desktopToggleButton}
-            >
-              <SlidersHorizontal
-                className={styles.desktopToggleIcon}
-                aria-hidden
-              />
-              <span>{desktopOpen ? `Hide ${title}` : title}</span>
-              {activeFilterCount > 0 ? (
-                <span className={styles.desktopActiveCountBadge}>
-                  {activeFilterCount}
-                </span>
-              ) : null}
-              <ChevronDown
-                className={styles.desktopChevron(desktopOpen)}
-                aria-hidden
-              />
-            </Button>
-
-            {activeFilterCount > 0 ? (
+      {isDesktop ? (
+        <div className={styles.desktopWrapper}>
+          <div className={styles.desktopTriggerRow}>
+            <div className={styles.desktopTriggerGroup}>
               <Button
                 type="button"
-                variant="ghost"
+                variant={desktopOpen ? "secondary" : "outline"}
                 size="sm"
-                onClick={onClear}
-                className={styles.desktopClearButton}
+                onClick={onToggleDesktop}
+                aria-expanded={desktopOpen}
+                className={styles.desktopToggleButton}
               >
-                <RotateCcw className={styles.desktopClearIcon} aria-hidden />
-                <span>Clear filters</span>
+                <SlidersHorizontal
+                  className={styles.desktopToggleIcon}
+                  aria-hidden
+                />
+                <span>{desktopOpen ? `Hide ${title}` : title}</span>
+                {activeFilterCount > 0 ? (
+                  <span className={styles.desktopActiveCountBadge}>
+                    {activeFilterCount}
+                  </span>
+                ) : null}
+                <ChevronDown
+                  className={styles.desktopChevron(desktopOpen)}
+                  aria-hidden
+                />
               </Button>
-            ) : null}
-          </div>
-          {searchBar}
-        </div>
 
-        <AnimatePresence initial={false}>
-          {desktopOpen ? (
-            <motion.div
-              key="responsive-desktop-filters-drawer"
-              initial={{ opacity: 0, height: 0 }}
-              animate={DESKTOP_DRAWER_ANIMATE}
-              exit={DESKTOP_DRAWER_EXIT}
-              className={styles.desktopPanelShell}
-            >
-              <div className={styles.desktopPanelBody}>{children}</div>
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
-      </div>
+              {activeFilterCount > 0 ? (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={onClear}
+                  className={styles.desktopClearButton}
+                >
+                  <RotateCcw className={styles.desktopClearIcon} aria-hidden />
+                  <span>Clear filters</span>
+                </Button>
+              ) : null}
+            </div>
+            {searchBar}
+          </div>
+
+          <AnimatePresence initial={false}>
+            {desktopOpen ? (
+              <motion.div
+                key="responsive-desktop-filters-drawer"
+                initial={{ opacity: 0, height: 0 }}
+                animate={DESKTOP_DRAWER_ANIMATE}
+                exit={DESKTOP_DRAWER_EXIT}
+                className={styles.desktopPanelShell}
+              >
+                <div className={styles.desktopPanelBody}>{children}</div>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+        </div>
+      ) : null}
 
       <BottomSheet
-        open={mobileSheetOpen}
+        open={!isDesktop && mobileSheetOpen}
         onClose={onCloseMobileSheet}
         title={title}
         footer={sheetFooter}

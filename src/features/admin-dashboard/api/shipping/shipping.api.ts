@@ -1,10 +1,15 @@
 import { apiClient } from "@/shared/api/client/client";
 import {
   unwrapPaginatedList,
+  withQuery,
   type PaginatedList,
   type PaginationQuery,
 } from "@/shared/api/client/pagination";
 import { API } from "@/shared/constants/apiRoutes";
+import type {
+  ShipmentQueueFilters,
+  ZoneCoverageFilters,
+} from "../../types/shipping/shippingListFilters.types";
 
 export interface CreateShippingRateBody {
   zoneId: string;
@@ -46,16 +51,21 @@ export interface AdminShipmentStatusBody {
 export interface RtoQueueShipment {
   id: string;
   trackingNumber: string;
+  carrier: string;
   status: string;
   failedAttemptCount: number;
   failureReason: string | null;
   subOrder?: {
     id: string;
+    vendor?: { id: string; businessName: string } | null;
     order?: { id: string; user?: { name: string | null } | null } | null;
   } | null;
 }
 
 export const adminShippingKeys = {
+  zones: ["admin", "shipping", "zones"] as const,
+  rates: ["admin", "shipping", "rates"] as const,
+  zoneOptions: ["admin", "shipping", "zone-options"] as const,
   rtoQueue: ["admin", "shipping", "rto-queue"] as const,
   redeliveryQueue: ["admin", "shipping", "redelivery-queue"] as const,
 };
@@ -65,18 +75,19 @@ export interface PendingRedelivery {
   trackingNumber: string;
   carrier: string;
   preferredRedeliverySlot: string;
+  status: string;
+  failedAttemptCount: number;
+  subOrder?: RtoQueueShipment["subOrder"];
 }
 
 export const adminShippingApi = {
   zones: async (
-    params: PaginationQuery = {},
+    params: PaginationQuery & ZoneCoverageFilters = {},
+    signal?: AbortSignal,
   ): Promise<PaginatedList<Record<string, unknown>>> => {
-    const q = new URLSearchParams();
-    if (params.page) q.set("page", String(params.page));
-    if (params.limit) q.set("limit", String(params.limit));
-    const qs = q.toString();
     const res = await apiClient.getWithResponse<Record<string, unknown>[]>(
-      qs ? `${API.shipping.zones}?${qs}` : API.shipping.zones,
+      withQuery(API.shipping.zones, { ...params }),
+      { signal },
     );
     return unwrapPaginatedList(res);
   },
@@ -90,6 +101,16 @@ export const adminShippingApi = {
     body: { name?: string; states?: string[]; pincodePrefixes?: string[] },
   ) => apiClient.patch<unknown>(API.shipping.zone(id), body),
   deleteZone: (id: string) => apiClient.delete(API.shipping.zone(id)),
+  ratesPage: async (
+    params: PaginationQuery & Record<string, string | number | undefined>,
+    signal?: AbortSignal,
+  ) =>
+    unwrapPaginatedList(
+      await apiClient.getWithResponse<Record<string, unknown>[]>(
+        withQuery(API.shipping.adminRatesPage, params),
+        { signal },
+      ),
+    ),
   rates: () =>
     apiClient.get<Record<string, unknown>[]>(API.shipping.adminRates),
   createRate: (body: CreateShippingRateBody) =>
@@ -97,10 +118,32 @@ export const adminShippingApi = {
   updateRate: (id: string, body: UpdateShippingRateBody) =>
     apiClient.patch<Record<string, unknown>>(API.shipping.rate(id), body),
   deleteRate: (id: string) => apiClient.delete(API.shipping.rate(id)),
-  rtoShipments: () =>
-    apiClient.get<RtoQueueShipment[]>(API.shipping.adminRtoShipments),
-  redeliveries: () =>
-    apiClient.get<PendingRedelivery[]>(API.shipping.adminRedeliveries),
+  rtoShipments: async (
+    params: PaginationQuery & ShipmentQueueFilters,
+    signal?: AbortSignal,
+  ) => {
+    const result = await apiClient.getWithResponse<RtoQueueShipment[]>(
+      withQuery(API.shipping.adminRtoShipments, { ...params, summary: 1 }),
+      { signal },
+    );
+    const pendingCount = result.meta?.pendingCount;
+    return {
+      ...unwrapPaginatedList(result),
+      pendingCount: typeof pendingCount === "number" ? pendingCount : 0,
+    };
+  },
+  redeliveries: async (
+    params: PaginationQuery & ShipmentQueueFilters,
+    signal?: AbortSignal,
+  ) =>
+    unwrapPaginatedList(
+      await apiClient.getWithResponse<PendingRedelivery[]>(
+        withQuery(API.shipping.adminRedeliveries, { ...params }),
+        { signal },
+      ),
+    ),
+  rtoDetail: (id: string) =>
+    apiClient.get<Record<string, unknown>>(API.shipping.adminRtoDetail(id)),
   confirmRedelivery: (id: string, slot: string) =>
     apiClient.post(API.shipping.confirmRedelivery(id), { slot }),
   updateShipmentStatus: (shipmentId: string, body: AdminShipmentStatusBody) =>

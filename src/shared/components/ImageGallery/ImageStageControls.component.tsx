@@ -9,7 +9,7 @@ import { imageStageControlsStyles } from "../../styles/image-gallery/imageGaller
 
 interface ImageStageControlsProps {
   hasMultiple: boolean;
-  onOpenLightbox: () => void;
+  onOpenLightbox: (event: MouseEvent<HTMLButtonElement>) => void;
   onPrev: () => void;
   onNext: () => void;
   /** First image disables "Previous", last disables "Next" (no wrap-around). */
@@ -25,7 +25,7 @@ export function ImageStageControls(props: ImageStageControlsProps) {
 
   const handleZoom = (event: MouseEvent<HTMLButtonElement>) => {
     stopStageClick(event);
-    onOpenLightbox();
+    onOpenLightbox(event);
   };
 
   const handlePrev = (event: MouseEvent<HTMLButtonElement>) => {

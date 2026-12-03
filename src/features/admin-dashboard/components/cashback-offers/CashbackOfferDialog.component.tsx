@@ -6,7 +6,6 @@ import { FormError } from "@/shared/components/forms";
 import { Button } from "@/shared/components/ui/button";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { LABELS } from "@/shared/constants/labels";
 import { useCashbackOfferDialog } from "../../hooks/cashback-offers/useCashbackOfferDialog.hook";
 import { CashbackOfferFormFields } from "./CashbackOfferFormFields.component";
@@ -42,7 +41,6 @@ export function CashbackOfferDialog({
         )
       }
       icon={BadgePercent}
-      eyebrow="Promotions"
       title={dialog.title}
       description="Configure cashback percentage, eligibility caps, and active window."
       size="lg"
@@ -51,17 +49,11 @@ export function CashbackOfferDialog({
       submitLabel={LABELS.cashbackOfferSave}
       submitDisabled={dialog.isPending}
     >
-      <AppDialogSection
-        title="Offer details"
-        hint="Set reward rates, limits, and validity dates."
-        icon={BadgePercent}
-      >
-        <CashbackOfferFormFields form={dialog.form} />
-        <FormError
-          error={dialog.formLevelError}
-          fallback={LABELS.genericActionFailed}
-        />
-      </AppDialogSection>
+      <CashbackOfferFormFields form={dialog.form} />
+      <FormError
+        error={dialog.formLevelError}
+        fallback={LABELS.genericActionFailed}
+      />
     </AppDialog>
   );
 }

@@ -35,6 +35,10 @@ export const payoutsRoutes = {
 } as const;
 
 export const couponsRoutes = {
+  adminVendorAbsorbedSummary: (id: string) =>
+    `/api/coupons/admin/vendor/${encodeURIComponent(id)}/absorbed-summary`,
+  adminVendor: (vendorId: string, id?: string) =>
+    `/api/coupons/admin/vendor/${encodeURIComponent(vendorId)}${id ? `/${encodeURIComponent(id)}` : ""}`,
   apply: "/api/coupons/apply",
   remove: "/api/coupons/remove",
   eligible: "/api/coupons/eligible",

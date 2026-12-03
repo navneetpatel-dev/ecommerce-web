@@ -9,6 +9,7 @@ export interface ProductTarget {
 
 /** The dialogs opened from a product row beside the editor: variants, preview and submit. */
 export function useProductSideDialogs(onChanged: () => void) {
+  const [imagesTarget, setImagesTarget] = useState<ProductTarget | null>(null);
   const [variantsTarget, setVariantsTarget] = useState<ProductTarget | null>(
     null,
   );
@@ -16,6 +17,18 @@ export function useProductSideDialogs(onChanged: () => void) {
   const [previewTarget, setPreviewTarget] = useState<ProductTarget | null>(
     null,
   );
+
+  const imagesDialogProps = imagesTarget
+    ? {
+        productId: imagesTarget.id,
+        productName: imagesTarget.name,
+        open: true,
+        onOpenChange: (next: boolean) => {
+          if (!next) setImagesTarget(null);
+        },
+        onChanged,
+      }
+    : null;
 
   const variantsDialogProps = variantsTarget
     ? {
@@ -55,6 +68,8 @@ export function useProductSideDialogs(onChanged: () => void) {
     : null;
 
   return {
+    openImages: setImagesTarget,
+    imagesDialogProps,
     openVariants: setVariantsTarget,
     openSubmit: setSubmitTarget,
     openPreview: setPreviewTarget,

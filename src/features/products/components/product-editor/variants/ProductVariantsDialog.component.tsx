@@ -2,7 +2,6 @@
 
 import { Layers, Plus } from "lucide-react";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
@@ -47,13 +46,15 @@ export function ProductVariantsDialog({
       open={open}
       onOpenChange={onOpenChange}
       icon={Layers}
-      eyebrow="Product variants"
       title={formatLabel(LABELS.variantsTitle, { name: productName })}
       description={LABELS.variantsBody}
       size="2xl"
       hideFooter
     >
-      <ListingReviewNotice notice={dialog.review.notice} />
+      <ListingReviewNotice
+        notice={dialog.review.notice}
+        reviewOption={dialog.review.reviewOption}
+      />
       <ListingReviewDialog confirm={dialog.review.confirm} />
       {dialog.error ? (
         <p role="alert" className="text-sm text-danger">
@@ -64,77 +65,71 @@ export function ProductVariantsDialog({
         <p className={variantsEditorStyles.empty}>{dialog.pricing.lock.hint}</p>
       ) : null}
 
-      <AppDialogSection
-        title="Pricing & variants"
-        hint="Update SKUs, prices, stock, and variant options."
-        icon={Layers}
-      >
-        <div className={variantsEditorStyles.reasonBox}>
-          <PriceChangeReasonField
-            disabled={dialog.busyKey !== null}
-            reason={{
-              required: dialog.pricing.reasonRequired,
-              value: dialog.reason,
-              error: dialog.reasonError,
-              onChange: dialog.handleReasonChange,
-            }}
-          />
-        </div>
+      <div className={variantsEditorStyles.reasonBox}>
+        <PriceChangeReasonField
+          disabled={dialog.busyKey !== null}
+          reason={{
+            required: dialog.pricing.reasonRequired,
+            value: dialog.reason,
+            error: dialog.reasonError,
+            onChange: dialog.handleReasonChange,
+          }}
+        />
+      </div>
 
-        {dialog.loading ? (
-          <Skeleton className="h-16 w-full rounded-md" />
-        ) : (
-          <div className={variantsEditorStyles.stack}>
-            <VariantCategoryContext.Provider
-              value={dialog.product?.categoryId ?? ""}
+      {dialog.loading ? (
+        <Skeleton className="h-16 w-full rounded-md" />
+      ) : (
+        <div className={variantsEditorStyles.stack}>
+          <VariantCategoryContext.Provider
+            value={dialog.product?.categoryId ?? ""}
+          >
+            {dialog.rows.length === 0 && dialog.newRows.length === 0 ? (
+              <p className={variantsEditorStyles.empty}>
+                {LABELS.noVariantsYet}
+              </p>
+            ) : null}
+            <ExistingVariantList
+              rows={dialog.rows}
+              variants={dialog.product?.variants}
+              images={dialog.product?.images}
+              errors={dialog.rowErrors}
+              busyKey={dialog.busyKey}
+              priceLocked={priceLocked}
+              canDelete={canDelete}
+              onPatch={dialog.patchExisting}
+              onSave={dialog.saveExisting}
+              onRemove={dialog.removeExisting}
+            />
+            {mayDelete && keepsLast ? (
+              <p className={variantsEditorStyles.empty}>
+                {LABELS.lastVariantHint}
+              </p>
+            ) : null}
+            <NewVariantList
+              rows={dialog.newRows}
+              errors={dialog.rowErrors}
+              busyKey={dialog.busyKey}
+              priceLocked={priceLocked}
+              onPatch={dialog.patchNew}
+              onSave={dialog.saveNew}
+              onDiscard={dialog.discardNew}
+            />
+          </VariantCategoryContext.Provider>
+          <div className={variantsEditorStyles.actions}>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={priceLocked}
+              onClick={dialog.addNewRow}
             >
-              {dialog.rows.length === 0 && dialog.newRows.length === 0 ? (
-                <p className={variantsEditorStyles.empty}>
-                  {LABELS.noVariantsYet}
-                </p>
-              ) : null}
-              <ExistingVariantList
-                rows={dialog.rows}
-                variants={dialog.product?.variants}
-                images={dialog.product?.images}
-                errors={dialog.rowErrors}
-                busyKey={dialog.busyKey}
-                priceLocked={priceLocked}
-                canDelete={canDelete}
-                onPatch={dialog.patchExisting}
-                onSave={dialog.saveExisting}
-                onRemove={dialog.removeExisting}
-              />
-              {mayDelete && keepsLast ? (
-                <p className={variantsEditorStyles.empty}>
-                  {LABELS.lastVariantHint}
-                </p>
-              ) : null}
-              <NewVariantList
-                rows={dialog.newRows}
-                errors={dialog.rowErrors}
-                busyKey={dialog.busyKey}
-                priceLocked={priceLocked}
-                onPatch={dialog.patchNew}
-                onSave={dialog.saveNew}
-                onDiscard={dialog.discardNew}
-              />
-            </VariantCategoryContext.Provider>
-            <div className={variantsEditorStyles.actions}>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={priceLocked}
-                onClick={dialog.addNewRow}
-              >
-                <Plus aria-hidden />
-                <span>{LABELS.addVariant}</span>
-              </Button>
-            </div>
+              <Plus aria-hidden />
+              <span>{LABELS.addVariant}</span>
+            </Button>
           </div>
-        )}
-      </AppDialogSection>
+        </div>
+      )}
     </AppDialog>
   );
 }

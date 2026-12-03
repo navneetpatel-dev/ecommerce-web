@@ -33,7 +33,11 @@ export function VendorSubOrderCards(props: VendorSubOrderCardsProps) {
     const codLabel = shipment ? formatCodAmountLabel(shipment, "COD") : null;
     const redeliveryLabel = shipment ? redeliveryStatusLabel(shipment) : null;
     return (
-      <li key={row.subOrder.id} className={VENDOR_ORDERS_TABLE_STYLES.cardItem}>
+      <li
+        key={row.subOrder.id}
+        data-row-focus-key={row.subOrder.id}
+        className={VENDOR_ORDERS_TABLE_STYLES.cardItem}
+      >
         <div className={VENDOR_ORDERS_TABLE_STYLES.cardHeader}>
           <div className={VENDOR_ORDERS_TABLE_STYLES.cardHeaderLeft}>
             <p className={VENDOR_ORDERS_TABLE_STYLES.cardOrderNum}>

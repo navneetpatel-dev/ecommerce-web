@@ -33,7 +33,5 @@ export const categoryPlpPageStyles = {
   resultsContainer: "min-w-0 flex-1",
   sortBar: "mb-4 border-b-0 pb-0 xl:mb-6 xl:border-b xl:pb-4",
   emptyState: "py-14 md:py-16",
-  filterSidebar: "w-full",
-  showResultsButton: "mt-4 w-full",
   optionsContainer: "space-y-2",
 } as const;

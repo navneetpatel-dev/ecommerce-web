@@ -21,7 +21,12 @@ export function SortSheet({
   const selectSort = (value: string) => () => onSelect(value);
 
   return (
-    <BottomSheet open={open} onClose={onClose} title={LABELS.sort}>
+    <BottomSheet
+      open={open}
+      onClose={onClose}
+      title={LABELS.sort}
+      hideFrom="xl"
+    >
       <div className={styles.optionsContainer}>
         {sortOptions.map((option) => (
           <SelectableOptionButton

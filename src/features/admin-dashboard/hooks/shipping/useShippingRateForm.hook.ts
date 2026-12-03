@@ -5,7 +5,7 @@ import {
   adminShippingApi,
   type CreateShippingRateBody,
 } from "@/features/admin-dashboard/api/shipping/shipping.api";
-import type { AdminShippingRateRecord } from "../../utils/shipping/ratesFilters.utils";
+import type { AdminShippingRateRecord } from "../../types/shipping/shippingRateRecord.types";
 
 export function useShippingRateForm(
   onSaved: () => void,

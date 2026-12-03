@@ -21,7 +21,7 @@ export function FilterSidebarFacetGroup({
   onToggle,
 }: FilterSidebarFacetGroupProps) {
   return (
-    <AccordionItem value={facet.filterKey}>
+    <AccordionItem data-dialog-section="surface" value={facet.filterKey}>
       <AccordionTrigger>{facet.name}</AccordionTrigger>
       <AccordionContent>
         <FilterSidebarFacetOptionsList

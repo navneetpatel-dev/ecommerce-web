@@ -1,21 +1,35 @@
+const navigationButton =
+  "absolute top-1/2 z-10 size-11 min-h-11 max-h-11 -translate-y-1/2 rounded-full border border-line bg-surface text-ink shadow-elevation-1 disabled:opacity-40 sm:size-12 sm:min-h-12 sm:max-h-12 [&_svg]:!size-5";
+
 export const imageLightboxStyles = {
-  titleSrOnly: "sr-only",
-  modalContainer: "flex h-full min-h-0 w-full flex-col bg-paper",
-  viewport: "relative h-0 min-h-0 flex-1 touch-none overflow-hidden bg-paper",
-  transformLayer: "absolute inset-0 will-change-transform",
+  trigger:
+    "cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+  fillTrigger: "absolute inset-0 block size-full",
+  dialog: "p-0 animate-fade-in motion-reduce:animate-none bg-paper",
+  dialogBody: "overflow-hidden",
+  modalContainer:
+    "grid min-h-0 min-w-0 flex-1 grid-rows-[auto_minmax(0,1fr)_auto] pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)]",
+  header:
+    "flex min-w-0 items-center gap-3 border-b border-line bg-surface px-4 py-2 sm:gap-5 sm:px-7 sm:py-3",
+  title: "min-w-0 flex-1 truncate text-body font-semibold sm:text-body-lg",
+  closeButton: "size-11 shrink-0 hover:bg-brand-subtle",
+  counterBadge:
+    "shrink-0 rounded-full bg-paper px-3 py-1 text-caption font-medium tabular-nums text-ink-muted",
+  viewport: "relative min-h-0 min-w-0 touch-none overflow-hidden",
+  transformLayer:
+    "absolute inset-0 px-3 py-3 will-change-transform sm:px-20 sm:py-5",
   imageWrapper: "relative h-full w-full",
   imageFit: "object-contain",
-  navPrevButton:
-    "absolute left-2 top-1/2 z-[2] hidden h-10 w-10 min-h-10 max-h-10 -translate-y-1/2 rounded-full border border-line bg-surface/90 shadow-elevation-1 backdrop-blur-sm sm:left-3 sm:flex sm:h-11 sm:w-11 sm:min-h-11 sm:max-h-11",
-  navNextButton:
-    "absolute right-2 top-1/2 z-[2] hidden h-10 w-10 min-h-10 max-h-10 -translate-y-1/2 rounded-full border border-line bg-surface/90 shadow-elevation-1 backdrop-blur-sm sm:right-3 sm:flex sm:h-11 sm:w-11 sm:min-h-11 sm:max-h-11",
-  navIcon: "h-4 w-4",
-  counterBadge:
-    "pointer-events-none absolute bottom-3 left-1/2 z-[2] -translate-x-1/2 rounded-full bg-surface/90 px-2.5 py-1 text-[0.75rem] tabular-nums text-ink-muted backdrop-blur-sm sm:bottom-4",
+  video: "h-full w-full bg-black object-contain",
+  videoThumb: "size-5 text-ink",
+  loading: "grid h-full place-items-center p-6",
+  skeleton: "h-full max-h-[28rem] w-full max-w-2xl rounded-xl",
+  navPrevButton: `${navigationButton} left-3 sm:left-6`,
+  navNextButton: `${navigationButton} right-3 sm:right-6`,
+  filmstrip: "flex min-w-0 justify-center px-3 pb-3 sm:px-6 sm:pb-5",
   thumbnailStrip:
-    "w-full min-w-0 shrink-0 border-t border-line bg-surface/95 px-3 py-2.5 backdrop-blur-sm sm:px-4 sm:py-3",
-  thumbnailThumb:
-    "h-12 w-12 min-h-12 max-h-none sm:h-14 sm:w-14 sm:min-h-14 sm:max-h-none",
+    "w-fit max-w-full rounded-2xl border border-line bg-surface p-2 shadow-elevation-1",
+  thumbnailThumb: "size-12 min-h-12 max-h-none sm:size-14 sm:min-h-14",
 } as const;
 
 export const productImagePlaceholderStyles = {

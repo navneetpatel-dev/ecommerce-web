@@ -73,6 +73,7 @@ function InfiniteMultiSelectBody<Option extends InfiniteMultiSelectOption>({
         onChange={handleQueryChange}
         placeholder={searchPlaceholder}
         aria-label={searchPlaceholder}
+        aria-invalid={error || undefined}
         disabled={disabled}
       />
       <div
@@ -83,6 +84,8 @@ function InfiniteMultiSelectBody<Option extends InfiniteMultiSelectOption>({
           listClassName,
         )}
         role="group"
+        data-checkbox-options
+        data-invalid={error || undefined}
         aria-busy={initialLoading || loadingMore}
       >
         {initialLoading ? (

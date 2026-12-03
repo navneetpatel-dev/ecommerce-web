@@ -1,5 +1,6 @@
 "use client";
 
+import { broadcastModalStyles } from "../../styles/notifications/broadcastModal.styles";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import type { BulkResendPreview } from "../../api/notifications/notifications.api";
@@ -22,25 +23,25 @@ export function BulkRetryPreview({ loading, preview }: BulkRetryPreviewProps) {
       ) : preview ? (
         <>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="rounded-xl border border-line bg-paper/60 p-3">
+            <div className={broadcastModalStyles.retryStat}>
               <p className="text-[11px] text-ink-muted">Total to requeue</p>
               <p className="text-base font-mono font-semibold text-ink">
                 {preview.totalEligible}
               </p>
             </div>
-            <div className="rounded-xl border border-line bg-paper/60 p-3">
+            <div className={broadcastModalStyles.retryStat}>
               <p className="text-[11px] text-ink-muted">Failed</p>
               <p className="text-base font-mono font-semibold text-danger">
                 {preview.failedCount}
               </p>
             </div>
-            <div className="rounded-xl border border-line bg-paper/60 p-3">
+            <div className={broadcastModalStyles.retryStat}>
               <p className="text-[11px] text-ink-muted">Stuck Pending</p>
               <p className="text-base font-mono font-semibold text-amber-600 dark:text-amber-400">
                 {preview.stuckPendingCount}
               </p>
             </div>
-            <div className="rounded-xl border border-line bg-paper/60 p-3">
+            <div className={broadcastModalStyles.retryStat}>
               <p className="text-[11px] text-ink-muted">Skipped (no data)</p>
               <p className="text-base font-mono font-semibold text-ink-muted">
                 {preview.skippedNoPayloadCount}
@@ -61,7 +62,7 @@ export function BulkRetryPreview({ loading, preview }: BulkRetryPreviewProps) {
             </div>
           )}
 
-          <div className="max-h-56 overflow-y-auto rounded-xl border border-line divide-y divide-line/50 bg-paper/40 px-3.5">
+          <div className={broadcastModalStyles.retryList}>
             {preview.sampleRows.length === 0 ? (
               <p className="py-8 text-center text-xs text-ink-muted">
                 No failed or stuck emails match the current filters.

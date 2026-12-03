@@ -70,7 +70,9 @@ export function MessageBubble({
             )}
           >
             <span className={ticketThreadStyles.bubbleSenderName}>
-              {displayName}
+              {message.postedOnBehalf
+                ? "Platform Support on behalf of the seller"
+                : displayName}
             </span>
             <span className={ticketThreadStyles.bubbleTimestamp}>
               {formatOrderDate(message.createdAt)}

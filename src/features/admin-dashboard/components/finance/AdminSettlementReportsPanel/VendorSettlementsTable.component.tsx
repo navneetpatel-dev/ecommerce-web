@@ -182,6 +182,7 @@ export function VendorSettlementsTable({
       </div>
 
       <DataTable
+        detailPresentation="settlement"
         ariaLabel={LABELS.vendorSettlementsTableAria}
         columns={COLUMNS}
         rows={filteredVendors}

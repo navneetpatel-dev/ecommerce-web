@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { PreviewableMediaImage } from "@/shared/components/ImageGallery/PreviewableMediaImage.component";
 import { MoneyAmount } from "@/shared/components/display/MoneyAmount.component";
 import { unavailableLabel } from "@/features/cart";
 import type { CartItem, CheckoutQuote } from "@/shared/api/types";
@@ -24,7 +24,7 @@ export const OrderSummaryItemRow = memo(function OrderSummaryItemRow({
   return (
     <li className={ORDER_SUMMARY_ITEMS_LIST_STYLES.itemRow}>
       <div className={ORDER_SUMMARY_ITEMS_LIST_STYLES.imageWrapper}>
-        <MediaImage
+        <PreviewableMediaImage
           src={item.product.imageUrl}
           alt={item.product.name}
           imageClassName="object-cover"

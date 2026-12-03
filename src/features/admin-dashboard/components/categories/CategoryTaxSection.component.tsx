@@ -32,7 +32,7 @@ export function CategoryTaxSection({
       hint={LABELS.categoryTaxSectionHint}
       columns={1}
     >
-      <div className={styles.taxCard}>
+      <div data-dialog-section="flat" className={styles.taxCard}>
         <div className={styles.taxFigureGroup}>
           <span className={styles.taxFigure}>{gst.percent}%</span>
           <span className={styles.taxSource}>{sourceText}</span>

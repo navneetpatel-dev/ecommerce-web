@@ -11,6 +11,14 @@ import { adminWalletLiabilityPanelStyles as styles } from "../../../styles/walle
 
 type LiabilityRow = WalletLiabilityReport["rows"][number];
 
+async function getLiabilityDetail(row: LiabilityRow) {
+  return {
+    balance: formatPoints(row.balance),
+    purchasedPoints: formatPoints(row.purchasedPoints),
+    promotionalPoints: formatPoints(row.promotionalPoints),
+  };
+}
+
 interface LiabilityRowsTableProps {
   report: WalletLiabilityReport;
   page: number;
@@ -125,6 +133,7 @@ export function LiabilityRowsTable({
       )}
 
       <DataTable
+        detailPresentation="walletLiability"
         ariaLabel={LABELS.walletLiabilityTableAria}
         columns={COLUMNS}
         rows={filteredRows}
@@ -132,6 +141,7 @@ export function LiabilityRowsTable({
         loading={loading}
         emptyMessage={LABELS.noReportData}
         rowDetails
+        fetchRowDetail={getLiabilityDetail}
         showViewButton
         pagination={pagination}
       />

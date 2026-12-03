@@ -24,6 +24,7 @@ export function ReportDateFilters({
   }
   return (
     <DateRangeFields
+      layout="inline"
       {...dates}
       fromId="report-from"
       toId="report-to"

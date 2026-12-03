@@ -1,3 +1,4 @@
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import type { Shipment } from "@/shared/api/types";
 import { subOrderShipmentTrackingStyles as styles } from "../../../styles/sub-order/subOrderShipmentTracking.styles";
 
@@ -6,20 +7,23 @@ interface ShipmentAttemptsListProps {
 }
 
 export function ShipmentAttemptsList({ attempts }: ShipmentAttemptsListProps) {
+  const items = attempts.flatMap(({ id, photoUrl }) =>
+    photoUrl ? [{ id, url: photoUrl }] : [],
+  );
   return (
     <div className={styles.attemptsList}>
       {attempts.map((attempt) => (
         <p key={attempt.id} className={styles.warningNotice}>
           Attempt {attempt.attemptNumber} note: {attempt.note}
           {attempt.photoUrl ? (
-            <a
-              href={attempt.photoUrl}
-              target="_blank"
-              rel="noreferrer"
+            <ImageViewerTrigger
+              items={items}
+              index={items.findIndex(({ id }) => id === attempt.id)}
+              label="View photo"
               className={styles.viewPhotoLink}
             >
               View photo
-            </a>
+            </ImageViewerTrigger>
           ) : null}
         </p>
       ))}

@@ -91,7 +91,7 @@ export function ProductEditorForm({
   return (
     <form className={productEditorFormStyles.form} onSubmit={handleSubmit}>
       <FormStack>
-        <ListingReviewNotice notice={review?.notice} />
+        <ListingReviewNotice {...review} />
         {vendorField}
         <ProductDetailsSection
           values={values}

@@ -5,7 +5,6 @@ import { Percent } from "lucide-react";
 import type { CategoryOptionData } from "@/features/products";
 import { Button } from "@/shared/components/ui/button";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
 import { FormActions } from "@/shared/components/forms";
 import { FormError } from "@/shared/components/forms/FormError.component";
@@ -46,34 +45,29 @@ function TaxRuleDialogBody({
 
   return (
     <form onSubmit={handleSubmit} className={styles.form}>
-      <AppDialogSection
-        title="Tax rule configuration"
-        hint="Define GST rate, applicability, and change rationale."
-        icon={Percent}
-      >
-        <TaxRuleFormFields
-          values={form.values}
-          category={form.category}
-          errors={form.errors}
-          nonStandardRate={form.nonStandardRate}
-          ratePercent={form.ratePercent}
-          disabled={form.saving}
-          isDefaultRule={rule?.isDefault}
-          onPatch={form.patch}
-          onSelectCategory={form.selectCategory}
-          onClearCategory={form.clearCategory}
-        />
-        <MrpImpactNotice impact={impact} />
-        <TaxChangeReasonField
-          value={form.reason}
-          disabled={form.saving}
-          onChange={form.changeReason}
-        />
-        <FormError
-          error={form.submitError}
-          fallback={LABELS.couldNotCreateTaxRule}
-        />
-      </AppDialogSection>
+      <TaxRuleFormFields
+        values={form.values}
+        category={form.category}
+        errors={form.errors}
+        nonStandardRate={form.nonStandardRate}
+        ratePercent={form.ratePercent}
+        disabled={form.saving}
+        isDefaultRule={rule?.isDefault}
+        onPatch={form.patch}
+        onSelectCategory={form.selectCategory}
+        onClearCategory={form.clearCategory}
+      />
+      <MrpImpactNotice impact={impact} />
+      <TaxChangeReasonField
+        value={form.reason}
+        disabled={form.saving}
+        onChange={form.changeReason}
+      />
+      <FormError
+        error={form.submitError}
+        fallback={LABELS.couldNotCreateTaxRule}
+      />
+
       <FormActions>
         <Button
           type="button"
@@ -117,7 +111,6 @@ export function TaxRuleDialog({
       open={open}
       onOpenChange={onOpenChange}
       icon={Percent}
-      eyebrow="Taxation"
       title={rule ? LABELS.taxRuleEditTitle : LABELS.taxRuleAddTitle}
       description={rule ? LABELS.taxRuleEditBody : LABELS.taxRuleAddBody}
       size="lg"

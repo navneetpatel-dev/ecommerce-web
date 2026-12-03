@@ -1,5 +1,7 @@
 "use client";
 
+import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
+
 import {
   Select,
   SelectContent,
@@ -70,7 +72,7 @@ export function VendorReturnsFilters({
         onClear={onClear}
         searchBar={searchBar}
       >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 items-end">
+        <div className={filterFieldGridStyles.two}>
           <FormFieldFrame
             label={LABELS.returnStatus}
             htmlFor="vendor-returns-filter-status"
@@ -79,7 +81,7 @@ export function VendorReturnsFilters({
               value={status || ALL_STATUSES}
               onValueChange={handleSelectChange}
             >
-              <SelectTrigger id="vendor-returns-filter-status" className="h-10">
+              <SelectTrigger id="vendor-returns-filter-status">
                 <SelectValue placeholder="All Return Statuses" />
               </SelectTrigger>
               <SelectContent>

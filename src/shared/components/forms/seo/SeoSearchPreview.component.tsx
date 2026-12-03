@@ -27,11 +27,16 @@ export function SeoSearchPreview({
     description: fallbackDescription,
   });
   return (
-    <div className={styles.preview} role="note" aria-live="polite">
+    <div
+      data-seo-preview
+      className={styles.preview}
+      role="note"
+      aria-live="polite"
+    >
       <Info className={styles.previewIcon} aria-hidden />
       <div className={styles.previewBody}>
         <p className={styles.previewCaption}>{LABELS.seoPreviewCaption}</p>
-        <div className={styles.previewResult}>
+        <div data-seo-result className={styles.previewResult}>
           <p className={styles.previewUrl}>{LABELS.seoPreviewUrl}</p>
           <p className={styles.previewTitle}>
             {preview.title || LABELS.seoPreviewTitleEmpty}

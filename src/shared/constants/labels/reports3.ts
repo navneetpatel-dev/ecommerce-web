@@ -18,7 +18,7 @@ export const reports3Labels = {
   selectVendorCategories: "Select at least one category to continue.",
   submitReview: "Submit review",
   couldNotSubmitReview: "Could not submit your review. Please try again.",
-  returnRequestFormSection: "Return details",
+  returnRequestFormSection: "Reason & resolution",
   returnRequestFormSectionHint: "Reason, notes, and optional photos.",
   attributeFormSection: "Attribute",
   attributeFormSectionHint: "Name, type, and options for category filters.",

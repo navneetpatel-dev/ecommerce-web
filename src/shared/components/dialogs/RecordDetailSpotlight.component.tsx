@@ -13,6 +13,7 @@ export function RecordDetailSpotlight({ fields }: RecordDetailSpotlightProps) {
     <div className="space-y-3">
       {fields.map((field) => (
         <div
+          data-dialog-section="surface"
           key={field.key}
           className="rounded-xl border-l-2 border-brand bg-paper/55 px-4 py-3 space-y-1"
         >

@@ -111,6 +111,7 @@ export function AdminReviewsPage() {
       </ResponsiveFiltersPanel>
 
       <AdminDataPage
+        detailPresentation="review"
         title={page.title}
         permission={page.permission}
         load={page.load}

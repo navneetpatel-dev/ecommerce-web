@@ -6,7 +6,10 @@ import { cn } from "@/shared/utils/dom/cn";
 import { formatPoints } from "@/shared/utils/formatting/formatPoints";
 import { formatOrderDate } from "@/shared/utils/formatting/orderFormat";
 import type { WalletTransaction } from "@/shared/api/types";
-import { transactionSourceLabel } from "../../utils/transactions/transactionSource";
+import {
+  transactionSourceLabel,
+  walletTransactionDescription,
+} from "../../utils/transactions/transactionSource";
 import { walletTransactionsTableStyles as styles } from "../../styles/transactions/walletTransactionsTable.styles";
 
 function WalletAmountValue({
@@ -55,19 +58,7 @@ export const walletTransactionColumns: DataTableColumn<WalletTransaction>[] = [
     truncate: false,
     cell: (row) => {
       const sourceLabel = transactionSourceLabel(row);
-      const rawDetail =
-        row.description && row.description !== sourceLabel
-          ? row.description
-          : null;
-      const detail = rawDetail
-        ? rawDetail
-            .replace(
-              /#?[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})?\b/gi,
-              "",
-            )
-            .replace(/\s{2,}/g, " ")
-            .trim() || null
-        : null;
+      const detail = walletTransactionDescription(row);
       return (
         <div className={styles.descriptionWrapper}>
           <p className={styles.sourceLabel}>{sourceLabel}</p>

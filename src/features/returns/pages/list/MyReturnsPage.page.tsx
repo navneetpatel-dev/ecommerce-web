@@ -10,6 +10,7 @@ import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.com
 import { InfiniteLoadMore } from "@/shared/components/DataTable/InfiniteLoadMore.component";
 import { flattenPages } from "@/shared/api/client/pagination";
 import { useMyReturns } from "../../api/returns/returns.queries";
+import { ReturnQuickView } from "../../components/detail/ReturnQuickView.component";
 import { ReturnRequestCard } from "../../components/list/ReturnRequestCard.component";
 import { returnsPageStyles as styles } from "./returnsPage.styles";
 
@@ -65,6 +66,7 @@ export function MyReturnsPage() {
               <Link href={PATHS.myReturn(row.id)} className={styles.returnLink}>
                 <ReturnRequestCard row={row} />
               </Link>
+              <ReturnQuickView record={row} />
             </li>
           ))}
         </ul>

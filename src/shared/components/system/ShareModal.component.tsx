@@ -1,10 +1,10 @@
 "use client";
 
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { useState, useId, type ReactNode, type FocusEvent } from "react";
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { Copy, Check, Share2, ShoppingBag } from "lucide-react";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
@@ -61,21 +61,20 @@ export function ShareModal({
       onOpenChange={setDialogOpen}
       trigger={trigger}
       icon={Share2}
-      eyebrow="Share"
       title={label}
       description="Share this link with friends or across social media."
       size="md"
       hideFooter
     >
-      <AppDialogSection
-        title="Product preview"
-        hint="Shareable link and social options."
-        icon={ShoppingBag}
-      >
-        {/* Product Snippet Preview */}
-        <div className="flex items-center gap-3 rounded-lg border border-line bg-surface-raised p-3">
-          {imageUrl && !imgError ? (
-            <div className="h-14 w-14 shrink-0 overflow-hidden rounded-md border border-line bg-surface">
+      {/* Product Snippet Preview */}
+      <div data-dialog-section className="flex items-center gap-3">
+        {imageUrl && !imgError ? (
+          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-md border border-line bg-surface">
+            <ImageViewerTrigger
+              src={imageUrl}
+              title={title}
+              className="block size-full"
+            >
               <SafeImage
                 src={imageUrl}
                 alt={title}
@@ -85,86 +84,86 @@ export function ShareModal({
                 onError={() => setImgError(true)}
                 className="h-full w-full object-cover"
               />
-            </div>
-          ) : (
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-ink-muted">
-              <ShoppingBag size={24} />
-            </div>
-          )}
-          <div className="min-w-0 flex-1">
-            <h4 className="line-clamp-2 text-body-sm font-medium text-ink">
-              {title}
-            </h4>
-            {price != null ? (
-              <p className="mt-0.5 text-body-sm font-semibold text-brand">
-                {formatInr(price)}
-              </p>
-            ) : null}
+            </ImageViewerTrigger>
           </div>
-        </div>
-
-        {/* Copy Link Section */}
-        <div className="mt-4 space-y-1.5">
-          <label
-            htmlFor={inputId}
-            className="text-caption font-medium text-ink-muted"
-          >
-            Short Link
-          </label>
-          <div className="flex items-center gap-2">
-            <div className="relative flex-1">
-              <Input
-                id={inputId}
-                readOnly
-                value={shareUrl || "Generating short link..."}
-                onFocus={onLinkFocus}
-                className="h-10 pr-8 text-body-sm font-mono"
-              />
-              {isGeneratingShortUrl ? (
-                <div className="absolute right-2.5 top-1/2 -translate-y-1/2">
-                  <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-brand border-t-transparent" />
-                </div>
-              ) : null}
-            </div>
-            <Button
-              type="button"
-              variant={copied ? "default" : "outline"}
-              onClick={() => onCopyLink()}
-              className="h-10 shrink-0 gap-1.5 px-4 transition-all"
-            >
-              {copied ? (
-                <>
-                  <Check size={16} className="text-emerald-500" />
-                  <span>Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Copy size={16} />
-                  <span>Copy</span>
-                </>
-              )}
-            </Button>
+        ) : (
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-ink-muted">
+            <ShoppingBag size={24} />
           </div>
-          {copyFailed ? (
-            <p className="text-caption text-error">
-              Copying was blocked by your browser. Please select and copy the
-              link manually.
+        )}
+        <div className="min-w-0 flex-1">
+          <h4 className="line-clamp-2 text-body-sm font-medium text-ink">
+            {title}
+          </h4>
+          {price != null ? (
+            <p className="mt-0.5 text-body-sm font-semibold text-brand">
+              {formatInr(price)}
             </p>
           ) : null}
         </div>
+      </div>
 
-        {/* Social Media Share Channels */}
-        <div className="mt-4">
-          <p className="mb-2 text-caption font-medium text-ink-muted">
-            Share via
-          </p>
-          <SocialShareGrid
-            onShareSocial={onShareSocial}
-            onShareNative={onShareNative}
-            hasNativeShare={hasNativeShare}
-          />
+      {/* Copy Link Section */}
+      <div className="mt-4 space-y-1.5">
+        <label
+          htmlFor={inputId}
+          className="text-caption font-medium text-ink-muted"
+        >
+          Short Link
+        </label>
+        <div className="flex items-center gap-2">
+          <div className="relative flex-1">
+            <Input
+              id={inputId}
+              readOnly
+              value={shareUrl || "Generating short link..."}
+              onFocus={onLinkFocus}
+              className="h-10 pr-8 text-body-sm font-mono"
+            />
+            {isGeneratingShortUrl ? (
+              <div className="absolute right-2.5 top-1/2 -translate-y-1/2">
+                <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-brand border-t-transparent" />
+              </div>
+            ) : null}
+          </div>
+          <Button
+            type="button"
+            variant={copied ? "default" : "outline"}
+            onClick={() => onCopyLink()}
+            className="h-10 shrink-0 gap-1.5 px-4 transition-all"
+          >
+            {copied ? (
+              <>
+                <Check size={16} className="text-emerald-500" />
+                <span>Copied!</span>
+              </>
+            ) : (
+              <>
+                <Copy size={16} />
+                <span>Copy</span>
+              </>
+            )}
+          </Button>
         </div>
-      </AppDialogSection>
+        {copyFailed ? (
+          <p className="text-caption text-error">
+            Copying was blocked by your browser. Please select and copy the link
+            manually.
+          </p>
+        ) : null}
+      </div>
+
+      {/* Social Media Share Channels */}
+      <div className="mt-4">
+        <p className="mb-2 text-caption font-medium text-ink-muted">
+          Share via
+        </p>
+        <SocialShareGrid
+          onShareSocial={onShareSocial}
+          onShareNative={onShareNative}
+          hasNativeShare={hasNativeShare}
+        />
+      </div>
     </AppDialog>
   );
 }

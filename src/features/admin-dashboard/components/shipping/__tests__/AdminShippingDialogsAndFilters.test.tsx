@@ -2,11 +2,15 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { AdminSectionTabs } from "../../shared/AdminSectionTabs.component";
 import { AdminShippingZoneDialog } from "../AdminShippingZoneDialog.component";
 import { AdminShippingRateDialog } from "../AdminShippingRateDialog.component";
-import { AdminShippingZonesFilters } from "../AdminShippingZonesFilters.component";
-import { AdminShippingRatesFilters } from "../AdminShippingRatesFilters.component";
+import {
+  ShippingListFilters,
+  ShippingSearch,
+} from "../ShippingListFilters.component";
+import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import { SHIPPING_METHOD } from "@/shared/constants/statuses";
 
 function renderWithClient(ui: ReactNode) {
@@ -94,61 +98,96 @@ describe("Shipping Module Modals and Filters", () => {
     });
   });
 
-  describe("AdminShippingZonesFilters", () => {
-    it("renders search bar directly and triggers clear search", async () => {
-      const user = userEvent.setup();
-      const onSearchChange = vi.fn();
+  it("puts search and filter fields in the shared toolbar and controls", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    function Toolbar({
+      tab,
+    }: {
+      tab: "zones" | "rates" | "redelivery" | "rto";
+    }) {
       const onClear = vi.fn();
-
-      renderWithClient(
-        <AdminShippingZonesFilters
-          search="North"
-          onSearchChange={onSearchChange}
-          onClear={onClear}
-        />,
+      const responsive = useResponsiveTableFilters({
+        onSearchChange: onChange,
+        onClear,
+      });
+      const list = {
+        filters: { search: "Example" },
+        activeCount: 0,
+        onClear,
+        onFilterChange: onChange,
+        responsive,
+      };
+      return (
+        <>
+          <ShippingSearch tab={tab} list={list} />
+          <ShippingListFilters tab={tab} list={list} />
+        </>
       );
-
-      const searchInput = screen.getByPlaceholderText(
-        "Search zones by name, state, or pincode prefix...",
-      );
-      expect(searchInput).toBeInTheDocument();
-      expect(searchInput).toHaveValue("North");
-
-      await user.click(screen.getByRole("button", { name: /clear search/i }));
-      expect(onSearchChange).toHaveBeenCalledWith("");
-    });
+    }
+    const rendered = renderWithClient(<Toolbar tab="zones" />);
+    expect(
+      screen.getByPlaceholderText("Search zone, state or PIN..."),
+    ).toHaveValue("Example");
+    await user.click(screen.getByRole("button", { name: /clear search/i }));
+    expect(onChange).toHaveBeenCalledWith("");
+    await user.click(screen.getByRole("button", { name: /^filters/i }));
+    expect(screen.getByLabelText("Pincode or prefix")).toBeInTheDocument();
+    rendered.rerender(
+      <QueryClientProvider client={new QueryClient()}>
+        <Toolbar tab="rto" />
+      </QueryClientProvider>,
+    );
+    expect(
+      screen.getByPlaceholderText(
+        "Search tracking, order, vendor or reason...",
+      ),
+    ).toBeInTheDocument();
+    const attempts = screen.getByLabelText("Minimum failed attempts");
+    const grid = attempts.closest(".grid");
+    expect(grid).toContainElement(screen.getByLabelText("Sort by"));
+    expect(grid).toContainElement(
+      screen.getByLabelText("Failed attempt (IST) from"),
+    );
+    expect(grid).toContainElement(
+      screen.getByLabelText("Failed attempt (IST) to"),
+    );
   });
 
-  describe("AdminShippingRatesFilters", () => {
-    it("renders filters and active reset button when active", async () => {
-      const user = userEvent.setup();
-      const onClear = vi.fn();
-
-      renderWithClient(
-        <AdminShippingRatesFilters
-          search="Express"
-          onSearchChange={vi.fn()}
-          zoneId="ALL"
-          onZoneIdChange={vi.fn()}
-          method="ALL"
-          onMethodChange={vi.fn()}
-          vendorId="ALL"
-          onVendorIdChange={vi.fn()}
-          zones={[{ id: "zone-1", name: "Metro" }]}
-          vendors={[{ id: "v-1", name: "Acme Corp" }]}
-          onClear={onClear}
-        />,
+  it("supports keyboard navigation between Shipping tabs", async () => {
+    function ShippingTabs() {
+      const [tab, setTab] = useState("zones");
+      return (
+        <AdminSectionTabs
+          title="Shipping"
+          defaultValue="zones"
+          value={tab}
+          onValueChange={setTab}
+          compactTabs
+          wrapCompactTabs
+          tabs={[
+            { value: "zones", label: "Zones & Coverage", content: "Zone list" },
+            { value: "rates", label: "Rates & Rules", content: "Rate list" },
+            {
+              value: "redelivery",
+              label: "Redelivery requests",
+              content: "Redelivery list",
+            },
+            { value: "rto", label: "RTO Operations", content: "RTO list" },
+          ]}
+        />
       );
+    }
 
-      // Collapsible toggle should show active count
-      const filterButton = screen.getByRole("button", { name: /^filters/i });
-      expect(filterButton).toBeInTheDocument();
-      await user.click(filterButton);
-
-      const searchInput = screen.getByPlaceholderText(
-        "Search rates by zone, vendor, or method...",
-      );
-      expect(searchInput).toBeInTheDocument();
-    });
+    const user = userEvent.setup();
+    renderWithClient(<ShippingTabs />);
+    await user.tab();
+    expect(screen.getByRole("tab", { name: "Zones & Coverage" })).toHaveFocus();
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByRole("tab", { name: "Rates & Rules" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(screen.getByText("Rate list")).toBeVisible();
   });
 });

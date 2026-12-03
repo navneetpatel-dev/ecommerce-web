@@ -53,10 +53,15 @@ export function useCouponRowActions() {
 
   const [detailCoupon, setDetailCoupon] = useState<Coupon | null>(null);
   const [editCoupon, setEditCoupon] = useState<Coupon | null>(null);
-  const saveCoupon = (values: CouponFormInput, coupon: Coupon) =>
-    adminApi
-      .updateCoupon(coupon.id, toCouponUpdateBody(values, coupon))
-      .then(reload);
+  const saveCoupon = (values: CouponFormInput, coupon: Coupon) => {
+    const body = toCouponUpdateBody(values, coupon, {
+      forceVendorId: coupon.vendorId ?? undefined,
+    });
+    const save = coupon.vendorId
+      ? adminApi.updateVendorCouponOnBehalf(coupon.vendorId, coupon.id, body)
+      : adminApi.updateCoupon(coupon.id, body);
+    return save.then(reload);
+  };
 
   return {
     analyticsCouponId,

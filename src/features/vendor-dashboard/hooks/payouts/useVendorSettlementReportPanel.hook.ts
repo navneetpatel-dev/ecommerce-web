@@ -1,7 +1,7 @@
 import { exportFilterDisableHint } from "@/features/reports";
 import { useVendorSettlementReport } from "./useVendorSettlementReport.hook";
 
-export function useVendorSettlementReportPanel() {
+export function useVendorSettlementReportPanel(targetVendorId?: string) {
   const {
     vendorId,
     from,
@@ -18,7 +18,7 @@ export function useVendorSettlementReportPanel() {
     exportExcel,
     exportCsv,
     exportPdf,
-  } = useVendorSettlementReport();
+  } = useVendorSettlementReport(targetVendorId);
 
   const filterHint = exportFilterDisableHint({
     message,

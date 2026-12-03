@@ -61,6 +61,7 @@ export interface CategoryPickerItem {
 }
 
 export interface VariantWriteBody {
+  sendForReview?: boolean;
   sku: string;
   attributes: Record<string, string>;
   price: number;

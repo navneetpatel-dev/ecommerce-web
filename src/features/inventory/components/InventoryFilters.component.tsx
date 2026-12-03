@@ -1,6 +1,6 @@
 "use client";
 
-import type { ChangeEvent } from "react";
+import type { ChangeEvent, ReactNode } from "react";
 import {
   ResponsiveFiltersPanel,
   ResponsiveSearchBar,
@@ -20,7 +20,9 @@ const STATUS_OPTIONS = Object.values(PRODUCT_STATUS).map((value) => ({
   label: formatStatusLabel(value),
 }));
 
-type InventoryFiltersProps = ReturnType<typeof useStockList>["filters"];
+type InventoryFiltersProps = ReturnType<typeof useStockList>["filters"] & {
+  children?: ReactNode;
+};
 
 export function InventoryFilters(filters: InventoryFiltersProps) {
   const responsive = useResponsiveTableFilters({
@@ -37,11 +39,8 @@ export function InventoryFilters(filters: InventoryFiltersProps) {
     } as ChangeEvent<HTMLInputElement>);
   };
 
-  const activeFilterCount = [
-    filters.level,
-    filters.status,
-    filters.sort,
-  ].filter(Boolean).length;
+  const activeFilterCount =
+    filters.activeCount - Number(Boolean(filters.search.trim()));
 
   const criticalHint =
     filters.criticalUnits === null ? null : (
@@ -78,6 +77,7 @@ export function InventoryFilters(filters: InventoryFiltersProps) {
         searchBar={searchBar}
       >
         <div className={styles.filters}>
+          {filters.children}
           <StockFilterSelect
             id="inventory-level"
             label={LABELS.stockLevelFilter}

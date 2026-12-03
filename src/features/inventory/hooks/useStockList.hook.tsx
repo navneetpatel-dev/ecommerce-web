@@ -34,6 +34,9 @@ export function useStockList(viewer: StockViewer) {
   const [sort, setSort] = useState("");
   const [criticalUnits, setCriticalUnits] = useState<number | null>(null);
   const term = useDebouncedValue(search.trim(), 350);
+  const [chosenVendor, setVendorId] = useState<string | null>(null);
+  const vendorId =
+    viewer === "admin" ? (chosenVendor ?? params.get("vendorId") ?? "") : "";
 
   // The server searches, filters, sorts and pages: the list can run to thousands of rows.
   const load = useCallback(
@@ -45,11 +48,12 @@ export function useStockList(viewer: StockViewer) {
         level: level || undefined,
         status: status || undefined,
         sort: sort || undefined,
+        vendorId: vendorId || undefined,
       });
       setCriticalUnits(result.criticalUnits);
       return result;
     },
-    [term, level, status, sort],
+    [term, level, status, sort, vendorId],
   );
 
   const actions = useCallback(
@@ -66,11 +70,14 @@ export function useStockList(viewer: StockViewer) {
     setLevel("");
     setStatus("");
     setSort("");
+    setVendorId("");
   };
 
   return {
     load,
     actions,
+    vendorId,
+    setVendorId,
     columnKeys: viewer === "admin" ? [...COLUMNS, "sellerName"] : COLUMNS,
     cellOverrides: cells,
     filters: {
@@ -79,7 +86,9 @@ export function useStockList(viewer: StockViewer) {
       status,
       sort,
       criticalUnits,
-      activeCount: [search.trim(), level, status, sort].filter(Boolean).length,
+      activeCount: [search.trim(), level, status, sort, vendorId].filter(
+        Boolean,
+      ).length,
       onSearchChange,
       onLevelChange: setLevel,
       onStatusChange: setStatus,

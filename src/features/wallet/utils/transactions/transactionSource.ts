@@ -16,3 +16,22 @@ export function transactionSourceLabel(row: WalletTransaction): string {
     return LABELS.walletTransactionSourceCheckout;
   return LABELS.walletTransactionSourceOther;
 }
+
+/** The descriptive line shown to customers, with operational IDs removed. */
+export function walletTransactionDescription(
+  transaction: WalletTransaction,
+): string | null {
+  const { description } = transaction;
+  if (!description || description === transactionSourceLabel(transaction))
+    return null;
+
+  return (
+    description
+      .replace(
+        /#?[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})?\b/gi,
+        "",
+      )
+      .replace(/\s{2,}/g, " ")
+      .trim() || null
+  );
+}

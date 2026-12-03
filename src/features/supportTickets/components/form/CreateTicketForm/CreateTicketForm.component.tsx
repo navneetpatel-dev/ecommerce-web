@@ -12,10 +12,11 @@ import { TicketVendorSection } from "./TicketVendorSection.component";
 
 type Props = {
   successHref: (id: string) => string;
+  targetVendorId?: string;
 };
 
-export function CreateTicketForm({ successHref }: Props) {
-  const form = useCreateTicketForm({ successHref });
+export function CreateTicketForm({ successHref, targetVendorId }: Props) {
+  const form = useCreateTicketForm({ successHref, targetVendorId });
 
   return (
     <form onSubmit={form.onSubmit} className={createTicketFormStyles.form}>

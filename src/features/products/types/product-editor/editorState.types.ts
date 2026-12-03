@@ -25,7 +25,11 @@ export interface ProductSaveParams extends ProductEditorStateOptions {
   product: ProductDetail | null;
   reasonRequired: boolean;
   takeReason: () => string | null;
-  review: { applies: boolean; ask: (proceed: () => unknown) => void };
+  review: {
+    applies: boolean;
+    optedIn?: boolean;
+    ask: (proceed: () => unknown) => void;
+  };
   clearMessages: () => void;
   resetFormState: () => void;
   setVariantErrors: (errors: Record<string, VariantDraftErrors>) => void;

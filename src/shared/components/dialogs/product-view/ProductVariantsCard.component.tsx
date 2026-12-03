@@ -1,7 +1,8 @@
 "use client";
 
+import { productDetailSectionStyles } from "@/shared/styles/dialogs/dialogComponents.styles";
 import { ExternalLink, Layers } from "lucide-react";
-import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { PreviewableMediaImage } from "@/shared/components/ImageGallery/PreviewableMediaImage.component";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { RecordDetailCopyButton } from "../RecordDetailCopyButton.component";
@@ -23,14 +24,20 @@ interface ProductVariantItem {
 
 interface ProductVariantsCardProps {
   product: Record<string, unknown>;
+  audience?: "admin" | "vendor";
 }
 
-export function ProductVariantsCard({ product }: ProductVariantsCardProps) {
+export function ProductVariantsCard({
+  product,
+  audience = "admin",
+}: ProductVariantsCardProps) {
   const variants = Array.isArray(product.variants)
     ? (product.variants as ProductVariantItem[])
     : [];
 
   if (variants.length === 0) return null;
+  const inventoryPath =
+    audience === "vendor" ? PATHS.vendor.inventory : PATHS.admin.inventory;
 
   const imageByVariantId = new Map<string, string>();
   if (Array.isArray(product.images)) {
@@ -52,7 +59,10 @@ export function ProductVariantsCard({ product }: ProductVariantsCardProps) {
   }
 
   return (
-    <div className="rounded-2xl border border-line/80 bg-surface p-4 sm:p-5 shadow-xs space-y-3">
+    <div
+      data-dialog-section="surface"
+      className={productDetailSectionStyles.denseSection}
+    >
       <div className="flex items-center justify-between pb-2 border-b border-line/60">
         <div className="flex items-center gap-2 text-ink font-semibold text-body-sm">
           <Layers className="size-4 text-brand" aria-hidden />
@@ -67,7 +77,7 @@ export function ProductVariantsCard({ product }: ProductVariantsCardProps) {
         {variants.map((v, idx) => {
           const sku = v.sku ?? `Variant ${idx + 1}`;
           const price = v.displayPrice ?? v.price;
-          const stock = v.stock ?? 0;
+          const stock = v.stock;
           const lowStockAt = v.lowStockAt;
           const attributes =
             v.attributes && typeof v.attributes === "object"
@@ -79,12 +89,12 @@ export function ProductVariantsCard({ product }: ProductVariantsCardProps) {
           return (
             <div
               key={v.id ?? idx}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl border border-line/60 bg-paper/60 hover:border-line transition-colors"
+              className={productDetailSectionStyles.companyRow}
             >
               <div className="flex items-start gap-3 min-w-0">
                 {thumbUrl ? (
                   <div className="relative size-10 shrink-0 overflow-hidden rounded-lg border border-line bg-paper">
-                    <MediaImage
+                    <PreviewableMediaImage
                       src={thumbUrl}
                       alt={sku}
                       sizes="40px"
@@ -95,10 +105,10 @@ export function ProductVariantsCard({ product }: ProductVariantsCardProps) {
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <a
-                      href={`${PATHS.admin.inventory}?search=${encodeURIComponent(sku)}`}
+                      href={`${inventoryPath}?search=${encodeURIComponent(sku)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      title={`Search ${sku} in Admin Inventory in new tab`}
+                      title={`Search ${sku} in inventory in new tab`}
                       className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-ink bg-surface px-2 py-0.5 rounded border border-line hover:border-brand hover:text-brand hover:bg-brand-subtle transition-all"
                     >
                       <span>{sku}</span>
@@ -137,12 +147,18 @@ export function ProductVariantsCard({ product }: ProductVariantsCardProps) {
                   className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
                     stock === 0
                       ? "bg-danger-subtle text-danger border border-danger/30"
-                      : lowStockAt != null && stock <= lowStockAt
+                      : stock != null &&
+                          lowStockAt != null &&
+                          stock <= lowStockAt
                         ? "bg-warning-subtle text-warning border border-warning/30"
                         : "bg-success-subtle text-success border border-success/30"
                   }`}
                 >
-                  {stock === 0 ? "Out of Stock" : `${stock} in stock`}
+                  {stock == null
+                    ? "Stock unavailable"
+                    : stock === 0
+                      ? "Out of Stock"
+                      : `${stock} in stock`}
                 </span>
               </div>
             </div>

@@ -1,15 +1,15 @@
 "use client";
 
-import { useCallback } from "react";
-import Link from "next/link";
+import { useCallback, useState } from "react";
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { Heart } from "lucide-react";
 import type { ProductListItem } from "@/shared/api/types";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
-import { PATHS } from "@/shared/constants/paths/paths";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { isRunningLow } from "../../../utils/card/stockText";
+import { useProduct } from "../../../api/listing/products.queries";
 import { CardControls } from "./CardControls.component";
 import { CARD_MEDIA_STYLES } from "../../../styles/card/cardMedia.styles";
 
@@ -52,18 +52,32 @@ export function CardMedia({
     onToggleWishlist?.();
   }, [onToggleWishlist]);
 
+  const [previewRequested, setPreviewRequested] = useState(false);
+  const needsProductImages = !product.images?.length;
+  const { data: detail } = useProduct(product.slug || product.id, {
+    enabled: previewRequested && needsProductImages,
+  });
+  const galleryImages = needsProductImages ? detail?.images : product.images;
+
   const isLowStock = isRunningLow(product.stock);
   const isOutOfStock = product.stock === 0;
+  const photos = [
+    product.imageUrl,
+    ...(galleryImages ?? []).map(({ url }) => url),
+  ];
+  const items = [...new Set(photos.filter(Boolean))].map((url) => ({
+    id: url,
+    url,
+  }));
 
   return (
     <div className={CARD_MEDIA_STYLES.imageWrapper(imageUnavailable)}>
-      {/* Only the media links to the product: the wishlist and quick-add
-          controls layer above it as siblings, so no button is ever nested
-          inside the anchor. */}
-      <Link
-        href={PATHS.product(product.slug)}
-        className={CARD_MEDIA_STYLES.link}
+      <ImageViewerTrigger
+        items={imageUnavailable ? [] : items}
         onMouseEnter={onPrefetch}
+        onOpen={() => setPreviewRequested(true)}
+        title={product.name}
+        className={CARD_MEDIA_STYLES.link}
       >
         <MediaImage
           src={product.imageUrl}
@@ -88,7 +102,7 @@ export function CardMedia({
             </span>
           </div>
         )}
-      </Link>
+      </ImageViewerTrigger>
 
       {showWishlist && (
         <Button

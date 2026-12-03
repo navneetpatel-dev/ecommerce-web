@@ -22,6 +22,8 @@ export const reportsRoutes = {
     `/api/reports/customer/order-invoice/${orderId}/${subOrderId}`,
   vendorSubOrderInvoice: (subOrderId: string) =>
     `/api/reports/vendor/sub-orders/${subOrderId}/invoice`,
+  adminSubOrderInvoice: (subOrderId: string) =>
+    `/api/reports/admin/sub-orders/${subOrderId}/invoice`,
   adminSummary: "/api/reports/admin/summary",
   adminVendors: "/api/reports/admin/vendors",
   adminReconciliation: "/api/reports/admin/reconciliation",
@@ -65,6 +67,8 @@ export const notificationsRoutes = {
   ) =>
     `/api/notifications/broadcast-locations?field=${field}&q=${encodeURIComponent(q)}&page=${page}&limit=${limit}`,
   inApp: "/api/notifications/in-app",
+  inAppVendor: (id: string) =>
+    `/api/notifications/in-app/admin/vendor/${encodeURIComponent(id)}`,
   inAppRead: (id: string) =>
     `/api/notifications/in-app/${encodeURIComponent(id)}/read`,
   inAppReadAll: "/api/notifications/in-app/read-all",

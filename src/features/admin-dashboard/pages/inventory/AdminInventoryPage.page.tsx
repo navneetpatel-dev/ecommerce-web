@@ -3,6 +3,7 @@
 import { InventoryFilters, useStockList } from "@/features/inventory";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { LABELS } from "@/shared/constants/labels";
+import { AdminVendorFilterSelect } from "../../components/vendors/AdminVendorFilterSelect.component";
 import { AdminDataPage } from "../shared/AdminDataPage.page";
 import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 
@@ -15,8 +16,15 @@ export function AdminInventoryPage() {
       <header className={styles.headerRow}>
         <h1 className={styles.title}>{LABELS.inventory}</h1>
       </header>
-      <InventoryFilters {...stock.filters} />
+      <InventoryFilters {...stock.filters}>
+        <AdminVendorFilterSelect
+          label={LABELS.vendorColumn}
+          value={stock.vendorId}
+          onChange={stock.setVendorId}
+        />
+      </InventoryFilters>
       <AdminDataPage
+        detailPresentation="inventory"
         title={LABELS.inventory}
         permission={PERMISSIONS.PRODUCT_MANAGE}
         load={stock.load}

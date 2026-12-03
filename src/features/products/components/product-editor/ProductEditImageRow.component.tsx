@@ -1,9 +1,10 @@
 "use client";
 
+import type { ImageViewerItem } from "@/shared/types/imageViewer.types";
 import { Star, Trash2 } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { FileUpload } from "@/shared/components/FileUpload";
-import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { PreviewableMediaImage } from "@/shared/components/ImageGallery/PreviewableMediaImage.component";
 import {
   Select,
   SelectContent,
@@ -22,6 +23,8 @@ import { productEditImagesStyles as styles } from "../../styles/product-editor/p
 
 interface ProductEditImageRowProps {
   image: ProductImage;
+  viewerItems: readonly ImageViewerItem[];
+  viewerIndex: number;
   variants: ProductVariant[];
   productId: string;
   busyId: string | null;
@@ -36,6 +39,8 @@ interface ProductEditImageRowProps {
 /** Single product image card with primary, variant assignment, replace, and delete controls. */
 export function ProductEditImageRow({
   image,
+  viewerItems,
+  viewerIndex,
   variants,
   productId,
   busyId,
@@ -51,8 +56,10 @@ export function ProductEditImageRow({
   return (
     <li className={styles.card}>
       <div className={styles.media}>
-        <MediaImage
+        <PreviewableMediaImage
           src={image.url}
+          items={viewerItems}
+          index={viewerIndex}
           alt=""
           sizes="(min-width: 640px) 360px, 100vw"
           imageClassName={styles.mediaImg}

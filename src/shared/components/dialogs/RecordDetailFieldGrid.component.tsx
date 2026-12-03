@@ -7,6 +7,7 @@ import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { formatReasonLabel } from "@/shared/utils/formatting/formatStatus";
 import { tryFormatDateTime } from "@/shared/utils/formatting/formatDate";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
+import { formatPoints } from "@/shared/utils/formatting/formatPoints";
 import { LABELS } from "@/shared/constants/labels";
 import {
   isMoneyKey,
@@ -22,6 +23,7 @@ export type RecordDetailFieldLinks = Record<
 >;
 
 interface RecordDetailFieldGridProps {
+  title?: string;
   fields: RecordDetailField[];
   record?: Record<string, unknown> | null;
   fieldLinks?: RecordDetailFieldLinks;
@@ -40,7 +42,7 @@ function isLongField(key: string, value: unknown): boolean {
   );
 }
 
-function renderFieldValue(key: string, value: unknown): ReactNode {
+export function renderFieldValue(key: string, value: unknown): ReactNode {
   if (value == null || value === "") {
     return <span className={styles.dash}>—</span>;
   }
@@ -67,13 +69,24 @@ function renderFieldValue(key: string, value: unknown): ReactNode {
       return <span>{formatReasonLabel(value)}</span>;
     }
   }
+  if (
+    key === "pointsCredited" &&
+    (typeof value === "number" || typeof value === "string")
+  ) {
+    return <span className={styles.numVal}>{formatPoints(value)}</span>;
+  }
   if (isMoneyKey(key)) {
     const num = Number(value);
     if (!isNaN(num)) {
       return <span className={styles.numVal}>{formatInr(num)}</span>;
     }
   }
-  if (key.endsWith("Percentage") || key.endsWith("Rate")) {
+  if (
+    key === "percent" ||
+    key.endsWith("Percent") ||
+    key.endsWith("Percentage") ||
+    key.endsWith("Rate")
+  ) {
     const num = Number(value);
     if (!isNaN(num)) return <span className={styles.numVal}>{num}%</span>;
   }
@@ -104,6 +117,7 @@ function renderFieldValue(key: string, value: unknown): ReactNode {
 }
 
 export function RecordDetailFieldGrid({
+  title = "Details",
   fields,
   record,
   fieldLinks,
@@ -114,10 +128,14 @@ export function RecordDetailFieldGrid({
   const useTwoCols = fields.length >= 5;
 
   return (
-    <section className="space-y-2">
+    <section
+      aria-label={title}
+      data-dialog-section="surface"
+      className="space-y-2"
+    >
       <div className="flex items-center justify-between border-b border-line/60 pb-2">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-          Details
+          {title}
         </h3>
         <span className="text-[11px] font-mono text-ink-muted/80">
           {fields.length} {fields.length === 1 ? "field" : "fields"}
@@ -144,7 +162,7 @@ export function RecordDetailFieldGrid({
                 isLong && useTwoCols && "md:col-span-2",
               )}
             >
-              <dt className="text-xs font-medium text-ink-muted shrink-0 max-w-[42%] truncate">
+              <dt className="text-xs font-medium text-ink-muted shrink-0 max-w-[42%] break-words">
                 {field.label}
               </dt>
               <dd className="text-body-sm font-medium text-ink text-right min-w-0 break-words">

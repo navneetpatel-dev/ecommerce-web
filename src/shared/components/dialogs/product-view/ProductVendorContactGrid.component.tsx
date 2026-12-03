@@ -1,5 +1,6 @@
 "use client";
 
+import { productDetailSectionStyles } from "@/shared/styles/dialogs/dialogComponents.styles";
 import { Mail, Phone, Percent, FileText, MapPin, Award } from "lucide-react";
 import { RecordDetailCopyButton } from "../RecordDetailCopyButton.component";
 
@@ -29,7 +30,7 @@ export function ProductVendorContactGrid({
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
       {email && (
-        <div className="p-3 rounded-xl border border-line/50 bg-paper/40 space-y-1">
+        <div className={productDetailSectionStyles.value}>
           <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
             <Mail className="size-3" />
             <span>Email</span>
@@ -47,7 +48,7 @@ export function ProductVendorContactGrid({
       )}
 
       {phone && (
-        <div className="p-3 rounded-xl border border-line/50 bg-paper/40 space-y-1">
+        <div className={productDetailSectionStyles.value}>
           <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
             <Phone className="size-3" />
             <span>Phone</span>
@@ -65,7 +66,7 @@ export function ProductVendorContactGrid({
       )}
 
       {commissionRate != null && (
-        <div className="p-3 rounded-xl border border-line/50 bg-paper/40 space-y-1">
+        <div className={productDetailSectionStyles.value}>
           <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
             <Percent className="size-3" />
             <span>Commission</span>
@@ -77,7 +78,7 @@ export function ProductVendorContactGrid({
       )}
 
       {gstNumber && (
-        <div className="p-3 rounded-xl border border-line/50 bg-paper/40 space-y-1">
+        <div className={productDetailSectionStyles.value}>
           <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
             <FileText className="size-3" />
             <span>GSTIN</span>
@@ -90,7 +91,7 @@ export function ProductVendorContactGrid({
       )}
 
       {panNumber && (
-        <div className="p-3 rounded-xl border border-line/50 bg-paper/40 space-y-1">
+        <div className={productDetailSectionStyles.value}>
           <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
             <FileText className="size-3" />
             <span>PAN</span>
@@ -103,7 +104,7 @@ export function ProductVendorContactGrid({
       )}
 
       {state && (
-        <div className="p-3 rounded-xl border border-line/50 bg-paper/40 space-y-1">
+        <div className={productDetailSectionStyles.value}>
           <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
             <MapPin className="size-3" />
             <span>Location</span>
@@ -113,7 +114,7 @@ export function ProductVendorContactGrid({
       )}
 
       {performanceScore != null && (
-        <div className="p-3 rounded-xl border border-line/50 bg-paper/40 space-y-1">
+        <div className={productDetailSectionStyles.value}>
           <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
             <Award className="size-3" />
             <span>Performance</span>
@@ -125,7 +126,7 @@ export function ProductVendorContactGrid({
       )}
 
       {payoutFrequency && (
-        <div className="p-3 rounded-xl border border-line/50 bg-paper/40 space-y-1">
+        <div className={productDetailSectionStyles.value}>
           <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
             Payout Cadence
           </span>
@@ -136,7 +137,7 @@ export function ProductVendorContactGrid({
       )}
 
       {entityType && (
-        <div className="p-3 rounded-xl border border-line/50 bg-paper/40 space-y-1">
+        <div className={productDetailSectionStyles.value}>
           <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
             Entity Type
           </span>

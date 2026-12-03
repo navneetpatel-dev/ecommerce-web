@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 
@@ -32,10 +33,16 @@ export function ProductModerationGallery({
 
   const currentImage = images[activeIdx] || images[0];
   if (!currentImage) return null;
+  const viewerItems = images.map((url, index) => ({ id: String(index), url }));
 
   return (
     <div className="space-y-2">
-      <div className="relative aspect-video w-full overflow-hidden rounded-md border border-line bg-paper">
+      <ImageViewerTrigger
+        items={viewerItems}
+        index={Math.max(0, Math.min(activeIdx, images.length - 1))}
+        title={productName}
+        className="relative block aspect-video w-full overflow-hidden rounded-md border border-line bg-paper"
+      >
         <SafeImage
           src={currentImage}
           alt={productName}
@@ -43,7 +50,7 @@ export function ProductModerationGallery({
           sizes="(max-width: 768px) 100vw, 600px"
           className="object-contain"
         />
-      </div>
+      </ImageViewerTrigger>
 
       {images.length > 1 && (
         <div className="flex flex-wrap gap-2 pt-1">

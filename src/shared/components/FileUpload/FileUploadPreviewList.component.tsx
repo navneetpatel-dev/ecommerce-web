@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { IconCloseButton } from "@/shared/components/ui/icon-close-button";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { LABELS } from "@/shared/constants/labels";
@@ -22,10 +23,17 @@ interface PreviewTileProps {
   entry: PreviewEntry;
   card: boolean;
   isMain: boolean;
+  imageEntries: PreviewEntry[];
   onRemove?: (storedUrl: string) => void;
 }
 
-function PreviewTile({ entry, card, isMain, onRemove }: PreviewTileProps) {
+function PreviewTile({
+  entry,
+  card,
+  isMain,
+  onRemove,
+  imageEntries,
+}: PreviewTileProps) {
   const handleRemove = () => onRemove?.(entry.storedUrl);
   const isPdf = isPdfUrl(entry.displayUrl);
   const isVideo = isVideoUrl(entry.displayUrl);
@@ -51,13 +59,13 @@ function PreviewTile({ entry, card, isMain, onRemove }: PreviewTileProps) {
       aria-label={LABELS.videoPreview}
     />
   ) : (
-    <a
-      href={entry.displayUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={LABELS.openInNewTab}
-      title={LABELS.openInNewTab}
-      className="block h-full w-full cursor-zoom-in"
+    <ImageViewerTrigger
+      items={imageEntries.map(({ storedUrl, displayUrl }) => ({
+        id: storedUrl,
+        url: displayUrl,
+      }))}
+      index={imageEntries.indexOf(entry)}
+      className="block h-full w-full"
     >
       <MediaImage
         src={entry.displayUrl}
@@ -67,7 +75,7 @@ function PreviewTile({ entry, card, isMain, onRemove }: PreviewTileProps) {
           card ? fileUploadCardStyles.tileImage : fileUploadStyles.imageElement
         }
       />
-    </a>
+    </ImageViewerTrigger>
   );
 
   const tileClass = !card
@@ -108,6 +116,9 @@ export function FileUploadPreviewList({
   onRemove,
 }: FileUploadPreviewListProps) {
   if (entries.length === 0) return null;
+  const imageEntries = entries.filter(
+    ({ displayUrl }) => !isPdfUrl(displayUrl) && !isVideoUrl(displayUrl),
+  );
   return (
     <ul
       className={
@@ -118,6 +129,7 @@ export function FileUploadPreviewList({
         <PreviewTile
           key={entry.storedUrl}
           entry={entry}
+          imageEntries={imageEntries}
           card={card}
           isMain={markFirstAsMain && index === 0}
           onRemove={onRemove}

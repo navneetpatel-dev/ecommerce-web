@@ -2,6 +2,7 @@
 
 import { galleryEdges, galleryStep } from "@/shared/utils/media/galleryStep";
 import dynamic from "next/dynamic";
+import { useRef, type MouseEvent } from "react";
 import type { ProductImage } from "@/shared/api/types";
 import { ImageGalleryThumbnailStrip } from "@/shared/components/ImageGallery/ImageGalleryThumbnailStrip.component";
 import { IMAGE_GALLERY_THUMB_COLUMN_HEIGHT_CLASS } from "@/shared/constants/media/imageGallery";
@@ -84,6 +85,18 @@ export function ImageGallery(props: ImageGalleryProps) {
     if (edges.canNext) onSelect(galleryStep(safeIndex, 1, gallery.length));
   };
 
+  const lightboxOpener = useRef<HTMLButtonElement>(null);
+  const openFromStage = (event: MouseEvent<HTMLButtonElement>) => {
+    lightboxOpener.current = event.currentTarget;
+    onOpenLightbox();
+  };
+
+  const restoreLightboxFocus = (event: Event) => {
+    if (!lightboxOpener.current?.isConnected) return;
+    event.preventDefault();
+    lightboxOpener.current.focus({ preventScroll: true });
+  };
+
   const handleLightboxOpenChange = (open: boolean) => {
     if (open) onOpenLightbox();
     else onCloseLightbox();
@@ -119,7 +132,7 @@ export function ImageGallery(props: ImageGalleryProps) {
           hasMultiple={hasMultiple}
           safeIndex={safeIndex}
           galleryLength={gallery.length}
-          onOpenLightbox={onOpenLightbox}
+          onOpenLightbox={openFromStage}
           onPrev={goPrev}
           onNext={goNext}
           edges={edges}
@@ -129,6 +142,7 @@ export function ImageGallery(props: ImageGalleryProps) {
       <ImageGalleryLightbox
         open={lightboxOpen}
         onOpenChange={handleLightboxOpenChange}
+        onCloseAutoFocus={restoreLightboxFocus}
         images={gallery}
         selectedIndex={safeIndex}
         onSelect={onSelect}

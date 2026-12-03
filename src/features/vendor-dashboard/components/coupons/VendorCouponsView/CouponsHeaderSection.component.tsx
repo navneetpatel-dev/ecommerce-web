@@ -3,7 +3,6 @@
 import { Button } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { Plus, TicketPercent } from "lucide-react";
 import {
   CreateCouponForm,
@@ -79,7 +78,6 @@ export function CouponsHeaderSection(props: CouponsHeaderSectionProps) {
             </Button>
           }
           icon={TicketPercent}
-          eyebrow="Vendor promotions"
           title={LABELS.createVendorCoupon}
           description="Create a discount coupon for your store products."
           size="xl"
@@ -87,24 +85,18 @@ export function CouponsHeaderSection(props: CouponsHeaderSectionProps) {
           dirty={form.formState.isDirty}
           hideFooter
         >
-          <AppDialogSection
-            title="Coupon details"
-            hint="Set coupon code, discount value, and schedule."
-            icon={TicketPercent}
-          >
-            <form onSubmit={form.handleSubmit(onSubmit, handleInvalidSubmit)}>
-              <CreateCouponForm
-                form={form}
-                isPending={isPending}
-                vendorMode
-                vendorId={vendorId}
-              />
-              <FormError
-                error={formLevelError}
-                fallback={LABELS.couldNotCreateCoupon}
-              />
-            </form>
-          </AppDialogSection>
+          <form onSubmit={form.handleSubmit(onSubmit, handleInvalidSubmit)}>
+            <CreateCouponForm
+              form={form}
+              isPending={isPending}
+              vendorMode
+              vendorId={vendorId}
+            />
+            <FormError
+              error={formLevelError}
+              fallback={LABELS.couldNotCreateCoupon}
+            />
+          </form>
         </AppDialog>
       </ButtonGroup>
     </div>

@@ -2,9 +2,8 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Package } from "lucide-react";
-import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { ViewDetailsDialog } from "@/shared/components/dialogs/ViewDetailsDialog.component";
 import { Button } from "@/shared/components/ui/button";
-import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { LABELS } from "@/shared/constants/labels";
 import type { ProductDetail } from "@/shared/api/types";
 import { AdminConfirmAction } from "../../shared/AdminConfirmAction.component";
@@ -68,13 +67,11 @@ export function ProductModerationPreviewModal({
   });
 
   return (
-    <AppDialog
+    <ViewDetailsDialog
       open={Boolean(product)}
       onOpenChange={handleOpenChange}
       icon={Package}
-      eyebrow="Pending product moderation"
       title={active.name}
-      headerExtra={<StatusBadge status={active.status} />}
       size="2xl"
       footer={
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -121,7 +118,8 @@ export function ProductModerationPreviewModal({
       <ReviewChanges productId={product.id} />
       <ProductRecordDetailView
         product={active as unknown as Record<string, unknown>}
+        showProductTitle={false}
       />
-    </AppDialog>
+    </ViewDetailsDialog>
   );
 }

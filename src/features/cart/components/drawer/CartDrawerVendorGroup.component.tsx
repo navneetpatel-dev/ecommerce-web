@@ -21,7 +21,7 @@ export function CartDrawerVendorGroup({
   if (items.length === 0) return null;
 
   return (
-    <div className={styles.vendorGroup}>
+    <div data-dialog-section="surface" className={styles.vendorGroup}>
       <VendorStrip vendor={items[0].product.vendor} size="sm" />
       {items.map((item) => (
         <CartLineItem

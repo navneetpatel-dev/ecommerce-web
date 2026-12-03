@@ -25,7 +25,7 @@ export function FilterSidebarPriceFilter({
   const price = usePriceRangeFilter({ minPrice, maxPrice, onUpdateFilter });
 
   return (
-    <AccordionItem value="price">
+    <AccordionItem data-dialog-section="surface" value="price">
       <AccordionTrigger>{LABELS.price}</AccordionTrigger>
       <AccordionContent>
         <div className={filterSidebarStyles.priceRow}>

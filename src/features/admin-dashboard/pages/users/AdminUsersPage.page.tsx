@@ -30,6 +30,7 @@ export function AdminUsersPage() {
       <AdminUsersFilters {...page.filters} />
 
       <AdminDataPage
+        detailPresentation="user"
         key={page.refreshNonce}
         title={page.title}
         permission={page.permission}

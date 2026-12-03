@@ -73,8 +73,7 @@ export function useAdminCouponsPage() {
     couponFilters,
     { enabled: tab !== "batches" },
   );
-  const { open, setOpen, createCoupon, form, formLevelError } =
-    useCreateCoupon();
+  const { createCoupon, ...creationForm } = useCreateCoupon(vendorScoped);
 
   const coupons = data?.items ?? [];
   const limit = data?.limit ?? DEFAULT_PAGE_LIMIT;
@@ -89,7 +88,8 @@ export function useAdminCouponsPage() {
   };
 
   const onSubmit = (data: CouponFormInput) => {
-    if (createCoupon.isPending) return;
+    if (createCoupon.isPending || (vendorScoped && !creationForm.ownerId))
+      return;
     createCoupon.mutate(data);
   };
 
@@ -136,11 +136,8 @@ export function useAdminCouponsPage() {
       onEndToChange: listFilters.onEndToChange,
       onClear: listFilters.onClear,
     },
-    open,
-    setOpen,
-    form,
+    ...creationForm,
     isPending: createCoupon.isPending,
-    formLevelError,
     onSubmit,
   };
 }

@@ -1,3 +1,4 @@
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
@@ -16,14 +17,18 @@ export function AwaitingReviewCard({ item }: { item: AwaitingReviewItem }) {
   return (
     <li className={styles.card}>
       <div className={styles.product}>
-        <Link href={href} className={styles.thumb} tabIndex={-1} aria-hidden>
+        <ImageViewerTrigger
+          src={item.imageUrl}
+          title={item.productName}
+          className={styles.thumb}
+        >
           <MediaImage
             src={item.imageUrl}
             alt={item.productName}
             sizes="80px"
             imageClassName={styles.thumbImage}
           />
-        </Link>
+        </ImageViewerTrigger>
         <div className={styles.body}>
           <p className={styles.name}>{item.productName}</p>
           <p className={styles.meta}>

@@ -57,6 +57,7 @@ export function TicketThread({ ticket, mode }: Props) {
     replyClosed,
     showResolve,
     onSendReply,
+    onSendReplyAsVendor,
     onLoadEarlier,
     onRateSubmit,
     onResolve,
@@ -114,9 +115,13 @@ export function TicketThread({ ticket, mode }: Props) {
               existingVideoCount={existingVideoCount}
               error={error}
               onSend={onSendReply}
+              onSendAsVendor={onSendReplyAsVendor}
             />
           )}
 
+          {canRate && canManage && ticket.sellerIsReporter ? (
+            <p>Record the rating provided by the seller.</p>
+          ) : null}
           {canRate ? (
             <TicketRatingSection
               rating={rating}

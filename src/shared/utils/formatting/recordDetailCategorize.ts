@@ -18,7 +18,6 @@ const SYSTEM_KEYS = new Set([
   "isEdit",
   "createdAt",
   "updatedAt",
-  "sentAt",
   "receivedAt",
   "restockedAt",
   "resolvedAt",

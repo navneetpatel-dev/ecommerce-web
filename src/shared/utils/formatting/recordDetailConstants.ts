@@ -39,6 +39,7 @@ export const CUSTOM_LABELS: Record<string, string> = {
   againstInvoiceNumber: "Tax Invoice Reference",
   rejectionReason: "Rejection Reason",
   gstPercentage: "GST Rate",
+  gstAmount: "GST amount",
   gstPercentageAbove: "GST Rate (Above Threshold)",
   priceBandThreshold: "Price Band Threshold",
   lowStockAt: "Low Stock Threshold",

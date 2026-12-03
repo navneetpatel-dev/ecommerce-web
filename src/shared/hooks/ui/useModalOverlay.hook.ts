@@ -14,6 +14,8 @@ const FOCUSABLE_SELECTOR = [
 
 interface UseModalOverlayParams {
   open: boolean;
+  /** Disable when the overlay already uses the shared body scroll lock. */
+  lockScroll?: boolean;
   onClose: () => void;
   /** Panel that receives focus and traps Tab while the overlay is open. */
   panelRef: RefObject<HTMLElement | null>;
@@ -34,6 +36,7 @@ interface UseModalOverlayParams {
 export function useModalOverlay({
   open,
   onClose,
+  lockScroll = true,
   panelRef,
   initialFocusRef,
 }: UseModalOverlayParams) {
@@ -50,6 +53,10 @@ export function useModalOverlay({
     (initialFocusRef?.current ?? focusables()[0])?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || panel?.closest('[aria-hidden="true"]')) {
+        return;
+      }
+
       if (event.key === "Escape") {
         event.stopPropagation();
         onClose();
@@ -76,12 +83,12 @@ export function useModalOverlay({
 
     document.addEventListener("keydown", handleKeyDown);
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (lockScroll) document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
+      if (lockScroll) document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus();
     };
-  }, [open, onClose, panelRef, initialFocusRef]);
+  }, [open, onClose, panelRef, initialFocusRef, lockScroll]);
 }

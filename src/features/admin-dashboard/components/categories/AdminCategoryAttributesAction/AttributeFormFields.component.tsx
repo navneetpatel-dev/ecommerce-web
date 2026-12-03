@@ -82,7 +82,9 @@ export function AttributeFormFields({
 
   return (
     <FormSection
-      title={LABELS.attributeFormSection}
+      title={
+        isEditing ? LABELS.editCategoryAttribute : LABELS.addCategoryAttribute
+      }
       hint={LABELS.attributeFormSectionHint}
       columns={1}
       className={styles.formSection}

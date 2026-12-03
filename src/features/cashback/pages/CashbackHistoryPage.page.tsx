@@ -9,6 +9,13 @@ import { useCashbackHistoryPage } from "../hooks/useCashbackHistoryPage.hook";
 import { buildCashbackHistoryColumns } from "../utils/cashbackHistoryColumns";
 import { cashbackHistoryPageStyles as styles } from "../styles/cashbackHistoryPage.styles";
 
+const cashbackDetailFields = [
+  "placedAt",
+  "expectedCreditOn",
+  "creditedAt",
+  "couponCodes",
+  "offerName",
+] as const;
 const columns = buildCashbackHistoryColumns();
 const getRowId = (row: CashbackEntry) => row.orderId;
 
@@ -29,9 +36,11 @@ export function CashbackHistoryPage() {
       />
 
       <DataTable
+        detailPresentation="cashback"
         ariaLabel={LABELS.cashbackTableAria}
         columns={columns}
         rows={page.rows}
+        detailFields={cashbackDetailFields}
         getRowId={getRowId}
         loading={page.loading}
         error={page.error}

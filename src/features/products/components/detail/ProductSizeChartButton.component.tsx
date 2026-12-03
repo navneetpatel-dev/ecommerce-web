@@ -1,9 +1,10 @@
 "use client";
 
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { Ruler } from "lucide-react";
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { Button } from "@/shared/components/ui/button";
-import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
+import { ViewDetailsDialog } from "@/shared/components/dialogs/ViewDetailsDialog.component";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { productDetailsMiscStyles } from "../../styles/detail/productDetailsMisc.styles";
@@ -18,7 +19,7 @@ export function ProductSizeChartButton({
   productName,
 }: ProductSizeChartButtonProps) {
   return (
-    <AppDialog
+    <ViewDetailsDialog
       trigger={
         <Button
           type="button"
@@ -30,20 +31,25 @@ export function ProductSizeChartButton({
         </Button>
       }
       icon={Ruler}
-      eyebrow="Sizing guide"
       title={LABELS.sizeChart}
       description={productName}
       size="lg"
       hideFooter
     >
-      <SafeImage
+      <ImageViewerTrigger
         src={url}
-        alt={formatLabel(LABELS.sizeChartForProduct, { name: productName })}
-        width={1200}
-        height={1600}
-        sizes="(min-width: 48rem) 42rem, 100vw"
-        className={productDetailsMiscStyles.sizeChartImage}
-      />
-    </AppDialog>
+        title={LABELS.sizeChart}
+        className="block w-full"
+      >
+        <SafeImage
+          src={url}
+          alt={formatLabel(LABELS.sizeChartForProduct, { name: productName })}
+          width={1200}
+          height={1600}
+          sizes="(min-width: 48rem) 42rem, 100vw"
+          className={productDetailsMiscStyles.sizeChartImage}
+        />
+      </ImageViewerTrigger>
+    </ViewDetailsDialog>
   );
 }

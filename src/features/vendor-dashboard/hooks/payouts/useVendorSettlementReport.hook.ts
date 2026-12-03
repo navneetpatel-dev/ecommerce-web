@@ -19,8 +19,9 @@ import {
 import { buildReportExportFilenameFallback } from "@/shared/utils/files/downloadFilename";
 
 /** Owns the vendor settlement report panel state (Rule 1/12). */
-export function useVendorSettlementReport() {
-  const vendorId = useAuthStore((s) => s.currentUser?.vendorId);
+export function useVendorSettlementReport(targetVendorId?: string) {
+  const ownVendorId = useAuthStore((s) => s.currentUser?.vendorId);
+  const vendorId = targetVendorId ?? ownVendorId;
   const initial = useMemo(() => defaultRange(), []);
   const [from, setFrom] = useState(initial.from);
   const [to, setTo] = useState(initial.to);

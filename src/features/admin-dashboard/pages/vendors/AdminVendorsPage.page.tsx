@@ -88,6 +88,7 @@ export function AdminVendorsPage({
         onCloseMobileSheet={page.filters.handleCloseMobileSheet}
       />
       <AdminDataPage
+        detailPresentation="vendor"
         title={page.title}
         permission={page.permission}
         load={page.load}

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import type { RecordDetailPresentation } from "@/shared/utils/formatting/recordDetailLayouts";
+
 export type DataTableColumn<T> = {
   id: string;
   header: ReactNode;
@@ -97,6 +99,9 @@ export type DataTableProps<T> = {
    */
   fetchRowDetail?: (row: T) => Promise<Record<string, unknown>>;
   /** Optional link builders for fields inside RecordDetailDialog. */
+  /** Additional detail-response keys intentionally exposed by this table. */
+  detailFields?: readonly string[];
+  detailPresentation?: RecordDetailPresentation;
   detailFieldLinks?: Record<
     string,
     (value: unknown, record: Record<string, unknown>) => string | null

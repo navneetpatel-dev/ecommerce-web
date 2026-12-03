@@ -13,6 +13,7 @@ interface SellerPerksBlockProps {
   returnWindowDays?: number | null;
   returnsAllowed?: boolean;
   warrantyTypeLabel: string;
+  preview?: boolean;
 }
 
 export function SellerPerksBlock({
@@ -21,11 +22,18 @@ export function SellerPerksBlock({
   returnWindowDays,
   returnsAllowed,
   warrantyTypeLabel,
+  preview = false,
 }: SellerPerksBlockProps) {
+  const perkClassName = preview
+    ? PRODUCT_DETAIL_CONTENT_STYLES.previewPerk
+    : PRODUCT_DETAIL_CONTENT_STYLES.perkCard;
+  const sellerClassName = preview
+    ? PRODUCT_DETAIL_CONTENT_STYLES.previewSeller
+    : PRODUCT_DETAIL_CONTENT_STYLES.soldByCard;
   return (
     <>
       {product.vendor?.slug ? (
-        <div className={PRODUCT_DETAIL_CONTENT_STYLES.soldByCard}>
+        <div className={sellerClassName}>
           <p className={PRODUCT_DETAIL_CONTENT_STYLES.soldByText}>
             {LABELS.soldBy}{" "}
             <Link
@@ -39,7 +47,7 @@ export function SellerPerksBlock({
       ) : null}
 
       <div className={PRODUCT_DETAIL_CONTENT_STYLES.perksGrid}>
-        <div className={PRODUCT_DETAIL_CONTENT_STYLES.perkCard}>
+        <div className={perkClassName}>
           <Truck
             className={PRODUCT_DETAIL_CONTENT_STYLES.perkIcon}
             strokeWidth={1.75}
@@ -59,7 +67,7 @@ export function SellerPerksBlock({
             ) : null}
           </div>
         </div>
-        <div className={PRODUCT_DETAIL_CONTENT_STYLES.perkCard}>
+        <div className={perkClassName}>
           <RotateCcw
             className={PRODUCT_DETAIL_CONTENT_STYLES.perkIcon}
             strokeWidth={1.75}
@@ -94,7 +102,7 @@ export function SellerPerksBlock({
       </div>
 
       {product.displayWarrantyMonths ? (
-        <div className={PRODUCT_DETAIL_CONTENT_STYLES.perkCard}>
+        <div className={perkClassName}>
           <Shield
             className={PRODUCT_DETAIL_CONTENT_STYLES.perkIcon}
             strokeWidth={1.75}

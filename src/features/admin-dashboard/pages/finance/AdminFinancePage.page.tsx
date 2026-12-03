@@ -30,6 +30,7 @@ export function AdminFinancePage() {
         <div className={styles.payoutsStack}>
           <AdminFinanceFilters {...page.commissionsFilters} />
           <AdminDataPage
+            detailPresentation="commission"
             title={page.commissions.title}
             permission={page.commissions.permission}
             load={page.commissions.load}
@@ -50,6 +51,7 @@ export function AdminFinancePage() {
         <div className={styles.payoutsStack}>
           <AdminFinanceFilters {...page.invoicesFilters} />
           <AdminDataPage
+            detailPresentation="invoice"
             title={page.commissionInvoices.title}
             permission={page.commissionInvoices.permission}
             load={page.commissionInvoices.load}

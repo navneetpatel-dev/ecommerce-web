@@ -1,4 +1,4 @@
-import type { FormEvent, ReactNode, Ref } from "react";
+import type { FormEvent, KeyboardEventHandler, ReactNode, Ref } from "react";
 import type { LucideIcon } from "lucide-react";
 import type {
   AppDialogSize,
@@ -10,7 +10,6 @@ export interface AppDialogProps {
   onOpenChange?: (open: boolean) => void;
   trigger?: ReactNode;
   icon: LucideIcon;
-  eyebrow?: string;
   title: string;
   description?: string;
   headerExtra?: ReactNode;
@@ -32,6 +31,8 @@ export interface AppDialogProps {
   hideCloseButton?: boolean;
   titleRef?: Ref<HTMLHeadingElement>;
   onOpenAutoFocus?: (event: Event) => void;
+  onCloseAutoFocus?: (event: Event) => void;
+  onKeyDown?: KeyboardEventHandler<HTMLDivElement>;
   contentClassName?: string;
   bodyClassName?: string;
   children: ReactNode;

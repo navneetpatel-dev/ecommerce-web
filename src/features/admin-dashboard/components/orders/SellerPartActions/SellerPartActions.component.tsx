@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleX, Truck } from "lucide-react";
+import { Check, CircleX, Truck } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { FormFieldFrame } from "@/shared/components/forms";
@@ -13,15 +13,27 @@ interface SellerPartActionsProps {
   orderId: string;
   subOrderId: string;
   onChanged?: () => void;
+  status?: string;
+  trackingNumber?: string | null;
+  sellerSuspended?: boolean;
 }
 
-/** Ship with a tracking number, or cancel, a suspended seller's open part. */
+/** Fulfillment and tracking controls for an individual seller part. */
 export function SellerPartActions({
   orderId,
   subOrderId,
   onChanged,
+  status,
+  trackingNumber,
+  sellerSuspended = true,
 }: SellerPartActionsProps) {
-  const part = useSellerPartActions(orderId, subOrderId, onChanged);
+  const part = useSellerPartActions(
+    orderId,
+    subOrderId,
+    onChanged,
+    trackingNumber ?? "",
+  );
+  const correctingTracking = status === "SHIPPED";
   const error = part.error ? (
     <p role="alert" className={styles.error}>
       {part.error}
@@ -30,7 +42,9 @@ export function SellerPartActions({
 
   return (
     <div className={styles.box}>
-      <p className={styles.note}>{LABELS.sellerSuspendedPart}</p>
+      {sellerSuspended ? (
+        <p className={styles.note}>{LABELS.sellerSuspendedPart}</p>
+      ) : null}
       <div className={styles.row}>
         <FormFieldFrame
           label={LABELS.shipmentTrackingNumber}
@@ -42,22 +56,42 @@ export function SellerPartActions({
           type="button"
           size="sm"
           loading={part.shipping}
-          disabled={part.cannotShip}
+          disabled={
+            part.cannotShip ||
+            (correctingTracking && part.tracking.trim() === trackingNumber)
+          }
           onClick={part.ship}
         >
           <Truck aria-hidden />
-          <span>{LABELS.markShipped}</span>
+          <span>
+            {correctingTracking
+              ? LABELS.updateTrackingNumber
+              : LABELS.markShipped}
+          </span>
         </Button>
-        <AdminConfirmAction
-          label={LABELS.cancelSubOrder}
-          icon={CircleX}
-          tone="danger"
-          dialogVariant="danger"
-          inline
-          title={LABELS.confirmCancelSubOrderTitle}
-          description={LABELS.confirmCancelSubOrderBody}
-          onConfirm={part.cancel}
-        />
+        {status === "PENDING" ? (
+          <AdminConfirmAction
+            label={LABELS.confirm}
+            icon={Check}
+            dialogVariant="success"
+            inline
+            title="Confirm seller part?"
+            description="Confirm only this seller’s part of the order."
+            onConfirm={part.confirm}
+          />
+        ) : null}
+        {!correctingTracking ? (
+          <AdminConfirmAction
+            label={LABELS.cancelSubOrder}
+            icon={CircleX}
+            tone="danger"
+            dialogVariant="danger"
+            inline
+            title={LABELS.confirmCancelSubOrderTitle}
+            description={LABELS.confirmCancelSubOrderBody}
+            onConfirm={part.cancel}
+          />
+        ) : null}
       </div>
       {error}
     </div>

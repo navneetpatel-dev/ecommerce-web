@@ -32,7 +32,6 @@ export function ReportTypeSelect({
       {item.label}
     </SelectItem>
   ));
-  const selectedValue = reportType || undefined;
 
   return (
     <FormFieldFrame
@@ -42,7 +41,7 @@ export function ReportTypeSelect({
     >
       <DisabledActionHint disabled={disabled} message={disabledHint} block>
         <Select
-          value={selectedValue}
+          value={reportType}
           onValueChange={onReportTypeChange}
           disabled={disabled}
         >

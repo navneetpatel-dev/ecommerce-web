@@ -6,6 +6,7 @@ import {
   type CouponsTab,
 } from "../../hooks/coupons/useAdminCouponsPage.hook";
 import { CouponsPageHeader } from "../../components/coupons/CouponsPageHeader.component";
+import { AdminVendorCouponSummary } from "../../components/coupons/AdminVendorCouponSummary.component";
 import { CouponsTable } from "../../components/coupons/CouponsTable.component";
 import { CouponsFilters } from "../../components/coupons/CouponsFilters.component";
 import { CouponBatchesTab } from "../../components/coupons/CouponBatchesTab.component";
@@ -94,6 +95,9 @@ export function AdminCouponsPage() {
       onSubmit={page.onSubmit}
       isPending={page.isPending}
       formLevelError={page.formLevelError}
+      vendorMode={page.tab === "vendor"}
+      ownerId={page.ownerId}
+      onOwnerChange={page.changeOwner}
       hideTitle
     />
   );
@@ -142,11 +146,13 @@ export function AdminCouponsPage() {
                 hideSearchBar
                 externalResponsive={couponResponsive}
               />
+              <AdminVendorCouponSummary
+                vendorId={page.filters.vendorId ?? ""}
+              />
               <CouponsTable
                 coupons={page.coupons}
                 loading={page.isLoading}
                 pagination={page.pagination}
-                readOnly
                 allowReject
               />
             </div>

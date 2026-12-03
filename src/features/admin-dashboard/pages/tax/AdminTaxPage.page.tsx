@@ -89,6 +89,7 @@ export function AdminTaxPage() {
       </ResponsiveFiltersPanel>
 
       <AdminDataPage
+        detailPresentation="tax"
         title={page.title}
         permission={page.permission}
         load={page.load}

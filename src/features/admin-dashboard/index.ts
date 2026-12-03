@@ -65,3 +65,4 @@ export {
   couponTypeLabel,
   couponValueLabel,
 } from "./utils/coupons/couponSummary";
+export { AdminVendorWorkspace } from "./pages/vendors/AdminVendorWorkspace.page";

@@ -19,6 +19,7 @@ export interface AdminSectionTabsProps {
   headerAction?: ReactNode;
   tabsRight?: ReactNode;
   compactTabs?: boolean;
+  wrapCompactTabs?: boolean;
   tabs: AdminSectionTabItem[];
   className?: string;
 }
@@ -33,6 +34,7 @@ export function AdminSectionTabs({
   headerAction,
   tabsRight,
   compactTabs = false,
+  wrapCompactTabs = false,
   tabs,
   className,
 }: AdminSectionTabsProps) {
@@ -69,11 +71,19 @@ export function AdminSectionTabs({
       >
         {tabsRight ? (
           <div className={adminSectionTabsStyles.tabsBarRow}>
-            <AdminSectionTabTriggersList tabs={tabs} compact={compactTabs} />
+            <AdminSectionTabTriggersList
+              tabs={tabs}
+              compact={compactTabs}
+              wrapCompact={wrapCompactTabs}
+            />
             <div className={adminSectionTabsStyles.tabsRight}>{tabsRight}</div>
           </div>
         ) : (
-          <AdminSectionTabTriggersList tabs={tabs} compact={compactTabs} />
+          <AdminSectionTabTriggersList
+            tabs={tabs}
+            compact={compactTabs}
+            wrapCompact={wrapCompactTabs}
+          />
         )}
         <AdminSectionTabPanelsList tabs={tabs} />
       </Tabs>

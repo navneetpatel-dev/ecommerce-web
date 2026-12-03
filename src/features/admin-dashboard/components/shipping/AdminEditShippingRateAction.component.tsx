@@ -8,7 +8,7 @@ import { useShippingRateForm } from "../../hooks/shipping/useShippingRateForm.ho
 import type {
   AdminShippingRateRecord,
   ShippingZoneOption,
-} from "../../utils/shipping/ratesFilters.utils";
+} from "../../types/shipping/shippingRateRecord.types";
 import { AdminShippingRateDialog } from "./AdminShippingRateDialog.component";
 
 interface EditShippingRateProps {

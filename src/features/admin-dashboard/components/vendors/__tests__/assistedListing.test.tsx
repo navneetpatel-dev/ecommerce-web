@@ -13,7 +13,7 @@ afterEach(() => vi.restoreAllMocks());
 
 const product = { id: "p1", name: "Lamp" };
 
-function renderActions(status: string, listedByPlatform: boolean) {
+function renderActions(status: string, hasVendor: boolean) {
   const handlers = {
     onPreview: vi.fn(),
     onEdit: vi.fn(),
@@ -24,7 +24,7 @@ function renderActions(status: string, listedByPlatform: boolean) {
     <AdminProductRowActions
       product={product}
       status={status}
-      listedByPlatform={listedByPlatform}
+      hasVendor={hasVendor}
       {...handlers}
     />,
   );
@@ -42,7 +42,7 @@ describe("admin product row actions", () => {
     expect(handlers.onManageVariants).toHaveBeenCalledWith(product);
   });
 
-  it("submit on the vendor's behalf is offered only for platform-listed drafts and rejected listings", () => {
+  it("submit on the vendor's behalf is offered for any vendor-owned draft or rejected listing", () => {
     for (const [status, listed, shown] of [
       ["DRAFT", true, true],
       ["REJECTED", true, true],
@@ -54,7 +54,7 @@ describe("admin product row actions", () => {
         <AdminProductRowActions
           product={product}
           status={status}
-          listedByPlatform={listed}
+          hasVendor={listed}
           onPreview={vi.fn()}
           onEdit={vi.fn()}
           onManageVariants={vi.fn()}

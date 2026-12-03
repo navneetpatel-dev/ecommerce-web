@@ -13,6 +13,7 @@ import {
 } from "@/shared/utils/formatting/recordRelations";
 
 export function useRecordRelation(relation: RecordRelation) {
+  const isAdmin = useAuthStore((s) => s.currentUser?.role === "SUPER_ADMIN");
   const userId = useAuthStore((s) => s.currentUser?.id);
   const { hasPermission } = usePermissions();
   const adminCategories = hasPermission("category.manage");
@@ -56,16 +57,21 @@ export function useRecordRelation(relation: RecordRelation) {
     const displayName = resolved
       ? resolved.name || preview?.name || relation.label
       : preview?.name;
-    const fallbackHref = relationHref(relation.kind, id, embedded, displayName);
+    const fallbackHref = isAdmin
+      ? relationHref(relation.kind, id, embedded, displayName)
+      : undefined;
+    const href = resolved?.href ?? preview?.href ?? fallbackHref;
+    const visibleHref =
+      href?.startsWith("/admin/") && !isAdmin ? undefined : href;
     return resolved
       ? {
           ...resolved,
           name: displayName ?? relation.label,
           imageUrl: resolved.imageUrl ?? preview?.imageUrl ?? null,
-          href: resolved.href ?? preview?.href ?? fallbackHref,
+          href: visibleHref,
         }
       : preview
-        ? { ...preview, href: preview.href ?? fallbackHref }
+        ? { ...preview, href: visibleHref }
         : {
             id,
             name: loading

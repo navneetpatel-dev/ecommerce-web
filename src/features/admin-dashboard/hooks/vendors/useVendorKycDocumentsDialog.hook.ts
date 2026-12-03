@@ -1,5 +1,6 @@
 "use client";
 
+import { useSignedDocumentPreview } from "@/features/vendors";
 import { useCallback, useEffect, useState } from "react";
 import { LABELS } from "@/shared/constants/labels";
 import type { VendorDocumentType } from "@/shared/constants/statuses";
@@ -57,12 +58,18 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
     }
   }
 
+  const documentPreview = useSignedDocumentPreview();
+
   const openDocument = async (documentId: string) => {
     setOpeningDocId(documentId);
     setActionError(null);
+    const opener = document.activeElement;
     try {
       const { url } = await vendorsApi.getDocumentViewUrl(documentId);
-      window.open(url, "_blank", "noopener,noreferrer");
+      const originalUrl = items.find(
+        (item) => item.documentId === documentId,
+      )?.url;
+      documentPreview.openDocument(documentId, url, originalUrl, opener);
     } catch (err) {
       setActionError(getApiErrorMessage(err, LABELS.couldNotOpenDocument));
     } finally {
@@ -125,6 +132,7 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
   };
 
   return {
+    documentPreview,
     items,
     isComplete,
     loading,

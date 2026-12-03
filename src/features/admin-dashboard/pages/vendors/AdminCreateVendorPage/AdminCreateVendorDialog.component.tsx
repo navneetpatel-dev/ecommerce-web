@@ -15,7 +15,6 @@ export function AdminCreateVendorDialog({ onClose }: { onClose: () => void }) {
     <AdminCreationDialog
       open
       icon={Store}
-      eyebrow="Vendor onboarding"
       title="Create vendor"
       description="Bring a new business to the marketplace. Set up its owner, selling categories, and payout details in one place."
       submitLabel="Create Vendor Store"

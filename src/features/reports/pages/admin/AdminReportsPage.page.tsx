@@ -64,7 +64,7 @@ export function AdminReportsPage() {
           onToChange={hub.setTo}
           vendorId={hub.vendorId}
           onVendorIdChange={hub.setVendorId}
-          showVendorFilter={!hub.selected?.vendorScoped}
+          showVendorFilter={hub.selected?.audience !== "customer"}
           categoryId={hub.categoryId}
           onCategoryIdChange={hub.setCategoryId}
           status={hub.status}
@@ -87,6 +87,10 @@ export function AdminReportsPage() {
         <ReportTable
           onRetry={handleRetry}
           result={hub.result}
+          reportLabel={
+            hub.catalog.find((entry) => entry.type === hub.result?.reportType)
+              ?.label
+          }
           loading={hub.loading}
           error={hub.error}
           onPageChange={hub.setPage}

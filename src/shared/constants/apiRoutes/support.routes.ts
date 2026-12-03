@@ -1,6 +1,8 @@
 /** Frontend support ticket & bug report API path builders — must stay aligned with backend mounts under `/api`. */
 export const supportTicketsRoutes = {
   root: "/api/support-tickets",
+  adminVendor: (id: string) =>
+    `/api/support-tickets/admin/vendor/${encodeURIComponent(id)}`,
   mine: (query = "") => `/api/support-tickets/mine${query ? `?${query}` : ""}`,
   vendor: (query = "") =>
     `/api/support-tickets/vendor${query ? `?${query}` : ""}`,
@@ -10,6 +12,8 @@ export const supportTicketsRoutes = {
   messages: (id: string, query = "") =>
     `/api/support-tickets/${id}/messages${query ? `?${query}` : ""}`,
   reply: (id: string) => `/api/support-tickets/${id}/messages`,
+  replyAsVendor: (id: string) =>
+    `/api/support-tickets/${id}/messages/as-vendor`,
   resolve: (id: string) => `/api/support-tickets/${id}/resolve`,
   reopen: (id: string) => `/api/support-tickets/${id}/reopen`,
   close: (id: string) => `/api/support-tickets/${id}/close`,
@@ -21,6 +25,8 @@ export const supportTicketsRoutes = {
 
 export const bugReportsRoutes = {
   root: "/api/bug-reports",
+  adminVendor: (id: string) =>
+    `/api/bug-reports/admin/vendor/${encodeURIComponent(id)}`,
   mine: (query = "") => `/api/bug-reports/mine${query ? `?${query}` : ""}`,
   admin: (query = "") => `/api/bug-reports/admin${query ? `?${query}` : ""}`,
   detail: (id: string) => `/api/bug-reports/${id}`,

@@ -19,3 +19,6 @@ export { VendorStorefrontPage } from "./pages/storefront/VendorStorefrontPage.pa
 export { VendorCategoryPicker } from "./components/category-picker/VendorCategoryPicker.component";
 export type { CategoryFetcher } from "./components/category-picker/vendorCategoryPicker.types";
 export { useVendorDocumentPreview } from "./hooks/register/useVendorDocumentPreview.hook";
+
+export { SignedDocumentImageViewer } from "./components/documents/SignedDocumentImageViewer.component";
+export { useSignedDocumentPreview } from "./hooks/useSignedDocumentPreview.hook";

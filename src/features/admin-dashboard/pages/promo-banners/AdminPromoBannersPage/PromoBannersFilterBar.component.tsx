@@ -3,7 +3,6 @@ import {
   ResponsiveSearchBar,
 } from "@/shared/components/filters";
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
-import { dateRangeToolbarStyles } from "@/shared/styles/forms/dateRangeToolbar.styles";
 import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import { LABELS } from "@/shared/constants/labels";
 import { AdminSelectFilterField } from "../../../components/shared/AdminSelectFilterField.component";
@@ -121,17 +120,16 @@ export function PromoBannersFilterBar({
               options={IMAGE_OPTIONS}
               onChange={onHasImageFilterChange}
             />
+            <DateRangeFields
+              from={startFrom}
+              to={endTo}
+              onFromChange={onStartFromChange}
+              onToChange={onEndToChange}
+              fromId="promo-banners-filter-from"
+              toId="promo-banners-filter-to"
+              layout="inline"
+            />
           </div>
-
-          <DateRangeFields
-            from={startFrom}
-            to={endTo}
-            onFromChange={onStartFromChange}
-            onToChange={onEndToChange}
-            fromId="promo-banners-filter-from"
-            toId="promo-banners-filter-to"
-            className={dateRangeToolbarStyles.dateFields}
-          />
         </div>
       </ResponsiveFiltersPanel>
     </div>

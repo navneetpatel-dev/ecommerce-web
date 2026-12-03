@@ -6,7 +6,7 @@ export const recordRelationsStyles = {
   heading:
     "flex min-w-0 items-center justify-between gap-3 border-b border-line/60 pb-2 text-body-sm font-semibold text-ink",
   list: "grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2",
-  card: "flex min-w-0 items-center gap-3 rounded-xl border border-line/60 bg-paper/45 p-3",
+  card: "flex min-w-0 items-center gap-3 border-b border-line/50 py-3",
   image:
     "relative size-12 shrink-0 overflow-hidden rounded-lg border border-line bg-paper",
   imageContent: "object-cover",
@@ -20,7 +20,7 @@ export const recordRelationsStyles = {
   value: "min-w-0 break-words text-body-sm text-ink",
   listItem: "min-w-0 border-b border-line/40 py-3 last:border-b-0",
   summary: "flex min-w-0 items-start gap-3",
-  details: "min-w-0 space-y-3 rounded-xl border border-line/60 p-3",
+  details: "min-w-0 space-y-3 border-b border-line/50 py-3",
   detailsToggle: "cursor-pointer text-caption font-medium text-ink-muted",
   title: "break-words font-semibold text-body-sm text-ink",
 } as const;

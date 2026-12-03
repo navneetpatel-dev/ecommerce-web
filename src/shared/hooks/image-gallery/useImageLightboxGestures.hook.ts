@@ -47,6 +47,10 @@ export function useImageLightboxGestures({
   const onPointerDown = useCallback(
     (event: ReactPointerEvent<HTMLElement>) => {
       if (!enabled) return;
+      // Leave pointer presses on the navigation buttons with their click targets.
+      if (event.target instanceof Element && event.target.closest("button")) {
+        return;
+      }
       event.currentTarget.setPointerCapture(event.pointerId);
       pointersRef.current.set(event.pointerId, {
         x: event.clientX,

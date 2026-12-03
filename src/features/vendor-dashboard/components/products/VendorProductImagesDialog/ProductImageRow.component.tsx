@@ -3,7 +3,7 @@
 import { Trash2, Star } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { FileUpload } from "@/shared/components/FileUpload";
-import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { PreviewableMediaImage } from "@/shared/components/ImageGallery/PreviewableMediaImage.component";
 import { LABELS } from "@/shared/constants/labels";
 import {
   UPLOAD_ENTITY,
@@ -58,7 +58,7 @@ export function ProductImageRow(props: ProductImageRowProps) {
   return (
     <li className={productImageRowStyles.card}>
       <div className={productImageRowStyles.media}>
-        <MediaImage
+        <PreviewableMediaImage
           src={image.url}
           alt=""
           sizes="(min-width: 640px) 360px, 100vw"

@@ -4,7 +4,6 @@ import { Package } from "lucide-react";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
 import { Input } from "@/shared/components/ui/input";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -34,7 +33,6 @@ export function StockEditorAction({ row, reload }: StockEditorActionProps) {
         <RowActionButton kind="edit" icon={Package} label={LABELS.editStock} />
       }
       icon={Package}
-      eyebrow="Inventory"
       title={LABELS.updateStock}
       description={subject}
       size="sm"
@@ -42,27 +40,25 @@ export function StockEditorAction({ row, reload }: StockEditorActionProps) {
       onSubmit={editor.handleSave}
       submitLabel={LABELS.save}
     >
-      <AppDialogSection
-        title="Available quantity"
+      <FormFieldFrame
+        label={LABELS.stock}
+        htmlFor={inputId}
         hint="Enter the updated sellable stock count for this SKU."
-        icon={Package}
       >
-        <FormFieldFrame label={LABELS.stock} htmlFor={inputId}>
-          <Input
-            id={inputId}
-            type="text"
-            inputMode="numeric"
-            value={editor.stock}
-            onChange={editor.handleStockChange}
-            placeholder={String(row.stock)}
-          />
-        </FormFieldFrame>
-        {editor.error ? (
-          <p role="alert" className={styles.editorError}>
-            {editor.error}
-          </p>
-        ) : null}
-      </AppDialogSection>
+        <Input
+          id={inputId}
+          type="text"
+          inputMode="numeric"
+          value={editor.stock}
+          onChange={editor.handleStockChange}
+          placeholder={String(row.stock)}
+        />
+      </FormFieldFrame>
+      {editor.error ? (
+        <p role="alert" className={styles.editorError}>
+          {editor.error}
+        </p>
+      ) : null}
     </AppDialog>
   );
 }

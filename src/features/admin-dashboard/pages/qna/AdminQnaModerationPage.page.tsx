@@ -127,6 +127,7 @@ export function AdminQnaModerationPage() {
       </ResponsiveFiltersPanel>
 
       <AdminDataPage
+        detailPresentation="question"
         title={page.title}
         permission={page.permission}
         load={page.load}

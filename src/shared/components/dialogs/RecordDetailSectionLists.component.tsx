@@ -10,7 +10,11 @@ export function RecordDetailMediaList({
   fields: RecordDetailField[];
 }) {
   return fields.map((field) => (
-    <div key={field.key} className={styles.section}>
+    <div
+      data-dialog-section="surface"
+      key={field.key}
+      className={styles.section}
+    >
       <span className={styles.label}>{field.label}</span>
       <RecordDetailImage
         value={field.value}

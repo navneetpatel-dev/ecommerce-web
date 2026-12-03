@@ -2,8 +2,7 @@
 
 import { History } from "lucide-react";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
-import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
+import { ViewDetailsDialog } from "@/shared/components/dialogs/ViewDetailsDialog.component";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import type { StockRow } from "@/shared/api/inventory.api";
@@ -25,7 +24,7 @@ export function StockHistoryAction({ row, viewer }: StockHistoryActionProps) {
   });
 
   return (
-    <AppDialog
+    <ViewDetailsDialog
       open={history.open}
       onOpenChange={history.handleOpenChange}
       trigger={
@@ -36,19 +35,12 @@ export function StockHistoryAction({ row, viewer }: StockHistoryActionProps) {
         />
       }
       icon={History}
-      eyebrow="Inventory"
       title={LABELS.stockHistory}
       description={subject}
       size="lg"
       hideFooter
     >
-      <AppDialogSection
-        title="Movement log"
-        hint="Chronological stock adjustments and order reservations."
-        icon={History}
-      >
-        <StockHistoryBody history={history} />
-      </AppDialogSection>
-    </AppDialog>
+      <StockHistoryBody history={history} />
+    </ViewDetailsDialog>
   );
 }

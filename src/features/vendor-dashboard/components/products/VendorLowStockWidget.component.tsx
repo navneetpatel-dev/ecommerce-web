@@ -68,9 +68,11 @@ const COLUMNS: DataTableColumn<LowStockInventoryRow>[] = [
   },
 ];
 
-export function VendorLowStockWidget() {
+export function VendorLowStockWidget({
+  targetVendorId,
+}: { targetVendorId?: string } = {}) {
   const { visible, remaining, isEmpty, hasRemaining, isLoading } =
-    useVendorLowStockWidget();
+    useVendorLowStockWidget(targetVendorId);
 
   const loadingState = (
     <div className={LOW_STOCK_LOADING_STACK}>
@@ -95,6 +97,7 @@ export function VendorLowStockWidget() {
   const tableState = (
     <>
       <DataTable
+        detailPresentation="inventory"
         ariaLabel={LABELS.lowStockTableAria}
 
         columns={COLUMNS}
@@ -116,7 +119,14 @@ export function VendorLowStockWidget() {
           <AlertTriangle className={LOW_STOCK_ICON} aria-hidden="true" />
           {vendorDashboardWidgetsLabels.vendorLowStockTitle}
         </CardTitle>
-        <Link href={LOW_STOCK_PAGE} className={LOW_STOCK_LINK}>
+        <Link
+          href={
+            targetVendorId
+              ? `/admin/inventory?level=LOW&vendorId=${encodeURIComponent(targetVendorId)}`
+              : LOW_STOCK_PAGE
+          }
+          className={LOW_STOCK_LINK}
+        >
           {LABELS.viewAllStock}
         </Link>
       </CardHeader>

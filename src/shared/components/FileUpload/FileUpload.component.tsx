@@ -94,6 +94,7 @@ export function FileUpload(props: FileUploadProps) {
     <>
       <div
         className={styles.root}
+        data-file-upload-group={card || undefined}
         {...(fieldControl
           ? {
               role: "group" as const,

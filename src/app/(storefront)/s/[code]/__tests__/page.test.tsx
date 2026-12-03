@@ -14,7 +14,7 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
-import ShortLinkRedirectPage from "../page";
+import ShortLinkPreviewPage from "../page";
 
 async function render(targetUrl: string) {
   fetchShortLink.mockResolvedValue({
@@ -22,51 +22,44 @@ async function render(targetUrl: string) {
     targetUrl,
     shortUrl: "https://shop.example/s/abc",
     resourceType: "PRODUCT",
-    metadata: { name: "Shirt", price: 100 },
+    metadata: { name: "Shirt", price: 100, imageUrl: "/icon-192.png" },
   });
-  const element = await ShortLinkRedirectPage({
+  const element = await ShortLinkPreviewPage({
     params: Promise.resolve({ code: "abc" }),
   });
   return renderToStaticMarkup(element);
 }
 
-/** The inline redirect script's body, i.e. what the browser would execute. */
-const inlineScripts = (html: string) =>
-  [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]!);
-
-describe("short-link redirect page", () => {
+describe("short-link preview page", () => {
   beforeEach(() => fetchShortLink.mockReset());
 
-  it("redirects to a normal product path", async () => {
+  it("offers an image preview and a link to the product", async () => {
     const html = await render("/products/blue-shirt");
-    expect(inlineScripts(html)).toEqual([
-      'window.location.replace("/products/blue-shirt");',
-    ]);
+    expect(html).toContain('aria-label="View larger image"');
+    expect(html).toContain('href="/products/blue-shirt"');
+    expect(html).toContain("Continue to product");
+    expect(html).not.toMatch(/window\.location|http-equiv="refresh"/i);
   });
 
   it.each(["//evil.com", "/\\evil.com", "///evil.com"])(
     "regression: a poisoned target %j never leaves the site",
     async (evil) => {
       const html = await render(evil);
-      const [script] = inlineScripts(html);
-      expect(script).toBe('window.location.replace("/");');
+      expect(html).toContain('href="/"');
       expect(html).not.toContain("evil.com");
     },
   );
 
-  it("a javascript: target is only ever read as a same-site path, never as a script URL", async () => {
+  it("renders a javascript: target as a same-site path", async () => {
     const html = await render("javascript:alert(1)");
-    const [script] = inlineScripts(html);
-    expect(script).toBe('window.location.replace("/javascript:alert(1)");');
-    expect(script).not.toContain('replace("javascript');
+    expect(html).toContain('href="/javascript:alert(1)"');
   });
 
-  it("regression: markup in the target cannot close the script and inject another", async () => {
+  it("encodes markup in the destination path", async () => {
     const html = await render("/</script><script>alert(1)</script>");
-    const scripts = inlineScripts(html);
-    expect(scripts).toHaveLength(1);
-    expect(scripts[0]).not.toContain("alert(1)</script");
-    expect(html.match(/<script/g)).toHaveLength(1);
-    expect(html).not.toMatch(/<script>alert\(1\)/);
+    expect(html).toContain(
+      'href="/%3C/script%3E%3Cscript%3Ealert(1)%3C/script%3E"',
+    );
+    expect(html).not.toContain("<script");
   });
 });

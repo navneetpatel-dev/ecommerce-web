@@ -6,7 +6,7 @@ export const productListingPageStyles = {
 
   // FiltersBottomSheet
   filterSidebarFull: "w-full",
-  filterSubmitButton: "mt-4 w-full",
+  filterSubmitButton: "w-full",
 
   // SortBottomSheet
   sortOptionsList: "space-y-2",

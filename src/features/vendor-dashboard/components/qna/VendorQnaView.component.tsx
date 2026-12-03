@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
 import { LABELS } from "@/shared/constants/labels";
 import type { ProductQuestion } from "@/shared/api/types";
+import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
 import { FormFieldFrame } from "@/shared/components/forms";
 import {
   Select,
@@ -26,20 +27,25 @@ import { vendorFeedbackViewsStyles as styles } from "../../styles/reviews/vendor
 interface VendorQnaViewProps {
   questions: ProductQuestion[];
   isLoading?: boolean;
+  embedded?: boolean;
   loadError?: string | null;
   submitting?: boolean;
   onAnswer: (questionId: string, answer: string) => void | Promise<void>;
   onUpdateAnswer?: (answerId: string, answer: string) => void | Promise<void>;
+  onDeleteAnswer?: (answerId: string) => Promise<void>;
 }
 
 export function VendorQnaView({
   questions,
   isLoading = false,
+  embedded = false,
   loadError = null,
   submitting = false,
   onAnswer,
   onUpdateAnswer,
+  onDeleteAnswer,
 }: VendorQnaViewProps) {
+  const Heading = embedded ? "h2" : "h1";
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
 
@@ -108,6 +114,7 @@ export function VendorQnaView({
   const listContent =
     !isLoading && !loadError && filteredQuestions.length > 0 ? (
       <VendorQnaList
+        onDeleteAnswer={onDeleteAnswer}
         questions={filteredQuestions}
         onOpenAnswer={handleOpenAnswer}
       />
@@ -117,7 +124,9 @@ export function VendorQnaView({
     <section className={styles.section}>
       <div className={styles.header}>
         <div className={styles.headerInfo}>
-          <h1 className={styles.title}>{LABELS.questionsAndAnswers}</h1>
+          <Heading className={styles.title}>
+            {LABELS.questionsAndAnswers}
+          </Heading>
           <p className={styles.hint}>{LABELS.vendorQnaHint}</p>
         </div>
       </div>
@@ -145,7 +154,7 @@ export function VendorQnaView({
               />
             }
           >
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 items-end">
+            <div className={filterFieldGridStyles.two}>
               <FormFieldFrame label={LABELS.status} htmlFor="vendor-qna-status">
                 <Select
                   value={status || "__ALL__"}
@@ -153,7 +162,7 @@ export function VendorQnaView({
                     setStatus(val === "__ALL__" ? "" : val)
                   }
                 >
-                  <SelectTrigger id="vendor-qna-status" className="h-10">
+                  <SelectTrigger id="vendor-qna-status">
                     <SelectValue placeholder="All Statuses" />
                   </SelectTrigger>
                   <SelectContent>

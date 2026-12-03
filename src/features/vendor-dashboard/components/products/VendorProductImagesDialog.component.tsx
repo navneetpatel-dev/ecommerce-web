@@ -26,7 +26,6 @@ export function VendorProductImagesDialog({
       open={open}
       onOpenChange={onOpenChange}
       icon={Images}
-      eyebrow="Product media"
       title={LABELS.manageProductImages}
       description={productName}
       size="2xl"

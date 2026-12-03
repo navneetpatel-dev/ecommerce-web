@@ -105,6 +105,9 @@ export function useProductSave(params: ProductSaveParams) {
         await productsApi.update(editId, {
           ...body,
           ...(opts.reason ? { changeReason: opts.reason } : {}),
+          ...(opts.goesToReview && review.optedIn
+            ? { sendForReview: true }
+            : {}),
         });
       } else {
         await createProductWithImages(body, imageUrls, {

@@ -418,7 +418,7 @@ html::-webkit-scrollbar-track {
   /* Dialogs without body padding still keep their buttons off the edges. */
   padding: 0.875rem max(var(--dialog-pad), 1.25rem);
   border-top: 1px solid var(--color-line);
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
 }
 
 /* Modals scroll without a visible scrollbar (wheel, touch and keyboard still work). */
@@ -440,7 +440,7 @@ html::-webkit-scrollbar-track {
   padding-bottom: var(--dialog-pad);
 }
 
-/* Buttons inside a bordered form section belong to that section: they are not the dialog's action
+/* Buttons inside a form section belong to that section: they are not the dialog's action
    row, so they are neither pinned nor stretched past the section's edges. */
 .dialog-body [data-form-section] [data-form-actions] {
   position: static;
@@ -495,8 +495,7 @@ html::-webkit-scrollbar-track {
     .app-dialog-scroll
     [data-form-actions]:not([data-form-section] *)
     button {
-    height: 2.25rem;
-    min-height: 2.25rem;
+    min-height: 2.75rem;
   }
 }
 
@@ -509,26 +508,141 @@ html::-webkit-scrollbar-track {
   }
 }
 
-/* A bordered form section inside a dialog: header and fields share one inset (the section sits in a
-   padded dialog already, so the wide page padding would double up). */
-.dialog-body [data-form-section] > header,
-.dialog-body [data-form-section] > div {
-  padding-inline: 1.25rem;
+/* Match the active palette, with a small lightness shift from the dialog shell. */
+:is(.dialog-body, [data-dialog-section-container]) {
+  --dialog-section-surface: color-mix(
+    in oklab,
+    var(--dialog-section-base, var(--surface)) 95%,
+    var(--ink)
+  );
+  --dialog-section-padding: var(--space-3);
+  --dialog-section-gap: var(--space-3);
 }
 
-.dialog-body [data-form-section] > div {
-  padding-block: 1.25rem;
+/* Section chrome belongs to the page style outside dialogs. */
+:is(.dialog-body, [data-dialog-section-container])
+  :is([data-form-section], [data-dialog-section]) {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:is(.dialog-body, [data-dialog-section-container])
+  :is([data-form-section], [data-dialog-section="surface"]):not(
+    :is([data-form-section], [data-dialog-section="surface"]) *
+  ) {
+  padding: var(--dialog-section-padding);
+  border-radius: var(--radius-lg);
+  background: var(--dialog-section-surface);
+}
+
+:is(.dialog-body, [data-dialog-section-container]) [data-form-section] {
+  overflow: visible;
+}
+
+:is(.dialog-body, [data-dialog-section-container])
+  [data-form-section]
+  > header {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+:is(.dialog-body, [data-dialog-section-container]) [data-form-section] > div {
+  padding: 1rem 0 0;
+}
+
+.dialog-body
+  [data-form-stack]
+  > :is([data-form-section], [data-dialog-section="surface"]):has(
+    + :is([data-form-section], [data-dialog-section="surface"])
+  ) {
+  margin-block-end: var(--dialog-section-gap);
+}
+
+[data-dialog-section-container]
+  [data-dialog-section="surface"]:not([data-dialog-section="surface"] *)
+  + [data-dialog-section="surface"] {
+  margin-block-start: var(--dialog-section-gap);
+}
+
+/* Compact records such as timeline rows still use dividers within their list. */
+.dialog-body
+  [data-dialog-section]:not(
+    [data-dialog-section="surface"],
+    [data-dialog-section="flat"]
+  )
+  ~ [data-dialog-section]:not(
+    [data-dialog-section="surface"],
+    [data-dialog-section="flat"]
+  ) {
+  border-top: 1px solid color-mix(in oklab, var(--color-line) 70%, transparent);
+  padding-top: 1.25rem;
 }
 
 @media (min-width: 640px) {
-  .dialog-body [data-form-section] > header,
-  .dialog-body [data-form-section] > div {
-    padding-inline: 1.5rem;
+  :is(.dialog-body, [data-dialog-section-container]) {
+    --dialog-section-padding: var(--space-4);
+    --dialog-section-gap: var(--space-4);
+  }
+}
+
+@media (max-width: 639.98px) {
+  [data-dialog-layout] {
+    align-items: stretch;
+    padding: 0;
   }
 
-  .dialog-body [data-form-section] > div {
-    padding-block: 1.5rem;
+  [data-dialog-layout] > [data-dialog-surface] {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    border: 0;
+    box-shadow: none;
+    padding-inline: env(safe-area-inset-left, 0px)
+      env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
+
+  [data-dialog-layout="full"] > [data-dialog-surface] {
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  [data-dialog-layout="compact"] {
+    align-items: flex-end;
+  }
+
+  [data-dialog-layout="compact"] > [data-dialog-surface] {
+    max-height: calc(100dvh - max(1rem, env(safe-area-inset-top, 0px)));
+    border-radius: 1rem 1rem 0 0;
+  }
+}
+
+/* Keep upload controls and preview content distinct without a second frame. */
+.dialog-body
+  :is(
+    [data-file-upload-group]:not([aria-invalid="true"]),
+    [data-checkbox-options]:not([data-invalid="true"])
+  ) {
+  border: 0;
+  border-radius: 0;
+  padding-inline: 0;
+  background: transparent;
+}
+
+.dialog-body [data-file-upload-group]:not([aria-invalid="true"]) {
+  padding-block: 0;
+}
+
+.dialog-body [data-seo-preview],
+.dialog-body [data-seo-result] {
+  border: 0;
 }
 
 /* Dialog action row — equal-size buttons on every breakpoint */
@@ -604,7 +718,7 @@ html::-webkit-scrollbar-track {
   inset: auto 0 100%;
   height: 1rem;
   pointer-events: none;
-  background: linear-gradient(transparent, var(--color-surface-raised));
+  background: linear-gradient(transparent, var(--color-surface));
 }
 
 /**
@@ -1038,4 +1152,18 @@ iframe[src*="razorpay.com"] {
 .razorpay-backdrop {
   background: var(--overlay) !important;
   backdrop-filter: blur(3px);
+}
+
+.view-details-dialog {
+  max-height: min(92dvh, 56rem);
+}
+
+.view-details-dialog :is(h2, h3, dt, dd) {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 639.98px) {
+  [data-dialog-layout="full"] > .view-details-dialog {
+    max-height: 100dvh;
+  }
 }

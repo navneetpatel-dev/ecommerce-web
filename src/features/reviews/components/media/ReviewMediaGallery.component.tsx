@@ -1,17 +1,12 @@
 "use client";
 
+import { ImageGalleryLightbox } from "@/shared/components/ImageGallery/ImageGalleryLightbox.component";
 import type { ReviewMediaItem } from "@/shared/api/types";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+import { useRef } from "react";
 import { LABELS } from "@/shared/constants/labels";
 import { useReviewMediaGallery } from "../../hooks/media/useReviewMediaGallery.hook";
 import { reviewMediaGalleryStyles as styles } from "../../styles/media/reviewMediaGallery.styles";
 import { ReviewMediaThumbList } from "./ReviewMediaThumbList.component";
-import { ReviewMediaViewerStage } from "./ReviewMediaViewerStage.component";
 
 interface ReviewMediaGalleryProps {
   media?: readonly ReviewMediaItem[] | null;
@@ -23,50 +18,42 @@ interface ReviewMediaGalleryProps {
  */
 export function ReviewMediaGallery({ media }: ReviewMediaGalleryProps) {
   const items = media ?? [];
-  const gallery = useReviewMediaGallery(items);
+  const gallery = useReviewMediaGallery();
+  const viewerItems = items.map((item, index) => ({
+    id: String(index),
+    url: item.url,
+    kind: item.type === "VIDEO" ? ("video" as const) : ("image" as const),
+  }));
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const openFromThumbnail = (index: number, trigger: HTMLButtonElement) => {
+    openerRef.current = trigger;
+    gallery.handleOpen(index);
+  };
+  const restoreThumbnailFocus = (event: Event) => {
+    if (!openerRef.current?.isConnected) return;
+    event.preventDefault();
+    openerRef.current.focus({ preventScroll: true });
+  };
   if (items.length === 0) return null;
 
   return (
     <>
       <ReviewMediaThumbList
         items={items}
-        onOpen={gallery.handleOpen}
+        onOpen={openFromThumbnail}
         className={styles.list}
         label={LABELS.reviewMediaGalleryAria}
       />
-      <Dialog open={gallery.open} onOpenChange={gallery.handleOpenChange}>
-        <DialogContent
-          className={styles.viewerContent}
-          aria-describedby={undefined}
-          onKeyDown={gallery.handleKeyDown}
-        >
-          <DialogHeader className={styles.viewerHeader}>
-            <DialogTitle className={styles.viewerTitle}>
-              {LABELS.reviewMediaViewerTitle}
-            </DialogTitle>
-            {gallery.hasMultiple ? (
-              <p className={styles.counter} aria-live="polite">
-                {gallery.positionLabel}
-              </p>
-            ) : null}
-          </DialogHeader>
-          {gallery.current ? (
-            <ReviewMediaViewerStage
-              current={gallery.current}
-              gallery={gallery}
-            />
-          ) : null}
-          {gallery.hasMultiple ? (
-            <ReviewMediaThumbList
-              items={items}
-              onOpen={gallery.handleOpen}
-              className={styles.strip}
-              label={LABELS.reviewMediaViewerThumbs}
-              selectedIndex={gallery.index}
-            />
-          ) : null}
-        </DialogContent>
-      </Dialog>
+      <ImageGalleryLightbox
+        open={gallery.open}
+        onOpenChange={gallery.handleOpenChange}
+        images={viewerItems}
+        selectedIndex={gallery.index}
+        onSelect={gallery.handleOpen}
+        onCloseAutoFocus={restoreThumbnailFocus}
+        productName={LABELS.reviewMediaViewerTitle}
+        reviewMedia
+      />
     </>
   );
 }

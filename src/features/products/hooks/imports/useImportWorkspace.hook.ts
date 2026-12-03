@@ -7,7 +7,7 @@ import { invalidateCatalog } from "../../utils/product-editor/invalidateCatalog"
 import { importApi } from "../../api/imports/import.api";
 import { useRefreshCatalog } from "../product-editor/useRefreshCatalog.hook";
 import type { ImportSession } from "../../types/imports/import.types";
-export function useImportWorkspace() {
+export function useImportWorkspace(platform = false) {
   const params = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
@@ -25,8 +25,8 @@ export function useImportWorkspace() {
     queryFn: importApi.fields,
   });
   const history = useQuery({
-    queryKey: ["product-import-history"],
-    queryFn: importApi.history,
+    queryKey: ["product-import-history", platform, vendorId],
+    queryFn: () => importApi.history(platform ? vendorId : undefined),
   });
   const job = useQuery({
     queryKey: ["product-import-session", id],

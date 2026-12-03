@@ -56,6 +56,10 @@ export const adminCouponsApi = {
 
   createCoupon: (body: unknown) =>
     apiClient.post<Coupon>(API.coupons.create, body),
+  createVendorCouponOnBehalf: (vendorId: string, body: unknown) =>
+    apiClient.post<Coupon>(API.coupons.adminVendor(vendorId), body),
+  updateVendorCouponOnBehalf: (vendorId: string, id: string, body: unknown) =>
+    apiClient.patch<Coupon>(API.coupons.adminVendor(vendorId, id), body),
   updateCoupon: (id: string, body: unknown) =>
     apiClient.patch<Coupon>(API.coupons.detail(id), body),
   updateCouponStatus: (id: string, status: CouponStatus, note?: string) =>

@@ -47,9 +47,6 @@ export function KycChecklistItemRow({
     Boolean(item.documentId) &&
     item.status !== VENDOR_DOCUMENT_CHECKLIST_STATUS.VERIFIED &&
     item.status !== VENDOR_DOCUMENT_CHECKLIST_STATUS.NOT_UPLOADED;
-  const canUpload =
-    item.status === VENDOR_DOCUMENT_CHECKLIST_STATUS.NOT_UPLOADED ||
-    item.status === VENDOR_DOCUMENT_CHECKLIST_STATUS.REJECTED;
   const handleUploaded = (url: string) => {
     onUpload(item.documentType, url);
   };
@@ -103,7 +100,7 @@ export function KycChecklistItemRow({
   ) : null;
 
   return (
-    <li className={styles.itemCard}>
+    <li data-dialog-section="surface" className={styles.itemCard}>
       <div className={styles.itemHeader}>
         <div className={styles.itemInfo}>
           <DocumentStatusIcon status={item.status} />
@@ -118,18 +115,21 @@ export function KycChecklistItemRow({
       </div>
 
       {rejectionNotice}
-      {canUpload ? (
-        <div className={styles.uploadWrap}>
-          <FileUpload
-            entityType={UPLOAD_ENTITY.VENDORS}
-            entityId={vendorId}
-            purpose={UPLOAD_PURPOSE.KYC}
-            accept="image/png,image/jpeg,image/webp,application/pdf"
-            disabled={uploadingType === item.documentType}
-            onUploaded={handleUploaded}
-          />
-        </div>
-      ) : null}
+      <div className={styles.uploadWrap}>
+        <FileUpload
+          entityType={UPLOAD_ENTITY.VENDORS}
+          entityId={vendorId}
+          purpose={UPLOAD_PURPOSE.KYC}
+          accept="image/png,image/jpeg,image/webp,application/pdf"
+          disabled={uploadingType === item.documentType}
+          label={
+            item.documentId
+              ? LABELS.kycReplaceDocumentNotice
+              : LABELS.uploadKycDocument
+          }
+          onUploaded={handleUploaded}
+        />
+      </div>
     </li>
   );
 }

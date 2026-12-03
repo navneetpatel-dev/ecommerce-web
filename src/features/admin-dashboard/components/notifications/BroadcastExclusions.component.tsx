@@ -1,5 +1,6 @@
 "use client";
 
+import { broadcastModalStyles } from "../../styles/notifications/broadcastModal.styles";
 import { ROLE_LABELS, ROLE_VALUES } from "@/shared/constants/labels";
 import { cn } from "@/shared/utils/dom/cn";
 import type { BroadcastBuilderState } from "../../types/notifications/broadcastBuilder.types";
@@ -24,7 +25,10 @@ export function BroadcastExclusions({
   };
 
   return (
-    <section className="rounded-xl border border-line/80 bg-paper/35 p-4 space-y-3">
+    <section
+      data-dialog-section="surface"
+      className={broadcastModalStyles.section}
+    >
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
           Exclusions

@@ -31,7 +31,10 @@ describe("detail response ownership", () => {
     await act(async () => {
       first({ name: "First" });
     });
-    expect(result.current.detailRecord).toEqual({ name: "Second" });
+    expect(result.current.detailRecord).toEqual({
+      id: "second",
+      name: "Second",
+    });
     act(() => result.current.close());
     expect(result.current.detailRecord).toBeNull();
   });
@@ -51,7 +54,10 @@ describe("detail response ownership", () => {
     await act(async () =>
       result.current.openRow({ id: "same", name: "Updated" }, 0),
     );
-    expect(result.current.detailRecord).toEqual({ name: "Updated" });
+    expect(result.current.detailRecord).toEqual({
+      id: "same",
+      name: "Updated",
+    });
     expect(fetchRowDetail).toHaveBeenCalledTimes(2);
   });
 });

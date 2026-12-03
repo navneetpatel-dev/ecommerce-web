@@ -21,10 +21,15 @@ import { ORDER_STATUS } from "@/shared/constants/statuses";
 import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { ContinueShoppingLink } from "@/shared/components/navigation/ContinueShoppingLink.component";
 import { CustomerOrderHistoryPanel } from "@/features/reports";
+import { OrderQuickView } from "../detail/OrderQuickView.component";
 import { ORDER_COLUMNS } from "../../constants/list/ordersTableColumns";
 import { useOrdersList } from "../../hooks/list/useOrdersList.hook";
 import { ORDERS_LIST_STYLES } from "../../styles/list/ordersList.styles";
 import { useSyncedDraft } from "@/shared/hooks/ui/useSyncedDraft.hook";
+
+function renderOrderActions(order: Order) {
+  return <OrderQuickView order={order} />;
+}
 
 const ALL_STATUSES = "__ALL__";
 
@@ -157,7 +162,7 @@ export function OrdersList({ orders, filters, pagination }: OrdersListProps) {
           rows={orders}
           getRowId={getRowId}
           rowDetails={false}
-          showViewButton
+          actions={renderOrderActions}
           tableLayout="fixed"
           onRowClick={handleRowClick}
           pagination={paginationConfig}

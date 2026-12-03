@@ -37,7 +37,6 @@ export function BroadcastNotificationDialog({
       open={open}
       onOpenChange={onOpenChange}
       icon={Megaphone}
-      eyebrow="Notifications"
       title={LABELS.broadcastTitle}
       description={
         builder.state.step === 1

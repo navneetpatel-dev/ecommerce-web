@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { RecordDetailRelations } from "@/shared/components/dialogs/RecordDetailRelations.component";
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { ImageIcon } from "lucide-react";
@@ -73,14 +74,20 @@ export function PromoBannersList({
               <div className="flex items-center gap-3.5 min-w-0 flex-1">
                 <div className="relative h-14 w-24 sm:h-16 sm:w-28 shrink-0 overflow-hidden rounded-md border border-line bg-surface-muted">
                   {banner.imageUrl ? (
-                    <SafeImage
+                    <ImageViewerTrigger
                       src={banner.imageUrl}
-                      alt={banner.title}
-                      fill
-                      sizes="(max-width: 640px) 96px, 112px"
-                      className="object-cover"
-                      unoptimized
-                    />
+                      title={banner.title}
+                      className="absolute inset-0 block size-full"
+                    >
+                      <SafeImage
+                        src={banner.imageUrl}
+                        alt={banner.title}
+                        fill
+                        sizes="(max-width: 640px) 96px, 112px"
+                        className="object-cover"
+                        unoptimized
+                      />
+                    </ImageViewerTrigger>
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-ink-muted">
                       <ImageIcon className="h-6 w-6 opacity-40" />

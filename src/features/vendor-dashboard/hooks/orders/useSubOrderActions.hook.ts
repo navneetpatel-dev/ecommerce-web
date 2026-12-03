@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { LABELS } from "@/shared/constants/labels";
+import { useAuthStore } from "@/shared/stores/auth/auth.store";
+import { LABELS, ROLES } from "@/shared/constants/labels";
 import { reportsEngineApi } from "@/features/reports";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import {
@@ -28,6 +29,9 @@ export function useSubOrderActions({
   onStatusChange,
 }: UseSubOrderActionsParams) {
   const isEditing = updatingId === subOrderId;
+  const admin = useAuthStore(
+    (state) => state.currentUser?.role === ROLES.SUPER_ADMIN,
+  );
   const [invoicePending, setInvoicePending] = useState(false);
   const [invoiceError, setInvoiceError] = useState<string | null>(null);
   const [pendingShipment, setPendingShipment] = useState(false);
@@ -82,7 +86,9 @@ export function useSubOrderActions({
     setInvoicePending(true);
     setInvoiceError(null);
     try {
-      await reportsEngineApi.vendorSubOrderInvoice(subOrderId);
+      await (admin
+        ? reportsEngineApi.adminSubOrderInvoice(subOrderId)
+        : reportsEngineApi.vendorSubOrderInvoice(subOrderId));
     } catch (err) {
       setInvoiceError(getApiErrorMessage(err, LABELS.genericActionFailed));
     } finally {

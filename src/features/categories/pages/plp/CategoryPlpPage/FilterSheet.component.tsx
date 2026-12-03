@@ -1,10 +1,6 @@
-import { Button } from "@/shared/components/ui/button";
-import { BottomSheet } from "@/shared/containers/dialogs";
-import { FilterSidebar } from "@/features/products";
+import { ProductFiltersBottomSheet } from "@/features/products";
 import type { ProductFilters } from "@/features/products";
 import type { CategoryFacet } from "@/shared/api/types";
-import { LABELS } from "@/shared/constants/labels";
-import { categoryPlpPageStyles as styles } from "./categoryPlpPage.styles";
 
 interface FilterSheetProps {
   open: boolean;
@@ -33,23 +29,19 @@ export function FilterSheet({
   };
 
   return (
-    <BottomSheet open={open} onClose={onClose} title={LABELS.filters}>
-      <FilterSidebar
-        idPrefix="cat-mobile"
-        className={styles.filterSidebar}
-        minPrice={filters.minPrice}
-        maxPrice={filters.maxPrice}
-        rating={filters.rating}
-        inStock={Boolean(filters.inStock)}
-        facets={facets}
-        facetSelections={facetSelections}
-        onToggleFacet={onToggleFacet}
-        onUpdateFilter={onUpdateFilter}
-        onClear={handleClearAll}
-      />
-      <Button className={styles.showResultsButton} onClick={onClose}>
-        {LABELS.showResults}
-      </Button>
-    </BottomSheet>
+    <ProductFiltersBottomSheet
+      open={open}
+      onClose={onClose}
+      idPrefix="cat-mobile"
+      minPrice={filters.minPrice}
+      maxPrice={filters.maxPrice}
+      rating={filters.rating}
+      inStock={Boolean(filters.inStock)}
+      facets={facets}
+      facetSelections={facetSelections}
+      onToggleFacet={onToggleFacet}
+      onUpdateFilter={onUpdateFilter}
+      onClear={handleClearAll}
+    />
   );
 }

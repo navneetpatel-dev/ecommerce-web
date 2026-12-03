@@ -1,5 +1,5 @@
 "use client";
-import { useState, type ChangeEvent } from "react";
+import { useState } from "react";
 import type { ImportGroup } from "../../types/imports/import.types";
 export function useImportPreview(groups: ImportGroup[]) {
   const [page, setPage] = useState(1);
@@ -10,8 +10,8 @@ export function useImportPreview(groups: ImportGroup[]) {
       : groups.filter((group) => group.status === filter);
   const totalPages = Math.max(1, Math.ceil(filtered.length / 10));
   const currentPage = Math.min(page, totalPages);
-  const chooseFilter = (event: ChangeEvent<HTMLSelectElement>) => {
-    setFilter(event.target.value);
+  const chooseFilter = (value: string) => {
+    setFilter(value);
     setPage(1);
   };
   const previous = () => setPage(Math.max(1, currentPage - 1));

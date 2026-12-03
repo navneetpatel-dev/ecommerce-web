@@ -128,7 +128,10 @@ export const productsApi = {
     apiClient.post<ProductDetail>(API.products.resume(id), {}),
   update: (
     id: string,
-    body: Partial<ProductWriteBody> & { changeReason?: string },
+    body: Partial<ProductWriteBody> & {
+      changeReason?: string;
+      sendForReview?: boolean;
+    },
   ) => apiClient.patch<ProductDetail>(API.products.detail(id), body),
   delete: (id: string) => apiClient.delete(API.products.detail(id)),
   submitForApproval: (id: string) =>

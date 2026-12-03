@@ -14,7 +14,7 @@ export const vendorSpotlightSectionStyles = {
     "inline-flex shrink-0 items-center gap-1 text-body-sm text-brand hover:underline",
   card: "group block overflow-hidden rounded-md border border-line bg-surface shadow-elevation-1 transition-all duration-200 hover:border-ink/20 hover:shadow-elevation-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   mediaWrapper:
-    "relative aspect-[16/10] overflow-hidden bg-[color-mix(in_srgb,var(--brand)_10%,var(--paper))]",
+    "relative block aspect-[16/10] w-full overflow-hidden bg-[color-mix(in_srgb,var(--brand)_10%,var(--paper))]",
   imageCover:
     "object-cover transition-transform duration-300 group-hover:scale-[1.03]",
   mediaImage: "absolute inset-0",

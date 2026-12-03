@@ -4,10 +4,12 @@ import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogTitle,
 } from "@/shared/components/ui/dialog";
 import { Button } from "@/shared/components/ui/button";
+import { IconCloseButton } from "@/shared/components/ui/icon-close-button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { ImageGalleryThumbnailStrip } from "@/shared/components/ImageGallery/ImageGalleryThumbnailStrip.component";
@@ -20,17 +22,22 @@ import { useImageLightboxGestures } from "@/shared/hooks/media/useImageLightboxG
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { galleryEdges, galleryStep } from "@/shared/utils/media/galleryStep";
 import { imageLightboxStyles } from "../../styles/image-gallery/imageLightbox.styles";
-import type { ProductImage } from "@/shared/api/types";
+import type { ImageViewerItem } from "@/shared/types/imageViewer.types";
 
 interface ImageGalleryLightboxProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  images: ProductImage[];
+  images: readonly ImageViewerItem[];
   selectedIndex: number;
   onSelect: (index: number) => void;
   productName: string;
   loading?: boolean;
+  onCloseAutoFocus?: (event: Event) => void;
+  reviewMedia?: boolean;
 }
+
+const stopParentClick = (event: { stopPropagation: () => void }) =>
+  event.stopPropagation();
 
 export function ImageGalleryLightbox({
   open,
@@ -40,6 +47,8 @@ export function ImageGalleryLightbox({
   onSelect,
   productName,
   loading = false,
+  onCloseAutoFocus,
+  reviewMedia = false,
 }: ImageGalleryLightboxProps) {
   const count = images.length;
   const safeIndex = Math.min(
@@ -48,6 +57,10 @@ export function ImageGalleryLightbox({
   );
   const current = images[safeIndex];
   const hasMultiple = count > 1;
+  const imagePosition = formatLabel(LABELS.imagePosition, {
+    current: safeIndex + 1,
+    total: count,
+  });
   const viewportRef = useRef<HTMLDivElement>(null);
 
   const edges = galleryEdges(safeIndex, count);
@@ -61,7 +74,7 @@ export function ImageGalleryLightbox({
 
   const { transform, resetTransform, viewportHandlers } =
     useImageLightboxGestures({
-      enabled: open,
+      enabled: open && current?.kind !== "video",
       viewportRef,
       onSwipe: (direction) => {
         if (direction < 0) goPrev();
@@ -80,8 +93,10 @@ export function ImageGalleryLightbox({
 
   const handleKeyDown = (event: {
     key: string;
+    target: EventTarget | null;
     preventDefault: () => void;
   }) => {
+    if (event.target instanceof HTMLVideoElement) return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       goPrev();
@@ -96,13 +111,34 @@ export function ImageGalleryLightbox({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         presentation="fullscreen"
+        className={imageLightboxStyles.dialog}
+        bodyClassName={imageLightboxStyles.dialogBody}
+        hideCloseButton
         aria-describedby={undefined}
         onKeyDown={handleKeyDown}
+        onClick={stopParentClick}
+        onCloseAutoFocus={onCloseAutoFocus}
       >
-        <DialogTitle className={imageLightboxStyles.titleSrOnly}>
-          {productName}
-        </DialogTitle>
         <div className={imageLightboxStyles.modalContainer}>
+          <header className={imageLightboxStyles.header}>
+            <DialogTitle className={imageLightboxStyles.title}>
+              {productName}
+            </DialogTitle>
+            {hasMultiple ? (
+              <p
+                className={imageLightboxStyles.counterBadge}
+                aria-live="polite"
+              >
+                {imagePosition}
+              </p>
+            ) : null}
+            <DialogClose asChild>
+              <IconCloseButton
+                variant="dialog"
+                className={imageLightboxStyles.closeButton}
+              />
+            </DialogClose>
+          </header>
           <div
             ref={viewportRef}
             {...viewportHandlers}
@@ -115,17 +151,28 @@ export function ImageGalleryLightbox({
               }}
             >
               {loading ? (
-                <div className="flex items-center justify-center p-8">
-                  <Skeleton className="h-[55vh] w-[70vw] max-w-2xl rounded-lg animate-pulse" />
+                <div className={imageLightboxStyles.loading}>
+                  <Skeleton className={imageLightboxStyles.skeleton} />
                 </div>
+              ) : current?.kind === "video" ? (
+                <video
+                  key={current.url}
+                  src={current.url}
+                  className={imageLightboxStyles.video}
+                  controls
+                  autoPlay
+                  playsInline
+                />
               ) : (
                 <div className={imageLightboxStyles.imageWrapper}>
                   <MediaImage
                     src={current?.url}
-                    alt={productName}
+                    alt={current?.alt ?? productName}
                     unavailableLabel={LABELS.imageNotAvailable}
                     sizes={IMAGE_GALLERY_LIGHTBOX_SIZES}
                     quality={IMAGE_GALLERY_LIGHTBOX_QUALITY}
+                    unoptimized={current?.unoptimized}
+                    draggable={false}
                     imageClassName={imageLightboxStyles.imageFit}
                   />
                 </div>
@@ -140,13 +187,14 @@ export function ImageGalleryLightbox({
                   size="icon"
                   onClick={goPrev}
                   disabled={!edges.canPrev}
-                  aria-label={LABELS.previousImage}
+                  aria-label={
+                    reviewMedia
+                      ? LABELS.reviewMediaPrevious
+                      : LABELS.previousImage
+                  }
                   className={imageLightboxStyles.navPrevButton}
                 >
-                  <ChevronLeft
-                    className={imageLightboxStyles.navIcon}
-                    strokeWidth={1.75}
-                  />
+                  <ChevronLeft aria-hidden strokeWidth={1.75} />
                 </Button>
                 <Button
                   type="button"
@@ -154,34 +202,30 @@ export function ImageGalleryLightbox({
                   size="icon"
                   onClick={goNext}
                   disabled={!edges.canNext}
-                  aria-label={LABELS.nextImage}
+                  aria-label={
+                    reviewMedia ? LABELS.reviewMediaNext : LABELS.nextImage
+                  }
                   className={imageLightboxStyles.navNextButton}
                 >
-                  <ChevronRight
-                    className={imageLightboxStyles.navIcon}
-                    strokeWidth={1.75}
-                  />
+                  <ChevronRight aria-hidden strokeWidth={1.75} />
                 </Button>
-                <p className={imageLightboxStyles.counterBadge}>
-                  {formatLabel(LABELS.imagePosition, {
-                    current: safeIndex + 1,
-                    total: count,
-                  })}
-                </p>
               </>
             ) : null}
           </div>
 
           {hasMultiple ? (
-            <ImageGalleryThumbnailStrip
-              images={images}
-              selectedIndex={safeIndex}
-              onSelect={onSelect}
-              productName={productName}
-              orientation="horizontal"
-              className={imageLightboxStyles.thumbnailStrip}
-              thumbClassName={imageLightboxStyles.thumbnailThumb}
-            />
+            <div className={imageLightboxStyles.filmstrip}>
+              <ImageGalleryThumbnailStrip
+                images={images}
+                selectedIndex={safeIndex}
+                onSelect={onSelect}
+                productName={productName}
+                orientation="horizontal"
+                reviewMedia={reviewMedia}
+                className={imageLightboxStyles.thumbnailStrip}
+                thumbClassName={imageLightboxStyles.thumbnailThumb}
+              />
+            </div>
           ) : null}
         </div>
       </DialogContent>

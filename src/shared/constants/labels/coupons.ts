@@ -126,6 +126,8 @@ export const couponsLabels = {
   absorbedDiscounts: "Absorbed discounts",
   absorbedDiscountsSummary: "You absorbed ₹{amount} in discounts",
   bulkGenerate: "Bulk generate",
+  bulkGenerateAction: "Generate batch",
+  bulkCouponRules: "Coupon rules",
   bulkGenerateTitle: "Generate coupon batch",
   bulkBatchName: "Batch name",
   bulkCount: "Number of codes",

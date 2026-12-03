@@ -1,3 +1,4 @@
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { ExternalLink, ImageIcon } from "lucide-react";
 import type { DataTableColumn } from "@/shared/components/DataTable";
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
@@ -16,13 +17,9 @@ function BannerTitleCell({ banner }: { banner: PromoBanner }) {
     <div className="flex min-w-0 items-center gap-3">
       <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded border border-line bg-paper">
         {banner.imageUrl ? (
-          <a
-            href={banner.imageUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(event) => event.stopPropagation()}
-            aria-label={LABELS.openInNewTab}
-            title={LABELS.openInNewTab}
+          <ImageViewerTrigger
+            src={banner.imageUrl}
+            title={banner.title}
             className="block h-full w-full cursor-zoom-in"
           >
             <SafeImage
@@ -33,7 +30,7 @@ function BannerTitleCell({ banner }: { banner: PromoBanner }) {
               className="object-cover"
               unoptimized
             />
-          </a>
+          </ImageViewerTrigger>
         ) : (
           <div className="flex h-full w-full items-center justify-center text-ink-muted">
             <ImageIcon className="size-4 opacity-50" aria-hidden />

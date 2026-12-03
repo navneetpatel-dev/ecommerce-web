@@ -36,6 +36,19 @@ describe("useUrlTabState", () => {
     expect(takePreserveScroll()).toBe(true);
   });
 
+  it("creates one history entry when focus and click select the same tab", () => {
+    const { result } = renderHook(() =>
+      useUrlTabState(TABS, "description", "tab", "push"),
+    );
+    const before = window.history.length;
+    act(() => {
+      result.current[1]("reviews");
+      result.current[1]("reviews");
+    });
+    expect(window.location.search).toBe("?variant=v1&tab=reviews");
+    expect(window.history.length).toBe(before + 1);
+  });
+
   it("drops the param for the default tab", () => {
     search = "tab=qna";
     window.history.replaceState(null, "", "/products/tee?tab=qna");

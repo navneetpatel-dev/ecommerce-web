@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import type { ReactNode } from "react";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { variantsEditorStyles } from "../../../styles/product-editor/variantsEditor.styles";
@@ -23,11 +24,17 @@ export function VariantCard({
       <header className={variantsEditorStyles.cardHeader}>
         <div className="flex min-w-0 items-center gap-2.5">
           {imageUrl ? (
-            <MediaImage
+            <ImageViewerTrigger
               src={imageUrl}
-              alt={title}
-              className="size-9 shrink-0 rounded-md border border-line object-cover"
-            />
+              title={title}
+              className="relative size-9 shrink-0 overflow-hidden rounded-md border border-line"
+            >
+              <MediaImage
+                src={imageUrl}
+                alt={title}
+                imageClassName="object-cover"
+              />
+            </ImageViewerTrigger>
           ) : null}
           <h4 className={variantsEditorStyles.cardTitle}>{title}</h4>
         </div>

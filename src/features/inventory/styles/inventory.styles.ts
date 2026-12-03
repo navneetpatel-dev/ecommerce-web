@@ -1,7 +1,9 @@
+import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
+
 export const inventoryStyles = {
   page: "space-y-6",
   filterStack: "min-w-0 space-y-3 sm:space-y-4 lg:space-y-5",
-  filters: "grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-3",
+  filters: filterFieldGridStyles.three,
   filterHint: "mt-2 text-body-sm text-ink-muted",
   productName: "block min-w-0 break-words font-medium text-ink",
   productDetail: "block min-w-0 break-words text-body-sm text-ink-muted",

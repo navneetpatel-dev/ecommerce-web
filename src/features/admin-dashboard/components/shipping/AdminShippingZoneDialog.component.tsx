@@ -3,7 +3,6 @@
 import type { ChangeEvent, FormEvent } from "react";
 import { MapPinned } from "lucide-react";
 import { AppDialog } from "@/shared/components/dialogs/AppDialog.component";
-import { AppDialogSection } from "@/shared/components/dialogs/AppDialogSection.component";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { Input } from "@/shared/components/ui/input";
 import { FormError } from "@/shared/components/forms/FormError.component";
@@ -47,7 +46,6 @@ export function AdminShippingZoneDialog({
       open={open}
       onOpenChange={onOpenChange}
       icon={MapPinned}
-      eyebrow="Shipping configuration"
       title={LABELS.addShippingZone}
       description="Define a geographic shipping zone by state coverage or 3-digit pincode prefixes."
       size="lg"
@@ -58,63 +56,57 @@ export function AdminShippingZoneDialog({
         !canCreate ? "Enter a zone name to create this shipping zone." : null
       }
     >
-      <AppDialogSection
-        title="Zone coverage"
-        hint="Specify the zone name, states, and pincode prefixes."
-        icon={MapPinned}
-      >
-        <div className="space-y-4">
-          <FormFieldFrame
-            label={LABELS.zoneName}
-            htmlFor="shipping-zone-dialog-name"
-          >
-            <Input
-              id="shipping-zone-dialog-name"
-              placeholder={LABELS.zoneName}
-              value={name}
-              onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                onNameChange(e.target.value)
-              }
-              required
-            />
-          </FormFieldFrame>
-
-          <FormFieldFrame
-            label={LABELS.states}
-            htmlFor="shipping-zone-dialog-states"
-            hint={LABELS.zoneStatesHint}
-          >
-            <Input
-              id="shipping-zone-dialog-states"
-              placeholder="e.g. Maharashtra, Karnataka, Delhi"
-              value={states}
-              onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                onStatesChange(e.target.value)
-              }
-            />
-          </FormFieldFrame>
-
-          <FormFieldFrame
-            label={LABELS.pincodePrefixes}
-            htmlFor="shipping-zone-dialog-prefixes"
-            hint={LABELS.zonePincodePrefixesHint}
-          >
-            <Input
-              id="shipping-zone-dialog-prefixes"
-              placeholder="e.g. 110, 400, 560"
-              value={pincodePrefixes}
-              onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                onPincodePrefixesChange(e.target.value)
-              }
-            />
-          </FormFieldFrame>
-
-          <FormError
-            error={createError}
-            fallback={LABELS.couldNotCreateShippingZone}
+      <div className="space-y-4">
+        <FormFieldFrame
+          label={LABELS.zoneName}
+          htmlFor="shipping-zone-dialog-name"
+        >
+          <Input
+            id="shipping-zone-dialog-name"
+            placeholder={LABELS.zoneName}
+            value={name}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              onNameChange(e.target.value)
+            }
+            required
           />
-        </div>
-      </AppDialogSection>
+        </FormFieldFrame>
+
+        <FormFieldFrame
+          label={LABELS.states}
+          htmlFor="shipping-zone-dialog-states"
+          hint={LABELS.zoneStatesHint}
+        >
+          <Input
+            id="shipping-zone-dialog-states"
+            placeholder="e.g. Maharashtra, Karnataka, Delhi"
+            value={states}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              onStatesChange(e.target.value)
+            }
+          />
+        </FormFieldFrame>
+
+        <FormFieldFrame
+          label={LABELS.pincodePrefixes}
+          htmlFor="shipping-zone-dialog-prefixes"
+          hint={LABELS.zonePincodePrefixesHint}
+        >
+          <Input
+            id="shipping-zone-dialog-prefixes"
+            placeholder="e.g. 110, 400, 560"
+            value={pincodePrefixes}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              onPincodePrefixesChange(e.target.value)
+            }
+          />
+        </FormFieldFrame>
+
+        <FormError
+          error={createError}
+          fallback={LABELS.couldNotCreateShippingZone}
+        />
+      </div>
     </AppDialog>
   );
 }

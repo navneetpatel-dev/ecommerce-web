@@ -2,6 +2,8 @@ export type OrderShipmentSummary = {
   id: string;
   vendorName: string;
   status: string;
+  subOrderStatus: string;
+  taxInvoiceNumber: string | null;
   trackingNumber: string | null;
   /** The parcel's own id, once the part has shipped. */
   shipmentId: string | null;
@@ -53,6 +55,11 @@ export function mapSubOrderToShipmentSummary(
     id: subOrder.id,
     vendorName: vendorNameFrom(subOrder.vendor),
     status: shipmentStatus || subOrderStatus,
+    subOrderStatus,
+    taxInvoiceNumber:
+      typeof subOrder.taxInvoiceNumber === "string"
+        ? subOrder.taxInvoiceNumber
+        : null,
     trackingNumber,
     shipmentId: typeof shipment?.id === "string" ? shipment.id : null,
     isCashOnDelivery: shipment?.codAmount != null,

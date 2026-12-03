@@ -35,6 +35,7 @@ const DialogContent = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
     presentation?: "default" | "fullscreen";
+    mobileLayout?: "full" | "compact";
     hideCloseButton?: boolean;
     closeButtonClassName?: string;
     closeButtonPlacement?: Exclude<DialogCloseButtonPlacement, "fullscreen">;
@@ -46,6 +47,7 @@ const DialogContent = React.forwardRef<
       className,
       children,
       presentation = "default",
+      mobileLayout = "full",
       hideCloseButton = false,
       closeButtonClassName,
       closeButtonPlacement = "row",
@@ -78,6 +80,7 @@ const DialogContent = React.forwardRef<
         {/* Flex centering avoids transform-based fixed positioning, which can
             enlarge document overflow and leave a page scrollbar beside the modal. */}
         <div
+          data-dialog-layout={isFullscreen ? undefined : mobileLayout}
           className={cn(
             dialogStyles.portalWrap,
             isFullscreen
@@ -87,6 +90,7 @@ const DialogContent = React.forwardRef<
         >
           <DialogReturnFocusContent
             ref={ref}
+            data-dialog-surface
             className={cn(
               dialogStyles.contentBase,
               isFullscreen

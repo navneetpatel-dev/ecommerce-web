@@ -35,6 +35,8 @@ export const reviewsApi = {
       `${API.reviews.forProduct(productId)}/eligibility`,
     ),
   forVendorMe: () => apiClient.get<Review[]>(API.reviews.vendorMe),
+  forAdminVendor: (id: string) =>
+    apiClient.get<Review[]>(API.reviews.adminVendor(id)),
   submit: (body: {
     orderItemId: string;
     productId: string;

@@ -31,7 +31,6 @@ export function WriteReviewDialog({
       open={Boolean(target)}
       onOpenChange={onOpenChange}
       icon={Star}
-      eyebrow="Product review"
       title={LABELS.writeAReview}
       description={LABELS.writeReviewPrompt}
       size="lg"

@@ -1,14 +1,17 @@
 "use client";
 
+import { productDetailSectionStyles } from "@/shared/styles/dialogs/dialogComponents.styles";
 import { CheckCircle2, Tag, Sparkles, ExternalLink } from "lucide-react";
 import { PATHS } from "@/shared/constants/paths/paths";
 
 interface ProductDescriptionCardProps {
   product: Record<string, unknown>;
+  audience?: "admin" | "vendor";
 }
 
 export function ProductDescriptionCard({
   product,
+  audience = "admin",
 }: ProductDescriptionCardProps) {
   const description =
     typeof product.description === "string" && product.description.trim()
@@ -31,8 +34,16 @@ export function ProductDescriptionCard({
     return null;
   }
 
+  const catalog =
+    audience === "vendor"
+      ? `${PATHS.vendor.products}?search=`
+      : `${PATHS.admin.products}?tab=all&search=`;
+
   return (
-    <div className="rounded-2xl border border-line/80 bg-surface p-4 sm:p-5 shadow-xs space-y-4">
+    <div
+      data-dialog-section="surface"
+      className={productDetailSectionStyles.section}
+    >
       <div className="flex items-center gap-2 pb-2 border-b border-line/60 text-ink font-semibold text-body-sm">
         <Sparkles className="size-4 text-brand" aria-hidden />
         <span>Product Story & Highlights</span>
@@ -56,10 +67,7 @@ export function ProductDescriptionCard({
           </h4>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-caption text-ink">
             {highlights.map((item, idx) => (
-              <li
-                key={idx}
-                className="flex items-start gap-2 bg-paper/60 p-2.5 rounded-xl border border-line/50"
-              >
+              <li key={idx} className={productDetailSectionStyles.textWithIcon}>
                 <CheckCircle2 className="size-4 text-success shrink-0 mt-0.5" />
                 <span className="leading-snug">{item}</span>
               </li>
@@ -77,10 +85,10 @@ export function ProductDescriptionCard({
             {tags.map((tag, idx) => (
               <a
                 key={idx}
-                href={`${PATHS.admin.products}?tab=all&search=${encodeURIComponent(tag)}`}
+                href={`${catalog}${encodeURIComponent(tag)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={`Find products tagged "${tag}" in Admin catalog in new tab`}
+                title={`Find products tagged "${tag}" in your catalog in a new tab`}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface text-[11px] font-medium text-ink-muted border border-line hover:border-brand hover:text-brand hover:bg-brand-subtle transition-all"
               >
                 <Tag className="size-3 text-ink-muted/70" />

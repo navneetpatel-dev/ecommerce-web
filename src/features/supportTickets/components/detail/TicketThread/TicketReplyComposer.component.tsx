@@ -23,6 +23,7 @@ interface TicketReplyComposerProps {
   existingVideoCount: number;
   error: string | null;
   onSend: () => void;
+  onSendAsVendor?: () => void;
 }
 
 export function TicketReplyBlockedNotice({ message }: { message: string }) {
@@ -68,6 +69,17 @@ export function TicketReplyComposer(props: TicketReplyComposerProps) {
         fallback={LABELS.ticketCouldNotReply}
       />
       <div className={ticketThreadStyles.composerActionsRow}>
+        {props.onSendAsVendor ? (
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={props.replyPending || !props.body.trim()}
+            onClick={props.onSendAsVendor}
+          >
+            Reply on behalf of seller
+          </Button>
+        ) : null}
         <Button
           type="button"
           size="sm"

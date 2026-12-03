@@ -4,7 +4,7 @@ export const productEditImagesStyles = {
   imageList: "grid grid-cols-1 gap-4 sm:grid-cols-2",
   emptyState:
     "rounded-lg border border-dashed border-line-strong/70 bg-paper/30 p-6 text-center text-body-sm text-ink-muted",
-  card: "flex flex-col overflow-hidden rounded-lg border border-line bg-surface",
+  card: "flex min-w-0 flex-col overflow-hidden rounded-lg bg-surface-raised",
   media: "relative aspect-square w-full overflow-hidden bg-paper",
   mediaImg: "object-cover",
   mainBadge:

@@ -34,7 +34,7 @@ export function CommissionDesktopRow({ row }: CommissionDesktopRowProps) {
       </TableCell>
       <TableCell className={commissionLedgerTableStyles.desktopCell}>
         <StatusBadge status={row.status} />
-        <RecordDetailMenu record={row.record} />
+        <RecordDetailMenu detailPresentation="commission" record={row.record} />
       </TableCell>
     </TableRow>
   );

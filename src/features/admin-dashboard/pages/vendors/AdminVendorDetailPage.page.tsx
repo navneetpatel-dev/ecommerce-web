@@ -1,4 +1,5 @@
 "use client";
+import { AdminVendorWorkspaceLinks } from "../../components/vendors/AdminVendorWorkspaceLinks.component";
 import { creationOnboardingStatus } from "../../utils/creationOnboardingStatus";
 import { creationDeliveryStatus } from "../../utils/creationDeliveryStatus";
 
@@ -178,6 +179,7 @@ function AdminVendorDetailContent() {
         ) : null}
       </div>
 
+      <AdminVendorWorkspaceLinks vendorId={vendor.id} />
       <RecordDetailRelations
         record={vendor as unknown as Record<string, unknown>}
       />

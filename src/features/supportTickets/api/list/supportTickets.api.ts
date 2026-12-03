@@ -35,6 +35,7 @@ export type TicketMessage = {
   senderId: string;
   senderRole: TicketSenderRole;
   senderName: string | null;
+  postedOnBehalf?: boolean;
   body: string;
   createdAt: string;
   attachments: TicketAttachment[];
@@ -45,6 +46,7 @@ export type SupportTicket = {
   ticketNumber: string;
   customerId: string;
   customerName: string | null;
+  sellerIsReporter?: boolean;
   subject: string;
   description: string;
   category: SupportTicketCategory;
@@ -102,8 +104,13 @@ export type TicketListParams = {
 };
 
 export const supportTicketsApi = {
-  create: (body: CreateSupportTicketBody) =>
-    apiClient.post<SupportTicket>(API.supportTickets.root, body),
+  create: (body: CreateSupportTicketBody, targetVendorId?: string) =>
+    apiClient.post<SupportTicket>(
+      targetVendorId
+        ? API.supportTickets.adminVendor(targetVendorId)
+        : API.supportTickets.root,
+      body,
+    ),
 
   listMine: (params: TicketListParams = {}) =>
     fetchCursorPage<SupportTicket>(
@@ -162,8 +169,13 @@ export const supportTicketsApi = {
       ),
     ),
 
-  reply: (id: string, body: ReplySupportTicketBody) =>
-    apiClient.post<SupportTicket>(API.supportTickets.reply(id), body),
+  reply: (id: string, body: ReplySupportTicketBody, asVendor = false) =>
+    apiClient.post<SupportTicket>(
+      asVendor
+        ? API.supportTickets.replyAsVendor(id)
+        : API.supportTickets.reply(id),
+      body,
+    ),
 
   resolve: (id: string) =>
     apiClient.post<SupportTicket>(API.supportTickets.resolve(id)),

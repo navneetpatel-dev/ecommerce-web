@@ -6,17 +6,21 @@ import type { AdminSectionTabItem } from "../../../types/shared/adminSectionTabs
 interface AdminSectionTabTriggersListProps {
   tabs: AdminSectionTabItem[];
   compact?: boolean;
+  wrapCompact?: boolean;
 }
 
 export function AdminSectionTabTriggersList({
   tabs,
   compact = false,
+  wrapCompact = false,
 }: AdminSectionTabTriggersListProps) {
   return (
     <TabsList
       className={
         compact
-          ? adminSectionTabsStyles.tabsListCompact
+          ? wrapCompact
+            ? adminSectionTabsStyles.tabsListCompactWrapping
+            : adminSectionTabsStyles.tabsListCompact
           : adminSectionTabsStyles.tabsList
       }
     >

@@ -15,11 +15,13 @@ export function AdminReturnsPage() {
       </header>
       <AdminReturnsFilters {...page.filters} />
       <AdminDataPage
+        detailPresentation="return"
         title={page.title}
         permission={page.permission}
         load={page.load}
         actions={page.actions}
         columnKeys={page.columnKeys}
+        cellOverrides={page.cellOverrides}
         hideTitle
         fetchRowDetail={page.fetchDetail}
       />

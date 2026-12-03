@@ -99,6 +99,7 @@ export function useProductVariantsDialog({
     pricing,
     review: {
       notice: listingReview.notice,
+      reviewOption: listingReview.reviewOption,
       confirm: listingReview.confirm,
     },
     saveExisting,

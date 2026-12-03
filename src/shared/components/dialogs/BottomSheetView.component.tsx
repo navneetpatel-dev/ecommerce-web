@@ -15,7 +15,7 @@ interface BottomSheetProps {
   title?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
-  /** Hide the overlay from this breakpoint upward. Default `md` keeps filters mobile-only. */
+  /** Hide the overlay from this breakpoint upward. Defaults to `md`. */
   hideFrom?: "md" | "lg" | "xl";
 }
 
@@ -34,7 +34,7 @@ export function BottomSheetView({
   hideFrom = "md",
 }: BottomSheetProps) {
   const panelRef = useRef<HTMLDivElement>(null);
-  useModalOverlay({ open, onClose, panelRef });
+  useModalOverlay({ open, onClose, panelRef, lockScroll: false });
 
   return (
     <AnimatePresence>
@@ -90,7 +90,12 @@ export function BottomSheetView({
                 onClick={onClose}
               />
             </div>
-            <div className={bottomSheetViewStyles.content}>{children}</div>
+            <div
+              data-dialog-section-container
+              className={bottomSheetViewStyles.content}
+            >
+              {children}
+            </div>
             {footer ? (
               <div className={bottomSheetViewStyles.footer}>{footer}</div>
             ) : null}

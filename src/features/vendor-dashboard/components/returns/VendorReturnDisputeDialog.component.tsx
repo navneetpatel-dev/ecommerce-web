@@ -5,7 +5,7 @@ import { FormFieldFrame } from "@/shared/components/forms";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { StatusDialog } from "@/shared/components/dialogs/StatusDialog.component";
-import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { PreviewableMediaImage } from "@/shared/components/ImageGallery/PreviewableMediaImage.component";
 import { LABELS } from "@/shared/constants/labels";
 import { useVendorReturnDisputeDialog } from "../../hooks/returns/useVendorReturnDisputeDialog.hook";
 import { vendorReturnsTableStyles as styles } from "../../styles/returns/vendorReturnsTable.styles";
@@ -108,9 +108,9 @@ export function VendorReturnDisputeDialog({
         </FormFieldFrame>
 
         {evidenceUrl.trim() ? (
-          <div className="flex items-center gap-3 rounded-md border border-line bg-paper/40 p-2">
+          <div data-dialog-section className="flex items-center gap-3">
             <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded border border-line bg-paper">
-              <MediaImage
+              <PreviewableMediaImage
                 src={evidenceUrl.trim()}
                 alt="Dispute evidence preview"
                 sizes="56px"

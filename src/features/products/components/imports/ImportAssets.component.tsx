@@ -1,18 +1,26 @@
 "use client";
+import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import type { ChangeEventHandler } from "react";
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import type { ImportAsset } from "../../types/imports/import.types";
 import { importStyles as s } from "../../styles/imports/importWorkspace.styles";
 function AssetGallery({ assets }: { assets: ImportAsset[] }) {
-  return assets.map((asset) => (
+  const items = assets.map(({ filename, url }) => ({
+    id: filename,
+    url,
+    alt: filename,
+  }));
+  return assets.map((asset, index) => (
     <figure key={asset.filename}>
-      <SafeImage
-        src={asset.url}
-        alt={asset.filename}
-        width={160}
-        height={160}
-        className={s.image}
-      />
+      <ImageViewerTrigger items={items} index={index} title={asset.filename}>
+        <SafeImage
+          src={asset.url}
+          alt={asset.filename}
+          width={160}
+          height={160}
+          className={s.image}
+        />
+      </ImageViewerTrigger>
       <figcaption className={s.filename}>{asset.filename}</figcaption>
     </figure>
   ));

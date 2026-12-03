@@ -14,11 +14,17 @@ import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { LABELS } from "@/shared/constants/labels";
 import { vendorPagesStyles } from "../overview/vendorPages.styles";
 
-export function VendorOrdersPage() {
-  const orders = useVendorOrderManagement();
+export function VendorOrdersPage({
+  targetVendorId,
+}: { targetVendorId?: string } = {}) {
+  const orders = useVendorOrderManagement(targetVendorId);
 
   return (
-    <RequirePermission permission={PERMISSIONS.SUBORDER_MANAGE}>
+    <RequirePermission
+      permission={
+        targetVendorId ? PERMISSIONS.ORDER_MANAGE : PERMISSIONS.SUBORDER_MANAGE
+      }
+    >
       <h1 className={vendorPagesStyles.pageHeading}>
         {LABELS.orderManagement}
       </h1>

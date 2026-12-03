@@ -1,5 +1,6 @@
 "use client";
 
+import { broadcastModalStyles } from "../../styles/notifications/broadcastModal.styles";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Textarea } from "@/shared/components/ui/textarea";
@@ -55,7 +56,7 @@ export function BroadcastAudienceStep({
     <div className="flex flex-col h-full">
       <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] divide-y lg:divide-y-0 lg:divide-x divide-line/80">
         <div className="lg:overflow-y-auto px-4 sm:px-6 py-5 space-y-5">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 rounded-xl border border-line bg-paper p-1">
+          <div className={broadcastModalStyles.modes}>
             {MODES.map((m) => (
               <button
                 key={m.id}
@@ -74,7 +75,10 @@ export function BroadcastAudienceStep({
           </div>
 
           {state.mode === "roles" && (
-            <section className="rounded-xl border border-line/80 bg-paper/45 p-4 space-y-3">
+            <section
+              data-dialog-section="surface"
+              className={broadcastModalStyles.section}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                   Target Roles
@@ -113,7 +117,10 @@ export function BroadcastAudienceStep({
           )}
 
           {state.mode === "users" && (
-            <section className="rounded-xl border border-line/80 bg-paper/45 p-4 space-y-4">
+            <section
+              data-dialog-section="surface"
+              className={broadcastModalStyles.formSection}
+            >
               <FormFieldFrame
                 label="Search & select users"
                 htmlFor="user-picker"
@@ -141,7 +148,10 @@ export function BroadcastAudienceStep({
 
           {(state.mode === "user_segment" ||
             state.mode === "vendor_segment") && (
-            <section className="rounded-xl border border-line/80 bg-paper/45 p-4">
+            <section
+              data-dialog-section="surface"
+              className={broadcastModalStyles.formSection}
+            >
               <BroadcastSegmentFields
                 mode={state.mode}
                 state={state}

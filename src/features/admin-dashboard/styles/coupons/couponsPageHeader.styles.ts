@@ -19,6 +19,6 @@ export const couponsPageHeaderStyles = {
   batchDt: "text-ink-muted",
   batchDd: "tabular-nums font-medium",
   batchCodesList:
-    "max-h-56 space-y-1 overflow-y-auto rounded-md border border-line p-2 font-mono text-body-sm",
+    "max-h-56 space-y-1 overflow-y-auto divide-y divide-line/50 font-mono text-body-sm",
   batchCodeItem: "px-1 py-0.5 text-ink",
 } as const;

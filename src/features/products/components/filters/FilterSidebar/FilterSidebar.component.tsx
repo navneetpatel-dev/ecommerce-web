@@ -19,6 +19,7 @@ export interface FilterSidebarProps {
   onUpdateFilter: (key: string, value: unknown) => void;
   onClear: () => void;
   className?: string;
+  showHeading?: boolean;
   /** Unique prefix so desktop + mobile instances don't share radio/input ids */
   idPrefix?: string;
   facets?: CategoryFacet[];
@@ -34,6 +35,7 @@ export function FilterSidebar({
   onUpdateFilter,
   onClear,
   className,
+  showHeading = true,
   idPrefix = "filters",
   facets = [],
   facetSelections = {},
@@ -51,8 +53,12 @@ export function FilterSidebar({
 
   return (
     <aside className={filterSidebarStyles.aside(className)}>
-      <div className={filterSidebarStyles.container}>
-        <FilterSidebarHeader hasFilters={hasFilters} onClear={onClear} />
+      <div className={filterSidebarStyles.container(showHeading)}>
+        <FilterSidebarHeader
+          showHeading={showHeading}
+          hasFilters={hasFilters}
+          onClear={onClear}
+        />
 
         <FilterSidebarStockToggle
           inStock={inStock}

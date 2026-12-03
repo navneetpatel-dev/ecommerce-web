@@ -7,13 +7,14 @@ import { LABELS } from "@/shared/constants/labels";
 import { ORDER_STATUS } from "@/shared/constants/statuses";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 
-/** The platform shipping or cancelling a part its suspended seller cannot. */
+/** Seller-part transitions use the same API and state validation as the seller workspace. */
 export function useSellerPartActions(
   orderId: string,
   subOrderId: string,
   onChanged?: () => void,
+  currentTracking = "",
 ) {
-  const [tracking, setTracking] = useState("");
+  const [tracking, setTracking] = useState(currentTracking);
   const queryClient = useQueryClient();
   const refresh = () => {
     void queryClient.invalidateQueries({
@@ -29,6 +30,13 @@ export function useSellerPartActions(
       }),
     onSuccess: refresh,
   });
+
+  const confirm = async () => {
+    await subOrdersApi.updateStatus(subOrderId, {
+      status: ORDER_STATUS.CONFIRMED,
+    });
+    refresh();
+  };
 
   /** Resolves into the confirmation, which shows a refusal. */
   const cancel = async () => {
@@ -48,6 +56,7 @@ export function useSellerPartActions(
     error: ship.error
       ? getApiErrorMessage(ship.error, LABELS.couldNotUpdateOrderStatus)
       : null,
+    confirm,
     cancel,
   };
 }

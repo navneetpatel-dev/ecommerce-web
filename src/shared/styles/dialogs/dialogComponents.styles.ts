@@ -49,19 +49,20 @@ export const bottomSheetViewStyles = {
   hideXl: "xl:hidden",
   backdrop: OVERLAY_BACKDROP,
   sheet:
-    "absolute bottom-0 left-[env(safe-area-inset-left,0px)] right-[env(safe-area-inset-right,0px)] flex max-h-[85dvh] flex-col rounded-t-2xl border-t border-line bg-surface shadow-elevation-4 max-md:landscape:max-h-[90dvh] md:max-h-[65dvh]",
+    "absolute bottom-0 left-[env(safe-area-inset-left,0px)] right-[env(safe-area-inset-right,0px)] flex max-h-[85dvh] flex-col rounded-t-2xl bg-surface shadow-elevation-4 max-md:landscape:max-h-[90dvh] md:max-h-[65dvh]",
   handleWrap: "flex items-center justify-center pt-3 pb-1",
   handle: "h-1 w-10 rounded-full bg-line",
   header: "flex items-center justify-between border-b border-line px-4 py-3",
   title: "text-[1.125rem] font-semibold text-ink",
   closeButton: "ml-auto",
-  content: "flex-1 overflow-y-auto px-4 py-4",
-  footer: "flex items-center gap-2 border-t border-line bg-paper/60 px-4 py-3",
+  content: "flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4",
+  footer:
+    "flex items-center gap-2 border-t border-line/70 bg-surface px-4 py-3",
 } as const;
 
 export const recordDetailDialogStyles = {
   content:
-    "sm:max-w-3xl lg:max-w-5xl max-h-[90dvh] p-0 gap-0 overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl animate-in fade-in-50 zoom-in-95",
+    "sm:max-w-3xl lg:max-w-5xl max-h-[90dvh] p-0 gap-0 overflow-hidden animate-in fade-in-50 zoom-in-95",
   header:
     "relative border-b border-line/70 bg-surface-subtle/30 px-5 py-4 sm:px-6 sm:py-5",
   title:
@@ -73,13 +74,12 @@ export const recordDetailDialogStyles = {
     "inline-flex items-center gap-1.5 rounded-md border border-line/80 bg-paper/90 px-2 py-0.5 text-[11px] font-mono font-medium text-ink",
   dateBadge: "inline-flex items-center gap-1 text-[11px] text-ink-muted",
   scrollBody:
-    "overflow-y-auto max-h-[calc(90dvh-8.5rem)] px-5 py-5 sm:px-6 sm:py-6 space-y-6",
+    "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-7 sm:py-6 space-y-6",
   footer:
-    "border-t border-line/70 bg-surface-subtle/30 px-5 py-3 sm:px-6 sm:py-3.5 flex justify-end items-center gap-2",
+    "shrink-0 border-t border-line/70 bg-surface px-4 py-3 sm:px-7 sm:py-3.5 flex justify-end items-center gap-2",
   emptyText: "text-body text-ink-muted py-8 text-center",
   list: "space-y-4",
-  fieldRow:
-    "flex flex-col gap-1 rounded-lg border border-line/60 bg-paper/50 p-3 sm:p-3.5 transition-colors hover:border-line",
+  fieldRow: "flex min-w-0 flex-col gap-1 border-b border-line/50 py-3",
   fieldLabel:
     "text-[10px] font-semibold uppercase tracking-wider text-ink-muted/80 truncate",
   fieldValue: "min-w-0 text-body-sm font-medium text-ink break-words",
@@ -87,6 +87,18 @@ export const recordDetailDialogStyles = {
   stringVal: "min-w-0 whitespace-pre-wrap break-words [overflow-wrap:anywhere]",
   numVal: "font-mono tabular-nums font-semibold",
   dash: "text-ink-faint",
+} as const;
+
+export const productDetailSectionStyles = {
+  summary: "min-w-0 space-y-4",
+  section: "min-w-0 space-y-4 border-t border-line/60 pt-5 sm:pt-6",
+  denseSection: "min-w-0 space-y-3 border-t border-line/60 pt-5 sm:pt-6",
+  links: "flex min-w-0 flex-wrap gap-2 border-t border-line/60 pt-4",
+  value: "min-w-0 space-y-1 border-b border-line/50 py-2.5",
+  spec: "flex min-w-0 flex-col gap-0.5 border-b border-line/50 py-2.5",
+  textWithIcon: "flex min-w-0 items-start gap-2 border-b border-line/50 py-2.5",
+  companyRow:
+    "flex min-w-0 flex-col justify-between gap-3 border-b border-line/50 py-3 sm:flex-row sm:items-center",
 } as const;
 
 export const recordDetailImageStyles = {

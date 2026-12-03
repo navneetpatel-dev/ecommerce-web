@@ -15,6 +15,7 @@ import { vendorFeedbackViewsStyles as styles } from "../../styles/reviews/vendor
 interface VendorReviewsViewProps {
   reviews: Review[];
   isLoading?: boolean;
+  embedded?: boolean;
   loadError?: string | null;
   submitting?: boolean;
   onRespond: (reviewId: string, response: string) => void | Promise<void>;
@@ -24,11 +25,13 @@ interface VendorReviewsViewProps {
 export function VendorReviewsView({
   reviews,
   isLoading = false,
+  embedded = false,
   loadError = null,
   submitting = false,
   onRespond,
   onFlag,
 }: VendorReviewsViewProps) {
+  const Heading = embedded ? "h2" : "h1";
   const {
     targetId,
     flagTargetId,
@@ -75,7 +78,7 @@ export function VendorReviewsView({
     <section className={styles.section}>
       <div className={styles.header}>
         <div className={styles.headerInfo}>
-          <h1 className={styles.title}>{LABELS.reviews}</h1>
+          <Heading className={styles.title}>{LABELS.reviews}</Heading>
           <p className={styles.hint}>{LABELS.vendorReviewsHint}</p>
         </div>
       </div>

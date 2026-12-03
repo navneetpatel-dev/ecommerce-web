@@ -50,6 +50,7 @@ function AdminGiftCardsContent() {
       <GiftCardLiabilityMetrics metrics={page.metrics} />
       <AdminGiftCardsFilters {...page.filters} />
       <DataTable
+        detailPresentation="giftCardAdmin"
         ariaLabel={LABELS.giftCardsTableAria}
         columns={page.columns}
         rows={page.rows}
