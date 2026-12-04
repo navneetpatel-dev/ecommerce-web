@@ -1,11 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/shared/components/ui/tooltip";
+import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
 import { appDialogStyles as styles } from "@/shared/styles/dialogs/appDialog.styles";
 
 export interface AppDialogSubmitButtonProps {
@@ -35,42 +30,28 @@ export function AppDialogSubmitButton({
 }: AppDialogSubmitButtonProps) {
   const isDisabled = disabled || submitting;
   return (
-    <TooltipProvider delayDuration={150}>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <span
-            className={styles.submitWrap}
-            tabIndex={isDisabled ? 0 : undefined}
-            aria-disabled={isDisabled}
-            aria-label={reason ? `${label} unavailable: ${reason}` : undefined}
-          >
-            <Button
-              type={onClick ? "button" : "submit"}
-              form={formId}
-              variant={variant}
-              className={styles.submit}
-              loading={submitting}
-              disabled={isDisabled}
-              onClick={onClick}
-            >
-              {label}
-              {showArrow ? (
-                <ArrowRight className={styles.buttonIcon} aria-hidden />
-              ) : null}
-            </Button>
-          </span>
-        </TooltipTrigger>
-        {reason ? (
-          <TooltipContent
-            side="top"
-            align="end"
-            collisionPadding={16}
-            className={styles.disabledTooltip}
-          >
-            {reason}
-          </TooltipContent>
+    <DisabledActionHint
+      disabled={isDisabled}
+      message={reason ?? ""}
+      ariaLabel={reason ? `${label} unavailable: ${reason}` : undefined}
+      className={styles.submitWrap}
+      align="end"
+      tooltipClassName={styles.disabledTooltip}
+    >
+      <Button
+        type={onClick ? "button" : "submit"}
+        form={formId}
+        variant={variant}
+        className={styles.submit}
+        loading={submitting}
+        disabled={isDisabled}
+        onClick={onClick}
+      >
+        {label}
+        {showArrow ? (
+          <ArrowRight className={styles.buttonIcon} aria-hidden />
         ) : null}
-      </Tooltip>
-    </TooltipProvider>
+      </Button>
+    </DisabledActionHint>
   );
 }

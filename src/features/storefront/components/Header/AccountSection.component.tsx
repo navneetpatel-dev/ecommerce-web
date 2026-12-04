@@ -68,7 +68,7 @@ export function AccountSection({
 
       {isVendorRole(currentUser.role) ? (
         <Link
-          href={PATHS.vendor.overview}
+          href={PATHS.vendor.analytics}
           className={cn(styles.dashboardLink, styles.dashboardLinkSolid)}
         >
           {LABELS.vendorDashboard}

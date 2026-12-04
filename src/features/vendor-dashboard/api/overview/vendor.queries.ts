@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import type { VendorAnalyticsFilters } from "@/shared/api/types";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import { vendorApi } from "./vendor.api";
 
@@ -45,16 +46,31 @@ export const vendorKeys = {
   },
 };
 
-export function useVendorSummary(targetVendorId?: string) {
+export function useVendorSummary(
+  targetVendorId?: string,
+  options?: { enabled?: boolean },
+) {
+  const ownVendorId = useAuthStore((state) =>
+    targetVendorId ? undefined : state.currentUser?.vendorId,
+  );
   return useQuery({
-    queryKey: targetVendorId
-      ? [...vendorKeys.summary(), targetVendorId]
-      : vendorKeys.summary(),
-    queryFn: () => vendorApi.summary(targetVendorId),
+    queryKey: [
+      ...vendorKeys.summary(),
+      targetVendorId ? "admin" : "self",
+      targetVendorId ?? ownVendorId,
+    ],
+    queryFn: ({ signal }) => vendorApi.summary(targetVendorId, signal),
+    enabled:
+      Boolean(targetVendorId ?? ownVendorId) && (options?.enabled ?? true),
+    staleTime: 60_000,
   });
 }
 
-export function useVendorAnalytics(targetVendorId?: string) {
+export function useVendorAnalytics(
+  targetVendorId?: string,
+  filters?: VendorAnalyticsFilters,
+  options?: { enabled?: boolean },
+) {
   const ownVendorId = useAuthStore((s) => s.currentUser?.vendorId);
   const vendorId = targetVendorId ?? ownVendorId;
   return useQuery({
@@ -62,16 +78,32 @@ export function useVendorAnalytics(targetVendorId?: string) {
       ...vendorKeys.analytics(),
       targetVendorId ? "admin" : "self",
       vendorId,
+      filters ?? {},
     ],
-    queryFn: () => vendorApi.analytics(targetVendorId),
-    enabled: Boolean(vendorId),
+    queryFn: (ctx) =>
+      filters || ctx?.signal
+        ? vendorApi.analytics(targetVendorId, filters, ctx?.signal)
+        : vendorApi.analytics(targetVendorId),
+    placeholderData: (prev) => prev,
+    staleTime: 60_000,
+    enabled: Boolean(vendorId) && (options?.enabled ?? true),
   });
 }
 
 export function useVendorLowStock(limit: number, targetVendorId?: string) {
+  const vendorId = useAuthStore(
+    (state) => targetVendorId ?? state.currentUser?.vendorId,
+  );
   return useQuery({
-    queryKey: [...vendorKeys.lowStock(), limit, targetVendorId] as const,
+    queryKey: [
+      ...vendorKeys.lowStock(),
+      targetVendorId ? "admin" : "self",
+      vendorId,
+      limit,
+    ],
     queryFn: () => vendorApi.lowStock({ limit, vendorId: targetVendorId }),
+    enabled: Boolean(vendorId),
+    staleTime: 60_000,
   });
 }
 

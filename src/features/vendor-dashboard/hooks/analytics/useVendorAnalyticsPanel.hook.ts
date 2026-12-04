@@ -1,38 +1,26 @@
-import { useMemo } from "react";
 import { useChartThemeColors } from "@/shared/hooks/theme/useChartThemeColors.hook";
 import { useVendorAnalytics } from "./useVendorAnalytics.hook";
-
-function formatShortDate(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleDateString("en-IN", {
-    timeZone: "UTC",
-    day: "2-digit",
-    month: "short",
-  });
-}
+import { useVendorAnalyticsFilters } from "./useVendorAnalyticsFilters.hook";
 
 export function useVendorAnalyticsPanel(targetVendorId?: string) {
-  const { analytics, isLoading, isError, error, refetch } =
-    useVendorAnalytics(targetVendorId);
+  const filters = useVendorAnalyticsFilters();
+  const { analytics, isLoading, isFetching, isError, error, refetch } =
+    useVendorAnalytics(targetVendorId, filters.queryFilters, {
+      enabled: !filters.isInvalidDateRange,
+    });
   const colors = useChartThemeColors();
-
-  const chartData = useMemo(
-    () =>
-      (analytics?.revenue ?? []).map((point) => ({
-        label: formatShortDate(point.date),
-        amount: point.amount,
-      })),
-    [analytics?.revenue],
-  );
 
   const topProducts = analytics?.topProducts ?? [];
   const sla = analytics?.fulfillmentSLA;
 
   return {
-    chartData,
+    analytics,
+    filters,
+    chartData: analytics?.revenue ?? [],
+    monthlyChartData: analytics?.monthlyRevenue,
     colors,
     isLoading,
+    isFetching,
     isError,
     error,
     retry: () => void refetch(),

@@ -1,4 +1,5 @@
 import type { Category } from "@/shared/api/types";
+import { TextTooltip } from "@/shared/components/display/TextTooltip.component";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { categoriesTableStyles as styles } from "../../../styles/categories/categoriesTable.styles";
@@ -29,8 +30,8 @@ export function CategoryGstCell({ category }: { category: Category }) {
   if (!gst) return null;
   const source = SOURCE_LABEL[gst.source](gst.fromCategoryName ?? "");
   return (
-    <span title={source} className={styles.gstCell}>
+    <TextTooltip message={source} className={styles.gstCell}>
       {gst.percent}%
-    </span>
+    </TextTooltip>
   );
 }

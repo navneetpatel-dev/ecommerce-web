@@ -1,4 +1,7 @@
 import * as React from "react";
+import { TableScrollShell } from "@/shared/components/DataTable/TableScrollShell.component";
+import { LABELS } from "@/shared/constants/labels";
+import { isBlankTableValue } from "@/shared/utils/formatting/isBlankTableValue";
 import { cn } from "@/shared/utils/dom/cn";
 
 import { tableStyles } from "../../styles/ui/table.styles";
@@ -22,7 +25,7 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
       return table;
     }
 
-    return <div className={tableStyles.container}>{table}</div>;
+    return <TableScrollShell>{table}</TableScrollShell>;
   },
 );
 Table.displayName = "Table";
@@ -67,8 +70,12 @@ TableHead.displayName = "TableHead";
 const TableCell = React.forwardRef<
   HTMLTableCellElement,
   React.TdHTMLAttributes<HTMLTableCellElement>
->(({ className, ...props }, ref) => (
-  <td ref={ref} className={cn(tableStyles.cell, className)} {...props} />
+>(({ className, children, ...props }, ref) => (
+  <td ref={ref} className={cn(tableStyles.cell, className)} {...props}>
+    {!props.dangerouslySetInnerHTML && isBlankTableValue(children)
+      ? LABELS.emptyCell
+      : children}
+  </td>
 ));
 TableCell.displayName = "TableCell";
 

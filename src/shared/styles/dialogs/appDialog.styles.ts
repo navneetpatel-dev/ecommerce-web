@@ -55,7 +55,7 @@ export const appDialogStyles = {
   submitWrap:
     "order-2 block min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
   disabledTooltip:
-    "max-w-[min(26rem,calc(100vw-2rem))] whitespace-pre-line break-words rounded-xl px-4 py-3 text-caption leading-relaxed",
+    "[--tooltip-max-width:26rem] whitespace-pre-line rounded-xl px-4 py-3 text-caption leading-relaxed",
   submit: "order-2 min-h-11 w-full whitespace-normal rounded-lg",
   buttonIcon: "size-4",
   section: "min-w-0 space-y-4",

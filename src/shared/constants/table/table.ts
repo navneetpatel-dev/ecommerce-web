@@ -36,15 +36,5 @@ export const TABLE_ACTIONS_CELL_CLASS = [
 export const TABLE_ACTION_ICON_BUTTON_CLASS =
   "h-8 w-8 shrink-0 p-0 [&_svg]:size-4";
 
-/** Outer scroll container for wide dashboard tables (single scrollport). */
-export const TABLE_SCROLL_SHELL_CLASS = [
-  "relative min-w-0 overflow-x-auto overflow-y-visible",
-  "rounded-md border border-line bg-surface",
-  "shadow-card-hairline",
-  "[-webkit-overflow-scrolling:touch]",
-  "[scrollbar-gutter:stable]",
-  "[&[data-scrolled=true]_.table-actions-pin]:shadow-[-8px_0_16px_-12px_rgba(15,23,42,0.12)]",
-].join(" ");
-
 /** Default classes for horizontally scrollable data cells. */
 export const TABLE_DATA_CELL_CLASS = "whitespace-nowrap";

@@ -1,132 +1,130 @@
 "use client";
 
-import { Package } from "lucide-react";
-import { motion } from "motion/react";
-import dynamic from "next/dynamic";
-import type { AdminAnalytics } from "@/shared/api/types";
+import type { ReactNode } from "react";
+import { BarChart3 } from "lucide-react";
+import type { AdminAnalytics, AnalyticsPortal } from "@/shared/api/types";
+import { WorkspaceFilterToolbar } from "@/shared/components/filters/WorkspaceFilterControls.component";
 import { LABELS } from "@/shared/constants/labels";
-import { SkeletonChartCard } from "@/shared/components/Skeletons.component";
-import { AnalyticsMetricsGrid } from "./AnalyticsMetricsGrid.component";
-import { AnalyticsRankedList } from "./AnalyticsRankedList.component";
-import { AnalyticsOpsQueues } from "./AnalyticsOpsQueues.component";
+import { EmptyState } from "@/shared/components/display/EmptyState.component";
+import { useWorkspaceFilterDrawer } from "@/shared/hooks/filters/useWorkspaceFilterDrawer.hook";
+import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
+import { cn } from "@/shared/utils/dom/cn";
+import { WorkspaceReportHeading } from "@/shared/components/filters/WorkspaceReportHeading.component";
+import { formatWorkspaceDateRange } from "@/shared/utils/formatting/workspaceDateRange";
+import { AdminAnalyticsResults } from "./AdminAnalyticsResults.component";
 import { AdminAnalyticsExportBar } from "./AdminAnalyticsExportBar.component";
-import { useAdminAnalyticsLayout } from "../../hooks/analytics/useAdminAnalyticsLayout.hook";
+import { AdminAnalyticsFilterBar } from "./AdminAnalyticsFilterBar.component";
+import type { useAdminAnalyticsFilters } from "../../hooks/analytics/useAdminAnalyticsFilters.hook";
 import { adminAnalyticsLayoutStyles as styles } from "../../styles/analytics/adminAnalyticsLayout.styles";
 
-const AnalyticsTrendChart = dynamic(
-  () =>
-    import("./AnalyticsTrendChart.component").then(
-      (mod) => mod.AnalyticsTrendChart,
-    ),
-  { loading: () => <SkeletonChartCard bodyHeight="h-72 sm:h-80" /> },
-);
-const AnalyticsStatusChart = dynamic(
-  () =>
-    import("./AnalyticsStatusChart.component").then(
-      (mod) => mod.AnalyticsStatusChart,
-    ),
-  { loading: () => <SkeletonChartCard bodyHeight="h-44 sm:h-48" /> },
-);
-const AnalyticsRatingChart = dynamic(
-  () =>
-    import("./AnalyticsRatingChart.component").then(
-      (mod) => mod.AnalyticsRatingChart,
-    ),
-  { loading: () => <SkeletonChartCard bodyHeight="h-56 sm:h-64" /> },
-);
-
 interface AdminAnalyticsLayoutProps {
-  data: AdminAnalytics;
+  data?: AdminAnalytics;
+  fallback?: ReactNode;
+  workspaceWidgets?: ReactNode;
+  portal?: AnalyticsPortal;
+  filters?: ReturnType<typeof useAdminAnalyticsFilters>;
+  isFetching?: boolean;
+  isError?: boolean;
+  error?: unknown;
+  onRetry?: () => void;
 }
 
-const fadeUp = {
-  initial: { opacity: 0, y: 12 },
-  animate: { opacity: 1, y: 0 },
-};
-
-export function AdminAnalyticsLayout({ data }: AdminAnalyticsLayoutProps) {
-  const { exportRange, topVendorItems, topCategoryItems, revenue } =
-    useAdminAnalyticsLayout(data);
+export function AdminAnalyticsLayout({
+  data,
+  fallback,
+  workspaceWidgets,
+  portal = "platform",
+  filters,
+  isFetching = false,
+  isError = false,
+  error,
+  onRetry,
+}: AdminAnalyticsLayoutProps) {
+  const drawer = useWorkspaceFilterDrawer();
+  const range = data?.trendRange;
+  const errorMessage = data
+    ? getApiErrorMessage(error, LABELS.analyticsLoadFailed)
+    : LABELS.analyticsLoadFailed;
 
   return (
     <div className={styles.container}>
-      <motion.header
-        className={styles.header}
-        {...fadeUp}
-        transition={{ duration: 0.35 }}
-      >
-        <div className={styles.ambientGlow} aria-hidden />
-        <div className={styles.headerContent}>
-          <div className={styles.headerTitles}>
-            <h1 className={styles.title}>{LABELS.analytics}</h1>
-            <p className={styles.subtitle}>{LABELS.analyticsHint}</p>
+      <div>
+        <div className={styles.header}>
+          <WorkspaceReportHeading
+            title={<h1 className={styles.headingTitle}>{LABELS.analytics}</h1>}
+            icon={BarChart3}
+            dateLabel={range && formatWorkspaceDateRange(range.from, range.to)}
+          />
+          {filters && (
+            <WorkspaceFilterToolbar
+              id="analytics"
+              drawer={drawer}
+              activeFilterCount={filters.activeFilterCount}
+              onClear={filters.resetFilters}
+              className={styles.filterToolbar}
+            />
+          )}
+          <div className={styles.headerExport}>
+            <AdminAnalyticsExportBar
+              range={range}
+              filters={filters?.queryFilters}
+              disabled={
+                !data || filters?.isInvalidDateRange || isFetching || isError
+              }
+              portal={portal}
+            />
           </div>
-          <AdminAnalyticsExportBar range={exportRange} />
         </div>
-      </motion.header>
 
-      <AnalyticsMetricsGrid data={data} revenue={revenue} />
+        {filters && (
+          <AdminAnalyticsFilterBar
+            portal={portal}
+            drawer={drawer}
+            preset={filters.preset}
+            from={filters.from}
+            to={filters.to}
+            vendorId={filters.vendorId}
+            categoryId={filters.categoryId}
+            orderStatus={filters.orderStatus}
+            paymentMethod={filters.paymentMethod}
+            sortBy={filters.sortBy}
+            isInvalidDateRange={filters.isInvalidDateRange}
+            onPresetChange={filters.setPreset}
+            onFromChange={filters.setFrom}
+            onToChange={filters.setTo}
+            onVendorChange={filters.setVendorId}
+            onCategoryChange={filters.setCategoryId}
+            onOrderStatusChange={filters.setOrderStatus}
+            onPaymentMethodChange={filters.setPaymentMethod}
+            onSortChange={filters.setSortBy}
+          />
+        )}
+      </div>
 
-      <motion.div {...fadeUp} transition={{ duration: 0.35, delay: 0.1 }}>
-        <AnalyticsOpsQueues
-          pendingProducts={data.pendingProducts}
-          pendingVendors={data.pendingVendors}
-          pendingReviews={data.pendingReviews}
-          pendingReturns={data.pendingReturns}
-          openTickets={data.openTickets}
-          pendingRto={data.pendingRto}
+      {isError && onRetry && (
+        <EmptyState
+          message={errorMessage}
+          actionLabel={LABELS.retry}
+          onAction={onRetry}
         />
-      </motion.div>
+      )}
 
-      <motion.div
-        className={styles.gridVolumeStatus}
-        {...fadeUp}
-        transition={{ duration: 0.35, delay: 0.12 }}
-      >
-        <div className={styles.colVolume}>
-          <AnalyticsTrendChart data={data.orderVolume} range={exportRange} />
-        </div>
-        <div className={styles.colStatus}>
-          <AnalyticsStatusChart
-            title={LABELS.analyticsOrdersByStatus}
-            data={data.ordersByStatus}
-            centerLabel={LABELS.analyticsAllCheckouts}
+      {data ? (
+        <div
+          aria-busy={isFetching}
+          className={cn(styles.results, isFetching && styles.resultsUpdating)}
+        >
+          <AdminAnalyticsResults
+            data={data}
+            portal={portal}
+            vendorScoped={portal === "vendor" || Boolean(filters?.vendorId)}
           />
         </div>
-      </motion.div>
+      ) : (
+        fallback
+      )}
 
-      <motion.div
-        className={styles.gridTwoCol}
-        {...fadeUp}
-        transition={{ duration: 0.35, delay: 0.14 }}
-      >
-        <AnalyticsStatusChart
-          title={LABELS.analyticsPaymentsByStatus}
-          data={data.paymentsByStatus}
-          centerLabel={LABELS.analyticsPaymentsTotal}
-        />
-        <AnalyticsRatingChart data={data.ratingDistribution} />
-      </motion.div>
-
-      <motion.div
-        className={styles.gridTwoCol}
-        {...fadeUp}
-        transition={{ duration: 0.35, delay: 0.16 }}
-      >
-        <AnalyticsRankedList
-          title={LABELS.analyticsTopVendors}
-          items={topVendorItems}
-        />
-        <AnalyticsRankedList
-          title={LABELS.analyticsTopCategories}
-          items={topCategoryItems}
-        />
-      </motion.div>
-
-      <p className={styles.footerText}>
-        <Package className={styles.footerIcon} aria-hidden />
-        {LABELS.analyticsVsPriorPeriod}
-      </p>
+      {data && workspaceWidgets}
     </div>
   );
 }

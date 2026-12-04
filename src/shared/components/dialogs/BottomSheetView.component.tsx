@@ -15,6 +15,7 @@ interface BottomSheetProps {
   title?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  toolbar?: React.ReactNode;
   /** Hide the overlay from this breakpoint upward. Defaults to `md`. */
   hideFrom?: "md" | "lg" | "xl";
 }
@@ -31,6 +32,7 @@ export function BottomSheetView({
   title,
   children,
   footer,
+  toolbar,
   hideFrom = "md",
 }: BottomSheetProps) {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -90,6 +92,7 @@ export function BottomSheetView({
                 onClick={onClose}
               />
             </div>
+            {toolbar}
             <div
               data-dialog-section-container
               className={bottomSheetViewStyles.content}

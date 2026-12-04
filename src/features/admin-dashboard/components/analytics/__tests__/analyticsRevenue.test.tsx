@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, renderHook, screen } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { AdminAnalytics } from "@/shared/api/types";
 import { LABELS } from "@/shared/constants/labels";
 import { AdminAnalyticsPage } from "../../../pages/analytics/AdminAnalyticsPage.page";
@@ -16,6 +17,11 @@ vi.mock("@/shared/hooks/auth/usePermissions.hook", () => ({
   usePermissions: () => ({ hasAnyPermission: () => true }),
 }));
 vi.mock("next/dynamic", () => ({ default: () => () => null }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace: vi.fn() }),
+  usePathname: () => "/admin/analytics",
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock("../AdminAnalyticsExportBar.component", () => ({
   AdminAnalyticsExportBar: () => <div>EXPORT_BAR</div>,
 }));
@@ -146,7 +152,11 @@ it("shows a retry action after an analytics fetch failure", () => {
     isError: true,
     refetch,
   });
-  render(<AdminAnalyticsPage />);
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <AdminAnalyticsPage />
+    </QueryClientProvider>,
+  );
   expect(screen.getByText(LABELS.analyticsLoadFailed)).toBeInTheDocument();
   expect(screen.queryByText(LABELS.analyticsNoData)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: LABELS.retry }));

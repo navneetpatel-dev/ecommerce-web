@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 import { TableCellImage } from "@/shared/components/DataTable/TableCellImage.component";
 import { TruncatedText } from "@/shared/components/display/TruncatedText.component";
+import { LABELS } from "@/shared/constants/labels";
+import { isBlankTableValue } from "@/shared/utils/formatting/isBlankTableValue";
 import { TABLE_CELL_MAX_CHARS } from "@/shared/constants/table/table";
 import {
   extractImageUrls,
@@ -50,7 +52,7 @@ export function resolveCell<T>(
   }
   if (column.accessor != null) {
     const value = row[column.accessor];
-    if (value == null || value === "") return "—";
+    if (isBlankTableValue(value)) return LABELS.emptyCell;
     const fieldKey = String(column.accessor);
     if (isImageFieldKey(fieldKey)) {
       return value as ReactNode;
@@ -58,21 +60,21 @@ export function resolveCell<T>(
     const asDate = tryFormatDateTime(value);
     if (asDate) return asDate;
     if (Array.isArray(value)) {
-      if (value.length === 0) return "—";
+      if (value.length === 0) return LABELS.emptyCell;
       if (value.every((v) => typeof v === "string" || typeof v === "number")) {
         return value.join(", ");
       }
       return `${value.length} items`;
     }
-    if (typeof value === "object") {
+    if (value && typeof value === "object") {
       const obj = value as Record<string, unknown>;
       const name = obj.name ?? obj.title ?? obj.businessName ?? obj.label;
       if (typeof name === "string" && name.trim()) return name.trim();
-      return "—";
+      return LABELS.emptyCell;
     }
     return String(value);
   }
-  return "—";
+  return LABELS.emptyCell;
 }
 
 export function renderCellContent<T>(
@@ -80,6 +82,8 @@ export function renderCellContent<T>(
   content: ReactNode,
   row: T,
 ): ReactNode {
+  if (isBlankTableValue(content)) return LABELS.emptyCell;
+
   const fieldKey = columnFieldKey(column);
   if (!column.cell && isImageFieldKey(fieldKey)) {
     const urls = extractImageUrls(content);
@@ -115,7 +119,7 @@ export function renderCellContent<T>(
   if (!shouldTruncate) return content;
 
   const text = String(content);
-  if (text === "—") return text;
+  if (text === LABELS.emptyCell) return text;
 
   return (
     <TruncatedText maxChars={column.maxChars ?? TABLE_CELL_MAX_CHARS}>

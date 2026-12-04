@@ -81,27 +81,26 @@ describe("admin sidebar by role", () => {
   });
 });
 
+const vendorSidebarHrefs = [
+  V.products,
+  V.inventory,
+  V.orders,
+  V.returns,
+  V.payouts,
+  V.analytics,
+  V.reports,
+  V.coupons,
+  V.reviews,
+  V.productQna,
+  V.supportTickets,
+  V.bugReports,
+  V.shopSettings,
+].sort();
+
 describe("vendor sidebar by role", () => {
-  it("Vendor sees all 14 items", () => {
+  it("Vendor sees the Analytics sidebar without Overview", () => {
     signIn("VENDOR_OWNER", VENDOR, "v1");
-    expect(vendorHrefs().sort()).toEqual(
-      [
-        V.overview,
-        V.products,
-        V.inventory,
-        V.orders,
-        V.returns,
-        V.payouts,
-        V.analytics,
-        V.reports,
-        V.coupons,
-        V.reviews,
-        V.productQna,
-        V.supportTickets,
-        V.bugReports,
-        V.shopSettings,
-      ].sort(),
-    );
+    expect(vendorHrefs().sort()).toEqual(vendorSidebarHrefs);
   });
 
   it("Super Admin without a store sees no vendor items", () => {
@@ -116,7 +115,7 @@ describe("vendor sidebar by role", () => {
     useAuthStore.setState((s) => ({
       currentUser: { ...s.currentUser!, impersonatedBy: "admin-1" },
     }));
-    expect(vendorHrefs()).toHaveLength(14);
+    expect(vendorHrefs().sort()).toEqual(vendorSidebarHrefs);
   });
 
   it("Customer sees no vendor items", () => {

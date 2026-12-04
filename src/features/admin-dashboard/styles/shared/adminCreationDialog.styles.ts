@@ -30,7 +30,7 @@ export const adminCreationDialogStyles = {
   submitWrap:
     "order-1 block min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-brand/40 min-[400px]:order-2 sm:order-2",
   disabledTooltip:
-    "max-w-[min(26rem,calc(100vw-2rem))] whitespace-pre-line break-words rounded-xl px-4 py-3 text-caption leading-relaxed",
+    "[--tooltip-max-width:26rem] whitespace-pre-line rounded-xl px-4 py-3 text-caption leading-relaxed",
   submit:
     "order-1 w-full whitespace-normal rounded-xl shadow-sm sm:order-2 min-[400px]:order-2",
   buttonIcon: "size-4",

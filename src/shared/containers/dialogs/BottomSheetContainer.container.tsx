@@ -10,6 +10,7 @@ interface BottomSheetContainerProps {
   title?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  toolbar?: React.ReactNode;
   hideFrom?: "md" | "lg" | "xl";
 }
 
@@ -25,6 +26,7 @@ export function BottomSheetContainer({
   title,
   children,
   footer,
+  toolbar,
   hideFrom = "md",
 }: BottomSheetContainerProps) {
   const hidden = useMediaQuery(hideFromQueries[hideFrom]);
@@ -37,6 +39,7 @@ export function BottomSheetContainer({
       onClose={onClose}
       title={title}
       footer={footer}
+      toolbar={toolbar}
       hideFrom={hideFrom}
     >
       {children}

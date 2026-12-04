@@ -6,7 +6,6 @@ export {
   useVendorPayouts,
 } from "./api/overview/vendor.queries";
 export { VendorHomePage } from "./pages/overview/VendorHomePage.page";
-export { VendorOverview } from "./pages/overview/VendorOverview.page";
 export { VendorInventoryPage } from "./pages/inventory/VendorInventoryPage.page";
 export { VendorOrdersPage } from "./pages/orders/VendorOrdersPage.page";
 export { VendorReturnsPage } from "./pages/returns/VendorReturnsPage.page";
@@ -17,6 +16,8 @@ export { VendorShopSettingsPage } from "./pages/shop-settings/VendorShopSettings
 export { PayoutsPage } from "./pages/payouts/PayoutsPage.page";
 export { ProductsTable } from "./pages/products/ProductsTable.page";
 export { VendorAnalyticsPage } from "./pages/analytics/VendorAnalyticsPage.page";
+export { VendorTopProductsCard } from "./components/analytics/VendorTopProductsCard.component";
+export { VendorFulfillmentSlaCard } from "./components/analytics/VendorFulfillmentSlaCard.component";
 export { VendorAnalyticsPanel } from "./components/analytics/VendorAnalyticsPanel.component";
 export { VendorSummaryGrid } from "./components/overview/VendorSummaryGrid.component";
 export { VendorSettlementReportPanel } from "./components/payouts/VendorSettlementReportPanel.component";

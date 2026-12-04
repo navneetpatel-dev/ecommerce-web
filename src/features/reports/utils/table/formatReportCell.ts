@@ -1,4 +1,5 @@
 import { LABELS } from "@/shared/constants/labels";
+import { isBlankTableValue } from "@/shared/utils/formatting/isBlankTableValue";
 import { formatDateTime } from "@/shared/utils/formatting/formatDate";
 import { formatInrExact } from "@/shared/utils/formatting/orderFormat";
 
@@ -21,9 +22,9 @@ export function formatReportCell(
   format?: string,
   columnKey?: string,
 ): string {
-  if (value == null) return LABELS.emptyCell;
+  if (isBlankTableValue(value)) return LABELS.emptyCell;
   if (typeof value === "string" && UUID_REGEX.test(value)) {
-    return "—";
+    return LABELS.emptyCell;
   }
   if (columnKey === "reconStatus" && typeof value === "string") {
     return PG_RECON_STATUS_LABELS[value] ?? value;

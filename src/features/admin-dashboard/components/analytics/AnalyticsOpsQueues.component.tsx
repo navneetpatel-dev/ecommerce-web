@@ -16,6 +16,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/shared/components/ui/card";
+import type { AnalyticsPortal } from "@/shared/api/types";
 import { LABELS } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
@@ -25,6 +26,7 @@ import type { QueueDef } from "./AnalyticsOpsQueues/OpsQueueItem.component";
 import { analyticsOpsQueuesStyles as styles } from "../../styles/analytics/analyticsOpsQueues.styles";
 
 interface AnalyticsOpsQueuesProps {
+  portal?: AnalyticsPortal;
   pendingProducts: number;
   pendingVendors: number;
   pendingReviews: number;
@@ -78,7 +80,40 @@ const ALL_QUEUES: QueueDef[] = [
   },
 ];
 
+const VENDOR_QUEUE_LINKS = {
+  products: {
+    href: PATHS.vendor.products,
+    permissions: [PERMISSIONS.PRODUCT_UPDATE],
+  },
+  vendors: {
+    href: PATHS.vendor.shopSettings,
+    permissions: [PERMISSIONS.PAYOUT_VIEW],
+  },
+  reviews: {
+    href: PATHS.vendor.reviews,
+    permissions: [PERMISSIONS.REVIEW_RESPOND],
+  },
+  returns: {
+    href: PATHS.vendor.returns,
+    permissions: [PERMISSIONS.SUBORDER_MANAGE],
+  },
+  tickets: {
+    href: PATHS.vendor.supportTickets,
+    permissions: [PERMISSIONS.SUBORDER_MANAGE, PERMISSIONS.PRODUCT_UPDATE],
+  },
+  rto: {
+    href: PATHS.vendor.orders,
+    permissions: [PERMISSIONS.SUBORDER_MANAGE],
+  },
+} satisfies Record<string, Pick<QueueDef, "href" | "permissions">>;
+
+const VENDOR_QUEUES = ALL_QUEUES.map((queue) => ({
+  ...queue,
+  ...VENDOR_QUEUE_LINKS[queue.key as keyof typeof VENDOR_QUEUE_LINKS],
+}));
+
 export function AnalyticsOpsQueues({
+  portal = "platform",
   pendingProducts,
   pendingVendors,
   pendingReviews,
@@ -89,8 +124,11 @@ export function AnalyticsOpsQueues({
   const { hasAnyPermission } = usePermissions();
 
   const visibleQueues = useMemo(
-    () => ALL_QUEUES.filter((q) => hasAnyPermission(...q.permissions)),
-    [hasAnyPermission],
+    () =>
+      (portal === "vendor" ? VENDOR_QUEUES : ALL_QUEUES).filter((queue) =>
+        hasAnyPermission(...queue.permissions),
+      ),
+    [hasAnyPermission, portal],
   );
 
   const counts: Record<string, number | undefined> = {

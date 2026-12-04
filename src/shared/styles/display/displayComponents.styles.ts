@@ -67,9 +67,9 @@ export const successCheckmarkStyles = {
 
 export const truncatedTextStyles = {
   span: "block min-w-0 truncate",
-  tooltipSpan: "block min-w-0 max-w-full truncate",
+  tooltipSpan: "block w-fit min-w-0 max-w-full truncate",
   tooltipContent:
-    "max-w-xs whitespace-pre-wrap break-words text-left font-normal normal-case tracking-normal",
+    "whitespace-pre-wrap text-left font-normal normal-case tracking-normal",
 } as const;
 
 export const timelineStyles = {

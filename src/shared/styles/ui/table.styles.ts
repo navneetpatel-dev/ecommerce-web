@@ -1,5 +1,4 @@
 export const tableStyles = {
-  container: "scrollbar-none relative w-full overflow-auto",
   table: "w-full min-w-max caption-bottom text-body-sm",
   header:
     "[&_tr]:bg-[color-mix(in_srgb,var(--paper)_70%,var(--surface))] [&_tr:hover]:bg-[color-mix(in_srgb,var(--paper)_70%,var(--surface))]",

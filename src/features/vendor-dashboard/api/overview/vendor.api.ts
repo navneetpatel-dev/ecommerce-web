@@ -6,11 +6,13 @@ import {
 } from "@/shared/api/inventory.api";
 import {
   asClientPaginatedList,
+  buildSearchParams,
   type PaginatedList,
 } from "@/shared/api/client/pagination";
 import type {
   VendorSummary,
   VendorAnalytics,
+  VendorAnalyticsFilters,
   CommissionLedgerEntry,
   PayoutEntry,
 } from "@/shared/api/types";
@@ -44,18 +46,34 @@ export type VendorShop = {
 };
 
 export const vendorApi = {
-  summary: (target?: string) =>
+  summary: (target?: string, signal?: AbortSignal) =>
     apiClient.get<VendorSummary>(
       target
         ? API.vendors.adminDashboardSummary(target)
         : API.vendors.dashboardSummary,
+      { signal },
     ),
-  analytics: (target?: string) =>
-    apiClient.get<VendorAnalytics>(
+  analytics: (
+    target?: string,
+    filters?: VendorAnalyticsFilters,
+    signal?: AbortSignal,
+  ) => {
+    const query = buildSearchParams({
+      from: filters?.from,
+      to: filters?.to,
+      windowDays:
+        filters?.from || filters?.to ? undefined : filters?.windowDays,
+      categoryId: filters?.categoryId,
+      paymentMethod: filters?.paymentMethod,
+      sortBy: filters?.sortBy,
+    }).toString();
+    return apiClient.get<VendorAnalytics>(
       target
-        ? API.vendors.adminDashboardAnalytics(target)
-        : API.vendors.dashboardAnalytics,
-    ),
+        ? API.vendors.adminDashboardAnalytics(target, query)
+        : API.vendors.dashboardAnalytics(query),
+      { signal },
+    );
+  },
   lowStock: inventoryApi.lowStock,
   getMyShop: () => apiClient.get<VendorShop>(API.vendors.me),
   getShopById: (id: string) =>

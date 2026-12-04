@@ -6,6 +6,8 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { TooltipProvider } from "@/shared/components/ui/tooltip";
 import { categoriesApi } from "@/features/categories";
 import { LABELS } from "@/shared/constants/labels";
 import {
@@ -33,18 +35,21 @@ describe("category tree cells", () => {
     });
   });
 
-  it("shows the GST with where it comes from", () => {
+  it("anchors the GST source tooltip to the percentage", async () => {
+    const user = userEvent.setup();
     render(
-      <CategoryGstCell
-        category={cat("a", null, {
-          gst: { percent: 12, source: "inherited", fromCategoryName: "Home" },
-        })}
-      />,
+      <TooltipProvider delayDuration={0}>
+        <CategoryGstCell
+          category={cat("a", null, {
+            gst: { percent: 12, source: "inherited", fromCategoryName: "Home" },
+          })}
+        />
+      </TooltipProvider>,
     );
-    expect(screen.getByText("12%")).toHaveAttribute(
-      "title",
-      "Inherited from Home",
-    );
+    const percentage = screen.getByText("12%");
+    await user.tab();
+    expect(percentage).toHaveFocus();
+    expect(percentage).toHaveAccessibleDescription("Inherited from Home");
   });
 });
 

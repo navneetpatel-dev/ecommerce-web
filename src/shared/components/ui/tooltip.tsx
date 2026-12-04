@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
+import { tooltipStyles } from "@/shared/styles/ui/tooltip.styles";
 import { cn } from "@/shared/utils/dom/cn";
 
 const TooltipProvider = TooltipPrimitive.Provider;
@@ -11,15 +12,14 @@ const TooltipTrigger = TooltipPrimitive.Trigger;
 const TooltipContent = React.forwardRef<
   React.ComponentRef<typeof TooltipPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>
->(({ className, sideOffset = 4, ...props }, ref) => (
+>(({ className, sideOffset = 4, collisionPadding = 8, ...props }, ref) => (
   <TooltipPrimitive.Portal>
     <TooltipPrimitive.Content
       ref={ref}
       sideOffset={sideOffset}
-      className={cn(
-        "z-[1000] overflow-hidden rounded-sm bg-ink px-2.5 py-1 text-body-sm text-paper shadow-elevation-3 animate-scale-in select-none pointer-events-none",
-        className,
-      )}
+      collisionPadding={collisionPadding}
+      hideWhenDetached
+      className={cn(tooltipStyles.content, className)}
       {...props}
     />
   </TooltipPrimitive.Portal>

@@ -7,6 +7,6 @@ import { PATHS } from "@/shared/constants/paths/paths";
 export function useVendorHomeRedirect() {
   const router = useRouter();
   useEffect(() => {
-    router.replace(PATHS.vendor.overview);
+    router.replace(PATHS.vendor.analytics);
   }, [router]);
 }

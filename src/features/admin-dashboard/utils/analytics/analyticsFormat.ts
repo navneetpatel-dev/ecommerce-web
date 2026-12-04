@@ -1,3 +1,4 @@
+import { formatWorkspaceDate as shortAnalyticsDate } from "@/shared/utils/formatting/workspaceDateRange";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import type { DisplayAmountInput } from "@/shared/utils/formatting/displayAmount";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -16,15 +17,7 @@ export function formatGrowthLabel(value: number): string {
   return `${sign}${formatAnalyticsPercent(value)}`;
 }
 
-export function shortAnalyticsDate(value: string): string {
-  const date = new Date(`${value}T00:00:00Z`);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString("en-IN", {
-    timeZone: "UTC",
-    day: "numeric",
-    month: "short",
-  });
-}
+export { shortAnalyticsDate };
 
 export function fullAnalyticsDate(value: string): string {
   const date = new Date(`${value}T00:00:00Z`);
@@ -72,6 +65,31 @@ export function fillAnalyticsTrendDays(
     const key = cursor.toISOString().slice(0, 10);
     const point = byDate.get(key) ?? { date: key, count: 0, revenue: 0 };
     filled.push({ ...point, label: shortAnalyticsDate(key) });
+  }
+  return filled;
+}
+
+/** Keep inactive calendar months in the selected window visible on the axis. */
+export function fillAnalyticsTrendMonths(
+  points: TrendPoint[],
+  range: { from: string; to: string },
+) {
+  const byDate = new Map(points.map((point) => [point.date, point]));
+  const start = new Date(`${range.from.slice(0, 7)}-01T00:00:00Z`);
+  const end = new Date(`${range.to.slice(0, 7)}-01T00:00:00Z`);
+  const filled = [];
+  for (
+    let cursor = new Date(start);
+    cursor <= end;
+    cursor.setUTCMonth(cursor.getUTCMonth() + 1)
+  ) {
+    const date = cursor.toISOString().slice(0, 10);
+    const point = byDate.get(date);
+    filled.push({
+      date,
+      count: point?.count ?? 0,
+      revenue: point?.revenue ?? 0,
+    });
   }
   return filled;
 }

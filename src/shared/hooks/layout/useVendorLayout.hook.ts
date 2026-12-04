@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import {
   BarChart3,
+  Bug,
   Package,
   Truck,
   Wallet,
@@ -12,7 +13,6 @@ import {
   FileBarChart,
   LifeBuoy,
   RotateCcw,
-  TrendingUp,
   HelpCircle,
   Warehouse,
 } from "lucide-react";
@@ -22,18 +22,18 @@ import { VENDOR_NAV } from "@/shared/constants/navigation/vendorNav";
 import { PATHS } from "@/shared/constants/paths/paths";
 
 const VENDOR_NAV_ICONS = {
-  [PATHS.vendor.overview]: BarChart3,
   [PATHS.vendor.products]: Package,
   [PATHS.vendor.inventory]: Warehouse,
   [PATHS.vendor.orders]: Truck,
   [PATHS.vendor.returns]: RotateCcw,
   [PATHS.vendor.payouts]: Wallet,
-  [PATHS.vendor.analytics]: TrendingUp,
+  [PATHS.vendor.analytics]: BarChart3,
   [PATHS.vendor.reports]: FileBarChart,
   [PATHS.vendor.coupons]: Tags,
   [PATHS.vendor.reviews]: MessageSquare,
   [PATHS.vendor.productQna]: HelpCircle,
   [PATHS.vendor.supportTickets]: LifeBuoy,
+  [PATHS.vendor.bugReports]: Bug,
   [PATHS.vendor.shopSettings]: Settings,
 } as const;
 
@@ -52,6 +52,7 @@ export function useVendorLayout() {
   ).map((item) => ({
     href: item.href,
     label: item.label,
+    category: item.category,
     icon: (VENDOR_NAV_ICONS[item.href as keyof typeof VENDOR_NAV_ICONS] ??
       Package) as typeof Package,
     permissions: item.permissions,

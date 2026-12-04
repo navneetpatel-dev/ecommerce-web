@@ -1,20 +1,17 @@
 "use client";
 
+import { AdminAnalyticsPage } from "@/features/admin-dashboard";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
-import { vendorDashboardWidgetsLabels } from "@/shared/constants/labels/vendorDashboardWidgets";
-import { VendorAnalyticsPanel } from "../../components/analytics/VendorAnalyticsPanel.component";
-import { vendorPagesStyles } from "../overview/vendorPages.styles";
+import { VendorAnalyticsWorkspaceWidgets } from "../../components/analytics/VendorAnalyticsWorkspaceWidgets.component";
 
 export function VendorAnalyticsPage() {
   return (
     <RequirePermission permission={[PERMISSIONS.PAYOUT_VIEW]}>
-      <div className={vendorPagesStyles.stackMd}>
-        <h1 className={vendorPagesStyles.pageHeading}>
-          {vendorDashboardWidgetsLabels.vendorAnalyticsTitle}
-        </h1>
-        <VendorAnalyticsPanel />
-      </div>
+      <AdminAnalyticsPage
+        portal="vendor"
+        workspaceWidgets={<VendorAnalyticsWorkspaceWidgets />}
+      />
     </RequirePermission>
   );
 }

@@ -7,17 +7,21 @@ interface ReportVendorSelectProps {
   value: string;
   onChange: (value: string) => void;
   disabled?: boolean;
+  disabledHint?: string;
 }
 
 export function ReportVendorSelect({
   value,
   onChange,
   disabled = false,
+  disabledHint,
 }: ReportVendorSelectProps) {
   return (
     <AdminVendorFilterSelect
       value={value}
-      onChange={disabled ? undefined : onChange}
+      onChange={onChange}
+      disabled={disabled}
+      disabledHint={disabledHint}
       label={LABELS.reportVendor}
       placeholder={LABELS.allVendors}
     />

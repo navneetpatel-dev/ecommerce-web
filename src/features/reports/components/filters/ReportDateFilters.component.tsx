@@ -20,16 +20,15 @@ export function ReportDateFilters({
   ...dates
 }: ReportDateFiltersProps) {
   if (currentOnly) {
-    return <p className={styles.currentOnly}>{LABELS.reportCurrentOnly}</p>;
+    return <p className={styles.fieldHint}>{LABELS.reportCurrentOnly}</p>;
   }
   return (
     <DateRangeFields
       layout="inline"
+      className={styles.dates}
       {...dates}
       fromId="report-from"
       toId="report-to"
-      fromClassName={styles.dateField}
-      toClassName={styles.dateField}
     />
   );
 }

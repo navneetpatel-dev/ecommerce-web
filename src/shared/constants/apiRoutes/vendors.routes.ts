@@ -15,11 +15,16 @@ export const vendorsRoutes = {
   unsuspend: (id: string) => `/api/vendors/${id}/unsuspend`,
   delete: (id: string) => `/api/vendors/${id}`,
   dashboardSummary: "/api/vendors/dashboard/summary",
-  dashboardAnalytics: "/api/vendors/dashboard/analytics",
+  dashboardAnalyticsWorkspace: (query?: string) =>
+    `/api/vendors/dashboard/analytics/workspace${query ? `?${query}` : ""}`,
+  dashboardAnalyticsExport: (query?: string) =>
+    `/api/vendors/dashboard/analytics/export${query ? `?${query}` : ""}`,
+  dashboardAnalytics: (query = "") =>
+    `/api/vendors/dashboard/analytics${query ? `?${query}` : ""}`,
   adminDashboardSummary: (id: string) =>
     `/api/vendors/${encodeURIComponent(id)}/dashboard/summary`,
-  adminDashboardAnalytics: (id: string) =>
-    `/api/vendors/${encodeURIComponent(id)}/dashboard/analytics`,
+  adminDashboardAnalytics: (id: string, query = "") =>
+    `/api/vendors/${encodeURIComponent(id)}/dashboard/analytics${query ? `?${query}` : ""}`,
   register: "/api/vendors/register",
   documentRequirements: (query = "") =>
     `/api/vendors/document-requirements${query ? `?${query}` : ""}`,

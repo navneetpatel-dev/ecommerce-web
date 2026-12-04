@@ -1,8 +1,6 @@
-import { generateNoIndexMetadata } from "@/shared/seo/metadata";
-import { VendorOverview } from "@/features/vendor-dashboard";
+import { redirect } from "next/navigation";
+import { PATHS } from "@/shared/constants/paths/paths";
 
-export const metadata = generateNoIndexMetadata("Overview");
-
-export default function VendorDashboard() {
-  return <VendorOverview />;
+export default function LegacyVendorOverview() {
+  redirect(PATHS.vendor.analytics);
 }

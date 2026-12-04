@@ -24,6 +24,7 @@ export type ReportCatalogItem = {
   vendorScoped: boolean;
   /** Shows things as they are now: the dates do not narrow it. */
   currentOnly?: boolean;
+  statusFilter?: string[] | "action";
   columns: ReportColumnMeta[];
 };
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Store } from "lucide-react";
 import { SidebarNav } from "@/shared/components/layout/SidebarNav.component";
 import { EmptyState } from "@/shared/components/display/EmptyState.component";
 import { WorkspaceNavDrawer } from "@/shared/components/layout/WorkspaceNavDrawer.component";
@@ -32,11 +33,22 @@ export function VendorLayoutContainer({
     setNavOpen(false);
   }
 
+  const sidebarHeader = (
+    <div className={styles.adminSidebarHeader}>
+      <Store className={styles.adminSidebarIcon} aria-hidden />
+      <span className={styles.adminSidebarTitle}>{LABELS.vendorDashboard}</span>
+    </div>
+  );
+
   return (
     <div className={styles.root}>
       {renderHeader(() => setNavOpen(true))}
       <div className={styles.bodyFlex}>
-        <SidebarNav items={navItems} currentPath={pathname} />
+        <SidebarNav
+          items={navItems}
+          currentPath={pathname}
+          header={sidebarHeader}
+        />
         <WorkspaceNavDrawer
           open={navOpen}
           onClose={closeNav}

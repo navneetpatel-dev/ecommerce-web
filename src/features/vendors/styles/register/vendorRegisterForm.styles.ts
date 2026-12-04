@@ -3,7 +3,7 @@ export const vendorRegisterFormStyles = {
   cardTitle:
     "font-display text-[1.75rem] font-semibold leading-none tracking-tight",
   auxError: "text-body-sm text-danger",
-  submitHint: "w-full",
+  submitHint: "w-full sm:w-fit",
   businessNameFrame: "sm:col-span-2",
   selectTriggerError: "border-danger",
   categoryList: "max-h-48 space-y-2 overflow-y-auto rounded-md border p-3",

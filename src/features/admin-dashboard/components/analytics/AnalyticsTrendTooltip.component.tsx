@@ -1,8 +1,5 @@
 import { LABELS } from "@/shared/constants/labels";
-import {
-  formatAnalyticsInr,
-  fullAnalyticsDate,
-} from "../../utils/analytics/analyticsFormat";
+import { formatAnalyticsInr } from "../../utils/analytics/analyticsFormat";
 import { analyticsStyles } from "../../styles/analytics/analyticsComponents.styles";
 
 type TooltipPayloadItem = {
@@ -16,7 +13,7 @@ interface AnalyticsTrendTooltipProps {
   active?: boolean;
   label?: string;
   payload?: TooltipPayloadItem[];
-  dateByLabel: Map<string, string>;
+  formatDate: (date: string) => string;
 }
 
 /** Recharts tooltip content for AnalyticsTrendChart's orders/revenue series. */
@@ -24,12 +21,11 @@ export function AnalyticsTrendTooltip({
   active,
   label,
   payload,
-  dateByLabel,
+  formatDate,
 }: AnalyticsTrendTooltipProps) {
   if (!active || !payload?.length || !label) return null;
 
-  const isoDate = dateByLabel.get(label);
-  const title = isoDate ? fullAnalyticsDate(isoDate) : label;
+  const title = formatDate(label);
 
   return (
     <div className={analyticsStyles.tooltipBox}>

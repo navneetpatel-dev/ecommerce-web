@@ -28,7 +28,7 @@ export function useVendorRegisterPage() {
         (VENDOR_ROLES as readonly string[]).includes(currentUser.role)) ||
       Boolean(currentUser?.vendorId);
     if (isVendor) {
-      router.replace(PATHS.vendor.overview);
+      router.replace(PATHS.vendor.analytics);
     }
   }, [currentUser?.role, currentUser?.vendorId, router]);
   const form = useForm<VendorRegisterInput>({

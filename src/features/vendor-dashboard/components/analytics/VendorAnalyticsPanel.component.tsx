@@ -1,5 +1,6 @@
 "use client";
 
+import { AnalyticsChartEntrance } from "@/shared/components/analytics/AnalyticsChartEntrance.component";
 import dynamic from "next/dynamic";
 import { SkeletonGrid } from "@/shared/components/Skeletons.component";
 import { SkeletonChartCard } from "@/shared/components/Skeletons.component";
@@ -8,6 +9,7 @@ import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { VendorTopProductsCard } from "./VendorTopProductsCard.component";
 import { VendorFulfillmentSlaCard } from "./VendorFulfillmentSlaCard.component";
+import { VendorAnalyticsFilterBar } from "./VendorAnalyticsFilterBar.component";
 import { useVendorAnalyticsPanel } from "../../hooks/analytics/useVendorAnalyticsPanel.hook";
 import {
   VENDOR_ANALYTICS_GRID,
@@ -27,9 +29,13 @@ export function VendorAnalyticsPanel({
   targetVendorId,
 }: { targetVendorId?: string } = {}) {
   const {
+    analytics,
+    filters,
     chartData,
+    monthlyChartData,
     colors,
     isLoading,
+    isFetching,
     isError,
     error,
     retry,
@@ -37,28 +43,57 @@ export function VendorAnalyticsPanel({
     sla,
   } = useVendorAnalyticsPanel(targetVendorId);
 
-  if (isLoading) return <SkeletonGrid count={3} aspect="h-40" />;
-
-  // A failed fetch must never render as if the vendor genuinely has zero revenue/orders — that's
-  // indistinguishable from a real empty state and misleading. Show a retry prompt instead.
-  if (isError) {
-    return (
-      <EmptyState
-        message={getApiErrorMessage(error, LABELS.errorRetryHint)}
-        actionLabel={LABELS.retry}
-        onAction={retry}
-      />
-    );
-  }
-
   return (
     <div className={VENDOR_ANALYTICS_PANEL_ROOT}>
-      <VendorRevenueChartCard chartData={chartData} colors={colors} />
+      <VendorAnalyticsFilterBar
+        preset={filters.preset}
+        from={filters.from}
+        to={filters.to}
+        categoryId={filters.categoryId}
+        paymentMethod={filters.paymentMethod}
+        sortBy={filters.sortBy}
+        isInvalidDateRange={filters.isInvalidDateRange}
+        activeFilterCount={filters.activeFilterCount}
+        onPresetChange={filters.setPreset}
+        onFromChange={filters.setFrom}
+        onToChange={filters.setTo}
+        onCategoryChange={filters.setCategoryId}
+        onPaymentMethodChange={filters.setPaymentMethod}
+        onSortByChange={filters.setSortBy}
+        onReset={filters.resetFilters}
+      />
 
-      <div className={VENDOR_ANALYTICS_GRID}>
-        <VendorTopProductsCard topProducts={topProducts} />
-        {sla && <VendorFulfillmentSlaCard sla={sla} />}
-      </div>
+      {isError && (
+        <EmptyState
+          message={getApiErrorMessage(error, LABELS.errorRetryHint)}
+          actionLabel={LABELS.retry}
+          onAction={retry}
+        />
+      )}
+
+      {isLoading && <SkeletonGrid count={3} aspect="h-40" />}
+      {analytics && (
+        <div
+          className={
+            isFetching
+              ? `${VENDOR_ANALYTICS_PANEL_ROOT} opacity-60 transition-opacity`
+              : `${VENDOR_ANALYTICS_PANEL_ROOT} transition-opacity`
+          }
+        >
+          <AnalyticsChartEntrance>
+            <VendorRevenueChartCard
+              chartData={chartData}
+              monthlyData={monthlyChartData}
+              colors={colors}
+            />
+          </AnalyticsChartEntrance>
+
+          <div className={VENDOR_ANALYTICS_GRID}>
+            <VendorTopProductsCard topProducts={topProducts} />
+            {sla && <VendorFulfillmentSlaCard sla={sla} />}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

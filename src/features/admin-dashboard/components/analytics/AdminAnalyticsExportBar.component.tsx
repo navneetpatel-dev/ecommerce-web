@@ -1,15 +1,25 @@
 "use client";
 
-import { ReportExportButtons, ReportExportStatus } from "@/features/reports";
+import type {
+  AdminAnalyticsFilters,
+  AnalyticsPortal,
+} from "@/shared/api/types";
+import { ReportExportMenu, ReportExportStatus } from "@/features/reports";
 import { useAdminAnalyticsExportBar } from "../../hooks/analytics/useAdminAnalyticsExportBar.hook";
 import { adminAnalyticsExportBarStyles as styles } from "../../styles/analytics/adminAnalyticsExportBar.styles";
 
 interface AdminAnalyticsExportBarProps {
   range?: { from?: string; to?: string };
+  filters?: AdminAnalyticsFilters;
+  disabled?: boolean;
+  portal?: AnalyticsPortal;
 }
 
 export function AdminAnalyticsExportBar({
   range,
+  filters,
+  disabled = false,
+  portal = "platform",
 }: AdminAnalyticsExportBarProps) {
   const {
     exportingFormat,
@@ -19,23 +29,22 @@ export function AdminAnalyticsExportBar({
     handleExportExcel,
     handleExportCsv,
     handleExportPdf,
-  } = useAdminAnalyticsExportBar({ range });
+  } = useAdminAnalyticsExportBar({ range, filters, portal });
 
   return (
     <div className={styles.container}>
-      <ReportExportButtons
-        size="sm"
+      <ReportExportMenu
+        disabled={disabled}
         controlsDisabled={controlsDisabled}
-        exportingFormat={exportingFormat}
-        statusMessage={message}
-        onExportExcel={handleExportExcel}
-        onExportCsv={handleExportCsv}
-        onExportPdf={handleExportPdf}
+        onExcel={handleExportExcel}
+        onCsv={handleExportCsv}
+        onPdf={handleExportPdf}
       />
       <ReportExportStatus
-        message={message}
-        error={error}
+        className={styles.status}
         exportingFormat={exportingFormat}
+        error={error}
+        message={message}
         controlsDisabled={controlsDisabled}
       />
     </div>

@@ -29,7 +29,7 @@ export function defaultRouteForRole(role: RoleName): string {
   if ((ADMIN_ROLES as readonly string[]).includes(role))
     return PATHS.admin.root;
   if ((VENDOR_ROLES as readonly string[]).includes(role))
-    return PATHS.vendor.overview;
+    return PATHS.vendor.analytics;
   return PATHS.home;
 }
 
@@ -128,7 +128,7 @@ export function homePathForContext(
 ): string {
   const surface = surfaceForPath(pathname);
   if (surface === "admin") return PATHS.admin.root;
-  if (surface === "vendor") return PATHS.vendor.overview;
+  if (surface === "vendor") return PATHS.vendor.analytics;
   if (role && isWorkspaceRole(role)) return defaultRouteForRole(role);
   return PATHS.home;
 }

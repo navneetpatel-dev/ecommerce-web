@@ -3,8 +3,8 @@
 import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
 import { Button } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
+import { disabledActionHintStyles } from "@/shared/styles/forms/disabledActionHint.styles";
 import { LABELS } from "@/shared/constants/labels";
-import { cn } from "@/shared/utils/dom/cn";
 import type { ExportFileFormat } from "../../hooks/table/useReportHubHelpers/index";
 import { exportButtonDisableHint } from "../../utils/export/exportDisableHint";
 
@@ -44,17 +44,16 @@ function ExportButton({
   fullWidth?: ButtonFullWidth;
   onClick: () => void;
 }) {
-  const hintClassName = cn(
-    fullWidth === true && "w-full",
-    fullWidth === "mobile" && "w-full sm:w-auto",
-  );
-
   return (
     <DisabledActionHint
       disabled={exportDisabled}
       message={hint}
-      block
-      className={hintClassName}
+      block={fullWidth !== undefined && fullWidth !== false}
+      className={
+        fullWidth === "mobile"
+          ? disabledActionHintStyles.responsiveWidth
+          : undefined
+      }
     >
       <Button
         type="button"

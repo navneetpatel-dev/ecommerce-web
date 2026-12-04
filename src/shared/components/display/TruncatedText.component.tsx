@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/shared/components/ui/tooltip";
+import { TextTooltip } from "./TextTooltip.component";
 import { TABLE_CELL_MAX_CHARS } from "@/shared/constants/table/table";
 import { cn } from "@/shared/utils/dom/cn";
 import { truncateText } from "@/shared/utils/formatting/truncateText";
@@ -16,7 +12,7 @@ interface TruncatedTextProps {
   className?: string;
 }
 
-/** Show limited characters in-cell; full value on hover when truncated. */
+/** Show limited characters in-cell; reveal the full value on hover or focus. */
 export function TruncatedText({
   children,
   maxChars = TABLE_CELL_MAX_CHARS,
@@ -31,15 +27,12 @@ export function TruncatedText({
   }
 
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <span className={cn(truncatedTextStyles.tooltipSpan, className)}>
-          {text}
-        </span>
-      </TooltipTrigger>
-      <TooltipContent side="top" className={truncatedTextStyles.tooltipContent}>
-        {full}
-      </TooltipContent>
-    </Tooltip>
+    <TextTooltip
+      message={full}
+      className={cn(truncatedTextStyles.tooltipSpan, className)}
+      tooltipClassName={truncatedTextStyles.tooltipContent}
+    >
+      {text}
+    </TextTooltip>
   );
 }

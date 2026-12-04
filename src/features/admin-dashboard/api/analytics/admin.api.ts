@@ -12,10 +12,13 @@ import { downloadReportFile } from "@/features/reports";
 import { buildReportExportFilenameFallback } from "@/shared/utils/files/downloadFilename";
 import type {
   AdminAnalytics,
+  AdminAnalyticsFilters,
+  AnalyticsPortal,
   VendorInfo,
   VendorDetail,
   ProductDetail,
 } from "@/shared/api/types";
+import { buildAdminAnalyticsQuery } from "../../utils/analytics/analyticsDatePresets";
 import { adminCouponsApi } from "./adminCoupons.api";
 
 export interface AdminCreateVendorPayload {
@@ -169,22 +172,33 @@ export const adminApi = {
   unarchiveProduct: (id: string) =>
     apiClient.post<{ message: string }>(API.products.unarchive(id), {}),
 
-  analytics: () => apiClient.get<AdminAnalytics>(API.admin.analytics),
+  analytics: (
+    filters?: AdminAnalyticsFilters,
+    signal?: AbortSignal,
+    portal: AnalyticsPortal = "platform",
+  ) => {
+    const query = buildAdminAnalyticsQuery(filters);
+    const endpoint =
+      portal === "vendor"
+        ? API.vendors.dashboardAnalyticsWorkspace
+        : API.admin.analytics;
+    return apiClient.get<AdminAnalytics>(endpoint(query), { signal });
+  },
   exportAnalytics: (
     format: "xlsx" | "csv" | "pdf" = "xlsx",
-    range?: { from?: string; to?: string },
+    filters?: AdminAnalyticsFilters,
+    portal: AnalyticsPortal = "platform",
   ) => {
-    const params = buildSearchParams({
-      format,
-      from: range?.from,
-      to: range?.to,
-    });
+    const endpoint =
+      portal === "vendor"
+        ? API.vendors.dashboardAnalyticsExport
+        : API.admin.analyticsExport;
     return downloadReportFile(
-      API.admin.analyticsExport(params.toString()),
+      endpoint(buildAdminAnalyticsQuery(filters, format)),
       buildReportExportFilenameFallback(
-        "platform-analytics",
-        range?.from ?? "",
-        range?.to ?? "",
+        `${portal}-analytics`,
+        filters?.from ?? "",
+        filters?.to ?? "",
         format,
       ),
     );

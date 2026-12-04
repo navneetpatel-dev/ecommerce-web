@@ -1,7 +1,8 @@
 /** Frontend admin/platform API path builders — must stay aligned with backend mounts under `/api`. */
 export const adminRoutes = {
   dashboard: "/api/admin/dashboard",
-  analytics: "/api/admin/analytics/platform",
+  analytics: (query = "") =>
+    `/api/admin/analytics/platform${query ? `?${query}` : ""}`,
   analyticsExport: (query = "") =>
     `/api/admin/analytics/platform/export${query ? `?${query}` : ""}`,
 } as const;

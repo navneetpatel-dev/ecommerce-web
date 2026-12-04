@@ -27,9 +27,6 @@ export function useReportCatalog(options?: { preferAudience?: string }) {
           ? items.filter((i) => i.audience.startsWith(preferAudience))
           : items;
         setCatalog(filtered.length ? filtered : items);
-        if ((filtered.length ? filtered : items)[0]) {
-          setReportTypeState((filtered.length ? filtered : items)[0]!.type);
-        }
       })
       .catch((error) =>
         setCatalogError(getApiErrorMessage(error, LABELS.reportCatalogError)),

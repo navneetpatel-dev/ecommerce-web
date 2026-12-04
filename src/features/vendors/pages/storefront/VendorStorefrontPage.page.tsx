@@ -68,7 +68,7 @@ export function VendorStorefrontPage({ slug }: VendorStorefrontPageProps) {
             <span>Store Preview Mode · Logged in as Merchant</span>
           </div>
           <Link
-            href={PATHS.vendor.overview}
+            href={PATHS.vendor.analytics}
             className={styles.merchantDashboardLink}
           >
             Return to Vendor Dashboard →

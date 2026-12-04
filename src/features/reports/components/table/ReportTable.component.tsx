@@ -1,6 +1,7 @@
 "use client";
 
 import { DataTable, type DataTableColumn } from "@/shared/components/DataTable";
+import { TruncatedText } from "@/shared/components/display/TruncatedText.component";
 import { LABELS } from "@/shared/constants/labels";
 import type {
   ReportColumnMeta,
@@ -24,6 +25,34 @@ interface ReportTableProps {
   onRetry?: () => void;
 }
 
+const REPORT_TABLE_MAX_CHARS = 48;
+const REPORT_NUMBER_FORMATS = new Set([
+  "currency",
+  "number",
+  "percent",
+  "points",
+]);
+
+function toReportTableColumn(
+  column: ReportColumnMeta,
+): DataTableColumn<Record<string, unknown>> {
+  const label = reportColumnHeader(column);
+  const isNumber = REPORT_NUMBER_FORMATS.has(column.format ?? "");
+
+  return {
+    id: column.key,
+    header: (
+      <TruncatedText maxChars={REPORT_TABLE_MAX_CHARS}>{label}</TruncatedText>
+    ),
+    headerClassName: styles.headerCell,
+    mobileLabel: label,
+    className: isNumber ? styles.numberCell : styles.textCell,
+    truncate: !isNumber,
+    maxChars: REPORT_TABLE_MAX_CHARS,
+    cell: (row) => formatReportCell(row[column.key], column.format, column.key),
+  };
+}
+
 function shouldIncludeReportColumn(col: ReportColumnMeta): boolean {
   if (col.key === "id" || col.key.endsWith("Id")) return false;
   return true;
@@ -41,13 +70,7 @@ export function ReportTable({
     shouldIncludeReportColumn,
   );
 
-  const columns: DataTableColumn<Record<string, unknown>>[] =
-    filteredColumns.map((col: ReportColumnMeta) => ({
-      id: col.key,
-      header: reportColumnHeader(col),
-      cell: (row: Record<string, unknown>) =>
-        formatReportCell(row[col.key], col.format, col.key),
-    }));
+  const columns = filteredColumns.map(toReportTableColumn);
 
   const pagination = result
     ? {
@@ -91,17 +114,16 @@ export function ReportTable({
       <DataTable
         detailPresentation={detailPresentation || undefined}
         ariaLabel={LABELS.reportTableAria}
-
         columns={columns}
         rows={rows}
-        loading={loading}
+        loading={loading && !result}
+        refreshing={loading && Boolean(result)}
         error={error}
         onRefresh={onRefresh}
         emptyMessage={result ? LABELS.reportNoRowsHint : LABELS.noResults}
         pagination={pagination}
         rowDetails
         showViewButton
-        tableLayout="fixed"
       />
     </div>
   );

@@ -84,9 +84,7 @@ export function ReportTypeCheckboxGroup({
                   <span className={styles.itemCategory}>{category}</span>
                 </label>
               </TooltipTrigger>
-              <TooltipContent side="top" className={styles.tooltipContent}>
-                {option.label}
-              </TooltipContent>
+              <TooltipContent side="top">{option.label}</TooltipContent>
             </Tooltip>
           );
         })}

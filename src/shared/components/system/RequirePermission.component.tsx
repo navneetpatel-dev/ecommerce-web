@@ -5,7 +5,10 @@ import { EmptyState } from "@/shared/components/display/EmptyState.component";
 import { usePermissions } from "@/shared/hooks/auth/usePermissions.hook";
 import { LABELS } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
-import type { PermissionKey } from "@/shared/constants/permissions/permissions";
+import {
+  PERMISSIONS,
+  type PermissionKey,
+} from "@/shared/constants/permissions/permissions";
 
 export function RequirePermission({
   permission,
@@ -21,6 +24,10 @@ export function RequirePermission({
   );
   if (!allowed) {
     const isVendorRoute = pathname?.startsWith("/vendor");
+    const canViewVendorAnalytics = hasAnyPermission(PERMISSIONS.PAYOUT_VIEW);
+    const vendorFallback = canViewVendorAnalytics
+      ? PATHS.vendor.analytics
+      : PATHS.vendor.profile;
     return (
       <EmptyState
         heading={LABELS.accessDeniedHeading}
@@ -28,7 +35,7 @@ export function RequirePermission({
         actionLabel={
           isVendorRoute ? "Go to vendor overview" : LABELS.goToAdminDashboard
         }
-        actionTo={isVendorRoute ? PATHS.vendor.overview : PATHS.admin.root}
+        actionTo={isVendorRoute ? vendorFallback : PATHS.admin.root}
       />
     );
   }

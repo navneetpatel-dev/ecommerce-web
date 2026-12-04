@@ -18,18 +18,26 @@ import {
 } from "@/shared/components/ui/card";
 import { vendorDashboardWidgetsLabels } from "@/shared/constants/labels/vendorDashboardWidgets";
 import { LABELS } from "@/shared/constants/labels";
+import { AnalyticsSegments } from "@/shared/components/analytics/AnalyticsSegments.component";
+import { useAnalyticsGranularity } from "@/shared/hooks/analytics/useAnalyticsGranularity.hook";
+import { analyticsControlsStyles as controls } from "@/shared/styles/analytics/analyticsControls.styles";
+import {
+  formatAnalyticsDay,
+  formatAnalyticsMonth,
+} from "@/shared/utils/analytics/analyticsTrendDate";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import type { useChartThemeColors } from "@/shared/hooks/theme/useChartThemeColors.hook";
 import { vendorRevenueChartStyles } from "../../styles/analytics/vendorAnalyticsWidgets.styles";
 
 interface RevenuePoint {
-  label: string;
+  date: string;
   amount: number;
 }
 
 interface VendorRevenueChartCardProps {
   chartData: RevenuePoint[];
+  monthlyData?: RevenuePoint[];
   colors: ReturnType<typeof useChartThemeColors>;
 }
 
@@ -37,27 +45,37 @@ function RevenueTooltip({
   active,
   label,
   payload,
+  formatDate,
 }: {
   active?: boolean;
   label?: string;
   payload?: { value?: number }[];
+  formatDate: (date: string) => string;
 }) {
   if (!active || !payload?.length || !label) return null;
   const formattedValue = formatInr(payload[0]?.value);
   return (
     <div className={vendorRevenueChartStyles.tooltipCard}>
-      <p className={vendorRevenueChartStyles.tooltipLabel}>{label}</p>
+      <p className={vendorRevenueChartStyles.tooltipLabel}>
+        {formatDate(label)}
+      </p>
       <p className={vendorRevenueChartStyles.tooltipValue}>{formattedValue}</p>
     </div>
   );
 }
 
-/** Daily revenue-trend line chart for the vendor analytics dashboard. */
 export function VendorRevenueChartCard({
   chartData,
+  monthlyData,
   colors,
 }: VendorRevenueChartCardProps) {
-  const hasRevenue = chartData.some((point) => point.amount > 0);
+  const { groupBy, options, setGroupBy } = useAnalyticsGranularity(
+    monthlyData !== undefined,
+  );
+  const points = groupBy === "month" && monthlyData ? monthlyData : chartData;
+  const formatDate =
+    groupBy === "month" ? formatAnalyticsMonth : formatAnalyticsDay;
+  const hasRevenue = points.some((point) => point.amount > 0);
 
   const emptyState = (
     <p className={vendorRevenueChartStyles.emptyChart}>
@@ -75,7 +93,7 @@ export function VendorRevenueChartCard({
     >
       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
         <LineChart
-          data={chartData}
+          data={points}
           margin={{ top: 12, right: 12, left: 0, bottom: 4 }}
         >
           <CartesianGrid
@@ -84,7 +102,8 @@ export function VendorRevenueChartCard({
             vertical={false}
           />
           <XAxis
-            dataKey="label"
+            dataKey="date"
+            tickFormatter={formatDate}
             tick={{ fill: colors.inkMuted, fontSize: 12 }}
             tickLine={false}
             axisLine={{ stroke: colors.line }}
@@ -106,14 +125,14 @@ export function VendorRevenueChartCard({
           />
           <Tooltip
             cursor={{ stroke: colors.brand, strokeWidth: 1 }}
-            content={<RevenueTooltip />}
+            content={<RevenueTooltip formatDate={formatDate} />}
           />
           <Line
             type="monotone"
             dataKey="amount"
             stroke={colors.brand}
             strokeWidth={2.25}
-            dot={false}
+            dot={points.length === 1}
             activeDot={{ r: 4, fill: colors.brand, strokeWidth: 0 }}
           />
         </LineChart>
@@ -125,13 +144,22 @@ export function VendorRevenueChartCard({
 
   return (
     <Card>
-      <CardHeader className={vendorRevenueChartStyles.cardHeader}>
-        <CardTitle className={vendorRevenueChartStyles.cardTitle}>
-          {vendorDashboardWidgetsLabels.vendorAnalyticsRevenueTrend}
-        </CardTitle>
-        <CardDescription>
-          {vendorDashboardWidgetsLabels.vendorAnalyticsRevenueTrendHint}
-        </CardDescription>
+      <CardHeader className={controls.chartHeader}>
+        <div className={controls.chartHeading}>
+          <CardTitle className={vendorRevenueChartStyles.cardTitle}>
+            {vendorDashboardWidgetsLabels.vendorAnalyticsRevenueTrend}
+          </CardTitle>
+          <CardDescription>
+            {vendorDashboardWidgetsLabels.vendorAnalyticsRevenueTrendHint}
+          </CardDescription>
+        </div>
+        <AnalyticsSegments
+          label={LABELS.analyticsGranularity}
+          value={groupBy}
+          options={options}
+          onChange={setGroupBy}
+          className={controls.granularity}
+        />
       </CardHeader>
       <CardContent className={vendorRevenueChartStyles.cardContent}>
         {chartOrEmptyState}

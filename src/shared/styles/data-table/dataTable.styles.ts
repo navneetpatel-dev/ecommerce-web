@@ -7,9 +7,25 @@ export const dataTableStyles = {
   paginationWrapper: "flex justify-center border-t border-line/70 pt-2",
 } as const;
 
+export const tableScrollShellStyles = {
+  group: "min-w-0",
+  desktopOnly: "hidden lg:block",
+  focus:
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+  viewport:
+    "relative isolate min-w-0 overflow-x-auto rounded-md border border-line bg-surface shadow-card-hairline [contain:paint] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+  withScrollbar: "rounded-t-none",
+  scrollbarRail:
+    "rounded-t-md border border-b-0 border-line bg-surface px-3 py-1.5",
+  scrollbar:
+    "table-horizontal-scrollbar block w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+} as const;
+
 export const dataTableDesktopStyles = {
   tableFixed: "table-fixed w-full min-w-0",
   headerRow: "border-line",
+  pinnedSelectionHead:
+    "sticky left-0 z-20 bg-[color-mix(in_srgb,var(--paper)_70%,var(--surface))] group-hover:bg-[color-mix(in_srgb,var(--paper)_70%,var(--surface))]",
   headAutoTruncate: "max-w-[14rem]",
   headText: "text-[0.75rem] uppercase tracking-[0.04em]",
   rowInteractive:

@@ -40,12 +40,22 @@ export const settingsLabels = {
   reportsHubHint:
     "Filtered, paginated tabular reports with Excel export from frozen ledger data.",
   reportFilters: "Filters",
+  reportsStartMessage:
+    "Open Filters, choose a report, and select Load report. Adjust the date range and other filters as needed.",
+  reportsOpenFilters: "Open filters",
+  reportDatesRequired:
+    "Select both From and To dates to load or export this report.",
+  reportChooseDates: "Select a date range",
   reportFiltersHint:
     "Choose a report and date range, then load or export results.",
   reportFilterSummaryStatus: "Status",
   reportNoRowsHint:
     "No rows match these filters. Adjust the filters above and load again.",
   reportSelect: "Report",
+  reportStatusUnavailable:
+    "Choose a report with status options to filter by status.",
+  reportWaitForLoad: "Wait for the report to finish loading.",
+  reportSelectToEnableFilters: "Choose a report to enable the filters.",
   reportCategory: "Category",
   reportVendor: "Vendor",
   exportExcel: "Export Excel",

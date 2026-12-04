@@ -54,8 +54,21 @@ export interface VendorSummary {
   performanceScore?: number | null;
 }
 
+export type VendorAnalyticsSortBy = "revenue" | "units";
+
+export interface VendorAnalyticsFilters {
+  preset?: import("./analytics.types").AnalyticsDatePreset;
+  from?: string;
+  to?: string;
+  windowDays?: number;
+  categoryId?: string;
+  paymentMethod?: string;
+  sortBy?: VendorAnalyticsSortBy;
+}
+
 export interface VendorAnalytics {
   revenue: { date: string; amount: number }[];
+  monthlyRevenue?: { date: string; amount: number }[];
   topProducts: {
     id: string;
     name: string;

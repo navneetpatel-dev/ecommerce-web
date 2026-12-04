@@ -57,8 +57,7 @@ export function DataTableDesktopHeader<T>({
             className={cn(
               "w-10 px-3 text-center align-middle",
               isCompact && "h-8 py-1",
-              stickyHeader &&
-                "sticky top-0 left-0 z-20 bg-[color-mix(in_srgb,var(--paper)_80%,var(--surface))]/95 backdrop-blur-md shadow-[0_1px_0_0_var(--line)]",
+              stickyHeader && dataTableDesktopStyles.pinnedSelectionHead,
             )}
           >
             <Checkbox
@@ -105,8 +104,6 @@ export function DataTableDesktopHeader<T>({
                 isSortable &&
                   "cursor-pointer select-none group/col hover:text-ink transition-colors",
                 isCompact && "h-8 px-2.5 py-1 text-[11px]",
-                stickyHeader &&
-                  "sticky top-0 z-10 bg-[color-mix(in_srgb,var(--paper)_80%,var(--surface))]/95 backdrop-blur-md shadow-[0_1px_0_0_var(--line)]",
                 column.headerClassName,
               )}
             >
@@ -144,8 +141,6 @@ export function DataTableDesktopHeader<T>({
             className={cn(
               TABLE_ACTIONS_HEAD_CLASS,
               isCompact && "h-8 py-1 text-[11px]",
-              stickyHeader &&
-                "sticky top-0 right-0 z-20 bg-[color-mix(in_srgb,var(--paper)_80%,var(--surface))]/95 backdrop-blur-md shadow-[0_1px_0_0_var(--line)]",
               actionsClassName,
             )}
           >

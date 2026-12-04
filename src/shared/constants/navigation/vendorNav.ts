@@ -8,56 +8,15 @@ import { LABELS } from "@/shared/constants/labels";
 /** Vendor sidebar labels + permission gates. */
 export const VENDOR_NAV = [
   {
-    href: PATHS.vendor.overview,
-    label: LABELS.overview,
-    permissions: [
-      PERMISSIONS.VENDOR_MANAGE,
-      PERMISSIONS.PRODUCT_CREATE,
-      PERMISSIONS.PRODUCT_UPDATE,
-      PERMISSIONS.PRODUCT_DELETE,
-      PERMISSIONS.SUBORDER_MANAGE,
-      PERMISSIONS.PAYOUT_VIEW,
-      PERMISSIONS.REVIEW_RESPOND,
-    ] as PermissionKey[],
-  },
-  {
-    href: PATHS.vendor.products,
-    label: LABELS.products,
-    permissions: [
-      PERMISSIONS.PRODUCT_CREATE,
-      PERMISSIONS.PRODUCT_UPDATE,
-      PERMISSIONS.PRODUCT_DELETE,
-    ] as PermissionKey[],
-  },
-  {
-    href: PATHS.vendor.inventory,
-    label: LABELS.inventory,
-    // Stock is edited with the same permission as the listing.
-    permissions: [PERMISSIONS.PRODUCT_UPDATE] as PermissionKey[],
-  },
-  {
-    href: PATHS.vendor.orders,
-    label: LABELS.orders,
-    permissions: [PERMISSIONS.SUBORDER_MANAGE] as PermissionKey[],
-  },
-  {
-    href: PATHS.vendor.returns,
-    label: LABELS.returnsPageTitle,
-    permissions: [PERMISSIONS.SUBORDER_MANAGE] as PermissionKey[],
-  },
-  {
-    href: PATHS.vendor.payouts,
-    label: LABELS.payouts,
-    permissions: [PERMISSIONS.PAYOUT_VIEW] as PermissionKey[],
-  },
-  {
     href: PATHS.vendor.analytics,
-    label: LABELS.vendorAnalyticsTitle,
+    label: LABELS.analytics,
+    category: LABELS.adminNavCategoryOverview,
     permissions: [PERMISSIONS.PAYOUT_VIEW] as PermissionKey[],
   },
   {
     href: PATHS.vendor.reports,
     label: LABELS.reports,
+    category: LABELS.adminNavCategoryOverview,
     permissions: [
       PERMISSIONS.PAYOUT_VIEW,
       PERMISSIONS.SUBORDER_MANAGE,
@@ -65,24 +24,21 @@ export const VENDOR_NAV = [
     ] as PermissionKey[],
   },
   {
-    href: PATHS.vendor.coupons,
-    label: LABELS.coupons,
-    // Same gate as the API (BE `requireVendorOwner`).
-    permissions: [PERMISSIONS.PRODUCT_CREATE] as PermissionKey[],
+    href: PATHS.vendor.orders,
+    label: LABELS.orders,
+    category: LABELS.adminNavCategoryOperations,
+    permissions: [PERMISSIONS.SUBORDER_MANAGE] as PermissionKey[],
   },
   {
-    href: PATHS.vendor.reviews,
-    label: LABELS.reviews,
-    permissions: [PERMISSIONS.REVIEW_RESPOND] as PermissionKey[],
-  },
-  {
-    href: PATHS.vendor.productQna,
-    label: LABELS.questionsAndAnswers,
-    permissions: [PERMISSIONS.REVIEW_RESPOND] as PermissionKey[],
+    href: PATHS.vendor.returns,
+    label: LABELS.returnsPageTitle,
+    category: LABELS.adminNavCategoryOperations,
+    permissions: [PERMISSIONS.SUBORDER_MANAGE] as PermissionKey[],
   },
   {
     href: PATHS.vendor.supportTickets,
     label: LABELS.supportTickets,
+    category: LABELS.adminNavCategoryOperations,
     permissions: [
       PERMISSIONS.PRODUCT_CREATE,
       PERMISSIONS.PRODUCT_UPDATE,
@@ -92,6 +48,7 @@ export const VENDOR_NAV = [
   {
     href: PATHS.vendor.bugReports,
     label: LABELS.bugReports,
+    category: LABELS.adminNavCategoryOperations,
     permissions: [
       PERMISSIONS.PRODUCT_CREATE,
       PERMISSIONS.PRODUCT_UPDATE,
@@ -99,8 +56,51 @@ export const VENDOR_NAV = [
     ] as PermissionKey[],
   },
   {
+    href: PATHS.vendor.products,
+    label: LABELS.products,
+    category: LABELS.adminNavCategoryCatalog,
+    permissions: [
+      PERMISSIONS.PRODUCT_CREATE,
+      PERMISSIONS.PRODUCT_UPDATE,
+      PERMISSIONS.PRODUCT_DELETE,
+    ] as PermissionKey[],
+  },
+  {
+    href: PATHS.vendor.inventory,
+    label: LABELS.inventory,
+    category: LABELS.adminNavCategoryCatalog,
+    // Stock is edited with the same permission as the listing.
+    permissions: [PERMISSIONS.PRODUCT_UPDATE] as PermissionKey[],
+  },
+  {
+    href: PATHS.vendor.coupons,
+    label: LABELS.coupons,
+    category: LABELS.adminNavCategoryMarketing,
+    // Same gate as the API (BE `requireVendorOwner`).
+    permissions: [PERMISSIONS.PRODUCT_CREATE] as PermissionKey[],
+  },
+  {
+    href: PATHS.vendor.reviews,
+    label: LABELS.reviews,
+    category: LABELS.adminNavCategoryCommunity,
+    permissions: [PERMISSIONS.REVIEW_RESPOND] as PermissionKey[],
+  },
+  {
+    href: PATHS.vendor.productQna,
+    label: LABELS.questionsAndAnswers,
+    category: LABELS.adminNavCategoryCommunity,
+    permissions: [PERMISSIONS.REVIEW_RESPOND] as PermissionKey[],
+  },
+  {
+    href: PATHS.vendor.payouts,
+    label: LABELS.payouts,
+    category: LABELS.vendorNavFinanceSettings,
+    permissions: [PERMISSIONS.PAYOUT_VIEW] as PermissionKey[],
+  },
+  {
     href: PATHS.vendor.shopSettings,
     label: LABELS.vendorShopSettings,
+    category: LABELS.vendorNavFinanceSettings,
     // Same gate as the API (`PATCH /vendors/me` holds bank and payout settings).
     permissions: [PERMISSIONS.PAYOUT_VIEW] as PermissionKey[],
   },

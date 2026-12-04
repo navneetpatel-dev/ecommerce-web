@@ -60,7 +60,6 @@ export const platformSettingsFormStyles = {
   itemLabelInactive: "font-normal text-ink",
   itemCategory:
     "shrink-0 text-[0.6875rem] font-mono uppercase tracking-wider text-ink-faint group-hover:text-ink-muted",
-  tooltipContent: "max-w-xs",
   root: "w-full min-w-0",
   formStack: "space-y-8",
 } as const;

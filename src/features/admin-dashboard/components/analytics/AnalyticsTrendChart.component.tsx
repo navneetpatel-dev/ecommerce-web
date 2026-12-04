@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo } from "react";
 import {
   Bar,
   CartesianGrid,
@@ -21,56 +20,46 @@ import {
 } from "@/shared/components/ui/card";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
+import { formatRevenueTick } from "../../utils/analytics/analyticsFormat";
+import { AnalyticsSegments } from "@/shared/components/analytics/AnalyticsSegments.component";
+import { analyticsControlsStyles as controls } from "@/shared/styles/analytics/analyticsControls.styles";
 import {
-  fillAnalyticsTrendDays,
-  formatRevenueTick,
-  isTrendEmpty,
-  pickTrendTickIndexes,
-} from "../../utils/analytics/analyticsFormat";
-import { useChartThemeColors } from "@/shared/hooks/theme/useChartThemeColors.hook";
+  useAnalyticsTrendChart,
+  type AnalyticsTrendChartProps,
+} from "../../hooks/analytics/useAnalyticsTrendChart.hook";
 import { AnalyticsTrendTooltip } from "./AnalyticsTrendTooltip.component";
 import { analyticsStyles } from "../../styles/analytics/analyticsComponents.styles";
 
-interface Point {
-  date: string;
-  count: number;
-  revenue?: number;
-}
-
-interface AnalyticsTrendChartProps {
-  data: Point[];
-  range: { from: string; to: string };
-}
-
-export function AnalyticsTrendChart({ data, range }: AnalyticsTrendChartProps) {
-  const colors = useChartThemeColors();
-
-  const chartData = useMemo(
-    () => fillAnalyticsTrendDays(data, range),
-    [data, range],
-  );
-  const tickLabels = useMemo(() => {
-    const indexes = pickTrendTickIndexes(chartData.length, 7);
-    return indexes
-      .map((index) => chartData[index]?.label)
-      .filter(Boolean) as string[];
-  }, [chartData]);
-  const dateByLabel = useMemo(
-    () => new Map(chartData.map((point) => [point.label, point.date])),
-    [chartData],
-  );
-
-  const isEmpty = useMemo(() => isTrendEmpty(chartData), [chartData]);
-  const maxOrders = Math.max(...chartData.map((point) => point.count), 0);
-  const ordersDomainMax = Math.max(4, Math.ceil(maxOrders * 1.25));
+export function AnalyticsTrendChart(props: AnalyticsTrendChartProps) {
+  const {
+    colors,
+    groupBy,
+    options,
+    setGroupBy,
+    chartData,
+    ticks,
+    isEmpty,
+    ordersDomainMax,
+    tickFormatter,
+    tooltipFormatter,
+  } = useAnalyticsTrendChart(props);
 
   return (
     <Card className={analyticsStyles.fullHeightCard}>
-      <CardHeader className={analyticsStyles.cardHeaderPb2}>
-        <CardTitle className={analyticsStyles.cardTitleLg}>
-          {LABELS.analyticsOrderTrend}
-        </CardTitle>
-        <CardDescription>{LABELS.analyticsOrderTrendHint}</CardDescription>
+      <CardHeader className={controls.chartHeader}>
+        <div className={controls.chartHeading}>
+          <CardTitle className={analyticsStyles.cardTitleLg}>
+            {LABELS.analyticsOrderTrend}
+          </CardTitle>
+          <CardDescription>{LABELS.analyticsOrderTrendHint}</CardDescription>
+        </div>
+        <AnalyticsSegments
+          label={LABELS.analyticsGranularity}
+          value={groupBy}
+          options={options}
+          onChange={setGroupBy}
+          className={controls.granularity}
+        />
       </CardHeader>
       <CardContent className={analyticsStyles.trendCardContent}>
         {isEmpty ? (
@@ -97,12 +86,13 @@ export function AnalyticsTrendChart({ data, range }: AnalyticsTrendChartProps) {
                   vertical={false}
                 />
                 <XAxis
-                  dataKey="label"
-                  ticks={tickLabels}
+                  dataKey="date"
+                  ticks={ticks}
+                  tickFormatter={tickFormatter}
                   tick={{ fill: colors.inkMuted, fontSize: 12 }}
                   tickLine={false}
                   axisLine={{ stroke: colors.line }}
-                  interval={0}
+                  interval="preserveStartEnd"
                   height={28}
                   padding={{ left: 8, right: 8 }}
                 />
@@ -126,7 +116,9 @@ export function AnalyticsTrendChart({ data, range }: AnalyticsTrendChartProps) {
                 />
                 <Tooltip
                   cursor={{ fill: colors.brandSubtle, opacity: 0.35 }}
-                  content={<AnalyticsTrendTooltip dateByLabel={dateByLabel} />}
+                  content={
+                    <AnalyticsTrendTooltip formatDate={tooltipFormatter} />
+                  }
                 />
                 <Legend
                   verticalAlign="top"
@@ -153,7 +145,7 @@ export function AnalyticsTrendChart({ data, range }: AnalyticsTrendChartProps) {
                   name={LABELS.analyticsRevenueSeries}
                   stroke={colors.success}
                   strokeWidth={2.25}
-                  dot={false}
+                  dot={chartData.length === 1}
                   activeDot={{ r: 4, fill: colors.success, strokeWidth: 0 }}
                 />
               </ComposedChart>

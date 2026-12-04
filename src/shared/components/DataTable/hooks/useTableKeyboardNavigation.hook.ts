@@ -32,6 +32,7 @@ export function useTableKeyboardNavigation<T>({
         tag === "input" ||
         tag === "textarea" ||
         tag === "select" ||
+        tag === "button" ||
         Boolean(target?.isContentEditable) ||
         target?.closest("[role='dialog']")
       ) {

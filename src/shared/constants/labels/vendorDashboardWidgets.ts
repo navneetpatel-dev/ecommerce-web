@@ -3,10 +3,10 @@ export const vendorDashboardWidgetsLabels = {
   vendorLowStockTitle: "Low stock",
   vendorLowStockEmpty: "No low-stock items right now.",
   vendorLowStockMoreItemsSuffix: "more low-stock item(s)",
-  vendorAnalyticsTitle: "Sales analytics",
+  vendorNavFinanceSettings: "Finance & Settings",
   vendorAnalyticsRevenueTrend: "GMV trend",
   vendorAnalyticsRevenueTrendHint:
-    "Daily GMV (before discounts, excl. GST) over the last 30 days.",
+    "GMV before discounts and GST for the selected dates (IST).",
   vendorAnalyticsTopProducts: "Top products",
   vendorAnalyticsTopProductsHint: "Ranked by GMV over the last 30 days.",
   vendorAnalyticsFulfillmentSla: "Delivery SLA",
@@ -19,4 +19,8 @@ export const vendorDashboardWidgetsLabels = {
   vendorAnalyticsEmptyChart: "No sales in this period yet.",
   vendorAnalyticsEmptyProducts: "No product sales in this period yet.",
   vendorAnalyticsCouldNotLoad: "Could not load analytics.",
+  vendorAnalyticsSortBy: "Sort products",
+  vendorAnalyticsSortRevenue: "By GMV",
+  vendorAnalyticsSortUnits: "By units sold",
+  vendorAnalyticsUpdating: "Updating...",
 } as const;

@@ -1,15 +1,41 @@
-import { afterEach, describe, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import type { CategoryOptionData } from "@/features/products";
 import { LABELS } from "@/shared/constants/labels";
-import { expectWholeCategoryTree } from "@/shared/testing/categoryDropdown";
 import { ReportCategorySelect } from "../components/filters/ReportCategorySelect.component";
 
-afterEach(() => vi.restoreAllMocks());
+const category = { id: "cookware", name: "Cookware" } as CategoryOptionData;
 
-describe("the report category filter", () => {
-  it("offers every level of the tree", async () => {
-    await expectWholeCategoryTree(
-      <ReportCategorySelect value="" onChange={vi.fn()} />,
-      LABELS.reportCategory,
+vi.mock("@/features/products", () => ({
+  CategoryPickerSelect: ({
+    onSelect,
+    onClear,
+    noneLabel,
+  }: {
+    onSelect: (value: CategoryOptionData) => void;
+    onClear: () => void;
+    noneLabel: string;
+  }) => (
+    <>
+      <button onClick={() => onSelect(category)}>Cookware</button>
+      <button onClick={onClear}>{noneLabel}</button>
+    </>
+  ),
+}));
+
+describe("the report category picker", () => {
+  it("passes the selected category and clears to all categories", async () => {
+    const onChange = vi.fn();
+    render(<ReportCategorySelect value={null} onChange={onChange} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Cookware" }));
+    expect(onChange).toHaveBeenLastCalledWith(category);
+    await user.click(
+      screen.getByRole("button", {
+        name: LABELS.analyticsFiltersAllCategories,
+      }),
     );
+    expect(onChange).toHaveBeenLastCalledWith(null);
   });
 });

@@ -28,6 +28,7 @@ export {
   resolveExportStatusDisplay,
 } from "./utils/export/exportDisableHint";
 export { ReportExportButtons } from "./components/export/ReportExportButtons.component";
+export { ReportExportMenu } from "./components/export/ReportExportMenu.component";
 export { ReportExportStatus } from "./components/export/ReportExportStatus.component";
 export { CustomerOrderHistoryPanel } from "./components/customer-order-history/CustomerOrderHistoryPanel.component";
 export {
