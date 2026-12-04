@@ -3,7 +3,10 @@
 import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { ShippingCard } from "../../components/shipping/ShippingCard.component";
-import { useShippingCard } from "../../hooks/shipping/useShippingCard.hook";
+import {
+  useShippingCard,
+  type QuotedShippingCharge,
+} from "../../hooks/shipping/useShippingCard.hook";
 import type { ShippingMethod } from "@/shared/constants/statuses";
 
 interface ShippingCardContainerProps {
@@ -16,6 +19,7 @@ interface ShippingCardContainerProps {
   };
   pincode: string;
   selected?: string;
+  quotedCharge?: QuotedShippingCharge;
   onSelect: (method: ShippingMethod) => void;
 }
 
@@ -24,11 +28,14 @@ export function ShippingCardContainer({
   vendor,
   pincode,
   selected,
+  quotedCharge,
   onSelect,
 }: ShippingCardContainerProps) {
   const { options, isLoading, isError, error } = useShippingCard(
     pincode,
     vendorId,
+    selected,
+    quotedCharge,
   );
 
   return (

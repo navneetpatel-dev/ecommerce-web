@@ -1,11 +1,11 @@
 import { memo } from "react";
 import type { ShippingMethod } from "@/shared/constants/statuses";
-import type { ShippingRate } from "@/shared/api/types";
+import type { ShippingOption } from "../../hooks/shipping/useShippingCard.hook";
 import { ShippingRateButton } from "./ShippingRateButton.component";
 import { SHIPPING_CARD_STYLES } from "../../styles/shipping/shippingCard.styles";
 
 interface ShippingRatesListProps {
-  options: ShippingRate[];
+  options: ShippingOption[];
   selected?: string;
   onSelect: (method: ShippingMethod) => void;
 }

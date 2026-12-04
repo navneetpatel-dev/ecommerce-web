@@ -1,3 +1,4 @@
+import { postIdempotently } from "@/shared/api/client/idempotentWrite";
 import { apiClient } from "@/shared/api/client/client";
 import { postFile } from "@/shared/api/client/postFile";
 import {
@@ -108,11 +109,19 @@ export const productsApi = {
     apiClient.get<ProductListItem[]>(
       API.products.frequentlyBoughtTogether(productId),
     ),
-  create: (body: ProductWriteBody) =>
-    apiClient.post<ProductDetail>(API.products.list(), body),
+  create: (body: ProductWriteBody, key?: string) =>
+    postIdempotently<ProductDetail>(API.products.list(), body, key),
   /** Admin: list a draft product for an approved vendor. */
-  createOnBehalf: (vendorId: string | undefined, product: ProductWriteBody) =>
-    apiClient.post<ProductDetail>(API.products.onBehalf, { vendorId, product }),
+  createOnBehalf: (
+    vendorId: string | undefined,
+    product: ProductWriteBody,
+    key?: string,
+  ) =>
+    postIdempotently<ProductDetail>(
+      API.products.onBehalf,
+      { vendorId, product },
+      key,
+    ),
   /** Admin: submit a platform-listed product, recording how the vendor agreed. */
   submitOnBehalf: (id: string, consentNote: string) =>
     apiClient.post<ProductDetail>(API.products.submitOnBehalf(id), {
@@ -136,8 +145,12 @@ export const productsApi = {
   delete: (id: string) => apiClient.delete(API.products.detail(id)),
   submitForApproval: (id: string) =>
     apiClient.post<{ message: string }>(API.products.submit(id), {}),
-  addVariant: (productId: string, body: VariantWriteBody) =>
-    apiClient.post<ProductVariant>(API.products.variants(productId), body),
+  addVariant: (productId: string, body: VariantWriteBody, key?: string) =>
+    postIdempotently<ProductVariant>(
+      API.products.variants(productId),
+      body,
+      key,
+    ),
   updateVariant: (variantId: string, body: Partial<VariantWriteBody>) =>
     apiClient.patch<ProductVariant>(API.products.variant(variantId), body),
   deleteVariant: (variantId: string) =>
@@ -145,7 +158,9 @@ export const productsApi = {
   addImage: (
     productId: string,
     body: { url: string; isPrimary?: boolean; variantId?: string | null },
-  ) => apiClient.post<ProductImage>(API.products.images(productId), body),
+    key?: string,
+  ) =>
+    postIdempotently<ProductImage>(API.products.images(productId), body, key),
   replaceImage: (
     imageId: string,
     body: { url?: string; isPrimary?: boolean; variantId?: string | null },

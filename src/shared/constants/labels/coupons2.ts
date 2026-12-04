@@ -51,6 +51,8 @@ export const coupons2Labels = {
   payableNow: "Payable now",
   includingShippingTaxes: "Including shipping and taxes",
   placeOrder: "Place order",
+  estimatedShippingRate: "Est. {amount}",
+  shippingPricePending: "Price pending",
   continueToShipping: "Continue to shipping",
   searchAddresses: "Search addresses",
   searchAddressesPlaceholder: "Name, street, city or PIN code",
@@ -96,6 +98,9 @@ export const coupons2Labels = {
   placeOrderFailedTitle: "Could not place order",
   placeOrderFailedBody: "Could not place order. Please try again.",
   itemsUnavailableTitle: "Items unavailable",
+  checkoutQuoteChangedTitle: "Your checkout has changed",
+  checkoutQuoteChangedBody:
+    "Review your updated items, delivery and payment details before placing the order again.",
   checkoutTotalChangedTitle: "Your total has changed",
   checkoutTotalChangedBody:
     "A price, coupon or delivery charge changed since you last saw your total. Check the updated total and place your order again.",

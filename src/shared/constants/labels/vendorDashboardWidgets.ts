@@ -9,9 +9,10 @@ export const vendorDashboardWidgetsLabels = {
     "Daily GMV (before discounts, excl. GST) over the last 30 days.",
   vendorAnalyticsTopProducts: "Top products",
   vendorAnalyticsTopProductsHint: "Ranked by GMV over the last 30 days.",
-  vendorAnalyticsFulfillmentSla: "Fulfillment SLA",
+  vendorAnalyticsFulfillmentSla: "Delivery SLA",
   vendorAnalyticsFulfillmentSlaHint:
-    "Share of delivered orders shipped within SLA.",
+    "Target: delivery within {hours} hours of order placement. Based on {count} deliveries with a recorded time.",
+  vendorAnalyticsNoDeliveries: "No recorded deliveries in this period.",
   vendorAnalyticsOnTime: "On time",
   vendorAnalyticsLate: "Late",
   vendorAnalyticsUnitsSold: "Units sold",

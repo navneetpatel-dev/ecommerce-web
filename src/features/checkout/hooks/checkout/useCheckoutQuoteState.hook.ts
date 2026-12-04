@@ -26,7 +26,9 @@ export function useCheckoutQuoteState({
 }: UseCheckoutQuoteStateInput) {
   // Sent so cashback offers limited to a payment method show once one is picked.
   const paymentMethod = useCheckoutStore((s) => s.paymentMethod);
-  const debouncedWalletAmount = useDebouncedValue(walletAmountToUse, 300);
+  const selectedWalletAmount =
+    paymentMethod === "wallet" ? walletAmountToUse : 0;
+  const debouncedWalletAmount = useDebouncedValue(selectedWalletAmount, 300);
   const quoteInput = {
     addressId,
     shippingMethodByVendor,
@@ -40,6 +42,7 @@ export function useCheckoutQuoteState({
   const {
     data: quote,
     isLoading: isQuoteLoading,
+    isPlaceholderData,
     isError: isQuoteError,
     error: quoteError,
   } = useCheckoutQuote(quoteInput);
@@ -57,7 +60,10 @@ export function useCheckoutQuoteState({
 
   return {
     quote,
-    isQuoteLoading,
+    isQuoteLoading:
+      isQuoteLoading ||
+      isPlaceholderData ||
+      selectedWalletAmount !== debouncedWalletAmount,
     isQuoteError,
     quoteErrorMessage: isQuoteError
       ? getApiErrorMessage(quoteError, LABELS.summaryLoadFailed)

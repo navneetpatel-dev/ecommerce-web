@@ -4,6 +4,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  LabelList,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -38,6 +39,9 @@ export function AnalyticsRatingChart({ data }: AnalyticsRatingChartProps) {
     }),
   }));
   const hasData = data.some((row) => row.count > 0);
+  const ratingSummary = chartData
+    .map(({ label, count }) => `${label} ${count}`)
+    .join(", ");
 
   return (
     <Card className={analyticsStyles.fullHeightCard}>
@@ -55,7 +59,7 @@ export function AnalyticsRatingChart({ data }: AnalyticsRatingChartProps) {
           <div
             role="img"
             aria-label={formatLabel(LABELS.chartAriaLabel, {
-              title: LABELS.analyticsRatingDistribution,
+              title: `${LABELS.analyticsRatingDistribution}. ${ratingSummary}`,
             })}
             className={analyticsStyles.ratingChartContainer}
           >
@@ -63,7 +67,7 @@ export function AnalyticsRatingChart({ data }: AnalyticsRatingChartProps) {
               <BarChart
                 data={chartData}
                 layout="vertical"
-                margin={{ top: 4, right: 12, left: 8, bottom: 4 }}
+                margin={{ top: 4, right: 32, left: 8, bottom: 4 }}
               >
                 <CartesianGrid
                   stroke={colors.line}
@@ -99,7 +103,13 @@ export function AnalyticsRatingChart({ data }: AnalyticsRatingChartProps) {
                   fill={colors.brand}
                   radius={[0, 6, 6, 0]}
                   barSize={18}
-                />
+                >
+                  <LabelList
+                    dataKey="count"
+                    position="right"
+                    fill={colors.inkMuted}
+                  />
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>

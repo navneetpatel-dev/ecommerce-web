@@ -39,14 +39,15 @@ interface Point {
 
 interface AnalyticsTrendChartProps {
   data: Point[];
+  range: { from: string; to: string };
 }
 
-export function AnalyticsTrendChart({ data }: AnalyticsTrendChartProps) {
+export function AnalyticsTrendChart({ data, range }: AnalyticsTrendChartProps) {
   const colors = useChartThemeColors();
 
   const chartData = useMemo(
-    () => fillAnalyticsTrendDays(data ?? [], 30),
-    [data],
+    () => fillAnalyticsTrendDays(data, range),
+    [data, range],
   );
   const tickLabels = useMemo(() => {
     const indexes = pickTrendTickIndexes(chartData.length, 7);

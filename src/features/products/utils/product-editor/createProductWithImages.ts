@@ -8,20 +8,13 @@ import { productsApi } from "../../api/listing/products.api";
 import type { VariantWriteBody } from "../../api/listing/products.api";
 import type { ProductWriteBody } from "../../schemas/listing-form/products.schema";
 
-export interface ProductCreationProgress {
-  productId?: string;
-  body?: string;
-  vendorId?: string;
-  variants: Map<string, { id: string; body: VariantWriteBody }>;
-  images: Map<string, { id: string; variantKey?: string }>;
-  primaryAssigned: boolean;
-}
+import {
+  draftWriter,
+  newProductCreationProgress,
+  type ProductCreationProgress,
+} from "./productCreationProgress";
 
-export const newProductCreationProgress = (): ProductCreationProgress => ({
-  variants: new Map(),
-  images: new Map(),
-  primaryAssigned: false,
-});
+export { newProductCreationProgress } from "./productCreationProgress";
 
 export class IncompleteProductCreation extends Error {
   readonly summary: string;
@@ -57,24 +50,19 @@ export async function createProductWithImages(
     progress = newProductCreationProgress(),
   }: CreateProductOptions = {},
 ): Promise<void> {
-  if (progress.productId && onBehalf && progress.vendorId !== vendorId) {
+  if (
+    (progress.productId || progress.draft) &&
+    onBehalf &&
+    (progress.draft?.vendorId ?? progress.vendorId) !== vendorId
+  ) {
     throw new IncompleteProductCreation([LABELS.productDraftVendorFixed]);
   }
-  if (!progress.productId) {
-    const product = onBehalf
-      ? await productsApi.createOnBehalf(vendorId, body)
-      : await productsApi.create(body);
-    progress.productId = product.id;
-    progress.vendorId = vendorId;
-    progress.body = JSON.stringify(body);
-  } else if (progress.body !== JSON.stringify(body)) {
-    await productsApi.update(progress.productId, {
-      ...body,
-      ...(progress.variants.size ? { basePrice: undefined } : {}),
-    });
-    progress.body = JSON.stringify(body);
-  }
-  const product = { id: progress.productId };
+  const { saveImage, saveVariant, reconcileRemoved } = await draftWriter(
+    progress,
+    body,
+    onBehalf,
+    vendorId,
+  );
 
   const failures: string[] = [];
   let failedVariants = 0;
@@ -84,31 +72,30 @@ export async function createProductWithImages(
     for (const url of variantImages[index] ?? [])
       wantedImages.add(`${key}:${url}`);
   }
-  for (const [key, image] of progress.images) {
-    const variantIndex = image.variantKey
-      ? variantKeys.indexOf(image.variantKey)
-      : -1;
+  const keepImage = (key: string, variantKey?: string) => {
+    const variantIndex = variantKey ? variantKeys.indexOf(variantKey) : -1;
     const renamed =
+      variantKey &&
       variantIndex >= 0 &&
-      progress.variants.get(image.variantKey!)?.body.sku !==
+      progress.variants.get(variantKey)?.body.sku !==
         variants[variantIndex]?.sku;
-    if (wantedImages.has(key) && !renamed) continue;
+    return wantedImages.has(key) && !renamed;
+  };
+  await reconcileRemoved(keepImage, new Set(variantKeys));
+  for (const [key, image] of progress.images) {
+    if (keepImage(key, image.variantKey)) continue;
     await productsApi.deleteImage(image.id);
     progress.images.delete(key);
   }
   // The server promotes a replacement when its primary image is removed.
   let primaryAssigned = progress.images.size > 0;
-  progress.primaryAssigned = primaryAssigned;
 
   for (const [imageIndex, url] of imageUrls.entries()) {
     if (progress.images.has(url)) continue;
+    const isPrimary = !primaryAssigned;
+    primaryAssigned = true;
     try {
-      const savedImage = await productsApi.addImage(product.id, {
-        url,
-        isPrimary: !primaryAssigned,
-      });
-      primaryAssigned = true;
-      progress.primaryAssigned = true;
+      const savedImage = await saveImage(url, { url, isPrimary });
       progress.images.set(url, { id: savedImage.id });
     } catch (error) {
       failures.push(
@@ -133,10 +120,16 @@ export async function createProductWithImages(
         created = undefined;
       }
       if (!created) {
-        const saved = await productsApi.addVariant(product.id, variant);
-        created = { id: saved.id, body: variant };
+        created = await saveVariant(key, variant);
         progress.variants.set(key, created);
-      } else if (JSON.stringify(created.body) !== JSON.stringify(variant)) {
+        if (created.body.sku !== variant.sku) {
+          await productsApi.deleteVariant(created.id);
+          progress.variants.delete(key);
+          created = await saveVariant(key, variant);
+          progress.variants.set(key, created);
+        }
+      }
+      if (JSON.stringify(created.body) !== JSON.stringify(variant)) {
         await productsApi.updateVariant(created.id, {
           ...variant,
           expectedStock: created.body.stock ?? 0,
@@ -147,14 +140,14 @@ export async function createProductWithImages(
       for (const url of urls) {
         const imageKey = `${key}:${url}`;
         if (progress.images.has(imageKey)) continue;
+        const isPrimary = !primaryAssigned;
+        primaryAssigned = true;
         try {
-          const savedImage = await productsApi.addImage(product.id, {
-            url,
-            variantId: created.id,
-            isPrimary: !primaryAssigned,
-          });
-          primaryAssigned = true;
-          progress.primaryAssigned = true;
+          const savedImage = await saveImage(
+            imageKey,
+            { url, variantId: created.id, isPrimary },
+            key,
+          );
           progress.images.set(imageKey, { id: savedImage.id, variantKey: key });
         } catch (error) {
           failures.push(

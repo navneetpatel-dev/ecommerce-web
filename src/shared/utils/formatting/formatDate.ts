@@ -5,10 +5,14 @@ export function isDateLikeString(value: string): boolean {
 }
 
 /** Readable date + time for admin tables and detail views. */
-export function formatDateTime(value: string | Date): string {
+export function formatDateTime(
+  value: string | Date,
+  timeZone?: string,
+): string {
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return String(value);
   return date.toLocaleString("en-IN", {
+    timeZone,
     day: "numeric",
     month: "short",
     year: "numeric",

@@ -72,6 +72,9 @@ export function AdminAnalyticsLayout({ data }: AdminAnalyticsLayoutProps) {
           pendingProducts={data.pendingProducts}
           pendingVendors={data.pendingVendors}
           pendingReviews={data.pendingReviews}
+          pendingReturns={data.pendingReturns}
+          openTickets={data.openTickets}
+          pendingRto={data.pendingRto}
         />
       </motion.div>
 
@@ -81,13 +84,13 @@ export function AdminAnalyticsLayout({ data }: AdminAnalyticsLayoutProps) {
         transition={{ duration: 0.35, delay: 0.12 }}
       >
         <div className={styles.colVolume}>
-          <AnalyticsTrendChart data={data.orderVolume} />
+          <AnalyticsTrendChart data={data.orderVolume} range={exportRange} />
         </div>
         <div className={styles.colStatus}>
           <AnalyticsStatusChart
             title={LABELS.analyticsOrdersByStatus}
             data={data.ordersByStatus}
-            centerLabel={LABELS.analyticsTotalOrders}
+            centerLabel={LABELS.analyticsAllCheckouts}
           />
         </div>
       </motion.div>

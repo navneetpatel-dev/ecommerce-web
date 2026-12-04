@@ -62,5 +62,10 @@ export interface VendorAnalytics {
     unitsSold: number;
     revenue: number;
   }[];
-  fulfillmentSLA: { onTimePercent: number; latePercent: number };
+  fulfillmentSLA: {
+    targetHours: number;
+    deliveredCount: number;
+    onTimePercent: number | null;
+    latePercent: number | null;
+  };
 }

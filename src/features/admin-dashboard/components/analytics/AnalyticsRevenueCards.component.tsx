@@ -7,7 +7,7 @@ export interface AnalyticsRevenueMetrics {
   gmv: number;
   paidGmv: number;
   aov: number;
-  growthPct: number;
+  growthPct: number | null;
 }
 
 interface AnalyticsRevenueCardsProps {
@@ -23,7 +23,10 @@ export function AnalyticsRevenueCards({ revenue }: AnalyticsRevenueCardsProps) {
         value={formatAnalyticsInr(revenue.gmv)}
         icon={Banknote}
         tone="brand"
-        trend={revenue.growthPct}
+        trend={revenue.growthPct ?? undefined}
+        hint={
+          revenue.growthPct == null ? LABELS.analyticsNoPriorPeriod : undefined
+        }
       />
       <AnalyticsMetricCard
         title={LABELS.analyticsPaidGmv}

@@ -4,14 +4,6 @@ import { useMemo } from "react";
 import type { AdminAnalytics } from "@/shared/api/types";
 
 export function useAdminAnalyticsLayout(data: AdminAnalytics) {
-  const exportRange = useMemo(() => {
-    if (data.orderVolume.length === 0) return undefined;
-    return {
-      from: data.orderVolume[0]!.date,
-      to: data.orderVolume[data.orderVolume.length - 1]!.date,
-    };
-  }, [data.orderVolume]);
-
   const topVendorItems = useMemo(
     () =>
       data.topVendors.map((v) => ({
@@ -45,7 +37,7 @@ export function useAdminAnalyticsLayout(data: AdminAnalytics) {
   );
 
   return {
-    exportRange,
+    exportRange: data.trendRange,
     topVendorItems,
     topCategoryItems,
     revenue,

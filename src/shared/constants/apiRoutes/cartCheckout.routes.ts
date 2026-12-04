@@ -12,6 +12,7 @@ export const checkoutRoutes = {
   create: "/api/checkout",
   cancel: "/api/checkout/cancel",
   resume: "/api/checkout/resume",
+  recoverPlacement: (key: string) => `/api/checkout/operations/${key}/recover`,
   verify: "/api/checkout/verify",
 } as const;
 

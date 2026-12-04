@@ -34,10 +34,15 @@ export function AnalyticsMetricsGrid({
       >
         <AnalyticsRevenueCards revenue={revenue} />
         <AnalyticsMetricCard
-          title={LABELS.analyticsTotalOrders}
+          title={LABELS.analyticsGmvOrders}
           value={String(data.totalOrders)}
           icon={ShoppingBag}
-          trend={data.ordersGrowthPct}
+          trend={data.ordersGrowthPct ?? undefined}
+          hint={
+            data.ordersGrowthPct == null
+              ? LABELS.analyticsNoPriorPeriod
+              : undefined
+          }
         />
       </motion.div>
 

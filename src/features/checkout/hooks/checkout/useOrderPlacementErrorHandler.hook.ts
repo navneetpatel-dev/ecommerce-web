@@ -35,6 +35,16 @@ export function useOrderPlacementErrorHandler({
 }: UseOrderPlacementErrorHandlerOptions) {
   return useCallback(
     async (err: unknown, pendingOrderId: string | null) => {
+      if (isApiErrorCode(err, ERROR_CODES.CHECKOUT_QUOTE_CHANGED)) {
+        clearCartCache();
+        invalidateCheckoutQuote();
+        showNotice({
+          variant: "warning",
+          title: LABELS.checkoutQuoteChangedTitle,
+          description: LABELS.checkoutQuoteChangedBody,
+        });
+        return;
+      }
       if (isApiErrorCode(err, ERROR_CODES.CHECKOUT_TOTAL_CHANGED)) {
         // Nothing was placed: show the new total and let the customer decide.
         invalidateCheckoutQuote();

@@ -62,3 +62,12 @@ describe("a yes/no column", () => {
     expect(formatReportCell(null, "boolean")).toBe(LABELS.emptyCell);
   });
 });
+
+it("displays report timestamps in India time at the day boundary", () => {
+  expect(formatReportCell("2026-11-03T18:30:00.000Z", "date")).toContain(
+    "4 Nov 2026",
+  );
+  expect(formatReportCell("2026-11-03T18:29:59.999Z", "date")).toContain(
+    "3 Nov 2026",
+  );
+});

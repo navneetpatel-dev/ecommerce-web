@@ -30,6 +30,34 @@ afterEach(() => {
 });
 
 describe("fetchSeoApiEntry", () => {
+  it("rechecks the same listing URL after moderation changes", async () => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce({ status: 404, ok: false })
+      .mockResolvedValueOnce({
+        status: 200,
+        ok: true,
+        json: async () => ({ success: true, data: { slug: "brass-lamp" } }),
+      })
+      .mockResolvedValueOnce({ status: 404, ok: false });
+    vi.stubGlobal("fetch", fetch);
+    const path = "/products/brass-lamp";
+    await expect(fetchSeoApiEntry(path)).resolves.toMatchObject({
+      status: "missing",
+    });
+    await expect(fetchSeoApiEntry(path)).resolves.toMatchObject({
+      status: "found",
+    });
+    await expect(fetchSeoApiEntry(path)).resolves.toMatchObject({
+      status: "missing",
+    });
+    expect(fetch).toHaveBeenCalledTimes(3);
+    for (const [, options] of fetch.mock.calls) {
+      expect(options).toMatchObject({ cache: "no-store" });
+      expect(options).not.toHaveProperty("next");
+    }
+  });
+
   it("reports a found entity with its payload", async () => {
     respond(200, { success: true, data: { slug: "brass-lamp" } });
 

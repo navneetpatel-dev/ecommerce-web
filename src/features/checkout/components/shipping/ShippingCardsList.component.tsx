@@ -1,5 +1,5 @@
 import { memo, useCallback } from "react";
-import type { CartItem } from "@/shared/api/types";
+import type { CartItem, VendorBreakdown } from "@/shared/api/types";
 import type { ShippingMethod } from "@/shared/constants/statuses";
 import { ShippingCardContainer } from "../../containers/shipping/ShippingCardContainer.container";
 import { SHIPPING_STEP_STYLES } from "../../styles/shipping/shippingStep.styles";
@@ -8,6 +8,7 @@ interface ShippingCardsListProps {
   vendors: [string, CartItem[]][];
   selectedMethods: Record<string, string>;
   pincode: string;
+  quoteVendors?: readonly VendorBreakdown[];
   onSelect: (vendorId: string, method: ShippingMethod) => void;
 }
 
@@ -15,6 +16,7 @@ export const ShippingCardsList = memo(function ShippingCardsList({
   vendors,
   selectedMethods,
   pincode,
+  quoteVendors,
   onSelect,
 }: ShippingCardsListProps) {
   const handleSelectVendorMethod = useCallback(
@@ -35,6 +37,9 @@ export const ShippingCardsList = memo(function ShippingCardsList({
           vendor={items[0].product.vendor}
           pincode={pincode}
           selected={selectedMethods[vendorId]}
+          quotedCharge={quoteVendors?.find(
+            (vendor) => vendor.vendorId === vendorId,
+          )}
           onSelect={methodSelectorFor(vendorId)}
         />
       ))}

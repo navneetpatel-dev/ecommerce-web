@@ -34,8 +34,7 @@ export function VendorAnalyticsPanel({
     error,
     retry,
     topProducts,
-    onTimePercent,
-    latePercent,
+    sla,
   } = useVendorAnalyticsPanel(targetVendorId);
 
   if (isLoading) return <SkeletonGrid count={3} aspect="h-40" />;
@@ -58,10 +57,7 @@ export function VendorAnalyticsPanel({
 
       <div className={VENDOR_ANALYTICS_GRID}>
         <VendorTopProductsCard topProducts={topProducts} />
-        <VendorFulfillmentSlaCard
-          onTimePercent={onTimePercent}
-          latePercent={latePercent}
-        />
+        {sla && <VendorFulfillmentSlaCard sla={sla} />}
       </div>
     </div>
   );

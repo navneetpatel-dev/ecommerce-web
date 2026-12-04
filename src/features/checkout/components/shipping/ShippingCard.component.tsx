@@ -1,6 +1,6 @@
 import { VendorStrip } from "@/shared/components/orders/VendorStrip.component";
 import type { ShippingMethod } from "@/shared/constants/statuses";
-import type { ShippingRate } from "@/shared/api/types";
+import type { ShippingOption } from "../../hooks/shipping/useShippingCard.hook";
 import { ShippingRatesList } from "./ShippingRatesList.component";
 import { SHIPPING_CARD_STYLES } from "../../styles/shipping/shippingCard.styles";
 
@@ -11,7 +11,7 @@ interface ShippingCardProps {
     slug: string;
     logoUrl: string | null;
   };
-  options: ShippingRate[];
+  options: ShippingOption[];
   isLoading: boolean;
   isError: boolean;
   errorMessage?: string;

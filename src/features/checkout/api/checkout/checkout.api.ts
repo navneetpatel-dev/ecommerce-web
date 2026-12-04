@@ -1,3 +1,4 @@
+import { postIdempotently } from "@/shared/api/client/idempotentWrite";
 import { apiClient } from "@/shared/api/client/client";
 import { buildSearchParams } from "@/shared/api/client/pagination";
 import { API } from "@/shared/constants/apiRoutes";
@@ -56,17 +57,25 @@ export const checkoutApi = {
     giftWrap?: boolean;
     paymentMethod?: string;
   }) => apiClient.post<CheckoutQuote>(API.checkout.quote, body),
-  placeOrder: (body: {
-    addressId: string;
-    paymentMethod: string;
-    couponCodes?: string[];
-    shippingMethodByVendor: Record<string, string>;
-    walletAmountToUse?: number;
-    giftWrap?: boolean;
-    giftMessage?: string;
-    /** The grand total the customer saw; the order is refused if it changed. */
-    expectedGrandTotal?: number;
-  }) => apiClient.post<PlaceOrderResponse>(API.checkout.create, body),
+  placeOrder: (
+    body: {
+      addressId: string;
+      paymentMethod: string;
+      couponCodes?: string[];
+      shippingMethodByVendor: Record<string, string>;
+      walletAmountToUse?: number;
+      giftWrap?: boolean;
+      giftMessage?: string;
+      /** The grand total the customer saw; the order is refused if it changed. */
+      expectedGrandTotal?: number;
+      quoteRevision?: string;
+    },
+    key: string,
+  ) => postIdempotently<PlaceOrderResponse>(API.checkout.create, body, key),
+  recoverPlacement: (key: string) =>
+    apiClient.post<PlaceOrderResponse | null>(
+      API.checkout.recoverPlacement(key),
+    ),
   /** UX confirmation only — webhook is the source of truth for PAID. */
   verifyPayment: (payload: VerifyPaymentPayload) =>
     apiClient.post<{ verified: boolean }>(API.checkout.verify, payload),

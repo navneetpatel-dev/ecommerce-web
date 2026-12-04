@@ -43,7 +43,7 @@ export function formatReportCell(
     const d = new Date(String(value));
     return Number.isNaN(d.getTime())
       ? String(value)
-      : formatDateTime(value as string | Date);
+      : formatDateTime(value as string | Date, "Asia/Kolkata");
   }
   if (typeof value === "object") {
     if (Array.isArray(value)) {

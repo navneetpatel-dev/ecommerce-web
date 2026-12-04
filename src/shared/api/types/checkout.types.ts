@@ -33,6 +33,7 @@ export interface VendorBreakdown {
 }
 
 export interface CheckoutQuote {
+  quoteRevision?: string;
   vendorBreakdowns: VendorBreakdown[];
   grandTotal: number;
   giftWrapFeeAmount?: number;

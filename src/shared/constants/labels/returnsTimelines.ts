@@ -22,6 +22,8 @@ export const returnsTimelinesLabels = {
   confirmMarkReceivedTitle: "Mark return as received?",
   confirmMarkReceivedBody:
     'Confirm the item for return "{name}" was picked up? This issues the customer\'s refund.',
+  confirmExchangeReceiptBody:
+    'Confirm the item for exchange "{name}" was picked up. You can then dispatch the replacement.',
   confirmCloseReturnTitle: "Close this return?",
   returnRestock: "Restock",
   returnRestocked: "Restocked",

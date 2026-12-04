@@ -17,18 +17,23 @@ export function formatGrowthLabel(value: number): string {
 }
 
 export function shortAnalyticsDate(value: string): string {
-  const date = new Date(`${value}T12:00:00`);
+  const date = new Date(`${value}T00:00:00Z`);
   if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+  return date.toLocaleDateString("en-IN", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "short",
+  });
 }
 
 export function fullAnalyticsDate(value: string): string {
-  const date = new Date(`${value}T12:00:00`);
+  const date = new Date(`${value}T00:00:00Z`);
   if (Number.isNaN(date.getTime())) return value;
   return date.toLocaleDateString("en-IN", {
     day: "numeric",
     month: "short",
     year: "numeric",
+    timeZone: "UTC",
   });
 }
 
@@ -37,7 +42,7 @@ type TrendPoint = { date: string; count: number; revenue?: number | null };
 /** Fill missing calendar days so the trend chart stays evenly spaced. */
 export function fillAnalyticsTrendDays(
   points: TrendPoint[],
-  dayCount = 30,
+  range: { from: string; to: string },
 ): Array<{ date: string; count: number; revenue: number; label: string }> {
   const byDate = new Map(
     points.map((point) => [
@@ -50,10 +55,8 @@ export function fillAnalyticsTrendDays(
     ]),
   );
 
-  const end = new Date();
-  end.setHours(12, 0, 0, 0);
-  const start = new Date(end);
-  start.setDate(start.getDate() - (dayCount - 1));
+  const start = new Date(`${range.from}T00:00:00Z`);
+  const end = new Date(`${range.to}T00:00:00Z`);
 
   const filled: Array<{
     date: string;
@@ -64,7 +67,7 @@ export function fillAnalyticsTrendDays(
   for (
     let cursor = new Date(start);
     cursor <= end;
-    cursor.setDate(cursor.getDate() + 1)
+    cursor.setUTCDate(cursor.getUTCDate() + 1)
   ) {
     const key = cursor.toISOString().slice(0, 10);
     const point = byDate.get(key) ?? { date: key, count: 0, revenue: 0 };

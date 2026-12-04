@@ -41,7 +41,8 @@ export async function fetchSeoApiEntry<T>(
   try {
     const res = await fetch(`${getServerApiOrigin()}${path}`, {
       headers: { "Content-Type": "application/json" },
-      next: { revalidate: 300 },
+      // Approval and withdrawal must take effect for the canonical listing URL.
+      cache: "no-store",
     });
     if (res.status === 404) return { status: "missing" };
     if (!res.ok) return { status: "unavailable" };

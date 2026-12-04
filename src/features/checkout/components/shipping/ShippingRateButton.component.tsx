@@ -2,12 +2,11 @@ import { memo } from "react";
 import { Button } from "@/shared/components/ui/button";
 import { SHIPPING_METHOD } from "@/shared/constants/statuses";
 import type { ShippingMethod } from "@/shared/constants/statuses";
-import type { ShippingRate } from "@/shared/api/types";
+import type { ShippingOption } from "../../hooks/shipping/useShippingCard.hook";
 import { SHIPPING_CARD_STYLES } from "../../styles/shipping/shippingCard.styles";
-import { formatInr } from "@/shared/utils/formatting/orderFormat";
 
 interface ShippingRateButtonProps {
-  option: ShippingRate;
+  option: ShippingOption;
   isSelected: boolean;
   onSelect: (method: ShippingMethod) => void;
 }
@@ -24,8 +23,6 @@ export const ShippingRateButton = memo(function ShippingRateButton({
 }: ShippingRateButtonProps) {
   const label =
     option.method === SHIPPING_METHOD.EXPRESS ? "Express" : "Standard";
-  const cost =
-    option.shippingDisplayKey === "FREE" ? "Free" : formatInr(option.cost);
   const daysText = formatDays(Number(option.estimatedDays || 5));
 
   const handleClick = () => {
@@ -42,7 +39,9 @@ export const ShippingRateButton = memo(function ShippingRateButton({
     >
       <div className={SHIPPING_CARD_STYLES.rateButtonContent}>
         <span className={SHIPPING_CARD_STYLES.rateLabel}>{label}</span>
-        <span className={SHIPPING_CARD_STYLES.rateCost}>{cost}</span>
+        <span className={SHIPPING_CARD_STYLES.rateCost}>
+          {option.costLabel}
+        </span>
       </div>
       <p className={SHIPPING_CARD_STYLES.rateDays}>{daysText}</p>
     </Button>

@@ -11,6 +11,7 @@ interface BuildPlaceOrderPayloadInput {
   giftWrap: boolean;
   giftMessage: string;
   expectedGrandTotal?: number;
+  quoteRevision?: string;
 }
 
 /**
@@ -32,6 +33,7 @@ export function buildPlaceOrderPayload({
   giftWrap,
   giftMessage,
   expectedGrandTotal,
+  quoteRevision,
 }: BuildPlaceOrderPayloadInput): {
   apiPaymentMethod: string;
   apiWalletAmount: number;
@@ -52,6 +54,7 @@ export function buildPlaceOrderPayload({
       giftWrap,
       giftMessage: giftWrap ? giftMessage.trim() || undefined : undefined,
       expectedGrandTotal,
+      quoteRevision,
     },
   };
 }

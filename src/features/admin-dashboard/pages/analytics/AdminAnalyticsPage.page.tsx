@@ -2,6 +2,7 @@
 
 import { useAdminAnalyticsPage } from "../../hooks/analytics/useAdminAnalyticsPage.hook";
 import { AdminAnalyticsLayout } from "../../components/analytics/AdminAnalyticsLayout.component";
+import { EmptyState } from "@/shared/components/display/EmptyState.component";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
 import { adminPagesStyles } from "../shared/adminPages.styles";
@@ -20,6 +21,16 @@ export function AdminAnalyticsPage() {
         <div className={adminPagesStyles.gridCols4}>{skeletonCards}</div>
         <Skeleton className={adminPagesStyles.skeletonH72} />
       </div>
+    );
+  }
+
+  if (page.isError && !page.data) {
+    return (
+      <EmptyState
+        message={LABELS.analyticsLoadFailed}
+        actionLabel={LABELS.retry}
+        onAction={page.retry}
+      />
     );
   }
 

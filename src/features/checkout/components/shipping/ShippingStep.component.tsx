@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import type { CartItem } from "@/shared/api/types";
+import type { CartItem, VendorBreakdown } from "@/shared/api/types";
 import type { ShippingMethod } from "@/shared/constants/statuses";
 import { Button } from "@/shared/components/ui/button";
 import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
@@ -14,6 +14,7 @@ interface ShippingStepProps {
   groupedByVendor: Record<string, CartItem[]>;
   selectedMethods: Record<string, string>;
   pincode: string;
+  quoteVendors?: readonly VendorBreakdown[];
   canContinue: boolean;
   onSelect: (vendorId: string, method: ShippingMethod) => void;
   onContinue: () => void;
@@ -23,6 +24,7 @@ export function ShippingStep({
   groupedByVendor,
   selectedMethods,
   pincode,
+  quoteVendors,
   canContinue,
   onSelect,
   onContinue,
@@ -70,6 +72,7 @@ export function ShippingStep({
         vendors={vendors}
         selectedMethods={selectedMethods}
         pincode={pincode}
+        quoteVendors={quoteVendors}
         onSelect={onSelect}
       />
 

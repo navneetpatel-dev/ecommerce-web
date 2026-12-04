@@ -115,7 +115,12 @@ export function useCheckoutQuote(input: CheckoutQuoteInput) {
 
 export function usePlaceOrder() {
   return useMutation({
-    mutationFn: (body: Parameters<typeof checkoutApi.placeOrder>[0]) =>
-      checkoutApi.placeOrder(body),
+    mutationFn: ({
+      body,
+      key,
+    }: {
+      body: Parameters<typeof checkoutApi.placeOrder>[0];
+      key: string;
+    }) => checkoutApi.placeOrder(body, key),
   });
 }

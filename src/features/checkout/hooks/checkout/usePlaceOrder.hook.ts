@@ -1,7 +1,8 @@
+import { useRef } from "react";
+import { useCheckoutPlacementOperation } from "./useCheckoutPlacementOperation.hook";
 import { useRouter } from "next/navigation";
 import { useCheckoutStore } from "@/features/checkout/store/checkout.store";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
-import { usePlaceOrder } from "../../api/checkout/checkout.queries";
 import { useCart } from "@/features/cart";
 import { resolveCheckoutCouponCodes } from "../../utils/checkout/checkoutCouponCodes.utils";
 import { buildPlaceOrderPayload } from "../../utils/checkout/placeOrderPayload.utils";
@@ -27,26 +28,24 @@ export function usePlaceOrderWithRazorpay() {
     giftWrap,
     giftMessage,
   } = useCheckoutStore();
-  const placeOrder = usePlaceOrder();
   const { data: cart } = useCart();
   const couponCodes = resolveCheckoutCouponCodes(cart);
   const router = useRouter();
   const currentUser = useAuthStore((s) => s.currentUser);
+  const placement = useCheckoutPlacementOperation(currentUser?.id);
+  const placing = useRef(false);
   const { paymentNotice, showNotice, resetNotice, clearPaymentNotice } =
     usePaymentNotice();
   const { paymentPhase, setPaymentPhase, isPaymentOverlayOpen } =
     useCheckoutPaymentPhase();
 
   const {
-    quote,
-    isQuoteLoading,
-    isQuoteError,
-    quoteErrorMessage,
     refetchCart,
     invalidateCheckoutQuote,
     clearCartCache,
     onOrderPlaced,
     invalidateWalletCache,
+    ...quoteState
   } = useCheckoutQuoteState({
     addressId,
     shippingMethodByVendor,
@@ -78,25 +77,23 @@ export function usePlaceOrderWithRazorpay() {
   });
 
   const handleOrderPlaced = useResetCheckoutOnOrderPlaced(onOrderPlaced);
-
   const handlePlaceOrder = async (method: string) => {
+    const { quote, isQuoteLoading, isQuoteError } = quoteState;
     const blocked =
       !addressId ||
-      !quote ||
+      !quote?.quoteRevision ||
+      placing.current ||
       isQuoteLoading ||
       isQuoteError ||
       paymentPhase !== "idle" ||
-      placeOrder.isPending;
+      placement.isPending;
     if (blocked) return;
+    placing.current = true;
     resetNotice();
-    await awaitPendingRestores();
 
-    try {
-      await recoverPendingCheckout({ silent: true });
-    } catch {
-      // Recovery failed; place order may still surface a clearer error.
-    }
-
+    await awaitPendingRestores()
+      .then(() => recoverPendingCheckout({ silent: true }))
+      .catch(() => undefined);
     setPaymentPhase("placing");
 
     try {
@@ -110,13 +107,17 @@ export function usePlaceOrderWithRazorpay() {
           giftWrap,
           giftMessage,
           expectedGrandTotal: quote.grandTotal,
+          quoteRevision: quote.quoteRevision,
         });
 
-      const result = await placeOrder.mutateAsync(payload);
+      const result = await placement.submit(payload);
+      if (!result) {
+        setPaymentPhase("redirecting");
+        return;
+      }
       pendingOrderIdRef.current = result.orderId;
 
       if (apiWalletAmount > 0) invalidateWalletCache();
-
       await handleOrderPlacementSuccess({
         result,
         apiPaymentMethod,
@@ -132,16 +133,15 @@ export function usePlaceOrderWithRazorpay() {
     } catch (err) {
       setPaymentPhase("idle");
       await handlePlaceOrderError(err, pendingOrderIdRef.current);
+    } finally {
+      placing.current = false;
     }
   };
 
   return {
     handlePlaceOrder,
-    quote,
-    isQuoteLoading,
-    isQuoteError,
-    quoteErrorMessage,
-    isPending: placeOrder.isPending,
+    ...quoteState,
+    isPending: placement.isPending,
     paymentPhase,
     isPaymentOverlayOpen,
     paymentNotice,

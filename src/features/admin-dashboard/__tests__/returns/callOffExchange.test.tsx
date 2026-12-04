@@ -52,3 +52,22 @@ describe("calling off an approved exchange", () => {
     expect(screen.getByRole("dialog")).toHaveTextContent("held out of stock");
   });
 });
+
+describe("recording receipt", () => {
+  it("tells an exchange approver to dispatch the replacement", async () => {
+    show(row("PICKUP_SCHEDULED"));
+    await userEvent.setup().click(action(LABELS.returnMarkReceived)!);
+    expect(screen.getByRole("dialog")).toHaveTextContent(
+      "You can then dispatch the replacement.",
+    );
+    expect(screen.getByRole("dialog")).not.toHaveTextContent("refund");
+  });
+
+  it("explains the refund when recording receipt for a refund return", async () => {
+    show(row("PICKUP_SCHEDULED", "REFUND"));
+    await userEvent.setup().click(action(LABELS.returnMarkReceived)!);
+    expect(screen.getByRole("dialog")).toHaveTextContent(
+      "This issues the customer's refund.",
+    );
+  });
+});

@@ -28,6 +28,9 @@ interface AnalyticsOpsQueuesProps {
   pendingProducts: number;
   pendingVendors: number;
   pendingReviews: number;
+  pendingReturns: number;
+  openTickets: number;
+  pendingRto: number;
 }
 
 const ALL_QUEUES: QueueDef[] = [
@@ -79,6 +82,9 @@ export function AnalyticsOpsQueues({
   pendingProducts,
   pendingVendors,
   pendingReviews,
+  pendingReturns,
+  openTickets,
+  pendingRto,
 }: AnalyticsOpsQueuesProps) {
   const { hasAnyPermission } = usePermissions();
 
@@ -91,6 +97,9 @@ export function AnalyticsOpsQueues({
     products: pendingProducts,
     vendors: pendingVendors,
     reviews: pendingReviews,
+    returns: pendingReturns,
+    tickets: openTickets,
+    rto: pendingRto,
   };
 
   const hasAttention = visibleQueues.some((q) => (counts[q.key] ?? 0) > 0);

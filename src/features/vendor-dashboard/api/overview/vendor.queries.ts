@@ -55,11 +55,16 @@ export function useVendorSummary(targetVendorId?: string) {
 }
 
 export function useVendorAnalytics(targetVendorId?: string) {
+  const ownVendorId = useAuthStore((s) => s.currentUser?.vendorId);
+  const vendorId = targetVendorId ?? ownVendorId;
   return useQuery({
-    queryKey: targetVendorId
-      ? [...vendorKeys.analytics(), targetVendorId]
-      : vendorKeys.analytics(),
+    queryKey: [
+      ...vendorKeys.analytics(),
+      targetVendorId ? "admin" : "self",
+      vendorId,
+    ],
     queryFn: () => vendorApi.analytics(targetVendorId),
+    enabled: Boolean(vendorId),
   });
 }
 

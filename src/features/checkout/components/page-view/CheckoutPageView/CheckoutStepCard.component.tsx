@@ -119,6 +119,11 @@ export function CheckoutStepCard({
                   groupedByVendor={groupedByVendor}
                   selectedMethods={shippingMethodByVendor}
                   pincode={pincode}
+                  quoteVendors={
+                    isQuoteLoading || isQuoteError
+                      ? undefined
+                      : quote?.vendorBreakdowns
+                  }
                   canContinue={shippingReady}
                   onSelect={onSelectShipping}
                   onContinue={onContinueToPayment}

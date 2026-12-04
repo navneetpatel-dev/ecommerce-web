@@ -156,9 +156,11 @@ export function buildReturnRowActions(
         dialogVariant="success"
         title={LABELS.confirmMarkReceivedTitle}
         description={formatLabel(
-          disputeBlocksRefund
-            ? LABELS.confirmDisputedReceiptBody
-            : LABELS.confirmMarkReceivedBody,
+          exchange
+            ? LABELS.confirmExchangeReceiptBody
+            : disputeBlocksRefund
+              ? LABELS.confirmDisputedReceiptBody
+              : LABELS.confirmMarkReceivedBody,
           { name },
         )}
         onConfirm={handleMarkReceived}
