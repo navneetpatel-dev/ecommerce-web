@@ -22,9 +22,12 @@ export const marketplaceRoleBlockedStyles = {
   accountEmail: "truncate text-caption text-ink-muted",
   rolePill:
     "inline-flex w-fit shrink-0 items-center rounded-full border border-brand/30 bg-brand-subtle px-3 py-0.5 text-caption font-semibold text-brand",
-  actionsStack: "flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap",
-  primaryAction: "w-full sm:w-auto",
-  secondaryAction: "w-full sm:w-auto",
-  ghostRow: "flex justify-center pt-1",
+  actionsStack: "space-y-4 pt-1",
+  primaryAction: "w-full",
+  dividerRow: "relative flex items-center py-1",
+  dividerLine: "w-full border-t border-line/70",
+  dividerText: "mx-auto shrink-0 bg-surface px-3 text-caption text-ink-faint",
+  secondaryGrid: "grid grid-cols-1 gap-2.5 sm:grid-cols-2",
+  secondaryAction: "w-full",
   footnote: "text-center text-caption text-ink-faint",
 } as const;

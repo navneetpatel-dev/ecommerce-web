@@ -52,7 +52,7 @@ describe("RoleSurfaceGuard marketplace isolation", () => {
     ).toHaveAttribute("href", "/admin");
     expect(
       screen.getByRole("button", {
-        name: /sign out & create customer account/i,
+        name: /sign out & register/i,
       }),
     ).toBeInTheDocument();
   });

@@ -102,31 +102,39 @@ export function MarketplaceRoleBlockedView({
                 </Link>
               </Button>
 
-              <Button
-                type="button"
-                variant="outline"
-                className={styles.secondaryAction}
-                loading={signingOutTarget === PATHS.register}
-                disabled={Boolean(signingOutTarget)}
-                onClick={() => void handleSignOutAndNavigate(PATHS.register)}
-              >
-                <UserPlus className="mr-1.5 h-4 w-4" aria-hidden="true" />
-                Sign out &amp; create customer account
-              </Button>
-            </div>
+              <div className={styles.dividerRow}>
+                <span aria-hidden="true" className={styles.dividerLine} />
+                <span className={styles.dividerText}>
+                  Or switch to a customer account
+                </span>
+                <span aria-hidden="true" className={styles.dividerLine} />
+              </div>
 
-            <div className={styles.ghostRow}>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                loading={signingOutTarget === PATHS.login}
-                disabled={Boolean(signingOutTarget)}
-                onClick={() => void handleSignOutAndNavigate(PATHS.login)}
-              >
-                <LogOut className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-                Sign out &amp; sign in with another account
-              </Button>
+              <div className={styles.secondaryGrid}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className={styles.secondaryAction}
+                  loading={signingOutTarget === PATHS.register}
+                  disabled={Boolean(signingOutTarget)}
+                  onClick={() => void handleSignOutAndNavigate(PATHS.register)}
+                >
+                  <UserPlus className="mr-1.5 h-4 w-4" aria-hidden="true" />
+                  Sign out &amp; register
+                </Button>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  className={styles.secondaryAction}
+                  loading={signingOutTarget === PATHS.login}
+                  disabled={Boolean(signingOutTarget)}
+                  onClick={() => void handleSignOutAndNavigate(PATHS.login)}
+                >
+                  <LogOut className="mr-1.5 h-4 w-4" aria-hidden="true" />
+                  Sign out &amp; sign in
+                </Button>
+              </div>
             </div>
           </CardContent>
         </Card>
