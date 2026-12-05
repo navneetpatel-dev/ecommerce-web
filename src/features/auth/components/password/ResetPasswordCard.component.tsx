@@ -1,6 +1,9 @@
 import { UseFormReturn } from "react-hook-form";
 import Link from "next/link";
-import { FormFieldFrame } from "@/shared/components/forms";
+import {
+  FormFieldFrame,
+  PasswordWithRequirements,
+} from "@/shared/components/forms";
 import { FormError } from "@/shared/components/forms/FormError.component";
 import { AuthFormCard } from "../shell/AuthFormCard.component";
 import { Button } from "@/shared/components/ui/button";
@@ -13,6 +16,7 @@ import { ResetLinkProblem } from "./ResetLinkProblem.component";
 interface ResetPasswordInput {
   token: string;
   newPassword: string;
+  confirmPassword: string;
 }
 
 interface ResetPasswordCardProps {
@@ -37,8 +41,10 @@ export function ResetPasswordCard({
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
   } = form;
+  const newPasswordValue = watch("newPassword") ?? "";
 
   return (
     <AuthFormCard
@@ -63,11 +69,26 @@ export function ResetPasswordCard({
           required
           error={errors.newPassword?.message}
         >
+          <PasswordWithRequirements value={newPasswordValue}>
+            <PasswordInputContainer
+              id="newPassword"
+              autoComplete="new-password"
+              error={!!errors.newPassword}
+              {...register("newPassword")}
+            />
+          </PasswordWithRequirements>
+        </FormFieldFrame>
+        <FormFieldFrame
+          label="Confirm new password"
+          htmlFor="confirmPassword"
+          required
+          error={errors.confirmPassword?.message}
+        >
           <PasswordInputContainer
-            id="newPassword"
+            id="confirmPassword"
             autoComplete="new-password"
-            error={!!errors.newPassword}
-            {...register("newPassword")}
+            error={!!errors.confirmPassword}
+            {...register("confirmPassword")}
           />
         </FormFieldFrame>
         {linkInvalid && error ? (

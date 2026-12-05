@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { wishlistApi } from "./wishlist.api";
 import { cartKeys, useCartDrawerStore } from "@/features/cart";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
+import { isWorkspaceRole } from "@/shared/utils/roles/roles";
 import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { notifyError } from "@/shared/stores/notifications/errorToast.store";
@@ -15,11 +16,12 @@ export const wishlistKeys = {
 
 export function useWishlist() {
   const accessToken = useAuthStore((s) => s.accessToken);
+  const role = useAuthStore((s) => s.currentUser?.role);
 
   return useQuery({
     queryKey: wishlistKeys.all,
     queryFn: () => wishlistApi.get(),
-    enabled: Boolean(accessToken),
+    enabled: Boolean(accessToken) && !isWorkspaceRole(role),
     retry: false,
   });
 }

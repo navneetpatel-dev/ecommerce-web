@@ -33,8 +33,9 @@ export function useRegisterForm() {
     registeredEmail: register.data?.user.email ?? null,
     onSubmit: (data: RegisterInput) => {
       form.clearErrors();
+      const { confirmPassword: _confirmPassword, ...payload } = data;
       register.mutate({
-        ...data,
+        ...payload,
         // Registered phone is stored as digits, matching the profile form.
         phone: data.phone?.trim()
           ? normalisePhoneNumber(data.phone)

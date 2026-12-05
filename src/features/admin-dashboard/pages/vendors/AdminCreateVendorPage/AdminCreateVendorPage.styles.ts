@@ -4,9 +4,9 @@ export const adminCreateVendorPageStyles = {
   kycPreviewBox:
     "rounded-xl border border-line bg-paper p-3 text-body-sm text-ink-muted",
   kycPreviewTitle: "font-medium text-ink",
-  kycPreviewList: "mt-1 flex flex-wrap gap-1.5",
+  kycPreviewList: "mt-2 flex flex-wrap gap-2",
   kycBadge:
-    "inline-flex items-center rounded bg-surface-raised px-2 py-0.5 text-caption font-medium text-ink",
+    "inline-flex items-center rounded-full border border-brand/25 bg-brand-subtle px-3 py-1 text-caption font-medium text-brand",
   mismatchWarning:
     "rounded-xl border border-warning bg-warning/10 p-3 text-body-sm text-ink",
   selectContent:

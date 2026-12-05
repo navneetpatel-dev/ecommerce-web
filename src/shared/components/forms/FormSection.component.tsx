@@ -8,6 +8,8 @@ interface FormSectionProps {
   children: ReactNode;
   /** Grid columns from `sm` breakpoint. Defaults to 2. Pass 1 for stacked, 3 for wide settings pages. */
   columns?: 1 | 2 | 3;
+  /** "plain" omits the outer card border/fill for sections already inside a Card. */
+  variant?: "card" | "plain";
   className?: string;
   contentClassName?: string;
 }
@@ -20,21 +22,30 @@ export function FormSection({
   hint,
   children,
   columns = 2,
+  variant = "card",
   className,
   contentClassName,
 }: FormSectionProps) {
+  const isPlain = variant === "plain";
   return (
     <section
       data-form-section
-      className={cn(formSectionStyles.section, className)}
+      className={cn(
+        isPlain ? formSectionStyles.plainSection : formSectionStyles.section,
+        className,
+      )}
     >
-      <header className={formSectionStyles.header}>
+      <header
+        className={
+          isPlain ? formSectionStyles.plainHeader : formSectionStyles.header
+        }
+      >
         <h3 className={formSectionStyles.title}>{title}</h3>
         {hint ? <p className={formSectionStyles.hint}>{hint}</p> : null}
       </header>
       <div
         className={cn(
-          formSectionStyles.content,
+          isPlain ? formSectionStyles.plainContent : formSectionStyles.content,
           columns === 3 && formSectionStyles.col3,
           columns === 2 && formSectionStyles.col2,
           columns === 1 && formSectionStyles.col1,

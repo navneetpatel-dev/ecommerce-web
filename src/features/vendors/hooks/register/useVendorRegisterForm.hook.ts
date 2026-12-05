@@ -3,11 +3,14 @@
 import { useWatch, type UseFormReturn } from "react-hook-form";
 import {
   VendorRegisterSchema,
+  VendorSignupSchema,
   type VendorRegisterInput,
 } from "../../schemas/register/vendor.schema";
 import { useVendorDocumentPreview } from "./useVendorDocumentPreview.hook";
+
 export function useVendorRegisterForm(
   form: UseFormReturn<VendorRegisterInput>,
+  isGuest = false,
 ) {
   const {
     register,
@@ -25,7 +28,8 @@ export function useVendorRegisterForm(
     values.panHolderName.trim().toLowerCase() !==
       values.accountHolderName.trim().toLowerCase(),
   );
-  const parsed = VendorRegisterSchema.safeParse(values);
+  const schema = isGuest ? VendorSignupSchema : VendorRegisterSchema;
+  const parsed = schema.safeParse(values);
   const canSubmit = parsed.success;
   const disableHint = parsed.success
     ? ""
@@ -38,16 +42,38 @@ export function useVendorRegisterForm(
         : categoryIds.filter((value) => value !== id),
       { shouldDirty: true, shouldValidate: true },
     );
+
+  const checklist = {
+    accountComplete: isGuest
+      ? Boolean(
+          values.name?.trim() &&
+          values.email?.trim() &&
+          values.password &&
+          values.confirmPassword === values.password,
+        )
+      : true,
+    businessComplete: Boolean(values.businessName?.trim() && values.entityType),
+    categoriesComplete: categoryIds.length > 0,
+    bankComplete: Boolean(
+      values.bankName?.trim() &&
+      values.accountHolderName?.trim() &&
+      values.accountNumber?.trim() &&
+      values.ifscCode?.trim(),
+    ),
+  };
+
   return {
     register,
     handleSubmit,
     control,
     errors,
+    hasEntityType: Boolean(values.entityType),
     categoryIds,
     toggleCategory,
     showNameWarning,
     canSubmit,
     disableHint,
+    checklist,
     ...preview,
   };
 }

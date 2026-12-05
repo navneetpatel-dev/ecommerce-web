@@ -31,7 +31,8 @@ export function useProfilePage() {
     isSuccess: changePassword.isSuccess,
     onSubmit: (data: ChangePasswordInput) => {
       form.clearErrors();
-      changePassword.mutate(data);
+      const { confirmPassword: _confirmPassword, ...payload } = data;
+      changePassword.mutate(payload);
     },
     resetSuccess: () => {
       changePassword.reset();

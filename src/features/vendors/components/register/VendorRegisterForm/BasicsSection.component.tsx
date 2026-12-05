@@ -64,6 +64,7 @@ export function VendorRegisterBasicsSection({
 }: VendorRegisterBasicsSectionProps) {
   return (
     <FormSection
+      variant="plain"
       title={LABELS.vendorRegisterSectionBasics}
       hint={LABELS.vendorRegisterSectionBasicsHint}
     >
@@ -99,18 +100,19 @@ export function VendorRegisterBasicsSection({
       </FormFieldFrame>
 
       <FormFieldFrame
-        label={LABELS.businessDescriptionOptional}
-        htmlFor="description"
-      >
-        <Textarea id="description" {...register("description")} />
-      </FormFieldFrame>
-
-      <FormFieldFrame
         label={LABELS.gstNumberOptional}
         htmlFor="gstNumber"
         error={errors.gstNumber?.message}
       >
         <Input id="gstNumber" {...register("gstNumber")} />
+      </FormFieldFrame>
+
+      <FormFieldFrame
+        label={LABELS.businessDescriptionOptional}
+        htmlFor="description"
+        className={styles.businessNameFrame}
+      >
+        <Textarea id="description" {...register("description")} />
       </FormFieldFrame>
     </FormSection>
   );

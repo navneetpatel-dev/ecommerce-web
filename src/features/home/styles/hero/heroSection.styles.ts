@@ -1,10 +1,11 @@
 export const heroSectionStyles = {
   section:
-    "relative w-full overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
+    "storefront-container relative outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
   srOnly: "sr-only",
-  slideWrapper: "relative min-h-[min(78vh,640px)] md:min-h-[min(82vh,720px)]",
+  slideWrapper:
+    "relative overflow-hidden min-h-[min(78vh,640px)] md:min-h-[min(82vh,720px)]",
   contentContainer:
-    "storefront-container relative z-10 flex h-full min-h-[min(78vh,640px)] flex-col justify-end pb-24 pt-16 md:min-h-[min(82vh,720px)] md:justify-center md:pb-24 md:pt-20",
+    "relative z-10 flex h-full min-h-[min(78vh,640px)] w-full flex-col justify-end px-6 pb-24 pt-16 md:min-h-[min(82vh,720px)] md:justify-center md:px-10 md:pb-24 md:pt-20 lg:px-14",
   motionContainer: "absolute inset-0 will-change-transform",
   innerOverflow: "absolute inset-0 overflow-hidden",
   motionImage: "absolute inset-0",

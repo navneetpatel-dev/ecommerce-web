@@ -18,6 +18,7 @@ export function VendorRegisterIdentitySection({
 }: VendorRegisterIdentitySectionProps) {
   return (
     <FormSection
+      variant="plain"
       title={LABELS.vendorRegisterSectionIdentity}
       hint={LABELS.vendorRegisterSectionIdentityHint}
     >

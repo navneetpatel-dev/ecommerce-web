@@ -4,6 +4,7 @@ import {
   FormSection,
   FormStack,
   FormActions,
+  PasswordWithRequirements,
 } from "@/shared/components/forms";
 import { FormError } from "@/shared/components/forms/FormError.component";
 import { Button } from "@/shared/components/ui/button";
@@ -32,8 +33,10 @@ export function ChangePasswordSection({
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
   } = form;
+  const newPasswordValue = watch("newPassword") ?? "";
 
   return (
     <FormStack>
@@ -77,11 +80,26 @@ export function ChangePasswordSection({
               required
               error={errors.newPassword?.message}
             >
+              <PasswordWithRequirements value={newPasswordValue}>
+                <PasswordInputContainer
+                  id="newPassword"
+                  autoComplete="new-password"
+                  error={!!errors.newPassword}
+                  {...register("newPassword")}
+                />
+              </PasswordWithRequirements>
+            </FormFieldFrame>
+            <FormFieldFrame
+              label="Confirm new password"
+              htmlFor="confirmPassword"
+              required
+              error={errors.confirmPassword?.message}
+            >
               <PasswordInputContainer
-                id="newPassword"
+                id="confirmPassword"
                 autoComplete="new-password"
-                error={!!errors.newPassword}
-                {...register("newPassword")}
+                error={!!errors.confirmPassword}
+                {...register("confirmPassword")}
               />
             </FormFieldFrame>
             <FormError error={error} fallback={LABELS.couldNotChangePassword} />

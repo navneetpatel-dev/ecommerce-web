@@ -32,6 +32,7 @@ export function VendorRegisterBankSection({
 }) {
   return (
     <FormSection
+      variant="plain"
       title="Payout account"
       hint="Provide the bank account to receive settlements after approval."
     >

@@ -1,4 +1,7 @@
-import { FormFieldFrame } from "@/shared/components/forms";
+import {
+  FormFieldFrame,
+  PasswordWithRequirements,
+} from "@/shared/components/forms";
 import { Input } from "@/shared/components/ui/input";
 import { CheckboxField } from "@/shared/components/forms/CheckboxField.component";
 import type { useAdminCreateUserDialog } from "./useAdminCreateUserDialog.hook";
@@ -11,8 +14,10 @@ export function AdminCreateUserAccessFields({
 }) {
   const {
     register,
+    watch,
     formState: { errors },
   } = vm.form;
+  const passwordValue = watch("password") ?? "";
   const isPasswordMode = vm.isPasswordMode;
   return (
     <>
@@ -72,11 +77,13 @@ export function AdminCreateUserAccessFields({
             error={errors.password?.message}
             required
           >
-            <Input
-              type="password"
-              placeholder="Minimum 8 characters"
-              {...register("password")}
-            />
+            <PasswordWithRequirements value={passwordValue}>
+              <Input
+                type="password"
+                placeholder="Minimum 8 characters"
+                {...register("password")}
+              />
+            </PasswordWithRequirements>
           </FormFieldFrame>
           <div className={styles.checkboxWrap}>
             <CheckboxField

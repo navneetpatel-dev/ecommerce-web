@@ -124,6 +124,19 @@ export const vendorsApi = {
       commissionRate?: number | null;
     },
   ) => apiClient.patch<VendorInfo>(API.vendors.detail(id), body),
+  signup: (
+    body: VendorRegisterBody & {
+      name: string;
+      email: string;
+      password: string;
+    },
+  ) =>
+    apiClient.post<
+      VendorRegisterResult & {
+        user: { id: string; email: string; name: string };
+        requiresVerification: boolean;
+      }
+    >(API.vendors.signup, body),
   register: (body: VendorRegisterBody) =>
     apiClient.post<VendorRegisterResult>(API.vendors.register, body),
   previewRequiredDocuments: (

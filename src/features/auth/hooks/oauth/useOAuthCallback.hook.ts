@@ -6,11 +6,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { authApi } from "../../api/auth/auth.api";
 import { cartApi, cartKeys } from "@/features/cart";
 import { clearClientGuestSessionCookie } from "@/features/cart";
-import {
-  useAuthStore,
-  postAuthPath,
-  defaultRouteForRole,
-} from "@/shared/stores/auth/auth.store";
+import { useAuthStore, postAuthPath } from "@/shared/stores/auth/auth.store";
+import { isWorkspaceRole } from "@/shared/utils/roles/roles";
 import { navigateReplace } from "@/shared/utils/navigation/navigate";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { persistSessionUser } from "@/shared/api/client/sessionAdapter";
@@ -61,23 +58,21 @@ export function useOAuthCallback() {
         setSession(accessToken, user);
         persistSession(accessToken, user);
 
-        try {
-          const cart = await cartApi.mergeGuest();
-          clearClientGuestSessionCookie();
-          if (cart) {
-            queryClient.setQueriesData({ queryKey: cartKeys.all }, cart);
-          } else {
+        if (!isWorkspaceRole(user.role as RoleName)) {
+          try {
+            const cart = await cartApi.mergeGuest();
+            clearClientGuestSessionCookie();
+            if (cart) {
+              queryClient.setQueriesData({ queryKey: cartKeys.all }, cart);
+            } else {
+              void queryClient.invalidateQueries({ queryKey: cartKeys.all });
+            }
+          } catch {
             void queryClient.invalidateQueries({ queryKey: cartKeys.all });
           }
-        } catch {
-          void queryClient.invalidateQueries({ queryKey: cartKeys.all });
         }
 
-        const destination =
-          redirect && redirect.startsWith("/")
-            ? redirect
-            : postAuthPath(user.role as RoleName, null) ||
-              defaultRouteForRole(user.role as RoleName);
+        const destination = postAuthPath(user.role as RoleName, redirect);
 
         navigateReplace(router, destination);
       } catch {

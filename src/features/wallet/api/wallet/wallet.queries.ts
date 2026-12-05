@@ -1,5 +1,6 @@
 import { useQuery, type QueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
+import { isWorkspaceRole } from "@/shared/utils/roles/roles";
 import { DEFAULT_PAGE_LIMIT } from "@/shared/constants/pagination/pagination";
 import { walletApi } from "./wallet.api";
 
@@ -32,10 +33,11 @@ export function invalidateWalletQueries(queryClient: QueryClient) {
  */
 export function useWalletBalance() {
   const accessToken = useAuthStore((s) => s.accessToken);
+  const role = useAuthStore((s) => s.currentUser?.role);
   return useQuery({
     queryKey: walletKeys.balance(),
     queryFn: () => walletApi.getBalance(),
-    enabled: Boolean(accessToken),
+    enabled: Boolean(accessToken) && !isWorkspaceRole(role),
     // Money moved on another device (or in another tab) should be visible the
     // moment the customer comes back and looks at it.
     refetchOnWindowFocus: true,
@@ -47,14 +49,12 @@ export function useWalletBalance() {
  */
 export function useWalletTransactions(page = 1, limit = DEFAULT_PAGE_LIMIT) {
   const accessToken = useAuthStore((s) => s.accessToken);
+  const role = useAuthStore((s) => s.currentUser?.role);
 
   return useQuery({
     queryKey: walletKeys.transactionsPage(page, limit),
     queryFn: () => walletApi.getTransactions({ page, limit }),
-    // Same token gate as `useWalletBalance` (see above). Its only mount surface
-    // is the `/wallet` page, which is behind `AuthGate` and so already has the
-    // token — this keeps one rule for every authed query in the app.
-    enabled: Boolean(accessToken),
+    enabled: Boolean(accessToken) && !isWorkspaceRole(role),
     placeholderData: (prev) => prev,
   });
 }

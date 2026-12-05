@@ -11,7 +11,11 @@ function Harness(props: {
   error: string | null;
 }) {
   const form = useForm({
-    defaultValues: { token: props.hasToken ? "t" : "", newPassword: "" },
+    defaultValues: {
+      token: props.hasToken ? "t" : "",
+      newPassword: "",
+      confirmPassword: "",
+    },
   });
   return (
     <ResetPasswordCard

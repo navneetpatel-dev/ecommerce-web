@@ -1,15 +1,19 @@
 "use client";
 
 import { useRoleSurfaceGate } from "@/shared/hooks/auth/useRoleSurfaceGate.hook";
+import { MarketplaceRoleBlockedView } from "./MarketplaceRoleBlockedView.component";
 
 /**
  * Enforces role surfaces for every route (see `useRoleSurfaceGate`).
- * Presentational shell: calls the gate hook and renders children only when
- * the current role may view this surface (Rule 1).
+ * Renders a role-specific restriction view when a Vendor or Super Admin visits
+ * a Marketplace route, and hides unauthorized routes during redirects.
  */
 export function RoleSurfaceGuard({ children }: { children: React.ReactNode }) {
-  const { shouldRender } = useRoleSurfaceGate();
+  const { shouldRender, blockedMarketplaceRole } = useRoleSurfaceGate();
 
+  if (blockedMarketplaceRole) {
+    return <MarketplaceRoleBlockedView role={blockedMarketplaceRole} />;
+  }
   if (!shouldRender) return null;
   return <>{children}</>;
 }

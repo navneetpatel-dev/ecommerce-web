@@ -8,7 +8,7 @@ export const headerStyles = {
     "sticky top-0 z-40 overflow-visible transition-all duration-200 h-[calc(3.5rem+env(safe-area-inset-top,0px))] pt-[env(safe-area-inset-top,0px)] lg:h-[calc(72px+env(safe-area-inset-top,0px))]",
   headerSolid: "bg-surface border-b border-line shadow-elevation-1",
   container:
-    "storefront-container flex h-full flex-nowrap items-center gap-1.5 sm:gap-3 lg:gap-4 2xl:gap-6",
+    "flex h-full w-full flex-nowrap items-center gap-1.5 px-4 sm:gap-3 md:px-6 lg:gap-4 2xl:gap-6 2xl:px-8",
   brandName:
     "min-w-0 shrink truncate text-[1.25rem] font-display font-semibold leading-none max-[399px]:text-[1.125rem] sm:text-[1.5rem] lg:text-[1.625rem] xl:text-[1.75rem]",
   brandNameSolid: "text-brand",

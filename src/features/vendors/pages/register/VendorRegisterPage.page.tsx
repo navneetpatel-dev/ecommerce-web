@@ -12,6 +12,10 @@ export function VendorRegisterPage() {
       onSubmit={page.onSubmit}
       error={page.error}
       isPending={page.isPending}
+      signedInCustomerEmail={page.signedInCustomerEmail}
+      isSigningOut={page.isSigningOut}
+      onSignOutCustomer={page.onSignOutCustomer}
+      signupSuccessEmail={page.signupSuccessEmail}
     />
   );
 }

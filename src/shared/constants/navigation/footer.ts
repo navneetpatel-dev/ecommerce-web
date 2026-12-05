@@ -7,7 +7,6 @@ export const FOOTER_SECTIONS = [
     links: [
       { href: PATHS.about, label: LABELS.about },
       { href: PATHS.contact, label: LABELS.contact },
-      { href: PATHS.blog, label: LABELS.blog },
     ],
   },
   {
@@ -27,11 +26,7 @@ export const FOOTER_SECTIONS = [
 
   {
     title: LABELS.sellOnMarketplace,
-    links: [
-      // The landing page explains selling first; sellers reach their dashboard from their own menu.
-      { href: PATHS.vendor.root, label: LABELS.sellWithUs },
-      { href: PATHS.vendor.register, label: LABELS.becomeSeller },
-    ],
+    links: [{ href: PATHS.vendor.register, label: LABELS.becomeSeller }],
   },
   {
     title: LABELS.connect,

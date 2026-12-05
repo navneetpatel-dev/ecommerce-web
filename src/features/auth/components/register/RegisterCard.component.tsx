@@ -1,6 +1,9 @@
 import { UseFormReturn } from "react-hook-form";
 import Link from "next/link";
-import { FormFieldFrame } from "@/shared/components/forms";
+import {
+  FormFieldFrame,
+  PasswordWithRequirements,
+} from "@/shared/components/forms";
 import { FormError } from "@/shared/components/forms/FormError.component";
 import { AuthFormCard } from "../shell/AuthFormCard.component";
 import { OAuthDivider } from "../oauth/OAuthDivider.component";
@@ -9,6 +12,11 @@ import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { PasswordInputContainer } from "@/shared/containers/forms/PasswordInputContainer.container";
 import { LABELS } from "@/shared/constants/labels";
+import { PATHS } from "@/shared/constants/paths/paths";
+import { useAuthStore } from "@/shared/stores/auth/auth.store";
+import { isWorkspaceRole } from "@/shared/utils/roles/roles";
+import { useLogout } from "../../api/auth/auth.queries";
+import { WorkspaceRegisterNotice } from "./WorkspaceRegisterNotice.component";
 import { useAuthReturnPath } from "@/shared/hooks/auth/useAuthReturnPath.hook";
 import type { RegisterInput } from "../../schemas/auth/auth.schema";
 import { RegisterTermsField } from "./RegisterTermsField.component";
@@ -35,6 +43,11 @@ export function RegisterCard({
   googleSignInEnabled = false,
 }: RegisterCardProps) {
   const { loginHref, returnPath } = useAuthReturnPath();
+  const currentUser = useAuthStore((s) => s.currentUser);
+  const logout = useLogout(PATHS.register);
+  const isWorkspaceSignedIn = Boolean(
+    currentUser && isWorkspaceRole(currentUser.role),
+  );
   const {
     register,
     handleSubmit,
@@ -44,6 +57,7 @@ export function RegisterCard({
   } = form;
 
   const acceptTerms = watch("acceptTerms");
+  const passwordValue = watch("password") ?? "";
   const handleAcceptedChange = (accepted: boolean) => {
     setValue("acceptTerms", accepted, {
       shouldValidate: true,
@@ -71,6 +85,17 @@ export function RegisterCard({
           )}
         </div>
       </AuthFormCard>
+    );
+  }
+
+  if (isWorkspaceSignedIn && currentUser) {
+    return (
+      <WorkspaceRegisterNotice
+        role={currentUser.role}
+        email={currentUser.email}
+        isPending={logout.isPending}
+        onSignOut={() => logout.mutate()}
+      />
     );
   }
 
@@ -136,13 +161,27 @@ export function RegisterCard({
           htmlFor="password"
           required
           error={errors.password?.message}
-          hint={LABELS.passwordMinLength}
+        >
+          <PasswordWithRequirements value={passwordValue}>
+            <PasswordInputContainer
+              id="password"
+              autoComplete="new-password"
+              error={!!errors.password}
+              {...register("password")}
+            />
+          </PasswordWithRequirements>
+        </FormFieldFrame>
+        <FormFieldFrame
+          label="Confirm password"
+          htmlFor="confirmPassword"
+          required
+          error={errors.confirmPassword?.message}
         >
           <PasswordInputContainer
-            id="password"
+            id="confirmPassword"
             autoComplete="new-password"
-            error={!!errors.password}
-            {...register("password")}
+            error={!!errors.confirmPassword}
+            {...register("confirmPassword")}
           />
         </FormFieldFrame>
         <FormError error={error} fallback={LABELS.registrationFailed} />

@@ -9,6 +9,8 @@ export {
 export type { FieldControlWiring } from "./fieldControl.context";
 export { FormActions } from "./FormActions.component";
 export { FormError } from "./FormError.component";
+export { PasswordRequirementsHint } from "./PasswordRequirementsHint.component";
+export { PasswordWithRequirements } from "./PasswordWithRequirements.component";
 export { CheckboxField } from "./CheckboxField.component";
 export { NumberInput } from "./NumberInput.component";
 export { NumberInputSteppers } from "./NumberInputSteppers.component";

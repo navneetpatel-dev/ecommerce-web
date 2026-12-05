@@ -1,11 +1,11 @@
 export const authPageShellStyles = {
   root: "relative isolate min-h-[100dvh] overflow-x-clip bg-paper",
   bgGradient1:
-    "pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_0%,color-mix(in_srgb,var(--brand-subtle)_55%,transparent),transparent_62%),radial-gradient(ellipse_80%_60%_at_100%_100%,color-mix(in_srgb,var(--accent-subtle)_40%,transparent),transparent_58%)]",
+    "pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_0%,color-mix(in_srgb,var(--brand-subtle)_55%,transparent),transparent_62%),radial-gradient(ellipse_80%_60%_at_100%_100%,color-mix(in_srgb,var(--accent-subtle)_40%,transparent),transparent_58%)]",
   bgGradient2:
-    "pointer-events-none absolute bottom-[12%] left-[8%] h-64 w-64 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_10%,transparent),transparent_70%)]",
+    "pointer-events-none fixed bottom-[12%] left-[8%] h-64 w-64 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_10%,transparent),transparent_70%)]",
   bgGradient3:
-    "pointer-events-none absolute right-[6%] top-[10%] h-56 w-56 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--brand)_12%,transparent),transparent_68%)]",
+    "pointer-events-none fixed right-[6%] top-[10%] h-56 w-56 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--brand)_12%,transparent),transparent_68%)]",
   topBar:
     "absolute inset-x-0 top-0 z-10 h-[calc(3.5rem+env(safe-area-inset-top,0px))] pt-[env(safe-area-inset-top,0px)] lg:h-[calc(72px+env(safe-area-inset-top,0px))]",
   topBarContainer: "storefront-container flex h-full items-center",
@@ -14,7 +14,7 @@ export const authPageShellStyles = {
   layoutGrid:
     "relative grid min-h-[100dvh] w-full lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.95fr)] lg:gap-8 xl:grid-cols-[minmax(0,1.15fr)_minmax(22rem,0.95fr)] xl:gap-10 2xl:gap-14",
   brandAside:
-    "relative hidden min-w-0 overflow-y-auto lg:flex lg:min-h-[100dvh]",
+    "relative hidden min-w-0 overflow-y-auto lg:sticky lg:top-0 lg:flex lg:h-[100dvh]",
   brandContent:
     "relative z-[1] flex min-h-[100dvh] w-full flex-col justify-between px-10 pb-10 pt-[calc(72px+env(safe-area-inset-top,0px))] 2xl:px-16 2xl:pb-12",
   brandBlock: "my-auto max-w-xl space-y-6 2xl:max-w-2xl 2xl:space-y-7",
@@ -30,7 +30,7 @@ export const authPageShellStyles = {
   mainCol:
     "relative flex min-h-[100dvh] min-w-0 flex-col items-center justify-center px-4 py-8 pt-16 outline-none sm:px-6 md:px-8 lg:px-10 lg:py-12 lg:pt-[calc(72px+env(safe-area-inset-top,0px))] 2xl:px-14",
   ambientBlob:
-    "pointer-events-none absolute inset-y-[8%] right-[6%] hidden w-[min(42%,18rem)] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--brand)_14%,transparent),transparent_70%)] blur-2xl lg:block",
+    "pointer-events-none fixed inset-y-[8%] right-[6%] hidden w-[min(42%,18rem)] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--brand)_14%,transparent),transparent_70%)] blur-2xl lg:block",
   formWrapper:
     "relative w-full max-w-[min(100%,28rem)] xl:max-w-[min(100%,26rem)] 2xl:max-w-[min(100%,28rem)]",
   formAnimation: "relative motion-safe:animate-[auth-rise_420ms_ease-out_both]",

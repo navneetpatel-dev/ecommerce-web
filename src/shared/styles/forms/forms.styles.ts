@@ -36,11 +36,14 @@ export const formFieldFrameStyles = {
 export const formSectionStyles = {
   section:
     "overflow-hidden rounded-md border border-line bg-surface shadow-card-hairline",
+  plainSection: "border-t border-line/70 pt-6 first:border-t-0 first:pt-0",
   header:
     "border-b border-line/80 bg-paper/50 px-4 py-4 sm:px-6 sm:py-5 lg:px-8",
+  plainHeader: "pb-4",
   title: "text-body font-semibold tracking-tight text-ink",
   hint: "mt-1 max-w-3xl text-body-sm text-ink-muted",
   content: "grid gap-5 p-4 sm:gap-x-6 sm:gap-y-6 sm:p-6 lg:gap-x-8 lg:p-8",
+  plainContent: "grid gap-5 sm:gap-x-6 sm:gap-y-5",
   col1: "grid-cols-1",
   col2: "sm:grid-cols-2",
   col3: "sm:grid-cols-2 xl:grid-cols-3",

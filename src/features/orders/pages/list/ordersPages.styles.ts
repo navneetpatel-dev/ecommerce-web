@@ -7,9 +7,25 @@ export const ordersPagesStyles = {
   historyErrorContainer: "storefront-container",
 
   // TrackingLookupPage
-  trackingContainer: "max-w-md mx-auto px-4 py-8 space-y-4",
-  trackingTitle: "text-[1.375rem] font-semibold text-ink",
-  trackingError: "text-body-sm text-danger",
+  trackingWrapper: "relative",
+  trackingGlow:
+    "pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
+  trackingContainer: "storefront-container relative py-8 md:py-12",
+  trackingInner: "mx-auto max-w-3xl space-y-6",
+  trackingHeader: "space-y-2 text-center sm:text-left",
+  trackingEyebrow:
+    "text-caption font-semibold uppercase tracking-[0.14em] text-brand",
+  trackingTitle:
+    "font-display text-[1.75rem] font-semibold tracking-tight text-ink sm:text-[2.25rem]",
+  trackingSubtitle: "text-body text-ink-muted",
+  trackingErrorCard:
+    "flex items-start gap-3 rounded-lg border border-danger/30 bg-danger-subtle px-4 py-3 text-body-sm text-danger",
+  trackingErrorIcon: "mt-0.5 h-4 w-4 shrink-0",
+  trackingErrorBody: "min-w-0 flex-1 space-y-1",
+  trackingErrorTitle: "font-medium text-danger",
+  trackingErrorActions: "flex flex-wrap items-center gap-3 pt-1",
+  trackingErrorLink:
+    "font-medium text-ink underline underline-offset-4 hover:text-brand",
 
   // OrderDetailPage
   detailNotFoundWrapper: "relative",

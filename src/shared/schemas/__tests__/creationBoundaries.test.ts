@@ -9,17 +9,17 @@ import {
 import { bankAccountFields } from "../bankAccount.schema";
 describe("creation boundary parity", () => {
   it.each([
-    ["a".repeat(72), true],
-    ["a".repeat(73), false],
-    ["😀".repeat(18), true],
-    ["😀".repeat(19), false],
-    ["é".repeat(36), true],
-    ["é".repeat(37), false],
+    ["Aa1!" + "a".repeat(68), true],
+    ["Aa1!" + "a".repeat(69), false],
+    ["Aa1!" + "😀".repeat(17), true],
+    ["Aa1!" + "😀".repeat(18), false],
+    ["Aa1!" + "é".repeat(34), true],
+    ["Aa1!" + "é".repeat(35), false],
   ])("validates UTF-8 password boundaries", (password, valid) =>
     expect(newPassword.safeParse(password).success).toBe(valid),
   );
   it("preserves password whitespace", () =>
-    expect(newPassword.parse("  ChosenPassword  ")).toBe("  ChosenPassword  "));
+    expect(newPassword.parse("  ChosenPass1!  ")).toBe("  ChosenPass1!  "));
   it("normalizes GSTIN while validating optional PIN and email bounds", () => {
     expect(optionalGstin.parse(" 27abcde1234f1z5 ")).toBe("27ABCDE1234F1Z5");
     expect(optionalPincode.safeParse("000000").success).toBe(false);

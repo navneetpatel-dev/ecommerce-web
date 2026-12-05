@@ -1,7 +1,10 @@
 "use client";
 
 import type { UseFormReturn } from "react-hook-form";
-import { FormFieldFrame } from "@/shared/components/forms";
+import {
+  FormFieldFrame,
+  PasswordWithRequirements,
+} from "@/shared/components/forms";
 import { CheckboxField } from "@/shared/components/forms/CheckboxField.component";
 import { Input } from "@/shared/components/ui/input";
 import type { AdminCreateVendorFormValues } from "./adminCreateVendor.schema";
@@ -107,11 +110,13 @@ export function VendorNewOwnerFields({
             error={errors.ownerPassword?.message}
             required
           >
-            <Input
-              type="password"
-              placeholder="Minimum 8 characters"
-              {...register("ownerPassword")}
-            />
+            <PasswordWithRequirements value={form.watch("ownerPassword") ?? ""}>
+              <Input
+                type="password"
+                placeholder="Minimum 8 characters"
+                {...register("ownerPassword")}
+              />
+            </PasswordWithRequirements>
           </FormFieldFrame>
           <FormFieldFrame label="Options">
             <CheckboxField

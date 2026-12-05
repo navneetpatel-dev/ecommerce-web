@@ -6,7 +6,9 @@ import {
 } from "@/shared/utils/navigation/profilePaths";
 import { useEffect, useMemo } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import type { RoleName } from "@/shared/constants/labels";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
+import { isWorkspaceRole } from "@/shared/utils/roles/roles";
 import {
   type AppSurface,
   deniedAccessRedirect,
@@ -18,13 +20,15 @@ interface UseRoleSurfaceGateResult {
   /** Whether children may render on this pass. */
   shouldRender: boolean;
   surface: AppSurface | null;
+  /** Set when a signed-in Vendor or Super Admin visits a Marketplace route. */
+  blockedMarketplaceRole: RoleName | null;
 }
 
 /**
  * Enforces role surfaces for every route (Rule 14: subscriptions and
  * routing effects live in hooks):
- * - Admin → /admin/* only (not storefront / vendor)
- * - Vendor → /vendor/* dashboard only (not storefront / admin)
+ * - Admin → /admin/* only (Marketplace shows custom blocked view)
+ * - Vendor → /vendor/* dashboard only (Marketplace shows custom blocked view)
  * - Customer → storefront only (not /admin /vendor)
  * - Guests → storefront + auth; /admin|/vendor → login
  */
@@ -46,6 +50,15 @@ export function useRoleSurfaceGate(): UseRoleSurfaceGateResult {
     () => isPathAllowedForRole(pathname, role, authenticated, isImpersonating),
     [authenticated, isImpersonating, pathname, role],
   );
+  const isBlockedMarketplace = Boolean(
+    authBootstrapped &&
+    !allowed &&
+    surface === "storefront" &&
+    authenticated &&
+    role &&
+    isWorkspaceRole(role) &&
+    !isImpersonating,
+  );
 
   useEffect(() => {
     if (!authBootstrapped) return;
@@ -53,10 +66,11 @@ export function useRoleSurfaceGate(): UseRoleSurfaceGateResult {
       router.replace(profilePathForRole(role, "security"));
       return;
     }
-    if (allowed) return;
+    if (allowed || isBlockedMarketplace) return;
     router.replace(deniedAccessRedirect(pathname, role, authenticated));
   }, [
     allowed,
+    isBlockedMarketplace,
     authBootstrapped,
     authenticated,
     pathname,
@@ -71,9 +85,17 @@ export function useRoleSurfaceGate(): UseRoleSurfaceGateResult {
     return {
       shouldRender: !(surface === "admin" || surface === "vendor"),
       surface,
+      blockedMarketplaceRole: null,
     };
   }
-  if (!credentialAllowed) return { shouldRender: false, surface };
-  if (!allowed && surface !== "auth") return { shouldRender: false, surface };
-  return { shouldRender: true, surface };
+  if (!credentialAllowed) {
+    return { shouldRender: false, surface, blockedMarketplaceRole: null };
+  }
+  if (isBlockedMarketplace && role) {
+    return { shouldRender: false, surface, blockedMarketplaceRole: role };
+  }
+  if (!allowed && surface !== "auth") {
+    return { shouldRender: false, surface, blockedMarketplaceRole: null };
+  }
+  return { shouldRender: true, surface, blockedMarketplaceRole: null };
 }

@@ -30,7 +30,7 @@ export const authApi = {
     apiClient.post<{ message: string }>(API.auth.requestOtp, { email }),
   verifyOtp: (email: string, code: string) =>
     apiClient.post<AuthResponse>(API.auth.verifyOtp, { email, code }),
-  register: (input: RegisterInput) =>
+  register: (input: Omit<RegisterInput, "confirmPassword">) =>
     apiClient.post<RegisterResponse>(API.auth.register, input),
   me: (signal?: AbortSignal) =>
     apiClient.get<CurrentUser>(API.auth.me, { signal }),
@@ -54,7 +54,7 @@ export const authApi = {
       API.auth.resendVerificationByEmail,
       { email },
     ),
-  changePassword: (input: ChangePasswordInput) =>
+  changePassword: (input: Omit<ChangePasswordInput, "confirmPassword">) =>
     apiClient.post<{
       message: string;
       session?: AuthResponse | null;

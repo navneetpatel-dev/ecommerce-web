@@ -30,7 +30,8 @@ export function useResetPasswordForm() {
 
   const onSubmit = (data: ResetPasswordInput) => {
     form.clearErrors();
-    resetPassword.mutate(data);
+    const { confirmPassword: _confirmPassword, ...payload } = data;
+    resetPassword.mutate(payload);
   };
 
   // The token is a hidden field, so an error on it would show nowhere: say the

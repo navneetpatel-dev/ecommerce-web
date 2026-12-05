@@ -87,12 +87,11 @@ export function isPathAllowedForRole(
     return authenticated && isVendorRole(role);
   }
 
-  // Public catalog storefront pages are viewable by any role
-  if (isPublicCatalogPath(pathname)) return true;
-
-  // Personal shopper routes (cart, checkout, orders, account):
+  // Storefront (catalog + shopper routes): guests and Customers only.
+  // Vendor and Super Admin accounts cannot access Marketplace; they must sign up
+  // with a separate Customer account.
   if (!authenticated) return true;
-  return isCustomerRole(role) || isVendorRole(role);
+  return isCustomerRole(role);
 }
 
 /** Where to send a user that opened a path outside their role surface. */

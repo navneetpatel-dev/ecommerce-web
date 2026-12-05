@@ -25,6 +25,7 @@ export const vendorsRoutes = {
     `/api/vendors/${encodeURIComponent(id)}/dashboard/summary`,
   adminDashboardAnalytics: (id: string, query = "") =>
     `/api/vendors/${encodeURIComponent(id)}/dashboard/analytics${query ? `?${query}` : ""}`,
+  signup: "/api/vendors/signup",
   register: "/api/vendors/register",
   documentRequirements: (query = "") =>
     `/api/vendors/document-requirements${query ? `?${query}` : ""}`,

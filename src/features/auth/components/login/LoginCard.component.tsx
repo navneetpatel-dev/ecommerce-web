@@ -1,5 +1,6 @@
 import { UseFormReturn } from "react-hook-form";
 import Link from "next/link";
+import { Store } from "lucide-react";
 import { LoginFormFields } from "./LoginFormFields.component";
 import { AuthFormCard } from "../shell/AuthFormCard.component";
 import { FormError } from "@/shared/components/forms/FormError.component";
@@ -8,15 +9,20 @@ import { OAuthButton } from "../oauth/OAuthButton.component";
 import { ResendVerificationByEmail } from "../verify-email/ResendVerificationByEmail.component";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
+import { PATHS } from "@/shared/constants/paths/paths";
 import type { LoginInput } from "../../schemas/auth/auth.schema";
 import { useLoginCard } from "../../hooks/login/useLoginCard.hook";
 import { useAuthReturnPath } from "@/shared/hooks/auth/useAuthReturnPath.hook";
 import {
+  AUTH_FOOTER_STACK,
   AUTH_FOOTER_TEXT,
   AUTH_FORM_ROOT,
   AUTH_LINK,
   AUTH_OAUTH_CONTAINER,
   AUTH_RETURN_NOTICE,
+  AUTH_SELLER_CALLOUT,
+  AUTH_SELLER_ICON,
+  AUTH_SELLER_LABEL,
   AUTH_SESSION_EXPIRED_NOTICE,
   AUTH_SUBMIT_BUTTON,
 } from "../../styles/login/loginCard.styles";
@@ -60,12 +66,23 @@ export function LoginCard({
       title={LABELS.welcomeBack}
       description={LABELS.logInToAccount}
       footer={
-        <p className={AUTH_FOOTER_TEXT}>
-          {LABELS.dontHaveAccount}{" "}
-          <Link href={registerHref} className={AUTH_LINK}>
-            {LABELS.register}
-          </Link>
-        </p>
+        <div className={AUTH_FOOTER_STACK}>
+          <p className={AUTH_FOOTER_TEXT}>
+            {LABELS.dontHaveAccount}{" "}
+            <Link href={registerHref} className={AUTH_LINK}>
+              {LABELS.register}
+            </Link>
+          </p>
+          <div className={AUTH_SELLER_CALLOUT}>
+            <span className={AUTH_SELLER_LABEL}>
+              <Store className={AUTH_SELLER_ICON} aria-hidden="true" />
+              Want to sell on Marketplace?
+            </span>
+            <Link href={PATHS.vendor.register} className={AUTH_LINK}>
+              {LABELS.becomeSeller}
+            </Link>
+          </div>
+        </div>
       }
     >
       <form method="post" onSubmit={onFormSubmit} className={AUTH_FORM_ROOT}>

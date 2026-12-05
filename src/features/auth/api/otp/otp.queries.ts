@@ -9,6 +9,7 @@ import {
   clearClientGuestSessionCookie,
 } from "@/features/cart";
 import { useAuthStore, postAuthPath } from "@/shared/stores/auth/auth.store";
+import { isWorkspaceRole } from "@/shared/utils/roles/roles";
 import { profilePathForRole } from "@/shared/utils/navigation/profilePaths";
 import { navigateReplace } from "@/shared/utils/navigation/navigate";
 import { persistSessionUser } from "@/shared/api/client/sessionAdapter";
@@ -38,12 +39,14 @@ export function useOtpLogin() {
       setSession(data.accessToken, data.user);
       persistSessionUser(data.user);
       useAuthStore.getState().setAuthBootstrapped(true);
-      try {
-        const cart = await cartApi.mergeGuest();
-        clearClientGuestSessionCookie();
-        queryClient.setQueriesData({ queryKey: cartKeys.all }, cart);
-      } catch {
-        void queryClient.invalidateQueries({ queryKey: cartKeys.all });
+      if (!isWorkspaceRole(data.user.role as RoleName)) {
+        try {
+          const cart = await cartApi.mergeGuest();
+          clearClientGuestSessionCookie();
+          queryClient.setQueriesData({ queryKey: cartKeys.all }, cart);
+        } catch {
+          void queryClient.invalidateQueries({ queryKey: cartKeys.all });
+        }
       }
       const nextPath = data.user.mustChangePassword
         ? profilePathForRole(data.user.role as RoleName, "security")

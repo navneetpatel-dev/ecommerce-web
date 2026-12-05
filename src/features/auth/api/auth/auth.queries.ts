@@ -3,6 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useAuthStore, postAuthPath } from "@/shared/stores/auth/auth.store";
+import { isWorkspaceRole } from "@/shared/utils/roles/roles";
 import { profilePathForRole } from "@/shared/utils/navigation/profilePaths";
 import { authApi } from "./auth.api";
 import {
@@ -59,11 +60,12 @@ export function useLogin() {
     onSuccess: async (data, variables) => {
       setSession(data.accessToken, data.user);
       persistSession(data.accessToken, data.user);
-      const cart = await absorbGuestCartAfterAuth(data.accessToken);
-      if (cart) {
-        queryClient.setQueriesData({ queryKey: cartKeys.all }, cart);
+      if (!isWorkspaceRole(data.user.role as RoleName)) {
+        const cart = await absorbGuestCartAfterAuth(data.accessToken);
+        if (cart) queryClient.setQueriesData({ queryKey: cartKeys.all }, cart);
+        else void queryClient.invalidateQueries({ queryKey: cartKeys.all });
       } else {
-        void queryClient.invalidateQueries({ queryKey: cartKeys.all });
+        useAuthStore.getState().setAuthBootstrapped(true);
       }
       const nextPath = data.user.mustChangePassword
         ? profilePathForRole(data.user.role as RoleName, "security")
@@ -80,11 +82,12 @@ export function useLogin() {
  */
 export function useRegister() {
   return useMutation({
-    mutationFn: (input: RegisterInput) => authApi.register(input),
+    mutationFn: (input: Omit<RegisterInput, "confirmPassword">) =>
+      authApi.register(input),
   });
 }
 
-export function useLogout() {
+export function useLogout(redirectTo: string = PATHS.login) {
   const queryClient = useQueryClient();
   const clearSession = useAuthStore((s) => s.clearSession);
   const router = useRouter();
@@ -107,14 +110,14 @@ export function useLogout() {
       clearPersistedSession();
       clearClientGuestSessionCookie();
       queryClient.clear();
-      navigateReplace(router, PATHS.login);
+      navigateReplace(router, redirectTo);
     },
     onError: () => {
       clearSession();
       clearPersistedSession();
       clearClientGuestSessionCookie();
       queryClient.clear();
-      navigateReplace(router, PATHS.login);
+      navigateReplace(router, redirectTo);
     },
   });
 }

@@ -13,20 +13,26 @@ export const LoginSchema = z.object({
   password: z.string().min(1, LABELS.passwordRequired),
 });
 
-export const RegisterSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .min(1, LABELS.emailRequired)
-    .max(255)
-    .email(LABELS.invalidEmail),
-  password: newPassword,
-  name: z.string().trim().min(1, LABELS.nameRequired).max(120),
-  phone: phoneField,
-  acceptTerms: z
-    .boolean()
-    .refine((value) => value, LABELS.agreeToTermsRequired),
-});
+export const RegisterSchema = z
+  .object({
+    email: z
+      .string()
+      .trim()
+      .min(1, LABELS.emailRequired)
+      .max(255)
+      .email(LABELS.invalidEmail),
+    password: newPassword,
+    confirmPassword: z.string().min(1, "Please confirm your password"),
+    name: z.string().trim().min(1, LABELS.nameRequired).max(120),
+    phone: phoneField,
+    acceptTerms: z
+      .boolean()
+      .refine((value) => value, LABELS.agreeToTermsRequired),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
 
 export const ForgotPasswordSchema = z.object({
   email: z
@@ -37,15 +43,27 @@ export const ForgotPasswordSchema = z.object({
     .email(LABELS.invalidEmail),
 });
 
-export const ResetPasswordSchema = z.object({
-  token: z.string(),
-  newPassword,
-});
+export const ResetPasswordSchema = z
+  .object({
+    token: z.string(),
+    newPassword,
+    confirmPassword: z.string().min(1, "Please confirm your password"),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
 
-export const ChangePasswordSchema = z.object({
-  currentPassword: z.string(),
-  newPassword,
-});
+export const ChangePasswordSchema = z
+  .object({
+    currentPassword: z.string(),
+    newPassword,
+    confirmPassword: z.string().min(1, "Please confirm your password"),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
 
 export const VerifyEmailSchema = z.object({
   token: z.string().min(1),
