@@ -48,7 +48,6 @@ export function BankDetailsSection({
       <FormFieldFrame
         label="Account Holder Name"
         hint="Name as registered with the bank"
-        className={styles.inputCol}
       >
         <Input
           value={bankDetails?.accountHolderName ?? ""}
@@ -57,11 +56,7 @@ export function BankDetailsSection({
         />
       </FormFieldFrame>
 
-      <FormFieldFrame
-        label="Bank Name"
-        hint="Full name of banking institution"
-        className={styles.inputCol}
-      >
+      <FormFieldFrame label="Bank Name" hint="Full name of banking institution">
         <Input
           value={bankDetails?.bankName ?? ""}
           onChange={handleBankNameChange}
@@ -72,7 +67,6 @@ export function BankDetailsSection({
       <FormFieldFrame
         label="Account Number"
         hint="Bank account number for payouts"
-        className={styles.inputCol}
       >
         <Input
           type="password"
@@ -92,7 +86,6 @@ export function BankDetailsSection({
       <FormFieldFrame
         label="Confirm Account Number"
         hint="Re-type account number for verification"
-        className={styles.inputCol}
       >
         <Input
           value={confirmAccount}
@@ -111,7 +104,6 @@ export function BankDetailsSection({
       <FormFieldFrame
         label="IFSC Code"
         hint="11-character Indian Financial System Code"
-        className={styles.inputCol}
       >
         <Input
           value={bankDetails?.ifscCode ?? ""}

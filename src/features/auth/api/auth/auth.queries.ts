@@ -69,7 +69,11 @@ export function useLogin() {
       }
       const nextPath = data.user.mustChangePassword
         ? profilePathForRole(data.user.role as RoleName, "security")
-        : postAuthPath(data.user.role as RoleName, variables.redirect);
+        : postAuthPath(
+            data.user.role as RoleName,
+            variables.redirect,
+            data.user.vendorStatus,
+          );
       navigateReplace(router, nextPath);
     },
   });

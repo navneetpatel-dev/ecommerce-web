@@ -35,10 +35,17 @@ export const useAuthStore = create<AuthState>((set) => ({
   setAuthBootstrapped: (authBootstrapped) => set({ authBootstrapped }),
 }));
 
-export function defaultRouteForRole(role: RoleName): string {
-  return defaultRouteForRoleFromSurface(role);
+export function defaultRouteForRole(
+  role: RoleName,
+  vendorStatus?: string | null,
+): string {
+  return defaultRouteForRoleFromSurface(role, vendorStatus);
 }
 
-export function postAuthPath(role: RoleName, redirect?: string | null): string {
-  return postAuthPathFromSurface(role, redirect);
+export function postAuthPath(
+  role: RoleName,
+  redirect?: string | null,
+  vendorStatus?: string | null,
+): string {
+  return postAuthPathFromSurface(role, redirect, vendorStatus);
 }

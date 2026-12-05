@@ -22,6 +22,7 @@ export function useVendorShopSettingsData(targetVendorId?: string) {
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const [bannerUrl, setBannerUrl] = useState<string | null>(null);
   const [businessName, setBusinessName] = useState("");
+  const [vendorStatus, setVendorStatus] = useState<string | null>(null);
   const [entityType, setEntityType] = useState<VendorEntityType | null>(null);
   const [categoryIds, setCategoryIds] = useState<string[]>([]);
   const [bankDetails, setBankDetails] = useState<VendorBankDetails | null>(
@@ -33,6 +34,7 @@ export function useVendorShopSettingsData(targetVendorId?: string) {
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const applyShop = useCallback((shop: ShopResponse) => {
+    setVendorStatus(shop.status ?? null);
     setReturnShippingFee(
       shop.returnShippingFee == null ? null : Number(shop.returnShippingFee),
     );
@@ -74,6 +76,7 @@ export function useVendorShopSettingsData(targetVendorId?: string) {
   return {
     vendorId,
     businessName,
+    vendorStatus,
     returnShippingFee,
     codEnabled,
     payoutFrequency,

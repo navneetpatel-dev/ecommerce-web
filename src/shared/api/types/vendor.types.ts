@@ -7,6 +7,8 @@ export interface VendorInfo {
   categoryIds?: string[];
   kycComplete?: boolean;
   status?: string;
+  rejectionReason?: string | null;
+  suspensionReason?: string | null;
   performanceScore?: number | null;
   returnShippingFee?: number | null;
   codEnabled?: boolean;

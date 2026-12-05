@@ -29,6 +29,7 @@ export function useVendorShopSettingsForm(targetVendorId?: string) {
   return {
     vendorId: data.vendorId,
     businessName: data.businessName,
+    vendorStatus: data.vendorStatus,
     returnShippingFee: data.returnShippingFee,
     codEnabled: data.codEnabled,
     payoutFrequency: data.payoutFrequency,

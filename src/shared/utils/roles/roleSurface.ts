@@ -25,11 +25,17 @@ export function isVendorWorkspacePath(pathname: string): boolean {
 }
 
 /** Default landing path for a signed-in role. */
-export function defaultRouteForRole(role: RoleName): string {
+export function defaultRouteForRole(
+  role: RoleName,
+  vendorStatus?: string | null,
+): string {
   if ((ADMIN_ROLES as readonly string[]).includes(role))
     return PATHS.admin.root;
-  if ((VENDOR_ROLES as readonly string[]).includes(role))
-    return PATHS.vendor.analytics;
+  if ((VENDOR_ROLES as readonly string[]).includes(role)) {
+    return vendorStatus && vendorStatus !== "APPROVED"
+      ? PATHS.vendor.shopSettings
+      : PATHS.vendor.analytics;
+  }
   return PATHS.home;
 }
 
@@ -99,6 +105,7 @@ export function deniedAccessRedirect(
   pathname: string,
   role: RoleName | null | undefined,
   authenticated: boolean,
+  vendorStatus?: string | null,
 ): string {
   const surface = surfaceForPath(pathname);
 
@@ -106,13 +113,24 @@ export function deniedAccessRedirect(
     return PATHS.loginWithRedirect(pathname);
   }
 
-  if (role) return defaultRouteForRole(role);
+  if (role) return defaultRouteForRole(role, vendorStatus);
   return PATHS.home;
 }
 
 /** Honor ?redirect= only when it stays inside that role's allowed surface. */
-export function postAuthPath(role: RoleName, redirect?: string | null): string {
-  const fallback = defaultRouteForRole(role);
+export function postAuthPath(
+  role: RoleName,
+  redirect?: string | null,
+  vendorStatus?: string | null,
+): string {
+  const fallback = defaultRouteForRole(role, vendorStatus);
+  if (
+    (VENDOR_ROLES as readonly string[]).includes(role) &&
+    vendorStatus &&
+    vendorStatus !== "APPROVED"
+  ) {
+    return PATHS.vendor.shopSettings;
+  }
   if (!redirect || !redirect.startsWith("/") || redirect.startsWith("//")) {
     return fallback;
   }
@@ -124,10 +142,16 @@ export function postAuthPath(role: RoleName, redirect?: string | null): string {
 export function homePathForContext(
   role: RoleName | null | undefined,
   pathname: string,
+  vendorStatus?: string | null,
 ): string {
   const surface = surfaceForPath(pathname);
   if (surface === "admin") return PATHS.admin.root;
-  if (surface === "vendor") return PATHS.vendor.analytics;
-  if (role && isWorkspaceRole(role)) return defaultRouteForRole(role);
+  if (surface === "vendor") {
+    return vendorStatus && vendorStatus !== "APPROVED"
+      ? PATHS.vendor.shopSettings
+      : PATHS.vendor.analytics;
+  }
+  if (role && isWorkspaceRole(role))
+    return defaultRouteForRole(role, vendorStatus);
   return PATHS.home;
 }

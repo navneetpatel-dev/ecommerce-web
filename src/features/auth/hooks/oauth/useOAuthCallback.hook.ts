@@ -72,7 +72,11 @@ export function useOAuthCallback() {
           }
         }
 
-        const destination = postAuthPath(user.role as RoleName, redirect);
+        const destination = postAuthPath(
+          user.role as RoleName,
+          redirect,
+          user.vendorStatus,
+        );
 
         navigateReplace(router, destination);
       } catch {

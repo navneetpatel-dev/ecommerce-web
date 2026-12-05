@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { ROLES } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
-import { isPathAllowedForRole, postAuthPath } from "../roleSurface";
+import {
+  homePathForContext,
+  isPathAllowedForRole,
+  postAuthPath,
+} from "../roleSurface";
 
 describe("roleSurface isolation", () => {
   it("blocks SUPER_ADMIN and VENDOR_OWNER from all storefront routes", () => {
@@ -36,6 +40,29 @@ describe("roleSurface isolation", () => {
     expect(postAuthPath(ROLES.VENDOR_OWNER, "/cart")).toBe(
       PATHS.vendor.analytics,
     );
+    expect(
+      postAuthPath(ROLES.VENDOR_OWNER, PATHS.vendor.analytics, "PENDING"),
+    ).toBe(PATHS.vendor.shopSettings);
+    expect(
+      postAuthPath(ROLES.VENDOR_OWNER, PATHS.vendor.analytics, "APPROVED"),
+    ).toBe(PATHS.vendor.analytics);
     expect(postAuthPath(ROLES.CUSTOMER, "/cart")).toBe("/cart");
+  });
+
+  it("routes unapproved vendors to shopSettings in homePathForContext", () => {
+    expect(
+      homePathForContext(
+        ROLES.VENDOR_OWNER,
+        PATHS.vendor.shopSettings,
+        "PENDING",
+      ),
+    ).toBe(PATHS.vendor.shopSettings);
+    expect(
+      homePathForContext(
+        ROLES.VENDOR_OWNER,
+        PATHS.vendor.shopSettings,
+        "APPROVED",
+      ),
+    ).toBe(PATHS.vendor.analytics);
   });
 });

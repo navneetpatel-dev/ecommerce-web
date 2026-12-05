@@ -122,4 +122,15 @@ describe("vendor sidebar by role", () => {
     signIn("CUSTOMER", []);
     expect(vendorHrefs()).toEqual([]);
   });
+
+  it.each(["PENDING", "REJECTED", "SUSPENDED"])(
+    "shows ONLY Shop Settings when vendor status is %s",
+    (vendorStatus) => {
+      signIn("VENDOR_OWNER", VENDOR, "v1");
+      useAuthStore.setState((s) => ({
+        currentUser: { ...s.currentUser!, vendorStatus },
+      }));
+      expect(vendorHrefs()).toEqual([V.shopSettings]);
+    },
+  );
 });

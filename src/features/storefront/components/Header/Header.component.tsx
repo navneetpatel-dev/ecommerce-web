@@ -75,8 +75,13 @@ export function Header({
   const pathname = usePathname();
 
   const homeHref = useMemo(
-    () => homePathForContext(currentUser?.role, pathname),
-    [currentUser?.role, pathname],
+    () =>
+      homePathForContext(
+        currentUser?.role,
+        pathname,
+        currentUser?.vendorStatus,
+      ),
+    [currentUser?.role, currentUser?.vendorStatus, pathname],
   );
 
   return (

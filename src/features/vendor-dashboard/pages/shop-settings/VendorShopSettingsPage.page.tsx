@@ -44,6 +44,7 @@ function ShopSettingsContent({ targetVendorId }: { targetVendorId?: string }) {
       onBehalf={Boolean(targetVendorId)}
       vendorId={settings.vendorId}
       businessName={settings.businessName}
+      vendorStatus={settings.vendorStatus}
       returnShippingFee={settings.returnShippingFee}
       codEnabled={settings.codEnabled}
       payoutFrequency={settings.payoutFrequency}

@@ -83,4 +83,17 @@ export const vendorShopSettingsFormStyles = {
 
   bankDetailsMismatchText: "mt-1 text-caption text-danger",
   ifscInput: "uppercase",
+
+  brandingGrid: "sm:col-span-2 grid grid-cols-1 gap-5 lg:grid-cols-2",
+  brandingCard:
+    "flex flex-col justify-between gap-4 rounded-xl border border-line bg-surface-raised/60 p-4 sm:p-5",
+  brandingCardHeader: "flex items-start justify-between gap-3",
+  brandingTitleWrap: "flex items-center gap-3 min-w-0",
+  brandingIconBox:
+    "flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-subtle text-brand ring-1 ring-brand/25",
+  brandingIcon: "size-4",
+  brandingTitle: "text-body font-semibold text-ink",
+  brandingMeta: "text-caption text-ink-muted",
+  brandingBadge:
+    "shrink-0 rounded-full border border-line bg-paper px-2.5 py-0.5 text-caption font-medium text-ink-muted",
 } as const;

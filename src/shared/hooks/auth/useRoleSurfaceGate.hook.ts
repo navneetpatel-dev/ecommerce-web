@@ -67,12 +67,20 @@ export function useRoleSurfaceGate(): UseRoleSurfaceGateResult {
       return;
     }
     if (allowed || isBlockedMarketplace) return;
-    router.replace(deniedAccessRedirect(pathname, role, authenticated));
+    router.replace(
+      deniedAccessRedirect(
+        pathname,
+        role,
+        authenticated,
+        currentUser?.vendorStatus,
+      ),
+    );
   }, [
     allowed,
     isBlockedMarketplace,
     authBootstrapped,
     authenticated,
+    currentUser?.vendorStatus,
     pathname,
     role,
     router,

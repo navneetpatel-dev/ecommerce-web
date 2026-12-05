@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { FormActions, FormStack } from "@/shared/components/forms";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
@@ -18,6 +19,7 @@ import { vendorShopSettingsFormStyles } from "../../../styles/shop-settings/vend
 interface VendorShopSettingsFormProps {
   vendorId: string;
   businessName: string;
+  vendorStatus?: string | null;
   returnShippingFee: number | null;
   codEnabled: boolean;
   payoutFrequency: VendorPayoutFrequency | null;
@@ -49,6 +51,7 @@ interface VendorShopSettingsFormProps {
 export function VendorShopSettingsForm({
   vendorId,
   businessName,
+  vendorStatus,
   returnShippingFee,
   codEnabled,
   payoutFrequency,
@@ -76,16 +79,33 @@ export function VendorShopSettingsForm({
   onSave,
   onClearOverride,
 }: VendorShopSettingsFormProps) {
+  const [kycIncomplete, setKycIncomplete] = useState(false);
+  const isVendorOnboarding =
+    !onBehalf && Boolean(vendorStatus) && vendorStatus !== "APPROVED";
+  const needsCategories = !entityType || categoryIds.length === 0;
+  const needsBankDetails = !savedAccountNumber;
+  const showCategories = !isVendorOnboarding || needsCategories;
+  const showUploads = !isVendorOnboarding;
+  const showFulfillment = !isVendorOnboarding;
+  const showBankDetails = !isVendorOnboarding || needsBankDetails;
+  const showKyc = isVendorOnboarding || Boolean(onBehalf) || kycIncomplete;
+  const showSaveActions =
+    showCategories || showUploads || showFulfillment || showBankDetails;
+
   return (
     <div className={vendorShopSettingsFormStyles.root}>
       <FormStack className={vendorShopSettingsFormStyles.stack}>
         <div className={vendorShopSettingsFormStyles.header}>
           <div className={vendorShopSettingsFormStyles.headerLeft}>
             <h2 className={vendorShopSettingsFormStyles.headerHeading}>
-              {LABELS.vendorShopSettings}
+              {isVendorOnboarding
+                ? LABELS.kycChecklist
+                : LABELS.vendorShopSettings}
             </h2>
             <p className={vendorShopSettingsFormStyles.headerDescription}>
-              {LABELS.vendorShopSettingsHint}
+              {isVendorOnboarding
+                ? LABELS.kycChecklistHint
+                : LABELS.vendorShopSettingsHint}
             </p>
             {businessName ? (
               <p className={vendorShopSettingsFormStyles.headerBusinessName}>
@@ -93,76 +113,96 @@ export function VendorShopSettingsForm({
               </p>
             ) : null}
           </div>
-          <Button
-            type="button"
-            className={vendorShopSettingsFormStyles.headerSubmitBtn}
-            disabled={saving}
-            onClick={onSave}
-          >
-            {LABELS.saveSettings}
-          </Button>
+          {showSaveActions ? (
+            <Button
+              type="button"
+              className={vendorShopSettingsFormStyles.headerSubmitBtn}
+              disabled={saving}
+              onClick={onSave}
+            >
+              {LABELS.saveSettings}
+            </Button>
+          ) : null}
         </div>
 
-        <CategoriesSection
-          entityType={entityType}
-          categoryIds={categoryIds}
-          saving={saving}
-          onEntityTypeChange={onEntityTypeChange}
-          onCategoryIdsChange={onCategoryIdsChange}
-          onSaveCategories={onSaveCategories}
-        />
+        {showCategories ? (
+          <CategoriesSection
+            vendorId={vendorId}
+            checklistKey={checklistKey}
+            onBehalf={onBehalf}
+            entityType={entityType}
+            categoryIds={categoryIds}
+            saving={saving}
+            onEntityTypeChange={onEntityTypeChange}
+            onCategoryIdsChange={onCategoryIdsChange}
+            onSaveCategories={onSaveCategories}
+            onKycIncompleteChange={setKycIncomplete}
+          />
+        ) : null}
 
-        <UploadsSection
-          vendorId={vendorId}
-          saving={saving}
-          logoUrl={logoUrl}
-          bannerUrl={bannerUrl}
-          onLogoUploaded={onLogoUploaded}
-          onBannerUploaded={onBannerUploaded}
-        />
+        {showUploads ? (
+          <UploadsSection
+            vendorId={vendorId}
+            saving={saving}
+            logoUrl={logoUrl}
+            bannerUrl={bannerUrl}
+            onLogoUploaded={onLogoUploaded}
+            onBannerUploaded={onBannerUploaded}
+          />
+        ) : null}
 
-        <KycChecklistSection
-          vendorId={vendorId}
-          saving={saving}
-          checklistKey={checklistKey}
-          onBehalf={onBehalf}
-        />
+        {showKyc ? (
+          <KycChecklistSection
+            vendorId={vendorId}
+            saving={saving}
+            checklistKey={checklistKey}
+            onBehalf={onBehalf}
+          />
+        ) : null}
 
-        <FulfillmentSection
-          returnShippingFee={returnShippingFee}
-          codEnabled={codEnabled}
-          payoutFrequency={payoutFrequency}
-          onReturnShippingFeeChange={onReturnShippingFeeChange}
-          onCodEnabledChange={onCodEnabledChange}
-          onPayoutFrequencyChange={onPayoutFrequencyChange}
-        />
+        {showFulfillment ? (
+          <FulfillmentSection
+            returnShippingFee={returnShippingFee}
+            codEnabled={codEnabled}
+            payoutFrequency={payoutFrequency}
+            onReturnShippingFeeChange={onReturnShippingFeeChange}
+            onCodEnabledChange={onCodEnabledChange}
+            onPayoutFrequencyChange={onPayoutFrequencyChange}
+          />
+        ) : null}
 
-        <BankDetailsSection
-          bankDetails={bankDetails ?? null}
-          onChange={onBankDetailsChange ?? (() => {})}
-          savedAccountNumber={savedAccountNumber}
-          confirmAccount={confirmAccountNumber}
-          onConfirmChange={onConfirmAccountNumberChange}
-        />
+        {showBankDetails ? (
+          <BankDetailsSection
+            bankDetails={bankDetails ?? null}
+            onChange={onBankDetailsChange ?? (() => {})}
+            savedAccountNumber={savedAccountNumber}
+            confirmAccount={confirmAccountNumber}
+            onConfirmChange={onConfirmAccountNumberChange}
+          />
+        ) : null}
 
-        <FormActions leading={message}>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={saving}
-            onClick={onClearOverride}
-          >
-            {LABELS.vendorReturnShippingFeeClear}
-          </Button>
-          <Button
-            type="button"
-            fullWidth="mobile"
-            disabled={saving}
-            onClick={onSave}
-          >
-            {LABELS.saveSettings}
-          </Button>
-        </FormActions>
+        {showSaveActions ? (
+          <FormActions leading={message}>
+            {showFulfillment ? (
+              <Button
+                type="button"
+                variant="outline"
+                disabled={saving}
+                onClick={onClearOverride}
+              >
+                {LABELS.vendorReturnShippingFeeClear}
+              </Button>
+            ) : null}
+            <Button
+              type="button"
+              fullWidth="mobile"
+              disabled={saving}
+              onClick={onSave}
+            >
+              {LABELS.saveSettings}
+            </Button>
+          </FormActions>
+        ) : null}
       </FormStack>
     </div>
   );

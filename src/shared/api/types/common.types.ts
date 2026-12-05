@@ -11,6 +11,7 @@ export interface CurrentUser {
   status?: string | null;
   permissions?: string[];
   vendorId: string | null;
+  vendorStatus?: string | null;
   emailVerified: boolean;
   mustChangePassword?: boolean;
   inviteRevokedAt?: string | null;

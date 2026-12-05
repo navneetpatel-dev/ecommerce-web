@@ -7,12 +7,17 @@ import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import { VendorLayoutContainer } from "../VendorLayoutContainer.container";
 
 let mockPath = "/vendor/dashboard/orders";
-vi.mock("next/navigation", () => ({ usePathname: () => mockPath }));
+const replace = vi.fn();
+vi.mock("next/navigation", () => ({
+  usePathname: () => mockPath,
+  useRouter: () => ({ replace }),
+}));
 
 function signIn(
   role: CurrentUser["role"],
   permissions: string[],
   vendorId: string | null,
+  vendorStatus?: string | null,
 ) {
   useAuthStore.setState({
     accessToken: "t",
@@ -24,6 +29,7 @@ function signIn(
       role,
       permissions,
       vendorId,
+      vendorStatus,
       emailVerified: true,
     },
   });
@@ -42,6 +48,7 @@ const denied = () => screen.queryByText(LABELS.accessDeniedHeading);
 const body = () => screen.queryByText("PAGE BODY");
 
 beforeEach(() => {
+  replace.mockReset();
   useAuthStore.setState({ accessToken: null, currentUser: null });
 });
 
@@ -91,5 +98,37 @@ describe("VendorLayoutContainer access", () => {
     signIn("CUSTOMER", [], null);
     renderAt(PATHS.vendor.profile);
     expect(body()).toBeInTheDocument();
+  });
+
+  it("redirects unapproved vendor from other dashboard routes to Shop Settings", () => {
+    signIn("VENDOR_OWNER", ["suborder.manage", "payout.view"], "v1", "PENDING");
+    renderAt(PATHS.vendor.orders);
+    expect(replace).toHaveBeenCalledWith(PATHS.vendor.shopSettings);
+    expect(body()).not.toBeInTheDocument();
+  });
+
+  it("shows approval status banner on Shop Settings when PENDING", () => {
+    signIn("VENDOR_OWNER", ["payout.view"], "v1", "PENDING");
+    renderAt(PATHS.vendor.shopSettings);
+    expect(body()).toBeInTheDocument();
+    expect(
+      screen.getByText(/store approval pending — complete your kyc/i),
+    ).toBeInTheDocument();
+  });
+
+  it("shows rejected banner with reason when REJECTED", () => {
+    signIn("VENDOR_OWNER", ["payout.view"], "v1", "REJECTED");
+    renderAt(PATHS.vendor.shopSettings);
+    expect(
+      screen.getByText(/store application needs attention/i),
+    ).toBeInTheDocument();
+  });
+
+  it("shows suspended banner when SUSPENDED", () => {
+    signIn("VENDOR_OWNER", ["payout.view"], "v1", "SUSPENDED");
+    renderAt(PATHS.vendor.shopSettings);
+    expect(
+      screen.getByText(/your store is currently suspended/i),
+    ).toBeInTheDocument();
   });
 });
