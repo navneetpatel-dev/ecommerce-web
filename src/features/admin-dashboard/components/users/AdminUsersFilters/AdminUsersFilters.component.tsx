@@ -7,7 +7,6 @@ import {
 } from "@/shared/components/filters";
 import { adminUsersFiltersLabels } from "@/shared/constants/labels/adminUsersFilters";
 import { ALL_STATUSES_VALUE } from "./UserStatusOptionsList.component";
-import { ALL_ROLES_VALUE } from "./UserRoleOptionsList.component";
 import { useAdminUsersFiltersHandlers } from "../../../hooks/users/useAdminUsersFiltersHandlers.hook";
 import { AdminListControlFilters } from "../../controls/AdminListControlFilters.component";
 import { AdminUsersFilterFields } from "./AdminUsersFilterFields.component";
@@ -23,17 +22,12 @@ export type AdminUsersControlFilters = {
 export type AdminUsersFiltersProps = {
   search: string;
   status: string;
-  roleId: string;
-  accountType: string;
   emailVerified: string;
   emailMarketingConsent: string;
   createdFrom: string;
   createdTo: string;
-  roles: { id: string; name: string }[];
   onSearchChange: (value: string) => void;
   onStatusChange: (value: string) => void;
-  onRoleIdChange: (value: string) => void;
-  onAccountTypeChange: (value: string) => void;
   onEmailVerifiedChange: (value: string) => void;
   onMarketingConsentChange: (value: string) => void;
   onCreatedFromChange: (value: string) => void;
@@ -52,17 +46,12 @@ export type AdminUsersFiltersProps = {
 export function AdminUsersFilters({
   search,
   status,
-  roleId,
-  accountType,
   emailVerified,
   emailMarketingConsent,
   createdFrom,
   createdTo,
-  roles,
   onSearchChange,
   onStatusChange,
-  onRoleIdChange,
-  onAccountTypeChange,
   onEmailVerifiedChange,
   onMarketingConsentChange,
   onCreatedFromChange,
@@ -77,20 +66,15 @@ export function AdminUsersFilters({
   handleOpenMobileSheet,
   handleCloseMobileSheet,
 }: AdminUsersFiltersProps) {
-  const { handleStatusChange, handleRoleIdChange } =
-    useAdminUsersFiltersHandlers({
-      onSearchChange,
-      onStatusChange,
-      onRoleIdChange,
-      onAccountTypeChange,
-      onEmailVerifiedChange,
-      onMarketingConsentChange,
-    });
+  const { handleStatusChange } = useAdminUsersFiltersHandlers({
+    onSearchChange,
+    onStatusChange,
+    onEmailVerifiedChange,
+    onMarketingConsentChange,
+  });
 
   const activeFilterCount =
     (status && status !== ALL_STATUSES_VALUE ? 1 : 0) +
-    (roleId && roleId !== ALL_ROLES_VALUE ? 1 : 0) +
-    (accountType ? 1 : 0) +
     (emailVerified ? 1 : 0) +
     (emailMarketingConsent ? 1 : 0) +
     (createdFrom ? 1 : 0) +
@@ -131,16 +115,11 @@ export function AdminUsersFilters({
       >
         <AdminUsersFilterFields
           status={status}
-          roleId={roleId}
-          accountType={accountType}
           emailVerified={emailVerified}
           emailMarketingConsent={emailMarketingConsent}
           createdFrom={createdFrom}
           createdTo={createdTo}
-          roles={roles}
           onStatusChange={handleStatusChange}
-          onRoleIdChange={handleRoleIdChange}
-          onAccountTypeChange={onAccountTypeChange}
           onEmailVerifiedChange={onEmailVerifiedChange}
           onMarketingConsentChange={onMarketingConsentChange}
           onCreatedFromChange={onCreatedFromChange}

@@ -21,13 +21,16 @@ import {
 } from "@/shared/constants/labels";
 import { adminEntityDetailLabels } from "@/shared/constants/labels/adminEntityDetail";
 import { formatDateTime } from "@/shared/utils/formatting/formatDate";
-import { cn } from "@/shared/utils/dom/cn";
 import type { CurrentUser } from "@/shared/api/types";
 import { UserAccountDataCard } from "../../components/controls/AdminSecurity/UserAccountDataCard.component";
 import { creationDeliveryStatus } from "../../utils/creationDeliveryStatus";
 import { creationOnboardingStatus } from "../../utils/creationOnboardingStatus";
 import { adminPanelStyles as panel } from "../../styles/controls/adminDetailLayout.styles";
 import { adminUserDetailStyles as styles } from "./adminUserDetail.styles";
+import {
+  ProfileDetailRow,
+  ProfileStatusPill,
+} from "./ProfileDetailRow.component";
 
 interface UserProfileTabProps {
   user: CurrentUser & {
@@ -78,127 +81,52 @@ export function UserProfileTab({
           ) : null}
         </div>
         <dl className={styles.dlList}>
-          <div className={styles.dlRow}>
-            <span
-              className={cn(styles.dtIconBox, styles.dtTone.brand)}
-              aria-hidden
-            >
-              <UserCheck className={styles.dtIcon} />
+          <ProfileDetailRow icon={UserCheck} tone="brand" label={LABELS.role}>
+            <span className={styles.rolePill}>
+              {ROLE_LABELS[user.role as RoleName] ?? user.role}
             </span>
-            <div className={styles.dlContent}>
-              <dt className={styles.dtLabel}>{LABELS.role}</dt>
-              <dd className={styles.dd}>
-                <span className={styles.rolePill}>
-                  {ROLE_LABELS[user.role as RoleName] ?? user.role}
-                </span>
-              </dd>
-            </div>
-          </div>
-
-          <div className={styles.dlRow}>
-            <span
-              className={cn(styles.dtIconBox, styles.dtTone.info)}
-              aria-hidden
-            >
-              <Phone className={styles.dtIcon} />
-            </span>
-            <div className={styles.dlContent}>
-              <dt className={styles.dtLabel}>{LABELS.phone}</dt>
-              <dd className={styles.dd}>{user.phone ?? "—"}</dd>
-            </div>
-          </div>
-
-          <div className={styles.dlRow}>
-            <span
-              className={cn(
-                styles.dtIconBox,
-                isVerified ? styles.dtTone.success : styles.dtTone.warning,
-              )}
-              aria-hidden
-            >
-              <BadgeCheck className={styles.dtIcon} />
-            </span>
-            <div className={styles.dlContent}>
-              <dt className={styles.dtLabel}>Verification</dt>
-              <dd className={styles.dd}>
-                <span
-                  className={cn(
-                    styles.statusPill,
-                    isVerified
-                      ? styles.statusPillSuccess
-                      : styles.statusPillWarning,
-                  )}
-                >
-                  {verification}
-                </span>
-              </dd>
-            </div>
-          </div>
-
-          <div className={styles.dlRow}>
-            <span
-              className={cn(styles.dtIconBox, styles.dtTone.neutral)}
-              aria-hidden
-            >
-              <Mail className={styles.dtIcon} />
-            </span>
-            <div className={styles.dlContent}>
-              <dt className={styles.dtLabel}>Last Invite</dt>
-              <dd className={styles.dd}>{lastInvite}</dd>
-            </div>
-          </div>
-
-          <div className={styles.dlRowWide}>
-            <span
-              className={cn(styles.dtIconBox, styles.dtTone.brand)}
-              aria-hidden
-            >
-              <UserCog className={styles.dtIcon} />
-            </span>
-            <div className={styles.dlContent}>
-              <dt className={styles.dtLabel}>Created By</dt>
-              <dd className={styles.dd}>{createdBy}</dd>
-            </div>
-          </div>
-
+          </ProfileDetailRow>
+          <ProfileDetailRow icon={Phone} tone="info" label={LABELS.phone}>
+            {user.phone ?? "—"}
+          </ProfileDetailRow>
+          <ProfileDetailRow
+            icon={BadgeCheck}
+            tone={isVerified ? "success" : "warning"}
+            label="Verification"
+          >
+            <ProfileStatusPill good={isVerified}>
+              {verification}
+            </ProfileStatusPill>
+          </ProfileDetailRow>
+          <ProfileDetailRow icon={Mail} tone="neutral" label="Last Invite">
+            {lastInvite}
+          </ProfileDetailRow>
+          <ProfileDetailRow icon={UserCog} tone="brand" label="Created By" wide>
+            {createdBy}
+          </ProfileDetailRow>
           {user.createdAt ? (
-            <div className={styles.dlRow}>
-              <span
-                className={cn(styles.dtIconBox, styles.dtTone.info)}
-                aria-hidden
-              >
-                <Calendar className={styles.dtIcon} />
-              </span>
-              <div className={styles.dlContent}>
-                <dt className={styles.dtLabel}>{LABELS.createdAt}</dt>
-                <dd className={styles.dd}>{formatDateTime(user.createdAt)}</dd>
-              </div>
-            </div>
+            <ProfileDetailRow
+              icon={Calendar}
+              tone="info"
+              label={LABELS.createdAt}
+            >
+              {formatDateTime(user.createdAt)}
+            </ProfileDetailRow>
           ) : null}
-
           {user.vendorId ? (
-            <div className={styles.dlRow}>
-              <span
-                className={cn(styles.dtIconBox, styles.dtTone.brand)}
-                aria-hidden
+            <ProfileDetailRow
+              icon={Store}
+              tone="brand"
+              label={adminEntityDetailLabels.linkedVendor}
+            >
+              <Link
+                href={`/admin/vendors/${user.vendorId}`}
+                className={styles.vendorInlineLink}
               >
-                <Store className={styles.dtIcon} />
-              </span>
-              <div className={styles.dlContent}>
-                <dt className={styles.dtLabel}>
-                  {adminEntityDetailLabels.linkedVendor}
-                </dt>
-                <dd className={styles.dd}>
-                  <Link
-                    href={`/admin/vendors/${user.vendorId}`}
-                    className={styles.vendorInlineLink}
-                  >
-                    <span>{adminEntityDetailLabels.viewVendor}</span>
-                    <ArrowUpRight className="size-3.5" aria-hidden />
-                  </Link>
-                </dd>
-              </div>
-            </div>
+                <span>{adminEntityDetailLabels.viewVendor}</span>
+                <ArrowUpRight className="size-3.5" aria-hidden />
+              </Link>
+            </ProfileDetailRow>
           ) : null}
         </dl>
       </section>
