@@ -10,6 +10,7 @@ import { AdminDataPage } from "../shared/AdminDataPage.page";
 import { AdminCreateVendorDialog } from "./AdminCreateVendorPage/AdminCreateVendorDialog.component";
 import { VendorApprovalQueue } from "./VendorApprovalQueue.page";
 import { AdminSectionTabs } from "../../components/shared/AdminSectionTabs.component";
+import { AdminListControlFilters } from "../../components/controls/AdminListControlFilters.component";
 import { AdminVendorsFilters } from "../../components/vendors/AdminVendorsFilters.component";
 import { useAdminVendorsPage } from "../../hooks/vendors/useAdminVendorsPage";
 import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
@@ -87,6 +88,13 @@ export function AdminVendorsPage({
         onToggleDesktop={page.filters.handleToggleDesktop}
         onCloseMobileSheet={page.filters.handleCloseMobileSheet}
       />
+      <AdminListControlFilters
+        kind="vendor"
+        tag={page.controlFilters.tag}
+        restricted={page.controlFilters.restricted}
+        onTagChange={page.controlFilters.onTagChange}
+        onRestrictedChange={page.controlFilters.onRestrictedChange}
+      />
       <AdminDataPage
         detailPresentation="vendor"
         title={page.title}
@@ -95,7 +103,12 @@ export function AdminVendorsPage({
         actions={page.actions}
         columnKeys={page.columnKeys}
         hideTitle
+        key={page.refreshNonce}
         fetchRowDetail={page.fetchDetail}
+        onRowClick={page.onRowClick}
+        exportActions={page.exportActions}
+        selectable={page.selectable}
+        bulkActions={page.bulkActions}
       />
     </div>
   );

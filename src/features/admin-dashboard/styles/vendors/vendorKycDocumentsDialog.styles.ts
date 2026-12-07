@@ -1,4 +1,7 @@
 export const vendorKycDocumentsDialogStyles = {
+  expiryRow: "flex flex-wrap items-center gap-2 text-body-sm",
+  expiryText: "text-ink-muted",
+  expiryExpired: "font-medium text-danger",
   dialogContent: "max-w-2xl",
   loadingText: "py-6 text-center text-body text-ink-muted",
   errorText: "py-6 text-center text-body text-danger",

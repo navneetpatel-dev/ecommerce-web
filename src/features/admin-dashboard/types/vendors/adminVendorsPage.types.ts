@@ -1,6 +1,7 @@
 import type { PermissionKey } from "@/shared/constants/permissions/permissions";
 import type { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import type { AdminListPageModel } from "../shared/adminListPage.types";
+import type { useAdminListControls } from "../../hooks/controls/useAdminListControls.hook";
 import type { useVendorApprovalQueue } from "../../hooks/vendors/useVendorApprovalQueue.hook";
 
 export interface AdminVendorsAllFiltersModel {
@@ -37,6 +38,9 @@ export interface AdminVendorsAllFiltersModel {
 
 export type AdminVendorsPageModel = AdminListPageModel & {
   gatePermission: PermissionKey[];
+  controlFilters: ReturnType<typeof useAdminListControls>;
+  /** Changes when a bulk action finishes, so the list loads again. */
+  refreshNonce: number;
   showApprovalQueue: boolean;
   pendingCount: number;
   allCount?: number;

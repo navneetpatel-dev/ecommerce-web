@@ -45,8 +45,18 @@ import { productQnaRoutes } from "./productQna.routes";
 import { giftCardsRoutes } from "./giftCards.routes";
 import { cashbackRoutes } from "./cashback.routes";
 import { exportsRoutes } from "./exports.routes";
+import {
+  adminNotesRoutes,
+  adminTagsRoutes,
+  adminUserControlsRoutes,
+  adminVendorControlsRoutes,
+} from "./adminControls.routes";
 
 export const API = {
+  adminNotes: adminNotesRoutes,
+  adminTags: adminTagsRoutes,
+  adminUserControls: adminUserControlsRoutes,
+  adminVendorControls: adminVendorControlsRoutes,
   auth: authRoutes,
   users: usersRoutes,
   usersMe: usersMeRoutes,

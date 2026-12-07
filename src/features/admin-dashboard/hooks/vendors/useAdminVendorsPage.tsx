@@ -6,11 +6,13 @@ import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { LABELS } from "@/shared/constants/labels";
 import { useUrlTabState } from "@/shared/hooks/navigation/useUrlTabState.hook";
 import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
-import { adminApi } from "../../api/analytics/admin.api";
+import { adminVendorListApi } from "../../api/controls/adminControls.api";
 import { usePendingVendors } from "../../api/analytics/admin.queries";
 import { usePermissions } from "@/shared/hooks/auth/usePermissions.hook";
 import { vendorsApi } from "@/features/vendors";
 import { renderVendorRowActions } from "../../components/vendors/VendorRowActions.component";
+import { useAdminListControls } from "../controls/useAdminListControls.hook";
+import { vendorListParams } from "../../utils/vendors/vendorListParams";
 import { useVendorApprovalQueue } from "./useVendorApprovalQueue.hook";
 import { useAdminVendorsFiltersState } from "./useAdminVendorsFiltersState.hook";
 import type { AdminDataRow } from "../shared/useAdminDataList.hook";
@@ -34,43 +36,24 @@ export function useAdminVendorsPage(
   const { data: pendingVendors } = usePendingVendors();
   const { filters, debouncedSearch, debouncedState } =
     useAdminVendorsFiltersState();
+  // The filters as one stable string, so the list loads again only when a filter changes.
+  const base = vendorListParams(filters, debouncedSearch, debouncedState);
+  const controls = useAdminListControls("vendor", base);
+  const baseKey = JSON.stringify(base);
+  const unfiltered = !debouncedSearch && filters.activeFilterCount === 0;
 
   const load = useCallback(
     async ({ page, limit }: { page: number; limit: number }) => {
-      const res = await adminApi.vendors({
+      const res = await adminVendorListApi.list({
         page,
         limit,
-        search: debouncedSearch || undefined,
-        status: filters.status || undefined,
-        entityType: filters.entityType || undefined,
-        kycVerified: filters.kycVerified || undefined,
-        codEnabled: filters.codEnabled || undefined,
-        payoutFrequency: filters.payoutFrequency || undefined,
-        state: debouncedState || undefined,
-        createdFrom: filters.createdFrom || undefined,
-        createdTo: filters.createdTo || undefined,
+        ...JSON.parse(baseKey),
+        ...controls.params,
       });
-      if (
-        !debouncedSearch &&
-        filters.activeFilterCount === 0 &&
-        typeof res.total === "number"
-      ) {
-        setAllCount(res.total);
-      }
+      if (unfiltered && typeof res.total === "number") setAllCount(res.total);
       return res;
     },
-    [
-      debouncedSearch,
-      debouncedState,
-      filters.status,
-      filters.entityType,
-      filters.kycVerified,
-      filters.codEnabled,
-      filters.payoutFrequency,
-      filters.createdFrom,
-      filters.createdTo,
-      filters.activeFilterCount,
-    ],
+    [baseKey, controls.params, unfiltered],
   );
 
   const approvalQueue = useVendorApprovalQueue();
@@ -129,6 +112,12 @@ export function useAdminVendorsPage(
       "rejectionReason",
       "suspensionReason",
     ],
+    onRowClick: controls.onRowClick,
+    exportActions: controls.exportActions,
+    selectable: true,
+    bulkActions: controls.bulkActions,
+    controlFilters: controls,
+    refreshNonce: controls.refreshNonce,
     showApprovalQueue,
     pendingCount,
     allCount,

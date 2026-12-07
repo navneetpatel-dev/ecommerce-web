@@ -25,6 +25,7 @@ interface VendorShopSettingsFormProps {
   codEnabled: boolean;
   payoutFrequency: VendorPayoutFrequency | null;
   bankDetails?: VendorBankDetails | null;
+  bankChangePending?: boolean;
   logoUrl: string | null;
   bannerUrl: string | null;
   entityType: VendorEntityType | null;
@@ -57,6 +58,7 @@ export function VendorShopSettingsForm({
   codEnabled,
   payoutFrequency,
   bankDetails,
+  bankChangePending,
   logoUrl,
   bannerUrl,
   entityType,
@@ -84,14 +86,11 @@ export function VendorShopSettingsForm({
   const isVendorOnboarding =
     !onBehalf && Boolean(vendorStatus) && vendorStatus !== "APPROVED";
   const needsCategories = !entityType || categoryIds.length === 0;
-  const needsBankDetails = !savedAccountNumber;
   const showCategories = !isVendorOnboarding || needsCategories;
-  const showUploads = !isVendorOnboarding;
-  const showFulfillment = !isVendorOnboarding;
-  const showBankDetails = !isVendorOnboarding || needsBankDetails;
+  const showSettings = !isVendorOnboarding;
+  const showBankDetails = !isVendorOnboarding || !savedAccountNumber;
   const showKyc = isVendorOnboarding || Boolean(onBehalf) || kycIncomplete;
-  const showSaveActions =
-    showCategories || showUploads || showFulfillment || showBankDetails;
+  const showSaveActions = showCategories || showSettings || showBankDetails;
 
   return (
     <div className={vendorShopSettingsFormStyles.root}>
@@ -119,7 +118,7 @@ export function VendorShopSettingsForm({
           />
         ) : null}
 
-        {showUploads ? (
+        {showSettings ? (
           <UploadsSection
             vendorId={vendorId}
             saving={saving}
@@ -139,7 +138,7 @@ export function VendorShopSettingsForm({
           />
         ) : null}
 
-        {showFulfillment ? (
+        {showSettings ? (
           <FulfillmentSection
             returnShippingFee={returnShippingFee}
             codEnabled={codEnabled}
@@ -153,6 +152,7 @@ export function VendorShopSettingsForm({
         {showBankDetails ? (
           <BankDetailsSection
             bankDetails={bankDetails ?? null}
+            changePending={bankChangePending === true}
             onChange={onBankDetailsChange ?? (() => {})}
             savedAccountNumber={savedAccountNumber}
             confirmAccount={confirmAccountNumber}
@@ -162,7 +162,7 @@ export function VendorShopSettingsForm({
 
         {showSaveActions ? (
           <FormActions leading={message}>
-            {showFulfillment ? (
+            {showSettings ? (
               <Button
                 type="button"
                 variant="outline"

@@ -14,6 +14,7 @@ interface KycChecklistItemsProps {
   onVerify: (item: KycChecklistItem) => void;
   onReject: (item: KycChecklistItem) => void;
   onUpload: (documentType: VendorDocumentType, url: string) => void;
+  onExpiryChanged?: () => void;
 }
 
 export function KycChecklistItems({
@@ -25,6 +26,7 @@ export function KycChecklistItems({
   onVerify,
   onReject,
   onUpload,
+  onExpiryChanged,
 }: KycChecklistItemsProps) {
   return (
     <ul className={styles.list}>
@@ -39,6 +41,7 @@ export function KycChecklistItems({
           onVerify={onVerify}
           onReject={onReject}
           onUpload={onUpload}
+          onExpiryChanged={onExpiryChanged}
         />
       ))}
     </ul>

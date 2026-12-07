@@ -43,6 +43,8 @@ export type VendorShop = {
   codEnabled?: boolean;
   payoutFrequency?: VendorPayoutFrequency | null;
   bankDetails?: VendorBankDetails | null;
+  /** True while a new payout account waits for a Super Admin; payouts still go to the old one. */
+  bankChangePending?: boolean;
 };
 
 export const vendorApi = {

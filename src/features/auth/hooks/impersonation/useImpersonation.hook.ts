@@ -26,13 +26,13 @@ export function useImpersonation() {
 
   const isImpersonating = Boolean(currentUser?.impersonatedBy);
 
-  const startImpersonation = async (userId: string) => {
+  const startImpersonation = async (userId: string, reason: string) => {
     setStarting(true);
     setError(null);
     try {
       const { accessToken: adminToken, currentUser: adminUser } =
         useAuthStore.getState();
-      const result = await authApi.impersonate(userId);
+      const result = await authApi.impersonate(userId, reason);
 
       if (typeof window !== "undefined" && adminToken && adminUser) {
         window.localStorage.setItem(
@@ -53,6 +53,8 @@ export function useImpersonation() {
 
   const exitImpersonation = () => {
     if (typeof window === "undefined") return;
+    // The server is told first, with the support token still in place, so that token dies at once.
+    void authApi.stopImpersonation().catch(() => undefined);
     const raw = window.localStorage.getItem(
       STORAGE_KEYS.IMPERSONATION_ORIGINAL_SESSION,
     );

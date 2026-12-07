@@ -32,6 +32,8 @@ export type KycChecklistItem = {
   verified: boolean;
   rejectionReason: string | null;
   verifiedById: string | null;
+  /** The day the document lapses (YYYY-MM-DD), if it has one. */
+  expiresAt?: string | null;
 };
 
 export type KycChecklist = {
