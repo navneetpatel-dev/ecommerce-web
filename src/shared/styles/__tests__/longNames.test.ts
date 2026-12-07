@@ -21,8 +21,8 @@ const NAMES: [string, RegExp][] = [
     /vendorName:\s*"([^"]*)"/,
   ],
   [
-    "features/admin-dashboard/components/orders/AdminOrderDetailDrawer.component.tsx",
-    /<p className="([^"]*)">\s*\{item\.productName\}/,
+    "features/admin-dashboard/styles/orders/adminOrderFulfillment.styles.ts",
+    /productName:\s*"([^"]*)"/,
   ],
 ];
 
