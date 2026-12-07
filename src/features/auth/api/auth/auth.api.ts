@@ -71,6 +71,9 @@ export const authApi = {
     apiClient.delete<void>(API.auth.session(family)),
   revokeOtherSessions: () => apiClient.delete<void>(API.auth.sessions),
   /** Support-only: issues a short-lived token impersonating the target user. */
-  impersonate: (userId: string) =>
-    apiClient.post<AuthResponse>(API.auth.impersonate(userId), {}),
+  impersonate: (userId: string, reason: string) =>
+    apiClient.post<AuthResponse>(API.auth.impersonate(userId), { reason }),
+  /** Ends the support session on the server, so its token stops working. */
+  stopImpersonation: () =>
+    apiClient.post<{ stopped: boolean }>(API.auth.impersonationStop, {}),
 };

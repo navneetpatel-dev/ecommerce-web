@@ -49,6 +49,7 @@ function ShopSettingsContent({ targetVendorId }: { targetVendorId?: string }) {
       codEnabled={settings.codEnabled}
       payoutFrequency={settings.payoutFrequency}
       bankDetails={settings.bankDetails}
+      bankChangePending={settings.bankChangePending}
       logoUrl={settings.logoUrl}
       bannerUrl={settings.bannerUrl}
       entityType={settings.entityType}

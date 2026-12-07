@@ -9,6 +9,11 @@ export interface VendorInfo {
   status?: string;
   rejectionReason?: string | null;
   suspensionReason?: string | null;
+  /** Admin views only. */
+  suspendedUntil?: string | null;
+  restrictedAt?: string | null;
+  restrictedReason?: string | null;
+  anonymizedAt?: string | null;
   performanceScore?: number | null;
   returnShippingFee?: number | null;
   codEnabled?: boolean;

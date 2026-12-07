@@ -1,30 +1,22 @@
 "use client";
-import { creationOnboardingStatus } from "../../utils/creationOnboardingStatus";
-import { creationDeliveryStatus } from "../../utils/creationDeliveryStatus";
 
-import Link from "next/link";
-import { useParams } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
 import { DetailQuerySkeleton } from "@/shared/components/Skeletons/DetailQuerySkeleton.component";
 import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.component";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
-import { Button } from "@/shared/components/ui/button";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
-import { LABELS, ROLE_LABELS, type RoleName } from "@/shared/constants/labels";
+import { USER_STATUS } from "@/shared/constants/statuses";
+import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
 import { adminEntityDetailLabels } from "@/shared/constants/labels/adminEntityDetail";
-import { formatOrderDate } from "@/shared/utils/formatting/orderFormat";
-import {
-  useAdminUser,
-  useAdminUserAddresses,
-  useAdminUserOrders,
-  useResendUserInvite,
-  useRevokeUserInvite,
-} from "../../api/users/users.queries";
-import { ImpersonateUserButton } from "../../components/users/ImpersonateUserButton.component";
-import { UserAddressesCard } from "./UserAddressesCard.component";
-import { UserRecentOrdersCard } from "./UserRecentOrdersCard.component";
+import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
+import { formatDateTime } from "@/shared/utils/formatting/formatDate";
+import { AdminDetailLayout } from "../../components/controls/AdminDetailLayout";
+import { RestrictedBanner } from "../../components/controls/RestrictedBanner.component";
+import { UserBlockedBanner } from "../../components/users/UserBlockedBanner.component";
+import { UserHeaderActions } from "../../components/users/UserHeaderActions.component";
+import { useAdminUserDetail } from "../../hooks/users/useAdminUserDetail.hook";
 import { adminUserDetailStyles } from "./adminUserDetail.styles";
+import { buildUserTabs } from "./userDetailTabs";
 
 export function AdminUserDetailPage() {
   return (
@@ -35,154 +27,66 @@ export function AdminUserDetailPage() {
 }
 
 function AdminUserDetailContent() {
-  const params = useParams<{ id: string }>();
-  const userId = params.id;
+  const page = useAdminUserDetail();
+  const { query, user } = page;
 
-  const userQuery = useAdminUser(userId);
-  const addressesQuery = useAdminUserAddresses(userId);
-  const ordersQuery = useAdminUserOrders(userId);
-  const resendInvite = useResendUserInvite(userId);
-  const revokeInvite = useRevokeUserInvite(userId);
-  const handleResendInvite = () => {
-    resendInvite.mutate();
-  };
-  const handleRevokeInvite = () => {
-    revokeInvite.mutate();
-  };
-
-  if (userQuery.isPending) {
+  if (query.isPending)
     return <DetailQuerySkeleton className={adminUserDetailStyles.skeleton} />;
-  }
-
-  const user = userQuery.data;
-  if (userQuery.isError || !user) {
+  if (query.isError || !user) {
     return (
       <div className={adminUserDetailStyles.emptyBox}>
         <QueryErrorAlert
-          error={userQuery.error}
+          error={query.error}
           fallback={adminEntityDetailLabels.userCouldNotLoadDetail}
-          onRetry={userQuery.refetch}
+          onRetry={query.refetch}
         />
       </div>
     );
   }
 
-  const addresses = addressesQuery.data ?? [];
-  const orders = ordersQuery.data?.items ?? [];
-  const roleDisplay = ROLE_LABELS[user.role as RoleName] ?? user.role;
-  const userPhoneDisplay = user.phone ?? "—";
-  const statusBadgeElement = user.status ? (
-    <StatusBadge status={user.status} />
+  const blocked = user.status === USER_STATUS.BLOCKED;
+  const banner = blocked ? (
+    <UserBlockedBanner user={user} />
+  ) : user.restrictedAt ? (
+    <RestrictedBanner reason={user.restrictedReason} />
   ) : null;
-
-  const createdAtRow = user.createdAt ? (
-    <>
-      <dt className={adminUserDetailStyles.dt}>{LABELS.createdAt}</dt>
-      <dd className={adminUserDetailStyles.dd}>
-        {formatOrderDate(user.createdAt)}
-      </dd>
-    </>
-  ) : null;
-
-  const linkedVendorRow = user.vendorId ? (
-    <>
-      <dt className={adminUserDetailStyles.dt}>
-        {adminEntityDetailLabels.linkedVendor}
-      </dt>
-      <dd>
-        <Button size="sm" variant="outline" asChild>
-          <Link href={`/admin/vendors/${user.vendorId}`}>
-            {adminEntityDetailLabels.viewVendor}
-          </Link>
-        </Button>
-      </dd>
-    </>
-  ) : null;
-
-  const createdByDisplay = user.createdByUser
-    ? `${user.createdByUser.name} (${user.createdByUser.email})`
-    : "Self-registered";
-
-  const {
-    description: verificationDisplay,
-    canResend: canResendInvite,
-    canRevoke: canRevokeInvite,
-  } = creationOnboardingStatus(user);
-
-  const lastInviteDisplay = user.lastInvite
-    ? `${creationDeliveryStatus(user.lastInvite)} (${formatOrderDate(user.lastInvite.sentAt ?? user.lastInvite.createdAt)})`
-    : "—";
-
   return (
-    <div className={adminUserDetailStyles.pageRoot}>
-      <Link href="/admin/users" className={adminUserDetailStyles.backLink}>
-        <ArrowLeft size={14} aria-hidden />
-        {adminEntityDetailLabels.backToUsers}
-      </Link>
-
-      <div className={adminUserDetailStyles.headerRow}>
-        <div className={adminUserDetailStyles.headerInfo}>
-          <h1 className={adminUserDetailStyles.title}>{user.name}</h1>
-          <p className={adminUserDetailStyles.emailText}>{user.email}</p>
-        </div>
-        {statusBadgeElement}
-      </div>
-
-      <div className={adminUserDetailStyles.actionsRow}>
-        <ImpersonateUserButton userId={user.id} />
-        {canResendInvite ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={resendInvite.isPending}
-            onClick={handleResendInvite}
-          >
-            {user.hasPassword === false
-              ? "Resend Setup Link"
-              : "Resend Verification Email"}
-          </Button>
-        ) : null}
-        {canRevokeInvite ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={revokeInvite.isPending}
-            onClick={handleRevokeInvite}
-          >
-            Revoke Setup Link
-          </Button>
-        ) : null}
-      </div>
-
-      <div className={adminUserDetailStyles.gridTwoCols}>
-        <section className={adminUserDetailStyles.cardSection}>
-          <h2 className={adminUserDetailStyles.cardSectionTitle}>
-            {adminEntityDetailLabels.profileDetails}
-          </h2>
-          <dl className={adminUserDetailStyles.dlGrid}>
-            <dt className={adminUserDetailStyles.dt}>{LABELS.role}</dt>
-            <dd className={adminUserDetailStyles.ddFlex}>
-              <span>{roleDisplay}</span>
-            </dd>
-            <dt className={adminUserDetailStyles.dt}>{LABELS.phone}</dt>
-            <dd className={adminUserDetailStyles.dd}>{userPhoneDisplay}</dd>
-            <dt className={adminUserDetailStyles.dt}>Verification</dt>
-            <dd className={adminUserDetailStyles.dd}>{verificationDisplay}</dd>
-            <dt className={adminUserDetailStyles.dt}>Last Invite</dt>
-            <dd className={adminUserDetailStyles.dd}>{lastInviteDisplay}</dd>
-            <dt className={adminUserDetailStyles.dt}>Created By</dt>
-            <dd className={adminUserDetailStyles.dd}>{createdByDisplay}</dd>
-            {createdAtRow}
-            {linkedVendorRow}
-          </dl>
-        </section>
-
-        <UserAddressesCard addresses={addresses} />
-      </div>
-
-      <UserRecentOrdersCard orders={orders} />
-    </div>
+    <AdminDetailLayout
+      backHref="/admin/users"
+      backLabel={adminEntityDetailLabels.backToUsers}
+      title={user.name}
+      subtitle={user.email}
+      badges={user.status ? <StatusBadge status={user.status} /> : null}
+      actions={
+        <UserHeaderActions
+          user={user}
+          readOnly={page.readOnly}
+          resending={page.resending}
+          revoking={page.revoking}
+          onResend={page.onResend}
+          onRevoke={page.onRevoke}
+          onChanged={page.onChanged}
+        />
+      }
+      banner={banner}
+      summary={[
+        {
+          label: adminControlsLabels.security.lastLogin,
+          value: user.lastLoginAt
+            ? formatDateTime(user.lastLoginAt)
+            : adminControlsLabels.security.neverSignedIn,
+        },
+        {
+          label: adminCustomerControlsLabels.restrict.badge,
+          value: user.restrictedAt ? "Yes" : "No",
+        },
+      ]}
+      tabs={buildUserTabs({
+        user,
+        readOnly: page.readOnly,
+        onChanged: page.onChanged,
+      })}
+      defaultTab="profile"
+    />
   );
 }

@@ -1,0 +1,44 @@
+"use client";
+
+import { Skeleton } from "@/shared/components/ui/skeleton";
+import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
+import { adminPanelStyles as panel } from "../../styles/controls/adminDetailLayout.styles";
+import { useCustomerAddresses } from "../../api/controls/customerControls.queries";
+import { CustomerAddressList } from "./CustomerAddressList.component";
+import { AdminSectionCard } from "./AdminSectionCard.component";
+
+const copy = adminCustomerControlsLabels.addresses;
+
+/** A customer's saved delivery addresses: correct, verify or blacklist them. */
+export function CustomerAddressesTab({
+  userId,
+  readOnly,
+}: {
+  userId: string;
+  readOnly: boolean;
+}) {
+  const query = useCustomerAddresses(userId);
+  const items = query.data ?? [];
+  return (
+    <AdminSectionCard
+      id={`addresses-${userId}`}
+      title={copy.title}
+      hint={copy.hint}
+      error={query.error}
+      errorFallback={copy.loadFailed}
+      onRetry={query.refetch}
+    >
+      {query.isPending ? (
+        <Skeleton className={panel.skeletonSm} />
+      ) : items.length === 0 ? (
+        <p className={panel.empty}>{copy.empty}</p>
+      ) : (
+        <CustomerAddressList
+          userId={userId}
+          addresses={items}
+          readOnly={readOnly}
+        />
+      )}
+    </AdminSectionCard>
+  );
+}

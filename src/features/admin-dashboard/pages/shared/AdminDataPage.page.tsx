@@ -10,7 +10,10 @@ import {
   type AdminDataRow,
   type AdminListLoadFn,
 } from "../../hooks/shared/useAdminDataList.hook";
-import { AdminDataListView } from "../../components/shared/AdminDataListView.component";
+import {
+  AdminDataListView,
+  type AdminDataListViewProps,
+} from "../../components/shared/AdminDataListView.component";
 
 import type { RecordDetailPresentation } from "@/shared/utils/formatting/recordDetailLayouts";
 
@@ -32,6 +35,9 @@ interface AdminDataPageProps {
   >;
   exportActions?: TableExportAction[];
   detailPresentation?: RecordDetailPresentation;
+  /** Row checkboxes with a bulk-action bar; off unless a list asks for it. */
+  selectable?: boolean;
+  bulkActions?: AdminDataListViewProps["bulkActions"];
 }
 
 export function AdminDataPage({
@@ -48,6 +54,8 @@ export function AdminDataPage({
   detailPresentation,
   detailFieldLinks,
   exportActions,
+  selectable,
+  bulkActions,
 }: AdminDataPageProps) {
   const stableLoad = useCallback<AdminListLoadFn>(
     (params) => load(params),
@@ -83,6 +91,8 @@ export function AdminDataPage({
         fetchRowDetail={fetchRowDetail}
         detailFieldLinks={detailFieldLinks}
         exportActions={exportActions}
+        selectable={selectable}
+        bulkActions={bulkActions}
       />
     </RequirePermission>
   );
