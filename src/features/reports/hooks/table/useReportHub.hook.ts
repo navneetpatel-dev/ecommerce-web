@@ -1,26 +1,12 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import { useWorkspaceFilterDrawer } from "@/shared/hooks/filters/useWorkspaceFilterDrawer.hook";
-import type { CategoryOptionData } from "@/features/products";
-import { formatWorkspaceDateRange } from "@/shared/utils/formatting/workspaceDateRange";
 import { LABELS } from "@/shared/constants/labels";
-import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
-import { defaultRange } from "./useReportHubHelpers/index";
-import {
-  reportsEngineApi,
-  type ReportFiltersInput,
-  type ReportRunResult,
-} from "../../api/table/reportsEngine.api";
 import { useReportCatalog } from "../filters/useReportCatalog/index";
+import { useReportRunner } from "./useReportRunner.hook";
+import { useReportHubFilters } from "./useReportHubFilters.hook";
 import { useReportExport } from "../export/useReportExport.hook";
-import { exportFilterDisableHint } from "../../utils/export/exportDisableHint";
+import { reportHubHints } from "../../utils/filters/reportHubHints";
 import { reportFilterSummary } from "../../utils/filters/reportFilterSummary";
-
-interface LoadedReport {
-  result: ReportRunResult;
-  dateLabel?: string;
-}
 
 export function useReportHub(options?: { preferAudience?: string }) {
   const {
@@ -32,136 +18,68 @@ export function useReportHub(options?: { preferAudience?: string }) {
     selected,
   } = useReportCatalog(options);
 
-  const [initialRange] = useState(defaultRange);
-  const [from, setFrom] = useState(initialRange.from);
-  const [to, setTo] = useState(initialRange.to);
-  const [vendorId, setVendorId] = useState("");
-  const [category, setCategory] = useState<CategoryOptionData | null>(null);
-  const [status, setStatus] = useState("");
-  const [page, setPage] = useState(1);
-  const [loadedReport, setLoadedReport] = useState<LoadedReport | null>(null);
-  const result = loadedReport?.result ?? null;
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const drawer = useWorkspaceFilterDrawer();
-  const showVendorFilter =
-    !options?.preferAudience && selected?.audience !== "customer";
-  const appliedVendorId = showVendorFilter ? vendorId : "";
-  const categoryId = category?.id ?? "";
-  const statusFilter = selected?.statusFilter;
-  const appliedStatus =
-    statusFilter === "action"
-      ? status.trim()
-      : statusFilter?.includes(status)
-        ? status
-        : "";
-  const currentOnly = Boolean(selected?.currentOnly);
-  const dateError = currentOnly
-    ? ""
-    : !from || !to
-      ? LABELS.reportDatesRequired
-      : from > to
-        ? LABELS.analyticsFiltersInvalidRange
-        : "";
-  const dateLabel = currentOnly
-    ? undefined
-    : dateError
-      ? LABELS.reportChooseDates
-      : formatWorkspaceDateRange(from, to);
-  const queryRange = currentOnly ? initialRange : { from, to };
-  const queryFrom = queryRange.from;
-  const queryTo = queryRange.to;
-
-  const buildFilters = useCallback(
-    () => ({
-      from: queryFrom,
-      to: queryTo,
-      vendorId: appliedVendorId || undefined,
-      categoryId: categoryId || undefined,
-      status: appliedStatus || undefined,
-    }),
-    [appliedVendorId, categoryId, queryFrom, appliedStatus, queryTo],
-  );
-
+  const filters = useReportHubFilters(selected, options?.preferAudience);
+  const {
+    appliedVendorId,
+    categoryId,
+    appliedStatus,
+    currentOnly,
+    dateError,
+    dateLabel,
+    queryFrom,
+    queryTo,
+    buildFilters,
+  } = filters;
   const exportHub = useReportExport(reportType, buildFilters);
-
-  /**
-   * Pagination and clearing filters leave the panel in its current position.
-   * A fresh load collapses the panel when rows came back and keeps it open on
-   * empty results or errors so the user can adjust filters straight away.
-   */
-  const load = (
-    nextPage = page,
-    syncPanel = true,
-    filters: ReportFiltersInput = buildFilters(),
-  ) => {
-    if (!reportType || dateError || loading || exportHub.controlsDisabled)
-      return;
-    setLoading(true);
-    setError(null);
-    exportHub.clearMessages();
-    reportsEngineApi
-      .run(reportType, {
-        ...filters,
-        page: nextPage,
-        limit: 50,
-      })
-      .then((data) => {
-        setLoadedReport({
-          result: data,
-          dateLabel: currentOnly
-            ? undefined
-            : formatWorkspaceDateRange(filters.from, filters.to),
-        });
-        setPage(nextPage);
-        if (syncPanel) {
-          if (data.rows.length === 0) drawer.open();
-          else drawer.close();
-        }
-      })
-      .catch((err) => {
-        setError(getApiErrorMessage(err, LABELS.reportLoadError));
-        if (syncPanel) drawer.open();
-      })
-      .finally(() => setLoading(false));
-  };
-
+  const {
+    page,
+    setPage,
+    loadedReport,
+    result,
+    loading,
+    error,
+    drawer,
+    load,
+    clear,
+  } = useReportRunner({
+    reportType,
+    dateError,
+    currentOnly,
+    blocked: exportHub.controlsDisabled,
+    buildFilters,
+    onStart: exportHub.clearMessages,
+  });
   const changeReportType = (type: string) => {
     setReportTypeState(type);
-    setStatus("");
+    filters.setStatus("");
     exportHub.clearMessages();
-    setLoadedReport(null);
-    setPage(1);
-    setError(null);
+    clear(true);
   };
 
   const { activeCount } = reportFilterSummary({
     selectedItem: selected ?? undefined,
-    from,
-    to,
+    from: filters.from,
+    to: filters.to,
     vendorId: appliedVendorId,
     categoryId,
     status: appliedStatus,
   });
-  const filterHint = loading
-    ? LABELS.reportWaitForLoad
-    : exportFilterDisableHint(exportHub);
-  const loadDisabled =
-    loading || !reportType || Boolean(dateError) || exportHub.controlsDisabled;
-  const exportDisabled = loading || !reportType || Boolean(dateError);
-  const loadHint =
-    filterHint ||
-    (!reportType ? LABELS.reportSelectToEnableFilters : dateError);
+  const { filterHint, loadDisabled, exportDisabled, loadHint } = reportHubHints(
+    {
+      loading,
+      reportType,
+      dateError,
+      controlsDisabled: exportHub.controlsDisabled,
+      exportHub,
+    },
+  );
   const clearFilters = () => {
-    setVendorId("");
-    setCategory(null);
-    setStatus("");
+    filters.clearValues();
     setPage(1);
     if (reportType && !dateError) {
       load(1, false, { from: queryFrom, to: queryTo });
     } else {
-      setLoadedReport(null);
-      setError(null);
+      clear();
       exportHub.clearMessages();
     }
   };
@@ -169,13 +87,13 @@ export function useReportHub(options?: { preferAudience?: string }) {
   const retry = () => load();
 
   return {
+    ...filters,
     catalog,
     catalogError,
     onRetryCatalog,
     reportType,
     setReportType: changeReportType,
     drawer,
-    showVendorFilter,
     activeCount,
     clearFilters:
       loading || exportHub.controlsDisabled ? undefined : clearFilters,
@@ -194,17 +112,6 @@ export function useReportHub(options?: { preferAudience?: string }) {
     loadFirstPage,
     retry,
     selected,
-    from,
-    setFrom,
-    to,
-    setTo,
-    vendorId,
-    setVendorId,
-    category,
-    setCategory,
-    status,
-    statusFilter,
-    setStatus,
     page,
     result: dateError ? null : result,
     loading,

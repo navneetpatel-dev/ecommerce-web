@@ -1,5 +1,7 @@
 export const dataTableStyles = {
   section: "min-w-0 space-y-5",
+  sectionFullscreen:
+    "fixed inset-0 z-50 m-0 h-screen w-screen overflow-y-auto bg-canvas p-6 shadow-2xl backdrop-blur-md animate-in fade-in-50 duration-200",
   /** Visually-hidden loading announcement paired with `aria-busy` on the section. */
   loadingHint: "sr-only",
   skeletonHeight: "h-12 w-full",

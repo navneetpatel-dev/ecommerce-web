@@ -5,7 +5,8 @@ import { LABELS } from "@/shared/constants/labels";
 import { cn } from "@/shared/utils/dom/cn";
 import { dataTableStyles } from "../../styles/data-table/dataTable.styles";
 import { DataTableBody } from "./DataTableBody.component";
-import { columnFieldKey } from "./utils.component";
+import { approvedDetailFields } from "./utils.component";
+import { shouldShowTableHeader } from "./dataTableHeaderVisibility";
 import { DataTableDetailDialog } from "./DataTableDetailDialog.component";
 import { DataTableFooter } from "./DataTableFooter.component";
 import { DataTableHeader } from "./DataTableHeader.component";
@@ -88,7 +89,6 @@ export function DataTable<T>({
     selectedIds: controlledSelectedIds,
     onSelectionChange,
   });
-  const { selectedIds, handleClearSelection } = selection;
   const rowActivation = useTableRowActivation({
     sortedRows,
     getRowId,
@@ -105,15 +105,14 @@ export function DataTable<T>({
   const resolvedAriaLabel =
     ariaLabel ?? (typeof title === "string" ? title : undefined);
 
-  const showSummary =
-    Boolean(pagination) &&
-    pagination?.total != null &&
-    pagination?.from != null &&
-    pagination?.to != null &&
-    pagination.total > 0;
-
-  const hasExtraHeaderTools =
-    enableDensityToggle || enableColumnVisibility || enableExport;
+  const showHeader = shouldShowTableHeader({
+    title,
+    onRefresh,
+    toolbar,
+    pagination,
+    hasExtraHeaderTools:
+      enableDensityToggle || enableColumnVisibility || enableExport,
+  });
   const headerToolbar = (
     <DataTableHeaderTools
       {...view}
@@ -122,7 +121,7 @@ export function DataTable<T>({
       enableColumnVisibility={enableColumnVisibility}
       enableExport={enableExport}
       sortedRows={sortedRows}
-      selectedIds={selectedIds}
+      selectedIds={selection.selectedIds}
       getRowId={getRowId}
       exportActions={exportActions}
       exportFilename={exportFilename}
@@ -137,16 +136,11 @@ export function DataTable<T>({
         aria-busy={loading || refreshing || undefined}
         className={cn(
           dataTableStyles.section,
-          isFullscreen &&
-            "fixed inset-0 z-50 m-0 h-screen w-screen overflow-y-auto bg-canvas p-6 shadow-2xl backdrop-blur-md animate-in fade-in-50 duration-200",
+          isFullscreen && dataTableStyles.sectionFullscreen,
           className,
         )}
       >
-        {(title ||
-          onRefresh ||
-          toolbar ||
-          hasExtraHeaderTools ||
-          showSummary) && (
+        {showHeader && (
           <DataTableHeader
             title={title}
             titleLevel={titleLevel}
@@ -187,9 +181,9 @@ export function DataTable<T>({
         <DataTableFooter
           pagination={pagination}
           selectable={selectable}
-          selectedIds={selectedIds}
+          selectedIds={selection.selectedIds}
           totalCount={pagination?.total ?? sortedRows.length}
-          onClearSelection={handleClearSelection}
+          onClearSelection={selection.handleClearSelection}
           bulkActions={bulkActions}
         />
 
@@ -198,10 +192,7 @@ export function DataTable<T>({
           enabled={rowDetails}
           detail={detail}
           fieldLinks={detailFieldLinks}
-          approvedFields={[
-            ...columns.map(columnFieldKey),
-            ...(detailFields ?? []),
-          ]}
+          approvedFields={approvedDetailFields(columns, detailFields)}
         />
       </section>
     </TooltipProvider>

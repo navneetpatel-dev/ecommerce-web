@@ -1,23 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   Dialog,
   DialogClose,
   DialogContent,
   DialogTitle,
 } from "@/shared/components/ui/dialog";
-import { Button } from "@/shared/components/ui/button";
 import { IconCloseButton } from "@/shared/components/ui/icon-close-button";
-import { Skeleton } from "@/shared/components/ui/skeleton";
-import { MediaImage } from "@/shared/components/media/MediaImage.component";
 import { ImageGalleryThumbnailStrip } from "@/shared/components/ImageGallery/ImageGalleryThumbnailStrip.component";
+import { ImageGalleryLightboxStage } from "./ImageGalleryLightboxStage.component";
+import { ImageGalleryNavButtons } from "./ImageGalleryNavButtons.component";
 import { LABELS } from "@/shared/constants/labels";
-import {
-  IMAGE_GALLERY_LIGHTBOX_QUALITY,
-  IMAGE_GALLERY_LIGHTBOX_SIZES,
-} from "@/shared/constants/media/imageGallery";
 import { useImageLightboxGestures } from "@/shared/hooks/media/useImageLightboxGestures.hook";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { galleryEdges, galleryStep } from "@/shared/utils/media/galleryStep";
@@ -150,66 +144,21 @@ export function ImageGalleryLightbox({
                 transform: `translate3d(${transform.x}px, ${transform.y}px, 0) scale(${transform.scale})`,
               }}
             >
-              {loading ? (
-                <div className={imageLightboxStyles.loading}>
-                  <Skeleton className={imageLightboxStyles.skeleton} />
-                </div>
-              ) : current?.kind === "video" ? (
-                <video
-                  key={current.url}
-                  src={current.url}
-                  className={imageLightboxStyles.video}
-                  controls
-                  autoPlay
-                  playsInline
-                />
-              ) : (
-                <div className={imageLightboxStyles.imageWrapper}>
-                  <MediaImage
-                    src={current?.url}
-                    alt={current?.alt ?? productName}
-                    unavailableLabel={LABELS.imageNotAvailable}
-                    sizes={IMAGE_GALLERY_LIGHTBOX_SIZES}
-                    quality={IMAGE_GALLERY_LIGHTBOX_QUALITY}
-                    unoptimized={current?.unoptimized}
-                    draggable={false}
-                    imageClassName={imageLightboxStyles.imageFit}
-                  />
-                </div>
-              )}
+              <ImageGalleryLightboxStage
+                current={current}
+                productName={productName}
+                loading={loading}
+              />
             </div>
 
             {hasMultiple ? (
-              <>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="icon"
-                  onClick={goPrev}
-                  disabled={!edges.canPrev}
-                  aria-label={
-                    reviewMedia
-                      ? LABELS.reviewMediaPrevious
-                      : LABELS.previousImage
-                  }
-                  className={imageLightboxStyles.navPrevButton}
-                >
-                  <ChevronLeft aria-hidden strokeWidth={1.75} />
-                </Button>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="icon"
-                  onClick={goNext}
-                  disabled={!edges.canNext}
-                  aria-label={
-                    reviewMedia ? LABELS.reviewMediaNext : LABELS.nextImage
-                  }
-                  className={imageLightboxStyles.navNextButton}
-                >
-                  <ChevronRight aria-hidden strokeWidth={1.75} />
-                </Button>
-              </>
+              <ImageGalleryNavButtons
+                canPrev={edges.canPrev}
+                canNext={edges.canNext}
+                onPrev={goPrev}
+                onNext={goNext}
+                reviewMedia={reviewMedia}
+              />
             ) : null}
           </div>
 

@@ -9,6 +9,7 @@ import type {
   VendorPayoutFrequency,
   VendorBankDetails,
 } from "../../../api/overview/vendor.api";
+import { ShopSettingsHeader } from "./ShopSettingsHeader.component";
 import { CategoriesSection } from "./CategoriesSection.component";
 import { UploadsSection } from "./UploadsSection.component";
 import { KycChecklistSection } from "./KycChecklistSection.component";
@@ -95,35 +96,13 @@ export function VendorShopSettingsForm({
   return (
     <div className={vendorShopSettingsFormStyles.root}>
       <FormStack className={vendorShopSettingsFormStyles.stack}>
-        <div className={vendorShopSettingsFormStyles.header}>
-          <div className={vendorShopSettingsFormStyles.headerLeft}>
-            <h2 className={vendorShopSettingsFormStyles.headerHeading}>
-              {isVendorOnboarding
-                ? LABELS.kycChecklist
-                : LABELS.vendorShopSettings}
-            </h2>
-            <p className={vendorShopSettingsFormStyles.headerDescription}>
-              {isVendorOnboarding
-                ? LABELS.kycChecklistHint
-                : LABELS.vendorShopSettingsHint}
-            </p>
-            {businessName ? (
-              <p className={vendorShopSettingsFormStyles.headerBusinessName}>
-                {businessName}
-              </p>
-            ) : null}
-          </div>
-          {showSaveActions ? (
-            <Button
-              type="button"
-              className={vendorShopSettingsFormStyles.headerSubmitBtn}
-              disabled={saving}
-              onClick={onSave}
-            >
-              {LABELS.saveSettings}
-            </Button>
-          ) : null}
-        </div>
+        <ShopSettingsHeader
+          isVendorOnboarding={isVendorOnboarding}
+          businessName={businessName}
+          showSaveActions={showSaveActions}
+          saving={saving}
+          onSave={onSave}
+        />
 
         {showCategories ? (
           <CategoriesSection

@@ -94,41 +94,20 @@ export function useBugReportActions(
   const canEditAssignment =
     isNewReport || ASSIGNMENT_EDITABLE_STATUSES.includes(report.status);
 
-  const onVerify = async () => {
+  /** Runs one action, showing its failure (if any) in the detail panel. */
+  const run = async (action: () => Promise<unknown>) => {
     setActionError(null);
     try {
-      await verify.mutateAsync();
+      await action();
     } catch (err) {
       setActionError(getApiErrorMessage(err, LABELS.bugCouldNotUpdate));
     }
   };
-
-  const onChangeStatus = async () => {
-    setActionError(null);
-    try {
-      await updateStatus.mutateAsync(status);
-    } catch (err) {
-      setActionError(getApiErrorMessage(err, LABELS.bugCouldNotUpdate));
-    }
-  };
-
-  const onMarkDuplicate = async () => {
-    setActionError(null);
-    try {
-      await duplicate.mutateAsync(duplicateOf.trim());
-    } catch (err) {
-      setActionError(getApiErrorMessage(err, LABELS.bugCouldNotUpdate));
-    }
-  };
-
-  const onWontFix = async () => {
-    setActionError(null);
-    try {
-      await wontFix.mutateAsync(wontFixReason.trim());
-    } catch (err) {
-      setActionError(getApiErrorMessage(err, LABELS.bugCouldNotUpdate));
-    }
-  };
+  const onVerify = () => run(() => verify.mutateAsync());
+  const onChangeStatus = () => run(() => updateStatus.mutateAsync(status));
+  const onMarkDuplicate = () =>
+    run(() => duplicate.mutateAsync(duplicateOf.trim()));
+  const onWontFix = () => run(() => wontFix.mutateAsync(wontFixReason.trim()));
 
   return {
     ...triageForm,

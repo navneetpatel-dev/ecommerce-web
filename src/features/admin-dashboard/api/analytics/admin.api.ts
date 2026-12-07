@@ -8,18 +8,13 @@ import {
 } from "@/shared/api/client/pagination";
 import { API } from "@/shared/constants/apiRoutes";
 import { VENDOR_STATUS, PRODUCT_STATUS } from "@/shared/constants/statuses";
-import { downloadReportFile } from "@/features/reports";
-import { buildReportExportFilenameFallback } from "@/shared/utils/files/downloadFilename";
 import type {
-  AdminAnalytics,
-  AdminAnalyticsFilters,
-  AnalyticsPortal,
   VendorInfo,
   VendorDetail,
   ProductDetail,
 } from "@/shared/api/types";
-import { buildAdminAnalyticsQuery } from "../../utils/analytics/analyticsDatePresets";
 import { adminCouponsApi } from "./adminCoupons.api";
+import { adminAnalyticsApi } from "./adminAnalytics.api";
 
 export interface AdminCreateVendorPayload {
   ownerMode: "NEW_USER" | "EXISTING_USER";
@@ -58,6 +53,7 @@ export interface AdminCreateVendorPayload {
 
 export const adminApi = {
   ...adminCouponsApi,
+  ...adminAnalyticsApi,
   dashboard: () =>
     apiClient.get<{
       totalOrders: number;
@@ -171,36 +167,4 @@ export const adminApi = {
     apiClient.post<{ message: string }>(API.products.archive(id), { reason }),
   unarchiveProduct: (id: string) =>
     apiClient.post<{ message: string }>(API.products.unarchive(id), {}),
-
-  analytics: (
-    filters?: AdminAnalyticsFilters,
-    signal?: AbortSignal,
-    portal: AnalyticsPortal = "platform",
-  ) => {
-    const query = buildAdminAnalyticsQuery(filters);
-    const endpoint =
-      portal === "vendor"
-        ? API.vendors.dashboardAnalyticsWorkspace
-        : API.admin.analytics;
-    return apiClient.get<AdminAnalytics>(endpoint(query), { signal });
-  },
-  exportAnalytics: (
-    format: "xlsx" | "csv" | "pdf" = "xlsx",
-    filters?: AdminAnalyticsFilters,
-    portal: AnalyticsPortal = "platform",
-  ) => {
-    const endpoint =
-      portal === "vendor"
-        ? API.vendors.dashboardAnalyticsExport
-        : API.admin.analyticsExport;
-    return downloadReportFile(
-      endpoint(buildAdminAnalyticsQuery(filters, format)),
-      buildReportExportFilenameFallback(
-        `${portal}-analytics`,
-        filters?.from ?? "",
-        filters?.to ?? "",
-        format,
-      ),
-    );
-  },
 };

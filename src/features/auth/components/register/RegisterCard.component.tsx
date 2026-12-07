@@ -19,6 +19,7 @@ import { useLogout } from "../../api/auth/auth.queries";
 import { WorkspaceRegisterNotice } from "./WorkspaceRegisterNotice.component";
 import { useAuthReturnPath } from "@/shared/hooks/auth/useAuthReturnPath.hook";
 import type { RegisterInput } from "../../schemas/auth/auth.schema";
+import { RegisterSuccessCard } from "./RegisterSuccessCard.component";
 import { RegisterTermsField } from "./RegisterTermsField.component";
 import { authFormsStyles } from "../../styles/shell/authForms.styles";
 
@@ -67,24 +68,7 @@ export function RegisterCard({
 
   if (isSuccess) {
     return (
-      <AuthFormCard
-        title={LABELS.registrationSuccessTitle}
-        description={LABELS.registrationSuccessNextSteps}
-        footer={
-          <Link href={loginHref} className={authFormsStyles.footerLink}>
-            {LABELS.backToLogin}
-          </Link>
-        }
-      >
-        <div className={authFormsStyles.successBanner}>
-          <p>{LABELS.registrationSuccessHint}</p>
-          {registeredEmail && (
-            <p className={authFormsStyles.registeredEmailText}>
-              {registeredEmail}
-            </p>
-          )}
-        </div>
-      </AuthFormCard>
+      <RegisterSuccessCard loginHref={loginHref} email={registeredEmail} />
     );
   }
 

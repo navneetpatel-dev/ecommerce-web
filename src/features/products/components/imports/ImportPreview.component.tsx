@@ -1,7 +1,5 @@
 "use client";
-import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import Link from "next/link";
-import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { FormFieldFrame } from "@/shared/components/forms";
 import {
   Select,
@@ -12,11 +10,6 @@ import {
 } from "@/shared/components/ui/select";
 import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
 import { Button } from "@/shared/components/ui/button";
-import {
-  ViewDetailsDialog,
-  ViewDetailsFacts,
-  ViewDetailsSection,
-} from "@/shared/components/dialogs/ViewDetailsDialog.component";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import type {
   ImportGroup,
@@ -24,6 +17,12 @@ import type {
 } from "../../types/imports/import.types";
 import { useImportPreview } from "../../hooks/imports/useImportPreview.hook";
 import { ImportImageAssignment } from "./ImportImageAssignment.component";
+import {
+  AssignedImages,
+  GroupIssues,
+  VariantPreview,
+} from "./ImportGroupParts.component";
+import { ImportResultDetails } from "./ImportResultDetails.component";
 import { importStyles as s } from "../../styles/imports/importWorkspace.styles";
 type Props = {
   groups: ImportGroup[];
@@ -32,119 +31,6 @@ type Props = {
   disabled: boolean;
   productPath: string;
 };
-function GroupIssues({ group }: { group: ImportGroup }) {
-  return (
-    <>
-      <ul className={s.list}>
-        {group.issues.map((issue, i) => (
-          <li className={s.error} key={i}>
-            Source row {issue.line}
-            {issue.sku ? ` · ${issue.sku}` : ""} · {issue.field}
-            {issue.value ? ` (${issue.value})` : ""}: {issue.message}
-          </li>
-        ))}
-      </ul>
-      {group.warnings.map((warning) => (
-        <p className={s.warning} key={warning}>
-          {warning}
-        </p>
-      ))}
-      {group.error ? <p className={s.error}>{group.error}</p> : null}
-    </>
-  );
-}
-function VariantPreview({ group }: { group: ImportGroup }) {
-  return group.variants.map((variant, index) => (
-    <li key={variant.sku}>
-      {variant.sku} ·{" "}
-      {Object.entries(variant.attributes)
-        .map(([key, value]) => `${key}: ${value}`)
-        .join(", ") || "Default option"}{" "}
-      · {formatInr(variant.price)} before GST ·{" "}
-      {group.displayPrices[index] != null
-        ? `${formatInr(group.displayPrices[index]!)} customer price`
-        : "Customer price pending validation"}{" "}
-      · Stock {variant.stock} · Weight {variant.weightGrams ?? 500} g
-    </li>
-  ));
-}
-function AssignedImages({ group }: { group: ImportGroup }) {
-  const items = group.images.map(({ url, filename }, index) => ({
-    id: String(index),
-    url,
-    alt: filename,
-  }));
-  return group.images.map((image, index) => (
-    <figure key={`${image.filename}:${image.sku || ""}`}>
-      <ImageViewerTrigger items={items} index={index} title={group.name}>
-        <SafeImage
-          src={image.url}
-          alt={`${group.name}: ${image.filename}`}
-          width={160}
-          height={160}
-          className={s.image}
-        />
-      </ImageViewerTrigger>
-      <figcaption className={s.filename}>
-        {index === 0 ? "Primary · " : ""}
-        {image.filename} · {image.sku || "All variants"}
-      </figcaption>
-    </figure>
-  ));
-}
-
-function ImportResultDetails({
-  group,
-  productPath,
-}: Pick<Props, "productPath"> & { group: ImportGroup }) {
-  const draftHref = group.productId
-    ? `${productPath}?edit=${group.productId}`
-    : null;
-  const facts = [
-    { label: "Status", value: group.status },
-    { label: "Product key", value: group.key },
-    { label: "Category", value: group.category },
-    { label: "Source rows", value: group.lines.join(", ") },
-  ];
-
-  return (
-    <ViewDetailsDialog
-      title={group.name}
-      description="Product import result"
-      size="xl"
-      trigger={
-        <Button
-          variant="outline"
-          size="sm"
-          aria-label={`View import result for ${group.name}`}
-        >
-          View result details
-        </Button>
-      }
-    >
-      <ViewDetailsSection title="Import details">
-        <ViewDetailsFacts facts={facts} />
-      </ViewDetailsSection>
-      {group.variants.length > 0 && (
-        <ViewDetailsSection title="Variants">
-          <ul className={s.list}>
-            <VariantPreview group={group} />
-          </ul>
-        </ViewDetailsSection>
-      )}
-      {group.issues.length > 0 || group.warnings.length > 0 || group.error ? (
-        <ViewDetailsSection title="Validation and warnings">
-          <GroupIssues group={group} />
-        </ViewDetailsSection>
-      ) : null}
-      {draftHref ? (
-        <Link href={draftHref} className={s.link}>
-          View created draft
-        </Link>
-      ) : null}
-    </ViewDetailsDialog>
-  );
-}
 
 function GroupCards({ groups, draft, assign, disabled, productPath }: Props) {
   return groups.map((group) => (
