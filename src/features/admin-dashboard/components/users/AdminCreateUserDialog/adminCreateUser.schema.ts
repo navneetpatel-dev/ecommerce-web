@@ -5,7 +5,11 @@ import { z } from "zod";
 import { phoneField } from "@/shared/schemas/phone.schema";
 export const AdminCreateUserFormSchema = z
   .object({
-    name: z.string().trim().min(1, "Name is required").max(120),
+    name: z
+      .string()
+      .trim()
+      .min(1, "Name is required")
+      .max(120, "Name must be at most 120 characters"),
     email: accountEmail,
     phone: phoneField,
     onboardingMode: z.enum(["INVITE", "PASSWORD"]),

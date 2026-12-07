@@ -14,20 +14,76 @@ import {
  * Schema module for the shared address form (Rule 16): field shapes,
  * validation rules and error messages live here — not in components.
  */
+export const ADDRESS_LIMITS = {
+  recipientNameMax: 100,
+  line1Max: 255,
+  line2Max: 255,
+  cityMax: 100,
+  stateMax: 100,
+  countryMax: 100,
+  deliveryInstructionsMax: 500,
+} as const;
+
 export const addressFormSchema = z.object({
-  recipientName: z.string().trim().min(1, LABELS.enterRecipientName),
+  recipientName: z
+    .string()
+    .trim()
+    .min(1, LABELS.enterRecipientName)
+    .max(
+      ADDRESS_LIMITS.recipientNameMax,
+      `Recipient name must be at most ${ADDRESS_LIMITS.recipientNameMax} characters`,
+    ),
   recipientPhone: z
     .string()
     .trim()
     .refine(isValidPhoneNumber, LABELS.enterRecipientPhone),
-  line1: z.string().trim().min(1, LABELS.enterAddressLine1),
-  line2: z.string(),
-  city: z.string().trim().min(1, LABELS.enterAddressCity),
-  state: z.string().trim().min(1, LABELS.enterAddressState),
-  country: z.string(),
+  line1: z
+    .string()
+    .trim()
+    .min(1, LABELS.enterAddressLine1)
+    .max(
+      ADDRESS_LIMITS.line1Max,
+      `Address line 1 must be at most ${ADDRESS_LIMITS.line1Max} characters`,
+    ),
+  line2: z
+    .string()
+    .trim()
+    .max(
+      ADDRESS_LIMITS.line2Max,
+      `Address line 2 must be at most ${ADDRESS_LIMITS.line2Max} characters`,
+    ),
+  city: z
+    .string()
+    .trim()
+    .min(1, LABELS.enterAddressCity)
+    .max(
+      ADDRESS_LIMITS.cityMax,
+      `City must be at most ${ADDRESS_LIMITS.cityMax} characters`,
+    ),
+  state: z
+    .string()
+    .trim()
+    .min(1, LABELS.enterAddressState)
+    .max(
+      ADDRESS_LIMITS.stateMax,
+      `State must be at most ${ADDRESS_LIMITS.stateMax} characters`,
+    ),
+  country: z
+    .string()
+    .trim()
+    .max(
+      ADDRESS_LIMITS.countryMax,
+      `Country must be at most ${ADDRESS_LIMITS.countryMax} characters`,
+    ),
   pincode: z.string().trim().regex(PINCODE_PATTERN, LABELS.invalidPincode),
   isDefault: z.boolean(),
-  deliveryInstructions: z.string().max(500),
+  deliveryInstructions: z
+    .string()
+    .trim()
+    .max(
+      ADDRESS_LIMITS.deliveryInstructionsMax,
+      `Delivery instructions must be at most ${ADDRESS_LIMITS.deliveryInstructionsMax} characters`,
+    ),
   // Device-captured GPS fix when the browser allows it. Saving does not
   // depend on it; a denied or failed capture still stores the typed address.
   lat: z.number().nullable(),

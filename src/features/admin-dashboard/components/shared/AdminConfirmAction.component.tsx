@@ -60,7 +60,7 @@ export function AdminConfirmAction({
   triggerClassName,
   requireReason = false,
   reasonLabel = LABELS.reasonRequired,
-  reasonHint = LABELS.enterRejectionReason,
+  reasonHint = LABELS.reasonRequiredHint,
   reasonLimits,
   onConfirm,
   disabled = false,

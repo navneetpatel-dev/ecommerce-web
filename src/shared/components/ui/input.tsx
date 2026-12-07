@@ -22,8 +22,8 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, type, error, normalizeNumeric, onChange, ...props }, ref) => {
     const field = useFieldControl();
-    const ariaInvalid =
-      props["aria-invalid"] ?? (error || field?.invalid ? true : undefined);
+    const isInvalid = Boolean(error || field?.invalid);
+    const ariaInvalid = props["aria-invalid"] ?? (isInvalid ? true : undefined);
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       if (type === "number") {
@@ -50,7 +50,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           type === "number" && inputStyles.number,
           (type === "date" || type === "datetime-local" || type === "time") &&
             inputStyles.dateTime,
-          error ? inputStyles.error : inputStyles.normal,
+          isInvalid ? inputStyles.error : inputStyles.normal,
           className,
         )}
         ref={ref}

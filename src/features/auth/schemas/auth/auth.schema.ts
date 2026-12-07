@@ -8,9 +8,12 @@ export const LoginSchema = z.object({
     .string()
     .trim()
     .min(1, LABELS.emailRequired)
-    .max(255)
+    .max(255, "Email address must be at most 255 characters")
     .email(LABELS.invalidEmail),
-  password: z.string().min(1, LABELS.passwordRequired),
+  password: z
+    .string()
+    .min(1, LABELS.passwordRequired)
+    .max(128, "Password must be at most 128 characters"),
 });
 
 export const RegisterSchema = z
@@ -19,11 +22,15 @@ export const RegisterSchema = z
       .string()
       .trim()
       .min(1, LABELS.emailRequired)
-      .max(255)
+      .max(255, "Email address must be at most 255 characters")
       .email(LABELS.invalidEmail),
     password: newPassword,
     confirmPassword: z.string().min(1, "Please confirm your password"),
-    name: z.string().trim().min(1, LABELS.nameRequired).max(120),
+    name: z
+      .string()
+      .trim()
+      .min(1, LABELS.nameRequired)
+      .max(120, "Name must be at most 120 characters"),
     phone: phoneField,
     acceptTerms: z
       .boolean()
@@ -39,7 +46,7 @@ export const ForgotPasswordSchema = z.object({
     .string()
     .trim()
     .min(1, LABELS.emailRequired)
-    .max(255)
+    .max(255, "Email address must be at most 255 characters")
     .email(LABELS.invalidEmail),
 });
 
@@ -56,7 +63,10 @@ export const ResetPasswordSchema = z
 
 export const ChangePasswordSchema = z
   .object({
-    currentPassword: z.string(),
+    currentPassword: z
+      .string()
+      .min(1, "Current password is required")
+      .max(128, "Password must be at most 128 characters"),
     newPassword,
     confirmPassword: z.string().min(1, "Please confirm your password"),
   })
@@ -66,7 +76,11 @@ export const ChangePasswordSchema = z
   });
 
 export const VerifyEmailSchema = z.object({
-  token: z.string().min(1),
+  token: z
+    .string()
+    .trim()
+    .min(1, "Verification token is required")
+    .max(512, "Verification token is invalid"),
 });
 
 export type LoginInput = z.infer<typeof LoginSchema>;

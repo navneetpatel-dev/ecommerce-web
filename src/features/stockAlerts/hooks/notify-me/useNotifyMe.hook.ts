@@ -36,12 +36,13 @@ export function useNotifyMe(variantId: string | null | undefined) {
   };
 
   const onSubmitEmail = () => {
-    if (!EMAIL_RE.test(email.trim())) {
+    const trimmed = email.trim();
+    if (trimmed.length > 255 || !EMAIL_RE.test(trimmed)) {
       setEmailError(stockAlertsLabels.notifyMeInvalidEmail);
       return;
     }
     setEmailError(null);
-    subscribe(email.trim());
+    subscribe(trimmed);
   };
 
   const onCancel = () => {

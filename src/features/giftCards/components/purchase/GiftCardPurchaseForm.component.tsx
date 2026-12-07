@@ -88,6 +88,7 @@ export function GiftCardPurchaseForm() {
             id="gift-card-recipient-email"
             type="email"
             autoComplete="off"
+            maxLength={255}
             value={recipientEmail}
             onChange={handleRecipientEmailChange}
             error={Boolean(emailError)}
@@ -115,14 +116,15 @@ export function GiftCardPurchaseForm() {
           label={giftCardsLabels.giftCardMessage}
           htmlFor="gift-card-message"
           error={messageError}
+          counter={{ value: message, max: GIFT_CARD_MESSAGE_MAX }}
         >
           <Textarea
             id="gift-card-message"
             value={message}
             onChange={handleMessageChange}
+            error={Boolean(messageError)}
             disabled={isBusy}
             maxLength={GIFT_CARD_MESSAGE_MAX}
-            aria-invalid={messageError ? true : undefined}
           />
         </FormFieldFrame>
 

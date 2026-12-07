@@ -23,7 +23,11 @@ export const CouponSchema = CouponObjectSchema.superRefine(
 
 /** Editing: a past end date may stay as it is, and an older code keeps its format. */
 export const CouponEditSchema = CouponObjectSchema.extend({
-  code: z.string().trim().min(1),
+  code: z
+    .string()
+    .trim()
+    .min(1, "Code is required")
+    .max(64, "Code must be 64 characters or fewer"),
 }).superRefine((data, ctx) =>
   refineCouponValueAndDates(data, ctx, { endMustBeFuture: false }),
 );

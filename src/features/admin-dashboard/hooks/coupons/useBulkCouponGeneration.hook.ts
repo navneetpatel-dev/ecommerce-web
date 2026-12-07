@@ -36,6 +36,7 @@ export function useBulkCouponGeneration(onDone: () => void) {
 
   const bulkMetaForm = useForm<BulkMetaInput>({
     resolver: zodResolver(BulkFormSchema),
+    mode: "onTouched",
     defaultValues: { ...BULK_FORM_DEFAULTS },
   });
 

@@ -147,6 +147,7 @@ export function VendorSettlementsTable({
               <Input
                 id="vendor-settlements-search"
                 type="search"
+                maxLength={120}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search vendor name or ID..."

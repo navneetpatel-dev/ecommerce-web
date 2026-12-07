@@ -50,7 +50,11 @@ export function SellerPartActions({
           label={LABELS.shipmentTrackingNumber}
           className={styles.field}
         >
-          <Input value={part.tracking} onChange={part.onTrackingChange} />
+          <Input
+            maxLength={120}
+            value={part.tracking}
+            onChange={part.onTrackingChange}
+          />
         </FormFieldFrame>
         <Button
           type="button"

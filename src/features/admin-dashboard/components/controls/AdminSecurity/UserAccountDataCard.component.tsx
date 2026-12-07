@@ -13,6 +13,7 @@ import { userSecurityStyles as styles } from "../../../styles/controls/userSecur
 import { useUserAnonymize } from "../../../hooks/controls/useUserAnonymize.hook";
 import { useUserEditDetails } from "../../../hooks/controls/useUserEditDetails.hook";
 import { AdminConfirmAction } from "../../shared/AdminConfirmAction.component";
+import { AdminFormAction } from "../../shared/AdminFormAction.component";
 
 const copy = adminControlsLabels.account;
 
@@ -44,11 +45,11 @@ export function UserAccountDataCard({
       <div className={styles.actions}>
         {readOnly || anonymized ? null : (
           <>
-            <AdminConfirmAction
+            <AdminFormAction
               inline
               label={copy.edit}
               icon={Pencil}
-              dialogVariant="info"
+              dialogTone="brand"
               tone="neutral"
               title={formatLabel(copy.editTitle, { name: user.name })}
               description={copy.editBody}
@@ -96,7 +97,7 @@ export function UserAccountDataCard({
                   maxLength={255}
                 />
               </FormFieldFrame>
-            </AdminConfirmAction>
+            </AdminFormAction>
             <AdminConfirmAction
               inline
               label={copy.anonymize}
@@ -115,9 +116,13 @@ export function UserAccountDataCard({
               <FormFieldFrame
                 label={copy.confirmEmail}
                 htmlFor={`anonymize-${user.id}`}
+                required
+                counter={{ value: anonymize.typed, max: 255 }}
               >
                 <Input
                   id={`anonymize-${user.id}`}
+                  type="email"
+                  maxLength={255}
                   value={anonymize.typed}
                   onChange={anonymize.changeTyped}
                   autoComplete="off"

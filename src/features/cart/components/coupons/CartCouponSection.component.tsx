@@ -118,6 +118,7 @@ export function CartCouponSection({
         <div className={styles.inputRow}>
           <Input
             id="cart-coupon-code"
+            maxLength={64}
             placeholder={LABELS.couponCodePlaceholder}
             className={styles.input}
             value={couponInput}

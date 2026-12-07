@@ -5,6 +5,7 @@ import { FormFieldFrame } from "@/shared/components/forms";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { StatusDialog } from "@/shared/components/dialogs/StatusDialog.component";
 import { LABELS } from "@/shared/constants/labels";
+import { UGC_LIMITS } from "@/shared/constants/ugc/ugcLimits";
 import { useVendorQnaAnswerDialog } from "../../hooks/qna/useVendorQnaAnswerDialog.hook";
 
 interface VendorQnaAnswerDialogProps {
@@ -62,9 +63,11 @@ export function VendorQnaAnswerDialog({
         label={LABELS.yourAnswer}
         htmlFor="vendor-qna-answer"
         hint={!canSend ? LABELS.answerEmptyHint : undefined}
+        counter={{ value: answer, max: UGC_LIMITS.answer.max }}
       >
         <Textarea
           id="vendor-qna-answer"
+          maxLength={UGC_LIMITS.answer.max}
           value={answer}
           onChange={handleAnswerChange}
           disabled={submitting}

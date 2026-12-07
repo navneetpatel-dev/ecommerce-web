@@ -58,6 +58,7 @@ export function CommissionInvoicesTable({
             >
               <Input
                 id="commission-invoices-search"
+                maxLength={120}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by invoice # or period..."

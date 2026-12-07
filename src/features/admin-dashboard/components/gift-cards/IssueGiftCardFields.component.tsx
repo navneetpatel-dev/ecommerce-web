@@ -84,6 +84,7 @@ export function IssueGiftCardFields({
         <Input
           id="gift-card-issue-email"
           type="email"
+          maxLength={255}
           required
           value={recipientEmail}
           onChange={handleEmailChange}
@@ -152,15 +153,16 @@ export function IssueGiftCardFields({
         label={LABELS.giftCardMessage}
         htmlFor="gift-card-issue-message"
         error={messageError}
+        counter={{ value: message, max: GIFT_CARD_MESSAGE_MAX }}
       >
         <Textarea
           id="gift-card-issue-message"
           rows={3}
           value={message}
           onChange={handleMessageChange}
+          error={Boolean(messageError)}
           disabled={isBusy}
           maxLength={GIFT_CARD_MESSAGE_MAX}
-          aria-invalid={messageError ? true : undefined}
         />
       </FormFieldFrame>
 

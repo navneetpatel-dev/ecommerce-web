@@ -63,6 +63,7 @@ export function AdminShippingZoneForm({
         <FormFieldFrame label={LABELS.zoneName} htmlFor="shipping-zone-name">
           <Input
             id="shipping-zone-name"
+            maxLength={120}
             placeholder={LABELS.zoneName}
             value={name}
             onChange={handleNameChange}
@@ -75,6 +76,7 @@ export function AdminShippingZoneForm({
         >
           <Input
             id="shipping-zone-states"
+            maxLength={1000}
             placeholder={LABELS.states}
             value={states}
             onChange={handleStatesChange}
@@ -87,6 +89,7 @@ export function AdminShippingZoneForm({
         >
           <Input
             id="shipping-zone-prefixes"
+            maxLength={1000}
             placeholder={LABELS.pincodePrefixes}
             value={pincodePrefixes}
             onChange={handlePincodePrefixesChange}

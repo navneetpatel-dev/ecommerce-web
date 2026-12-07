@@ -70,6 +70,7 @@ export function ChangePasswordSection({
               <PasswordInputContainer
                 id="currentPassword"
                 autoComplete="current-password"
+                maxLength={128}
                 error={!!errors.currentPassword}
                 {...register("currentPassword")}
               />
@@ -83,6 +84,7 @@ export function ChangePasswordSection({
               <PasswordWithRequirements value={newPasswordValue}>
                 <PasswordInputContainer
                   id="newPassword"
+                  maxLength={72}
                   autoComplete="new-password"
                   error={!!errors.newPassword}
                   {...register("newPassword")}
@@ -97,6 +99,7 @@ export function ChangePasswordSection({
             >
               <PasswordInputContainer
                 id="confirmPassword"
+                maxLength={72}
                 autoComplete="new-password"
                 error={!!errors.confirmPassword}
                 {...register("confirmPassword")}

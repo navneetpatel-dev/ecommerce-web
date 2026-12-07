@@ -33,6 +33,7 @@ export function ShipTrackingNumberFields({
         <Input
           // eslint-disable-next-line jsx-a11y/no-autofocus -- opened from an explicit Ship action; focus the tracking field immediately
           autoFocus
+          maxLength={120}
           value={trackingId}
           onChange={handleTrackingIdChange}
           placeholder={LABELS.trackingNumberPlaceholder}

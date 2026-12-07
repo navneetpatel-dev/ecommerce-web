@@ -105,6 +105,7 @@ export function BugStatusUpdatePanel(props: BugStatusUpdatePanelProps) {
             >
               <Input
                 id="bug-duplicate-of-input"
+                maxLength={64}
                 value={props.duplicateOf}
                 onChange={handleDuplicateOfChange}
                 placeholder={LABELS.bugDuplicateOfPlaceholder}

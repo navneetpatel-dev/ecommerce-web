@@ -56,6 +56,7 @@ export function SearchInput({
         ref={inputRef}
         type="search"
         name="search"
+        maxLength={100}
         enterKeyHint="search"
         role="combobox"
         aria-expanded={showPanel}

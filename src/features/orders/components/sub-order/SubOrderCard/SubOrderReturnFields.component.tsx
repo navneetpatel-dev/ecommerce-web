@@ -90,6 +90,7 @@ export function SubOrderReturnFields({
       <FormFieldFrame label={LABELS.returnDetailsLabel} htmlFor="return-reason">
         <Input
           id="return-reason"
+          maxLength={500}
           value={reason}
           onChange={onReasonInput}
           placeholder={LABELS.returnDetailsPlaceholder}

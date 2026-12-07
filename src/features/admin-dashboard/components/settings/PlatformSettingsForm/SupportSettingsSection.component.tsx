@@ -57,6 +57,7 @@ export function SupportSettingsSection({
         <Input
           id="platform-support-email"
           type="email"
+          maxLength={255}
           autoComplete="off"
           value={form.supportEmail}
           onChange={handleSupportEmailChange}
@@ -68,6 +69,7 @@ export function SupportSettingsSection({
       >
         <Input
           id="platform-support-hours"
+          maxLength={200}
           value={form.supportHours}
           onChange={handleSupportHoursChange}
         />

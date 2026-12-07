@@ -40,9 +40,15 @@ export function VendorAnonymizeAction({
       onOpen={action.reset}
       onConfirm={action.confirm}
     >
-      <FormFieldFrame label={name} htmlFor={`anonymize-vendor-${vendorId}`}>
+      <FormFieldFrame
+        label={name}
+        htmlFor={`anonymize-vendor-${vendorId}`}
+        required
+        counter={{ value: action.typed, max: 200 }}
+      >
         <Input
           id={`anonymize-vendor-${vendorId}`}
+          maxLength={200}
           value={action.typed}
           onChange={action.changeTyped}
           autoComplete="off"

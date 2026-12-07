@@ -118,6 +118,7 @@ export function ScheduledReportsTypeSelector({
           <Search className={styles.searchIcon} />
           <Input
             id={searchInputId}
+            maxLength={100}
             value={search}
             onChange={handleSearchChange}
             placeholder={LABELS.scheduledReportsSearchPlaceholder}

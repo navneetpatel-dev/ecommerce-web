@@ -51,6 +51,7 @@ export function AdminCreateUserDialog({
         <FormFieldFrame label="Full Name" error={errors.name?.message} required>
           <Input
             autoComplete="name"
+            maxLength={120}
             placeholder="e.g. Priya Sharma"
             {...register("name")}
           />
@@ -64,6 +65,7 @@ export function AdminCreateUserDialog({
             <Input
               type="email"
               autoComplete="email"
+              maxLength={255}
               placeholder="priya@example.com"
               {...register("email")}
             />
@@ -75,6 +77,7 @@ export function AdminCreateUserDialog({
             <Input
               type="tel"
               autoComplete="tel"
+              maxLength={20}
               placeholder="+91 98765 43210"
               {...register("phone")}
             />

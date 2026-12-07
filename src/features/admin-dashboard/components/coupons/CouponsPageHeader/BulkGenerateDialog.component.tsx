@@ -103,7 +103,11 @@ export function BulkGenerateDialog({ open, setOpen }: BulkGenerateDialogProps) {
               className={styles.metaNameField}
               error={bulk.bulkMetaForm.formState.errors.name?.message}
             >
-              <Input id="bulk-name" {...bulk.bulkMetaForm.register("name")} />
+              <Input
+                id="bulk-name"
+                maxLength={120}
+                {...bulk.bulkMetaForm.register("name")}
+              />
             </FormFieldFrame>
             <FormFieldFrame label={LABELS.bulkCount} htmlFor="bulk-count">
               <Controller
@@ -129,6 +133,7 @@ export function BulkGenerateDialog({ open, setOpen }: BulkGenerateDialogProps) {
             >
               <Input
                 id="bulk-prefix"
+                maxLength={8}
                 {...bulk.bulkMetaForm.register("prefix")}
               />
             </FormFieldFrame>

@@ -62,9 +62,11 @@ export function VendorReviewRespondDialog({
         label={LABELS.reviewResponseLabel}
         htmlFor="vendor-review-response"
         hint={!canSend ? LABELS.reviewResponseEmptyHint : undefined}
+        counter={{ value: response, max: 2000 }}
       >
         <Textarea
           id="vendor-review-response"
+          maxLength={2000}
           value={response}
           onChange={handleResponseChange}
           disabled={submitting}

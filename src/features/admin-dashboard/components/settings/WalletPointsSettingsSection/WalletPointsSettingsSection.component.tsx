@@ -102,7 +102,11 @@ export function WalletPointsSettingsSection({
         label={LABELS.settingsWalletRechargePresets}
         hint={LABELS.settingsWalletRechargePresetsHint}
       >
-        <Input value={presetsText} onChange={handlePresetsChange} />
+        <Input
+          maxLength={120}
+          value={presetsText}
+          onChange={handlePresetsChange}
+        />
       </FormFieldFrame>
       <FormFieldFrame
         label={LABELS.promotionalPointsTtlDays}

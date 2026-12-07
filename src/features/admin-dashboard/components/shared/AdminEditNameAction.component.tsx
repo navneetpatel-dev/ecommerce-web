@@ -75,6 +75,7 @@ export function AdminEditNameAction({
         >
           <Input
             id="admin-edit-name"
+            maxLength={120}
             value={name}
             onChange={handleNameChange}
             // eslint-disable-next-line jsx-a11y/no-autofocus -- intentional: this control lives in a dialog/popover that opened from a user action, where moving focus into the panel is the expected behaviour

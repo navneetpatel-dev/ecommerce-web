@@ -4,6 +4,7 @@ import type { CheckoutQuote } from "@/shared/api/types";
 import { LABELS } from "@/shared/constants/labels";
 import { Button } from "@/shared/components/ui/button";
 import { CheckboxField } from "@/shared/components/forms/CheckboxField.component";
+import { FormFieldFrame } from "@/shared/components/forms";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { ArrowRight } from "lucide-react";
 import { PayableSummary } from "./ReviewStep/PayableSummary.component";
@@ -123,14 +124,20 @@ export function ReviewStep(props: ReviewStepProps) {
           {LABELS.giftWrapOptionHint}
         </p>
         {giftWrap ? (
-          <Textarea
-            value={giftMessage}
-            onChange={handleGiftMessageChange}
-            placeholder={LABELS.giftWrapMessagePlaceholder}
-            rows={3}
-            maxLength={500}
-            className={REVIEW_STEP_STYLES.giftMessageTextarea}
-          />
+          <FormFieldFrame
+            htmlFor="checkout-gift-message"
+            counter={{ value: giftMessage, max: 500 }}
+          >
+            <Textarea
+              id="checkout-gift-message"
+              value={giftMessage}
+              onChange={handleGiftMessageChange}
+              placeholder={LABELS.giftWrapMessagePlaceholder}
+              rows={3}
+              maxLength={500}
+              className={REVIEW_STEP_STYLES.giftMessageTextarea}
+            />
+          </FormFieldFrame>
         ) : null}
       </div>
 

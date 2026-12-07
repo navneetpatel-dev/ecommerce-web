@@ -103,6 +103,7 @@ export function AdminCategoryImageSeoFields({
             id={`${idPrefix}-commission`}
             inputMode="decimal"
             normalizeNumeric="decimal"
+            maxLength={10}
             placeholder={LABELS.categoryCommissionPlaceholder}
             error={commissionRateHasError}
             disabled={commission.locked}

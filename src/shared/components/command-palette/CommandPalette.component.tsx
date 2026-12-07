@@ -44,6 +44,7 @@ export function CommandPalette() {
           <input
             ref={focusOnMount}
             type="text"
+            maxLength={100}
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
             placeholder="Type a command or search..."

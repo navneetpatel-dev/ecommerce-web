@@ -7,6 +7,7 @@ import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCust
 import { formatDate } from "@/shared/utils/formatting/formatDate";
 import { useDocumentExpiry } from "../../../hooks/vendors/useDocumentExpiry.hook";
 import { AdminConfirmAction } from "../../shared/AdminConfirmAction.component";
+import { AdminFormAction } from "../../shared/AdminFormAction.component";
 import { vendorKycDocumentsDialogStyles as styles } from "../../../styles/vendors/vendorKycDocumentsDialog.styles";
 
 const copy = adminCustomerControlsLabels.expiry;
@@ -36,12 +37,13 @@ export function DocumentExpiryAction({
         {expired ? ` · ${copy.expired}` : ""}
       </span>
       <div className={styles.expiryActions}>
-        <AdminConfirmAction
+        <AdminFormAction
           inline
           label={copy.set}
           icon={CalendarClock}
-          dialogVariant="info"
+          dialogTone="brand"
           tone="neutral"
+          size="sm"
           triggerClassName={styles.expiryButton}
           title={copy.setTitle}
           description={copy.setBody}
@@ -57,7 +59,7 @@ export function DocumentExpiryAction({
               onChange={action.changeDate}
             />
           </FormFieldFrame>
-        </AdminConfirmAction>
+        </AdminFormAction>
         {expiresAt ? (
           <AdminConfirmAction
             inline

@@ -44,6 +44,7 @@ export function CheckoutGiftCardSection({
             id={INPUT_ID}
             value={code}
             onChange={handleCodeChange}
+            error={Boolean(error)}
             disabled={disabled || pending}
             autoComplete="off"
             autoCapitalize="characters"

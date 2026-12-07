@@ -59,6 +59,7 @@ export function BankDetailsSection({
         <Input
           value={bankDetails?.accountHolderName ?? ""}
           onChange={handleHolderNameChange}
+          maxLength={120}
           placeholder="e.g. Acme Enterprises"
         />
       </FormFieldFrame>
@@ -67,6 +68,7 @@ export function BankDetailsSection({
         <Input
           value={bankDetails?.bankName ?? ""}
           onChange={handleBankNameChange}
+          maxLength={120}
           placeholder="e.g. HDFC Bank"
         />
       </FormFieldFrame>
@@ -74,43 +76,38 @@ export function BankDetailsSection({
       <FormFieldFrame
         label="Account Number"
         hint="Bank account number for payouts"
+        error={accountInvalid ? LABELS.bankAccountNumberInvalid : undefined}
       >
         <Input
           type="password"
           value={bankDetails?.accountNumber ?? ""}
           onChange={handleAccountNumberChange}
+          maxLength={18}
           placeholder="Enter account number"
           inputMode="numeric"
           autoComplete="off"
         />
-        {accountInvalid ? (
-          <p className={styles.bankDetailsMismatchText}>
-            {LABELS.bankAccountNumberInvalid}
-          </p>
-        ) : null}
       </FormFieldFrame>
 
       <FormFieldFrame
         label="Confirm Account Number"
         hint="Re-type account number for verification"
+        error={isMismatch ? LABELS.bankAccountNumbersMismatch : undefined}
       >
         <Input
           value={confirmAccount}
           onChange={handleConfirmChange}
+          maxLength={18}
           placeholder="Re-enter account number"
           inputMode="numeric"
           autoComplete="off"
         />
-        {isMismatch ? (
-          <p className={styles.bankDetailsMismatchText}>
-            {LABELS.bankAccountNumbersMismatch}
-          </p>
-        ) : null}
       </FormFieldFrame>
 
       <FormFieldFrame
         label="IFSC Code"
         hint="11-character Indian Financial System Code"
+        error={ifscInvalid ? LABELS.bankIfscInvalid : undefined}
       >
         <Input
           value={bankDetails?.ifscCode ?? ""}
@@ -119,11 +116,6 @@ export function BankDetailsSection({
           className={styles.ifscInput}
           maxLength={11}
         />
-        {ifscInvalid ? (
-          <p className={styles.bankDetailsMismatchText}>
-            {LABELS.bankIfscInvalid}
-          </p>
-        ) : null}
       </FormFieldFrame>
     </FormSection>
   );

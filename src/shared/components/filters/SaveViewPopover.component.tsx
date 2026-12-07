@@ -61,6 +61,7 @@ export function SaveViewPopover({
           <Input
             type="text"
             ref={focusOnMount}
+            maxLength={80}
             placeholder="e.g. Urgent or Processing"
             value={name}
             onChange={(e) => onNameChange(e.target.value)}

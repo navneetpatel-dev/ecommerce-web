@@ -75,6 +75,7 @@ export function WalletTransactionsTable({
           <FormFieldFrame label={LABELS.search} htmlFor="wallet-filter-search">
             <Input
               id="wallet-filter-search"
+              maxLength={120}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by description or reference..."

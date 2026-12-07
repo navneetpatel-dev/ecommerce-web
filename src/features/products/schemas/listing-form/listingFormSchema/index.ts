@@ -64,7 +64,14 @@ export const ProductListingFormSchema = z
         tooLong(PRODUCT_FIELD_LIMITS.BRAND_MAX),
       )
       .transform((value) => (value ? value : undefined)),
-    tagsInput: z.string(),
+    tagsInput: z
+      .string()
+      .max(
+        PRODUCT_FIELD_LIMITS.TAGS_MAX * (PRODUCT_FIELD_LIMITS.TAG_MAX + 2),
+        tooLong(
+          PRODUCT_FIELD_LIMITS.TAGS_MAX * (PRODUCT_FIELD_LIMITS.TAG_MAX + 2),
+        ),
+      ),
     highlights: z
       .array(
         z

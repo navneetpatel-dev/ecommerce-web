@@ -64,7 +64,11 @@ export function AttributeFormFields({
 
   const optionsField = isBooleanType ? null : (
     <FormFieldFrame label={LABELS.attributeOptions}>
-      <Input value={options} onChange={handleOptionsInputChange} />
+      <Input
+        maxLength={500}
+        value={options}
+        onChange={handleOptionsInputChange}
+      />
     </FormFieldFrame>
   );
 
@@ -90,7 +94,7 @@ export function AttributeFormFields({
       className={styles.formSection}
     >
       <FormFieldFrame label={LABELS.attributeName}>
-        <Input value={name} onChange={handleNameInputChange} />
+        <Input maxLength={60} value={name} onChange={handleNameInputChange} />
       </FormFieldFrame>
       <FormFieldFrame label={LABELS.attributeType}>
         <Select value={type} onValueChange={onTypeChange} disabled={isEditing}>

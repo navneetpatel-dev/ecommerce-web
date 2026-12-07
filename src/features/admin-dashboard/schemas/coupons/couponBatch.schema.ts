@@ -6,7 +6,11 @@ import {
 } from "./couponShape.schema";
 
 export const BulkCouponSchema = z.object({
-  name: z.string().trim().min(1, LABELS.couponBatchNameRequired).max(120),
+  name: z
+    .string()
+    .trim()
+    .min(1, LABELS.couponBatchNameRequired)
+    .max(120, "Batch name must be at most 120 characters"),
   count: z
     .number({ message: LABELS.couponBulkCountInvalid })
     .int()
@@ -15,7 +19,7 @@ export const BulkCouponSchema = z.object({
   prefix: z
     .string()
     .trim()
-    .max(8)
+    .max(8, "Prefix must be at most 8 characters")
     .regex(/^[A-Za-z0-9-]*$/, LABELS.couponPrefixFormat)
     .optional(),
   template: CouponObjectSchema.omit({ code: true }).superRefine(

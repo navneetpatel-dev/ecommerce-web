@@ -3,10 +3,10 @@ import { FormFieldFrame, FormSection } from "@/shared/components/forms";
 import { Input } from "@/shared/components/ui/input";
 import type { VendorRegisterInput } from "../../../schemas/register/vendor.schema";
 const fields = [
-  { name: "bankName", label: "Bank name" },
-  { name: "accountHolderName", label: "Account holder name" },
-  { name: "accountNumber", label: "Account number" },
-  { name: "ifscCode", label: "IFSC code" },
+  { name: "bankName", label: "Bank name", maxLength: 120 },
+  { name: "accountHolderName", label: "Account holder name", maxLength: 120 },
+  { name: "accountNumber", label: "Account number", maxLength: 18 },
+  { name: "ifscCode", label: "IFSC code", maxLength: 11 },
 ] as const;
 function BankFields({ form }: { form: UseFormReturn<VendorRegisterInput> }) {
   return fields.map((field) => (
@@ -19,6 +19,7 @@ function BankFields({ form }: { form: UseFormReturn<VendorRegisterInput> }) {
     >
       <Input
         id={field.name}
+        maxLength={field.maxLength}
         {...form.register(field.name)}
         autoComplete="off"
       />

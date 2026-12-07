@@ -37,15 +37,25 @@ export function useContactMessageForm() {
 
   const validate = (): boolean => {
     const errors: Partial<Record<ContactField, string>> = {};
-    if (name.trim().length < CONTACT_LIMITS.nameMin)
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedSubject = subject.trim();
+    const trimmedMessage = message.trim();
+    if (trimmedName.length < CONTACT_LIMITS.nameMin)
       errors.name = LABELS.contactFormNameRequired;
-    if (!EMAIL_PATTERN.test(email.trim()))
+    else if (trimmedName.length > CONTACT_LIMITS.nameMax)
+      errors.name = `Name must be at most ${CONTACT_LIMITS.nameMax} characters`;
+    if (trimmedEmail.length > 255 || !EMAIL_PATTERN.test(trimmedEmail))
       errors.email = LABELS.contactFormEmailInvalid;
     if (!topic) errors.topic = LABELS.contactFormTopicRequired;
-    if (subject.trim().length < CONTACT_LIMITS.subjectMin)
+    if (trimmedSubject.length < CONTACT_LIMITS.subjectMin)
       errors.subject = LABELS.contactFormSubjectShort;
-    if (message.trim().length < CONTACT_LIMITS.messageMin)
+    else if (trimmedSubject.length > CONTACT_LIMITS.subjectMax)
+      errors.subject = `Subject must be at most ${CONTACT_LIMITS.subjectMax} characters`;
+    if (trimmedMessage.length < CONTACT_LIMITS.messageMin)
       errors.message = LABELS.contactFormMessageShort;
+    else if (trimmedMessage.length > CONTACT_LIMITS.messageMax)
+      errors.message = `Message must be at most ${CONTACT_LIMITS.messageMax} characters`;
     setErrors(errors);
     return Object.keys(errors).length === 0;
   };

@@ -69,6 +69,7 @@ function InfiniteMultiSelectBody<Option extends InfiniteMultiSelectOption>({
   return (
     <div className={cn(infiniteMultiSelectStyles.root, className)}>
       <Input
+        maxLength={100}
         value={query}
         onChange={handleQueryChange}
         placeholder={searchPlaceholder}

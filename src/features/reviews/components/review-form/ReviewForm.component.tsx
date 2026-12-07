@@ -87,7 +87,11 @@ export function ReviewForm({
             />
           </FormFieldFrame>
 
-          <FormFieldFrame label={LABELS.reviewTitleOptional} htmlFor="title">
+          <FormFieldFrame
+            label={LABELS.reviewTitleOptional}
+            htmlFor="title"
+            error={errors.title?.message}
+          >
             <Input
               id="title"
               {...register("title")}

@@ -55,6 +55,7 @@ export function QuantitySelector(props: QuantitySelectorProps) {
     <input
       type="text"
       inputMode="numeric"
+      maxLength={6}
       // eslint-disable-next-line jsx-a11y/no-autofocus -- intentional: this control lives in a dialog/popover that opened from a user action, where moving focus into the panel is the expected behaviour
       autoFocus
       value={draft ?? ""}

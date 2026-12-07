@@ -62,6 +62,7 @@ export function ForgotPasswordCard({
               id="email"
               type="email"
               autoComplete="email"
+              maxLength={255}
               error={Boolean(errors.email)}
               {...register("email")}
             />

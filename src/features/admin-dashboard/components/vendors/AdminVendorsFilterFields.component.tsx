@@ -125,6 +125,7 @@ export function AdminVendorsFilterFields({
         <FormFieldFrame label="State" htmlFor="admin-vendors-filter-state">
           <Input
             id="admin-vendors-filter-state"
+            maxLength={100}
             value={state}
             onChange={handleState}
             placeholder="e.g. Maharashtra"

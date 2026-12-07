@@ -51,6 +51,7 @@ export function HelpHomeView() {
           <Search size={16} strokeWidth={1.5} className={styles.searchIcon} />
           <Input
             type="search"
+            maxLength={120}
             value={query}
             onChange={handleQueryChange}
             placeholder={LABELS.helpSearchPlaceholder}

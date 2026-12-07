@@ -55,6 +55,7 @@ export function CustomerCartLine({
             <Input
               id={`qty-${line.id}`}
               inputMode="numeric"
+              maxLength={8}
               value={actions.quantity}
               onChange={actions.changeQuantity}
             />

@@ -3,7 +3,7 @@ import { PINCODE_PATTERN } from "@/shared/constants/geo/pincode";
 export const optionalGstin = z
   .string()
   .trim()
-  .max(15)
+  .max(15, "GSTIN must be at most 15 characters")
   .refine(
     (value) =>
       !value ||

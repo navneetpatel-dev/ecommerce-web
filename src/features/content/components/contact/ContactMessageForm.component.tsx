@@ -62,6 +62,7 @@ export function ContactMessageForm() {
           <Input
             id={form.ids.name}
             autoComplete="name"
+            maxLength={CONTACT_LIMITS.nameMax}
             placeholder="Jane Doe"
             value={form.values.name}
             onChange={form.handleName}
@@ -78,6 +79,7 @@ export function ContactMessageForm() {
             id={form.ids.email}
             type="email"
             autoComplete="email"
+            maxLength={255}
             placeholder="you@example.com"
             value={form.values.email}
             onChange={form.handleEmail}
@@ -108,6 +110,7 @@ export function ContactMessageForm() {
         >
           <Input
             id={form.ids.subject}
+            maxLength={CONTACT_LIMITS.subjectMax}
             placeholder="Brief summary of how we can help"
             value={form.values.subject}
             onChange={form.handleSubject}

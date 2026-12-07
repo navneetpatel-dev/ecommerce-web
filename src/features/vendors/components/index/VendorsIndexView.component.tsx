@@ -52,6 +52,7 @@ export function VendorsIndexView(props: VendorsIndexViewProps) {
           <Input
             id="shops-search"
             type="search"
+            maxLength={120}
             value={term}
             placeholder={LABELS.searchShopsPlaceholder}
             onChange={props.onTermChange}

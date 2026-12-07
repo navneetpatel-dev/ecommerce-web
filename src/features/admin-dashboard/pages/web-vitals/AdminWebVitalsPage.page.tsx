@@ -97,6 +97,7 @@ export function AdminWebVitalsPage() {
           >
             <Input
               id="web-vitals-path"
+              maxLength={255}
               value={page.path}
               onChange={handlePathChange}
               placeholder={LABELS.webVitalsPathFilterPlaceholder}

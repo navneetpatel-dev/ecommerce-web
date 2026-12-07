@@ -82,6 +82,7 @@ export function CommissionLedgerTable({
                 <Input
                   id="commission-ledger-search"
                   type="search"
+                  maxLength={120}
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search ledger by date, amount, ID..."

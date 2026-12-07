@@ -27,6 +27,7 @@ export function AddressSearchField({
       <Input
         id="checkout-address-search"
         type="search"
+        maxLength={120}
         value={value}
         placeholder={LABELS.searchAddressesPlaceholder}
         onChange={onChange}

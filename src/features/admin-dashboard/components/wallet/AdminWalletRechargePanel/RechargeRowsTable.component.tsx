@@ -126,6 +126,7 @@ export function RechargeRowsTable({
                 <Input
                   id="wallet-recharge-search"
                   type="search"
+                  maxLength={120}
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search customer name or email..."

@@ -76,6 +76,7 @@ export function ReasonPromptDialog({
         htmlFor={htmlFor}
         required
         error={error ?? undefined}
+        counter={{ value: reason, max: 500 }}
       >
         <Textarea
           id={htmlFor}
@@ -83,7 +84,9 @@ export function ReasonPromptDialog({
           onChange={onReasonChange}
           disabled={pending}
           placeholder={placeholder}
+          maxLength={500}
           rows={3}
+          error={Boolean(error)}
           // eslint-disable-next-line jsx-a11y/no-autofocus -- opened from an explicit user action; moving focus into the prompt is expected
           autoFocus
         />

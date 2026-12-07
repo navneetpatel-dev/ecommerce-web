@@ -119,6 +119,7 @@ export function CommerceSettingsSection({
       </FormFieldFrame>
       <FormFieldFrame label={LABELS.platformLegalName}>
         <Input
+          maxLength={200}
           value={form.platformLegalName ?? ""}
           onChange={handlePlatformLegalNameChange}
         />
@@ -128,12 +129,14 @@ export function CommerceSettingsSection({
         hint={LABELS.platformGstinHint}
       >
         <Input
+          maxLength={15}
           value={form.platformGstin ?? ""}
           onChange={handlePlatformGstinChange}
         />
       </FormFieldFrame>
       <FormFieldFrame label={LABELS.platformState}>
         <Input
+          maxLength={64}
           value={form.platformState ?? ""}
           onChange={handlePlatformStateChange}
         />

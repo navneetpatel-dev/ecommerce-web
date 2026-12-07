@@ -10,7 +10,7 @@ import {
   MESSAGE_LIMITS,
   useAdminMessageAction,
 } from "../../hooks/controls/useAdminMessageAction.hook";
-import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
+import { AdminFormAction } from "../shared/AdminFormAction.component";
 import type { AdminEntityKind } from "../../types/controls/adminControls.types";
 
 const copy = adminControlsLabels.security;
@@ -29,11 +29,11 @@ export function AdminMessageAction({
 }: AdminMessageActionProps) {
   const action = useAdminMessageAction(kind, entityId);
   return (
-    <AdminConfirmAction
+    <AdminFormAction
       inline
       label={copy.message}
       icon={Mail}
-      dialogVariant="info"
+      dialogTone="brand"
       tone="neutral"
       title={formatLabel(copy.messageTitle, { name })}
       description={copy.messageBody}
@@ -79,6 +79,6 @@ export function AdminMessageAction({
           maxLength={MESSAGE_LIMITS.bodyMax}
         />
       </FormFieldFrame>
-    </AdminConfirmAction>
+    </AdminFormAction>
   );
 }

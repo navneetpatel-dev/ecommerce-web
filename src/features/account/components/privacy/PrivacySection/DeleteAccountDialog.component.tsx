@@ -64,6 +64,7 @@ export function DeleteAccountDialog({
           value={confirmText}
           onChange={handleInputChange}
           placeholder="DELETE"
+          maxLength={64}
           autoComplete="off"
         />
       </div>

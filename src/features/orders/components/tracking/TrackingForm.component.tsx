@@ -55,6 +55,7 @@ export function TrackingForm({
                 <Search className={styles.inputIcon} aria-hidden="true" />
                 <Input
                   id="tracking-number"
+                  maxLength={120}
                   placeholder={LABELS.trackingNumberPlaceholder}
                   className={styles.inputWithIcon}
                   value={trackingNumber}

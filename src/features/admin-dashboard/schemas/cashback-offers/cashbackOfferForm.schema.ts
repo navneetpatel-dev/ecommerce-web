@@ -15,7 +15,7 @@ const CashbackOfferFields = z.object({
     .string()
     .trim()
     .min(3, "Name the offer (at least 3 characters)")
-    .max(120),
+    .max(120, "Offer name must be at most 120 characters"),
   percent: z
     .number({ error: "Enter a percentage" })
     .gt(0, "Must be more than 0")

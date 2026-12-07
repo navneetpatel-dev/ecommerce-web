@@ -9,6 +9,7 @@ import { adminAccountStyles as styles } from "../../styles/controls/adminAccount
 import { useAddressActions } from "../../hooks/controls/useAddressActions.hook";
 import type { AdminAddress } from "../../types/controls/customerControls.types";
 import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
+import { AdminFormAction } from "../shared/AdminFormAction.component";
 
 const copy = adminCustomerControlsLabels.addresses;
 
@@ -53,11 +54,11 @@ export function CustomerAddressItem({
       ) : null}
       {readOnly ? null : (
         <div className={styles.actions}>
-          <AdminConfirmAction
+          <AdminFormAction
             inline
             label={copy.edit}
             icon={Pencil}
-            dialogVariant="info"
+            dialogTone="brand"
             tone="neutral"
             title={copy.editTitle}
             description={text}
@@ -135,17 +136,17 @@ export function CustomerAddressItem({
               <FormFieldFrame
                 label={copy.recipient}
                 htmlFor={`a-rec-${id}`}
-                counter={{ value: actions.values.recipientName, max: 120 }}
+                counter={{ value: actions.values.recipientName, max: 100 }}
               >
                 <Input
                   id={`a-rec-${id}`}
                   value={actions.values.recipientName}
                   onChange={actions.change("recipientName")}
-                  maxLength={120}
+                  maxLength={100}
                 />
               </FormFieldFrame>
             </div>
-          </AdminConfirmAction>
+          </AdminFormAction>
           {address.blacklistedAt ? (
             <AdminConfirmAction
               inline

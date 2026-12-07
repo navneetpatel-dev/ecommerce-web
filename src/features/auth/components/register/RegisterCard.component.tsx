@@ -109,6 +109,7 @@ export function RegisterCard({
           <Input
             id="name"
             autoComplete="name"
+            maxLength={120}
             error={Boolean(errors.name)}
             {...register("name")}
           />
@@ -123,6 +124,7 @@ export function RegisterCard({
             id="email"
             type="email"
             autoComplete="email"
+            maxLength={255}
             error={Boolean(errors.email)}
             {...register("email")}
           />
@@ -136,6 +138,7 @@ export function RegisterCard({
             id="phone"
             type="tel"
             autoComplete="tel"
+            maxLength={20}
             error={Boolean(errors.phone)}
             {...register("phone")}
           />
@@ -149,6 +152,7 @@ export function RegisterCard({
           <PasswordWithRequirements value={passwordValue}>
             <PasswordInputContainer
               id="password"
+              maxLength={72}
               autoComplete="new-password"
               error={!!errors.password}
               {...register("password")}
@@ -163,6 +167,7 @@ export function RegisterCard({
         >
           <PasswordInputContainer
             id="confirmPassword"
+            maxLength={72}
             autoComplete="new-password"
             error={!!errors.confirmPassword}
             {...register("confirmPassword")}

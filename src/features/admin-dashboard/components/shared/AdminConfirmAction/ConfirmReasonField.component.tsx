@@ -26,6 +26,7 @@ export function ConfirmReasonField({
     <FormFieldFrame
       label={label}
       htmlFor="admin-confirm-reason"
+      required
       hint={hint}
       counter={counter}
     >

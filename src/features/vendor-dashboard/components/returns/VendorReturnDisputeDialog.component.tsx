@@ -70,6 +70,7 @@ export function VendorReturnDisputeDialog({
         >
           <Input
             id="vendor-return-dispute-reason"
+            maxLength={255}
             placeholder="e.g. Damaged goods returned, Missing tags, Wrong product"
             value={reason}
             onChange={handleReasonChange}
@@ -82,9 +83,11 @@ export function VendorReturnDisputeDialog({
           htmlFor="vendor-return-dispute-description"
           required
           hint="Describe the discrepancy between what was sent and what was received."
+          counter={{ value: description, max: 2000 }}
         >
           <Textarea
             id="vendor-return-dispute-description"
+            maxLength={2000}
             placeholder="Provide full details for admin review..."
             value={description}
             onChange={handleDescriptionChange}
@@ -100,6 +103,7 @@ export function VendorReturnDisputeDialog({
           <Input
             id="vendor-return-dispute-url"
             type="url"
+            maxLength={2048}
             placeholder="https://..."
             value={evidenceUrl}
             onChange={handleEvidenceUrlChange}

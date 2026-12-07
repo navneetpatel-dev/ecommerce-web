@@ -36,6 +36,7 @@ export function VendorRegisterAccountSection({ form }: Props) {
         <Input
           id="vendor-account-name"
           autoComplete="name"
+          maxLength={120}
           placeholder="Your full name"
           {...register("name")}
         />
@@ -51,6 +52,7 @@ export function VendorRegisterAccountSection({ form }: Props) {
           id="vendor-account-email"
           type="email"
           autoComplete="email"
+          maxLength={255}
           placeholder="seller@yourstore.com"
           {...register("email")}
         />
@@ -65,6 +67,7 @@ export function VendorRegisterAccountSection({ form }: Props) {
         <PasswordWithRequirements value={passwordValue}>
           <PasswordInputContainer
             id="vendor-account-password"
+            maxLength={72}
             autoComplete="new-password"
             {...register("password")}
           />
@@ -79,6 +82,7 @@ export function VendorRegisterAccountSection({ form }: Props) {
       >
         <PasswordInputContainer
           id="vendor-account-confirm-password"
+          maxLength={72}
           autoComplete="new-password"
           {...register("confirmPassword")}
         />

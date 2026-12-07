@@ -13,14 +13,14 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className, error, ...props }, ref) => {
     const field = useFieldControl();
-    const ariaInvalid =
-      props["aria-invalid"] ?? (error || field?.invalid ? true : undefined);
+    const isInvalid = Boolean(error || field?.invalid);
+    const ariaInvalid = props["aria-invalid"] ?? (isInvalid ? true : undefined);
 
     return (
       <textarea
         className={cn(
           textareaStyles.base,
-          error ? textareaStyles.error : textareaStyles.normal,
+          isInvalid ? textareaStyles.error : textareaStyles.normal,
           className,
         )}
         ref={ref}

@@ -24,21 +24,33 @@ export const AdminCreateVendorFormSchema = z
       .string()
       .trim()
       .min(1, "Business name is required")
-      .max(255),
+      .max(255, "Business name must be at most 255 characters"),
     entityType: z.enum(VENDOR_ENTITY_TYPE_VALUES),
     categoryIds: z
       .array(z.string().uuid())
       .min(1, "Select at least one category"),
     gstNumber: optionalGstin,
-    state: z.string().max(100).optional(),
+    state: z
+      .string()
+      .trim()
+      .max(100, "State must be at most 100 characters")
+      .optional(),
     addressLine1: z
       .string()
       .max(255, "Address must be at most 255 characters")
       .optional(),
     city: z.string().max(100, "City must be at most 100 characters").optional(),
     pincode: optionalPincode,
-    description: z.string().optional(),
-    panHolderName: z.string().optional(),
+    description: z
+      .string()
+      .trim()
+      .max(2000, "Description must be at most 2000 characters")
+      .optional(),
+    panHolderName: z
+      .string()
+      .trim()
+      .max(120, "PAN holder name must be at most 120 characters")
+      .optional(),
     ...bankAccountFields,
     commissionRate: z.string().optional(),
     codEnabled: z.boolean(),

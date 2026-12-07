@@ -40,6 +40,7 @@ export function LoginFormFields({
           id="email"
           type="email"
           autoComplete="email"
+          maxLength={255}
           error={Boolean(errors.email)}
           {...register("email", {
             onChange: () => {
@@ -68,6 +69,7 @@ export function LoginFormFields({
         <PasswordInputContainer
           id="password"
           autoComplete="current-password"
+          maxLength={128}
           error={!!errors.password}
           {...register("password", {
             onChange: () => {

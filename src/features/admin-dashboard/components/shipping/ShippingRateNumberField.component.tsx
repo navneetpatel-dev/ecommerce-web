@@ -33,6 +33,7 @@ export function ShippingRateNumberField({
         id={htmlFor}
         type="text"
         inputMode="decimal"
+        maxLength={12}
         value={value}
         onChange={handleChange}
         placeholder={placeholder}

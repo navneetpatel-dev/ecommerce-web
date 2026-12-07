@@ -35,9 +35,9 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
     const [isFocused, setIsFocused] = React.useState(false);
 
     const hasValue = Boolean(value != null && String(value).length > 0);
+    const isInvalid = Boolean(error || field?.invalid);
 
-    const ariaInvalid =
-      props["aria-invalid"] ?? (error || field?.invalid ? true : undefined);
+    const ariaInvalid = props["aria-invalid"] ?? (isInvalid ? true : undefined);
 
     const handleClearClick = (e: React.MouseEvent<HTMLButtonElement>) => {
       e.preventDefault();
@@ -97,6 +97,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
             }
           }}
           type="search"
+          maxLength={props.maxLength ?? 120}
           value={value}
           onChange={onChange}
           onKeyDown={handleKeyDown}
@@ -113,7 +114,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
             "[&::-webkit-search-cancel-button]:appearance-none",
             showIcon && "pl-9",
             hasValue ? "pr-8" : showShortcutHint ? "pr-8" : "pr-4",
-            error
+            isInvalid
               ? "border-danger focus-visible:border-danger focus-visible:ring-danger/25"
               : "border-line hover:border-line-strong",
             className,

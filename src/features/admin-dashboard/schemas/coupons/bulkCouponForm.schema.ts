@@ -2,7 +2,11 @@ import { z } from "zod";
 import { LABELS } from "@/shared/constants/labels";
 
 export const BulkFormSchema = z.object({
-  name: z.string().trim().min(1, LABELS.couponBatchNameRequired),
+  name: z
+    .string()
+    .trim()
+    .min(1, LABELS.couponBatchNameRequired)
+    .max(120, "Batch name must be at most 120 characters"),
   count: z
     .number({ message: LABELS.couponBulkCountInvalid })
     .int()
@@ -11,7 +15,7 @@ export const BulkFormSchema = z.object({
   prefix: z
     .string()
     .trim()
-    .max(8)
+    .max(8, "Prefix must be at most 8 characters")
     .regex(/^[A-Za-z0-9-]*$/, LABELS.couponPrefixFormat)
     .optional(),
 });

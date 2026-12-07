@@ -53,10 +53,12 @@ export function VendorReviewFlagDialog({
         label="Reason for Flagging"
         htmlFor="vendor-review-flag-reason"
         hint="Please explain why this review violates platform terms (e.g. abusive language, competitor slander, wrong product)."
+        counter={{ value: reason, max: 500 }}
       >
         <Textarea
           id="vendor-review-flag-reason"
           placeholder="Describe the issue with this review..."
+          maxLength={500}
           value={reason}
           onChange={handleReasonChange}
           disabled={submitting}

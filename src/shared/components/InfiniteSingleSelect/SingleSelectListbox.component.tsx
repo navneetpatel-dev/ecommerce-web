@@ -135,6 +135,7 @@ export function SearchField(props: {
     <div className={infiniteSingleSelectStyles.listbox.searchFieldContainer}>
       <Input
         id={props.id}
+        maxLength={100}
         value={props.query}
         onChange={handleQueryChange}
         placeholder={props.placeholder}

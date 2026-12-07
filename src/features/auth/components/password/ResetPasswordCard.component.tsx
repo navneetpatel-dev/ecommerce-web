@@ -72,6 +72,7 @@ export function ResetPasswordCard({
           <PasswordWithRequirements value={newPasswordValue}>
             <PasswordInputContainer
               id="newPassword"
+              maxLength={72}
               autoComplete="new-password"
               error={!!errors.newPassword}
               {...register("newPassword")}
@@ -86,6 +87,7 @@ export function ResetPasswordCard({
         >
           <PasswordInputContainer
             id="confirmPassword"
+            maxLength={72}
             autoComplete="new-password"
             error={!!errors.confirmPassword}
             {...register("confirmPassword")}

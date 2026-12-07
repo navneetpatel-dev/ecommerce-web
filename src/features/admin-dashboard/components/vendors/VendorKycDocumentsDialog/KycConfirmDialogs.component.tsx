@@ -96,9 +96,11 @@ export function KycConfirmDialogs({
         <FormFieldFrame
           label={LABELS.documentRejectionReason}
           htmlFor="kyc-reject-reason"
+          counter={{ value: reason, max: 500 }}
         >
           <Textarea
             id="kyc-reject-reason"
+            maxLength={500}
             value={reason}
             onChange={handleReasonChange}
             className={vendorKycDocumentsDialogStyles.rejectTextarea}

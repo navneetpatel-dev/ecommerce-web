@@ -39,7 +39,11 @@ export function VendorBankSection({
           error={errors.bankName?.message}
           required
         >
-          <Input placeholder="e.g. HDFC Bank" {...register("bankName")} />
+          <Input
+            maxLength={120}
+            placeholder="e.g. HDFC Bank"
+            {...register("bankName")}
+          />
         </FormFieldFrame>
         <FormFieldFrame
           label="Account Holder Name"
@@ -47,6 +51,7 @@ export function VendorBankSection({
           required
         >
           <Input
+            maxLength={120}
             placeholder="Name on bank account"
             {...register("accountHolderName")}
           />
@@ -58,25 +63,41 @@ export function VendorBankSection({
           error={errors.accountNumber?.message}
           required
         >
-          <Input placeholder="9 to 18 digits" {...register("accountNumber")} />
+          <Input
+            maxLength={18}
+            inputMode="numeric"
+            placeholder="9 to 18 digits"
+            {...register("accountNumber")}
+          />
         </FormFieldFrame>
         <FormFieldFrame
           label="IFSC Code"
           error={errors.ifscCode?.message}
           required
         >
-          <Input placeholder="e.g. HDFC0001234" {...register("ifscCode")} />
+          <Input
+            maxLength={11}
+            placeholder="e.g. HDFC0001234"
+            {...register("ifscCode")}
+          />
         </FormFieldFrame>
       </div>
 
       <div className={styles.gridTwo}>
-        <FormFieldFrame label="PAN Holder Name (optional check)">
+        <FormFieldFrame
+          label="PAN Holder Name (optional check)"
+          error={errors.panHolderName?.message}
+        >
           <Input
+            maxLength={120}
             placeholder="Used to warn on name mismatch"
             {...register("panHolderName")}
           />
         </FormFieldFrame>
-        <FormFieldFrame label="Commission Rate % (optional)">
+        <FormFieldFrame
+          label="Commission Rate % (optional)"
+          error={errors.commissionRate?.message}
+        >
           <Input
             type="number"
             min={0}

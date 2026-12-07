@@ -80,6 +80,7 @@ export function AdminCreateUserAccessFields({
             <PasswordWithRequirements value={passwordValue}>
               <Input
                 type="password"
+                maxLength={128}
                 placeholder="Minimum 8 characters"
                 {...register("password")}
               />

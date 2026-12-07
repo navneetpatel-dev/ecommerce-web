@@ -23,7 +23,7 @@ export function useAdminConfirmAction({
   dialogVariant = "warning",
   tone,
   requireReason = false,
-  reasonHint = LABELS.enterRejectionReason,
+  reasonHint = LABELS.reasonRequiredHint,
   confirmDisabledHint,
   reasonLimits,
   onOpen,

@@ -132,6 +132,7 @@ export function ScheduledReportsSettingsSection({
         hint={LABELS.scheduledReportsRecipientsHint}
       >
         <Input
+          maxLength={2000}
           value={recipientsText}
           placeholder={LABELS.scheduledReportsRecipientsPlaceholder}
           onChange={handleRecipientsChange}

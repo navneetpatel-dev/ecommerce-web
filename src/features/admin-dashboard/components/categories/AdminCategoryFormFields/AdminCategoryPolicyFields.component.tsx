@@ -48,6 +48,7 @@ export function AdminCategoryPolicyFields({
           id={`${idPrefix}-return-window`}
           inputMode="numeric"
           normalizeNumeric="integer"
+          maxLength={4}
           error={returnWindowHasError}
           {...register("returnWindowDays")}
         />
@@ -77,6 +78,7 @@ export function AdminCategoryPolicyFields({
           id={`${idPrefix}-warranty-months`}
           inputMode="numeric"
           normalizeNumeric="integer"
+          maxLength={4}
           error={warrantyMonthsHasError}
           {...register("defaultWarrantyMonths")}
         />

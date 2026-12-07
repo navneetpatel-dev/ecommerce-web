@@ -51,6 +51,7 @@ export function NotifyMeButton({ variantId, className }: NotifyMeButtonProps) {
           <Input
             type="email"
             autoComplete="email"
+            maxLength={255}
             value={email}
             onChange={handleEmailChange}
             placeholder={stockAlertsLabels.notifyMeEmailPlaceholder}

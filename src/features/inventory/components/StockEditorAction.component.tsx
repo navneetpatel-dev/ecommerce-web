@@ -9,7 +9,6 @@ import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import type { StockRow } from "@/shared/api/inventory.api";
 import { useStockEditorDialog } from "../hooks/useStockEditorDialog.hook";
-import { inventoryStyles as styles } from "../styles/inventory.styles";
 
 interface StockEditorActionProps {
   row: StockRow;
@@ -44,21 +43,18 @@ export function StockEditorAction({ row, reload }: StockEditorActionProps) {
         label={LABELS.stock}
         htmlFor={inputId}
         hint="Enter the updated sellable stock count for this SKU."
+        error={editor.error ?? undefined}
       >
         <Input
           id={inputId}
           type="text"
           inputMode="numeric"
+          maxLength={12}
           value={editor.stock}
           onChange={editor.handleStockChange}
           placeholder={String(row.stock)}
         />
       </FormFieldFrame>
-      {editor.error ? (
-        <p role="alert" className={styles.editorError}>
-          {editor.error}
-        </p>
-      ) : null}
     </AppDialog>
   );
 }

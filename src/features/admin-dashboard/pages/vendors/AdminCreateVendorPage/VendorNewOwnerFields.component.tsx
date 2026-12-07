@@ -45,7 +45,11 @@ export function VendorNewOwnerFields({
           error={errors.ownerName?.message}
           required
         >
-          <Input placeholder="e.g. Aarav Mehta" {...register("ownerName")} />
+          <Input
+            maxLength={120}
+            placeholder="e.g. Aarav Mehta"
+            {...register("ownerName")}
+          />
         </FormFieldFrame>
         <FormFieldFrame
           label="Owner Email"
@@ -54,6 +58,7 @@ export function VendorNewOwnerFields({
         >
           <Input
             type="email"
+            maxLength={255}
             placeholder="aarav@store.com"
             {...register("ownerEmail")}
           />
@@ -64,7 +69,11 @@ export function VendorNewOwnerFields({
           label="Owner Phone (optional)"
           error={errors.ownerPhone?.message}
         >
-          <Input placeholder="+91 98765 43210" {...register("ownerPhone")} />
+          <Input
+            maxLength={20}
+            placeholder="+91 98765 43210"
+            {...register("ownerPhone")}
+          />
         </FormFieldFrame>
         <FormFieldFrame label="Owner Setup Method" required>
           <div className={styles.radioGroup}>
@@ -113,6 +122,7 @@ export function VendorNewOwnerFields({
             <PasswordWithRequirements value={form.watch("ownerPassword") ?? ""}>
               <Input
                 type="password"
+                maxLength={128}
                 placeholder="Minimum 8 characters"
                 {...register("ownerPassword")}
               />

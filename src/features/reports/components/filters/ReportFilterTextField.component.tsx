@@ -31,6 +31,7 @@ export function ReportFilterTextField({
       <DisabledActionHint disabled={disabled} message={disabledHint} block>
         <Input
           id={id}
+          maxLength={120}
           value={value}
           placeholder={placeholder}
           disabled={disabled}

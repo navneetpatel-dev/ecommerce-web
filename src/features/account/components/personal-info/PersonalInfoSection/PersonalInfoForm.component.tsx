@@ -64,6 +64,7 @@ export function PersonalInfoForm({
           >
             <Input
               id="account-name"
+              maxLength={80}
               error={nameHasError}
               {...register("name")}
             />
@@ -79,6 +80,7 @@ export function PersonalInfoForm({
               id="account-phone"
               type="tel"
               autoComplete="tel"
+              maxLength={20}
               placeholder={LABELS.phonePlaceholder}
               error={phoneHasError}
               {...register("phone")}

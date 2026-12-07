@@ -8,7 +8,7 @@ import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCust
 import { ADMIN_REASON_LIMITS } from "../../constants/reasonLimits";
 import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
 import { useCartAddItem } from "../../hooks/controls/useCartAddItem.hook";
-import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
+import { AdminFormAction } from "../shared/AdminFormAction.component";
 import { AdminOptionSelect } from "./AdminOptionSelect.component";
 import { ProductPickList } from "./ProductPickList.component";
 
@@ -19,11 +19,11 @@ export function CartAddItemAction({ userId }: { userId: string }) {
   const action = useCartAddItem(userId);
   const picked = Boolean(action.productId);
   return (
-    <AdminConfirmAction
+    <AdminFormAction
       inline
       label={copy.add}
       icon={PackagePlus}
-      dialogVariant="info"
+      dialogTone="brand"
       tone="neutral"
       title={copy.addTitle}
       description={copy.addHint}
@@ -48,6 +48,7 @@ export function CartAddItemAction({ userId }: { userId: string }) {
             <Input
               id={`add-qty-${userId}`}
               inputMode="numeric"
+              maxLength={8}
               value={action.quantity}
               onChange={action.changeQuantity}
             />
@@ -70,6 +71,7 @@ export function CartAddItemAction({ userId }: { userId: string }) {
           >
             <Input
               id={`add-search-${userId}`}
+              maxLength={100}
               value={action.search}
               onChange={action.changeSearch}
               autoComplete="off"
@@ -83,6 +85,6 @@ export function CartAddItemAction({ userId }: { userId: string }) {
           <ProductPickList products={action.results} onPick={action.pick} />
         </div>
       )}
-    </AdminConfirmAction>
+    </AdminFormAction>
   );
 }

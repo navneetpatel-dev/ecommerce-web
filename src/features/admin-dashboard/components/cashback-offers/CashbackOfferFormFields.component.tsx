@@ -32,6 +32,7 @@ export function CashbackOfferFormFields({
       >
         <Input
           id="cashback-offer-name"
+          maxLength={120}
           placeholder={LABELS.cashbackOfferNamePlaceholder}
           aria-invalid={Boolean(errors.name)}
           {...form.register("name")}

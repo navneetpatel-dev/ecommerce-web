@@ -9,7 +9,7 @@ import { ADMIN_REASON_LIMITS } from "../../constants/reasonLimits";
 import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
 import { useAdjustBalance } from "../../hooks/controls/useAdjustBalance.hook";
 import { ADJUSTMENT_REASON_CODES } from "../../types/controls/customerControls.types";
-import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
+import { AdminFormAction } from "../shared/AdminFormAction.component";
 import { AdminOptionSelect } from "./AdminOptionSelect.component";
 
 const copy = adminCustomerControlsLabels.wallet;
@@ -36,11 +36,11 @@ export function AdjustBalanceAction({
 }) {
   const action = useAdjustBalance(userId);
   return (
-    <AdminConfirmAction
+    <AdminFormAction
       inline
       label={copy.adjust}
       icon={Wallet}
-      dialogVariant="info"
+      dialogTone="brand"
       tone="neutral"
       title={formatLabel(copy.adjustTitle, { name })}
       description={copy.adjustBody}
@@ -72,6 +72,7 @@ export function AdjustBalanceAction({
           <Input
             id={`adjust-amount-${userId}`}
             inputMode="decimal"
+            maxLength={16}
             value={action.amount}
             onChange={action.changeAmount}
           />
@@ -84,6 +85,6 @@ export function AdjustBalanceAction({
           onChange={action.changeReasonCode}
         />
       </div>
-    </AdminConfirmAction>
+    </AdminFormAction>
   );
 }

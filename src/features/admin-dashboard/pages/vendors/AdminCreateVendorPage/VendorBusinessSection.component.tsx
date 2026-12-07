@@ -50,6 +50,7 @@ export function VendorBusinessSection({
           required
         >
           <Input
+            maxLength={255}
             placeholder="e.g. Craft & Loom Studio"
             {...register("businessName")}
           />
@@ -69,33 +70,57 @@ export function VendorBusinessSection({
           label="GSTIN (optional)"
           error={errors.gstNumber?.message}
         >
-          <Input placeholder="22AAAAA0000A1Z5" {...register("gstNumber")} />
+          <Input
+            maxLength={15}
+            placeholder="22AAAAA0000A1Z5"
+            {...register("gstNumber")}
+          />
         </FormFieldFrame>
         <FormFieldFrame label="State (optional)" error={errors.state?.message}>
-          <Input placeholder="e.g. Maharashtra" {...register("state")} />
+          <Input
+            maxLength={100}
+            placeholder="e.g. Maharashtra"
+            {...register("state")}
+          />
         </FormFieldFrame>
       </div>
 
       <div className={styles.gridTwo}>
-        <FormFieldFrame label="Address Line 1 (optional)">
+        <FormFieldFrame
+          label="Address Line 1 (optional)"
+          error={errors.addressLine1?.message}
+        >
           <Input
+            maxLength={255}
             placeholder="Street / Building"
             {...register("addressLine1")}
           />
         </FormFieldFrame>
         <div className={styles.gridTwo}>
-          <FormFieldFrame label="City (optional)">
-            <Input placeholder="Mumbai" {...register("city")} />
+          <FormFieldFrame label="City (optional)" error={errors.city?.message}>
+            <Input maxLength={100} placeholder="Mumbai" {...register("city")} />
           </FormFieldFrame>
-          <FormFieldFrame label="Pincode (optional)">
-            <Input placeholder="400001" {...register("pincode")} />
+          <FormFieldFrame
+            label="Pincode (optional)"
+            error={errors.pincode?.message}
+          >
+            <Input
+              maxLength={6}
+              inputMode="numeric"
+              placeholder="400001"
+              {...register("pincode")}
+            />
           </FormFieldFrame>
         </div>
       </div>
 
-      <FormFieldFrame label="Description (optional)">
+      <FormFieldFrame
+        label="Description (optional)"
+        error={errors.description?.message}
+      >
         <Textarea
           rows={2}
+          maxLength={2000}
           placeholder="Short description of the store..."
           {...register("description")}
         />

@@ -77,6 +77,7 @@ export function VendorRegisterBasicsSection({
       >
         <Input
           id="businessName"
+          maxLength={255}
           error={Boolean(errors.businessName?.message)}
           {...register("businessName")}
         />
@@ -104,15 +105,20 @@ export function VendorRegisterBasicsSection({
         htmlFor="gstNumber"
         error={errors.gstNumber?.message}
       >
-        <Input id="gstNumber" {...register("gstNumber")} />
+        <Input id="gstNumber" maxLength={15} {...register("gstNumber")} />
       </FormFieldFrame>
 
       <FormFieldFrame
         label={LABELS.businessDescriptionOptional}
         htmlFor="description"
+        error={errors.description?.message}
         className={styles.businessNameFrame}
       >
-        <Textarea id="description" {...register("description")} />
+        <Textarea
+          id="description"
+          maxLength={2000}
+          {...register("description")}
+        />
       </FormFieldFrame>
     </FormSection>
   );

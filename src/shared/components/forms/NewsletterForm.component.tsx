@@ -44,6 +44,7 @@ export function NewsletterForm({
             id={fieldId}
             type="email"
             autoComplete="email"
+            maxLength={255}
             placeholder={LABELS.newsletterEmailPlaceholder}
             className={newsletterFormStyles.input}
             value={email}

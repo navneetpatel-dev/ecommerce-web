@@ -63,6 +63,7 @@ export function AdminShippingZoneDialog({
         >
           <Input
             id="shipping-zone-dialog-name"
+            maxLength={120}
             placeholder={LABELS.zoneName}
             value={name}
             onChange={(e: ChangeEvent<HTMLInputElement>) =>
@@ -79,6 +80,7 @@ export function AdminShippingZoneDialog({
         >
           <Input
             id="shipping-zone-dialog-states"
+            maxLength={1000}
             placeholder="e.g. Maharashtra, Karnataka, Delhi"
             value={states}
             onChange={(e: ChangeEvent<HTMLInputElement>) =>
@@ -94,6 +96,7 @@ export function AdminShippingZoneDialog({
         >
           <Input
             id="shipping-zone-dialog-prefixes"
+            maxLength={1000}
             placeholder="e.g. 110, 400, 560"
             value={pincodePrefixes}
             onChange={(e: ChangeEvent<HTMLInputElement>) =>

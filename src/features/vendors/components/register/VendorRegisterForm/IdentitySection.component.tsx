@@ -23,7 +23,11 @@ export function VendorRegisterIdentitySection({
       hint={LABELS.vendorRegisterSectionIdentityHint}
     >
       <FormFieldFrame label={LABELS.panHolderName} htmlFor="panHolderName">
-        <Input id="panHolderName" {...register("panHolderName")} />
+        <Input
+          id="panHolderName"
+          maxLength={120}
+          {...register("panHolderName")}
+        />
       </FormFieldFrame>
       <FormFieldFrame
         label={LABELS.bankAccountHolderName}
@@ -31,6 +35,7 @@ export function VendorRegisterIdentitySection({
       >
         <Input
           id="bankAccountHolderName"
+          maxLength={120}
           {...register("bankAccountHolderName")}
         />
       </FormFieldFrame>

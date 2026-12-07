@@ -8,6 +8,7 @@ import { Textarea } from "@/shared/components/ui/textarea";
 import { LABELS } from "@/shared/constants/labels";
 import type { LocationCaptureStatus } from "../../hooks/address-form-dialog/useCaptureLocation.hook";
 import {
+  ADDRESS_LIMITS,
   PINCODE_LENGTH,
   type AddressFormValues,
 } from "@/shared/schemas/address.schema";
@@ -71,8 +72,8 @@ export function AddressFormFields(props: AddressFormFieldsProps) {
           value={form.line1}
           onChange={onFieldInputChange}
           placeholder={LABELS.addressLine1Placeholder}
+          maxLength={ADDRESS_LIMITS.line1Max}
           required
-          error={Boolean(fieldError("line1"))}
         />
       </FormFieldFrame>
 
@@ -96,7 +97,7 @@ export function AddressFormFields(props: AddressFormFieldsProps) {
           value={form.line2}
           onChange={onFieldInputChange}
           placeholder={LABELS.addressLine2Placeholder}
-          error={Boolean(fieldError("line2"))}
+          maxLength={ADDRESS_LIMITS.line2Max}
         />
       </FormFieldFrame>
 
@@ -112,8 +113,8 @@ export function AddressFormFields(props: AddressFormFieldsProps) {
           autoComplete="address-level2"
           value={form.city}
           onChange={onFieldInputChange}
+          maxLength={ADDRESS_LIMITS.cityMax}
           required
-          error={Boolean(fieldError("city"))}
         />
       </FormFieldFrame>
 
@@ -129,8 +130,8 @@ export function AddressFormFields(props: AddressFormFieldsProps) {
           autoComplete="address-level1"
           value={form.state}
           onChange={onFieldInputChange}
+          maxLength={ADDRESS_LIMITS.stateMax}
           required
-          error={Boolean(fieldError("state"))}
         />
       </FormFieldFrame>
 
@@ -149,7 +150,6 @@ export function AddressFormFields(props: AddressFormFieldsProps) {
           value={form.pincode}
           onChange={onFieldInputChange}
           required
-          error={Boolean(fieldError("pincode"))}
         />
       </FormFieldFrame>
 
@@ -164,7 +164,7 @@ export function AddressFormFields(props: AddressFormFieldsProps) {
           autoComplete="country-name"
           value={form.country}
           onChange={onFieldInputChange}
-          error={Boolean(fieldError("country"))}
+          maxLength={ADDRESS_LIMITS.countryMax}
         />
       </FormFieldFrame>
 
@@ -173,6 +173,10 @@ export function AddressFormFields(props: AddressFormFieldsProps) {
         htmlFor="shared-addr-delivery-instructions"
         className={addressFormDialogStyles.colSpan2}
         error={fieldError("deliveryInstructions")}
+        counter={{
+          value: form.deliveryInstructions,
+          max: ADDRESS_LIMITS.deliveryInstructionsMax,
+        }}
       >
         <Textarea
           id="shared-addr-delivery-instructions"
@@ -180,8 +184,7 @@ export function AddressFormFields(props: AddressFormFieldsProps) {
           onChange={onDeliveryInstructionsChange}
           placeholder={LABELS.addressDeliveryInstructionsPlaceholder}
           rows={2}
-          maxLength={500}
-          error={Boolean(fieldError("deliveryInstructions"))}
+          maxLength={ADDRESS_LIMITS.deliveryInstructionsMax}
         />
       </FormFieldFrame>
 

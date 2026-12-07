@@ -53,6 +53,9 @@ export function validateGiftCardRecipientEmail(
   if (!trimmed) {
     return "Recipient email is required";
   }
+  if (trimmed.length > 255) {
+    return "Recipient email must be at most 255 characters";
+  }
   if (!EMAIL_PATTERN.test(trimmed)) {
     return "Enter a valid recipient email";
   }

@@ -56,6 +56,7 @@ export function CreateCouponBasicsFields({
         >
           <Input
             id="coupon-code"
+            maxLength={64}
             error={hasError("code")}
             placeholder={LABELS.couponCode}
             className={createCouponFormStyles.codeInput}

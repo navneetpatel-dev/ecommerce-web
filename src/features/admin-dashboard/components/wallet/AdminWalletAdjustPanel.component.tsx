@@ -124,9 +124,11 @@ export function AdminWalletAdjustPanel() {
             label={LABELS.walletAdjustReason}
             htmlFor="wallet-adjust-reason"
             error={form.fieldError("reason")}
+            counter={{ value: form.reason, max: 255 }}
           >
             <Textarea
               id="wallet-adjust-reason"
+              maxLength={255}
               value={form.reason}
               placeholder={LABELS.walletAdjustReasonPlaceholder}
               rows={3}

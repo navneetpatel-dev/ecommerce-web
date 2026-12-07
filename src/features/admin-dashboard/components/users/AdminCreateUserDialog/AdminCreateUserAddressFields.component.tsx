@@ -26,12 +26,17 @@ export function AdminCreateUserAddressFields({
         required
       >
         <Input
+          maxLength={255}
           placeholder="House / Street / Area"
           {...register("addressLine1")}
         />
       </FormFieldFrame>
-      <FormFieldFrame label="Address Line 2 (optional)">
+      <FormFieldFrame
+        label="Address Line 2 (optional)"
+        error={errors.addressLine2?.message}
+      >
         <Input
+          maxLength={255}
           placeholder="Landmark / Apartment"
           {...register("addressLine2")}
         />
@@ -42,14 +47,22 @@ export function AdminCreateUserAddressFields({
           error={errors.addressCity?.message}
           required
         >
-          <Input placeholder="Mumbai" {...register("addressCity")} />
+          <Input
+            maxLength={100}
+            placeholder="Mumbai"
+            {...register("addressCity")}
+          />
         </FormFieldFrame>
         <FormFieldFrame
           label="State"
           error={errors.addressState?.message}
           required
         >
-          <Input placeholder="Maharashtra" {...register("addressState")} />
+          <Input
+            maxLength={100}
+            placeholder="Maharashtra"
+            {...register("addressState")}
+          />
         </FormFieldFrame>
       </div>
       <FormFieldFrame
@@ -57,7 +70,12 @@ export function AdminCreateUserAddressFields({
         error={errors.addressPincode?.message}
         required
       >
-        <Input placeholder="400001" {...register("addressPincode")} />
+        <Input
+          maxLength={6}
+          inputMode="numeric"
+          placeholder="400001"
+          {...register("addressPincode")}
+        />
       </FormFieldFrame>
     </div>
   );

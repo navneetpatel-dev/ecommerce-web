@@ -25,6 +25,7 @@ export function NotFoundView() {
         <Input
           type="search"
           name="search"
+          maxLength={120}
           aria-label={LABELS.notFoundSearchLabel}
           placeholder={LABELS.notFoundSearchPlaceholder}
           className={styles.searchInput}

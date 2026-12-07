@@ -40,6 +40,7 @@ export function AllQuestionsToolbar({
         <Search className={styles.searchIcon} aria-hidden />
         <Input
           type="search"
+          maxLength={100}
           value={search}
           onChange={onSearchChange}
           aria-label={LABELS.questionSearchLabel}

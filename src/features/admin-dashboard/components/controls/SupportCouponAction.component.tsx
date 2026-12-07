@@ -7,7 +7,7 @@ import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCust
 import { ADMIN_REASON_LIMITS } from "../../constants/reasonLimits";
 import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
 import { useSupportCoupon } from "../../hooks/controls/useSupportCoupon.hook";
-import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
+import { AdminFormAction } from "../shared/AdminFormAction.component";
 import { AdminOptionSelect } from "./AdminOptionSelect.component";
 
 const copy = adminCustomerControlsLabels.cart;
@@ -20,11 +20,11 @@ const TYPES = [
 export function SupportCouponAction({ userId }: { userId: string }) {
   const action = useSupportCoupon(userId);
   return (
-    <AdminConfirmAction
+    <AdminFormAction
       inline
       label={copy.couponTitle}
       icon={Ticket}
-      dialogVariant="info"
+      dialogTone="brand"
       tone="neutral"
       title={copy.couponTitle}
       description={copy.couponHint}
@@ -50,6 +50,7 @@ export function SupportCouponAction({ userId }: { userId: string }) {
           <Input
             id={`coupon-value-${userId}`}
             inputMode="decimal"
+            maxLength={16}
             value={action.value}
             onChange={action.changeValue}
           />
@@ -58,6 +59,7 @@ export function SupportCouponAction({ userId }: { userId: string }) {
           <Input
             id={`coupon-max-${userId}`}
             inputMode="decimal"
+            maxLength={16}
             value={action.max}
             onChange={action.changeMax}
           />
@@ -67,10 +69,11 @@ export function SupportCouponAction({ userId }: { userId: string }) {
         <Input
           id={`coupon-days-${userId}`}
           inputMode="numeric"
+          maxLength={6}
           value={action.days}
           onChange={action.changeDays}
         />
       </FormFieldFrame>
-    </AdminConfirmAction>
+    </AdminFormAction>
   );
 }

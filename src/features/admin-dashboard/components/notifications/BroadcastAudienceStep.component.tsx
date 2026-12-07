@@ -138,6 +138,7 @@ export function BroadcastAudienceStep({
                 <Textarea
                   id="paste-emails"
                   rows={3}
+                  maxLength={20000}
                   value={state.emailsText}
                   onChange={(e) => patch({ emailsText: e.target.value })}
                   placeholder="alice@example.com, bob@example.com"

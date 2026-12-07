@@ -83,6 +83,7 @@ export function InfiniteSearchSelect<T>({
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-ink-muted" />
         <Input
+          maxLength={100}
           value={query}
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 180)}

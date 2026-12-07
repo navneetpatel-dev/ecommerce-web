@@ -80,6 +80,7 @@ export function AdminEditShippingZoneAction({
           >
             <Input
               id="shipping-zone-edit-name"
+              maxLength={120}
               value={name}
               onChange={handleNameChange}
               // eslint-disable-next-line jsx-a11y/no-autofocus -- intentional: this control lives in a dialog/popover that opened from a user action, where moving focus into the panel is the expected behaviour
@@ -94,6 +95,7 @@ export function AdminEditShippingZoneAction({
           >
             <Input
               id="shipping-zone-edit-states"
+              maxLength={1000}
               value={states}
               onChange={handleStatesChange}
               placeholder={LABELS.states}
@@ -106,6 +108,7 @@ export function AdminEditShippingZoneAction({
           >
             <Input
               id="shipping-zone-edit-prefixes"
+              maxLength={1000}
               value={pincodePrefixes}
               onChange={handlePincodePrefixesChange}
               placeholder={LABELS.pincodePrefixes}
