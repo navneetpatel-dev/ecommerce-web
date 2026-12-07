@@ -1,6 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import {
+  Banknote,
+  LifeBuoy,
+  Package,
+  Receipt,
+  ShoppingBag,
+  type LucideIcon,
+} from "lucide-react";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
@@ -29,6 +37,14 @@ const TITLES: Record<VendorRelatedKind, string> = {
   payouts: tabs.payouts,
   tickets: tabs.tickets,
   ledger: tabs.ledger,
+};
+
+const ICONS: Record<VendorRelatedKind, LucideIcon> = {
+  products: Package,
+  orders: ShoppingBag,
+  payouts: Banknote,
+  tickets: LifeBuoy,
+  ledger: Receipt,
 };
 
 function RelatedItem({ row }: { row: RelatedRow }) {
@@ -67,10 +83,12 @@ function PagedRelated({
   const pager = usePager();
   const query = useVendorRelated(kind, vendorId, pager.page);
   const items = query.data?.items ?? [];
+  const Icon = ICONS[kind];
   return (
     <AdminSectionCard
       id={`related-${kind}-${vendorId}`}
       title={TITLES[kind]}
+      icon={Icon}
       error={query.error}
       errorFallback={adminControlsLabels.activity.couldNotLoad}
       onRetry={query.refetch}
@@ -78,7 +96,12 @@ function PagedRelated({
       {query.isPending ? (
         <Skeleton className={panel.skeletonSm} />
       ) : items.length === 0 ? (
-        <p className={panel.empty}>{adminControlsLabels.activity.empty}</p>
+        <div className={panel.emptyBox}>
+          <div className={panel.emptyIconWrap}>
+            <Icon className={panel.emptyIcon} aria-hidden />
+          </div>
+          <p className={panel.empty}>{adminControlsLabels.activity.empty}</p>
+        </div>
       ) : (
         <AdminRecordList items={items} getKey={rowKey} renderItem={renderRow} />
       )}
@@ -87,6 +110,7 @@ function PagedRelated({
         totalPages={query.data?.totalPages ?? 1}
         onPrevious={pager.goPrevious}
         onNext={pager.goNext}
+        disabled={query.isFetching}
       />
     </AdminSectionCard>
   );

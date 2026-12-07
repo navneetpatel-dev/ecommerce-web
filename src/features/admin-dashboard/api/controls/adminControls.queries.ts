@@ -22,16 +22,21 @@ export const adminControlKeys = {
     ["admin", "tags", kind, id] as const,
   tagSuggestions: (kind: AdminEntityKind, q: string) =>
     ["admin", "tag-suggestions", kind, q] as const,
-  activity: (kind: AdminEntityKind, id: string, page: number) =>
-    ["admin", "activity", kind, id, page] as const,
+  activity: (kind: AdminEntityKind, id: string, page: number, limit = 10) =>
+    ["admin", "activity", kind, id, page, limit] as const,
   sessions: (kind: AdminEntityKind, id: string) =>
     ["admin", "sessions", kind, id] as const,
 };
 
-export function useAdminNotes(kind: AdminEntityKind, id: string, page = 1) {
+export function useAdminNotes(
+  kind: AdminEntityKind,
+  id: string,
+  page = 1,
+  limit = 10,
+) {
   return useQuery({
-    queryKey: [...adminControlKeys.notes(kind, id), page],
-    queryFn: () => adminNotesApi.list(kind, id, page),
+    queryKey: [...adminControlKeys.notes(kind, id), page, limit],
+    queryFn: () => adminNotesApi.list(kind, id, page, limit),
     placeholderData: (previous) => previous,
   });
 }
@@ -106,10 +111,11 @@ export function useAdminActivity(
   kind: AdminEntityKind,
   id: string,
   page: number,
+  limit = 10,
 ) {
   return useQuery({
-    queryKey: adminControlKeys.activity(kind, id, page),
-    queryFn: () => adminActivityApi.list(kind, id, page),
+    queryKey: adminControlKeys.activity(kind, id, page, limit),
+    queryFn: () => adminActivityApi.list(kind, id, page, limit),
     placeholderData: (previous) => previous,
   });
 }

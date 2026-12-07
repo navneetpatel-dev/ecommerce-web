@@ -3,7 +3,6 @@
 import { Plus, UserPlus } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { AdminDataPage } from "../shared/AdminDataPage.page";
-import { AdminListControlFilters } from "../../components/controls/AdminListControlFilters.component";
 import { AdminUsersFilters } from "../../components/users/AdminUsersFilters.component";
 import { AdminCreateUserDialog } from "../../components/users/AdminCreateUserDialog/AdminCreateUserDialog.component";
 import { useAdminUsersPage } from "../../hooks/users/useAdminUsersPage";
@@ -28,13 +27,9 @@ export function AdminUsersPage() {
         </Button>
       </header>
 
-      <AdminUsersFilters {...page.filters} />
-      <AdminListControlFilters
-        kind="user"
-        tag={page.controlFilters.tag}
-        restricted={page.controlFilters.restricted}
-        onTagChange={page.controlFilters.onTagChange}
-        onRestrictedChange={page.controlFilters.onRestrictedChange}
+      <AdminUsersFilters
+        {...page.filters}
+        controlFilters={page.controlFilters}
       />
 
       <AdminDataPage

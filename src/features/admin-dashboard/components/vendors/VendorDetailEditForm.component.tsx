@@ -63,11 +63,16 @@ export function VendorDetailEditForm({
         <FormFieldFrame
           label={LABELS.businessName}
           htmlFor="vendor-business-name"
+          counter={{ value: form.businessName, max: 255 }}
+          error={
+            !form.businessName.trim() ? "Business name is required" : undefined
+          }
         >
           <Input
             id="vendor-business-name"
             value={form.businessName}
             onChange={handleBusinessNameChange}
+            maxLength={255}
           />
         </FormFieldFrame>
         <FormFieldFrame
@@ -111,12 +116,14 @@ export function VendorDetailEditForm({
           label={LABELS.description}
           htmlFor="vendor-description"
           className={adminPagesStyles.colSpan2}
+          counter={{ value: form.description, max: 2000 }}
         >
           <Textarea
             id="vendor-description"
             rows={4}
             value={form.description}
             onChange={handleDescriptionChange}
+            maxLength={2000}
           />
         </FormFieldFrame>
       </FormSection>

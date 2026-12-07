@@ -1,6 +1,6 @@
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
 import { adminPanelStyles as panel } from "../../styles/controls/adminDetailLayout.styles";
-import { formatDate } from "@/shared/utils/formatting/formatDate";
+import { formatDateTime } from "@/shared/utils/formatting/formatDate";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import type { VendorDetail } from "@/shared/api/types";
 import { adminDetailLayoutStyles as styles } from "../../styles/controls/adminDetailLayout.styles";
@@ -19,7 +19,7 @@ export function VendorSuspendedBanner({ vendor }: { vendor: VendorDetail }) {
       {vendor.suspendedUntil ? (
         <p>
           {formatLabel(copy.suspendedUntil, {
-            date: formatDate(vendor.suspendedUntil),
+            date: formatDateTime(vendor.suspendedUntil),
           })}
         </p>
       ) : null}

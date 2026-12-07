@@ -55,11 +55,16 @@ export function AssistedOrderAction({
         options={PAY_OPTIONS}
         onChange={action.changePayWith}
       />
-      <FormFieldFrame label={copy.coupon} htmlFor={`assist-coupon-${userId}`}>
+      <FormFieldFrame
+        label={copy.coupon}
+        htmlFor={`assist-coupon-${userId}`}
+        counter={{ value: action.coupon, max: 64 }}
+      >
         <Input
           id={`assist-coupon-${userId}`}
           value={action.coupon}
           onChange={action.changeCoupon}
+          maxLength={64}
           autoComplete="off"
         />
       </FormFieldFrame>

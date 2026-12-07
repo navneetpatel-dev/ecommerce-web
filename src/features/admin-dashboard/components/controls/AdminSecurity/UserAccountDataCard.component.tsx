@@ -62,6 +62,7 @@ export function UserAccountDataCard({
               <FormFieldFrame
                 label={copy.name}
                 htmlFor={`edit-name-${user.id}`}
+                counter={{ value: edit.name, max: 120 }}
               >
                 <Input
                   id={`edit-name-${user.id}`}
@@ -73,6 +74,7 @@ export function UserAccountDataCard({
               <FormFieldFrame
                 label={copy.phone}
                 htmlFor={`edit-phone-${user.id}`}
+                counter={{ value: edit.phone, max: 20 }}
               >
                 <Input
                   id={`edit-phone-${user.id}`}
@@ -84,6 +86,7 @@ export function UserAccountDataCard({
               <FormFieldFrame
                 label={copy.email}
                 htmlFor={`edit-email-${user.id}`}
+                counter={{ value: edit.email, max: 255 }}
               >
                 <Input
                   id={`edit-email-${user.id}`}

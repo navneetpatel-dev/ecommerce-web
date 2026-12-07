@@ -12,6 +12,7 @@ export function AdminSectionTabTrigger({
   tab,
   compact = false,
 }: AdminSectionTabTriggerProps) {
+  const Icon = tab.icon;
   const hasCount = typeof tab.count === "number" && tab.count > 0;
   const countDisplay =
     tab.count && tab.count > 99 ? LABELS.countOverflow : tab.count;
@@ -25,6 +26,7 @@ export function AdminSectionTabTrigger({
           : adminSectionTabsStyles.tabTrigger
       }
     >
+      {Icon ? <Icon className="size-3.5 shrink-0" aria-hidden /> : null}
       <span>{tab.label}</span>
       {hasCount ? (
         compact ? (

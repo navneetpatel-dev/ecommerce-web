@@ -1,5 +1,6 @@
 export const impersonateUserButtonStyles = {
-  root: "space-y-1.5",
-  hint: "text-body-sm text-ink-muted",
+  root: "inline-flex flex-col items-start gap-1",
+  triggerWrap: "inline-flex",
+  tooltip: "max-w-xs",
   error: "text-body-sm text-danger",
 } as const;

@@ -33,7 +33,7 @@ export function BlockUserAction({
       label={LABELS.block}
       icon={Ban}
       dialogVariant="warning"
-      tone="neutral"
+      tone="danger"
       title={LABELS.confirmBlockUserTitle}
       description={formatLabel(LABELS.confirmBlockUserBody, { name: userName })}
       requireReason

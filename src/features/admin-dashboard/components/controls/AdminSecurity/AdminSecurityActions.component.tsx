@@ -1,7 +1,7 @@
 "use client";
 
 import { ADMIN_REASON_LIMITS } from "../../../constants/reasonLimits";
-import { KeyRound, LogOut } from "lucide-react";
+import { KeyRound, LogOut, Shield } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
 import { Label } from "@/shared/components/ui/label";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
@@ -42,9 +42,12 @@ export function AdminSecurityActions({
       className={panel.section}
       aria-labelledby={`security-actions-${entityId}`}
     >
-      <h2 id={`security-actions-${entityId}`} className={panel.title}>
-        {copy.actionsTitle}
-      </h2>
+      <div className={panel.titleRow}>
+        <Shield className={panel.titleIcon} aria-hidden />
+        <h2 id={`security-actions-${entityId}`} className={panel.title}>
+          {copy.actionsTitle}
+        </h2>
+      </div>
       <div className={styles.actions}>
         {readOnly ? null : (
           <>

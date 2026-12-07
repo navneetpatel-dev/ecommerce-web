@@ -1,9 +1,7 @@
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { adminEntityDetailLabels } from "@/shared/constants/labels/adminEntityDetail";
-import {
-  formatInr,
-  formatOrderDate,
-} from "@/shared/utils/formatting/orderFormat";
+import { formatDateTime } from "@/shared/utils/formatting/formatDate";
+import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import type { Order } from "@/shared/api/types";
 import { userRecentOrdersCardStyles } from "./adminUserDetail.styles";
 
@@ -15,7 +13,7 @@ function renderOrderItem(order: Order) {
   const orderLabel =
     order.subOrders?.[0]?.taxInvoiceNumber ??
     adminEntityDetailLabels.recentOrders;
-  const orderDate = formatOrderDate(order.createdAt);
+  const orderDate = formatDateTime(order.createdAt);
   const orderTotal = formatInr(order.totalAmount);
   return (
     <li key={order.id} className={userRecentOrdersCardStyles.orderItem}>

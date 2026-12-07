@@ -49,7 +49,7 @@ export function RestrictAction({
       label={copy.action}
       icon={ShieldAlert}
       dialogVariant="warning"
-      tone="neutral"
+      tone="archive"
       title={formatLabel(copy.title, { name })}
       description={formatLabel(copy.body, { limits })}
       requireReason

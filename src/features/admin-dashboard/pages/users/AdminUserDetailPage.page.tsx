@@ -1,9 +1,17 @@
 "use client";
 
+import {
+  Calendar,
+  Clock,
+  ShieldAlert,
+  ShieldCheck,
+  UserCheck,
+} from "lucide-react";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
 import { DetailQuerySkeleton } from "@/shared/components/Skeletons/DetailQuerySkeleton.component";
 import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.component";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
+import { LABELS, ROLE_LABELS, type RoleName } from "@/shared/constants/labels";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { USER_STATUS } from "@/shared/constants/statuses";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
@@ -50,10 +58,21 @@ function AdminUserDetailContent() {
   ) : user.restrictedAt ? (
     <RestrictedBanner reason={user.restrictedReason} />
   ) : null;
+  const initials = user.name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join("");
   return (
     <AdminDetailLayout
       backHref="/admin/users"
       backLabel={adminEntityDetailLabels.backToUsers}
+      leading={
+        <div aria-hidden className={adminUserDetailStyles.avatarBadge}>
+          {initials || "U"}
+        </div>
+      }
       title={user.name}
       subtitle={user.email}
       badges={user.status ? <StatusBadge status={user.status} /> : null}
@@ -71,14 +90,30 @@ function AdminUserDetailContent() {
       banner={banner}
       summary={[
         {
+          label: LABELS.role,
+          value: ROLE_LABELS[user.role as RoleName] ?? user.role,
+          icon: UserCheck,
+          tone: "brand",
+        },
+        {
           label: adminControlsLabels.security.lastLogin,
           value: user.lastLoginAt
             ? formatDateTime(user.lastLoginAt)
             : adminControlsLabels.security.neverSignedIn,
+          icon: Clock,
+          tone: "info",
         },
         {
           label: adminCustomerControlsLabels.restrict.badge,
           value: user.restrictedAt ? "Yes" : "No",
+          icon: user.restrictedAt ? ShieldAlert : ShieldCheck,
+          tone: user.restrictedAt ? "warning" : "success",
+        },
+        {
+          label: LABELS.createdAt,
+          value: user.createdAt ? formatDateTime(user.createdAt) : "—",
+          icon: Calendar,
+          tone: "neutral",
         },
       ]}
       tabs={buildUserTabs({

@@ -6,7 +6,7 @@ import { PATHS } from "@/shared/constants/paths/paths";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
-import { formatDate } from "@/shared/utils/formatting/formatDate";
+import { formatDateTime } from "@/shared/utils/formatting/formatDate";
 import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import { adminPanelStyles as panel } from "../../styles/controls/adminDetailLayout.styles";
@@ -37,7 +37,7 @@ function ReturnItem({ item }: { item: CustomerReturn }) {
         <span className={styles.chip}>{formatStatusLabel(item.status)}</span>
       </div>
       <p className={styles.itemMeta}>
-        {formatDate(item.createdAt)}
+        {formatDateTime(item.createdAt)}
         {item.refundAmount === null
           ? ""
           : ` · ${formatInr(item.refundAmount)} · ${formatLabel(copy.refund, { status: formatStatusLabel(item.refundStatus) })}`}
@@ -61,7 +61,7 @@ function TicketItem({ item }: { item: CustomerTicket }) {
         ) : null}
       </div>
       <p className={styles.itemMeta}>
-        {formatDate(item.createdAt)} · {formatStatusLabel(item.category)}
+        {formatDateTime(item.createdAt)} · {formatStatusLabel(item.category)}
       </p>
     </li>
   );

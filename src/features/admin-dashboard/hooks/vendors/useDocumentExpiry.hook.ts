@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useState } from "react";
 import { notifySuccess } from "@/shared/stores/notifications/toast.store";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { vendorDocumentApi } from "../../api/controls/vendorControls.api";
@@ -19,8 +19,7 @@ export function useDocumentExpiry(
   return {
     date,
     valid,
-    changeDate: (event: ChangeEvent<HTMLInputElement>) =>
-      setDate(event.target.value),
+    changeDate: (value: string) => setDate(value),
     reset: () => setDate(current ?? ""),
     save: async () => {
       await vendorDocumentApi.setExpiry(vendorId, documentId, date);

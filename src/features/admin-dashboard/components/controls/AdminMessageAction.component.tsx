@@ -45,6 +45,13 @@ export function AdminMessageAction({
       <FormFieldFrame
         label={copy.messageSubject}
         htmlFor={`message-subject-${entityId}`}
+        counter={{ value: action.subject, max: MESSAGE_LIMITS.subjectMax }}
+        error={
+          action.subject.trim().length > 0 &&
+          action.subject.trim().length < MESSAGE_LIMITS.subjectMin
+            ? `Write at least ${MESSAGE_LIMITS.subjectMin} characters`
+            : undefined
+        }
       >
         <Input
           id={`message-subject-${entityId}`}
@@ -57,6 +64,12 @@ export function AdminMessageAction({
         label={copy.messageText}
         htmlFor={`message-text-${entityId}`}
         counter={{ value: action.message, max: MESSAGE_LIMITS.bodyMax }}
+        error={
+          action.message.trim().length > 0 &&
+          action.message.trim().length < MESSAGE_LIMITS.bodyMin
+            ? `Write at least ${MESSAGE_LIMITS.bodyMin} characters`
+            : undefined
+        }
       >
         <Textarea
           id={`message-text-${entityId}`}

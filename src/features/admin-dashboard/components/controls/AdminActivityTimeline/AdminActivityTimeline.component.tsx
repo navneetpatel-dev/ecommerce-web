@@ -1,16 +1,16 @@
 "use client";
 
-import { Button } from "@/shared/components/ui/button";
+import { History } from "lucide-react";
+import { Skeleton } from "@/shared/components/ui/skeleton";
 import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.component";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
-import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { adminPanelStyles as panel } from "../../../styles/controls/adminDetailLayout.styles";
-import { adminActivityStyles as styles } from "../../../styles/controls/adminActivity.styles";
 import { useAdminActivityTimeline } from "../../../hooks/controls/useAdminActivityTimeline.hook";
 import type {
   ActivityEntry,
   AdminEntityKind,
 } from "../../../types/controls/adminControls.types";
+import { AdminPager } from "../AdminPager.component";
 import { AdminRecordList } from "../AdminRecordList.component";
 import { AdminActivityItem } from "./AdminActivityItem.component";
 
@@ -36,19 +36,29 @@ export function AdminActivityTimeline({
 
   return (
     <section className={panel.section} aria-labelledby={`activity-${entityId}`}>
-      <h2 id={`activity-${entityId}`} className={panel.title}>
-        {copy.title}
-      </h2>
+      <div className={panel.titleRow}>
+        <History className={panel.titleIcon} aria-hidden />
+        <h2 id={`activity-${entityId}`} className={panel.title}>
+          {copy.title}
+        </h2>
+      </div>
       <p className={panel.hint}>{copy.hint}</p>
 
-      {activity.isError ? (
+      {activity.isPending ? (
+        <Skeleton className={panel.skeletonLg} />
+      ) : activity.isError ? (
         <QueryErrorAlert
           error={activity.error}
           fallback={copy.couldNotLoad}
           onRetry={activity.refetch}
         />
-      ) : state.items.length === 0 && !activity.isPending ? (
-        <p className={panel.empty}>{copy.empty}</p>
+      ) : state.items.length === 0 ? (
+        <div className={panel.emptyBox}>
+          <div className={panel.emptyIconWrap}>
+            <History className={panel.emptyIcon} aria-hidden />
+          </div>
+          <p className={panel.empty}>{copy.empty}</p>
+        </div>
       ) : (
         <AdminRecordList
           items={state.items}
@@ -57,34 +67,13 @@ export function AdminActivityTimeline({
         />
       )}
 
-      {state.totalPages > 1 ? (
-        <div className={styles.pager}>
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            disabled={state.page <= 1}
-            onClick={state.goPrevious}
-          >
-            {copy.previous}
-          </Button>
-          <span>
-            {formatLabel(copy.page, {
-              page: state.page,
-              total: state.totalPages,
-            })}
-          </span>
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            disabled={state.page >= state.totalPages}
-            onClick={state.goNext}
-          >
-            {copy.next}
-          </Button>
-        </div>
-      ) : null}
+      <AdminPager
+        page={state.page}
+        totalPages={state.totalPages}
+        onPrevious={state.goPrevious}
+        onNext={state.goNext}
+        disabled={activity.isFetching}
+      />
     </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FileCheck2 } from "lucide-react";
 import { SignedDocumentImageViewer } from "@/features/vendors";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
@@ -40,6 +41,7 @@ function VendorKycChecklist({
     <AdminSectionCard
       id={`kyc-${vendorId}`}
       title={LABELS.kycChecklist}
+      icon={FileCheck2}
       hint={
         state.isComplete
           ? LABELS.kycChecklistComplete
@@ -56,7 +58,12 @@ function VendorKycChecklist({
         </p>
       ) : null}
       {!state.loading && !state.error && state.items.length === 0 ? (
-        <p className={panel.empty}>{LABELS.noKycDocuments}</p>
+        <div className={panel.emptyBox}>
+          <div className={panel.emptyIconWrap}>
+            <FileCheck2 className={panel.emptyIcon} aria-hidden />
+          </div>
+          <p className={panel.empty}>{LABELS.noKycDocuments}</p>
+        </div>
       ) : null}
       {!state.loading && !state.error && state.items.length > 0 ? (
         <KycChecklistItems

@@ -1,3 +1,16 @@
+import {
+  History,
+  LifeBuoy,
+  MapPin,
+  MessageSquare,
+  RotateCcw,
+  Shield,
+  ShoppingBag,
+  ShoppingCart,
+  StickyNote,
+  User,
+  Wallet,
+} from "lucide-react";
 import { ROLES } from "@/shared/constants/labels";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
 import type { CurrentUser } from "@/shared/api/types";
@@ -39,36 +52,43 @@ export function buildUserTabs({
         {
           value: "orders",
           label: tabs.orders,
+          icon: ShoppingBag,
           content: <CustomerOrdersTab customerId={id} />,
         },
         {
           value: "returns",
           label: tabs.returns,
+          icon: RotateCcw,
           content: <CustomerReturnsTab customerId={id} />,
         },
         {
           value: "tickets",
           label: tabs.tickets,
+          icon: LifeBuoy,
           content: <CustomerTicketsTab customerId={id} />,
         },
         {
           value: "wallet",
           label: tabs.wallet,
+          icon: Wallet,
           content: <CustomerWalletTab userId={id} name={user.name} />,
         },
         {
           value: "addresses",
           label: tabs.addresses,
+          icon: MapPin,
           content: <CustomerAddressesTab userId={id} readOnly={readOnly} />,
         },
         {
           value: "cart",
           label: tabs.cart,
+          icon: ShoppingCart,
           content: <CustomerCartTab userId={id} readOnly={readOnly} />,
         },
         {
           value: "content",
           label: tabs.content,
+          icon: MessageSquare,
           content: (
             <CustomerContentTab
               userId={id}
@@ -83,6 +103,7 @@ export function buildUserTabs({
     {
       value: "profile",
       label: tabs.profile,
+      icon: User,
       content: (
         <UserProfileTab user={user} readOnly={readOnly} onChanged={onChanged} />
       ),
@@ -91,6 +112,7 @@ export function buildUserTabs({
     {
       value: "security",
       label: tabs.security,
+      icon: Shield,
       content: (
         <AdminSecurityTab
           kind="user"
@@ -103,11 +125,13 @@ export function buildUserTabs({
     {
       value: "notes",
       label: tabs.notes,
+      icon: StickyNote,
       content: <AdminNotesAndTagsTab kind="user" entityId={id} />,
     },
     {
       value: "activity",
       label: tabs.activity,
+      icon: History,
       content: <AdminActivityTimeline kind="user" entityId={id} />,
     },
   ];

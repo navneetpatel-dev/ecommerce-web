@@ -8,13 +8,14 @@ import {
 import type { AdminEntityKind } from "../../types/controls/adminControls.types";
 
 export const NOTE_MAX_LENGTH = 2000;
+const NOTES_PAGE_SIZE = 5;
 
 /** The notes list, the draft being written, and the one note being edited. */
 export function useAdminNotesPanel(kind: AdminEntityKind, id: string) {
   const [page, setPage] = useState(1);
   const [draft, setDraft] = useState("");
   const [pinDraft, setPinDraft] = useState(false);
-  const notes = useAdminNotes(kind, id, page);
+  const notes = useAdminNotes(kind, id, page, NOTES_PAGE_SIZE);
   const { add, edit, remove } = useAdminNoteMutations(kind, id);
 
   const draftReady = draft.trim().length > 0 && draft.length <= NOTE_MAX_LENGTH;

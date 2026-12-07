@@ -1,5 +1,6 @@
 "use client";
 
+import { Landmark } from "lucide-react";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -19,6 +20,7 @@ export function VendorBankTab({ vendorId }: { vendorId: string }) {
     <AdminSectionCard
       id={`bank-${vendorId}`}
       title={copy.title}
+      icon={Landmark}
       hint={copy.hint}
       error={query.error}
       errorFallback={copy.loadFailed}
@@ -41,7 +43,12 @@ export function VendorBankTab({ vendorId }: { vendorId: string }) {
         </p>
       ) : null}
       {data && data.requests.length === 0 ? (
-        <p className={panel.empty}>{copy.empty}</p>
+        <div className={panel.emptyBox}>
+          <div className={panel.emptyIconWrap}>
+            <Landmark className={panel.emptyIcon} aria-hidden />
+          </div>
+          <p className={panel.empty}>{copy.empty}</p>
+        </div>
       ) : null}
       {data && data.requests.length > 0 ? (
         <BankChangeList vendorId={vendorId} requests={data.requests} />

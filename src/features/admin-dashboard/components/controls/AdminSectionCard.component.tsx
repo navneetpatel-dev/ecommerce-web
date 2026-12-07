@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
 import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.component";
 import { adminPanelStyles as panel } from "../../styles/controls/adminDetailLayout.styles";
 
 interface AdminSectionCardProps {
   id: string;
   title: string;
+  icon?: LucideIcon;
   hint?: string;
   /** A failed load: shown instead of the content, with a retry. */
   error?: unknown;
@@ -17,6 +19,7 @@ interface AdminSectionCardProps {
 export function AdminSectionCard({
   id,
   title,
+  icon: Icon,
   hint,
   error,
   errorFallback,
@@ -26,9 +29,12 @@ export function AdminSectionCard({
   const headingId = `${id}-heading`;
   return (
     <section className={panel.section} aria-labelledby={headingId}>
-      <h2 id={headingId} className={panel.title}>
-        {title}
-      </h2>
+      <div className={panel.titleRow}>
+        {Icon ? <Icon className={panel.titleIcon} aria-hidden /> : null}
+        <h2 id={headingId} className={panel.title}>
+          {title}
+        </h2>
+      </div>
       {hint ? <p className={panel.hint}>{hint}</p> : null}
       {error ? (
         <QueryErrorAlert

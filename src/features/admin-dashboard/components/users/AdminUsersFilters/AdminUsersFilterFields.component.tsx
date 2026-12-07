@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import {
   Select,
   SelectContent,
@@ -51,6 +52,7 @@ export interface AdminUsersFilterFieldsProps {
   onMarketingConsentChange: (value: string) => void;
   onCreatedFromChange: (value: string) => void;
   onCreatedToChange: (value: string) => void;
+  children?: ReactNode;
 }
 
 export function AdminUsersFilterFields({
@@ -69,6 +71,7 @@ export function AdminUsersFilterFields({
   onMarketingConsentChange,
   onCreatedFromChange,
   onCreatedToChange,
+  children,
 }: AdminUsersFilterFieldsProps) {
   return (
     <div className={styles.filterPanelStack}>
@@ -76,6 +79,8 @@ export function AdminUsersFilterFields({
         <DateRangeFields
           from={createdFrom}
           to={createdTo}
+          fromLabel="Created from"
+          toLabel="Created to"
           onFromChange={onCreatedFromChange}
           onToChange={onCreatedToChange}
           fromId="admin-users-filter-from"
@@ -146,6 +151,7 @@ export function AdminUsersFilterFields({
           options={MARKETING_OPTIONS}
           onChange={onMarketingConsentChange}
         />
+        {children}
       </div>
     </div>
   );

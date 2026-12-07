@@ -68,7 +68,11 @@ export function CustomerAddressItem({
             onOpen={actions.reset}
             onConfirm={actions.save}
           >
-            <FormFieldFrame label={copy.line1} htmlFor={`a-l1-${id}`}>
+            <FormFieldFrame
+              label={copy.line1}
+              htmlFor={`a-l1-${id}`}
+              counter={{ value: actions.values.line1, max: 255 }}
+            >
               <Input
                 id={`a-l1-${id}`}
                 value={actions.values.line1}
@@ -76,7 +80,11 @@ export function CustomerAddressItem({
                 maxLength={255}
               />
             </FormFieldFrame>
-            <FormFieldFrame label={copy.line2} htmlFor={`a-l2-${id}`}>
+            <FormFieldFrame
+              label={copy.line2}
+              htmlFor={`a-l2-${id}`}
+              counter={{ value: actions.values.line2, max: 255 }}
+            >
               <Input
                 id={`a-l2-${id}`}
                 value={actions.values.line2}
@@ -85,23 +93,37 @@ export function CustomerAddressItem({
               />
             </FormFieldFrame>
             <div className={styles.formRow}>
-              <FormFieldFrame label={copy.city} htmlFor={`a-city-${id}`}>
+              <FormFieldFrame
+                label={copy.city}
+                htmlFor={`a-city-${id}`}
+                counter={{ value: actions.values.city, max: 100 }}
+              >
                 <Input
                   id={`a-city-${id}`}
                   value={actions.values.city}
                   onChange={actions.change("city")}
+                  maxLength={100}
                 />
               </FormFieldFrame>
-              <FormFieldFrame label={copy.state} htmlFor={`a-state-${id}`}>
+              <FormFieldFrame
+                label={copy.state}
+                htmlFor={`a-state-${id}`}
+                counter={{ value: actions.values.state, max: 100 }}
+              >
                 <Input
                   id={`a-state-${id}`}
                   value={actions.values.state}
                   onChange={actions.change("state")}
+                  maxLength={100}
                 />
               </FormFieldFrame>
             </div>
             <div className={styles.formRow}>
-              <FormFieldFrame label={copy.pincode} htmlFor={`a-pin-${id}`}>
+              <FormFieldFrame
+                label={copy.pincode}
+                htmlFor={`a-pin-${id}`}
+                counter={{ value: actions.values.pincode, max: 6 }}
+              >
                 <Input
                   id={`a-pin-${id}`}
                   inputMode="numeric"
@@ -110,11 +132,16 @@ export function CustomerAddressItem({
                   maxLength={6}
                 />
               </FormFieldFrame>
-              <FormFieldFrame label={copy.recipient} htmlFor={`a-rec-${id}`}>
+              <FormFieldFrame
+                label={copy.recipient}
+                htmlFor={`a-rec-${id}`}
+                counter={{ value: actions.values.recipientName, max: 120 }}
+              >
                 <Input
                   id={`a-rec-${id}`}
                   value={actions.values.recipientName}
                   onChange={actions.change("recipientName")}
+                  maxLength={120}
                 />
               </FormFieldFrame>
             </div>

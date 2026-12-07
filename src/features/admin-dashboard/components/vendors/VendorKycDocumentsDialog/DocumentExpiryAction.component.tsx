@@ -1,8 +1,8 @@
 "use client";
 
 import { CalendarClock } from "lucide-react";
+import { DateTimePicker } from "@/shared/components/DateTimePicker";
 import { FormFieldFrame } from "@/shared/components/forms";
-import { Input } from "@/shared/components/ui/input";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { formatDate } from "@/shared/utils/formatting/formatDate";
 import { useDocumentExpiry } from "../../../hooks/vendors/useDocumentExpiry.hook";
@@ -35,38 +35,42 @@ export function DocumentExpiryAction({
         {copy.column}: {expiresAt ? formatDate(expiresAt) : copy.none}
         {expired ? ` · ${copy.expired}` : ""}
       </span>
-      <AdminConfirmAction
-        inline
-        label={copy.set}
-        icon={CalendarClock}
-        dialogVariant="info"
-        tone="neutral"
-        title={copy.setTitle}
-        description={copy.setBody}
-        confirmDisabledHint={action.valid ? undefined : copy.date}
-        onOpen={action.reset}
-        onConfirm={action.save}
-      >
-        <FormFieldFrame label={copy.date} htmlFor={`expiry-${documentId}`}>
-          <Input
-            id={`expiry-${documentId}`}
-            type="date"
-            value={action.date}
-            onChange={action.changeDate}
-          />
-        </FormFieldFrame>
-      </AdminConfirmAction>
-      {expiresAt ? (
+      <div className={styles.expiryActions}>
         <AdminConfirmAction
           inline
-          label={copy.clear}
-          dialogVariant="warning"
+          label={copy.set}
+          icon={CalendarClock}
+          dialogVariant="info"
           tone="neutral"
-          title={copy.clear}
+          triggerClassName={styles.expiryButton}
+          title={copy.setTitle}
           description={copy.setBody}
-          onConfirm={action.clear}
-        />
-      ) : null}
+          confirmDisabledHint={action.valid ? undefined : copy.date}
+          onOpen={action.reset}
+          onConfirm={action.save}
+        >
+          <FormFieldFrame label={copy.date} htmlFor={`expiry-${documentId}`}>
+            <DateTimePicker
+              id={`expiry-${documentId}`}
+              mode="date"
+              value={action.date}
+              onChange={action.changeDate}
+            />
+          </FormFieldFrame>
+        </AdminConfirmAction>
+        {expiresAt ? (
+          <AdminConfirmAction
+            inline
+            label={copy.clear}
+            dialogVariant="warning"
+            tone="neutral"
+            triggerClassName={styles.expiryButton}
+            title={copy.clear}
+            description={copy.setBody}
+            onConfirm={action.clear}
+          />
+        ) : null}
+      </div>
     </div>
   );
 }

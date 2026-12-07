@@ -17,6 +17,8 @@ import {
 interface AdminDetailLayoutProps {
   backHref: string;
   backLabel: string;
+  /** Optional avatar or icon badge rendered to the left of the title. */
+  leading?: ReactNode;
   title: string;
   subtitle?: ReactNode;
   /** Status chips shown next to the title. */
@@ -36,6 +38,7 @@ interface AdminDetailLayoutProps {
 export function AdminDetailLayout({
   backHref,
   backLabel,
+  leading,
   title,
   subtitle,
   badges,
@@ -58,12 +61,15 @@ export function AdminDetailLayout({
       </Link>
 
       <header className={styles.header}>
-        <div className={styles.headerInfo}>
-          <div className={styles.titleRow}>
-            <h1 className={styles.title}>{title}</h1>
-            {badges}
+        <div className={styles.headerLeft}>
+          {leading}
+          <div className={styles.headerInfo}>
+            <div className={styles.titleRow}>
+              <h1 className={styles.title}>{title}</h1>
+              {badges}
+            </div>
+            {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
           </div>
-          {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
         </div>
         {actions ? <div className={styles.actions}>{actions}</div> : null}
       </header>
@@ -73,11 +79,7 @@ export function AdminDetailLayout({
       {summary?.length ? <AdminSummaryStrip items={summary} /> : null}
 
       <Tabs value={tab} onValueChange={setTab} className={styles.tabs}>
-        <AdminSectionTabTriggersList
-          tabs={tabs}
-          compact={false}
-          wrapCompact={false}
-        />
+        <AdminSectionTabTriggersList tabs={tabs} compact wrapCompact />
         <AdminSectionTabPanelsList tabs={tabs} />
       </Tabs>
     </div>

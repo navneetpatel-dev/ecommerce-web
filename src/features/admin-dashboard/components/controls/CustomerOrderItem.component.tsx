@@ -1,10 +1,8 @@
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
 import { ORDER_STATUS } from "@/shared/constants/statuses";
-import {
-  formatInr,
-  formatOrderDate,
-} from "@/shared/utils/formatting/orderFormat";
+import { formatDateTime } from "@/shared/utils/formatting/formatDate";
+import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import type { Order } from "@/shared/api/types";
 import { vendorPerformanceStyles as styles } from "../../styles/controls/vendorPerformance.styles";
@@ -34,7 +32,7 @@ export function CustomerOrderItem({
         <StatusBadge status={order.status} />
       </div>
       <p className={styles.strikeMeta}>
-        {formatOrderDate(order.createdAt)} · {formatInr(order.totalAmount)}
+        {formatDateTime(order.createdAt)} · {formatInr(order.totalAmount)}
       </p>
       {CANCELLABLE.includes(order.status) ? (
         <CustomerOrderCancelAction customerId={customerId} orderId={order.id} />

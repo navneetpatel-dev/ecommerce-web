@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -10,6 +11,7 @@ interface AdminPagerProps {
   totalPages: number;
   onPrevious: () => void;
   onNext: () => void;
+  disabled?: boolean;
 }
 
 /** Newer / Older for any admin list read a page at a time. Hidden when there is one page. */
@@ -18,6 +20,7 @@ export function AdminPager({
   totalPages,
   onPrevious,
   onNext,
+  disabled = false,
 }: AdminPagerProps) {
   if (totalPages <= 1) return null;
   return (
@@ -26,20 +29,26 @@ export function AdminPager({
         type="button"
         size="sm"
         variant="outline"
-        disabled={page <= 1}
+        className={styles.pagerButton}
+        disabled={disabled || page <= 1}
         onClick={onPrevious}
       >
-        {copy.previous}
+        <ChevronLeft className="size-3.5" aria-hidden />
+        <span>{copy.previous}</span>
       </Button>
-      <span>{formatLabel(copy.page, { page, total: totalPages })}</span>
+      <span className={styles.pagerLabel}>
+        {formatLabel(copy.page, { page, total: totalPages })}
+      </span>
       <Button
         type="button"
         size="sm"
         variant="outline"
-        disabled={page >= totalPages}
+        className={styles.pagerButton}
+        disabled={disabled || page >= totalPages}
         onClick={onNext}
       >
-        {copy.next}
+        <span>{copy.next}</span>
+        <ChevronRight className="size-3.5" aria-hidden />
       </Button>
     </div>
   );

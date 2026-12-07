@@ -1,9 +1,11 @@
 "use client";
 
+import { Tag, Tags } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.component";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
+import { MAX_TAG_LENGTH } from "../../../utils/controls/normalizeTag";
 import { adminPanelStyles as panel } from "../../../styles/controls/adminDetailLayout.styles";
 import { adminTagsStyles as styles } from "../../../styles/controls/adminTags.styles";
 import { useAdminTagsEditor } from "../../../hooks/controls/useAdminTagsEditor.hook";
@@ -29,9 +31,12 @@ export function AdminTagsEditor({ kind, entityId }: AdminTagsEditorProps) {
 
   return (
     <section className={panel.section} aria-labelledby={`tags-${entityId}`}>
-      <h2 id={`tags-${entityId}`} className={panel.title}>
-        {copy.title}
-      </h2>
+      <div className={panel.titleRow}>
+        <Tags className={panel.titleIcon} aria-hidden />
+        <h2 id={`tags-${entityId}`} className={panel.title}>
+          {copy.title}
+        </h2>
+      </div>
       <p className={state.invalid ? panel.errorText : panel.hint}>{hint}</p>
 
       {state.tags.isError ? (
@@ -41,7 +46,12 @@ export function AdminTagsEditor({ kind, entityId }: AdminTagsEditorProps) {
           onRetry={state.tags.refetch}
         />
       ) : state.current.length === 0 ? (
-        <p className={panel.empty}>{copy.empty}</p>
+        <div className={panel.emptyBox}>
+          <div className={panel.emptyIconWrap}>
+            <Tag className={panel.emptyIcon} aria-hidden />
+          </div>
+          <p className={panel.empty}>{copy.empty}</p>
+        </div>
       ) : (
         <AdminTagChips
           tags={state.current}
@@ -59,7 +69,7 @@ export function AdminTagsEditor({ kind, entityId }: AdminTagsEditorProps) {
           placeholder={copy.addPlaceholder}
           aria-label={copy.add}
           aria-invalid={state.invalid}
-          maxLength={40}
+          maxLength={MAX_TAG_LENGTH}
           disabled={state.atLimit}
         />
         <Button
@@ -70,6 +80,12 @@ export function AdminTagsEditor({ kind, entityId }: AdminTagsEditorProps) {
         >
           {copy.add}
         </Button>
+      </div>
+      <div className={styles.inputMeta}>
+        <span>{state.invalid ? copy.invalid : ""}</span>
+        <span className={styles.counter}>
+          {state.input.length}/{MAX_TAG_LENGTH}
+        </span>
       </div>
       <AdminTagSuggestions
         tags={state.suggestions}

@@ -1,6 +1,12 @@
 "use client";
 
 import { LogIn } from "lucide-react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/shared/components/ui/tooltip";
 import { LABELS } from "@/shared/constants/labels";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { ADMIN_REASON_LIMITS } from "../../../constants/reasonLimits";
@@ -27,29 +33,37 @@ export function ImpersonateUserButton({
   if (!isAllowed) return null;
 
   return (
-    <div className={impersonateUserButtonStyles.root}>
-      <AdminConfirmAction
-        inline
-        label={label ?? LABELS.impersonateUser}
-        icon={LogIn}
-        dialogVariant="warning"
-        tone="neutral"
-        title={copy.title}
-        description={copy.body}
-        disabled={starting}
-        requireReason
-        reasonLabel={copy.reason}
-        reasonLimits={ADMIN_REASON_LIMITS}
-        onConfirm={handleStartImpersonation}
-      />
-      <p className={impersonateUserButtonStyles.hint}>
-        {LABELS.impersonateUserHint}
-      </p>
-      {error ? (
-        <p role="alert" className={impersonateUserButtonStyles.error}>
-          {error}
-        </p>
-      ) : null}
-    </div>
+    <TooltipProvider delayDuration={200}>
+      <div className={impersonateUserButtonStyles.root}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <span className={impersonateUserButtonStyles.triggerWrap}>
+              <AdminConfirmAction
+                inline
+                label={label ?? LABELS.impersonateUser}
+                icon={LogIn}
+                dialogVariant="warning"
+                tone="neutral"
+                title={copy.title}
+                description={copy.body}
+                disabled={starting}
+                requireReason
+                reasonLabel={copy.reason}
+                reasonLimits={ADMIN_REASON_LIMITS}
+                onConfirm={handleStartImpersonation}
+              />
+            </span>
+          </TooltipTrigger>
+          <TooltipContent className={impersonateUserButtonStyles.tooltip}>
+            {LABELS.impersonateUserHint}
+          </TooltipContent>
+        </Tooltip>
+        {error ? (
+          <p role="alert" className={impersonateUserButtonStyles.error}>
+            {error}
+          </p>
+        ) : null}
+      </div>
+    </TooltipProvider>
   );
 }

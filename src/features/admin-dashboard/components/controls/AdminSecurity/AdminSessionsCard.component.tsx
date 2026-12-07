@@ -1,5 +1,6 @@
 "use client";
 
+import { MonitorOff, MonitorSmartphone } from "lucide-react";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
 import { adminPanelStyles as panel } from "../../../styles/controls/adminDetailLayout.styles";
@@ -29,6 +30,7 @@ export function AdminSessionsCard({
     <AdminSectionCard
       id={`sessions-${entityId}`}
       title={copy.sessionsTitle}
+      icon={MonitorSmartphone}
       hint={copy.sessionsHint}
       error={sessions.error}
       errorFallback={copy.couldNotLoadSessions}
@@ -37,7 +39,12 @@ export function AdminSessionsCard({
       {sessions.isPending ? (
         <Skeleton className={panel.skeletonSm} />
       ) : items.length === 0 ? (
-        <p className={panel.empty}>{copy.noSessions}</p>
+        <div className={panel.emptyBox}>
+          <div className={panel.emptyIconWrap}>
+            <MonitorOff className={panel.emptyIcon} aria-hidden />
+          </div>
+          <p className={panel.empty}>{copy.noSessions}</p>
+        </div>
       ) : (
         <AdminSessionList
           kind={kind}

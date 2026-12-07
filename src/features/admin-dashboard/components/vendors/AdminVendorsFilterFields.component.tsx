@@ -1,6 +1,6 @@
 "use client";
 
-import type { ChangeEvent } from "react";
+import type { ChangeEvent, ReactNode } from "react";
 import { Input } from "@/shared/components/ui/input";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
@@ -54,6 +54,7 @@ export interface AdminVendorsFilterFieldsProps {
   onStateChange: (value: string) => void;
   onCreatedFromChange: (value: string) => void;
   onCreatedToChange: (value: string) => void;
+  children?: ReactNode;
 }
 
 export function AdminVendorsFilterFields({
@@ -73,6 +74,7 @@ export function AdminVendorsFilterFields({
   onStateChange,
   onCreatedFromChange,
   onCreatedToChange,
+  children,
 }: AdminVendorsFilterFieldsProps) {
   const handleState = (e: ChangeEvent<HTMLInputElement>) =>
     onStateChange(e.target.value);
@@ -132,12 +134,15 @@ export function AdminVendorsFilterFields({
         <DateRangeFields
           from={createdFrom}
           to={createdTo}
+          fromLabel="Created from"
+          toLabel="Created to"
           onFromChange={onCreatedFromChange}
           onToChange={onCreatedToChange}
           fromId="admin-vendors-filter-from"
           toId="admin-vendors-filter-to"
           layout="inline"
         />
+        {children}
       </div>
     </div>
   );

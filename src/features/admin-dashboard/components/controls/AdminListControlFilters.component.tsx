@@ -4,7 +4,6 @@ import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCust
 import { LABELS } from "@/shared/constants/labels";
 import { AdminSelectFilterField } from "../shared/AdminSelectFilterField.component";
 import { AdminTagFilterField } from "../shared/AdminTagFilterField.component";
-import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
 
 const ALL = "All";
 const OPTIONS = [
@@ -29,7 +28,7 @@ export function AdminListControlFilters({
   onRestrictedChange,
 }: AdminListControlFiltersProps) {
   return (
-    <div className={styles.formRow}>
+    <>
       <AdminTagFilterField
         id={`${kind}-tag-filter`}
         value={tag}
@@ -43,6 +42,6 @@ export function AdminListControlFilters({
         options={OPTIONS}
         onChange={onRestrictedChange}
       />
-    </div>
+    </>
   );
 }
