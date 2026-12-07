@@ -2,6 +2,8 @@
 export const platformSettingsLabels = {
   bankAccountNumberInvalid: "Account number must be 9 to 18 digits",
   bankAccountNumbersMismatch: "Account numbers do not match",
+  bankChangePending:
+    "A new payout account is waiting for approval. Payouts keep going to your current account until it is approved.",
   bankIfscInvalid: "Enter a valid 11-character IFSC code (e.g. HDFC0001234)",
   autoApproveProductsHint:
     "On: a vendor's submitted product goes live immediately. Off: it waits in the moderation queue.",

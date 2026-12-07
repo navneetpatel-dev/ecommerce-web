@@ -9,6 +9,7 @@ import { vendorShopSettingsFormStyles as styles } from "../../../styles/shop-set
 
 interface BankDetailsSectionProps {
   bankDetails: VendorBankDetails | null;
+  changePending?: boolean;
   onChange: (details: VendorBankDetails) => void;
   savedAccountNumber: string;
   confirmAccount: string;
@@ -17,6 +18,7 @@ interface BankDetailsSectionProps {
 
 export function BankDetailsSection({
   bankDetails,
+  changePending,
   onChange,
   savedAccountNumber,
   confirmAccount,
@@ -45,6 +47,11 @@ export function BankDetailsSection({
       hint="Bank account used for processing automated payout settlements (NEFT/RTGS)."
       columns={2}
     >
+      {changePending ? (
+        <p role="status" className={styles.bankChangePending}>
+          {LABELS.bankChangePending}
+        </p>
+      ) : null}
       <FormFieldFrame
         label="Account Holder Name"
         hint="Name as registered with the bank"

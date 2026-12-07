@@ -29,6 +29,14 @@ export interface CurrentUser {
   createdBy?: string | null;
   createdByUser?: { id: string; name: string; email: string } | null;
   createdAt?: string;
+  /** Admin views only: why an account is blocked or restricted, and when it was last used. */
+  blockedReason?: string | null;
+  blockedAt?: string | null;
+  blockedUntil?: string | null;
+  lastLoginAt?: string | null;
+  restrictedAt?: string | null;
+  restrictedReason?: string | null;
+  anonymizedAt?: string | null;
   /** Set only when this session is an admin impersonating this user (their id). */
   impersonatedBy?: string | null;
 }

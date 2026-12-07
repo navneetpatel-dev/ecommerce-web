@@ -1,7 +1,5 @@
 "use client";
 
-import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
-import { SafeImage } from "@/shared/components/media/SafeImage.component";
 import { useQuery } from "@tanstack/react-query";
 import { ExternalLink, ReceiptText } from "lucide-react";
 import { AdminOrderOverview } from "./AdminOrderOverview.component";
@@ -12,12 +10,13 @@ import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
-import { formatInr, shortOrderId } from "@/shared/utils/formatting/orderFormat";
+import { shortOrderId } from "@/shared/utils/formatting/orderFormat";
 import { formatDateTime } from "@/shared/utils/formatting/formatDate";
 import { ordersApi, ordersKeys } from "@/features/orders";
 import type { Order } from "@/shared/api/types";
 import { AdminOrderPriceSummary } from "./AdminOrderPriceSummary.component";
 import { AdminOrderDetailDrawerSkeleton } from "./AdminOrderDetailDrawerSkeleton.component";
+import { AdminOrderFulfillment } from "./AdminOrderFulfillment.component";
 
 interface AdminOrderDetailDrawerProps {
   order: Order | null;
@@ -106,91 +105,7 @@ export function AdminOrderDetailDrawer({
         <AdminOrderDetailDrawerSkeleton />
       ) : (
         <div className="space-y-5">
-          <div data-dialog-section="surface" className="space-y-3">
-            <h4 className="text-body-sm font-semibold text-ink">
-              Fulfillment by vendor
-            </h4>
-            {subOrders.map((sub) => (
-              <div key={sub.id} data-dialog-section className="space-y-2">
-                <div className="flex items-center justify-between text-caption font-medium text-ink-muted border-b border-line/50 pb-1.5">
-                  {sub.vendor?.id ? (
-                    <a
-                      href={PATHS.admin.vendorDetail(sub.vendor.id)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-brand hover:underline"
-                    >
-                      <span>{sub.vendor.businessName ?? "Vendor"}</span>
-                      <ExternalLink className="size-3" aria-hidden />
-                    </a>
-                  ) : (
-                    <span>{sub.vendor?.businessName ?? "Vendor"}</span>
-                  )}
-                  <Badge variant="outline" className="text-[10px]">
-                    {sub.status}
-                  </Badge>
-                </div>
-                {sub.shipment?.trackingNumber ? (
-                  <p className={viewDetailsStyles.label}>
-                    {[sub.shipment.carrier, sub.shipment.trackingNumber]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
-                ) : null}
-                <div className="divide-y divide-line/40">
-                  {sub.items?.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 text-body-sm"
-                    >
-                      <div className="flex items-center gap-3 min-w-0 flex-1 basis-56">
-                        {item.imageUrl && (
-                          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded border border-line bg-paper">
-                            <ImageViewerTrigger
-                              src={item.imageUrl}
-                              title={item.productName}
-                              className="absolute inset-0 block size-full"
-                            >
-                              <SafeImage
-                                src={item.imageUrl}
-                                alt={item.productName}
-                                fill
-                                sizes="40px"
-                                className="object-cover"
-                              />
-                            </ImageViewerTrigger>
-                          </div>
-                        )}
-                        <div className="min-w-0 flex-1">
-                          <a
-                            href={`${PATHS.admin.products}?tab=all&search=${encodeURIComponent(item.productName)}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-medium text-ink hover:text-brand hover:underline"
-                          >
-                            <p className="line-clamp-2 break-words">
-                              {item.productName}
-                            </p>
-                            <ExternalLink
-                              className="size-3 shrink-0 opacity-70"
-                              aria-hidden
-                            />
-                          </a>
-                          <p className="text-caption text-ink-muted">
-                            {LABELS.quantity}: {item.quantity} ×{" "}
-                            {formatInr(item.displayUnitPrice ?? item.unitPrice)}
-                          </p>
-                        </div>
-                      </div>
-                      <span className="ml-auto font-semibold text-ink shrink-0">
-                        {formatInr(item.lineTotal)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+          <AdminOrderFulfillment subOrders={subOrders} />
 
           {address && (
             <div data-dialog-section="surface">

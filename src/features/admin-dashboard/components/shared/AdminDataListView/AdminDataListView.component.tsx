@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import { DataTable } from "@/shared/components/DataTable";
-import type { TableExportAction } from "@/shared/types/data-table/types";
+import type {
+  DataTableProps,
+  TableExportAction,
+} from "@/shared/types/data-table/types";
 import { LABELS } from "@/shared/constants/labels";
 import type { AdminDataRow } from "../../../hooks/shared/useAdminDataList.hook";
 import { useAdminDataListView } from "../../../hooks/shared/useAdminDataListView.hook";
@@ -37,6 +40,9 @@ export interface AdminDataListViewProps {
     string,
     (value: unknown, record: Record<string, unknown>) => string | null
   >;
+  /** Row checkboxes with a bulk-action bar; off unless a list asks for it. */
+  selectable?: boolean;
+  bulkActions?: DataTableProps<AdminDataRow>["bulkActions"];
 }
 
 export function AdminDataListView({
@@ -64,6 +70,8 @@ export function AdminDataListView({
   fetchRowDetail,
   detailPresentation,
   detailFieldLinks,
+  selectable,
+  bulkActions,
 }: AdminDataListViewProps) {
   const { columns, getRowId, renderActions } = useAdminDataListView(
     rows,
@@ -94,6 +102,8 @@ export function AdminDataListView({
       onRowClick={onRowClick}
       fetchRowDetail={fetchRowDetail}
       detailFieldLinks={detailFieldLinks}
+      selectable={selectable}
+      bulkActions={bulkActions}
       exportFilename={exportFilename}
       exportActions={exportActions}
       tableId={tableId ?? `admin-${title.toLowerCase().replace(/\s+/g, "-")}`}

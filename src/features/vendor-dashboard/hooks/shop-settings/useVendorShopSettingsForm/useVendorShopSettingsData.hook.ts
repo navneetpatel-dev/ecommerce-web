@@ -28,6 +28,7 @@ export function useVendorShopSettingsData(targetVendorId?: string) {
   const [bankDetails, setBankDetails] = useState<VendorBankDetails | null>(
     null,
   );
+  const [bankChangePending, setBankChangePending] = useState(false);
   const [savedAccountNumber, setSavedAccountNumber] = useState("");
   const [confirmAccountNumber, setConfirmAccountNumber] = useState("");
   const [loading, setLoading] = useState(true);
@@ -45,6 +46,7 @@ export function useVendorShopSettingsData(targetVendorId?: string) {
     setEntityType((shop.entityType as VendorEntityType | null) ?? null);
     setCategoryIds(shop.categoryIds ?? []);
     setBankDetails(shop.bankDetails ?? null);
+    setBankChangePending(shop.bankChangePending === true);
     // A freshly loaded or saved account is its own confirmation until it is edited.
     setSavedAccountNumber(shop.bankDetails?.accountNumber ?? "");
     setConfirmAccountNumber(shop.bankDetails?.accountNumber ?? "");
@@ -85,6 +87,7 @@ export function useVendorShopSettingsData(targetVendorId?: string) {
     entityType,
     categoryIds,
     bankDetails,
+    bankChangePending,
     savedAccountNumber,
     confirmAccountNumber,
     loading,

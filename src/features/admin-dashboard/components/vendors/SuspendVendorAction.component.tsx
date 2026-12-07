@@ -2,6 +2,9 @@
 
 import { CheckboxField } from "@/shared/components/forms/CheckboxField.component";
 import { LABELS } from "@/shared/constants/labels";
+import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
+import { ADMIN_REASON_LIMITS } from "../../constants/reasonLimits";
+import { AdminEndDateField } from "../controls/AdminEndDateField.component";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { useSuspendVendorAction } from "../../hooks/vendors/useSuspendVendorAction.hook";
 import { suspendVendorStyles as styles } from "../../styles/vendors/suspendVendor.styles";
@@ -33,9 +36,17 @@ export function SuspendVendorAction({
       description={description}
       requireReason
       reasonHint={LABELS.enterSuspendReason}
+      reasonLimits={ADMIN_REASON_LIMITS}
       onOpen={action.reset}
       onConfirm={action.suspend}
     >
+      <AdminEndDateField
+        id={`suspend-until-${vendorId}`}
+        label={adminControlsLabels.suspend.untilLabel}
+        hint={adminControlsLabels.suspend.untilHint}
+        value={action.until}
+        onChange={action.setUntil}
+      />
       <div className={styles.choice}>
         <CheckboxField
           id={`suspend-cancel-${vendorId}`}

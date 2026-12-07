@@ -19,6 +19,7 @@ import {
 } from "@/shared/constants/uploads/uploads";
 import { vendorDocumentTypeLabel } from "@/shared/utils/formatting/vendorDocumentTypeLabel";
 import type { KycChecklistItem } from "@/features/vendors";
+import { DocumentExpiryAction } from "./DocumentExpiryAction.component";
 import { vendorKycDocumentsDialogStyles as styles } from "../../../styles/vendors/vendorKycDocumentsDialog.styles";
 
 interface KycChecklistItemRowProps {
@@ -30,6 +31,8 @@ interface KycChecklistItemRowProps {
   onVerify: (item: KycChecklistItem) => void;
   onReject: (item: KycChecklistItem) => void;
   onUpload: (documentType: VendorDocumentType, url: string) => void;
+  /** Reload the checklist after a document's expiry date changes. */
+  onExpiryChanged?: () => void;
 }
 
 export function KycChecklistItemRow({
@@ -41,6 +44,7 @@ export function KycChecklistItemRow({
   onVerify,
   onReject,
   onUpload,
+  onExpiryChanged,
 }: KycChecklistItemRowProps) {
   const typeLabel = vendorDocumentTypeLabel(item.documentType);
   const canReview =
@@ -115,6 +119,14 @@ export function KycChecklistItemRow({
       </div>
 
       {rejectionNotice}
+      {item.documentId && onExpiryChanged ? (
+        <DocumentExpiryAction
+          vendorId={vendorId}
+          documentId={item.documentId}
+          expiresAt={item.expiresAt}
+          onChanged={onExpiryChanged}
+        />
+      ) : null}
       <div className={styles.uploadWrap}>
         <FileUpload
           entityType={UPLOAD_ENTITY.VENDORS}

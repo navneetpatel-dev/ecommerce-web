@@ -84,12 +84,13 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
     setReason("");
   };
 
-  const runVerify = async () => {
+  /** Sends the verify or reject decision for the open document, then reloads the checklist. */
+  const decide = async (send: (documentId: string) => Promise<unknown>) => {
     if (!activeItem?.documentId) return;
     setSubmitting(true);
     setActionError(null);
     try {
-      await vendorsApi.verifyDocument(activeItem.documentId);
+      await send(activeItem.documentId);
       closeConfirm();
       setLoading(true);
       await load();
@@ -99,21 +100,10 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
       setSubmitting(false);
     }
   };
-
+  const runVerify = () => decide((id) => vendorsApi.verifyDocument(id));
   const runReject = async () => {
-    if (!activeItem?.documentId || !reason.trim()) return;
-    setSubmitting(true);
-    setActionError(null);
-    try {
-      await vendorsApi.rejectDocument(activeItem.documentId, reason.trim());
-      closeConfirm();
-      setLoading(true);
-      await load();
-    } catch (err) {
-      setActionError(getApiErrorMessage(err, LABELS.couldNotLoadKycChecklist));
-    } finally {
-      setSubmitting(false);
-    }
+    if (reason.trim())
+      await decide((id) => vendorsApi.rejectDocument(id, reason.trim()));
   };
 
   const runUpload = async (documentType: VendorDocumentType, url: string) => {

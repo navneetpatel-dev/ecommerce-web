@@ -1,0 +1,57 @@
+"use client";
+
+import { Skeleton } from "@/shared/components/ui/skeleton";
+import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
+import { formatInr } from "@/shared/utils/formatting/orderFormat";
+import { adminPanelStyles as panel } from "../../styles/controls/adminDetailLayout.styles";
+import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
+import { useCustomerCart } from "../../api/controls/customerControls.queries";
+import { AdminSectionCard } from "./AdminSectionCard.component";
+import { CartAddItemAction } from "./CartAddItemAction.component";
+import { AssistedOrderAction } from "./AssistedOrderAction.component";
+import { CustomerCartLines } from "./CustomerCartLines.component";
+import { SupportCouponAction } from "./SupportCouponAction.component";
+
+const copy = adminCustomerControlsLabels.cart;
+
+/** What is in the customer's cart, with the admin's tools to change it and place the order for them. */
+export function CustomerCartTab({
+  userId,
+  readOnly,
+}: {
+  userId: string;
+  readOnly: boolean;
+}) {
+  const cart = useCustomerCart(userId);
+  const lines = cart.data?.items ?? [];
+  return (
+    <AdminSectionCard
+      id={`cart-${userId}`}
+      title={copy.title}
+      hint={copy.hint}
+      error={cart.error}
+      errorFallback={copy.loadFailed}
+      onRetry={cart.refetch}
+    >
+      {cart.isPending ? (
+        <Skeleton className={panel.skeletonLg} />
+      ) : lines.length === 0 ? (
+        <p className={panel.empty}>{copy.empty}</p>
+      ) : (
+        <CustomerCartLines userId={userId} lines={lines} />
+      )}
+      {cart.data ? (
+        <p className={panel.lead}>
+          {copy.quoteTotal.replace("{amount}", formatInr(cart.data.total))}
+        </p>
+      ) : null}
+      {readOnly ? null : (
+        <div className={styles.actions}>
+          <CartAddItemAction userId={userId} />
+          <AssistedOrderAction userId={userId} disabled={lines.length === 0} />
+          <SupportCouponAction userId={userId} />
+        </div>
+      )}
+    </AdminSectionCard>
+  );
+}

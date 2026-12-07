@@ -6,6 +6,7 @@ import { LABELS } from "@/shared/constants/labels";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import { adminUsersApi } from "../../api/users/users.api.hook";
 import { AdminUserRowActions } from "../../components/users/AdminUserRowActions.component";
+import { useAdminListControls } from "../controls/useAdminListControls.hook";
 import { useAdminUsersFiltersState } from "./useAdminUsersFiltersState.hook";
 import type { AdminDataRow } from "../shared/useAdminDataList.hook";
 import type { AdminListPageModel } from "../../types/shared/adminListPage.types";
@@ -13,6 +14,7 @@ import type { AdminUsersFiltersProps } from "../../components/users/AdminUsersFi
 
 export type AdminUsersPageModel = AdminListPageModel & {
   filters: AdminUsersFiltersProps;
+  controlFilters: ReturnType<typeof useAdminListControls>;
   createDialogOpen: boolean;
   refreshNonce: number;
   openCreateDialog: () => void;
@@ -23,6 +25,14 @@ export type AdminUsersPageModel = AdminListPageModel & {
 export function useAdminUsersPage(): AdminUsersPageModel {
   const currentUserId = useAuthStore((s) => s.currentUser?.id);
   const f = useAdminUsersFiltersState();
+  const controls = useAdminListControls("user", {
+    search: f.debouncedSearch || undefined,
+    status: f.status || undefined,
+    roleId: f.roleId || undefined,
+    emailVerified: f.emailVerified || undefined,
+    createdFrom: f.createdFrom || undefined,
+    createdTo: f.createdTo || undefined,
+  });
 
   const [roles, setRoles] = useState<{ id: string; name: string }[]>([]);
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
@@ -51,6 +61,7 @@ export function useAdminUsersPage(): AdminUsersPageModel {
         emailMarketingConsent: f.emailMarketingConsent || undefined,
         createdFrom: f.createdFrom || undefined,
         createdTo: f.createdTo || undefined,
+        ...controls.params,
       }),
     [
       f.debouncedSearch,
@@ -61,6 +72,7 @@ export function useAdminUsersPage(): AdminUsersPageModel {
       f.emailMarketingConsent,
       f.createdFrom,
       f.createdTo,
+      controls.params,
     ],
   );
 
@@ -94,8 +106,13 @@ export function useAdminUsersPage(): AdminUsersPageModel {
     actions,
     fetchDetail,
     columnKeys: ["name", "email", "status", "role"],
+    onRowClick: controls.onRowClick,
+    exportActions: controls.exportActions,
+    selectable: true,
+    bulkActions: controls.bulkActions,
+    controlFilters: controls,
     createDialogOpen,
-    refreshNonce,
+    refreshNonce: refreshNonce + controls.refreshNonce,
     openCreateDialog,
     setCreateDialogOpen,
     handleUserCreated,

@@ -1,13 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { LoginCard } from "../LoginCard.component";
-import {
-  LoginSchema,
-  type LoginInput,
-} from "../../../schemas/auth/auth.schema";
+import { LoginCardTestHarness } from "./LoginCardTestHarness";
 import { LABELS } from "@/shared/constants/labels";
 
 const mockPush = vi.fn();
@@ -17,23 +11,6 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: mockPush, replace: mockReplace }),
   useSearchParams: () => new URLSearchParams(),
 }));
-
-function LoginCardTestHarness() {
-  const form = useForm<LoginInput>({
-    resolver: zodResolver(LoginSchema),
-    defaultValues: { email: "", password: "" },
-  });
-
-  return (
-    <LoginCard
-      form={form}
-      onSubmit={vi.fn()}
-      error={null}
-      isPending={false}
-      oauthRedirect={null}
-    />
-  );
-}
 
 describe("LoginCard - Use email code instead validation", () => {
   it("uses POST for native submission before the client is ready", () => {

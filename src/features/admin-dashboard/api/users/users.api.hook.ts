@@ -55,6 +55,8 @@ export const adminUsersApi = {
   },
   list: async (
     params: PaginationQuery & {
+      tag?: string;
+      restricted?: string;
       status?: string;
       roleId?: string;
       search?: string;

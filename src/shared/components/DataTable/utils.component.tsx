@@ -18,6 +18,14 @@ export function columnFieldKey<T>(column: DataTableColumn<T>): string {
   return column.accessor != null ? String(column.accessor) : column.id;
 }
 
+/** The fields the row-detail dialog may show: the table's own columns plus any extras. */
+export function approvedDetailFields<T>(
+  columns: DataTableColumn<T>[],
+  extra?: readonly string[],
+): string[] {
+  return [...columns.map(columnFieldKey), ...(extra ?? [])];
+}
+
 export function columnLabel<T>(column: DataTableColumn<T>): string {
   if (column.mobileLabel) return column.mobileLabel;
   if (typeof column.header === "string" || typeof column.header === "number") {

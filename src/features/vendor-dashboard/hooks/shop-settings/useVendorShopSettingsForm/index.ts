@@ -34,6 +34,7 @@ export function useVendorShopSettingsForm(targetVendorId?: string) {
     codEnabled: data.codEnabled,
     payoutFrequency: data.payoutFrequency,
     bankDetails: data.bankDetails,
+    bankChangePending: data.bankChangePending,
     savedAccountNumber: data.savedAccountNumber,
     confirmAccountNumber: data.confirmAccountNumber,
     onConfirmAccountNumberChange: (value: string) => {

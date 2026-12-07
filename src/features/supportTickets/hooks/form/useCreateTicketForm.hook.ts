@@ -2,16 +2,11 @@
 
 import { useCallback, useId, useMemo, useState } from "react";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
-import { LABELS } from "@/shared/constants/labels";
 import {
   SUPPORT_TICKET_CATEGORY,
   type SupportTicketCategory,
 } from "@/shared/constants/statuses";
 import { useManualFormFieldErrors } from "@/shared/hooks/forms/useManualFormFieldErrors.hook";
-import {
-  allRequiredFieldsMet,
-  firstMissingRequiredHint,
-} from "@/shared/utils/validation/firstMissingRequiredHint";
 import {
   TICKET_DESCRIPTION_MAX,
   TICKET_SUBJECT_MAX,
@@ -23,6 +18,7 @@ import {
   useFetchVendorsPage,
 } from "./useTicketPickerPages.hook";
 import { useSubmitTicket } from "./useSubmitTicket.hook";
+import { useTicketRequiredChecks } from "./useTicketRequiredChecks.hook";
 import type { TicketField } from "../../types/form/types";
 
 interface UseCreateTicketFormParams {
@@ -66,22 +62,12 @@ export function useCreateTicketForm(params: UseCreateTicketFormParams) {
     !sellerId &&
     (category === SUPPORT_TICKET_CATEGORY.VENDOR || orderVendors.length > 1);
 
-  const requiredChecks = useMemo(
-    () => [
-      { ok: Boolean(subject.trim()), message: LABELS.enterTicketSubject },
-      {
-        ok: Boolean(description.trim()),
-        message: LABELS.enterTicketDescription,
-      },
-      {
-        ok: !vendorRequired || Boolean(relatedVendorId.trim()),
-        message: LABELS.selectTicketVendor,
-      },
-    ],
-    [subject, description, vendorRequired, relatedVendorId],
-  );
-  const canSubmit = allRequiredFieldsMet(requiredChecks);
-  const disableHint = firstMissingRequiredHint(requiredChecks) ?? "";
+  const { canSubmit, disableHint } = useTicketRequiredChecks({
+    subject,
+    description,
+    vendorRequired,
+    relatedVendorId,
+  });
 
   const handleSubjectChange = useCallback(
     (value: string) => {

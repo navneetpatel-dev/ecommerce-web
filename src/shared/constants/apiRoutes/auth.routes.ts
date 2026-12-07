@@ -16,4 +16,5 @@ export const authRoutes = {
   sessions: "/api/auth/sessions",
   session: (family: string) => `/api/auth/sessions/${family}`,
   impersonate: (userId: string) => `/api/auth/impersonate/${userId}`,
+  impersonationStop: "/api/auth/impersonation/stop",
 } as const;
