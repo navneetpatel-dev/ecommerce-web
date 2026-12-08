@@ -1,29 +1,25 @@
 "use client";
 
 import { useParams } from "next/navigation";
+import { useVendorById } from "@/features/vendors";
 import {
   useResendUserInvite,
   useRevokeUserInvite,
 } from "../../api/users/users.queries";
-import { useAdminVendorDetail } from "./useAdminVendorDetail.hook";
 
-/** The store page's data: the store and its edit form, plus the owner's invite actions. */
+/** The store page's data: the store, plus the owner's invite actions. */
 export function useAdminVendorPage() {
   const vendorId = useParams<{ id: string }>().id;
-  const detail = useAdminVendorDetail(vendorId);
-  const resend = useResendUserInvite(detail.vendor?.owner?.id ?? "");
-  const revoke = useRevokeUserInvite(detail.vendor?.owner?.id ?? "");
+  const query = useVendorById(vendorId);
+  const ownerId = query.data?.owner?.id ?? "";
+  const resend = useResendUserInvite(ownerId);
+  const revoke = useRevokeUserInvite(ownerId);
   return {
-    vendor: detail.vendor,
-    form: detail.form,
-    isLoading: detail.isLoading,
-    isError: detail.isError,
-    loadError: detail.loadError,
-    refetch: detail.refetch,
-    patchForm: detail.patchForm,
-    save: () => void detail.save(),
-    saving: detail.saving,
-    leadingMessage: detail.message ?? detail.error,
+    vendor: query.data,
+    isLoading: query.isPending,
+    isError: query.isError,
+    loadError: query.error,
+    refetch: query.refetch,
     inviting: {
       resending: resend.isPending,
       revoking: revoke.isPending,

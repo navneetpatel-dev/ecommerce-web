@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge } from "@/shared/components/ui/badge";
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { Button } from "@/shared/components/ui/button";
 import { Timeline } from "@/shared/components/display/Timeline.component";
 import { TextEyebrow } from "@/shared/components/display/TextEyebrow.component";
@@ -76,7 +76,7 @@ export function ReturnRequestCard({ row }: ReturnRequestCardProps) {
             <p className={styles.creditNote}>{creditNoteLine}</p>
           ) : null}
         </div>
-        <Badge variant="outline">{statusLabel}</Badge>
+        <StatusBadge status={row.status} label={statusLabel} />
       </div>
 
       {creditNoteLine ? (

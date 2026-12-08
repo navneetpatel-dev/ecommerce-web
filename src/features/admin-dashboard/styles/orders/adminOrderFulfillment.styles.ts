@@ -6,7 +6,6 @@ export const adminOrderFulfillmentStyles = {
     "flex items-center justify-between text-caption font-medium text-ink-muted border-b border-line/50 pb-1.5",
   vendorLink: "inline-flex items-center gap-1 text-brand hover:underline",
   externalIcon: "size-3",
-  statusBadge: "text-[10px]",
   items: "divide-y divide-line/40",
   item: "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 text-body-sm",
   itemMain: "flex items-center gap-3 min-w-0 flex-1 basis-56",

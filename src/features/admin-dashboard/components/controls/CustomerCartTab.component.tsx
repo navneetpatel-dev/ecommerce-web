@@ -7,6 +7,8 @@ import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import { adminPanelStyles as panel } from "../../styles/controls/adminDetailLayout.styles";
 import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
 import { useCustomerCart } from "../../api/controls/customerControls.queries";
+import { useClientPage } from "../../hooks/controls/useClientPage.hook";
+import { AdminPager } from "./AdminPager.component";
 import { AdminSectionCard } from "./AdminSectionCard.component";
 import { CartAddItemAction } from "./CartAddItemAction.component";
 import { AssistedOrderAction } from "./AssistedOrderAction.component";
@@ -25,6 +27,7 @@ export function CustomerCartTab({
 }) {
   const cart = useCustomerCart(userId);
   const lines = cart.data?.items ?? [];
+  const page = useClientPage(lines);
   return (
     <AdminSectionCard
       id={`cart-${userId}`}
@@ -45,20 +48,31 @@ export function CustomerCartTab({
           <p className={panel.empty}>{copy.empty}</p>
         </div>
       ) : (
-        <CustomerCartLines userId={userId} lines={lines} />
+        <CustomerCartLines userId={userId} lines={page.shown} />
       )}
-      {cart.data ? (
-        <p className={panel.lead}>
-          {copy.quoteTotal.replace("{amount}", formatInr(cart.data.total))}
-        </p>
-      ) : null}
-      {readOnly ? null : (
-        <div className={styles.actions}>
-          <CartAddItemAction userId={userId} />
-          <AssistedOrderAction userId={userId} disabled={lines.length === 0} />
-          <SupportCouponAction userId={userId} />
-        </div>
-      )}
+      <AdminPager
+        page={page.page}
+        totalPages={page.totalPages}
+        onPrevious={page.goPrevious}
+        onNext={page.goNext}
+      />
+      <div className={panel.footerRow}>
+        {cart.data ? (
+          <p className={panel.lead}>
+            {copy.quoteTotal.replace("{amount}", formatInr(cart.data.total))}
+          </p>
+        ) : null}
+        {readOnly ? null : (
+          <div className={styles.actions}>
+            <CartAddItemAction userId={userId} />
+            <AssistedOrderAction
+              userId={userId}
+              disabled={lines.length === 0}
+            />
+            <SupportCouponAction userId={userId} />
+          </div>
+        )}
+      </div>
     </AdminSectionCard>
   );
 }

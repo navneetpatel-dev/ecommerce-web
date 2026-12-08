@@ -1,10 +1,10 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { useState } from "react";
 import { ExternalLink, Package, MapPin } from "lucide-react";
 import { ViewDetailsDialog } from "@/shared/components/dialogs/ViewDetailsDialog.component";
 import { Button } from "@/shared/components/ui/button";
-import { Badge } from "@/shared/components/ui/badge";
 import { LABELS } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { formatInr } from "../../../utils/orders/vendorOrderFormat";
@@ -58,7 +58,7 @@ export function VendorPackingSlipDialog({
             ? `Invoice: ${subOrder.taxInvoiceNumber}`
             : "Packing & shipping details"
         }
-        headerExtra={<Badge variant="outline">{subOrder.status}</Badge>}
+        headerExtra={<StatusBadge status={subOrder.status} />}
         size="lg"
         footer={
           <div className="flex justify-end">

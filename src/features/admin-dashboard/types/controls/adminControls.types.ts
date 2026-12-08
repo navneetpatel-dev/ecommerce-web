@@ -16,6 +16,20 @@ export interface AdminNote {
 }
 
 /** One row of the audit log, as the activity timeline shows it. */
+export interface ActivityFact {
+  key: string;
+  value: string | number;
+  kind: "text" | "money" | "status" | "date";
+}
+
+export interface ActivityProduct {
+  name: string;
+  sellerName: string | null;
+  sku: string | null;
+  quantity: number | null;
+  amount: number | null;
+}
+
 export interface ActivityEntry {
   id: string;
   action: string;
@@ -24,6 +38,8 @@ export interface ActivityEntry {
   metadata: Record<string, unknown> | null;
   createdAt: string;
   actorName: string | null;
+  /** The records the entry mentions, looked up by the API. */
+  details?: { facts: ActivityFact[]; products: ActivityProduct[] };
 }
 
 /** One signed-in session. A store's list also names whose login it is. */

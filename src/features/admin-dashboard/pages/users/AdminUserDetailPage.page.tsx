@@ -23,7 +23,7 @@ import { RestrictedBanner } from "../../components/controls/RestrictedBanner.com
 import { UserBlockedBanner } from "../../components/users/UserBlockedBanner.component";
 import { UserHeaderActions } from "../../components/users/UserHeaderActions.component";
 import { useAdminUserDetail } from "../../hooks/users/useAdminUserDetail.hook";
-import { adminUserDetailStyles } from "./adminUserDetail.styles";
+import { adminDetailLayoutStyles as layout } from "../../styles/controls/adminDetailLayout.styles";
 import { buildUserTabs } from "./userDetailTabs";
 
 export function AdminUserDetailPage() {
@@ -39,10 +39,10 @@ function AdminUserDetailContent() {
   const { query, user } = page;
 
   if (query.isPending)
-    return <DetailQuerySkeleton className={adminUserDetailStyles.skeleton} />;
+    return <DetailQuerySkeleton className={layout.pageSkeleton} />;
   if (query.isError || !user) {
     return (
-      <div className={adminUserDetailStyles.emptyBox}>
+      <div className={layout.errorBox}>
         <QueryErrorAlert
           error={query.error}
           fallback={adminEntityDetailLabels.userCouldNotLoadDetail}
@@ -69,7 +69,7 @@ function AdminUserDetailContent() {
       backHref="/admin/users"
       backLabel={adminEntityDetailLabels.backToUsers}
       leading={
-        <div aria-hidden className={adminUserDetailStyles.avatarBadge}>
+        <div aria-hidden className={layout.leadingBadge}>
           {initials || "U"}
         </div>
       }

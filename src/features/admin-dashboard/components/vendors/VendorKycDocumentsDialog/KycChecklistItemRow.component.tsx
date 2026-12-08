@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, CircleX } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { FileUpload } from "@/shared/components/FileUpload";
 import { DocumentViewerBadge } from "@/shared/components/badges/DocumentViewerBadge.component";
@@ -80,20 +81,22 @@ export function KycChecklistItemRow({
     <>
       <Button
         type="button"
-        variant="ghost"
+        variant="outline"
         size="sm"
         className={styles.verifyButton}
         onClick={handleVerifyClick}
       >
+        <Check aria-hidden />
         {LABELS.verifyDocument}
       </Button>
       <Button
         type="button"
-        variant="ghost"
+        variant="outline"
         size="sm"
         className={styles.rejectButton}
         onClick={handleRejectClick}
       >
+        <CircleX aria-hidden />
         {LABELS.rejectDocument}
       </Button>
     </>
@@ -114,7 +117,6 @@ export function KycChecklistItemRow({
         <div className={styles.itemBadgesRow}>
           <DocumentStatusBadge status={item.status} />
           {viewerBadge}
-          {actions}
         </div>
       </div>
 
@@ -142,6 +144,7 @@ export function KycChecklistItemRow({
           onUploaded={handleUploaded}
         />
       </div>
+      {actions ? <div className={styles.reviewFooter}>{actions}</div> : null}
     </li>
   );
 }

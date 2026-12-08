@@ -12,6 +12,7 @@ import { useCartLineActions } from "../../hooks/controls/useCartLineActions.hook
 import type { CartLine } from "../../types/controls/customerControls.types";
 import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
 import { AdminFormAction } from "../shared/AdminFormAction.component";
+import { ProductIdentity } from "./ProductIdentity.component";
 
 const copy = adminCustomerControlsLabels.cart;
 
@@ -27,12 +28,13 @@ export function CustomerCartLine({
   return (
     <li className={styles.itemRow}>
       <div className={styles.itemInfo}>
-        <p className={styles.itemTitle}>{line.product.name}</p>
-        <p className={styles.itemMeta}>
-          {line.product.vendor.businessName} · {line.variant.sku} ·{" "}
-          {copy.quantity} {line.quantity}
-          {line.isAvailable ? "" : " · unavailable"}
-        </p>
+        <ProductIdentity
+          name={line.product.name}
+          sellerName={line.product.vendor.businessName}
+          sku={line.variant.sku}
+          quantity={line.quantity}
+          unavailable={!line.isAvailable}
+        />
       </div>
       <div className={styles.itemActions}>
         <span className={styles.itemPrice}>

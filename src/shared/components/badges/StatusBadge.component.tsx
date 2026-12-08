@@ -15,6 +15,8 @@ import {
   BUG_REPORT_SEVERITY,
   VENDOR_DOCUMENT_CHECKLIST_STATUS,
 } from "@/shared/constants/statuses";
+import { cn } from "@/shared/utils/dom/cn";
+import { statusBadgeStyles } from "../../styles/badges/statusBadge.styles";
 
 type BadgeVariant =
   | "success"
@@ -40,6 +42,10 @@ const SUCCESS = new Set<string>([
   SHIPMENT_STATUS.RTO_DELIVERED,
   "COMPLETED",
   "PUBLISHED",
+  // A refund that went through is the good ending of a return.
+  PAYMENT_STATUS.REFUNDED,
+  "SETTLED",
+  "READY",
 ]);
 
 const BRAND = new Set<string>([
@@ -53,6 +59,11 @@ const BRAND = new Set<string>([
   SUPPORT_TICKET_PRIORITY.HIGH,
   BUG_REPORT_SEVERITY.HIGH,
   "PROCESSING",
+  "PICKUP_SCHEDULED",
+  "RECEIVED",
+  "INITIATED",
+  "CREATED",
+  SUPPORT_TICKET_PRIORITY.MEDIUM,
 ]);
 
 const WARNING = new Set<string>([
@@ -73,6 +84,8 @@ const WARNING = new Set<string>([
   BUG_REPORT_SEVERITY.CRITICAL,
   VENDOR_DOCUMENT_CHECKLIST_STATUS.PENDING_REVIEW,
   SHIPMENT_STATUS.RTO_INITIATED,
+  "REQUESTED",
+  PRODUCT_STATUS.PAUSED,
 ]);
 
 const DESTRUCTIVE = new Set<string>([
@@ -83,16 +96,23 @@ const DESTRUCTIVE = new Set<string>([
   PAYMENT_STATUS.FAILED,
   ORDER_STATUS.CANCELLED,
   USER_STATUS.BLOCKED,
-  PAYMENT_STATUS.REFUNDED,
   CATEGORY_STATUS.ARCHIVED,
   SUPPORT_TICKET_STATUS.CLOSED,
   BUG_REPORT_STATUS.CLOSED,
   BUG_REPORT_STATUS.WONT_FIX,
   BUG_REPORT_STATUS.DUPLICATE,
   VENDOR_DOCUMENT_CHECKLIST_STATUS.REJECTED,
+  VENDOR_STATUS.SUSPENDED,
+  COUPON_STATUS.EXPIRED,
+  "CLAWED_BACK",
+  "BLACKLISTED",
 ]);
 
-const TAG = new Set<string>([VENDOR_DOCUMENT_CHECKLIST_STATUS.NOT_UPLOADED]);
+const TAG = new Set<string>([
+  VENDOR_DOCUMENT_CHECKLIST_STATUS.NOT_UPLOADED,
+  SUPPORT_TICKET_PRIORITY.LOW,
+  "NONE",
+]);
 
 export function getStatusBadgeVariant(status: string): BadgeVariant {
   const normalized = status.toUpperCase();
@@ -114,7 +134,14 @@ interface StatusBadgeProps {
 export function StatusBadge({ status, label, className }: StatusBadgeProps) {
   const variant = getStatusBadgeVariant(status);
   return (
-    <Badge variant={variant} className={className}>
+    <Badge
+      variant={variant}
+      className={cn(
+        statusBadgeStyles.base,
+        statusBadgeStyles.tone[variant],
+        className,
+      )}
+    >
       {label ?? status.replace(/_/g, " ")}
     </Badge>
   );

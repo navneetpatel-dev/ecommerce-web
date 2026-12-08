@@ -35,8 +35,6 @@ export function AdminNotesPanel({ kind, entityId }: AdminNotesPanelProps) {
 
   const changeDraft = (event: ChangeEvent<HTMLTextAreaElement>) =>
     state.setDraft(event.target.value);
-  const previousPage = () => state.setPage(state.page - 1);
-  const nextPage = () => state.setPage(state.page + 1);
 
   return (
     <section className={panel.section} aria-labelledby={`notes-${entityId}`}>
@@ -112,8 +110,8 @@ export function AdminNotesPanel({ kind, entityId }: AdminNotesPanelProps) {
       <AdminPager
         page={state.page}
         totalPages={totalPages}
-        onPrevious={previousPage}
-        onNext={nextPage}
+        onPrevious={state.goPrevious}
+        onNext={state.goNext}
         disabled={notes.isFetching}
       />
     </section>

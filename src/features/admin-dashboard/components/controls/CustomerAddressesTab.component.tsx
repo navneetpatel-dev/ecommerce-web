@@ -7,6 +7,8 @@ import { adminPanelStyles as panel } from "../../styles/controls/adminDetailLayo
 import { useCustomerAddresses } from "../../api/controls/customerControls.queries";
 import { AddCustomerAddressAction } from "./AddCustomerAddressAction.component";
 import { CustomerAddressList } from "./CustomerAddressList.component";
+import { useClientPage } from "../../hooks/controls/useClientPage.hook";
+import { AdminPager } from "./AdminPager.component";
 import { AdminSectionCard } from "./AdminSectionCard.component";
 
 const copy = adminCustomerControlsLabels.addresses;
@@ -21,6 +23,7 @@ export function CustomerAddressesTab({
 }) {
   const query = useCustomerAddresses(userId);
   const items = query.data ?? [];
+  const page = useClientPage(items);
   return (
     <AdminSectionCard
       id={`addresses-${userId}`}
@@ -44,10 +47,16 @@ export function CustomerAddressesTab({
       ) : (
         <CustomerAddressList
           userId={userId}
-          addresses={items}
+          addresses={page.shown}
           readOnly={readOnly}
         />
       )}
+      <AdminPager
+        page={page.page}
+        totalPages={page.totalPages}
+        onPrevious={page.goPrevious}
+        onNext={page.goNext}
+      />
     </AdminSectionCard>
   );
 }

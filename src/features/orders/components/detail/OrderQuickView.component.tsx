@@ -1,9 +1,9 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import Link from "next/link";
 import { Eye, ReceiptText } from "lucide-react";
 import type { Order } from "@/shared/api/types";
-import { Badge } from "@/shared/components/ui/badge";
 import { PreviewableMediaImage } from "@/shared/components/ImageGallery/PreviewableMediaImage.component";
 import { Button } from "@/shared/components/ui/button";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
@@ -141,7 +141,10 @@ export function OrderQuickView({ order }: { order: Order }) {
         icon={ReceiptText}
         title={`Order #${reference}`}
         headerExtra={
-          <Badge variant="outline">{formatStatusLabel(active.status)}</Badge>
+          <StatusBadge
+            status={active.status}
+            label={formatStatusLabel(active.status)}
+          />
         }
         description={
           active.createdAt ? formatDateTime(active.createdAt) : undefined

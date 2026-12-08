@@ -60,26 +60,27 @@ export function AdminDetailLayout({
         {backLabel}
       </Link>
 
-      <header className={styles.header}>
-        <div className={styles.headerLeft}>
-          {leading}
-          <div className={styles.headerInfo}>
-            <div className={styles.titleRow}>
-              <h1 className={styles.title}>{title}</h1>
-              {badges}
+      <div className={styles.hero}>
+        <header className={styles.header}>
+          <div className={styles.headerLeft}>
+            {leading}
+            <div className={styles.headerInfo}>
+              <div className={styles.titleRow}>
+                <h1 className={styles.title}>{title}</h1>
+                {badges}
+              </div>
+              {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
             </div>
-            {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
           </div>
-        </div>
-        {actions ? <div className={styles.actions}>{actions}</div> : null}
-      </header>
+          {actions ? <div className={styles.actions}>{actions}</div> : null}
+        </header>
+        {summary?.length ? <AdminSummaryStrip items={summary} /> : null}
+      </div>
 
       {banner}
 
-      {summary?.length ? <AdminSummaryStrip items={summary} /> : null}
-
       <Tabs value={tab} onValueChange={setTab} className={styles.tabs}>
-        <AdminSectionTabTriggersList tabs={tabs} compact wrapCompact />
+        <AdminSectionTabTriggersList tabs={tabs} compact wrapCompact fill />
         <AdminSectionTabPanelsList tabs={tabs} />
       </Tabs>
     </div>

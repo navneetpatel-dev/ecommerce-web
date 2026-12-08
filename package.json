@@ -2,6 +2,9 @@
   "name": "ecommerce-web",
   "version": "1.0.0",
   "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "next dev -p 5273",
     "build": "node scripts/check-production-env.mjs && next build",

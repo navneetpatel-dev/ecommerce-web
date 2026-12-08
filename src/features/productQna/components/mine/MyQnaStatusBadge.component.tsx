@@ -1,4 +1,4 @@
-import { Badge } from "@/shared/components/ui/badge";
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { LABELS } from "@/shared/constants/labels";
 import { PRODUCT_QUESTION_STATUS } from "@/shared/constants/statuses";
 
@@ -21,8 +21,11 @@ export function MyQnaStatusBadge({
 }) {
   if (!status) return null;
   return (
-    <Badge variant="outline">
-      {editPending ? LABELS.editAwaitingTag : (STATUS_TEXT[status] ?? status)}
-    </Badge>
+    <StatusBadge
+      status={editPending ? "PENDING" : status}
+      label={
+        editPending ? LABELS.editAwaitingTag : (STATUS_TEXT[status] ?? status)
+      }
+    />
   );
 }

@@ -1,4 +1,4 @@
-import { vendorPerformanceStyles as styles } from "../../styles/controls/vendorPerformance.styles";
+import { customerOrdersStyles as styles } from "../../styles/controls/customerOrders.styles";
 import type { Order } from "@/shared/api/types";
 import { CustomerOrderItem } from "./CustomerOrderItem.component";
 
@@ -11,7 +11,7 @@ export function CustomerOrderList({
   customerId: string;
 }) {
   return (
-    <ul className={styles.strikeList}>
+    <ul className={styles.list}>
       {orders.map((order) => (
         <CustomerOrderItem
           key={order.id}

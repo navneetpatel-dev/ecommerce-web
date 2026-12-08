@@ -1,12 +1,12 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { useQuery } from "@tanstack/react-query";
 import { ExternalLink, ReceiptText } from "lucide-react";
 import { AdminOrderOverview } from "./AdminOrderOverview.component";
 import { viewDetailsStyles } from "@/shared/styles/dialogs/viewDetails.styles";
 import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { ViewDetailsDialog } from "@/shared/components/dialogs/ViewDetailsDialog.component";
-import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
@@ -56,10 +56,14 @@ export function AdminOrderDetailDrawer({
       description={placedDate}
       headerExtra={
         <>
-          <Badge variant="outline">{formatStatusLabel(active.status)}</Badge>
-          <Badge variant="secondary">
-            {formatStatusLabel(active.paymentStatus)}
-          </Badge>
+          <StatusBadge
+            status={active.status}
+            label={formatStatusLabel(active.status)}
+          />
+          <StatusBadge
+            status={active.paymentStatus}
+            label={formatStatusLabel(active.paymentStatus)}
+          />
           {(active.userId || active.customerName) && (
             <a
               href={

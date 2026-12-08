@@ -62,7 +62,13 @@ export const subOrdersApi = {
   vendorSubOrders: async (
     page = 1,
     limit = DEFAULT_PAGE_LIMIT,
-    filters?: { search?: string; status?: string; vendorId?: string },
+    filters?: {
+      search?: string;
+      status?: string;
+      vendorId?: string;
+      /** Only the parts still to be shipped or cancelled. */
+      open?: boolean;
+    },
   ) => {
     const params = new URLSearchParams({
       page: String(page),
@@ -70,6 +76,7 @@ export const subOrdersApi = {
     });
     if (filters?.search?.trim()) params.set("search", filters.search.trim());
     if (filters?.status?.trim()) params.set("status", filters.status.trim());
+    if (filters?.open) params.set("open", "true");
     // Platform only: one seller's parts (a seller's own requests are already scoped).
     if (filters?.vendorId) params.set("vendorId", filters.vendorId);
     const res = await apiClient.getWithResponse<Order[]>(

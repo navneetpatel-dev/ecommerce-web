@@ -63,6 +63,9 @@ export const adminUserControlsRoutes = {
 
 export const adminVendorControlsRoutes = {
   ...entity("/api/vendors"),
+  orderList: (id: string) => `/api/vendors/${id}/order-list`,
+  productList: (id: string) => `/api/vendors/${id}/product-list`,
+  payoutList: (id: string) => `/api/vendors/${id}/payout-list`,
   bankChanges: (id: string) => `/api/vendors/${id}/bank-changes`,
   bankChangeAction: (id: string, requestId: string, action: string) =>
     `/api/vendors/${id}/bank-changes/${requestId}/${action}`,

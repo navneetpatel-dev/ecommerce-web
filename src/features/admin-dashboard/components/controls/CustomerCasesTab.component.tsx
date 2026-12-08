@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import Link from "next/link";
 import { LifeBuoy, RotateCcw } from "lucide-react";
 import { Skeleton } from "@/shared/components/ui/skeleton";
@@ -35,7 +36,10 @@ function ReturnItem({ item }: { item: CustomerReturn }) {
         <span className={styles.itemTitle}>
           {formatStatusLabel(item.reasonCode)}
         </span>
-        <span className={styles.chip}>{formatStatusLabel(item.status)}</span>
+        <StatusBadge
+          status={item.status ?? ""}
+          label={formatStatusLabel(item.status)}
+        />
       </div>
       <p className={styles.itemMeta}>
         {formatDateTime(item.createdAt)}
@@ -58,7 +62,10 @@ function TicketItem({ item }: { item: CustomerTicket }) {
           {item.ticketNumber} · {item.subject}
         </Link>
         {item.status ? (
-          <span className={styles.chip}>{formatStatusLabel(item.status)}</span>
+          <StatusBadge
+            status={item.status ?? ""}
+            label={formatStatusLabel(item.status)}
+          />
         ) : null}
       </div>
       <p className={styles.itemMeta}>
@@ -78,6 +85,7 @@ export function CustomerReturnsTab({ customerId }: { customerId: string }) {
   const pager = usePager();
   const query = useCustomerReturns(customerId, pager.page);
   const items = query.data?.items ?? [];
+  pager.clamp(query.isPlaceholderData ? undefined : query.data?.totalPages);
   return (
     <AdminSectionCard
       id={`returns-${customerId}`}
@@ -108,6 +116,7 @@ export function CustomerReturnsTab({ customerId }: { customerId: string }) {
         totalPages={query.data?.totalPages ?? 1}
         onPrevious={pager.goPrevious}
         onNext={pager.goNext}
+        disabled={query.isFetching}
       />
     </AdminSectionCard>
   );
@@ -118,6 +127,7 @@ export function CustomerTicketsTab({ customerId }: { customerId: string }) {
   const pager = usePager();
   const query = useCustomerTickets(customerId, pager.page);
   const items = query.data?.items ?? [];
+  pager.clamp(query.isPlaceholderData ? undefined : query.data?.totalPages);
   return (
     <AdminSectionCard
       id={`tickets-${customerId}`}
@@ -148,6 +158,7 @@ export function CustomerTicketsTab({ customerId }: { customerId: string }) {
         totalPages={query.data?.totalPages ?? 1}
         onPrevious={pager.goPrevious}
         onNext={pager.goNext}
+        disabled={query.isFetching}
       />
     </AdminSectionCard>
   );

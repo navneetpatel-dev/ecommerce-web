@@ -1,15 +1,10 @@
 export const adminUserDetailStyles = {
-  skeleton: "space-y-3 py-4",
-  emptyBox:
-    "rounded-lg border border-line bg-surface-raised px-5 py-10 text-center shadow-elevation-1",
   pageRoot: "w-full min-w-0 space-y-5",
   backLink:
     "inline-flex items-center gap-1.5 text-body-sm font-medium text-ink-muted hover:text-ink",
   headerRow:
     "flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4",
   headerInfo: "min-w-0 space-y-1",
-  avatarBadge:
-    "flex size-11 shrink-0 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 font-display text-base font-semibold text-brand shadow-elevation-1",
   title:
     "font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl",
   emailText: "text-body-sm text-ink-muted",
@@ -24,8 +19,9 @@ export const adminUserDetailStyles = {
     "text-body-sm font-semibold uppercase tracking-wide text-ink-muted",
   headerActionButton:
     "h-8 min-h-8 max-h-8 gap-1.5 rounded-lg px-3 sm:px-3 text-caption sm:text-caption [&_svg]:!size-3.5",
-  dlList:
-    "grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3 text-body-sm",
+  dlList: "grid grid-cols-1 gap-x-6 gap-y-5 text-body-sm sm:grid-cols-2",
+  /** Long values (names with emails) in a half-width card: one column until the screen is wide. */
+  dlListNarrow: "grid grid-cols-1 gap-x-6 gap-y-5 text-body-sm 2xl:grid-cols-2",
   dlRow: "flex min-w-0 items-start gap-3",
   dlRowWide: "flex min-w-0 items-start gap-3",
   dtIconBox:

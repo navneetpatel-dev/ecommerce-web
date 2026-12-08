@@ -1,3 +1,4 @@
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { useState, useMemo } from "react";
 import { LABELS } from "@/shared/constants/labels";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
@@ -66,7 +67,7 @@ const COLUMNS: DataTableColumn<VendorSettlementRow>[] = [
     id: "payoutStatus",
     header: LABELS.payoutStatus,
     truncate: false,
-    cell: (row) => <span className={styles.badge}>{row.payoutStatus}</span>,
+    cell: (row) => <StatusBadge status={row.payoutStatus} />,
   },
 ];
 

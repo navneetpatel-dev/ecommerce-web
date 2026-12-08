@@ -2,21 +2,14 @@
 
 import {
   HelpCircle,
-  ListFilter,
   MessageSquareText,
   Star,
   type LucideIcon,
 } from "lucide-react";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/select";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { cn } from "@/shared/utils/dom/cn";
 import { customerContentStyles as styles } from "../../styles/controls/customerContent.styles";
+import { AdminStatusFilter } from "../shared/AdminStatusFilter.component";
 import type { CustomerContentKind } from "../../types/controls/customerControls.types";
 
 const copy = adminCustomerControlsLabels.moderation;
@@ -32,8 +25,6 @@ const KIND_OPTIONS: KindOption[] = [
   { value: "QUESTIONS", label: copy.tabQuestions, icon: HelpCircle },
   { value: "ANSWERS", label: copy.tabAnswers, icon: MessageSquareText },
 ];
-
-const ALL_STATUS_VALUE = "ALL";
 
 interface KindTabButtonProps {
   option: KindOption;
@@ -97,8 +88,11 @@ export function CustomerContentToolbar({
     kind === "REVIEWS" ? copy.statusApproved : copy.statusPublished;
   const approvedValue = kind === "REVIEWS" ? "APPROVED" : "PUBLISHED";
 
-  const handleStatusSelect = (next: string) =>
-    onStatusChange(next === ALL_STATUS_VALUE ? "" : next);
+  const statusOptions = [
+    { value: "PENDING", label: copy.statusPending },
+    { value: approvedValue, label: approvedLabel },
+    { value: "REJECTED", label: copy.statusRejected },
+  ];
 
   return (
     <div className={styles.toolbar}>
@@ -114,28 +108,13 @@ export function CustomerContentToolbar({
         ))}
       </div>
 
-      <div className={styles.statusFilterWrap}>
-        <Select
-          value={status || ALL_STATUS_VALUE}
-          onValueChange={handleStatusSelect}
-        >
-          <SelectTrigger
-            aria-label={copy.statusAll}
-            className={styles.statusTrigger}
-          >
-            <span className={styles.statusTriggerInner}>
-              <ListFilter className={styles.statusFilterIcon} aria-hidden />
-              <SelectValue />
-            </span>
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL_STATUS_VALUE}>{copy.statusAll}</SelectItem>
-            <SelectItem value="PENDING">{copy.statusPending}</SelectItem>
-            <SelectItem value={approvedValue}>{approvedLabel}</SelectItem>
-            <SelectItem value="REJECTED">{copy.statusRejected}</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
+      <AdminStatusFilter
+        label={copy.statusAll}
+        value={status}
+        allLabel={copy.statusAll}
+        options={statusOptions}
+        onChange={onStatusChange}
+      />
     </div>
   );
 }

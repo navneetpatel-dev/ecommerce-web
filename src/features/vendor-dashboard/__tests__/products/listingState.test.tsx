@@ -154,7 +154,7 @@ describe("why a listing is not on sale", () => {
       DRAFT: "warning",
       PENDING_APPROVAL: "warning",
       LIVE: "success",
-      PAUSED: "secondary",
+      PAUSED: "warning",
       REJECTED: "destructive",
       ARCHIVED: "destructive",
     };

@@ -5,8 +5,12 @@ export type VendorRelatedKind =
 export interface RelatedRow {
   id: string;
   title: string;
-  meta: string;
+  createdAt: string | null;
   status: string | null;
   amount: number | null;
   href: string | null;
+  /** A product's first SKU. */
+  sku: string | null;
+  /** A payout's period, a ticket's category or a ledger line's sale. */
+  detail: string | null;
 }

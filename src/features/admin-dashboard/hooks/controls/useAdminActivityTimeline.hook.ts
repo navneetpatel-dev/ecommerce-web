@@ -1,21 +1,22 @@
 "use client";
 
-import { useState } from "react";
 import { useAdminActivity } from "../../api/controls/adminControls.queries";
+import { DETAIL_PAGE_SIZE } from "../../constants/paging";
 import type { AdminEntityKind } from "../../types/controls/adminControls.types";
-
-const ACTIVITY_PAGE_SIZE = 10;
+import { usePager } from "./usePager.hook";
 
 export function useAdminActivityTimeline(kind: AdminEntityKind, id: string) {
-  const [page, setPage] = useState(1);
-  const activity = useAdminActivity(kind, id, page, ACTIVITY_PAGE_SIZE);
-  const totalPages = Math.max(1, activity.data?.totalPages ?? 1);
+  const pager = usePager();
+  const activity = useAdminActivity(kind, id, pager.page, DETAIL_PAGE_SIZE);
+  pager.clamp(
+    activity.isPlaceholderData ? undefined : activity.data?.totalPages,
+  );
   return {
     activity,
-    page,
+    page: pager.page,
     items: activity.data?.items ?? [],
-    totalPages,
-    goPrevious: () => setPage((current) => Math.max(1, current - 1)),
-    goNext: () => setPage((current) => Math.min(totalPages, current + 1)),
+    totalPages: Math.max(1, activity.data?.totalPages ?? 1),
+    goPrevious: pager.goPrevious,
+    goNext: pager.goNext,
   };
 }

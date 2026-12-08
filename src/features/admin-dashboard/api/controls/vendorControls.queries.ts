@@ -5,8 +5,10 @@ export const vendorControlKeys = {
   bank: (id: string) => ["admin", "vendor-bank", id] as const,
 };
 
-export const useVendorBankChanges = (id: string) =>
+export const useVendorBankChanges = (id: string, page: number, limit: number) =>
   useQuery({
-    queryKey: vendorControlKeys.bank(id),
-    queryFn: () => vendorBankApi.list(id),
+    // The page comes last, so a decision still refreshes every page.
+    queryKey: [...vendorControlKeys.bank(id), page, limit] as const,
+    queryFn: () => vendorBankApi.list(id, page, limit),
+    placeholderData: (previous) => previous,
   });

@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { Ban, BadgeCheck, Check, Pencil } from "lucide-react";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { ADMIN_REASON_LIMITS } from "../../constants/reasonLimits";
@@ -42,10 +43,10 @@ export function CustomerAddressItem({
           <p className={styles.itemTitle}>{text}</p>
           <div className={styles.chips}>
             {address.verifiedAt ? (
-              <span className={styles.chipOk}>{copy.verified}</span>
+              <StatusBadge status="VERIFIED" label={copy.verified} />
             ) : null}
             {address.blacklistedAt ? (
-              <span className={styles.chipWarn}>{copy.blacklisted}</span>
+              <StatusBadge status="BLACKLISTED" label={copy.blacklisted} />
             ) : null}
           </div>
         </div>

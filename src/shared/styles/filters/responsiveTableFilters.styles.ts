@@ -7,7 +7,7 @@ export const responsiveTableFiltersStyles = {
   mobileFilterButton: "relative h-10 w-10 shrink-0 rounded-lg px-0 lg:hidden",
   mobileFilterIcon: "size-4 text-ink-muted",
   mobileFilterBadge:
-    "absolute -right-1.5 -top-1.5 flex size-4 items-center justify-center rounded-full bg-brand text-caption font-semibold leading-none text-paper",
+    "absolute right-0 -top-1.5 flex size-4 items-center justify-center rounded-full bg-brand text-caption font-semibold leading-none text-paper",
   desktopWrapper: "hidden space-y-3 lg:block",
   desktopTriggerRow: "flex flex-wrap items-center justify-between gap-3",
   desktopTriggerGroup: "flex flex-wrap items-center gap-2",

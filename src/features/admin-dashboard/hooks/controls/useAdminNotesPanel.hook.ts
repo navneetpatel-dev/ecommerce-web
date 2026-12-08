@@ -5,6 +5,7 @@ import {
   useAdminNoteMutations,
   useAdminNotes,
 } from "../../api/controls/adminControls.queries";
+import { usePager } from "./usePager.hook";
 import type { AdminEntityKind } from "../../types/controls/adminControls.types";
 
 export const NOTE_MAX_LENGTH = 2000;
@@ -12,7 +13,8 @@ const NOTES_PAGE_SIZE = 5;
 
 /** The notes list, the draft being written, and the one note being edited. */
 export function useAdminNotesPanel(kind: AdminEntityKind, id: string) {
-  const [page, setPage] = useState(1);
+  const pager = usePager();
+  const { page } = pager;
   const [draft, setDraft] = useState("");
   const [pinDraft, setPinDraft] = useState(false);
   const notes = useAdminNotes(kind, id, page, NOTES_PAGE_SIZE);
@@ -28,16 +30,19 @@ export function useAdminNotesPanel(kind: AdminEntityKind, id: string) {
         onSuccess: () => {
           setDraft("");
           setPinDraft(false);
-          setPage(1);
+          pager.reset();
         },
       },
     );
   };
 
+  pager.clamp(notes.isPlaceholderData ? undefined : notes.data?.totalPages);
+
   return {
     notes,
     page,
-    setPage,
+    goPrevious: pager.goPrevious,
+    goNext: pager.goNext,
     draft,
     setDraft,
     pinDraft,

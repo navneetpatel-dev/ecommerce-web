@@ -28,7 +28,6 @@ export const importStyles = {
   assignment: "grid min-w-0 gap-2 rounded-md bg-muted/30 p-2 sm:grid-cols-2",
   controls: "flex flex-wrap items-center gap-2",
   primary: "text-caption font-medium text-primary",
-  badge: "rounded-md bg-muted px-2 py-1 text-caption font-medium",
   progress: "h-3 w-full accent-primary",
   empty: "py-6 text-center text-body-sm text-muted-foreground",
 } as const;

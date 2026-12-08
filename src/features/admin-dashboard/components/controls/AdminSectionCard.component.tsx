@@ -8,6 +8,8 @@ interface AdminSectionCardProps {
   title: string;
   icon?: LucideIcon;
   hint?: string;
+  /** Filters for the content, on the right of the hint. */
+  toolbar?: ReactNode;
   /** Optional action buttons aligned to the right of the section heading. */
   actions?: ReactNode;
   /** A failed load: shown instead of the content, with a retry. */
@@ -23,6 +25,7 @@ export function AdminSectionCard({
   title,
   icon: Icon,
   hint,
+  toolbar,
   actions,
   error,
   errorFallback,
@@ -41,7 +44,14 @@ export function AdminSectionCard({
         </div>
         {actions ? <div className={panel.inlineActions}>{actions}</div> : null}
       </div>
-      {hint ? <p className={panel.hint}>{hint}</p> : null}
+      {toolbar ? (
+        <div className={panel.toolbarRow}>
+          <p className={panel.hint}>{hint}</p>
+          {toolbar}
+        </div>
+      ) : hint ? (
+        <p className={panel.hint}>{hint}</p>
+      ) : null}
       {error ? (
         <QueryErrorAlert
           error={error}

@@ -1,12 +1,14 @@
+import { cn } from "@/shared/utils/dom/cn";
+import { statusBadgeStyles } from "./statusBadge.styles";
+
+/** The status pill, with room for its icon. */
+const pill = cn(statusBadgeStyles.base, "inline-flex items-center gap-1.5");
+
 export const documentStatusStyles = {
-  verifiedBadge:
-    "inline-flex h-7.5 items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap",
-  pendingBadge:
-    "inline-flex h-7.5 items-center gap-1.5 rounded-full border border-warning/30 bg-warning-subtle px-2.5 text-xs font-semibold text-warning whitespace-nowrap",
-  rejectedBadge:
-    "inline-flex h-7.5 items-center gap-1.5 rounded-full border border-danger/30 bg-danger-subtle px-2.5 text-xs font-semibold text-danger whitespace-nowrap",
-  notUploadedBadge:
-    "inline-flex h-7.5 items-center gap-1.5 rounded-full border border-line-strong/50 bg-line/30 px-2.5 text-xs font-medium text-ink-muted whitespace-nowrap",
+  verifiedBadge: cn(pill, statusBadgeStyles.tone.success),
+  pendingBadge: cn(pill, statusBadgeStyles.tone.warning),
+  rejectedBadge: cn(pill, statusBadgeStyles.tone.destructive),
+  notUploadedBadge: cn(pill, statusBadgeStyles.tone.tag),
 
   badgeIcon: "size-3.5 shrink-0",
 

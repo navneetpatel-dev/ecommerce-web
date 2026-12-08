@@ -1,10 +1,10 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import Link from "next/link";
 import { RotateCcw } from "lucide-react";
 import type { ReturnRequest } from "@/shared/api/types";
 import { Button } from "@/shared/components/ui/button";
-import { Badge } from "@/shared/components/ui/badge";
 import {
   ViewDetailsDialog,
   ViewDetailsFacts,
@@ -137,7 +137,10 @@ export function ReturnQuickView({ record }: { record: ReturnRequest }) {
       title={title}
       description={description || undefined}
       headerExtra={
-        <Badge variant="outline">{formatStatusLabel(active.status)}</Badge>
+        <StatusBadge
+          status={active.status}
+          label={formatStatusLabel(active.status)}
+        />
       }
       footer={
         <div className={styles.footer}>

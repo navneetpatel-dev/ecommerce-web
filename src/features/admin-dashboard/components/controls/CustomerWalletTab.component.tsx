@@ -57,6 +57,9 @@ export function CustomerWalletTab({
   const pager = usePager();
   const wallet = useCustomerWallet(userId, pager.page);
   const data = wallet.data;
+  pager.clamp(
+    wallet.isPlaceholderData ? undefined : data?.pagination.totalPages,
+  );
   return (
     <AdminSectionCard
       id={`wallet-${userId}`}
@@ -109,6 +112,7 @@ export function CustomerWalletTab({
         totalPages={data?.pagination.totalPages ?? 1}
         onPrevious={pager.goPrevious}
         onNext={pager.goNext}
+        disabled={wallet.isFetching}
       />
     </AdminSectionCard>
   );

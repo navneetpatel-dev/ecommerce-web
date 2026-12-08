@@ -15,7 +15,7 @@ export const myQnaPagesStyles = {
   productLink:
     "text-body-sm font-medium text-brand underline-offset-4 hover:underline",
   productFallback: "text-body-sm font-medium text-ink-muted",
-  actions: "flex items-center gap-2",
+  actions: "flex flex-wrap items-center justify-end gap-2",
   questionText: "mt-2 text-body font-medium leading-relaxed text-ink",
   quotedQuestion:
     "mt-2 border-l-2 border-line pl-3 text-body-sm text-ink-muted line-clamp-2",

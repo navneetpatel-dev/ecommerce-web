@@ -4,7 +4,7 @@ import { ADMIN_REASON_LIMITS } from "../../../constants/reasonLimits";
 import { Eraser, Pencil, UserCog } from "lucide-react";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { Input } from "@/shared/components/ui/input";
-import { ROLES } from "@/shared/constants/labels";
+import { LABELS, ROLES } from "@/shared/constants/labels";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import type { CurrentUser } from "@/shared/api/types";
@@ -60,6 +60,7 @@ export function UserAccountDataCard({
             <AdminFormAction
               inline
               label={copy.edit}
+              confirmLabel={LABELS.save}
               icon={Pencil}
               dialogTone="brand"
               tone="neutral"

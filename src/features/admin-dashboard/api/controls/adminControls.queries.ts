@@ -120,10 +120,17 @@ export function useAdminActivity(
   });
 }
 
-export function useAdminSessions(kind: AdminEntityKind, id: string) {
+export function useAdminSessions(
+  kind: AdminEntityKind,
+  id: string,
+  page: number,
+  limit: number,
+) {
   return useQuery({
-    queryKey: adminControlKeys.sessions(kind, id),
-    queryFn: () => adminSessionsApi.list(kind, id),
+    // The page comes last, so ending a session still refreshes every page.
+    queryKey: [...adminControlKeys.sessions(kind, id), page, limit] as const,
+    queryFn: () => adminSessionsApi.list(kind, id, page, limit),
+    placeholderData: (previous) => previous,
   });
 }
 

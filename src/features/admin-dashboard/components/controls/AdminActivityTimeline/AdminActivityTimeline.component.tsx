@@ -6,13 +6,9 @@ import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.com
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
 import { adminPanelStyles as panel } from "../../../styles/controls/adminDetailLayout.styles";
 import { useAdminActivityTimeline } from "../../../hooks/controls/useAdminActivityTimeline.hook";
-import type {
-  ActivityEntry,
-  AdminEntityKind,
-} from "../../../types/controls/adminControls.types";
+import type { AdminEntityKind } from "../../../types/controls/adminControls.types";
 import { AdminPager } from "../AdminPager.component";
-import { AdminRecordList } from "../AdminRecordList.component";
-import { AdminActivityItem } from "./AdminActivityItem.component";
+import { AdminActivityDayList } from "./AdminActivityDayList.component";
 
 const copy = adminControlsLabels.activity;
 
@@ -20,11 +16,6 @@ interface AdminActivityTimelineProps {
   kind: AdminEntityKind;
   entityId: string;
 }
-
-const entryKey = (entry: ActivityEntry) => entry.id;
-const renderEntry = (entry: ActivityEntry) => (
-  <AdminActivityItem entry={entry} />
-);
 
 /** The audit trail of one user or vendor, newest first. */
 export function AdminActivityTimeline({
@@ -60,11 +51,7 @@ export function AdminActivityTimeline({
           <p className={panel.empty}>{copy.empty}</p>
         </div>
       ) : (
-        <AdminRecordList
-          items={state.items}
-          getKey={entryKey}
-          renderItem={renderEntry}
-        />
+        <AdminActivityDayList entries={state.items} />
       )}
 
       <AdminPager

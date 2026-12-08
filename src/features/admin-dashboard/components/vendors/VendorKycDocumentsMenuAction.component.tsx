@@ -38,7 +38,7 @@ export function VendorKycDocumentsMenuAction({
         className={
           inRowMenu
             ? tableMenuButtonClass("edit")
-            : adminConfirmActionStyles.triggerButton("edit", true)
+            : adminConfirmActionStyles.triggerButton("neutral", true)
         }
         onClick={handleOpenDialog}
       />

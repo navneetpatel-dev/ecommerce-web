@@ -7,6 +7,7 @@ import {
   useContentCounts,
   useCustomerContentItems,
 } from "../../api/controls/customerControls.queries";
+import { usePager } from "./usePager.hook";
 import type { CustomerContentKind } from "../../types/controls/customerControls.types";
 
 /** Paginated reviews, questions, and answers state with kind/status filtering and cache reload. */
@@ -14,7 +15,8 @@ export function useCustomerContentList(userId: string) {
   const qc = useQueryClient();
   const [kind, setKind] = useState<CustomerContentKind>("REVIEWS");
   const [status, setStatus] = useState("");
-  const [page, setPage] = useState(1);
+  const pager = usePager();
+  const { page } = pager;
 
   const counts = useContentCounts(userId);
   const itemsQuery = useCustomerContentItems(userId, kind, status, page);
@@ -22,12 +24,12 @@ export function useCustomerContentList(userId: string) {
   const changeKind = (next: string) => {
     setKind(next as CustomerContentKind);
     setStatus("");
-    setPage(1);
+    pager.reset();
   };
 
   const changeStatus = (next: string) => {
     setStatus(next);
-    setPage(1);
+    pager.reset();
   };
 
   const reload = () => {
@@ -40,8 +42,9 @@ export function useCustomerContentList(userId: string) {
     });
   };
 
-  const previousPage = () => setPage((current) => Math.max(1, current - 1));
-  const nextPage = () => setPage((current) => current + 1);
+  pager.clamp(
+    itemsQuery.isPlaceholderData ? undefined : itemsQuery.data?.totalPages,
+  );
 
   return {
     kind,
@@ -51,8 +54,8 @@ export function useCustomerContentList(userId: string) {
     itemsQuery,
     changeKind,
     changeStatus,
-    previousPage,
-    nextPage,
+    previousPage: pager.goPrevious,
+    nextPage: pager.goNext,
     reload,
   };
 }

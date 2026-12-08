@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, CircleX } from "lucide-react";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { usePermissions } from "@/shared/hooks/auth/usePermissions.hook";
 import { LABELS } from "@/shared/constants/labels";
@@ -42,7 +43,7 @@ export function AdminVendorDetailActions({
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <>
       <VendorKycDocumentsMenuAction
         vendorId={vendorId}
         vendorName={vendorName}
@@ -63,6 +64,7 @@ export function AdminVendorDetailActions({
           />
           <AdminConfirmAction
             label={LABELS.reject}
+            icon={CircleX}
             dialogVariant="danger"
             tone="danger"
             title={LABELS.confirmRejectVendorTitle}
@@ -89,8 +91,9 @@ export function AdminVendorDetailActions({
       {canManage && status === "SUSPENDED" && (
         <AdminConfirmAction
           label={LABELS.unsuspend}
+          icon={Check}
           dialogVariant="info"
-          tone="neutral"
+          tone="success"
           title={LABELS.confirmUnsuspendVendorTitle}
           description={formatLabel(LABELS.confirmUnsuspendVendorBody, {
             name: vendorName,
@@ -98,6 +101,6 @@ export function AdminVendorDetailActions({
           onConfirm={handleUnsuspend}
         />
       )}
-    </div>
+    </>
   );
 }

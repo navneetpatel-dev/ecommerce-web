@@ -15,6 +15,8 @@ export const recordRelationsStyles = {
   path: "break-words text-caption text-ink-muted",
   meta: "flex shrink-0 items-center gap-2 text-caption text-ink-muted",
   stack: "min-w-0 space-y-4",
+  expandButton:
+    "cursor-pointer text-caption font-semibold text-brand underline-offset-2 hover:underline",
   row: "min-w-0 space-y-2 border-b border-line/40 py-3",
   label: "text-caption font-medium text-ink-muted",
   value: "min-w-0 break-words text-body-sm text-ink",

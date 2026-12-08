@@ -30,7 +30,7 @@ export function EmailVerificationStatus({
 
   return (
     <div className={styles.container}>
-      <Badge variant="outline">{LABELS.personalInfoUnverified}</Badge>
+      <Badge variant="warning">{LABELS.personalInfoUnverified}</Badge>
       {isSuccess ? (
         <p role="status" className={styles.successMessage}>
           {successMessage}

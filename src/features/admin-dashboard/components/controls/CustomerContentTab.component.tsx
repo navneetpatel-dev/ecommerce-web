@@ -152,6 +152,7 @@ export function CustomerContentTab({
         totalPages={totalPages}
         onPrevious={list.previousPage}
         onNext={list.nextPage}
+        disabled={list.itemsQuery.isFetching}
       />
     </AdminSectionCard>
   );

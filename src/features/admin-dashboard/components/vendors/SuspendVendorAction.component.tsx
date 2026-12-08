@@ -1,5 +1,6 @@
 "use client";
 
+import { Ban } from "lucide-react";
 import { CheckboxField } from "@/shared/components/forms/CheckboxField.component";
 import { LABELS } from "@/shared/constants/labels";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
@@ -30,8 +31,9 @@ export function SuspendVendorAction({
   return (
     <AdminConfirmAction
       label={LABELS.suspend}
+      icon={Ban}
       dialogVariant="warning"
-      tone="neutral"
+      tone="danger"
       title={LABELS.confirmSuspendVendorTitle}
       description={description}
       requireReason

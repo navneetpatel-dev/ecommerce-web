@@ -25,6 +25,7 @@ export const adminSectionTabsStyles = {
     "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-xl border border-line",
     "bg-paper p-1 xl:w-fit",
   ),
+  tabsListFill: "md:flex-wrap md:overflow-visible xl:w-full",
   tabTrigger: cn(
     "group shrink-0 gap-1.5 whitespace-nowrap rounded-lg border-0 border-b-0 px-3 py-1.5 text-caption sm:gap-2 sm:px-4 sm:py-2 sm:text-body-sm",
     "text-ink-muted hover:text-ink",

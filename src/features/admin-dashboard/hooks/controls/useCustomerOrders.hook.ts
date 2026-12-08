@@ -3,30 +3,34 @@
 import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ordersApi } from "@/features/orders";
-import { useShowMore } from "../shared/useShowMore.hook";
+import { DETAIL_PAGE_SIZE } from "../../constants/paging";
+import { usePager } from "./usePager.hook";
 
-/** One customer's orders for the admin, filtered by status, 20 at a time. */
+/** One customer's orders for the admin, filtered by status, a page at a time. */
 export function useCustomerOrders(userId: string) {
   const [status, setStatus] = useState("");
-  const paging = useShowMore();
+  const pager = usePager();
   const query = useQuery({
-    queryKey: ["admin", "customer-orders", userId, status, paging.limit],
+    queryKey: ["admin", "customer-orders", userId, status, pager.page],
     queryFn: () =>
-      ordersApi.myOrders(1, paging.limit, userId, {
+      ordersApi.myOrders(pager.page, DETAIL_PAGE_SIZE, userId, {
         status: status || undefined,
       }),
     placeholderData: keepPreviousData,
   });
+  pager.clamp(query.isPlaceholderData ? undefined : query.data?.totalPages);
   const changeStatus = (value: string) => {
     setStatus(value);
-    paging.reset();
+    pager.reset();
   };
   return {
     query,
     orders: query.data?.items ?? [],
     status,
     changeStatus,
-    canShowMore: paging.hasMore(query.data?.total ?? 0),
-    showMore: paging.showMore,
+    page: pager.page,
+    totalPages: query.data?.totalPages ?? 1,
+    goPrevious: pager.goPrevious,
+    goNext: pager.goNext,
   };
 }

@@ -35,7 +35,7 @@ export function OrderReturnStatusBanner({
   return (
     <div className={ordersComponentsStyles.bannerWrapper}>
       {openReturns > 0 ? (
-        <Badge variant="secondary">
+        <Badge variant="warning">
           {formatLabel(LABELS.orderOpenReturnsBadge, {
             count: String(openReturns),
           })}
@@ -47,7 +47,7 @@ export function OrderReturnStatusBanner({
           variant={
             row.refundStatus === REFUND_STATUS.FAILED
               ? "destructive"
-              : "secondary"
+              : "warning"
           }
         >
           {row.refundStatus === REFUND_STATUS.FAILED
@@ -60,7 +60,7 @@ export function OrderReturnStatusBanner({
           variant={
             cancelRefundStatus === REFUND_STATUS.FAILED
               ? "destructive"
-              : "secondary"
+              : "warning"
           }
         >
           {cancelRefundLabel}

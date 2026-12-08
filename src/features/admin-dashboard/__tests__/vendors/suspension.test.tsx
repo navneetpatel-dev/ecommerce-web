@@ -129,7 +129,7 @@ describe("a suspended seller's open order parts", () => {
       .mockImplementation((path) =>
         Promise.resolve({
           success: true,
-          data: path.includes("status=CONFIRMED")
+          data: path.includes("open=true")
             ? [
                 {
                   id: "s1",

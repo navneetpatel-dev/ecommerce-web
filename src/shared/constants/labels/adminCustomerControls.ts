@@ -162,5 +162,12 @@ export const adminCustomerControlsLabels = {
     quoteTotal: "Total {amount}",
     noAddress: "Add or choose a delivery address first.",
   },
+  product: {
+    seller: "Seller: {name}",
+    category: "Category: {name}",
+    quantity: "Quantity {count}",
+    unavailable: "unavailable",
+    orderLine: "Order {ref} · {items} item(s)",
+  },
   moderation: adminCustomerModerationLabels,
 } as const;

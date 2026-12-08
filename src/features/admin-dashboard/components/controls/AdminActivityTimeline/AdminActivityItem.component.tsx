@@ -9,16 +9,21 @@ import {
   StickyNote,
   Tag,
   UserPlus,
+  UserRound,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
-import { formatDateTime } from "@/shared/utils/formatting/formatDate";
+import {
+  formatDateTime,
+  formatTime,
+} from "@/shared/utils/formatting/formatDate";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { cn } from "@/shared/utils/dom/cn";
 import { adminActivityStyles as styles } from "../../../styles/controls/adminActivity.styles";
 import { describeActivity } from "../../../utils/controls/describeActivity";
 import type { ActivityEntry } from "../../../types/controls/adminControls.types";
+import { AdminActivityDetails } from "./AdminActivityDetails.component";
 
 const copy = adminControlsLabels.activity;
 
@@ -80,10 +85,13 @@ export function AdminActivityItem({ entry }: { entry: ActivityEntry }) {
         : styles.badgeNeutral;
   return (
     <li className={styles.item}>
-      <span className={cn(styles.iconWrap, styles.iconTone[tone])} aria-hidden>
-        <Icon className={styles.icon} />
+      <span className={styles.rail} aria-hidden>
+        <span className={cn(styles.iconWrap, styles.iconTone[tone])}>
+          <Icon className={styles.icon} />
+        </span>
+        <span className={styles.connector} />
       </span>
-      <div className={styles.body}>
+      <div className={styles.card}>
         <div className={styles.headline}>
           <div className={styles.titleRow}>
             <span className={styles.title}>{view.title}</span>
@@ -91,14 +99,19 @@ export function AdminActivityItem({ entry }: { entry: ActivityEntry }) {
               <span className={badgeClass}>{view.badge.label}</span>
             ) : null}
           </div>
-          <time className={styles.time} dateTime={entry.createdAt}>
-            {formatDateTime(entry.createdAt)}
+          <time
+            className={styles.time}
+            dateTime={entry.createdAt}
+            title={formatDateTime(entry.createdAt)}
+          >
+            {formatTime(entry.createdAt)}
           </time>
         </div>
         {view.detail ? <p className={styles.detail}>{view.detail}</p> : null}
         <div className={styles.tags}>
           {entry.actorName && !view.automatic ? (
             <span className={styles.tag}>
+              <UserRound className={styles.tagIcon} aria-hidden />
               {formatLabel(copy.by, { name: entry.actorName })}
             </span>
           ) : null}
@@ -109,6 +122,7 @@ export function AdminActivityItem({ entry }: { entry: ActivityEntry }) {
             <span className={styles.tag}>{copy.support}</span>
           ) : null}
         </div>
+        <AdminActivityDetails details={entry.details} />
       </div>
     </li>
   );

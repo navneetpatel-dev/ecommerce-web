@@ -35,54 +35,14 @@ export function AdminNoteItem({
 
   return (
     <li className={styles.item}>
-      <div className={styles.headerRow}>
-        <div className={styles.meta}>
-          {note.pinned ? (
-            <span className={styles.pinnedTag}>{copy.pinned}</span>
-          ) : null}
-          <span>
-            {note.authorName ? `${copy.by} ${note.authorName} · ` : ""}
-            {formatDateTime(note.createdAt)}
-          </span>
-        </div>
-        {editing ? null : (
-          <div className={styles.actions}>
-            <Button
-              type="button"
-              size="sm"
-              variant="ghost"
-              className={styles.actionButton}
-              onClick={togglePin}
-            >
-              {note.pinned ? (
-                <PinOff size={13} aria-hidden />
-              ) : (
-                <Pin size={13} aria-hidden />
-              )}
-              <span>{note.pinned ? copy.unpin : copy.pin}</span>
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant="ghost"
-              className={styles.actionButton}
-              onClick={startEditing}
-            >
-              <Pencil size={13} aria-hidden />
-              <span>{copy.edit}</span>
-            </Button>
-            <AdminConfirmAction
-              inline
-              label={copy.delete}
-              dialogVariant="danger"
-              triggerVariant="ghost"
-              triggerClassName={styles.deleteActionButton}
-              title={copy.confirmDeleteTitle}
-              description={copy.confirmDeleteBody}
-              onConfirm={remove}
-            />
-          </div>
-        )}
+      <div className={styles.meta}>
+        {note.pinned ? (
+          <span className={styles.pinnedTag}>{copy.pinned}</span>
+        ) : null}
+        <span>
+          {note.authorName ? `${copy.by} ${note.authorName} · ` : ""}
+          {formatDateTime(note.createdAt)}
+        </span>
       </div>
       {editing ? (
         <div className={styles.editor}>
@@ -122,6 +82,44 @@ export function AdminNoteItem({
         </div>
       ) : (
         <p className={styles.body}>{note.body}</p>
+      )}
+      {editing ? null : (
+        <div className={styles.footer}>
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            className={styles.actionButton}
+            onClick={togglePin}
+          >
+            {note.pinned ? (
+              <PinOff size={13} aria-hidden />
+            ) : (
+              <Pin size={13} aria-hidden />
+            )}
+            <span>{note.pinned ? copy.unpin : copy.pin}</span>
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            className={styles.actionButton}
+            onClick={startEditing}
+          >
+            <Pencil size={13} aria-hidden />
+            <span>{copy.edit}</span>
+          </Button>
+          <AdminConfirmAction
+            inline
+            label={copy.delete}
+            dialogVariant="danger"
+            triggerVariant="ghost"
+            triggerClassName={styles.deleteActionButton}
+            title={copy.confirmDeleteTitle}
+            description={copy.confirmDeleteBody}
+            onConfirm={remove}
+          />
+        </div>
       )}
     </li>
   );

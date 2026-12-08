@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import Link from "next/link";
 import { FormFieldFrame } from "@/shared/components/forms";
 import {
@@ -44,7 +45,7 @@ function GroupCards({ groups, draft, assign, disabled, productPath }: Props) {
           </p>
         </div>
         <div className={s.controls}>
-          <span className={s.badge}>{group.status}</span>
+          <StatusBadge status={group.status} />
           <ImportResultDetails group={group} productPath={productPath} />
         </div>
       </div>

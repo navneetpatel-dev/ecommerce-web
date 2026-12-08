@@ -1,12 +1,16 @@
+import { cn } from "@/shared/utils/dom/cn";
+import { adminRecordStyles as record } from "./adminRecord.styles";
+
 export const adminNotesStyles = {
   composer: "space-y-2.5",
   composerRow: "flex flex-wrap items-center justify-between gap-2",
   addButton:
     "h-9 min-h-9 max-h-9 rounded-lg px-3.5 sm:px-3.5 text-body-sm sm:text-body-sm",
   listSection: "border-t border-line pt-4",
-  list: "divide-y divide-line",
-  item: "space-y-1.5 py-3 first:pt-0 last:pb-0",
-  headerRow: "flex flex-wrap items-center justify-between gap-2",
+  list: record.list,
+  item: cn(record.card, "space-y-2.5"),
+  footer:
+    "flex flex-wrap items-center justify-end gap-1 border-t border-line/60 pt-2.5",
   meta: "flex flex-wrap items-center gap-2 text-caption text-ink-muted",
   pinnedTag:
     "rounded-full bg-brand-subtle px-2 py-0.5 font-semibold text-brand",

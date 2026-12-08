@@ -10,6 +10,7 @@ import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCust
 import type { SelectedCartProduct } from "../../hooks/controls/useCartAddItem.hook";
 import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
 import { AdminOptionSelect } from "./AdminOptionSelect.component";
+import { ProductIdentity } from "./ProductIdentity.component";
 
 const copy = adminCustomerControlsLabels.cart;
 
@@ -35,7 +36,7 @@ function CartSelectedRow({
   return (
     <div className={styles.selectedCard}>
       <div className={styles.selectedCardHeader}>
-        <p className={styles.itemTitle}>{item.productName}</p>
+        <ProductIdentity name={item.productName} />
         <IconCloseButton
           label={LABELS.remove}
           className={styles.selectedRemoveButton}

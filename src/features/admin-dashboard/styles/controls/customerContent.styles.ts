@@ -4,23 +4,18 @@ export const customerContentStyles = {
   tabList:
     "grid grid-cols-3 gap-1 rounded-xl border border-line bg-paper/70 p-[3px] sm:inline-flex sm:flex-wrap sm:items-center",
   tabBase:
-    "inline-flex h-9 min-w-0 items-center justify-center gap-2 rounded-lg border px-3.5 text-caption font-medium transition-all cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    "inline-flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg border px-1.5 py-2 sm:h-9 sm:flex-row sm:gap-2 sm:px-3.5 sm:py-0 text-caption font-medium transition-all cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   tabInactive:
     "border-transparent bg-transparent text-ink-muted hover:bg-surface-raised/50 hover:text-ink",
   tabActive:
     "border-brand/45 bg-surface-raised text-ink font-semibold shadow-xs",
   tabIcon: "size-3.5 shrink-0",
   tabIconActive: "text-brand",
-  tabLabel: "truncate",
+  tabLabel: "max-w-full truncate",
   tabCount:
     "inline-flex min-w-6 items-center justify-center rounded-full border px-2 py-0.5 text-caption font-semibold tabular-nums leading-none",
   tabCountInactive: "border-line bg-paper/80 text-ink-muted",
   tabCountActive: "border-brand/35 bg-brand/15 text-brand",
-  statusFilterWrap: "w-full sm:w-48 sm:shrink-0",
-  statusTrigger:
-    "h-11 w-full gap-2 rounded-xl border-line bg-paper/70 px-3.5 text-body-sm font-medium text-ink shadow-none transition-colors hover:border-line-strong",
-  statusTriggerInner: "flex min-w-0 items-center gap-2 [&>span]:truncate",
-  statusFilterIcon: "size-3.5 shrink-0 text-ink-muted",
   list: "space-y-3",
   skeletonList: "space-y-3",
   skeletonCard: "h-36 w-full rounded-xl",

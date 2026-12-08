@@ -1,3 +1,4 @@
+import { cn } from "@/shared/utils/dom/cn";
 import { TabsList } from "@/shared/components/ui/tabs";
 import { adminSectionTabsStyles } from "../../../styles/shared/adminSectionTabs.styles";
 import { AdminSectionTabTrigger } from "./AdminSectionTabTrigger.component";
@@ -7,22 +8,26 @@ interface AdminSectionTabTriggersListProps {
   tabs: AdminSectionTabItem[];
   compact?: boolean;
   wrapCompact?: boolean;
+  /** Show every tab from tablet width up, wrapping onto more rows, instead of scrolling. */
+  fill?: boolean;
 }
 
 export function AdminSectionTabTriggersList({
   tabs,
   compact = false,
   wrapCompact = false,
+  fill = false,
 }: AdminSectionTabTriggersListProps) {
   return (
     <TabsList
-      className={
+      className={cn(
         compact
           ? wrapCompact
             ? adminSectionTabsStyles.tabsListCompactWrapping
             : adminSectionTabsStyles.tabsListCompact
-          : adminSectionTabsStyles.tabsList
-      }
+          : adminSectionTabsStyles.tabsList,
+        fill && adminSectionTabsStyles.tabsListFill,
+      )}
     >
       {tabs.map((tab) => (
         <AdminSectionTabTrigger key={tab.value} tab={tab} compact={compact} />

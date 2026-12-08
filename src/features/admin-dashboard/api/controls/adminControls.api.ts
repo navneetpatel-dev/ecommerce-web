@@ -80,8 +80,17 @@ export const adminActivityApi = {
 };
 
 export const adminSessionsApi = {
-  list: (kind: AdminEntityKind, id: string) =>
-    apiClient.get<AdminSession[]>(routesFor(kind).sessions(id)),
+  list: async (
+    kind: AdminEntityKind,
+    id: string,
+    page: number,
+    limit: number,
+  ): Promise<PaginatedList<AdminSession>> =>
+    unwrapPaginatedList(
+      await apiClient.getWithResponse<AdminSession[]>(
+        `${routesFor(kind).sessions(id)}?${buildSearchParams({ page, limit })}`,
+      ),
+    ),
   revoke: (kind: AdminEntityKind, id: string, family: string) =>
     apiClient.delete<{ revoked: boolean }>(routesFor(kind).session(id, family)),
   forceLogout: (kind: AdminEntityKind, id: string, reason: string) =>

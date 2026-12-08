@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { Check, X } from "lucide-react";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -37,9 +38,10 @@ export function BankChangeItem({
       <div className={styles.itemInfo}>
         <div className={styles.itemHead}>
           <span className={styles.itemTitle}>{who}</span>
-          <span className={pending ? styles.chipWarn : styles.chip}>
-            {copy.statuses[request.status]}
-          </span>
+          <StatusBadge
+            status={request.status}
+            label={copy.statuses[request.status]}
+          />
         </div>
         <p className={styles.itemMeta}>{formatDateTime(request.requestedAt)}</p>
         {request.decisionNote ? (

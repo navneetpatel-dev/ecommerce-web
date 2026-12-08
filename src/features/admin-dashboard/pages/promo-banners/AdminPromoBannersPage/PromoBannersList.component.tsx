@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { RecordDetailRelations } from "@/shared/components/dialogs/RecordDetailRelations.component";
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
@@ -100,17 +101,7 @@ export function PromoBannersList({
                     <p className="truncate text-body font-semibold text-ink">
                       {banner.title}
                     </p>
-                    <Badge
-                      variant={
-                        banner.status === "ACTIVE"
-                          ? "success"
-                          : banner.status === "DRAFT"
-                            ? "secondary"
-                            : "warning"
-                      }
-                    >
-                      {banner.status}
-                    </Badge>
+                    <StatusBadge status={banner.status} />
                     <Badge variant="outline" className="text-caption">
                       {banner.linkType}
                     </Badge>

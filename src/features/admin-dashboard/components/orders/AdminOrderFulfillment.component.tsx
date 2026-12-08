@@ -1,7 +1,7 @@
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { ExternalLink } from "lucide-react";
 import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
-import { Badge } from "@/shared/components/ui/badge";
 import { LABELS } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { viewDetailsStyles } from "@/shared/styles/dialogs/viewDetails.styles";
@@ -85,9 +85,7 @@ function AdminOrderSubOrder({ sub }: { sub: SubOrder }) {
         ) : (
           <span>{vendorName}</span>
         )}
-        <Badge variant="outline" className={styles.statusBadge}>
-          {sub.status}
-        </Badge>
+        <StatusBadge status={sub.status} />
       </div>
       {sub.shipment?.trackingNumber ? (
         <p className={viewDetailsStyles.label}>{tracking}</p>

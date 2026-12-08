@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { ArrowUpRight, ShoppingBag } from "lucide-react";
-import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { ORDER_STATUS } from "@/shared/constants/statuses";
@@ -10,7 +9,8 @@ import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
 import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { adminPanelStyles as panel } from "../../styles/controls/adminDetailLayout.styles";
 import { useCustomerOrders } from "../../hooks/controls/useCustomerOrders.hook";
-import { AdminSelectFilterField } from "../shared/AdminSelectFilterField.component";
+import { AdminStatusFilter } from "../shared/AdminStatusFilter.component";
+import { AdminPager } from "./AdminPager.component";
 import { AdminSectionCard } from "./AdminSectionCard.component";
 import { CustomerOrderList } from "./CustomerOrderList.component";
 
@@ -29,18 +29,19 @@ export function CustomerOrdersTab({ customerId }: { customerId: string }) {
       title={copy.title}
       icon={ShoppingBag}
       hint={copy.hint}
+      toolbar={
+        <AdminStatusFilter
+          label={copy.statusLabel}
+          value={list.status}
+          allLabel={copy.allStatuses}
+          options={STATUS_OPTIONS}
+          onChange={list.changeStatus}
+        />
+      }
       error={list.query.error}
       errorFallback={copy.loadFailed}
       onRetry={list.query.refetch}
     >
-      <AdminSelectFilterField
-        id={`orders-status-${customerId}`}
-        label={copy.statusLabel}
-        value={list.status}
-        allLabel={copy.allStatuses}
-        options={STATUS_OPTIONS}
-        onChange={list.changeStatus}
-      />
       {list.query.isPending ? (
         <Skeleton className={panel.skeletonLg} />
       ) : list.orders.length === 0 ? (
@@ -53,19 +54,15 @@ export function CustomerOrdersTab({ customerId }: { customerId: string }) {
       ) : (
         <CustomerOrderList orders={list.orders} customerId={customerId} />
       )}
+      <AdminPager
+        page={list.page}
+        totalPages={list.totalPages}
+        onPrevious={list.goPrevious}
+        onNext={list.goNext}
+        disabled={list.query.isFetching}
+      />
       <div className={panel.footerRow}>
-        {list.canShowMore ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={list.showMore}
-          >
-            {copy.more}
-          </Button>
-        ) : (
-          <span />
-        )}
+        <span />
         <Link
           href={`${PATHS.admin.orders}?userId=${customerId}`}
           className={panel.footerLink}

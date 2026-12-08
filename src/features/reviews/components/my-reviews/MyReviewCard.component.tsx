@@ -1,8 +1,8 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import Link from "next/link";
 import { Star, Store } from "lucide-react";
-import { Badge } from "@/shared/components/ui/badge";
 import { OwnerActions } from "@/shared/components/actions/OwnerActions.component";
 import { ExpandableText } from "@/shared/components/display/ExpandableText.component";
 import { LABELS } from "@/shared/constants/labels";
@@ -51,11 +51,14 @@ export function MyReviewCard({ review }: { review: Review }) {
           </p>
         </div>
         <div className={styles.cardActions}>
-          <Badge variant="outline">
-            {revision === "pending"
-              ? LABELS.editAwaitingTag
-              : reviewStatusText(review.status)}
-          </Badge>
+          <StatusBadge
+            status={revision === "pending" ? "PENDING" : review.status}
+            label={
+              revision === "pending"
+                ? LABELS.editAwaitingTag
+                : reviewStatusText(review.status)
+            }
+          />
           <OwnerActions
             onEdit={handleEdit}
             onDelete={handleDelete}

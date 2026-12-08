@@ -22,7 +22,7 @@ import { RestrictedBanner } from "../../components/controls/RestrictedBanner.com
 import { VendorHeaderActions } from "../../components/vendors/VendorHeaderActions.component";
 import { VendorSuspendedBanner } from "../../components/vendors/VendorSuspendedBanner.component";
 import { useAdminVendorPage } from "../../hooks/vendors/useAdminVendorPage.hook";
-import { adminPagesStyles } from "../shared/adminPages.styles";
+import { adminDetailLayoutStyles as layout } from "../../styles/controls/adminDetailLayout.styles";
 import { buildVendorTabs } from "./vendorDetailTabs";
 
 export function AdminVendorDetailPage() {
@@ -37,13 +37,13 @@ export function AdminVendorDetailPage() {
 
 function AdminVendorDetailContent() {
   const page = useAdminVendorPage();
-  const { vendor, form } = page;
+  const { vendor } = page;
 
   if (page.isLoading)
-    return <DetailQuerySkeleton className={adminPagesStyles.skeletonPy4} />;
-  if (page.isError || !vendor || !form) {
+    return <DetailQuerySkeleton className={layout.pageSkeleton} />;
+  if (page.isError || !vendor) {
     return (
-      <div className={adminPagesStyles.borderBoxEmpty}>
+      <div className={layout.errorBox}>
         <QueryErrorAlert
           error={page.loadError}
           fallback={adminEntityDetailLabels.vendorCouldNotLoadDetail}
@@ -64,11 +64,8 @@ function AdminVendorDetailContent() {
       backHref="/admin/vendors"
       backLabel={adminEntityDetailLabels.backToVendors}
       leading={
-        <div
-          aria-hidden
-          className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-brand shadow-elevation-1"
-        >
-          <Store className="size-5" />
+        <div aria-hidden className={layout.leadingBadge}>
+          <Store className={layout.leadingIcon} />
         </div>
       }
       title={vendor.businessName}
@@ -119,11 +116,6 @@ function AdminVendorDetailContent() {
         vendorName: vendor.businessName,
         storefront: {
           vendor,
-          form,
-          patchForm: page.patchForm,
-          save: page.save,
-          saving: page.saving,
-          leadingMessage: page.leadingMessage,
           inviting: page.inviting,
           onChanged: page.refetch,
         },

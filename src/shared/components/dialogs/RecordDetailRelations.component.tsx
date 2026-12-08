@@ -2,6 +2,9 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { PreviewableMediaImage } from "@/shared/components/ImageGallery/PreviewableMediaImage.component";
+import { adminVendorViewLabels } from "@/shared/constants/labels/adminVendorView";
+import { useExpandableList } from "@/shared/hooks/dialogs/useExpandableList.hook";
+import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { useRecordRelation } from "@/shared/hooks/dialogs/useRecordRelation.hook";
 import {
   getRecordRelations,
@@ -66,10 +69,13 @@ function RelatedRecordList({ items }: { items: RelatedItem[] }) {
 
 export function RecordDetailRelation({
   relation,
+  limit,
 }: {
   relation: RecordRelation;
+  limit?: number;
 }) {
   const view = useRecordRelation(relation);
+  const list = useExpandableList(view.items, limit);
   return (
     <section
       data-dialog-section="surface"
@@ -87,30 +93,53 @@ export function RecordDetailRelation({
         </div>
       </div>
       <div className={styles.list}>
-        <RelatedRecordList items={view.items} />
+        <RelatedRecordList items={list.shown} />
       </div>
+      {list.collapsible ? (
+        <button
+          type="button"
+          className={styles.expandButton}
+          aria-expanded={list.expanded}
+          onClick={list.toggle}
+        >
+          {list.expanded
+            ? adminVendorViewLabels.showLess
+            : formatLabel(adminVendorViewLabels.showAll, {
+                count: view.items.length,
+              })}
+        </button>
+      ) : null}
     </section>
   );
 }
 
 export function RecordDetailRelations({
   record,
+  limit,
 }: {
   record: Record<string, unknown>;
+  /** Show this many of each relation until asked for the rest. */
+  limit?: number;
 }) {
   return (
     <div className={styles.stack}>
-      <RecordDetailRelationList record={record} />
+      <RecordDetailRelationList record={record} limit={limit} />
     </div>
   );
 }
 
 function RecordDetailRelationList({
   record,
+  limit,
 }: {
   record: Record<string, unknown>;
+  limit?: number;
 }) {
   return getRecordRelations(record).map((relation) => (
-    <RecordDetailRelation key={relation.key} relation={relation} />
+    <RecordDetailRelation
+      key={relation.key}
+      relation={relation}
+      limit={limit}
+    />
   ));
 }

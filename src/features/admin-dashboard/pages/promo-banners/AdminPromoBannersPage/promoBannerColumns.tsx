@@ -1,8 +1,8 @@
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewerTrigger.component";
 import { ExternalLink, ImageIcon } from "lucide-react";
 import type { DataTableColumn } from "@/shared/components/DataTable";
 import { SafeImage } from "@/shared/components/media/SafeImage.component";
-import { Badge } from "@/shared/components/ui/badge";
 import { LABELS } from "@/shared/constants/labels";
 import { formatDate } from "@/shared/utils/formatting/formatDate";
 import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
@@ -57,13 +57,7 @@ function BannerTitleCell({ banner }: { banner: PromoBanner }) {
 }
 
 function BannerStatusBadge({ status }: { status: PromoBanner["status"] }) {
-  const variant =
-    status === "ACTIVE"
-      ? "success"
-      : status === "DRAFT"
-        ? "secondary"
-        : "outline";
-  return <Badge variant={variant}>{formatStatusLabel(status)}</Badge>;
+  return <StatusBadge status={status} label={formatStatusLabel(status)} />;
 }
 
 function formatSchedule(banner: PromoBanner): string {

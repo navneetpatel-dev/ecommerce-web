@@ -5,6 +5,7 @@ import { LABELS } from "@/shared/constants/labels";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
+import { ProductIdentity } from "./ProductIdentity.component";
 
 const copy = adminCustomerControlsLabels.cart;
 
@@ -43,38 +44,16 @@ function CodBlockerRow({ blocker }: { blocker: CodBlockerItem }) {
   );
   return (
     <li className={styles.quoteBlockerCard}>
-      <div className={styles.quoteBlockerTop}>
-        <span className={styles.quoteBlockerBadge}>
-          {SCOPE_LABELS[blocker.scope]}
-        </span>
-        {blocker.variantSku ? (
-          <span className={styles.quoteBlockerSku}>{blocker.variantSku}</span>
-        ) : null}
-      </div>
+      <span className={styles.quoteBlockerBadge}>
+        {SCOPE_LABELS[blocker.scope]}
+      </span>
       {hasItemDetails ? (
-        <>
-          {blocker.productName ? (
-            <p className={styles.quoteBlockerProduct}>{blocker.productName}</p>
-          ) : null}
-          <div className={styles.quoteBlockerMeta}>
-            {blocker.sellerName ? (
-              <span>
-                Seller:{" "}
-                <strong className={styles.quoteBlockerMetaHighlight}>
-                  {blocker.sellerName}
-                </strong>
-              </span>
-            ) : null}
-            {blocker.categoryName ? (
-              <span>
-                Category:{" "}
-                <strong className={styles.quoteBlockerMetaHighlight}>
-                  {blocker.categoryName}
-                </strong>
-              </span>
-            ) : null}
-          </div>
-        </>
+        <ProductIdentity
+          name={blocker.productName}
+          sellerName={blocker.sellerName}
+          categoryName={blocker.categoryName}
+          sku={blocker.variantSku}
+        />
       ) : (
         <p className={styles.quoteStatusText}>{blocker.reason}</p>
       )}
