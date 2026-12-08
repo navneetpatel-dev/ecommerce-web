@@ -1,6 +1,7 @@
 export const vendorSpotlightSectionStyles = {
   loadingHeader: "mb-6 space-y-2",
-  heading: "font-display text-[1.75rem] leading-tight text-ink",
+  heading:
+    "font-display text-[1.75rem] leading-tight text-ink max-sm:text-[1.375rem]",
   grid: "grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 lg:gap-6",
   skeletonCard: "overflow-hidden rounded-md border border-line bg-surface",
   skeletonMedia: "aspect-[16/10] w-full rounded-none",

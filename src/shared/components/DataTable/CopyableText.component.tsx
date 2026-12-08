@@ -83,6 +83,8 @@ export function CopyableText({
         title={copied ? "Copied!" : "Copy to clipboard"}
         className={cn(
           "inline-flex size-5 items-center justify-center rounded p-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+          // Phones have no hover: always shown, with a 44px tap area around the icon.
+          "max-sm:relative max-sm:text-ink-muted max-sm:opacity-100 max-sm:after:absolute max-sm:after:-inset-3 max-sm:after:content-['']",
           copied
             ? "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10"
             : "text-ink-muted/50 hover:text-ink hover:bg-surface-raised opacity-0 group-hover/copy:opacity-100 focus-visible:opacity-100",

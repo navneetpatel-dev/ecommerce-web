@@ -1,13 +1,13 @@
+import { PHONE_PAGE } from "@/shared/styles/layout/phonePage.styles";
 export const helpHomeViewStyles = {
   root: "relative",
   heroGlow:
     "pointer-events-none absolute inset-x-0 top-0 h-[320px] bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
-  container: "storefront-container relative py-6 md:py-8",
+  container: `storefront-container relative py-6 md:py-8 ${PHONE_PAGE.page}`,
   header: "max-w-2xl",
-  title:
-    "mt-1.5 font-display text-ink leading-[1.1] tracking-tight text-display-sm",
-  subtitle: "mt-2 text-body text-ink-muted",
-  searchWrapper: "relative mt-8 max-w-xl",
+  title: `mt-1.5 font-display text-ink leading-[1.1] tracking-tight text-display-sm ${PHONE_PAGE.title}`,
+  subtitle: `mt-2 text-body text-ink-muted ${PHONE_PAGE.description}`,
+  searchWrapper: `relative mt-8 max-w-xl ${PHONE_PAGE.blockGap}`,
   searchIcon:
     "pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted",
   searchInput: "pl-10",

@@ -1,3 +1,4 @@
+import { PHONE_PAGE } from "@/shared/styles/layout/phonePage.styles";
 export const helpArticleViewStyles = {
   notFoundRoot: "relative",
   notFoundGlow:
@@ -6,15 +7,15 @@ export const helpArticleViewStyles = {
   root: "relative",
   heroGlow:
     "pointer-events-none absolute inset-x-0 top-0 h-[280px] bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
-  articleContainer: "storefront-container relative py-6 md:py-8",
+  articleContainer: `storefront-container relative py-6 md:py-8 ${PHONE_PAGE.page}`,
   header: "max-w-2xl",
   backLink:
     "mb-4 inline-flex items-center gap-1.5 text-[0.875rem] text-ink-muted transition-colors hover:text-brand",
   backArrow: "h-4 w-4",
-  title:
-    "mt-1.5 font-display text-ink leading-[1.1] tracking-tight text-display-sm",
-  summary: "mt-3 text-body text-ink-muted",
-  sectionsWrapper: "mt-8 max-w-2xl space-y-8 border-t border-line pt-8",
+  title: `mt-1.5 font-display text-ink leading-[1.1] tracking-tight text-display-sm ${PHONE_PAGE.title}`,
+  summary: `mt-3 text-body text-ink-muted ${PHONE_PAGE.description}`,
+  sectionsWrapper:
+    "mt-8 max-w-2xl space-y-8 border-t border-line pt-8 max-sm:mt-4 max-sm:pt-5",
   supportNotice: "mt-10 max-w-2xl text-[0.875rem] text-ink-muted",
   supportLink: "font-medium text-brand hover:text-brand-hover",
   sectionHeading: "text-body-lg font-semibold tracking-tight text-ink",

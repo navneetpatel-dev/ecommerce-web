@@ -19,7 +19,7 @@ export const headerStyles = {
   // The amount starts just off the icon, like every other count pill.
   walletAnchor: "max-lg:mr-0",
   walletAmount:
-    "pointer-events-none absolute -top-2 left-[calc(100%-4px)] whitespace-nowrap rounded-full bg-brand px-1 font-mono text-[0.625rem] font-medium leading-[0.875rem] text-paper tabular-nums",
+    "pointer-events-none absolute -top-2 left-[calc(100%-4px)] whitespace-nowrap rounded-full bg-brand px-1 font-mono text-[0.625rem] max-sm:text-[0.6875rem] font-medium leading-[0.875rem] text-paper tabular-nums",
 
   // Skeletons
   iconButtonBox: "h-11 w-11 shrink-0 rounded-md max-sm:h-9 max-sm:w-9",

@@ -1,14 +1,15 @@
+import { PHONE_PAGE } from "@/shared/styles/layout/phonePage.styles";
 export const cartPageViewStyles = {
   root: "relative",
   ambientGradient:
     "pointer-events-none absolute inset-x-0 top-0 h-[280px] bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
-  container: "storefront-container relative py-6 md:py-8",
+  container: `storefront-container relative py-6 md:py-8 ${PHONE_PAGE.page}`,
   header: "flex items-end justify-between gap-4",
   headerDetails: "min-w-0",
-  title:
-    "mt-1.5 font-display text-ink leading-[1.1] tracking-tight [font-size:var(--text-display-sm)]",
+  title: `mt-1.5 font-display text-ink leading-[1.1] tracking-tight [font-size:var(--text-display-sm)] ${PHONE_PAGE.title}`,
   mutationErrorMargin: "mt-4",
-  layoutGrid: "mt-6 grid grid-cols-1 gap-8 lg:mt-8 lg:grid-cols-12 lg:gap-10",
+  layoutGrid:
+    "mt-6 grid grid-cols-1 gap-8 max-sm:mt-4 lg:mt-8 lg:grid-cols-12 lg:gap-10",
   mainItemsColumn: "lg:col-span-7 xl:col-span-8",
 
   // OrderSummaryAside styles

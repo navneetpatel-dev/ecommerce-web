@@ -1,16 +1,17 @@
 export const CARD_DETAILS_STYLES = {
   // min-w-0 lets the column shrink to the card on phones instead of widening the page.
   root: "mt-3 min-w-0 space-y-1",
-  shopRow: "flex h-7 min-w-0 items-center",
+  shopRow:
+    "flex h-7 min-w-0 items-center max-sm:[&_a>span:last-child]:text-[0.75rem]",
   // Two lines are always kept, so a short name does not pull the rows below it up.
   title:
-    "min-h-[2lh] font-sans text-body font-medium text-ink line-clamp-2 group-hover:text-brand transition-colors",
+    "min-h-[2lh] font-sans text-body font-medium max-sm:text-[0.875rem] text-ink line-clamp-2 group-hover:text-brand transition-colors",
   // One line: the discount sits on the picture, and a long MRP is cut short.
   priceRow: "flex h-6 min-w-0 items-baseline gap-x-2 overflow-hidden",
   priceFrom: "font-sans text-body-sm text-ink-muted",
   basePrice: "whitespace-nowrap font-sans text-body font-semibold text-brand",
   compareAtPrice:
-    "min-w-0 truncate font-sans text-body-sm text-ink-faint line-through",
+    "min-w-0 truncate font-sans text-body-sm text-ink-faint line-through max-sm:text-[0.75rem]",
   // A "From" price leaves a phone card no room for the MRP; the picture shows the saving.
   hiddenOnPhones: "max-sm:hidden",
   // Kept even when empty, so cards with and without cashback line up.

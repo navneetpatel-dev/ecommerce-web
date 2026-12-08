@@ -1,3 +1,4 @@
+import { PHONE_PAGE } from "@/shared/styles/layout/phonePage.styles";
 import {
   HERO_RADIAL_BG,
   STOREFRONT_PAGE_WRAPPER_COMPACT,
@@ -6,9 +7,9 @@ import {
 export const orderConfirmationStyles = {
   root: "relative",
   radialBg: HERO_RADIAL_BG,
-  container: STOREFRONT_PAGE_WRAPPER_COMPACT,
+  container: `${STOREFRONT_PAGE_WRAPPER_COMPACT} ${PHONE_PAGE.page}`,
   contentWrapper: "mx-auto max-w-6xl",
-  grid: "mt-8 grid items-start gap-6 lg:mt-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(19rem,1fr)] lg:gap-10",
+  grid: "mt-8 grid items-start gap-6 max-sm:mt-5 lg:mt-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(19rem,1fr)] lg:gap-10",
   mainCol: "min-w-0",
   sectionHeading: "mb-4 mt-1 font-display text-[1.375rem] text-ink",
   errorNotice:
@@ -44,15 +45,13 @@ export const orderConfirmationStyles = {
   asideTotal: "mt-4 h-7 w-1/2",
 
   /* Hero Banner */
-  heroRoot:
-    "flex flex-col gap-6 border-b border-line pb-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10",
+  heroRoot: `flex flex-col gap-6 border-b border-line pb-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10 ${PHONE_PAGE.headerPad}`,
   heroInfo: "min-w-0 text-center sm:text-left",
   heroBadgeRow: "flex items-center justify-center gap-2 sm:justify-start",
   heroCheckmark: "m-0 h-7 w-7 shrink-0",
-  heroHeading:
-    "mt-1.5 font-display leading-[1.1] tracking-tight text-ink text-display-sm",
+  heroHeading: `mt-1.5 font-display leading-[1.1] tracking-tight text-ink text-display-sm ${PHONE_PAGE.title}`,
   heroOrderId: "mt-2 font-mono text-body-sm text-ink-muted",
-  heroSubtitle: "mt-3 max-w-lg text-body leading-relaxed text-ink-muted",
+  heroSubtitle: `mt-3 max-w-lg text-body leading-relaxed text-ink-muted ${PHONE_PAGE.description}`,
   heroActions:
     "flex shrink-0 flex-col gap-3 sm:flex-row sm:justify-center lg:justify-end",
 
