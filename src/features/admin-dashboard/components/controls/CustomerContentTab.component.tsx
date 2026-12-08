@@ -7,16 +7,12 @@ import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { ADMIN_REASON_LIMITS } from "../../constants/reasonLimits";
 import { useCustomerContentList } from "../../hooks/controls/useCustomerContentList.hook";
 import { useModerateContent } from "../../hooks/controls/useModerateContent.hook";
-import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
 import { adminPanelStyles as panel } from "../../styles/controls/adminDetailLayout.styles";
-import type {
-  CustomerContentItem,
-  CustomerContentKind,
-} from "../../types/controls/customerControls.types";
+import { customerContentStyles as styles } from "../../styles/controls/customerContent.styles";
+import type { CustomerContentKind } from "../../types/controls/customerControls.types";
 import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
 import { AdminOptionSelect } from "./AdminOptionSelect.component";
 import { AdminPager } from "./AdminPager.component";
-import { AdminRecordList } from "./AdminRecordList.component";
 import { AdminSectionCard } from "./AdminSectionCard.component";
 import { CustomerContentItemRow } from "./CustomerContentItemRow.component";
 import { CustomerContentToolbar } from "./CustomerContentToolbar.component";
@@ -100,14 +96,6 @@ export function CustomerContentTab({
       </AdminConfirmAction>
     );
 
-  const renderContentRow = (item: CustomerContentItem) => (
-    <CustomerContentItemRow
-      item={item}
-      readOnly={readOnly}
-      onReload={list.reload}
-    />
-  );
-
   return (
     <AdminSectionCard
       id={`content-${userId}`}
@@ -120,34 +108,23 @@ export function CustomerContentTab({
       onRetry={list.reload}
     >
       {counts ? (
-        <div className={styles.balances}>
-          <div className={styles.balance}>
-            <p className={styles.balanceLabel}>{copy.tabReviews}</p>
-            <p className={styles.balanceValue}>{counts.reviews}</p>
-          </div>
-          <div className={styles.balance}>
-            <p className={styles.balanceLabel}>{copy.tabQuestions}</p>
-            <p className={styles.balanceValue}>{counts.questions}</p>
-          </div>
-          <div className={styles.balance}>
-            <p className={styles.balanceLabel}>{copy.tabAnswers}</p>
-            <p className={styles.balanceValue}>{counts.answers}</p>
-          </div>
-        </div>
+        <CustomerContentToolbar
+          kind={list.kind}
+          status={list.status}
+          counts={countByKind}
+          onKindChange={list.changeKind}
+          onStatusChange={list.changeStatus}
+        />
       ) : (
-        <Skeleton className={panel.skeletonSm} />
+        <Skeleton className={panel.skeletonMd} />
       )}
 
-      <CustomerContentToolbar
-        kind={list.kind}
-        status={list.status}
-        counts={countByKind}
-        onKindChange={list.changeKind}
-        onStatusChange={list.changeStatus}
-      />
-
       {list.itemsQuery.isPending ? (
-        <Skeleton className={panel.skeletonLg} />
+        <div className={styles.skeletonList}>
+          <Skeleton className={styles.skeletonCard} />
+          <Skeleton className={styles.skeletonCard} />
+          <Skeleton className={styles.skeletonCard} />
+        </div>
       ) : items.length === 0 ? (
         <div className={panel.emptyBox}>
           <div className={panel.emptyIconWrap}>
@@ -158,11 +135,16 @@ export function CustomerContentTab({
           </p>
         </div>
       ) : (
-        <AdminRecordList
-          items={items}
-          getKey={contentItemKey}
-          renderItem={renderContentRow}
-        />
+        <ul className={styles.list}>
+          {items.map((item) => (
+            <CustomerContentItemRow
+              key={item.id}
+              item={item}
+              readOnly={readOnly}
+              onReload={list.reload}
+            />
+          ))}
+        </ul>
       )}
 
       <AdminPager
@@ -174,5 +156,3 @@ export function CustomerContentTab({
     </AdminSectionCard>
   );
 }
-
-const contentItemKey = (item: CustomerContentItem) => item.id;

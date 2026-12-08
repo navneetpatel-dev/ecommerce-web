@@ -39,6 +39,7 @@ const SUCCESS = new Set<string>([
   BUG_REPORT_STATUS.VERIFIED,
   SHIPMENT_STATUS.RTO_DELIVERED,
   "COMPLETED",
+  "PUBLISHED",
 ]);
 
 const BRAND = new Set<string>([

@@ -1,5 +1,6 @@
 /** Customer-only and store-only admin controls: tabs data, wallet, addresses, cart, moderation, bank changes. */
 import { adminAccountControlsLabels } from "./adminAccountControls";
+import { adminCustomerModerationLabels } from "./adminCustomerModeration";
 
 export const adminCustomerControlsLabels = {
   ...adminAccountControlsLabels,
@@ -161,40 +162,5 @@ export const adminCustomerControlsLabels = {
     quoteTotal: "Total {amount}",
     noAddress: "Add or choose a delivery address first.",
   },
-  moderation: {
-    title: "Reviews and questions",
-    hint: "Act on everything this customer has posted, in one step.",
-    counts:
-      "{reviews} review(s), {questions} question(s), {answers} answer(s).",
-    action: "Moderate content",
-    actionTitle: "Moderate all of {name}'s content?",
-    actionBody: "Applies to everything posted: {counts} Ratings are recounted.",
-    chooseAction: "What to do",
-    hide: "Hide from the store",
-    unverify: "Send back for approval",
-    remove: "Delete",
-    scope: "Which content",
-    scopeAll: "Reviews and questions",
-    scopeReviews: "Reviews only",
-    scopeQna: "Questions and answers only",
-    reason: "Reason (kept in the activity log)",
-    done: "Done. {reviews} review(s), {questions} question(s), {answers} answer(s) changed.",
-    loadFailed: "Could not load the content.",
-    tabReviews: "Reviews",
-    tabQuestions: "Questions",
-    tabAnswers: "Answers",
-    statusAll: "All statuses",
-    statusPending: "Pending",
-    statusApproved: "Approved",
-    statusPublished: "Published",
-    statusRejected: "Rejected",
-    emptyReviews: "No reviews posted yet.",
-    emptyQuestions: "No questions asked yet.",
-    emptyAnswers: "No answers posted yet.",
-    emptyFiltered: "No items match the selected status.",
-    editedBadge: "Pending edit",
-    sellerReply: "Seller reply:",
-    flaggedPrefix: "Flagged:",
-    replyingToQuestion: "Question:",
-  },
+  moderation: adminCustomerModerationLabels,
 } as const;

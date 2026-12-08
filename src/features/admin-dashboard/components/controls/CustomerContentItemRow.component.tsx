@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { Star } from "lucide-react";
+import { AlertTriangle, HelpCircle, Package, Star, Store } from "lucide-react";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { formatDateTime } from "@/shared/utils/formatting/formatDate";
 import type { AdminDataRow } from "../../hooks/shared/useAdminDataList.hook";
-import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
+import { customerContentStyles as styles } from "../../styles/controls/customerContent.styles";
 import type { CustomerContentItem } from "../../types/controls/customerControls.types";
 import { QnaModerationActions } from "../qna/QnaModerationActions.component";
 import { ReviewModerationActions } from "../reviews/ReviewModerationActions.component";
+import { CustomerContentExpandableText } from "./CustomerContentExpandableText.component";
 
 const copy = adminCustomerControlsLabels.moderation;
 
@@ -19,7 +20,7 @@ interface CustomerContentItemRowProps {
   onReload: () => void;
 }
 
-/** One review, question, or answer posted by the customer, with inline moderation actions. */
+/** Moderation card for a customer's review, question, or answer, built for long copy. */
 export function CustomerContentItemRow({
   item,
   readOnly,
@@ -38,57 +39,97 @@ export function CustomerContentItemRow({
   };
 
   return (
-    <li className={styles.itemRow}>
-      <div className={styles.itemInfo}>
-        <div className={styles.contentMetaRow}>
+    <li className={styles.card}>
+      <div className={styles.cardHeader}>
+        <div className={styles.cardHeaderLeft}>
           <StatusBadge status={item.status} />
           {item.rating != null ? (
-            <span className={styles.contentRatingPill}>
-              <Star className={styles.contentRatingIcon} aria-hidden />
+            <span className={styles.ratingPill}>
+              <Star className={styles.ratingIcon} aria-hidden />
               <span>{item.rating}/5</span>
             </span>
           ) : null}
           {item.isEdit ? (
-            <span className={styles.chipWarn}>{copy.editedBadge}</span>
+            <span className={styles.editedBadge}>{copy.editedBadge}</span>
           ) : null}
-          {item.productName ? (
-            item.productSlug ? (
-              <Link
-                href={`/products/${item.productSlug}`}
-                className={styles.contentProductLink}
-              >
-                {item.productName}
-              </Link>
-            ) : (
-              <span className={styles.itemTitle}>{item.productName}</span>
-            )
-          ) : null}
-          <span>{formatDateTime(item.createdAt)}</span>
         </div>
+        <time dateTime={item.createdAt} className={styles.cardDate}>
+          {formatDateTime(item.createdAt)}
+        </time>
+      </div>
 
+      {item.productName ? (
+        <div className={styles.productRow}>
+          <Package className={styles.productIcon} aria-hidden />
+          {item.productSlug ? (
+            <Link
+              href={`/products/${item.productSlug}`}
+              className={styles.productLink}
+            >
+              {item.productName}
+            </Link>
+          ) : (
+            <span className={styles.productName}>{item.productName}</span>
+          )}
+        </div>
+      ) : null}
+
+      <div className={styles.bodyStack}>
         {item.kind === "ANSWER" && item.questionText ? (
-          <p className={styles.contentQuote}>
-            {copy.replyingToQuestion} {item.questionText}
-          </p>
+          <div className={styles.quotedBlock}>
+            <div className={styles.quotedHeader}>
+              <HelpCircle className={styles.quotedIcon} aria-hidden />
+              <span>{copy.replyingToLabel}</span>
+            </div>
+            <CustomerContentExpandableText
+              text={item.questionText}
+              className={styles.quotedText}
+              maxChars={220}
+              tight
+            />
+          </div>
         ) : null}
 
-        {item.title ? <p className={styles.itemTitle}>{item.title}</p> : null}
-        {item.text ? <p className={styles.itemBody}>{item.text}</p> : null}
+        {item.title ? (
+          <h3 className={styles.reviewTitle}>{item.title}</h3>
+        ) : null}
+
+        {item.text ? (
+          <CustomerContentExpandableText
+            text={item.text}
+            className={
+              item.kind === "QUESTION" ? styles.questionText : styles.bodyText
+            }
+          />
+        ) : null}
 
         {item.vendorResponse ? (
-          <p className={styles.contentQuote}>
-            {copy.sellerReply} {item.vendorResponse}
-          </p>
+          <div className={styles.sellerReplyBlock}>
+            <div className={styles.quotedHeader}>
+              <Store className={styles.quotedIcon} aria-hidden />
+              <span>{copy.sellerReplyLabel}</span>
+            </div>
+            <CustomerContentExpandableText
+              text={item.vendorResponse}
+              className={styles.quotedText}
+              maxChars={240}
+              tight
+            />
+          </div>
         ) : null}
+
         {item.flaggedReason ? (
-          <p className={styles.contentFlagText}>
-            {copy.flaggedPrefix} {item.flaggedReason}
-          </p>
+          <div className={styles.flagBanner}>
+            <AlertTriangle className={styles.flagIcon} aria-hidden />
+            <p className={styles.flagText}>
+              <strong>{copy.flaggedPrefix}</strong> {item.flaggedReason}
+            </p>
+          </div>
         ) : null}
       </div>
 
       {readOnly ? null : (
-        <div className={styles.itemActions}>
+        <div className={styles.cardFooter}>
           {item.kind === "REVIEW" ? (
             <ReviewModerationActions row={rowData} reload={onReload} />
           ) : (

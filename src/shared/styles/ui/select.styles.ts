@@ -1,7 +1,7 @@
 export const selectStyles = {
   trigger:
-    "flex h-11 w-full cursor-pointer items-center justify-between rounded-sm border border-line bg-surface-raised px-4 text-body text-ink outline-none transition-all hover:border-line-strong hover:bg-surface-raised/90 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/25 data-[state=open]:border-brand data-[state=open]:ring-2 data-[state=open]:ring-brand/25 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
-  triggerIcon: "text-ink-muted transition-transform duration-200",
+    "flex h-11 w-full cursor-pointer items-center justify-between rounded-sm border border-line bg-surface-raised px-4 text-body text-ink outline-none transition-all hover:border-line-strong hover:bg-surface-raised/90 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/25 data-[state=open]:border-brand data-[state=open]:ring-2 data-[state=open]:ring-brand/25 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:truncate",
+  triggerIcon: "shrink-0 text-ink-muted transition-transform duration-200",
   content:
     "relative z-50 max-h-80 min-w-[8rem] overflow-hidden rounded-xl border border-line bg-surface-raised shadow-elevation-2 animate-scale-in p-1",
   popperContent: "translate-y-1",
