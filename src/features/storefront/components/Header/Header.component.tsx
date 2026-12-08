@@ -141,10 +141,7 @@ export function Header({
               />
             ) : null}
 
-            <AccountSection
-              currentUser={currentUser}
-              showStorefrontChrome={showStorefrontChrome}
-            />
+            <AccountSection currentUser={currentUser} />
           </nav>
         </div>
       </header>
