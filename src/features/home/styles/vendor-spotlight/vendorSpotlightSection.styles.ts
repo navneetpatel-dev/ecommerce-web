@@ -1,7 +1,7 @@
 export const vendorSpotlightSectionStyles = {
   loadingHeader: "mb-6 space-y-2",
   heading: "font-display text-[1.75rem] leading-tight text-ink",
-  grid: "grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-4 lg:gap-6",
+  grid: "grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 lg:gap-6",
   skeletonCard: "overflow-hidden rounded-md border border-line bg-surface",
   skeletonMedia: "aspect-[16/10] w-full rounded-none",
   skeletonBody: "space-y-3 p-4",
@@ -12,7 +12,7 @@ export const vendorSpotlightSectionStyles = {
   eyebrow: "mb-2",
   browseAllLink:
     "inline-flex shrink-0 items-center gap-1 text-body-sm text-brand hover:underline",
-  card: "group block overflow-hidden rounded-md border border-line bg-surface shadow-elevation-1 transition-all duration-200 hover:border-ink/20 hover:shadow-elevation-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+  card: "group flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-line bg-surface shadow-elevation-1 transition-all duration-200 hover:border-ink/20 hover:shadow-elevation-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   mediaWrapper:
     "relative block aspect-[16/10] w-full overflow-hidden bg-[color-mix(in_srgb,var(--brand)_10%,var(--paper))]",
   imageCover:
@@ -21,9 +21,10 @@ export const vendorSpotlightSectionStyles = {
   fallbackWrapper: "flex h-full w-full items-center justify-center",
   fallbackInitials:
     "font-display text-[2.5rem] leading-none tracking-tight text-brand",
-  cardBody: "space-y-3 p-4",
+  // A link is inline by default, which would drop its padding.
+  cardBody: "block flex-1 space-y-3 p-4",
   vendorName:
-    "font-display text-[1.25rem] leading-tight text-ink transition-colors group-hover:text-brand",
+    "truncate font-display text-[1.25rem] leading-tight text-ink transition-colors group-hover:text-brand",
   vendorKnownFor:
-    "mt-1.5 line-clamp-2 text-body-sm leading-relaxed text-ink-muted",
+    "mt-1.5 line-clamp-2 min-h-[2lh] text-body-sm leading-relaxed text-ink-muted",
 } as const;

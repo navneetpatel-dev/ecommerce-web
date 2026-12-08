@@ -6,10 +6,6 @@ import { useCommandPaletteCommands } from "../useCommandPaletteCommands.hook";
 
 let mockRole: string | undefined;
 
-vi.mock("@/shared/hooks/theme/useThemePalette.hook", () => ({
-  useThemePalette: () => ({ mode: "dark", toggleMode: vi.fn() }),
-}));
-
 vi.mock("@/shared/stores/auth/auth.store", () => ({
   useAuthStore: (
     selector: (s: { currentUser: { role?: string } | null }) => unknown,

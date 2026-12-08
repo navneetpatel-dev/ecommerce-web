@@ -9,5 +9,4 @@ export const CHECKOUT_PAGE_VIEW_STYLES = {
   headingStyle: { fontSize: "var(--text-display-sm)" },
   stepIndicatorContainer: "mt-6 md:mt-8",
   aside: "relative hidden lg:col-span-5 lg:block xl:col-span-4",
-  stickyAsideContent: "sticky top-[88px] z-10",
 } as const;

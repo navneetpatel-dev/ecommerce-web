@@ -6,16 +6,13 @@ import {
   Bug,
   Headphones,
   LifeBuoy,
-  Moon,
   Package,
   Plus,
   ShoppingBag,
-  Sun,
   Ticket,
   Truck,
   Users,
 } from "lucide-react";
-import { useThemePalette } from "@/shared/hooks/theme/useThemePalette.hook";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import { ROLES } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
@@ -23,7 +20,6 @@ import type { CommandItem } from "../../types/command-palette/types";
 
 /** Everything the command palette can open or do. */
 export function useCommandPaletteCommands(): CommandItem[] {
-  const { mode, toggleMode } = useThemePalette();
   const currentUser = useAuthStore((state) => state.currentUser);
   const role = currentUser?.role;
   const isAdmin = role === ROLES.SUPER_ADMIN;
@@ -116,13 +112,6 @@ export function useCommandPaletteCommands(): CommandItem[] {
         path: PATHS.vendor.productCreateQuery,
       },
       {
-        id: "action-toggle-theme",
-        title: `Switch to ${mode === "dark" ? "Light" : "Dark"} Mode`,
-        category: "System",
-        icon: mode === "dark" ? Sun : Moon,
-        perform: () => toggleMode?.(),
-      },
-      {
         id: "action-help",
         title: "Help & Documentation",
         category: "System",
@@ -130,6 +119,6 @@ export function useCommandPaletteCommands(): CommandItem[] {
         path: PATHS.help,
       },
     ],
-    [mode, toggleMode, ticketsPath, bugReportsPath, newTicketPath],
+    [ticketsPath, bugReportsPath, newTicketPath],
   );
 }

@@ -31,7 +31,7 @@ export const cashbackLabels = {
   cashbackBadgeAbove: "on orders above {amount}",
   cashbackBadgePrepaid: "on online payment",
   cashbackBadgeCod: "on cash on delivery",
-  cashbackCartOffersTitle: "Cashback offers",
+  cashbackCartOffersCount: "Cashback offers ({count})",
 
   // Admin
   adminCashbackOffers: "Cashback offers",

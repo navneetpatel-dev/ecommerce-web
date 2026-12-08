@@ -14,9 +14,8 @@ export const accountLayoutStyles = {
   title:
     "mt-1.5 font-display text-ink leading-[1.1] tracking-tight [font-size:var(--text-display-sm)]",
   hint: "mt-2 max-w-xl text-body text-ink-muted",
-  mobileNavContainer:
-    "scrollbar-none mb-6 -mx-1 overflow-x-auto overscroll-x-contain pb-1 lg:hidden",
-  mobileNavList: "flex min-w-max gap-1 px-1",
+  mobileBack:
+    "mb-5 inline-flex min-h-9 items-center gap-1 text-body-sm font-medium text-brand lg:hidden",
   workspaceNavContainer: "mb-6 flex flex-wrap gap-1 border-b border-line pb-3",
   workspaceNavList: "flex flex-wrap gap-1",
   workspaceActiveHeader: "mb-5",

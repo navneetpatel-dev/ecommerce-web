@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, LayoutGrid, Search, ShoppingCart, User } from "lucide-react";
+import { Heart, Home, LayoutGrid, ShoppingCart, User } from "lucide-react";
 import { cn } from "@/shared/utils/dom/cn";
 import { Button } from "@/shared/components/ui/button";
 import {
@@ -17,8 +17,8 @@ import { mobileTabBarStyles } from "../../styles/layout/layout.styles";
 interface MobileTabBarProps {
   currentUser: CurrentUser | null;
   onOpenCart: () => void;
-  onOpenSearch: () => void;
   cartItemCount?: number;
+  wishlistItemCount?: number;
   /** Session or cart count still resolving — placeholders instead of a 0 badge. */
   isLoading?: boolean;
 }
@@ -26,14 +26,15 @@ interface MobileTabBarProps {
 export function MobileTabBar({
   currentUser,
   onOpenCart,
-  onOpenSearch,
   cartItemCount = 0,
+  wishlistItemCount = 0,
   isLoading = false,
 }: MobileTabBarProps) {
   // usePathname can be null outside a mounted router (e.g. isolated renders).
   const pathname = usePathname() ?? "";
   const isHomeActive = pathname === PATHS.home;
   const isCategoriesActive = pathname.startsWith(PATHS.categories);
+  const isWishlistActive = pathname.startsWith(PATHS.wishlist);
   const isAccountActive = pathname.startsWith(PATHS.profile);
 
   return (
@@ -72,18 +73,31 @@ export function MobileTabBar({
           <Skeleton className={mobileTabBarStyles.skeletonLabelW8} />
         </div>
       ) : (
-        <Button
-          type="button"
-          variant="ghost"
-          onClick={onOpenSearch}
-          className={mobileTabBarStyles.searchButton}
-          aria-label={LABELS.search}
+        <Link
+          href={PATHS.wishlist}
+          aria-current={isWishlistActive ? "page" : undefined}
+          aria-label={
+            wishlistItemCount > 0
+              ? `${LABELS.wishlist}, ${wishlistItemCount}`
+              : LABELS.wishlist
+          }
+          className={cn(
+            mobileTabBarStyles.tabItem,
+            isWishlistActive && mobileTabBarStyles.tabItemActive,
+          )}
         >
-          <Search size={20} />
-          <span className={mobileTabBarStyles.textLabelNormal}>
-            {LABELS.search}
+          <IconBadgeAnchor variant="tab">
+            <Heart size={20} />
+            <CartCountBadge
+              count={wishlistItemCount}
+              size="sm"
+              placement="tab"
+            />
+          </IconBadgeAnchor>
+          <span className={mobileTabBarStyles.textLabel}>
+            {LABELS.wishlist}
           </span>
-        </Button>
+        </Link>
       )}
       {isLoading ? (
         <div className={mobileTabBarStyles.tabItem} aria-hidden>

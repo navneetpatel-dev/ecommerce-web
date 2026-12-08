@@ -4,7 +4,10 @@ import { CartCouponSection } from "../../coupons/CartCouponSection.component";
 import { OrderSummaryAside } from "../CartPageView/OrderSummaryAside.component";
 
 // Live cashback offers are fetched by their own component; these tests are about totals.
-vi.mock("@/features/cashback", () => ({ CartCashbackOffers: () => null }));
+vi.mock("@/features/cashback", () => ({
+  useCartCashbackOffers: () => [],
+  CashbackOfferDetailList: () => null,
+}));
 
 const couponActions = {
   onCouponInputChange: vi.fn(),
@@ -17,7 +20,7 @@ describe("cart authoritative totals", () => {
   it("shows skeletons instead of zero when the cart total is absent", () => {
     render(
       <OrderSummaryAside
-        itemCount={1}
+        groupedByVendor={{}}
         hasUnavailableItems={false}
         couponInput=""
         couponMessage={null}
@@ -60,7 +63,7 @@ describe("cart authoritative totals", () => {
 
 describe("amounts unavailable vs updating", () => {
   const baseProps = {
-    itemCount: 1,
+    groupedByVendor: {},
     hasUnavailableItems: false,
     couponInput: "",
     couponMessage: null,
@@ -103,12 +106,9 @@ describe("amounts unavailable vs updating", () => {
     expect(onRetryAmounts).toHaveBeenCalledTimes(1);
   });
 
-  it("keeps the Total label while estimated totals are pending", () => {
-    render(
-      <OrderSummaryAside {...baseProps} totalIsEstimated pendingLineTotals />,
-    );
+  it("labels a total without a quote as an estimate, as checkout does", () => {
+    render(<OrderSummaryAside {...baseProps} total={500} />);
 
-    expect(screen.getByText("Total")).toBeInTheDocument();
-    expect(screen.queryByText("Estimated total")).not.toBeInTheDocument();
+    expect(screen.getByText("Estimated total")).toBeInTheDocument();
   });
 });

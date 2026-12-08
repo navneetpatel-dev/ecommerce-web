@@ -3,9 +3,15 @@ import type { CashbackOfferCopy } from "../hooks/useCashbackOfferBadge.hook";
 import { cashbackOfferBadgeStyles as styles } from "../styles/cashbackOfferBadge.styles";
 
 /** One offer: headline and the server's terms. */
-export function CashbackOfferDetail({ copy }: { copy: CashbackOfferCopy }) {
+export function CashbackOfferDetail({
+  copy,
+  flat,
+}: {
+  copy: CashbackOfferCopy;
+  flat?: boolean;
+}) {
   return (
-    <p className={styles.detail}>
+    <p className={flat ? styles.flatDetail : styles.detail}>
       <BadgePercent className={styles.detailIcon} aria-hidden />
       <span>
         <span className={styles.headline}>{copy.headline}</span>

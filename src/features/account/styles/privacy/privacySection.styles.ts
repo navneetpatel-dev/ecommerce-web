@@ -10,7 +10,6 @@ export const privacySectionStyles = {
   rowContent: "min-w-0",
   rowTitle: "text-body font-medium text-ink",
   rowSubtitle: "mt-0.5 text-body-sm text-ink-muted",
-  themeButtonsGroup: "flex shrink-0 gap-2",
   actionButton: "shrink-0 gap-2",
   dangerBody: "text-body-sm leading-6 text-ink-muted",
   inputGroup: "space-y-2",

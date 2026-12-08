@@ -1,6 +1,7 @@
 // Cashback feature — public API
 export { CashbackOfferBadge } from "./components/CashbackOfferBadge.component";
-export { CartCashbackOffers } from "./components/CartCashbackOffers.component";
+export { CashbackOfferDetailList } from "./components/CashbackOfferDetailList.component";
+export { useCartCashbackOffers } from "./hooks/useCashbackOfferBadge.hook";
 export { CashbackHistoryPage } from "./pages/CashbackHistoryPage.page";
 export { cashbackApi } from "./api/cashback.api";
 export {

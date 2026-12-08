@@ -8,14 +8,6 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: mockPush }),
 }));
 
-vi.mock("@/shared/hooks/theme/useThemePalette.hook", () => ({
-  useThemePalette: () => ({
-    mode: "light",
-    toggleMode: vi.fn(),
-    mounted: true,
-  }),
-}));
-
 describe("CommandPalette", () => {
   it("opens when Cmd+K is pressed", async () => {
     const user = userEvent.setup();

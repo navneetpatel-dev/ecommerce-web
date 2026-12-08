@@ -10,17 +10,17 @@ export function CartPage() {
     <CartPageView
       isLoading={cart.isLoading}
       hasItems={cart.hasItems}
-      itemCount={cart.itemCount}
       groupedByVendor={cart.groupedByVendor}
       subtotal={cart.subtotal}
       subtotalPending={cart.subtotalPending}
       amountsUnavailable={cart.amountsUnavailable}
       onRetryAmounts={cart.retryAmounts}
       total={cart.total}
-      totalIsEstimated={cart.totalIsEstimated}
       pendingLineTotals={cart.pendingLineTotals}
       pricingPreview={cart.pricingPreview}
       hasUnavailableItems={cart.hasUnavailableItems}
+      quote={cart.quote}
+      deliveryArea={cart.deliveryArea}
 
       onUpdateQuantity={cart.updateQuantity}
       onRemoveItem={cart.removeItem}
@@ -42,7 +42,6 @@ export function CartPage() {
       payNowGrandTotal={cart.payNowGrandTotal}
       appliedCouponType={cart.appliedCouponType}
       cashbackCategoryIds={cart.cashbackCategoryIds}
-      vendorDiscountBreakdown={cart.vendorDiscountBreakdown}
       eligible={cart.eligible}
       eligibleLoading={cart.eligibleLoading}
       onCouponInputChange={cart.setCouponInput}

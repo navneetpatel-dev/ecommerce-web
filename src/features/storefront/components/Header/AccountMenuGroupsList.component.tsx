@@ -1,6 +1,6 @@
 import { LogOut } from "lucide-react";
 import { LABELS } from "@/shared/constants/labels";
-import type { AccountMenuGroup } from "../../constants/header/accountMenuGroups";
+import type { AccountMenuGroup } from "@/shared/constants/navigation/accountMenuGroups";
 import { headerStyles as styles } from "../../styles/header/header.styles";
 import { AccountMenuLinksList } from "./AccountMenuLinksList.component";
 

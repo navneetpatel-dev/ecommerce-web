@@ -4,11 +4,11 @@ import { useMemo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/shared/utils/dom/cn";
-import { LABELS, ROLES } from "@/shared/constants/labels";
+import { LABELS } from "@/shared/constants/labels";
 import { homePathForContext } from "@/shared/utils/roles/roleSurface";
 import type { Category, CurrentUser } from "@/shared/api/types";
 import { DesktopPrimaryNav } from "./DesktopPrimaryNav.component";
-import { ThemeToggleButton } from "./ThemeToggleButton.component";
+import { HeaderSearchOverlay } from "./HeaderSearchOverlay.component";
 import { StorefrontActionButtons } from "./StorefrontActionButtons.component";
 import { AccountSection } from "./AccountSection.component";
 import { DesktopPrimaryNavSkeleton } from "./HeaderActionSkeletons.component";
@@ -120,17 +120,8 @@ export function Header({
           )}
 
           <nav aria-label="Header actions" className={styles.actionsNav}>
-            <ThemeToggleButton
-              className={
-                showStorefrontChrome
-                  ? styles.themeToggleInDrawer
-                  : styles.themeToggleCompact
-              }
-            />
-
             {showStorefrontChrome ? (
               <StorefrontActionButtons
-                wishlistInDrawer={currentUser?.role === ROLES.CUSTOMER}
                 cartItemCount={cartItemCount}
                 wishlistItemCount={wishlistItemCount}
                 walletBalance={walletBalance}
@@ -141,25 +132,33 @@ export function Header({
               />
             ) : null}
 
-            <AccountSection currentUser={currentUser} />
+            <AccountSection
+              currentUser={currentUser}
+              hasTabBar={showStorefrontChrome}
+            />
           </nav>
         </div>
+
+        {showStorefrontChrome ? (
+          <HeaderSearchOverlay
+            open={mobileSearchOpen}
+            onClose={onCloseMobileSearch}
+          />
+        ) : null}
       </header>
 
       {showStorefrontChrome ? (
         <>
           <CartCountAnnouncer count={cartItemCount} />
           <MobileOverlays
+            wishlistItemCount={wishlistItemCount}
             currentUser={currentUser}
             categories={categories}
             mobileNavOpen={mobileNavOpen}
-            mobileSearchOpen={mobileSearchOpen}
             cartItemCount={cartItemCount}
             isLoading={actionsLoading}
             onCloseMobileNav={onCloseMobileNav}
             onOpenCart={onOpenCart}
-            onOpenMobileSearch={onOpenMobileSearch}
-            onCloseMobileSearch={onCloseMobileSearch}
           />
         </>
       ) : null}

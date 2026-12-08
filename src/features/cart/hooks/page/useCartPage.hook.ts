@@ -10,6 +10,7 @@ import {
   useRemoveCartItem,
 } from "../../api/cart/cart.queries";
 import { groupItemsByVendor } from "../../utils/cart/cart.utils";
+import { useCartQuote } from "@/features/checkout";
 import { useCartCoupons } from "../coupons/useCartCoupons.hook";
 import { resolveCartDisplayTotals } from "../../utils/line-item/cartDisplay.utils";
 import { clampCartQuantity } from "@/shared/constants/cart/cart";
@@ -38,10 +39,6 @@ export function useCartPage() {
     [items],
   );
   const hasItems = items.length > 0;
-  const itemCount = items.reduce(
-    (sum, item) => sum + Number(item.quantity || 0),
-    0,
-  );
   const hasUnavailableItems = items.some((item) => item.isAvailable === false);
 
   const groupedByVendor = useMemo(
@@ -58,21 +55,7 @@ export function useCartPage() {
   const delivery = useDeliveryServiceability(vendorIds);
 
   const displayTotals = resolveCartDisplayTotals(cart, { isError });
-
-  const vendorDiscountBreakdown = useMemo(() => {
-    const shares = cart?.appliedCoupon?.vendorDiscountShares;
-    if (!shares || !hasItems) return [];
-    return Object.entries(shares)
-      .filter(([, amount]) => Number(amount) > 0)
-      .map(([vendorId, amount]) => {
-        const vendorItems = groupedByVendor[vendorId] ?? [];
-        const name =
-          vendorItems[0]?.product?.vendor?.businessName ??
-          vendorItems[0]?.product?.vendor?.slug ??
-          vendorId;
-        return { vendorId, name, amount: Number(amount) };
-      });
-  }, [cart?.appliedCoupon?.vendorDiscountShares, groupedByVendor, hasItems]);
+  const quote = useCartQuote(cart);
 
   const updateQuantity = (itemId: string, quantity: number) =>
     updateItem.mutate({ itemId, quantity: clampCartQuantity(quantity) });
@@ -81,8 +64,8 @@ export function useCartPage() {
   return {
     isLoading: !cartSettled,
     hasItems,
-    itemCount,
     hasUnavailableItems,
+    quote,
     groupedByVendor,
     vendorIds,
     /** The delivery area the checkout gate reads; only a known "no" blocks. */
@@ -90,14 +73,12 @@ export function useCartPage() {
     subtotal: displayTotals.subtotal,
     subtotalPending: displayTotals.subtotalPending,
     total: displayTotals.total,
-    totalIsEstimated: displayTotals.totalIsEstimated,
     pendingLineTotals: displayTotals.pendingLineTotals,
     pricingPreview: displayTotals.pricingPreview,
     amountsUnavailable: displayTotals.amountsUnavailable,
     retryAmounts: () => {
       void refetch();
     },
-    vendorDiscountBreakdown,
     updateQuantity,
     removeItem: removeItemById,
     clearCart: () => clearCart.mutate(),

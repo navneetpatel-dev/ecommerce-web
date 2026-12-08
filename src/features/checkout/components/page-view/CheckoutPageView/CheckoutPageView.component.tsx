@@ -175,11 +175,7 @@ export function CheckoutPageView({
             />
           </div>
 
-          <aside className={CHECKOUT_PAGE_VIEW_STYLES.aside}>
-            <div className={CHECKOUT_PAGE_VIEW_STYLES.stickyAsideContent}>
-              {summary}
-            </div>
-          </aside>
+          <aside className={CHECKOUT_PAGE_VIEW_STYLES.aside}>{summary}</aside>
         </div>
       </div>
 

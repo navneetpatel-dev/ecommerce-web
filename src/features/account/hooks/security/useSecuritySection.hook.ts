@@ -13,6 +13,7 @@ import { flattenPages } from "@/shared/api/client/pagination";
 export interface SessionViewModel {
   family: string;
   device: string;
+  isHandheld: boolean;
   isCurrent: boolean;
   ip: string;
   lastUsedAt: string;
@@ -50,6 +51,7 @@ export function useSecuritySection() {
     return list.map((session) => ({
       family: session.family,
       device: getDeviceLabel(session.userAgent),
+      isHandheld: /iphone|ipad|android/i.test(session.userAgent ?? ""),
       isCurrent: session.isCurrent,
       ip: session.ipAddress || "IP unknown",
       lastUsedAt: session.lastUsedAt,

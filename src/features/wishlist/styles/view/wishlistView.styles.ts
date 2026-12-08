@@ -2,7 +2,7 @@ export const wishlistViewStyles = {
   container: "storefront-container py-8",
   title: "text-[1.75rem] font-semibold text-ink mb-6",
   errorText: "mb-4 text-[0.875rem] text-danger",
-  grid: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6",
+  grid: "grid auto-rows-fr grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6",
   unavailableCard:
     "relative rounded-sm border border-line bg-surface opacity-60 grayscale",
   overlay:

@@ -9,6 +9,8 @@ export {
 export { useCheckoutStore } from "@/features/checkout/store/checkout.store";
 export { checkoutKeys } from "./api/checkout/checkout.queries";
 export { CheckoutPage } from "./pages/page-view/CheckoutPage.page";
+export { OrderSummaryPanel } from "./components/page-view/CheckoutPageView/OrderSummaryPanel.component";
+export { useCartQuote } from "./hooks/page-view/useCartQuote.hook";
 export { checkoutApi } from "./api/checkout/checkout.api";
 export { loadRazorpayScript } from "./utils/payment/loadRazorpayScript";
 export {

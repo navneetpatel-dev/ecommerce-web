@@ -1,30 +1,28 @@
 "use client";
 
-import { TextEyebrow } from "@/shared/components/display/TextEyebrow.component";
-import { CartCouponSection } from "../../coupons/CartCouponSection.component";
-import { MoneyAmount } from "@/shared/components/display/MoneyAmount.component";
-import { OrderSummaryTotalsList } from "./OrderSummaryTotalsList.component";
-import { CartDeliveryArea } from "./CartDeliveryArea.component";
-import { CartCheckoutAction } from "./CartCheckoutAction.component";
-import { CartSummaryTotal } from "./CartSummaryTotal.component";
+import { OrderSummaryPanel } from "@/features/checkout";
 import type {
   AppliedCouponSummary,
+  CartItem,
+  CheckoutQuote,
   EligibleCoupon,
   InactiveCoupon,
 } from "@/shared/api/types";
 import type { DeliveryAreaSummary } from "@/shared/utils/delivery/deliveryArea";
 import { isDeliveryAreaBlocked } from "@/shared/utils/delivery/deliveryArea";
+import { CartCouponSection } from "../../coupons/CartCouponSection.component";
+import { CartDeliveryArea } from "./CartDeliveryArea.component";
+import { CartCheckoutAction } from "./CartCheckoutAction.component";
 import { cartPageViewStyles as styles } from "../../../styles/page/cartPageView.styles";
 
 interface OrderSummaryAsideProps {
-  itemCount: number;
+  groupedByVendor: Record<string, CartItem[]>;
   subtotal?: number;
   subtotalPending?: boolean;
   /** Cart request failed — amounts are missing for good, not mid-refresh. */
   amountsUnavailable?: boolean;
   onRetryAmounts?: () => void;
   total?: number;
-  totalIsEstimated?: boolean;
   pendingLineTotals?: boolean;
   pricingPreview?: {
     taxTotal: number;
@@ -34,6 +32,8 @@ interface OrderSummaryAsideProps {
     /** What coupons take off the items, GST included. */
     couponSavings?: number;
   };
+  /** The quote checkout will open with; absent without a usable saved address. */
+  quote?: CheckoutQuote;
   hasUnavailableItems: boolean;
   /** The delivery area this basket was checked against (owned by the cart page hook). */
   deliveryArea?: DeliveryAreaSummary;
@@ -51,11 +51,6 @@ interface OrderSummaryAsideProps {
   appliedCouponType?: string | null;
   /** Each line's category, for the live cashback offers that cover the cart. */
   cashbackCategoryIds?: Array<string | null>;
-  vendorDiscountBreakdown?: Array<{
-    vendorId: string;
-    name: string;
-    amount: number;
-  }>;
   eligible: EligibleCoupon[];
   eligibleLoading?: boolean;
   onCouponInputChange: (value: string) => void;
@@ -65,7 +60,7 @@ interface OrderSummaryAsideProps {
 }
 
 export function OrderSummaryAside({
-  itemCount,
+  groupedByVendor,
   subtotal,
   subtotalPending = false,
   amountsUnavailable = false,
@@ -73,6 +68,7 @@ export function OrderSummaryAside({
   total,
   pendingLineTotals = false,
   pricingPreview,
+  quote,
   hasUnavailableItems,
   deliveryArea,
   couponInput,
@@ -88,7 +84,6 @@ export function OrderSummaryAside({
   payNowGrandTotal,
   appliedCouponType,
   cashbackCategoryIds = [],
-  vendorDiscountBreakdown = [],
   eligible,
   eligibleLoading,
   onCouponInputChange,
@@ -96,43 +91,46 @@ export function OrderSummaryAside({
   onRemoveCoupon,
   onApplyEligible,
 }: OrderSummaryAsideProps) {
-  const amountsPending = pendingLineTotals && !amountsUnavailable;
-  const totalPending = total == null || amountsPending;
-  const itemCountLabel = itemCount === 1 ? "item" : "items";
+  // While a quantity change is in flight, no amount from before it is shown.
+  const pending = pendingLineTotals && !amountsUnavailable;
+  const isCashbackCoupon = appliedCouponType === "CASHBACK";
+  const cartCashback =
+    (appliedCashbackAmount > 0 || isCashbackCoupon) && payNowGrandTotal != null
+      ? {
+          payNow: payNowGrandTotal,
+          cashbackAmount: appliedCashbackAmount,
+          code: isCashbackCoupon ? appliedCouponCode : undefined,
+        }
+      : undefined;
 
   return (
     <aside className={styles.aside}>
-      <div className={styles.asideCard}>
-        <div aria-hidden className={styles.asideAccentBar} />
-
-        <p className={styles.asideItemCountRow}>
-          {itemCount} {itemCountLabel}
-          <span className={styles.asideItemCountDot}>·</span>
-          <span className={styles.asideItemTotalBold}>
-            <MoneyAmount
-              value={total}
-              pending={totalPending}
-              unavailable={amountsUnavailable}
+      <OrderSummaryPanel
+        title="Ready to checkout"
+        headerExtra={<CartDeliveryArea deliveryArea={deliveryArea} />}
+        showItems={false}
+        groupedByVendor={groupedByVendor}
+        subtotal={subtotal}
+        subtotalPending={subtotalPending || pending}
+        amountsUnavailable={amountsUnavailable}
+        onRetryAmounts={onRetryAmounts}
+        estimatedTotal={total}
+        estimatedTotalPending={pending}
+        quote={pending || amountsUnavailable ? undefined : quote}
+        cartPricingPreview={pending ? undefined : pricingPreview}
+        cartCashback={cartCashback}
+        actions={
+          <>
+            <CartCheckoutAction
+              hasUnavailableItems={hasUnavailableItems}
+              isDeliveryAreaBlocked={isDeliveryAreaBlocked(deliveryArea)}
             />
-          </span>
-        </p>
-
-        <TextEyebrow className={styles.asideEyebrow}>Order summary</TextEyebrow>
-        <h2 className={styles.asideTitle}>Ready to checkout</h2>
-
-        <CartDeliveryArea deliveryArea={deliveryArea} />
-
-        <OrderSummaryTotalsList
-          subtotal={subtotal}
-          subtotalPending={subtotalPending}
-          amountsUnavailable={amountsUnavailable}
-          amountsPending={amountsPending}
-          appliedDiscount={appliedDiscount}
-          vendorDiscountBreakdown={vendorDiscountBreakdown}
-          pricingPreview={pricingPreview}
-        />
-
-        <div className={styles.asideDivider}>
+            <p className={styles.asideFooterNote}>
+              Secure checkout · Easy returns
+            </p>
+          </>
+        }
+        offers={
           <CartCouponSection
             couponInput={couponInput}
             couponMessage={couponMessage}
@@ -151,28 +149,10 @@ export function OrderSummaryAside({
             onApplyCoupon={onApplyCoupon}
             onRemoveCoupon={onRemoveCoupon}
             onApplyEligible={onApplyEligible}
+            cashbackCategoryIds={cashbackCategoryIds}
           />
-        </div>
-
-        <CartSummaryTotal
-          total={total}
-          totalPending={totalPending}
-          amountsUnavailable={amountsUnavailable}
-          onRetryAmounts={onRetryAmounts}
-          appliedCashbackAmount={appliedCashbackAmount}
-          payNowGrandTotal={payNowGrandTotal}
-          appliedCouponType={appliedCouponType}
-          appliedCouponCode={appliedCouponCode}
-          cashbackCategoryIds={cashbackCategoryIds}
-        />
-
-        <CartCheckoutAction
-          hasUnavailableItems={hasUnavailableItems}
-          isDeliveryAreaBlocked={isDeliveryAreaBlocked(deliveryArea)}
-        />
-
-        <p className={styles.asideFooterNote}>Secure checkout · Easy returns</p>
-      </div>
+        }
+      />
     </aside>
   );
 }

@@ -62,31 +62,29 @@ export function ProductCard({
         cartQuantity={cartQuantity}
         maxQuantity={maxQuantity}
         quickAddLabel={quickAddLabel}
+        discountPercent={showMrp ? discountPercent : 0}
         onPrefetch={onPrefetch}
         onToggleWishlist={onToggleWishlist}
         onAddToCart={onAddToCart}
         onQuantityChange={onQuantityChange}
       />
 
-      <CardDetails
-        product={product}
-        price={price}
-        showMrp={showMrp}
-        discountPercent={discountPercent}
-      />
+      <CardDetails product={product} price={price} showMrp={showMrp} />
 
-      {canQuickAdd && (
+      {/* Kept for a product that cannot be quick-added, so its card is no shorter. */}
+      {showQuickAdd && (
         <div className={PRODUCT_CARD_STYLES.mobileControlsWrapper}>
-          <CardControls
-            variant="mobile"
-            inCart={inCart}
-            isAddingToCart={isAddingToCart}
-            cartQuantity={cartQuantity}
-            maxQuantity={maxQuantity}
-            quickAddLabel={quickAddLabel}
-            onAddToCart={onAddToCart}
-            onQuantityChange={onQuantityChange}
-          />
+          {canQuickAdd ? (
+            <CardControls
+              inCart={inCart}
+              isAddingToCart={isAddingToCart}
+              cartQuantity={cartQuantity}
+              maxQuantity={maxQuantity}
+              quickAddLabel={quickAddLabel}
+              onAddToCart={onAddToCart}
+              onQuantityChange={onQuantityChange}
+            />
+          ) : null}
         </div>
       )}
 

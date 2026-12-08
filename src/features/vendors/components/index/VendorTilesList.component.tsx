@@ -46,11 +46,9 @@ export function VendorTilesList({ vendors }: { vendors: StorefrontVendor[] }) {
               </ImageViewerTrigger>
               <span className={styles.tileContent}>
                 <span className={styles.vendorName}>{vendor.businessName}</span>
-                {vendor.description ? (
-                  <span className={styles.vendorDescription}>
-                    {vendor.description}
-                  </span>
-                ) : null}
+                <span className={styles.vendorDescription}>
+                  {vendor.description}
+                </span>
               </span>
             </div>
             <Link

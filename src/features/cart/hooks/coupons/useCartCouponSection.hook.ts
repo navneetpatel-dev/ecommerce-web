@@ -9,11 +9,9 @@ import type { AppliedCouponSummary, EligibleCoupon } from "@/shared/api/types";
 export interface UnusedOfferViewModel {
   code: string;
   label: string;
-  /** What it gives: "Save ₹120.00", "Add 1 more to save ₹100.00", cashback after delivery. */
+  /** What it gives: "Save ₹120.00", cashback after delivery. */
   detailText: string;
   actionLabel: string;
-  /** A bundle still missing items: shown, but it can't be applied yet. */
-  locked: boolean;
 }
 
 interface UseCartCouponSectionParams {
@@ -46,12 +44,15 @@ export function useCartCouponSection({
   const unusedOffers = useMemo<UnusedOfferViewModel[]>(() => {
     const appliedCodes = new Set(chips.map((c) => c.code.toUpperCase()));
     return eligible
-      .filter((offer) => !appliedCodes.has(offer.code.toUpperCase()))
+      .filter(
+        (offer) =>
+          // Only what can be applied now: a bundle still missing items is left out.
+          !offer.missingCount && !appliedCodes.has(offer.code.toUpperCase()),
+      )
       .map((offer) => ({
         code: offer.code,
         label: offerDisplayName(offer),
         detailText: offerDetailText(offer),
-        locked: Boolean(offer.missingCount),
         actionLabel: offer.replaces?.length
           ? LABELS.replaceOffer
           : LABELS.applyOffer,

@@ -15,14 +15,23 @@ import { headerStyles as styles } from "../../styles/header/header.styles";
 
 interface AccountSectionProps {
   currentUser: CurrentUser | null;
+  /** The bottom tab bar is there below `lg`, so the photo menu is not. */
+  hasTabBar?: boolean;
 }
 
-export function AccountSection({ currentUser }: AccountSectionProps) {
+export function AccountSection({
+  currentUser,
+  hasTabBar = false,
+}: AccountSectionProps) {
   const authBootstrapped = useAuthStore((s) => s.authBootstrapped);
   const isAuthenticated = useIsAuthenticated();
 
   if (!authBootstrapped) {
-    return <AccountMenuSkeleton />;
+    return (
+      <div className={hasTabBar ? styles.accountDesktopOnly : undefined}>
+        <AccountMenuSkeleton />
+      </div>
+    );
   }
 
   if (!isAuthenticated || !currentUser) {
@@ -58,7 +67,9 @@ export function AccountSection({ currentUser }: AccountSectionProps) {
         </Link>
       ) : null}
 
-      <AccountMenu currentUser={currentUser} />
+      <div className={hasTabBar ? styles.accountDesktopOnly : undefined}>
+        <AccountMenu currentUser={currentUser} />
+      </div>
     </>
   );
 }

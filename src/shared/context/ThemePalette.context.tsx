@@ -22,6 +22,7 @@ import {
   applyThemeToDocument,
   resolveStoredSelection,
 } from "./themePaletteDom";
+import { useThemeShortcut } from "@/shared/hooks/theme/useThemeShortcut.hook";
 
 interface ThemePaletteContextValue extends ActiveThemeSelection {
   /** True once client preferences have been synchronized after mount. */
@@ -107,6 +108,8 @@ export function ThemePaletteProvider({ children }: { children: ReactNode }) {
     const nextMode: ThemeMode = selection.mode === "light" ? "dark" : "light";
     persistAndApply({ ...selection, mode: nextMode });
   }, [persistAndApply, selection]);
+
+  useThemeShortcut(toggleMode);
 
   const setPaletteId = useCallback(
     (paletteId: string) => persistAndApply({ ...selection, paletteId }),

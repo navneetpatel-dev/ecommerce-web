@@ -5,7 +5,7 @@ export const savedPaymentMethodsSectionStyles = {
   skeletonItem: "h-16 w-full",
   emptyWrapper: "border border-dashed border-line bg-paper/50",
   emptyState: "py-12 md:py-14",
-  listGrid: "grid gap-3 sm:grid-cols-2",
+  listGrid: "grid auto-rows-fr gap-3 sm:grid-cols-2",
   card: "flex items-center justify-between gap-3 border border-line bg-paper p-4",
   cardContent: "flex min-w-0 items-center gap-3",
   iconBox:

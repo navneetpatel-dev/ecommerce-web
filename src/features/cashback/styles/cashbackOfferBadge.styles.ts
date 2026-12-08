@@ -8,7 +8,6 @@ export const cashbackOfferBadgeStyles = {
   headline: "font-medium text-success",
   terms: "text-ink-muted",
   list: "space-y-2",
-  listTitle:
-    "text-caption font-semibold uppercase tracking-wide text-ink-muted",
-  section: "mt-4 space-y-2 border-t border-line pt-4",
+  flatDetail: "flex items-start gap-2 py-2 text-body-sm text-ink",
+  flatList: "divide-y divide-line",
 } as const;

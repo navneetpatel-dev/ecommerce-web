@@ -1,6 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
 import { motion } from "motion/react";
+import { PATHS } from "@/shared/constants/paths/paths";
 import { Button } from "@/shared/components/ui/button";
 import { TextEyebrow } from "@/shared/components/display/TextEyebrow.component";
 import { LABELS } from "@/shared/constants/labels";
@@ -9,7 +12,7 @@ import type {
   AccountSectionId,
 } from "../../types/layout/types";
 import { useAccountLayout } from "../../hooks/layout/useAccountLayout.hook";
-import { AccountMobileNav } from "./AccountMobileNav.component";
+import { AccountMobileMenu } from "./AccountMobileMenu.component";
 import { AccountDesktopNav } from "./AccountDesktopNav.component";
 import { accountLayoutStyles as styles } from "../../styles/layout/accountLayout.styles";
 
@@ -32,10 +35,8 @@ export function AccountLayout({
   onSectionChange,
   children,
 }: AccountLayoutProps) {
-  const { isWorkspace, active, settingsHint } = useAccountLayout({
-    sections,
-    activeSection,
-  });
+  const { isWorkspace, showMobileMenu, showMobileBack, active, settingsHint } =
+    useAccountLayout({ sections, activeSection });
 
   return (
     <div className={styles.root(isWorkspace)}>
@@ -80,13 +81,15 @@ export function AccountLayout({
               })}
             </ul>
           </nav>
-        ) : (
-          <AccountMobileNav
-            sections={sections}
-            activeSection={activeSection}
-            onSectionChange={onSectionChange}
-          />
-        )}
+        ) : null}
+
+        {showMobileMenu ? <AccountMobileMenu sections={sections} /> : null}
+        {showMobileBack ? (
+          <Link href={PATHS.profile} className={styles.mobileBack}>
+            <ChevronLeft size={16} aria-hidden />
+            {LABELS.allAccountOptions}
+          </Link>
+        ) : null}
 
         <div className={styles.layoutGrid(isWorkspace)}>
           {!isWorkspace && (

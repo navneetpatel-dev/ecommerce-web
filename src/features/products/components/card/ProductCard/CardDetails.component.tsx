@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { cn } from "@/shared/utils/dom/cn";
 import type { ProductListItem } from "@/shared/api/types";
 import { VendorStrip } from "@/shared/components/orders/VendorStrip.component";
-import { DiscountBadge } from "@/shared/components/badges/DiscountBadge.component";
 import { RatingStars } from "@/shared/components/display/RatingStars.component";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { LABELS } from "@/shared/constants/labels";
@@ -16,18 +16,14 @@ interface CardDetailsProps {
   /** GST-inclusive price the customer pays. */
   price: number;
   showMrp: boolean;
-  discountPercent: number;
 }
 
-export function CardDetails({
-  product,
-  price,
-  showMrp,
-  discountPercent,
-}: CardDetailsProps) {
+export function CardDetails({ product, price, showMrp }: CardDetailsProps) {
   return (
     <div className={CARD_DETAILS_STYLES.root}>
-      <VendorStrip vendor={product.vendor} size="sm" />
+      <div className={CARD_DETAILS_STYLES.shopRow}>
+        <VendorStrip vendor={product.vendor} size="sm" />
+      </div>
       <Link href={PATHS.product(product.slug)}>
         <h3 className={CARD_DETAILS_STYLES.title}>{product.name}</h3>
       </Link>
@@ -43,20 +39,26 @@ export function CardDetails({
           <MoneyAmount value={price} />
         </span>
         {showMrp && (
-          <>
-            <span className={CARD_DETAILS_STYLES.compareAtPrice}>
-              <MoneyAmount value={product.compareAtPrice} />
-            </span>
-            <DiscountBadge>-{discountPercent}%</DiscountBadge>
-          </>
+          <span
+            className={cn(
+              CARD_DETAILS_STYLES.compareAtPrice,
+              product.hasPriceRange && CARD_DETAILS_STYLES.hiddenOnPhones,
+            )}
+          >
+            <MoneyAmount value={product.compareAtPrice} />
+          </span>
         )}
       </div>
-      <CashbackOfferBadge categoryId={product.categoryId} />
-      <RatingStars
-        value={product.avgRating}
-        count={product.reviewCount}
-        size="sm"
-      />
+      <div className={CARD_DETAILS_STYLES.extraRow}>
+        <CashbackOfferBadge categoryId={product.categoryId} />
+      </div>
+      <div className={CARD_DETAILS_STYLES.extraRow}>
+        <RatingStars
+          value={product.avgRating}
+          count={product.reviewCount}
+          size="sm"
+        />
+      </div>
     </div>
   );
 }

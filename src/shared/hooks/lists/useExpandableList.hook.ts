@@ -3,8 +3,8 @@
 import { useCallback, useMemo, useState } from "react";
 
 /**
- * A list that shows its first few items and grows in place on "Show N more", with no
- * inner scroll box. Used by the cart and product-page offer lists.
+ * A list that shows its first few items and the rest on "Show N more". Used by the
+ * product-page offer list.
  */
 export function useExpandableList<T>(items: T[], previewCount: number) {
   const [expanded, setExpanded] = useState(false);

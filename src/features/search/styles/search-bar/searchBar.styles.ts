@@ -1,5 +1,11 @@
 export const searchBarStyles = {
   root: "relative w-full",
+  // Not positioned, so the results measure from the header bar around it.
+  rootFlush: "w-full",
+  inputFlush:
+    "h-14 rounded-none border-0 bg-transparent pl-12 pr-4 shadow-none focus-visible:border-0",
+  panelFlush:
+    "absolute inset-x-0 top-full overflow-hidden border-b border-line bg-surface shadow-elevation-2",
   placeholderSpacer: "h-11 shrink-0",
   shellContainer: "w-full",
   shellOverlay: "absolute inset-x-0 top-0 z-50",
@@ -24,7 +30,7 @@ export const searchBarStyles = {
   panelMotionWrapper: "overflow-hidden",
   panelListbox: "border-t border-line",
   panelInline: "max-h-[min(24rem,calc(85vh-12rem))] overflow-auto",
-  panelDropdown: "max-h-80 overflow-auto",
+  panelDropdown: "max-h-[min(24rem,60dvh)] overflow-auto md:max-h-80",
   skeletonStack: "space-y-2 p-3",
   skeletonItem: "flex items-center gap-3 rounded-lg px-1 py-1",
   skeletonThumb: "h-11 w-11 shrink-0 animate-pulse rounded-lg bg-line/60",

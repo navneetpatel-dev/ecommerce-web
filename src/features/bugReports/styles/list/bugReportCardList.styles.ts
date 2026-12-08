@@ -1,5 +1,5 @@
 export const bugReportCardListStyles = {
-  grid: "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3",
+  grid: "grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3",
   skeleton: "h-36 w-full",
   emptyWrapper: "border border-dashed border-line bg-paper/50",
   emptyState: "py-14",

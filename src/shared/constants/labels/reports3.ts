@@ -33,12 +33,10 @@ export const reports3Labels = {
     "Manage your profile, security, addresses, and preferences — quietly, clearly.",
   accountSettingsHintWorkspace:
     "Manage your profile, security, and preferences — quietly, clearly.",
-  privacyAndDataHintCustomer:
-    "Control appearance on this device, export your data, or end your session.",
-  privacyAndDataHintWorkspace:
-    "Control appearance on this device or end your session.",
+  privacyAndDataHintCustomer: "Export your data or end your session.",
+  privacyAndDataHintWorkspace: "End your session on this device.",
   privacySectionDescCustomer: "Data and account deletion",
-  privacySectionDescWorkspace: "Appearance, sign out, and account deletion",
+  privacySectionDescWorkspace: "Sign out and account deletion",
   noPayoutsYet: "No payouts yet",
   editShippingZoneTitle: "Edit shipping zone",
   editShippingZoneBody: "Update the zone name, states, and pincode prefixes.",

@@ -18,7 +18,7 @@ import {
 import {
   HEADER_ICON_BTN,
   HEADER_INK_TONE,
-  HEADER_WIDE_BADGE_BTN,
+  HEADER_WALLET_BTN,
 } from "../../utils/header/headerShared";
 import {
   HeaderSearchButtonSkeleton,
@@ -35,8 +35,6 @@ interface StorefrontActionButtonsProps {
   isLoading?: boolean;
   /** Session itself unresolved, so even the count-free search trigger is unknown. */
   navLoading?: boolean;
-  /** The menu drawer also lists Wishlist, so the narrowest phones can drop it. */
-  wishlistInDrawer?: boolean;
   onOpenCart: () => void;
   onOpenMobileSearch: () => void;
 }
@@ -47,7 +45,6 @@ export function StorefrontActionButtons({
   walletBalance,
   isLoading = false,
   navLoading = false,
-  wishlistInDrawer = false,
   onOpenCart,
   onOpenMobileSearch,
 }: StorefrontActionButtonsProps) {
@@ -66,7 +63,7 @@ export function StorefrontActionButtons({
           variant="ghost"
           size="icon-sm"
           onClick={onOpenMobileSearch}
-          className={cn("hidden lg:inline-flex xl:hidden", HEADER_ICON_BTN)}
+          className={cn("md:hidden", HEADER_ICON_BTN)}
           aria-label={LABELS.search}
         >
           <Search size={20} className={HEADER_INK_TONE} />
@@ -100,10 +97,7 @@ export function StorefrontActionButtons({
             variant="ghost"
             size="icon-sm"
             asChild
-            className={cn(
-              HEADER_ICON_BTN,
-              wishlistInDrawer && headerStyles.wishlistInDrawer,
-            )}
+            className={cn("hidden lg:inline-flex", HEADER_ICON_BTN)}
           >
             <Link
               href={PATHS.wishlist}
@@ -125,18 +119,15 @@ export function StorefrontActionButtons({
             variant="ghost"
             size="icon-sm"
             asChild
-            className={cn(HEADER_ICON_BTN, HEADER_WIDE_BADGE_BTN)}
+            className={cn(HEADER_ICON_BTN, HEADER_WALLET_BTN)}
           >
             <Link href={PATHS.wallet} aria-label={walletAriaLabel}>
-              <IconBadgeAnchor variant="header-wide">
+              <IconBadgeAnchor className={headerStyles.walletAnchor}>
                 <WalletIcon size={20} className={HEADER_INK_TONE} />
                 {walletBalance != null ? (
-                  <CartCountBadge
-                    count={walletBalance}
-                    label={formatPointsHeaderBadge(walletBalance)}
-                    alwaysShow
-                    placement="header-wide"
-                  />
+                  <span className={headerStyles.walletAmount}>
+                    {formatPointsHeaderBadge(walletBalance)}
+                  </span>
                 ) : null}
               </IconBadgeAnchor>
             </Link>

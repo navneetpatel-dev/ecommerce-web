@@ -10,8 +10,6 @@ import { privacySectionStyles as styles } from "../../../styles/privacy/privacyS
 
 export function PrivacySection() {
   const {
-    theme,
-    mounted,
     isWorkspace,
     isCustomer,
     exportPending,
@@ -23,8 +21,6 @@ export function PrivacySection() {
     canConfirm,
     isDeleting,
     deleteError,
-    handleSetThemeLight,
-    handleSetThemeDark,
     handleExport,
     handleOpenLogout,
     handleCloseLogout,
@@ -38,14 +34,10 @@ export function PrivacySection() {
   return (
     <div className={styles.container}>
       <PreferencesSection
-        theme={theme}
-        mounted={mounted}
         isWorkspace={isWorkspace}
         isCustomer={isCustomer}
         exportPending={exportPending}
         exportError={exportError}
-        onSetThemeLight={handleSetThemeLight}
-        onSetThemeDark={handleSetThemeDark}
         onExport={handleExport}
         onSignOutClick={handleOpenLogout}
       />

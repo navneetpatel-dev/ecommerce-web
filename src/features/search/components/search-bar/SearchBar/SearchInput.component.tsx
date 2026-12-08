@@ -12,6 +12,7 @@ interface SearchInputProps {
   size: "lg" | "sm";
   onDark: boolean;
   shellExpanded: boolean;
+  flush?: boolean;
   term: string;
   showPanel: boolean;
   activeIndex?: number;
@@ -27,6 +28,7 @@ export function SearchInput({
   size,
   onDark,
   shellExpanded,
+  flush = false,
   term,
   showPanel,
   activeIndex = -1,
@@ -80,6 +82,7 @@ export function SearchInput({
           shellExpanded
             ? styles.inputExpanded
             : cn(styles.inputCollapsed, onDark && styles.inputOnDark),
+          flush && styles.inputFlush,
         )}
       />
       {/* C-11: the "/" shortcut was invisible; the input also declares it. */}

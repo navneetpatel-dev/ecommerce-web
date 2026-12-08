@@ -9,7 +9,7 @@ export const awaitingReviewsStyles = {
   subtitle: "mt-2 text-body text-ink-muted",
   countPill:
     "inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-body-sm font-medium text-ink tabular-nums",
-  grid: "grid gap-4 sm:grid-cols-2 xl:grid-cols-3",
+  grid: "grid auto-rows-fr gap-4 sm:grid-cols-2 xl:grid-cols-3",
   // Product row on top, one full-width action below it: the thumbnail and text
   // always share a centre line, and every card's button sits on the same baseline.
   card: "flex h-full flex-col gap-4 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-line-strong",

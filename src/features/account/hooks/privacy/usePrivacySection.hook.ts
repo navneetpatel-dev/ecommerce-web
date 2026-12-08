@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import { useLogout } from "@/features/auth";
-import { useThemePalette } from "@/shared/hooks/theme/useThemePalette.hook";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { saveJsonExport } from "@/shared/utils/files/fileDownload";
 import { ACCOUNT_EXPORT_FILENAME_PREFIX } from "../../constants/layout/constants";
@@ -27,7 +26,6 @@ export function usePrivacySection() {
   const currentUser = useAuthStore((s) => s.currentUser);
   const queryClient = useQueryClient();
   const router = useRouter();
-  const { mode: theme, setMode: setTheme, mounted } = useThemePalette();
 
   const isCustomer = isCustomerRole(currentUser?.role);
   const isWorkspace = isWorkspaceRole(currentUser?.role);
@@ -73,17 +71,7 @@ export function usePrivacySection() {
     saveJsonExport(data, ACCOUNT_EXPORT_FILENAME_PREFIX);
   };
 
-  const handleSetThemeLight = () => {
-    setTheme("light");
-  };
-
-  const handleSetThemeDark = () => {
-    setTheme("dark");
-  };
-
   return {
-    theme,
-    mounted,
     isWorkspace,
     isCustomer,
     exportPending: exportAccount.isPending,
@@ -95,8 +83,6 @@ export function usePrivacySection() {
     canConfirm,
     isDeleting: deleteAccount.isPending,
     deleteError: deleteAccount.error as Error | null,
-    handleSetThemeLight,
-    handleSetThemeDark,
     handleExport,
     handleOpenLogout,
     handleCloseLogout,

@@ -17,7 +17,7 @@ import { useLogout } from "@/features/auth";
 import {
   SHOPPER_MENU_GROUPS,
   type AccountMenuGroup,
-} from "../../constants/header/accountMenuGroups";
+} from "@/shared/constants/navigation/accountMenuGroups";
 
 export function useAccountMenu(currentUser: CurrentUser | null) {
   const pathname = usePathname();

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { AccountMenuLink } from "../../constants/header/accountMenuGroups";
+import type { AccountMenuLink } from "@/shared/constants/navigation/accountMenuGroups";
 import { headerStyles as styles } from "../../styles/header/header.styles";
 
 interface AccountMenuLinksListProps {

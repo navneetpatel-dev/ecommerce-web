@@ -8,5 +8,5 @@ export const categoryRailStyles = {
   arrowIcon: "h-3.5 w-3.5",
   viewAllPlaceholder:
     "invisible inline-flex shrink-0 items-center gap-1 text-body font-medium",
-  grid: "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 md:gap-4",
+  grid: "grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 md:gap-4",
 } as const;

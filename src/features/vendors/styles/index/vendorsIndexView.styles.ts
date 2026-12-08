@@ -18,7 +18,7 @@ export const vendorsIndexViewStyles = {
   skeletonContent: "min-w-0 flex-1 space-y-2 pt-1",
   skeletonTitle: "h-4 w-32",
   skeletonSubtitle: "h-3 w-full",
-  gridList: "grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3",
+  gridList: "grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3",
   gridItem: "min-w-0",
   tileLink: cn(
     "group/tile flex h-full flex-col rounded-lg border border-line bg-paper/40 p-4 transition-all duration-200",
@@ -34,9 +34,10 @@ export const vendorsIndexViewStyles = {
   tileContent: "min-w-0 flex-1",
   vendorName:
     "block truncate text-body font-semibold text-ink transition-colors group-hover/tile:text-brand",
-  vendorDescription: "mt-1 line-clamp-2 text-body-sm text-ink-muted",
+  vendorDescription:
+    "mt-1 line-clamp-2 min-h-[2lh] text-body-sm text-ink-muted",
   visitShopRow:
-    "mt-4 inline-flex items-center gap-1 text-body-sm font-medium text-brand",
+    "mt-auto inline-flex items-center gap-1 self-start pt-4 text-body-sm font-medium text-brand",
   arrowIcon:
     "h-3.5 w-3.5 transition-transform group-hover/tile:translate-x-0.5",
 } as const;

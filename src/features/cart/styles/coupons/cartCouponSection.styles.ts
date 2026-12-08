@@ -9,22 +9,14 @@ export const cartCouponSectionStyles = {
   successMessage: "text-body-sm text-success",
   infoMessage: "text-body-sm text-ink-muted",
   errorMessage: "text-body-sm text-danger",
-  accordionItem: "border-0",
-  accordionTrigger: (compact?: boolean) =>
-    cn(
-      "py-2 text-[0.75rem] font-medium uppercase tracking-[0.06em] text-ink-muted hover:text-ink",
-      compact && "py-1.5",
-    ),
-  accordionContent: "pb-0",
-  offersList: (compact?: boolean) => cn(compact ? "space-y-1.5" : "space-y-2"),
+  offersList: (compact?: boolean) =>
+    cn(compact ? "space-y-1.5" : "divide-y divide-line [&>li]:py-2"),
   offerRow: "flex items-start justify-between gap-2 text-body-sm",
   offerText: "flex min-w-0 flex-1 flex-col gap-0.5",
   offerName: "break-words text-ink",
   offerDetail:
     "flex flex-wrap items-center gap-x-2 text-[0.75rem] text-ink-muted",
   offerCode: "font-mono text-ink-muted",
-  offerButton: "shrink-0",
-  offersToggle:
-    "h-auto px-0 py-1 text-[0.75rem] text-brand hover:bg-transparent",
+  offerButton: "h-8 max-h-8 min-h-8 shrink-0 px-2.5 text-[0.75rem]",
   statusMessage: "text-body-sm text-ink-muted",
 } as const;

@@ -9,8 +9,9 @@ export const CARD_MEDIA_STYLES = {
       imageUnavailable && "group-hover:border-brand",
     ),
   image: "object-cover group-hover:scale-105 transition-transform duration-300",
+  badges: "absolute left-2 top-2 flex flex-col items-start gap-1",
   lowStockBadge:
-    "absolute top-2 left-2 bg-accent-subtle text-accent text-body-sm font-semibold rounded-sm px-2 py-1",
+    "bg-accent-subtle text-accent text-body-sm font-semibold rounded-sm px-2 py-1",
   outOfStockOverlay:
     "absolute inset-0 bg-overlay flex items-center justify-center",
   outOfStockBadge:

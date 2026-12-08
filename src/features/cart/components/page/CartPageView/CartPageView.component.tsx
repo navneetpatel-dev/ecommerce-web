@@ -7,6 +7,7 @@ import type {
   InactiveCoupon,
   CartItem,
   EligibleCoupon,
+  CheckoutQuote,
 } from "@/shared/api/types";
 import { EmptyCartState } from "@/shared/components/display/EmptyCartState.component";
 import type { DeliveryAreaSummary } from "@/shared/utils/delivery/deliveryArea";
@@ -19,7 +20,6 @@ import { cartPageViewStyles as styles } from "../../../styles/page/cartPageView.
 export interface CartPageViewProps {
   isLoading?: boolean;
   hasItems: boolean;
-  itemCount: number;
   groupedByVendor: Record<string, CartItem[]>;
   subtotal?: number;
   subtotalPending?: boolean;
@@ -27,7 +27,6 @@ export interface CartPageViewProps {
   amountsUnavailable?: boolean;
   onRetryAmounts?: () => void;
   total?: number;
-  totalIsEstimated?: boolean;
   pendingLineTotals?: boolean;
   pricingPreview?: {
     taxTotal: number;
@@ -38,6 +37,7 @@ export interface CartPageViewProps {
     couponSavings?: number;
   };
   hasUnavailableItems: boolean;
+  quote?: CheckoutQuote;
   /** The delivery area this basket was checked against (owned by the cart page hook). */
   deliveryArea?: DeliveryAreaSummary;
   onUpdateQuantity: (itemId: string, quantity: number) => void;
@@ -60,11 +60,6 @@ export interface CartPageViewProps {
   payNowGrandTotal?: number;
   appliedCouponType?: string | null;
   cashbackCategoryIds?: Array<string | null>;
-  vendorDiscountBreakdown?: Array<{
-    vendorId: string;
-    name: string;
-    amount: number;
-  }>;
   eligible: EligibleCoupon[];
   eligibleLoading?: boolean;
   onCouponInputChange: (value: string) => void;
@@ -76,17 +71,16 @@ export interface CartPageViewProps {
 export function CartPageView({
   isLoading,
   hasItems,
-  itemCount,
   groupedByVendor,
   subtotal,
   subtotalPending = false,
   amountsUnavailable = false,
   onRetryAmounts,
   total,
-  totalIsEstimated = false,
   pendingLineTotals = false,
   pricingPreview,
   hasUnavailableItems,
+  quote,
   deliveryArea,
   onUpdateQuantity,
   onRemoveItem,
@@ -108,7 +102,6 @@ export function CartPageView({
   payNowGrandTotal,
   appliedCouponType,
   cashbackCategoryIds,
-  vendorDiscountBreakdown = [],
   eligible,
   eligibleLoading,
   onCouponInputChange,
@@ -159,14 +152,14 @@ export function CartPageView({
           </div>
 
           <OrderSummaryAside
-            itemCount={itemCount}
+            groupedByVendor={groupedByVendor}
+            quote={quote}
             deliveryArea={deliveryArea}
             subtotal={subtotal}
             subtotalPending={subtotalPending}
             amountsUnavailable={amountsUnavailable}
             onRetryAmounts={onRetryAmounts}
             total={total}
-            totalIsEstimated={totalIsEstimated}
             pendingLineTotals={pendingLineTotals}
             pricingPreview={pricingPreview}
             hasUnavailableItems={hasUnavailableItems}
@@ -183,7 +176,6 @@ export function CartPageView({
             payNowGrandTotal={payNowGrandTotal}
             appliedCouponType={appliedCouponType}
             cashbackCategoryIds={cashbackCategoryIds}
-            vendorDiscountBreakdown={vendorDiscountBreakdown}
             eligible={eligible}
             eligibleLoading={eligibleLoading}
             onCouponInputChange={onCouponInputChange}

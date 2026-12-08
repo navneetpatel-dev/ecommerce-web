@@ -26,6 +26,7 @@ export function VendorStrip({
   return (
     <Link
       href={`${PATHS.products}?vendorId=${vendor.id}`}
+      title={businessName}
       className={cn(
         vendorStripStyles.link,
         size === "md" && vendorStripStyles.sizeMd,

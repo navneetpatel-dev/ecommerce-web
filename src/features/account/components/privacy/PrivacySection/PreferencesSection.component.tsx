@@ -8,33 +8,22 @@ import { LABELS } from "@/shared/constants/labels";
 import { privacySectionStyles as styles } from "../../../styles/privacy/privacySection.styles";
 
 interface PreferencesSectionProps {
-  theme: string;
-  mounted: boolean;
   isWorkspace: boolean;
   isCustomer: boolean;
   exportPending: boolean;
   exportError: Error | null;
-  onSetThemeLight: () => void;
-  onSetThemeDark: () => void;
   onExport: () => void;
   onSignOutClick: () => void;
 }
 
 export function PreferencesSection({
-  theme,
-  mounted,
   isWorkspace,
   isCustomer,
   exportPending,
   exportError,
-  onSetThemeLight,
-  onSetThemeDark,
   onExport,
   onSignOutClick,
 }: PreferencesSectionProps) {
-  const lightVariant = mounted && theme === "light" ? "default" : "outline";
-  const darkVariant = mounted && theme === "dark" ? "default" : "outline";
-
   return (
     <section className={styles.section}>
       <div className={styles.header}>
@@ -48,35 +37,6 @@ export function PreferencesSection({
       </div>
 
       <ul className={styles.list}>
-        <li className={styles.row}>
-          <div className={styles.rowContent}>
-            <p className={styles.rowTitle}>{LABELS.appearance}</p>
-            <p className={styles.rowSubtitle}>
-              {isWorkspace
-                ? LABELS.appearanceHintWorkspace
-                : LABELS.appearanceHintCustomer}
-            </p>
-          </div>
-          <div className={styles.themeButtonsGroup}>
-            <Button
-              type="button"
-              variant={lightVariant}
-              size="sm"
-              onClick={onSetThemeLight}
-            >
-              {LABELS.themeLight}
-            </Button>
-            <Button
-              type="button"
-              variant={darkVariant}
-              size="sm"
-              onClick={onSetThemeDark}
-            >
-              {LABELS.themeDark}
-            </Button>
-          </div>
-        </li>
-
         {isCustomer && (
           <li className={styles.row}>
             <div className={styles.rowContent}>

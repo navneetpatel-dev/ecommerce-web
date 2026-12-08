@@ -6,26 +6,25 @@ import { cn } from "@/shared/utils/dom/cn";
 
 interface CartCountBadgeProps {
   count: number;
-  /** When set, shown instead of the numeric count (e.g. wallet ₹500). */
+  /** When set, shown instead of the numeric count (e.g. "9+"). */
   label?: string;
   className?: string;
   /** Slightly smaller type for the mobile tab bar. */
   size?: "default" | "sm";
-  /** Keep the pill visible when count is 0 (wallet balance). */
+  /** Keep the pill visible when count is 0. */
   alwaysShow?: boolean;
   /**
    * `header` — small count pill on the icon corner (cart, wishlist).
-   * `header-wide` — wider labels (wallet K amounts) anchored outside the corner.
    * `tab` — sits in reserved padding inside the tab hit area (no clip).
    */
-  placement?: "header" | "header-wide" | "tab";
+  placement?: "header" | "tab";
 }
 
 interface IconBadgeAnchorProps {
   children: ReactNode;
   className?: string;
   /** Extra inset for tab-bar icons so the pill stays inside the hit area. */
-  variant?: "header" | "header-wide" | "tab";
+  variant?: "header" | "tab";
 }
 
 /**
@@ -43,10 +42,8 @@ export function IconBadgeAnchor({
         "relative inline-flex shrink-0 items-center justify-center overflow-visible",
         variant === "tab"
           ? "min-h-6 min-w-6 pt-1.5 pr-4"
-          : variant === "header-wide"
-            ? "size-5 mr-2.5"
-            : // Phones: leave room for the corner pill before the next icon.
-              "size-5 max-lg:mr-2",
+          : // Phones: leave room for the corner pill before the next icon.
+            "size-5 max-lg:mr-2",
         className,
       )}
     >
@@ -86,11 +83,8 @@ export function CartCountBadge({
       className={cn(
         "pointer-events-none absolute z-[1] leading-none",
         placement === "tab" && "right-0 top-0",
-        // Phones: the pill hangs off the icon's top-right corner, not over it.
-        placement === "header" &&
-          "-right-2.5 -top-2 max-lg:right-auto max-lg:left-[calc(100%-4px)]",
-        placement === "header-wide" &&
-          "right-0 top-0 translate-x-[55%] -translate-y-[45%]",
+        // The pill hangs off the icon's top-right corner, not over it.
+        placement === "header" && "-top-2 left-[calc(100%-4px)]",
         className,
       )}
     >
@@ -103,10 +97,8 @@ export function CartCountBadge({
           "flex items-center justify-center whitespace-nowrap rounded-full bg-brand font-mono font-medium leading-none text-paper tabular-nums",
           placement === "header" && "shadow-[0_0_0_1px_rgba(0,0,0,0.28)]",
           size === "sm"
-            ? "h-4 min-w-4 px-0.5 text-[0.6875rem]"
-            : placement === "header-wide"
-              ? "h-[0.9375rem] min-w-[0.9375rem] px-1 text-[0.6875rem]"
-              : "h-4 min-w-4 px-1 text-[0.6875rem]",
+            ? "h-3.5 min-w-3.5 px-0.5 text-[0.625rem]"
+            : "h-3.5 min-w-3.5 px-1 text-[0.625rem]",
         )}
       >
         {display}

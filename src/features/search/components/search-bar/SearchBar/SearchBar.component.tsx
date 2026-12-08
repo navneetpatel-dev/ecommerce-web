@@ -16,6 +16,8 @@ interface SearchBarProps {
   onDark?: boolean;
   /** Dropdown overlays input (desktop header). Inline flows below (mobile sheet). */
   panelLayout?: SearchPanelLayout;
+  /** The phone header: no box of its own; results hang below the whole bar. */
+  flush?: boolean;
   term: string;
   showPanel: boolean;
   /** Empty field with remembered terms — the panel shows the recent list. */
@@ -40,6 +42,7 @@ export function SearchBar({
   className,
   onDark = false,
   panelLayout = "dropdown",
+  flush = false,
   term,
   showPanel,
   showRecent,
@@ -58,7 +61,7 @@ export function SearchBar({
   onSelect,
 }: SearchBarProps) {
   const isInline = panelLayout === "inline";
-  const overlayDropdown = !isInline;
+  const overlayDropdown = !isInline && !flush;
   const [shellExpanded, setShellExpanded] = useState(false);
 
   const handleExitComplete = () => setShellExpanded(false);
@@ -70,7 +73,7 @@ export function SearchBar({
   }
 
   return (
-    <div className={cn(styles.root, className)}>
+    <div className={cn(flush ? styles.rootFlush : styles.root, className)}>
       {shellExpanded && overlayDropdown ? (
         <div className={styles.placeholderSpacer} aria-hidden />
       ) : null}
@@ -79,13 +82,14 @@ export function SearchBar({
         className={cn(
           styles.shellContainer,
           shellExpanded && overlayDropdown && styles.shellOverlay,
-          shellExpanded && styles.shellExpanded,
+          shellExpanded && !flush && styles.shellExpanded,
         )}
       >
         <SearchInput
           size={size}
           onDark={onDark}
           shellExpanded={shellExpanded}
+          flush={flush}
           term={term}
           showPanel={showPanel}
           activeIndex={activeIndex}
@@ -97,20 +101,22 @@ export function SearchBar({
           onSubmit={onSubmit}
         />
 
-        <SearchPanel
-          showPanel={showPanel}
-          term={term}
-          suggestions={suggestions}
-          activeIndex={activeIndex}
-          isFetching={isFetching}
-          isInline={isInline}
-          showRecent={showRecent}
-          recentSearches={recentSearches}
-          onSelectRecent={onSelectRecent}
-          onClearRecent={onClearRecent}
-          onSelect={onSelect}
-          onExitComplete={handleExitComplete}
-        />
+        <div className={flush ? styles.panelFlush : undefined}>
+          <SearchPanel
+            showPanel={showPanel}
+            term={term}
+            suggestions={suggestions}
+            activeIndex={activeIndex}
+            isFetching={isFetching}
+            isInline={isInline}
+            showRecent={showRecent}
+            recentSearches={recentSearches}
+            onSelectRecent={onSelectRecent}
+            onClearRecent={onClearRecent}
+            onSelect={onSelect}
+            onExitComplete={handleExitComplete}
+          />
+        </div>
       </div>
     </div>
   );

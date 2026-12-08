@@ -5,10 +5,6 @@ import { describe, expect, it } from "vitest";
 /** Where a shop's or product's name is drawn in a narrow column, and the key that styles it. */
 const NAMES: [string, RegExp][] = [
   [
-    "shared/styles/orders/vendorOrderComponents.styles.ts",
-    /vendorStripStyles = \{[^}]*?\n  name:\s*"([^"]*)"/,
-  ],
-  [
     "features/admin-dashboard/styles/analytics/analyticsRankedList.styles.ts",
     /itemLabel:\s*"([^"]*)"/,
   ],
@@ -36,5 +32,22 @@ describe("long shop and product names", () => {
     expect(classes).toContain("line-clamp-2");
     expect(classes).toContain("break-words");
     expect(classes).not.toContain("truncate");
+  });
+});
+
+describe("shop pills", () => {
+  it("stay on one line, so cards and rows line up", () => {
+    const source = readFileSync(
+      path.resolve(
+        __dirname,
+        "../..",
+        "..",
+        "shared/styles/orders/vendorOrderComponents.styles.ts",
+      ),
+      "utf8",
+    );
+    expect(source).toMatch(
+      /vendorStripStyles = \{[^}]*?\n {2}name:\s*"[^"]*\btruncate\b/,
+    );
   });
 });

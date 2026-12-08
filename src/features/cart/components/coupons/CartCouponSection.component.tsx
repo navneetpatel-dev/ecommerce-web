@@ -1,16 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { Button } from "@/shared/components/ui/button";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { Input } from "@/shared/components/ui/input";
 import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/shared/components/ui/accordion";
 import { LABELS } from "@/shared/constants/labels";
 import type {
   AppliedCouponSummary,
@@ -19,6 +13,7 @@ import type {
 } from "@/shared/api/types";
 import { InactiveCouponsList } from "./InactiveCouponsList.component";
 import { AppliedCouponChips } from "./AppliedCouponChips.component";
+import { CartOfferTabs } from "../offers/CartOfferTabs.component";
 import { EligibleOffersList } from "../offers/EligibleOffersList.component";
 import { useCartCouponSection } from "../../hooks/coupons/useCartCouponSection.hook";
 import { cartCouponSectionStyles as styles } from "../../styles/coupons/cartCouponSection.styles";
@@ -42,6 +37,10 @@ interface CartCouponSectionProps {
   onRemoveCoupon: (code?: string) => void;
   onApplyEligible: (code: string) => void;
   compact?: boolean;
+  /** Just the list, where the caller already titles and scrolls it (the drawer's fold). */
+  plainOffers?: boolean;
+  /** For the cashback tab beside the coupons. */
+  cashbackCategoryIds?: ReadonlyArray<string | null | undefined>;
 }
 
 export function CartCouponSection({
@@ -63,11 +62,13 @@ export function CartCouponSection({
   onRemoveCoupon,
   onApplyEligible,
   compact,
+  plainOffers = false,
+  cashbackCategoryIds = [],
 }: CartCouponSectionProps) {
+  const inputId = useId();
   const {
     chips,
     unusedOffers,
-    offersLabel,
     applyDisabled,
     handleInputChange,
     handleInputKeyDown,
@@ -114,10 +115,10 @@ export function CartCouponSection({
 
   return (
     <div className={styles.root(compact)}>
-      <FormFieldFrame label={LABELS.couponCodeLabel} htmlFor="cart-coupon-code">
+      <FormFieldFrame label={LABELS.couponCodeLabel} htmlFor={inputId}>
         <div className={styles.inputRow}>
           <Input
-            id="cart-coupon-code"
+            id={inputId}
             maxLength={64}
             placeholder={LABELS.couponCodePlaceholder}
             className={styles.input}
@@ -173,16 +174,15 @@ export function CartCouponSection({
         </p>
       )}
 
-      <Accordion type="single" collapsible>
-        <AccordionItem value="offers" className={styles.accordionItem}>
-          <AccordionTrigger className={styles.accordionTrigger(compact)}>
-            {offersLabel}
-          </AccordionTrigger>
-          <AccordionContent className={styles.accordionContent}>
-            {offersContent}
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
+      {plainOffers ? (
+        offersContent
+      ) : (
+        <CartOfferTabs
+          couponCount={unusedOffers.length}
+          coupons={offersContent}
+          categoryIds={cashbackCategoryIds}
+        />
+      )}
     </div>
   );
 }

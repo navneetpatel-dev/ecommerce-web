@@ -5,7 +5,7 @@ import { useEffect, type RefObject } from "react";
 /**
  * Global shortcut into the header search input: Cmd/Ctrl+K from anywhere, or
  * "/" while not typing in a field. No-ops when no header input is mounted
- * (mobile shows search via the tab bar instead).
+ * (phones open search from the header icon instead).
  */
 export function useSearchHotkey(inputRef: RefObject<HTMLInputElement | null>) {
   useEffect(() => {

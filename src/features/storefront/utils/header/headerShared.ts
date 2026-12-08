@@ -1,8 +1,8 @@
 export const HEADER_ICON_BTN =
   "relative !overflow-visible [&_svg]:!size-5 max-sm:h-9 max-sm:w-9 max-sm:min-h-9 max-sm:max-h-9";
 
-/** Phones: the wallet button grows to fit the amount shown beside its icon. */
-export const HEADER_WIDE_BADGE_BTN = "mr-1.5";
+/** Room on the right for the wallet amount, which is wider than its icon. */
+export const HEADER_WALLET_BTN = "mr-4";
 
 /**
  * Box geometry of the account menu trigger, shared with its skeleton so the two

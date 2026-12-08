@@ -1,6 +1,6 @@
 export const heroSectionStyles = {
   section:
-    "storefront-container relative outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
+    "storefront-container relative outline-none max-md:!px-0 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
   srOnly: "sr-only",
   slideWrapper:
     "relative overflow-hidden min-h-[min(78vh,640px)] md:min-h-[min(82vh,720px)]",

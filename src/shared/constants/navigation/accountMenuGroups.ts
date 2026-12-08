@@ -12,8 +12,8 @@ export interface AccountMenuGroup {
 }
 
 /**
- * Shopper pages the desktop account menu leads to, above the profile sections.
- * Before, these were only reachable from Profile > Orders.
+ * Shopper pages listed by the desktop account menu and by the phone Account page, so
+ * neither can offer something the other lacks.
  */
 export const SHOPPER_MENU_GROUPS: readonly AccountMenuGroup[] = [
   {

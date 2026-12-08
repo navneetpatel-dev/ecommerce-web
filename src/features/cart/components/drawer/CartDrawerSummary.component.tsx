@@ -1,7 +1,7 @@
 "use client";
 
+import { CartDrawerOffers } from "./CartDrawerOffers.component";
 import { CartDrawerCouponNotice } from "./CartDrawerCouponNotice.component";
-import Link from "next/link";
 import { LABELS } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { Button } from "@/shared/components/ui/button";
@@ -9,53 +9,12 @@ import { MoneyAmount } from "@/shared/components/display/MoneyAmount.component";
 import { AmountsUnavailableNotice } from "@/shared/components/notices/AmountsUnavailableNotice.component";
 import { OrderTaxShippingBreakdown } from "@/shared/components/orders/OrderTaxShippingBreakdown.component";
 import { InlineAmountSkeleton } from "@/shared/components/Skeletons/InlineAmountSkeleton.component";
-import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { useCartDrawerDetails } from "../../hooks/drawer/useCartDrawerDetails.hook";
+import { CartSummaryLink } from "./CartSummaryLink.component";
 import { CartMutationError } from "./CartMutationError.component";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import { cartDrawerStyles as styles } from "../../styles/drawer/cartDrawer.styles";
-
-interface CartSummaryLinkProps {
-  href: string;
-  label: string;
-  disabled: boolean;
-  onClose: () => void;
-  variant?: "default" | "outline";
-}
-
-function CartSummaryLink({
-  href,
-  label,
-  disabled,
-  onClose,
-  variant = "default",
-}: CartSummaryLinkProps) {
-  const linkButton = disabled ? (
-    <Button
-      type="button"
-      variant={variant}
-      className={styles.fullWidthButton}
-      disabled
-    >
-      {label}
-    </Button>
-  ) : (
-    <Button asChild variant={variant} className={styles.fullWidthButton}>
-      <Link href={href} onClick={onClose}>
-        {label}
-      </Link>
-    </Button>
-  );
-
-  return (
-    <DisabledActionHint
-      disabled={disabled}
-      message={LABELS.cartUpdatingActionHint}
-      block
-    >
-      {linkButton}
-    </DisabledActionHint>
-  );
-}
 
 interface CartDrawerSummaryProps {
   /** Server-computed preview; the drawer only renders the fields it shows. */
@@ -95,6 +54,8 @@ export function CartDrawerSummary({
   hasUnavailableItems = false,
   onClose,
 }: CartDrawerSummaryProps) {
+  const details = useCartDrawerDetails();
+  const DetailsIcon = details.expanded ? ChevronDown : ChevronUp;
   const amountsPending = pendingLineTotals && !amountsUnavailable;
   const totalRefreshing = total == null || amountsPending || totalsFetching;
   const dismissMutationError = onDismissMutationError ?? (() => undefined);
@@ -129,7 +90,6 @@ export function CartDrawerSummary({
           </dd>
         </div>
         {couponSavingsElement}
-        <CartDrawerCouponNotice />
         <OrderTaxShippingBreakdown
           className={styles.taxShippingBreakdown}
           pending={amountsPending}
@@ -159,34 +119,57 @@ export function CartDrawerSummary({
 
   return (
     <div className={styles.summaryContainer}>
-      <CartMutationError
-        message={mutationError}
-        onDismiss={dismissMutationError}
-      />
-      {previewElement}
+      <div className={styles.summaryDetails}>
+        <CartMutationError
+          message={mutationError}
+          onDismiss={dismissMutationError}
+        />
+        <CartDrawerCouponNotice />
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className={styles.detailsToggle}
+          aria-expanded={details.expanded}
+          onClick={details.toggle}
+        >
+          {details.toggleLabel}
+          <DetailsIcon aria-hidden />
+        </Button>
+        <div className={styles.details(details.expanded)}>
+          <div className={styles.detailsBody}>{previewElement}</div>
+        </div>
 
-      <div className={styles.totalRow}>
-        <span className={styles.totalLabel}>{LABELS.total}</span>
-        <span className={styles.totalValue}>
-          <MoneyAmount
-            value={total}
-            pending={totalRefreshing}
-            unavailable={amountsUnavailable}
-            fallbackClassName={styles.totalFallback}
-          />
-        </span>
+        <div className={styles.totalRow}>
+          <span className={styles.totalLabel}>{LABELS.total}</span>
+          <span className={styles.totalValue}>
+            <MoneyAmount
+              value={total}
+              pending={totalRefreshing}
+              unavailable={amountsUnavailable}
+              fallbackClassName={styles.totalFallback}
+            />
+          </span>
+        </div>
+        <div className={styles.details(details.expanded)}>
+          <div className={styles.detailsBody}>
+            <CartDrawerOffers />
+          </div>
+        </div>
       </div>
 
-      {unavailableNoticeElement}
-      {checkoutActionElement}
+      <div className={styles.summaryActions}>
+        {unavailableNoticeElement}
+        {checkoutActionElement}
 
-      <CartSummaryLink
-        href={PATHS.cart}
-        label={LABELS.viewFullCart}
-        disabled={isCartMutating}
-        onClose={onClose}
-        variant="outline"
-      />
+        <CartSummaryLink
+          href={PATHS.cart}
+          label={LABELS.viewFullCart}
+          disabled={isCartMutating}
+          onClose={onClose}
+          variant="outline"
+        />
+      </div>
     </div>
   );
 }

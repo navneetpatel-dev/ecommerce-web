@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { CardQuantityControl } from "../CardQuantityControl.component";
-import { cn } from "@/shared/utils/dom/cn";
 import { PRODUCT_CARD_STYLES } from "../../../styles/card/productCard.styles";
 
 const controlMotion = {
@@ -15,7 +14,6 @@ const controlMotion = {
 };
 
 interface CardControlsProps {
-  variant: "overlay" | "mobile";
   inCart: boolean;
   isAddingToCart: boolean;
   cartQuantity: number;
@@ -26,7 +24,6 @@ interface CardControlsProps {
 }
 
 export function CardControls({
-  variant,
   inCart,
   isAddingToCart,
   cartQuantity,
@@ -64,11 +61,7 @@ export function CardControls({
         >
           <Button
             size="sm"
-            variant={variant === "mobile" ? "secondary" : "default"}
-            className={cn(
-              PRODUCT_CARD_STYLES.controlButtonBase,
-              variant === "overlay" && PRODUCT_CARD_STYLES.controlButtonOverlay,
-            )}
+            className={PRODUCT_CARD_STYLES.controlButton}
             disabled={isAddingToCart}
             onClick={handleAddClick}
           >

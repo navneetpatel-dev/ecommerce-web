@@ -38,8 +38,11 @@ export function useCartCoupons({
   const cartSignature = (cart?.items ?? [])
     .map((item) => `${item.variantId}:${item.quantity}`)
     .join(",");
+  const appliedCodes = (cart?.appliedCoupons ?? [])
+    .map((coupon) => coupon.code)
+    .join(",");
   const { eligible, eligibleLoading, eligibleError, loadEligible } =
-    useCouponEligibility(enabled, hasItems, cartSignature);
+    useCouponEligibility(enabled, hasItems, `${cartSignature}|${appliedCodes}`);
 
   const cartApplied = cart?.appliedCoupon ?? null;
   const displayCode = cartApplied?.code ?? null;

@@ -7,6 +7,11 @@ import { apiClient } from "@/shared/api/client/client";
 import { API } from "@/shared/constants/apiRoutes";
 import { formatDateTime } from "@/shared/utils/formatting/formatDate";
 import { cn } from "@/shared/utils/dom/cn";
+import {
+  CartCountBadge,
+  IconBadgeAnchor,
+} from "@/shared/components/badges/CartCountBadge.component";
+import { HOVER_ON_SURFACE } from "@/shared/styles/interaction.styles";
 
 export interface InAppNotificationItem {
   id: string;
@@ -88,14 +93,18 @@ export function InAppNotificationsBell() {
           void load();
         }}
         aria-label="Notifications"
-        className="relative inline-flex size-9 items-center justify-center rounded-full border border-line bg-surface text-ink-muted hover:text-ink hover:border-line-strong transition-colors cursor-pointer"
-      >
-        <Bell className="size-4" aria-hidden="true" />
-        {unreadCount > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 inline-flex min-w-4 h-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-paper">
-            {unreadCount > 9 ? "9+" : unreadCount}
-          </span>
+        className={cn(
+          "relative inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink transition-colors max-sm:size-9",
+          HOVER_ON_SURFACE,
         )}
+      >
+        <IconBadgeAnchor>
+          <Bell className="size-5" aria-hidden="true" />
+          <CartCountBadge
+            count={unreadCount}
+            label={unreadCount > 9 ? "9+" : undefined}
+          />
+        </IconBadgeAnchor>
       </button>
 
       {open && (

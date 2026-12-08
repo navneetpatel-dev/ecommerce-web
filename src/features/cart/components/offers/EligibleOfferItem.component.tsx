@@ -33,7 +33,7 @@ export function EligibleOfferItem({
         variant="outline"
         className={styles.offerButton}
         onClick={handleApply}
-        disabled={couponPending || offer.locked}
+        disabled={couponPending}
       >
         {offer.actionLabel}
       </Button>

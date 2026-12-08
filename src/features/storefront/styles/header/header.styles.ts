@@ -8,20 +8,18 @@ export const headerStyles = {
     "sticky top-0 z-40 overflow-visible transition-all duration-200 h-[calc(3.5rem+env(safe-area-inset-top,0px))] pt-[env(safe-area-inset-top,0px)] lg:h-[calc(72px+env(safe-area-inset-top,0px))]",
   headerSolid: "bg-surface border-b border-line shadow-elevation-1",
   container:
-    "flex h-full w-full flex-nowrap items-center gap-1.5 px-4 sm:gap-3 md:px-6 lg:gap-4 2xl:gap-6 2xl:px-8",
+    "flex h-full w-full flex-nowrap items-center gap-1.5 px-4 sm:gap-3 md:px-6 lg:gap-4 2xl:gap-6 2xl:px-8 max-[359px]:px-2",
   brandName:
-    "min-w-0 shrink truncate text-[1.25rem] font-display font-semibold leading-none max-[399px]:text-[1.125rem] sm:text-[1.5rem] lg:text-[1.625rem] xl:text-[1.75rem]",
+    "min-w-0 shrink truncate text-[1.25rem] font-display font-semibold leading-none max-[399px]:text-[1.125rem] max-[359px]:text-[1rem] sm:text-[1.5rem] lg:text-[1.625rem] xl:text-[1.75rem]",
   brandNameSolid: "text-brand",
   spacer: "hidden flex-1 xl:block",
   actionsNav:
-    "ml-auto flex shrink-0 items-center gap-1.5 overflow-visible sm:gap-2",
+    "ml-auto flex shrink-0 items-center gap-2 overflow-visible min-[360px]:gap-4",
 
-  // Phones: the shop name needs the room, so the theme switch lives in the menu
-  // drawer. Workspace headers have no drawer and keep it at icon-button size.
-  themeToggleInDrawer: "max-sm:hidden",
-  themeToggleCompact: "max-sm:h-9 max-sm:min-h-9 max-sm:w-9",
-  /** Narrowest phones, signed-in shoppers only: the drawer also lists Wishlist. */
-  wishlistInDrawer: "max-[359px]:hidden",
+  // The amount starts just off the icon, like every other count pill.
+  walletAnchor: "max-lg:mr-0",
+  walletAmount:
+    "pointer-events-none absolute -top-2 left-[calc(100%-4px)] whitespace-nowrap rounded-full bg-brand px-1 font-mono text-[0.625rem] font-medium leading-[0.875rem] text-paper tabular-nums",
 
   // Skeletons
   iconButtonBox: "h-11 w-11 shrink-0 rounded-md max-sm:h-9 max-sm:w-9",
@@ -40,11 +38,11 @@ export const headerStyles = {
   navCategoriesIconSlot: "size-4",
   navLinkText:
     "inline-block whitespace-nowrap px-3 py-2 text-body-sm font-medium",
-  searchSkeletonWrapper: "mx-auto hidden min-w-[10rem] max-w-xl flex-1 xl:flex",
+  searchSkeletonWrapper: "mx-auto hidden min-w-0 max-w-xl flex-1 md:flex",
   searchSkeletonInput: "h-11 w-full rounded-full",
   menuButtonSkeleton:
     "-ml-2 h-11 w-11 shrink-0 rounded-md xl:hidden max-sm:h-9 max-sm:w-9",
-  searchButtonSkeleton: "hidden lg:block xl:hidden",
+  searchButtonSkeleton: "md:hidden",
 
   // Desktop Primary Nav
   desktopNav: "hidden xl:flex items-center gap-1",
@@ -55,7 +53,7 @@ export const headerStyles = {
   primaryLink:
     "whitespace-nowrap px-3 py-2 rounded-md text-body-sm font-medium transition-colors",
   primaryLinkSolid: `text-ink ${HOVER_ON_SURFACE}`,
-  searchWrapper: "hidden xl:flex flex-1 max-w-xl mx-auto min-w-[10rem]",
+  searchWrapper: "mx-auto hidden min-w-0 max-w-xl flex-1 md:flex",
 
   // Account Section
   loginLink:
@@ -70,6 +68,7 @@ export const headerStyles = {
   dashboardLinkSolid: "text-brand hover:bg-brand-subtle",
 
   // Account Menu
+  accountDesktopOnly: "max-lg:hidden",
   triggerSvgSize: "[&_svg]:!size-[0.875rem] sm:[&_svg]:!size-3",
   triggerSolid: `border-line bg-surface ${HOVER_ON_SURFACE}`,
   avatar: "size-7 border-0 sm:size-8 sm:border sm:border-line/70",

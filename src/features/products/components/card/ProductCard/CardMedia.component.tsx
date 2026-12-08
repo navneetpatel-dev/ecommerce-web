@@ -5,6 +5,7 @@ import { ImageViewerTrigger } from "@/shared/components/ImageGallery/ImageViewer
 import { Heart } from "lucide-react";
 import type { ProductListItem } from "@/shared/api/types";
 import { MediaImage } from "@/shared/components/media/MediaImage.component";
+import { DiscountBadge } from "@/shared/components/badges/DiscountBadge.component";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -25,6 +26,8 @@ interface CardMediaProps {
   cartQuantity: number;
   maxQuantity: number;
   quickAddLabel: string;
+  /** Set when the product is shown below its MRP. */
+  discountPercent?: number;
   onPrefetch?: () => void;
   onToggleWishlist?: () => void;
   onAddToCart?: () => void;
@@ -43,6 +46,7 @@ export function CardMedia({
   cartQuantity,
   maxQuantity,
   quickAddLabel,
+  discountPercent = 0,
   onPrefetch,
   onToggleWishlist,
   onAddToCart,
@@ -89,11 +93,16 @@ export function CardMedia({
           onUnavailableChange={onUnavailableChange}
         />
 
-        {isLowStock && (
-          <span className={CARD_MEDIA_STYLES.lowStockBadge}>
-            {formatLabel(LABELS.lowStockLeft, { count: product.stock })}
-          </span>
-        )}
+        <span className={CARD_MEDIA_STYLES.badges}>
+          {discountPercent > 0 && (
+            <DiscountBadge>-{discountPercent}%</DiscountBadge>
+          )}
+          {isLowStock && (
+            <span className={CARD_MEDIA_STYLES.lowStockBadge}>
+              {formatLabel(LABELS.lowStockLeft, { count: product.stock })}
+            </span>
+          )}
+        </span>
 
         {isOutOfStock && (
           <div className={CARD_MEDIA_STYLES.outOfStockOverlay}>
@@ -125,7 +134,6 @@ export function CardMedia({
       {canQuickAdd && (
         <div className={CARD_MEDIA_STYLES.quickAddOverlay(inCart)}>
           <CardControls
-            variant="overlay"
             inCart={inCart}
             isAddingToCart={isAddingToCart}
             cartQuantity={cartQuantity}

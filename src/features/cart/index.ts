@@ -20,4 +20,5 @@ export {
   patchExistingCartItemQuantity,
   patchRemoveCartItem,
 } from "./utils/line-item/cartDisplay.utils";
+export { CartSummaryOffers } from "./components/offers/CartSummaryOffers.component";
 export { InactiveCouponsList } from "./components/coupons/InactiveCouponsList.component";

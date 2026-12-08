@@ -1,5 +1,5 @@
 export const ORDER_SUMMARY_ITEMS_LIST_STYLES = {
-  root: "min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-4 md:px-6",
+  root: "space-y-5 px-5 py-4 md:px-6",
   itemsList: "mt-3 space-y-3",
   itemRow: "flex gap-3",
   imageWrapper:

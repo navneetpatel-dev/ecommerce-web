@@ -3,6 +3,15 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CartDrawerSummary } from "../CartDrawerSummary.component";
 
+// Offers load their own data and are not part of these actions.
+vi.mock("../CartDrawerOffers.component", () => ({
+  CartDrawerOffers: () => null,
+}));
+
+vi.mock("../CartDrawerCouponNotice.component", () => ({
+  CartDrawerCouponNotice: () => null,
+}));
+
 describe("CartDrawerSummary actions", () => {
   it("disables navigation with a tooltip while the cart is mutating", async () => {
     const user = userEvent.setup();

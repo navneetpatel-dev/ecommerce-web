@@ -11,8 +11,6 @@ export const mobileTabBarStyles = {
   skeletonIcon: "size-5 rounded-md",
   skeletonLabelW8: "h-2 w-8 rounded-sm",
   skeletonLabelW6: "h-2 w-6 rounded-sm",
-  searchButton:
-    "flex min-h-11 min-w-[3.25rem] flex-col items-center justify-center gap-0.5 overflow-visible px-2 py-1 text-ink-muted h-auto max-h-none w-auto hover:bg-transparent hover:text-ink-muted",
   cartButton:
     "flex min-h-11 min-w-[3.25rem] flex-col items-center justify-center gap-0.5 px-2 py-1 text-ink-muted h-auto max-h-none w-auto !overflow-visible hover:bg-transparent hover:text-ink-muted",
 } as const;

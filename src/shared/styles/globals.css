@@ -331,6 +331,20 @@ body {
   }
 }
 
+/* A scrollbar appearing must not move the content, so the page and every vertical
+   scroll area keep its space. Hidden-scrollbar areas reserve none. */
+html,
+[class*="overflow-y-auto"],
+[class*="overflow-auto"],
+[class*="overflow-y-scroll"] {
+  scrollbar-gutter: stable;
+}
+
+/* The page's space is already kept, so dialogs must not add it again when they lock. */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+}
+
 *::-webkit-scrollbar {
   width: 8px;
   height: 8px;

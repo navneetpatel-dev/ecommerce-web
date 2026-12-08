@@ -91,12 +91,11 @@ describe("responsive skeleton coverage", () => {
     expect(box.className).toContain("max-sm:h-9");
   });
 
-  it("shows the search placeholder only between lg and xl, like its button", () => {
+  it("shows the search placeholder below md, like its button", () => {
     const { container } = render(<HeaderSearchButtonSkeleton />);
     const box = container.firstElementChild as HTMLElement;
 
-    expect(box.className).toContain("lg:block");
-    expect(box.className).toContain("xl:hidden");
+    expect(box.className).toContain("md:hidden");
   });
 
   it("skeletons the search bar itself at xl and up", () => {
@@ -114,22 +113,22 @@ describe("MobileTabBar loading state", () => {
   const tabProps = {
     currentUser: null,
     onOpenCart: vi.fn(),
-    onOpenSearch: vi.fn(),
     cartItemCount: 4,
+    wishlistItemCount: 2,
   };
 
   it("renders the real tabs once resolved", () => {
     render(<MobileTabBar {...tabProps} />);
 
     expect(screen.getByLabelText("Cart, 4")).toBeInTheDocument();
-    expect(screen.getByLabelText("Search")).toBeInTheDocument();
+    expect(screen.getByLabelText("Wishlist, 2")).toBeInTheDocument();
   });
 
   it("replaces the session-dependent tabs while loading", () => {
     render(<MobileTabBar {...tabProps} isLoading />);
 
     expect(screen.queryByLabelText("Cart, 4")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("Search")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Wishlist, 2")).not.toBeInTheDocument();
     // Home is valid for everyone, so it stays usable throughout.
     expect(screen.getByText("Home")).toBeInTheDocument();
   });

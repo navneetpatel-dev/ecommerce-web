@@ -5,25 +5,20 @@ import { useEffect } from "react";
 let lockCount = 0;
 let savedScrollY = 0;
 let savedOverflow = "";
-let savedPaddingRight = "";
 let savedPosition = "";
 let savedTop = "";
 let savedWidth = "";
 
 function applyLock() {
-  const { body, documentElement } = document;
+  const { body } = document;
   savedScrollY = window.scrollY;
   savedOverflow = body.style.overflow;
-  savedPaddingRight = body.style.paddingRight;
   savedPosition = body.style.position;
   savedTop = body.style.top;
   savedWidth = body.style.width;
 
-  const scrollbarGap = window.innerWidth - documentElement.clientWidth;
+  // No padding for the missing scrollbar: `scrollbar-gutter` in globals.css keeps it.
   body.style.overflow = "hidden";
-  if (scrollbarGap > 0) {
-    body.style.paddingRight = `${scrollbarGap}px`;
-  }
   body.style.position = "fixed";
   body.style.top = `-${savedScrollY}px`;
   body.style.width = "100%";
@@ -32,7 +27,6 @@ function applyLock() {
 function releaseLock() {
   const { body } = document;
   body.style.overflow = savedOverflow;
-  body.style.paddingRight = savedPaddingRight;
   body.style.position = savedPosition;
   body.style.top = savedTop;
   body.style.width = savedWidth;

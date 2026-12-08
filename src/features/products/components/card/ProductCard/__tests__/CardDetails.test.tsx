@@ -30,35 +30,16 @@ const product: ProductListItem = {
 describe("CardDetails", () => {
   it("shows MRP only when the backend showMrp key is true", () => {
     const { rerender } = render(
-      <CardDetails
-        product={product}
-        price={118}
-        showMrp={false}
-        discountPercent={21}
-      />,
+      <CardDetails product={product} price={118} showMrp={false} />,
     );
     expect(screen.queryByText("₹150.00")).not.toBeInTheDocument();
 
-    rerender(
-      <CardDetails
-        product={product}
-        price={118}
-        showMrp
-        discountPercent={21}
-      />,
-    );
+    rerender(<CardDetails product={product} price={118} showMrp />);
     expect(screen.getByText("₹150.00")).toBeInTheDocument();
   });
 
   it("shows the GST-inclusive price, not the price before GST", () => {
-    render(
-      <CardDetails
-        product={product}
-        price={118}
-        showMrp={false}
-        discountPercent={21}
-      />,
-    );
+    render(<CardDetails product={product} price={118} showMrp={false} />);
     expect(screen.getByText("₹118.00")).toBeInTheDocument();
     expect(screen.queryByText("₹100.00")).not.toBeInTheDocument();
   });

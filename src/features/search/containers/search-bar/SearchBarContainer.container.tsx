@@ -8,10 +8,11 @@ interface SearchBarContainerProps {
   size?: "lg" | "sm";
   className?: string;
   onDark?: boolean;
-  /** Dropdown overlay for desktop header; inline list for mobile bottom sheet. */
+  /** Dropdown overlays what is below; inline flows in the page. */
   panelLayout?: SearchPanelLayout;
-  /** e.g. close the mobile search sheet after navigating to results */
+  /** e.g. close the phone header search after navigating to results */
   onAfterSubmit?: () => void;
+  flush?: boolean;
 }
 
 export function SearchBarContainer({
@@ -20,6 +21,7 @@ export function SearchBarContainer({
   onDark,
   panelLayout = "dropdown",
   onAfterSubmit,
+  flush,
 }: SearchBarContainerProps) {
   const search = useSearchNavigation(onAfterSubmit);
 
@@ -29,6 +31,7 @@ export function SearchBarContainer({
       className={className}
       onDark={onDark}
       panelLayout={panelLayout}
+      flush={flush}
       term={search.term}
       showPanel={search.showPanel}
       showRecent={search.showRecent}

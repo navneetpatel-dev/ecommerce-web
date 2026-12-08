@@ -24,10 +24,6 @@ export const reports2Labels = {
   moveToCart: "Move to cart",
   profile: "Profile",
   account: "Account",
-  themeLight: "Light",
-  themeDark: "Dark",
-  themeSwitchToLight: "Switch to light theme",
-  themeSwitchToDark: "Switch to dark theme",
   openAccountMenu: "Open account menu",
   browseCategories: "Browse categories",
   remove: "Remove",
@@ -120,11 +116,6 @@ export const reports2Labels = {
   moreCategoriesCount: "+{count} more",
   privacyPreferences: "Preferences",
   privacyAndData: "Privacy & data",
-  appearance: "Appearance",
-  appearanceHintCustomer:
-    "Light or dark for the storefront. Saved on this device.",
-  appearanceHintWorkspace:
-    "Light or dark for the admin and vendor consoles. Saved on this device.",
   downloadMyData: "Download my data",
   downloadMyDataHintCustomer:
     "Export a JSON copy of your profile, addresses, orders, reviews, returns, and wishlist.",
