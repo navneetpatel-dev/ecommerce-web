@@ -5,6 +5,7 @@ import { Skeleton } from "@/shared/components/ui/skeleton";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { adminPanelStyles as panel } from "../../styles/controls/adminDetailLayout.styles";
 import { useCustomerAddresses } from "../../api/controls/customerControls.queries";
+import { AddCustomerAddressAction } from "./AddCustomerAddressAction.component";
 import { CustomerAddressList } from "./CustomerAddressList.component";
 import { AdminSectionCard } from "./AdminSectionCard.component";
 
@@ -26,6 +27,7 @@ export function CustomerAddressesTab({
       title={copy.title}
       icon={MapPin}
       hint={copy.hint}
+      actions={readOnly ? null : <AddCustomerAddressAction userId={userId} />}
       error={query.error}
       errorFallback={copy.loadFailed}
       onRetry={query.refetch}

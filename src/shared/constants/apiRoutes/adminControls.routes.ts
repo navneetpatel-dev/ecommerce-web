@@ -56,6 +56,8 @@ export const adminUserControlsRoutes = {
   assistedOrders: (id: string) => `/api/users/${id}/assisted-orders`,
   supportCoupon: (id: string) => `/api/users/${id}/support-coupon`,
   contentCounts: (id: string) => `/api/users/${id}/content-counts`,
+  contentItems: (id: string, query = "") =>
+    `/api/users/${id}/content-items${q(query)}`,
   moderateContent: (id: string) => `/api/users/${id}/moderate-content`,
 } as const;
 

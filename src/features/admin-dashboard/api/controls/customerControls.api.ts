@@ -11,7 +11,10 @@ import type {
   AssistedOrderPayload,
   CashbackView,
   ContentCounts,
+  CreateAddressPayload,
   CustomerCart,
+  CustomerContentItem,
+  CustomerContentKind,
   CustomerReturn,
   CustomerTicket,
   EditAddressPayload,
@@ -54,6 +57,8 @@ export const customerViewsApi = {
 
 export const customerAddressApi = {
   list: (id: string) => apiClient.get<AdminAddress[]>(route.addresses(id)),
+  create: (id: string, payload: CreateAddressPayload) =>
+    apiClient.post<AdminAddress>(route.addresses(id), payload),
   edit: (id: string, addressId: string, payload: EditAddressPayload) =>
     apiClient.patch<AdminAddress>(route.address(id, addressId), payload),
   verify: (id: string, addressId: string) =>
@@ -122,6 +127,28 @@ export const customerCartApi = {
 
 export const customerModerationApi = {
   counts: (id: string) => apiClient.get<ContentCounts>(route.contentCounts(id)),
+  items: async (
+    id: string,
+    params: {
+      kind: CustomerContentKind;
+      status?: string;
+      page: number;
+      limit?: number;
+    },
+  ) =>
+    unwrapPaginatedList(
+      await apiClient.getWithResponse<CustomerContentItem[]>(
+        route.contentItems(
+          id,
+          buildSearchParams({
+            kind: params.kind,
+            ...(params.status ? { status: params.status } : {}),
+            page: params.page,
+            limit: params.limit ?? 10,
+          }).toString(),
+        ),
+      ),
+    ),
   moderate: (id: string, payload: ModerateContentPayload) =>
     apiClient.post<ContentCounts>(route.moderateContent(id), payload),
 };

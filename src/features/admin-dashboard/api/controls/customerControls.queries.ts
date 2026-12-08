@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import type { CustomerContentKind } from "../../types/controls/customerControls.types";
 import {
   customerAddressApi,
   customerCartApi,
@@ -16,6 +17,12 @@ export const customerControlKeys = {
   addresses: (id: string) => ["admin", "cust-addresses", id] as const,
   cart: (id: string) => ["admin", "cust-cart", id] as const,
   counts: (id: string) => ["admin", "cust-counts", id] as const,
+  contentItems: (
+    id: string,
+    kind: CustomerContentKind,
+    status: string,
+    page: number,
+  ) => ["admin", "cust-content-items", id, kind, status, page] as const,
 };
 
 export const useCustomerReturns = (id: string, page: number) =>
@@ -55,4 +62,22 @@ export const useContentCounts = (id: string) =>
   useQuery({
     queryKey: customerControlKeys.counts(id),
     queryFn: () => customerModerationApi.counts(id),
+  });
+
+export const useCustomerContentItems = (
+  id: string,
+  kind: CustomerContentKind,
+  status: string,
+  page: number,
+) =>
+  useQuery({
+    queryKey: customerControlKeys.contentItems(id, kind, status, page),
+    queryFn: () =>
+      customerModerationApi.items(id, {
+        kind,
+        status: status || undefined,
+        page,
+        limit: 10,
+      }),
+    placeholderData: (previous) => previous,
   });

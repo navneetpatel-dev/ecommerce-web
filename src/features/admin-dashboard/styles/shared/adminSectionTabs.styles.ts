@@ -14,15 +14,15 @@ export const adminSectionTabsStyles = {
     "flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4",
   tabsRight: "min-w-0 lg:shrink-0",
   tabsList: cn(
-    "flex h-auto min-h-11 w-full max-w-full flex-wrap items-center justify-start gap-1 overflow-visible rounded-xl border border-line-strong",
+    "scrollbar-none flex min-h-11 w-full max-w-full flex-nowrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-xl border border-line-strong",
     "bg-paper p-1",
   ),
   tabsListCompact: cn(
-    "flex h-auto min-h-10 w-full max-w-full flex-wrap items-center justify-start gap-1 overflow-visible rounded-xl border border-line",
+    "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-xl border border-line",
     "bg-paper p-1 lg:w-fit",
   ),
   tabsListCompactWrapping: cn(
-    "flex h-auto min-h-10 w-full max-w-full flex-wrap items-center justify-start gap-1 overflow-visible rounded-xl border border-line",
+    "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-xl border border-line",
     "bg-paper p-1 xl:w-fit",
   ),
   tabTrigger: cn(

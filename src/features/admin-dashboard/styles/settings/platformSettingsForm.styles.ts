@@ -18,7 +18,7 @@ export const platformSettingsFormStyles = {
     "flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between",
   tabsRoot: "min-w-0",
   tabsList:
-    "h-auto flex-wrap justify-start gap-1 rounded-md border border-line-strong bg-paper p-1",
+    "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-md border border-line-strong bg-paper p-1",
   tabTrigger:
     "group gap-1.5 rounded-sm border-0 border-b-0 px-3 py-1.5 text-body-sm text-ink-muted hover:text-ink data-[state=active]:bg-brand data-[state=active]:text-paper data-[state=active]:hover:bg-brand-hover",
   tabCountBadge:

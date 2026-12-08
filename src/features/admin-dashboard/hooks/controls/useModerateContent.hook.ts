@@ -45,6 +45,9 @@ export function useModerateContent(userId: string) {
         queryKey: customerControlKeys.counts(userId),
       });
       void qc.invalidateQueries({
+        queryKey: ["admin", "cust-content-items", userId],
+      });
+      void qc.invalidateQueries({
         queryKey: ["admin", "activity", "user", userId],
       });
     },

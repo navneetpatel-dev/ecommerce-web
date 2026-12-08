@@ -72,6 +72,12 @@ function activityMeta(action: string): {
 export function AdminActivityItem({ entry }: { entry: ActivityEntry }) {
   const view = describeActivity(entry);
   const { icon: Icon, tone } = activityMeta(entry.action);
+  const badgeClass =
+    view.badge?.tone === "positive"
+      ? styles.badgePositive
+      : view.badge?.tone === "negative"
+        ? styles.badgeNegative
+        : styles.badgeNeutral;
   return (
     <li className={styles.item}>
       <span className={cn(styles.iconWrap, styles.iconTone[tone])} aria-hidden>
@@ -79,7 +85,12 @@ export function AdminActivityItem({ entry }: { entry: ActivityEntry }) {
       </span>
       <div className={styles.body}>
         <div className={styles.headline}>
-          <span className={styles.title}>{view.title}</span>
+          <div className={styles.titleRow}>
+            <span className={styles.title}>{view.title}</span>
+            {view.badge ? (
+              <span className={badgeClass}>{view.badge.label}</span>
+            ) : null}
+          </div>
           <time className={styles.time} dateTime={entry.createdAt}>
             {formatDateTime(entry.createdAt)}
           </time>

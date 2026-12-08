@@ -19,7 +19,14 @@ export const adminActivityStyles = {
   icon: "size-4",
   body: "min-w-0 flex-1 space-y-1.5",
   headline: "flex flex-wrap items-baseline justify-between gap-2",
+  titleRow: "flex flex-wrap items-center gap-2",
   title: "text-body-sm font-medium text-ink",
+  badgePositive:
+    "inline-flex items-center rounded-md border border-success/35 bg-success-subtle px-2 py-0.5 text-caption font-semibold tabular-nums text-success",
+  badgeNegative:
+    "inline-flex items-center rounded-md border border-danger/35 bg-danger-subtle px-2 py-0.5 text-caption font-semibold tabular-nums text-danger",
+  badgeNeutral:
+    "inline-flex items-center rounded-md border border-line-strong bg-paper px-2 py-0.5 font-mono text-caption font-medium text-ink",
   time: "text-caption text-ink-muted tabular-nums",
   detail: "break-words text-body-sm text-ink-muted",
   tags: "flex flex-wrap gap-1.5 text-caption text-ink-muted",

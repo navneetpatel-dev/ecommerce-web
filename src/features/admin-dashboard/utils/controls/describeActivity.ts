@@ -1,73 +1,9 @@
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
 import { formatDate } from "@/shared/utils/formatting/formatDate";
+import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import type { ActivityEntry } from "../../types/controls/adminControls.types";
-
-const TITLES: Record<string, string> = {
-  USER_STATUS_UPDATED: "Account status changed",
-  USER_BLOCK_EXPIRED: "Block ended automatically",
-  USER_FORCE_LOGOUT: "Signed out everywhere",
-  USER_FORCE_PASSWORD_RESET: "Password reset forced",
-  USER_SESSION_REVOKED: "A session was ended",
-  USER_DELETED: "Account deleted",
-  VENDOR_APPROVE: "Store approved",
-  VENDOR_REJECT: "Application rejected",
-  VENDOR_CHANGES_REQUESTED: "Changes requested on the application",
-  VENDOR_RESUBMITTED: "Application sent for review again",
-  VENDOR_REOPENED: "Application reopened",
-  VENDOR_ADJUSTMENT_ADDED: "Adjustment recorded",
-  VENDOR_ADJUSTMENT_VOIDED: "Adjustment cancelled",
-  VENDOR_CATEGORY_APPROVED: "Category approved",
-  VENDOR_CATEGORY_REJECTED: "Category declined",
-  VENDOR_PRODUCT_LIMIT_CHANGED: "Product limit changed",
-  VENDOR_BANNED: "Store banned",
-  VENDOR_UNBANNED: "Store ban lifted",
-  COMMISSION_RATE_SCHEDULED: "Commission change scheduled",
-  COMMISSION_RATE_CHANGED: "Commission rate changed",
-  COMMISSION_RATE_CHANGE_CANCELLED: "Scheduled commission change cancelled",
-  VENDOR_STRIKE_ISSUED: "Strike recorded",
-  VENDOR_STRIKE_REVOKED: "Strike revoked",
-  VENDOR_SUSPEND: "Store suspended",
-  VENDOR_UNSUSPEND: "Store unsuspended",
-  VENDOR_SUSPEND_ORDERS_CANCELLED: "Open orders cancelled on suspension",
-  VENDOR_SUSPENSION_EXPIRED: "Suspension ended automatically",
-  VENDOR_FORCE_LOGOUT: "All logins signed out",
-  VENDOR_PAYOUT_HOLD: "Payouts put on hold",
-  VENDOR_PAYOUT_RELEASED: "Payouts released",
-  VENDOR_BANK_CHANGED: "Bank account changed",
-  PAYOUTS_PROCESSED: "Payout run",
-  VENDOR_DELETED: "Store deleted",
-  IMPERSONATION_STARTED: "Support session started",
-  IMPERSONATION_STOPPED: "Support session ended",
-  ADMIN_NOTE_ADDED: "Note added",
-  ADMIN_NOTE_UPDATED: "Note changed",
-  ADMIN_NOTE_DELETED: "Note deleted",
-  ADMIN_TAGS_UPDATED: "Tags changed",
-  ADMIN_MESSAGE_SENT: "Message sent",
-  USER_RESTRICTED: "Account restricted",
-  USER_UNRESTRICTED: "Restriction lifted",
-  VENDOR_RESTRICTED: "Store restricted",
-  VENDOR_UNRESTRICTED: "Store restriction lifted",
-  USER_PROFILE_EDITED_BY_ADMIN: "Details corrected by an admin",
-  USER_ANONYMIZED: "Account anonymized",
-  VENDOR_ANONYMIZED: "Store anonymized",
-  USER_CONTENT_MODERATED: "Reviews and questions moderated",
-  ADDRESS_EDITED_BY_ADMIN: "Address corrected by an admin",
-  ADDRESS_VERIFIED: "Address verified",
-  ADDRESS_BLACKLISTED: "Address blacklisted",
-  ADDRESS_UNBLACKLISTED: "Address taken off the blacklist",
-  CUSTOMER_CART_EDITED_BY_ADMIN: "Cart changed by an admin",
-  ORDER_PLACED_BY_ADMIN: "Order placed for the customer",
-  SUPPORT_COUPON_ISSUED: "Support promo code made",
-  VENDOR_BANK_CHANGE_REQUESTED: "New bank account requested",
-  VENDOR_BANK_CHANGE_APPROVED: "New bank account approved",
-  VENDOR_BANK_CHANGE_REJECTED: "New bank account rejected",
-  VENDOR_DOCUMENT_EXPIRY_SET: "Document expiry date set",
-  VENDOR_DOCUMENT_VERIFY: "Document approved",
-  VENDOR_DOCUMENT_REJECT: "Document rejected",
-  WALLET_ADMIN_CREDIT: "Wallet credited",
-  WALLET_ADMIN_DEBIT: "Wallet debited",
-};
+import { ACTIVITY_TITLES } from "./describeActivityTitles";
 
 /** An unknown action still reads: `PAYOUT_MARKED_PAID` becomes "Payout marked paid". */
 function humanize(action: string): string {
@@ -96,18 +32,116 @@ function changeParts(meta: Record<string, unknown>): string[] {
   );
 }
 
+function num(value: unknown): number | null {
+  const n = Number(value);
+  return value !== null &&
+    value !== undefined &&
+    value !== "" &&
+    Number.isFinite(n)
+    ? n
+    : null;
+}
+
+export interface ActivityBadge {
+  label: string;
+  tone: "positive" | "negative" | "neutral";
+}
+
+function activityBadge(
+  action: string,
+  meta: Record<string, unknown>,
+): ActivityBadge | undefined {
+  if (action === "WALLET_ADMIN_CREDIT" || action === "WALLET_ADMIN_DEBIT") {
+    const amount = num(meta.amount);
+    if (amount == null) return undefined;
+    const isDebit =
+      action === "WALLET_ADMIN_DEBIT" || meta.direction === "DEBIT";
+    return {
+      label: `${isDebit ? "−" : "+"}${formatInr(amount)}`,
+      tone: isDebit ? "negative" : "positive",
+    };
+  }
+  if (action === "SUPPORT_COUPON_ISSUED") {
+    const code = text(meta.code);
+    if (code) return { label: code, tone: "neutral" };
+  }
+  return undefined;
+}
+
+function actionSummaryParts(
+  action: string,
+  meta: Record<string, unknown>,
+): string[] {
+  const summary: string[] = [];
+  if (action === "WALLET_ADMIN_CREDIT" || action === "WALLET_ADMIN_DEBIT") {
+    const newBalance = num(meta.newBalance);
+    if (newBalance != null) summary.push(`Balance: ${formatInr(newBalance)}`);
+  } else if (action === "SUPPORT_COUPON_ISSUED") {
+    const value = num(meta.value);
+    if (value != null) {
+      summary.push(
+        meta.type === "PERCENTAGE"
+          ? `Discount: ${value}% off`
+          : `Discount: ${formatInr(value)} off`,
+      );
+    }
+  } else if (action === "ORDER_PLACED_BY_ADMIN") {
+    const payWith = text(meta.payWith);
+    if (payWith) {
+      summary.push(
+        `Pay: ${payWith === "WALLET" ? "Wallet" : "Cash on Delivery"}`,
+      );
+    }
+    const couponCode = text(meta.couponCode);
+    if (couponCode) summary.push(`Promo: ${couponCode}`);
+    const orderId = text(meta.orderId);
+    if (orderId) summary.push(`Order: ${orderId.slice(0, 8)}`);
+  } else if (action === "CUSTOMER_CART_EDITED_BY_ADMIN") {
+    const what = text(meta.what);
+    const qty = num(meta.quantity);
+    if (what === "ADD") summary.push(`Added item (qty ${qty ?? 1})`);
+    else if (what === "QUANTITY" && qty != null) {
+      summary.push(`Set quantity to ${qty}`);
+    } else if (what === "REMOVE") summary.push("Removed item");
+  } else if (action === "USER_CONTENT_MODERATED") {
+    const modAction = text(meta.action);
+    const scope = text(meta.scope);
+    if (modAction) {
+      summary.push(
+        scope
+          ? `${humanize(modAction)} (${scope.toLowerCase()})`
+          : humanize(modAction),
+      );
+    }
+  } else if (action === "ADMIN_MESSAGE_SENT" && Array.isArray(meta.channels)) {
+    const channels = meta.channels
+      .filter((c): c is string => typeof c === "string")
+      .map((c) => c.toLowerCase());
+    if (channels.length) summary.push(`Via ${channels.join(", ")}`);
+  } else if (
+    action === "VENDOR_ADJUSTMENT_ADDED" ||
+    action === "VENDOR_ADJUSTMENT_VOIDED"
+  ) {
+    const amount = num(meta.amount);
+    if (amount != null) summary.push(`Amount: ${formatInr(amount)}`);
+  }
+  return summary;
+}
+
 export interface ActivityView {
   title: string;
+  badge?: ActivityBadge;
   detail: string | null;
   automatic: boolean;
   support: boolean;
 }
 
-/** One audit row, as a title, an optional line of detail, and whether it was automatic or in a support session. */
+/** One audit row, as a title, an optional highlight badge, detail line, and tags. */
 export function describeActivity(entry: ActivityEntry): ActivityView {
   const meta = entry.metadata ?? {};
   const parts: string[] = [];
   parts.push(...changeParts(meta));
+  parts.push(...actionSummaryParts(entry.action, meta));
   const reason = text(meta.reason);
   if (reason) parts.push(reason);
   const until = text(meta.blockedUntil) ?? text(meta.suspendedUntil);
@@ -124,7 +158,8 @@ export function describeActivity(entry: ActivityEntry): ActivityView {
   if (added.length) parts.push(`+ ${added.join(", ")}`);
   if (removed.length) parts.push(`− ${removed.join(", ")}`);
   return {
-    title: TITLES[entry.action] ?? humanize(entry.action),
+    title: ACTIVITY_TITLES[entry.action] ?? humanize(entry.action),
+    badge: activityBadge(entry.action, meta),
     detail: parts.length ? parts.join(" · ") : null,
     automatic: meta.automatic === true,
     support: Boolean(meta.impersonatedBy),

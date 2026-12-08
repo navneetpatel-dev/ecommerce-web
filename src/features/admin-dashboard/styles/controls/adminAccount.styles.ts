@@ -64,4 +64,23 @@ export const adminAccountStyles = {
   quoteBlockerMetaHighlight: "font-medium text-ink",
   amountPositive: "text-success tabular-nums",
   amountNegative: "text-danger tabular-nums",
+  contentToolbar:
+    "flex flex-col gap-3 border-t border-line/60 pt-4 sm:flex-row sm:items-center sm:justify-between",
+  contentKindTabs: "flex flex-wrap items-center gap-1.5",
+  contentKindTab:
+    "inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-paper px-3 text-caption font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink",
+  contentKindTabActive:
+    "inline-flex h-8 items-center gap-1.5 rounded-lg border border-brand/40 bg-brand text-caption font-semibold text-paper shadow-xs",
+  contentKindCount: "tabular-nums opacity-80",
+  contentStatusSelect: "w-full sm:w-44",
+  contentMetaRow:
+    "flex flex-wrap items-center gap-2 text-caption text-ink-muted",
+  contentRatingPill:
+    "inline-flex items-center gap-1 rounded-md border border-warning/35 bg-warning-subtle px-1.5 py-0.5 text-[11px] font-semibold text-warning tabular-nums",
+  contentRatingIcon: "size-3 fill-current",
+  contentProductLink:
+    "font-medium text-brand hover:underline underline-offset-2",
+  contentQuote:
+    "rounded-lg border border-line/70 bg-paper/60 px-2.5 py-1.5 text-caption text-ink-muted",
+  contentFlagText: "text-caption text-danger",
 } as const;

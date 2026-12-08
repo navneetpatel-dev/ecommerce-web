@@ -96,6 +96,18 @@ export interface EditAddressPayload {
   reason: string;
 }
 
+export interface CreateAddressPayload {
+  line1: string;
+  line2?: string | null;
+  city: string;
+  state: string;
+  pincode: string;
+  recipientName?: string | null;
+  recipientPhone?: string | null;
+  deliveryInstructions?: string | null;
+  reason: string;
+}
+
 export interface CartLine {
   id: string;
   variantId: string;
@@ -142,4 +154,26 @@ export interface ModerateContentPayload {
   action: "HIDE" | "UNVERIFY" | "DELETE";
   scope: "ALL" | "REVIEWS" | "QNA";
   reason: string;
+}
+
+export type CustomerContentKind = "REVIEWS" | "QUESTIONS" | "ANSWERS";
+
+export interface CustomerContentItem {
+  id: string;
+  kind: "REVIEW" | "QUESTION" | "ANSWER";
+  rawKind: "QUESTION" | "ANSWER" | null;
+  productId: string | null;
+  productName: string | null;
+  productSlug: string | null;
+  rating: number | null;
+  title: string | null;
+  text: string;
+  questionId: string | null;
+  questionText: string | null;
+  media: unknown[];
+  vendorResponse: string | null;
+  flaggedReason: string | null;
+  status: string;
+  isEdit: boolean;
+  createdAt: string;
 }

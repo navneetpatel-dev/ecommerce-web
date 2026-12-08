@@ -63,6 +63,7 @@ export function CustomerWalletTab({
       title={copy.title}
       icon={Wallet}
       hint={copy.hint}
+      actions={<AdjustBalanceAction userId={userId} name={name} />}
       error={wallet.error}
       errorFallback={copy.loadFailed}
       onRetry={wallet.refetch}
@@ -89,9 +90,6 @@ export function CustomerWalletTab({
       ) : (
         <Skeleton className={panel.skeletonLg} />
       )}
-      <div className={styles.actions}>
-        <AdjustBalanceAction userId={userId} name={name} />
-      </div>
       {data && data.transactions.length === 0 ? (
         <div className={panel.emptyBox}>
           <div className={panel.emptyIconWrap}>

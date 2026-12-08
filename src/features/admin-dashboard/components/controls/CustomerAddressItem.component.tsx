@@ -1,8 +1,6 @@
 "use client";
 
 import { Ban, BadgeCheck, Check, Pencil } from "lucide-react";
-import { FormFieldFrame } from "@/shared/components/forms";
-import { Input } from "@/shared/components/ui/input";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { ADMIN_REASON_LIMITS } from "../../constants/reasonLimits";
 import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
@@ -10,6 +8,7 @@ import { useAddressActions } from "../../hooks/controls/useAddressActions.hook";
 import type { AdminAddress } from "../../types/controls/customerControls.types";
 import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
 import { AdminFormAction } from "../shared/AdminFormAction.component";
+import { CustomerAddressFields } from "./CustomerAddressFields.component";
 
 const copy = adminCustomerControlsLabels.addresses;
 
@@ -71,83 +70,11 @@ export function CustomerAddressItem({
             onOpen={actions.reset}
             onConfirm={actions.save}
           >
-            <FormFieldFrame
-              label={copy.line1}
-              htmlFor={`a-l1-${id}`}
-              counter={{ value: actions.values.line1, max: 255 }}
-            >
-              <Input
-                id={`a-l1-${id}`}
-                value={actions.values.line1}
-                onChange={actions.change("line1")}
-                maxLength={255}
-              />
-            </FormFieldFrame>
-            <FormFieldFrame
-              label={copy.line2}
-              htmlFor={`a-l2-${id}`}
-              counter={{ value: actions.values.line2, max: 255 }}
-            >
-              <Input
-                id={`a-l2-${id}`}
-                value={actions.values.line2}
-                onChange={actions.change("line2")}
-                maxLength={255}
-              />
-            </FormFieldFrame>
-            <div className={styles.formRow}>
-              <FormFieldFrame
-                label={copy.city}
-                htmlFor={`a-city-${id}`}
-                counter={{ value: actions.values.city, max: 100 }}
-              >
-                <Input
-                  id={`a-city-${id}`}
-                  value={actions.values.city}
-                  onChange={actions.change("city")}
-                  maxLength={100}
-                />
-              </FormFieldFrame>
-              <FormFieldFrame
-                label={copy.state}
-                htmlFor={`a-state-${id}`}
-                counter={{ value: actions.values.state, max: 100 }}
-              >
-                <Input
-                  id={`a-state-${id}`}
-                  value={actions.values.state}
-                  onChange={actions.change("state")}
-                  maxLength={100}
-                />
-              </FormFieldFrame>
-            </div>
-            <div className={styles.formRow}>
-              <FormFieldFrame
-                label={copy.pincode}
-                htmlFor={`a-pin-${id}`}
-                counter={{ value: actions.values.pincode, max: 6 }}
-              >
-                <Input
-                  id={`a-pin-${id}`}
-                  inputMode="numeric"
-                  value={actions.values.pincode}
-                  onChange={actions.change("pincode")}
-                  maxLength={6}
-                />
-              </FormFieldFrame>
-              <FormFieldFrame
-                label={copy.recipient}
-                htmlFor={`a-rec-${id}`}
-                counter={{ value: actions.values.recipientName, max: 100 }}
-              >
-                <Input
-                  id={`a-rec-${id}`}
-                  value={actions.values.recipientName}
-                  onChange={actions.change("recipientName")}
-                  maxLength={100}
-                />
-              </FormFieldFrame>
-            </div>
+            <CustomerAddressFields
+              idPrefix={`a-${id}`}
+              values={actions.values}
+              onChange={actions.change}
+            />
           </AdminFormAction>
           {address.blacklistedAt ? (
             <AdminConfirmAction

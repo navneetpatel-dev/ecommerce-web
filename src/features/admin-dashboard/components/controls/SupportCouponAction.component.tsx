@@ -31,7 +31,7 @@ export function SupportCouponAction({ userId }: { userId: string }) {
       requireReason
       reasonLabel={copy.reason}
       reasonLimits={ADMIN_REASON_LIMITS}
-      confirmDisabledHint={action.ready ? undefined : copy.couponValue}
+      confirmDisabledHint={action.ready ? undefined : action.disabledHint}
       onOpen={action.reset}
       onConfirm={action.submit}
     >
@@ -46,6 +46,8 @@ export function SupportCouponAction({ userId }: { userId: string }) {
         <FormFieldFrame
           label={copy.couponValue}
           htmlFor={`coupon-value-${userId}`}
+          required
+          error={action.valueError}
         >
           <Input
             id={`coupon-value-${userId}`}
@@ -55,7 +57,11 @@ export function SupportCouponAction({ userId }: { userId: string }) {
             onChange={action.changeValue}
           />
         </FormFieldFrame>
-        <FormFieldFrame label={copy.couponMax} htmlFor={`coupon-max-${userId}`}>
+        <FormFieldFrame
+          label={copy.couponMax}
+          htmlFor={`coupon-max-${userId}`}
+          error={action.maxError}
+        >
           <Input
             id={`coupon-max-${userId}`}
             inputMode="decimal"
@@ -65,7 +71,11 @@ export function SupportCouponAction({ userId }: { userId: string }) {
           />
         </FormFieldFrame>
       </div>
-      <FormFieldFrame label={copy.couponDays} htmlFor={`coupon-days-${userId}`}>
+      <FormFieldFrame
+        label={copy.couponDays}
+        htmlFor={`coupon-days-${userId}`}
+        error={action.daysError}
+      >
         <Input
           id={`coupon-days-${userId}`}
           inputMode="numeric"

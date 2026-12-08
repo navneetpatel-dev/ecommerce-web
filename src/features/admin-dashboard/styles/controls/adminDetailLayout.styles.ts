@@ -38,6 +38,7 @@ export const adminDetailLayoutStyles = {
 export const adminPanelStyles = {
   section:
     "space-y-4 rounded-xl border border-line bg-surface-raised p-4 sm:p-6 shadow-elevation-1",
+  headerRow: "flex flex-wrap items-center justify-between gap-2",
   titleRow: "flex min-w-0 items-center gap-2",
   titleIcon: "size-4 shrink-0 text-brand",
   title: "text-body-sm font-semibold uppercase tracking-wide text-ink-muted",

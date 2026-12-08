@@ -8,6 +8,8 @@ interface AdminSectionCardProps {
   title: string;
   icon?: LucideIcon;
   hint?: string;
+  /** Optional action buttons aligned to the right of the section heading. */
+  actions?: ReactNode;
   /** A failed load: shown instead of the content, with a retry. */
   error?: unknown;
   errorFallback: string;
@@ -21,6 +23,7 @@ export function AdminSectionCard({
   title,
   icon: Icon,
   hint,
+  actions,
   error,
   errorFallback,
   onRetry,
@@ -29,11 +32,14 @@ export function AdminSectionCard({
   const headingId = `${id}-heading`;
   return (
     <section className={panel.section} aria-labelledby={headingId}>
-      <div className={panel.titleRow}>
-        {Icon ? <Icon className={panel.titleIcon} aria-hidden /> : null}
-        <h2 id={headingId} className={panel.title}>
-          {title}
-        </h2>
+      <div className={panel.headerRow}>
+        <div className={panel.titleRow}>
+          {Icon ? <Icon className={panel.titleIcon} aria-hidden /> : null}
+          <h2 id={headingId} className={panel.title}>
+            {title}
+          </h2>
+        </div>
+        {actions ? <div className={panel.inlineActions}>{actions}</div> : null}
       </div>
       {hint ? <p className={panel.hint}>{hint}</p> : null}
       {error ? (

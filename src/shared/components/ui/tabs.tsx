@@ -2,23 +2,71 @@
 
 import * as React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/shared/utils/dom/cn";
+import { useTabListScroll } from "@/shared/hooks/ui/useTabListScroll.hook";
 
 const Tabs = TabsPrimitive.Root;
+
+const SCROLL_BTN_CLASS =
+  "inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface-raised text-ink shadow-xs transition-colors hover:border-brand/50 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+
+function assignRef<T>(ref: React.ForwardedRef<T>, value: T | null) {
+  if (typeof ref === "function") {
+    ref(value);
+  } else if (ref) {
+    ref.current = value;
+  }
+}
 
 const TabsList = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.List>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
->(({ className, ...props }, ref) => (
-  <TabsPrimitive.List
-    ref={ref}
-    className={cn(
-      "scrollbar-none inline-flex min-h-10 max-w-full items-center justify-start overflow-x-auto overflow-y-hidden overscroll-x-contain text-body-sm text-ink-muted border-b border-line",
-      className,
-    )}
-    {...props}
-  />
-));
+>(({ className, ...props }, forwardedRef) => {
+  const { listRef, canScrollLeft, canScrollRight, scrollLeft, scrollRight } =
+    useTabListScroll<React.ComponentRef<typeof TabsPrimitive.List>>();
+
+  const setRefs = React.useCallback(
+    (node: React.ComponentRef<typeof TabsPrimitive.List> | null) => {
+      listRef.current = node;
+      assignRef(forwardedRef, node);
+    },
+    [forwardedRef, listRef],
+  );
+
+  return (
+    <div className="flex min-w-0 max-w-full items-center gap-1.5">
+      {canScrollLeft ? (
+        <button
+          type="button"
+          onClick={scrollLeft}
+          aria-label="Scroll tabs left"
+          className={SCROLL_BTN_CLASS}
+        >
+          <ChevronLeft className="size-4" aria-hidden />
+        </button>
+      ) : null}
+      <TabsPrimitive.List
+        ref={setRefs}
+        className={cn(
+          "scrollbar-none inline-flex min-h-10 min-w-0 max-w-full items-center justify-start overflow-x-auto overflow-y-hidden overscroll-x-contain text-body-sm text-ink-muted border-b border-line",
+          className,
+        )}
+        {...props}
+      />
+      {canScrollRight ? (
+        <button
+          type="button"
+          onClick={scrollRight}
+          aria-label="Scroll tabs right"
+          className={SCROLL_BTN_CLASS}
+        >
+          <ChevronRight className="size-4" aria-hidden />
+        </button>
+      ) : null}
+    </div>
+  );
+});
 TabsList.displayName = "TabsList";
 
 const TabsTrigger = React.forwardRef<
