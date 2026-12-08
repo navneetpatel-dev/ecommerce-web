@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUpRight, ShoppingBag } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { PATHS } from "@/shared/constants/paths/paths";
@@ -26,6 +27,7 @@ export function CustomerOrdersTab({ customerId }: { customerId: string }) {
     <AdminSectionCard
       id={`orders-${customerId}`}
       title={copy.title}
+      icon={ShoppingBag}
       hint={copy.hint}
       error={list.query.error}
       errorFallback={copy.loadFailed}
@@ -42,23 +44,36 @@ export function CustomerOrdersTab({ customerId }: { customerId: string }) {
       {list.query.isPending ? (
         <Skeleton className={panel.skeletonLg} />
       ) : list.orders.length === 0 ? (
-        <p className={panel.empty}>{copy.empty}</p>
+        <div className={panel.emptyBox}>
+          <div className={panel.emptyIconWrap}>
+            <ShoppingBag className={panel.emptyIcon} aria-hidden />
+          </div>
+          <p className={panel.empty}>{copy.empty}</p>
+        </div>
       ) : (
         <CustomerOrderList orders={list.orders} customerId={customerId} />
       )}
-      {list.canShowMore ? (
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={list.showMore}
+      <div className={panel.footerRow}>
+        {list.canShowMore ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={list.showMore}
+          >
+            {copy.more}
+          </Button>
+        ) : (
+          <span />
+        )}
+        <Link
+          href={`${PATHS.admin.orders}?userId=${customerId}`}
+          className={panel.footerLink}
         >
-          {copy.more}
-        </Button>
-      ) : null}
-      <Link href={PATHS.admin.orders} className={panel.hint}>
-        {copy.open}
-      </Link>
+          <span>{copy.open}</span>
+          <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
+        </Link>
+      </div>
     </AdminSectionCard>
   );
 }

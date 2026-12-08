@@ -2,40 +2,40 @@ import { OVERLAY_BACKDROP } from "../common.styles";
 
 /** Every confirmation: icon tile beside the title, ✕ on the same line, actions bottom-right. */
 export const statusDialogStyles = {
-  content: "max-w-[27.5rem] rounded-2xl",
+  content: "max-w-[28rem] rounded-2xl",
   contentWide: "max-w-2xl rounded-2xl",
-  body: "gap-5 px-5 pt-5 [--dialog-pad:1.25rem] sm:gap-5 sm:px-5 sm:[--dialog-pad:1.25rem]",
+  body: "gap-5 px-5 pt-5 [--dialog-pad:1.25rem] sm:gap-5 sm:px-6 sm:pt-6 sm:[--dialog-pad:1.5rem]",
   closeButton: "bg-surface-raised",
-  header: "flex-row items-start gap-3.5 space-y-0 pr-9 text-left",
-  iconWrap: "flex size-10 shrink-0 items-center justify-center rounded-[11px]",
+  header: "flex-row items-start gap-3.5 space-y-0 pr-10 text-left",
+  iconWrap:
+    "flex size-10 shrink-0 items-center justify-center rounded-xl border shadow-xs",
   icon: "size-5",
   titleGroup: "min-w-0 flex-1 space-y-1.5 break-words",
   title:
-    "text-balance pt-px text-[1.0625rem] font-semibold leading-snug tracking-normal text-ink",
+    "text-balance pt-px font-display text-h3 font-semibold leading-snug tracking-tight text-ink",
   description: "text-body-sm leading-relaxed text-ink-muted",
-  /** Fields line up under the title once there is room for the indent. */
-  childrenWrapper: "space-y-3 min-[480px]:pl-[3.375rem]",
-  childrenWrapperWide: "space-y-3",
-  footer: "dialog-footer-compact",
+  childrenWrapper: "space-y-4",
+  childrenWrapperWide: "space-y-4",
+  footer: "mt-1 pt-4",
   actionHint: "flex w-full min-[480px]:inline-flex min-[480px]:w-auto",
   variants: {
     info: {
-      iconWrap: "bg-ink/[0.07] text-ink-muted",
+      iconWrap: "border-ink/15 bg-ink/[0.06] text-ink-muted",
       confirmVariant: "default",
       confirmButton: "",
     },
     success: {
-      iconWrap: "bg-success-subtle text-success",
+      iconWrap: "border-success/25 bg-success-subtle text-success",
       confirmVariant: "default",
       confirmButton: "bg-success text-paper hover:bg-success/90",
     },
     warning: {
-      iconWrap: "bg-warning-subtle text-warning",
+      iconWrap: "border-warning/25 bg-warning-subtle text-warning",
       confirmVariant: "default",
       confirmButton: "bg-warning text-paper hover:bg-warning/90",
     },
     danger: {
-      iconWrap: "bg-danger-subtle text-danger",
+      iconWrap: "border-danger/25 bg-danger-subtle text-danger",
       confirmVariant: "destructive",
       confirmButton: "",
     },

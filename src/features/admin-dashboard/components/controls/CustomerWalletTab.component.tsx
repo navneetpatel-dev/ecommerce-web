@@ -1,5 +1,6 @@
 "use client";
 
+import { Wallet } from "lucide-react";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -60,6 +61,7 @@ export function CustomerWalletTab({
     <AdminSectionCard
       id={`wallet-${userId}`}
       title={copy.title}
+      icon={Wallet}
       hint={copy.hint}
       error={wallet.error}
       errorFallback={copy.loadFailed}
@@ -91,7 +93,12 @@ export function CustomerWalletTab({
         <AdjustBalanceAction userId={userId} name={name} />
       </div>
       {data && data.transactions.length === 0 ? (
-        <p className={panel.empty}>{copy.empty}</p>
+        <div className={panel.emptyBox}>
+          <div className={panel.emptyIconWrap}>
+            <Wallet className={panel.emptyIcon} aria-hidden />
+          </div>
+          <p className={panel.empty}>{copy.empty}</p>
+        </div>
       ) : (
         <AdminRecordList
           items={data?.transactions ?? []}

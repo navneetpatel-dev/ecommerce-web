@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LifeBuoy, RotateCcw } from "lucide-react";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
@@ -81,6 +82,7 @@ export function CustomerReturnsTab({ customerId }: { customerId: string }) {
     <AdminSectionCard
       id={`returns-${customerId}`}
       title={tabs.returns}
+      icon={RotateCcw}
       error={query.error}
       errorFallback={copy.loadFailed}
       onRetry={query.refetch}
@@ -88,7 +90,12 @@ export function CustomerReturnsTab({ customerId }: { customerId: string }) {
       {query.isPending ? (
         <Skeleton className={panel.skeletonSm} />
       ) : items.length === 0 ? (
-        <p className={panel.empty}>{copy.noReturns}</p>
+        <div className={panel.emptyBox}>
+          <div className={panel.emptyIconWrap}>
+            <RotateCcw className={panel.emptyIcon} aria-hidden />
+          </div>
+          <p className={panel.empty}>{copy.noReturns}</p>
+        </div>
       ) : (
         <AdminRecordList
           items={items}
@@ -115,6 +122,7 @@ export function CustomerTicketsTab({ customerId }: { customerId: string }) {
     <AdminSectionCard
       id={`tickets-${customerId}`}
       title={tabs.tickets}
+      icon={LifeBuoy}
       error={query.error}
       errorFallback={copy.loadFailed}
       onRetry={query.refetch}
@@ -122,7 +130,12 @@ export function CustomerTicketsTab({ customerId }: { customerId: string }) {
       {query.isPending ? (
         <Skeleton className={panel.skeletonSm} />
       ) : items.length === 0 ? (
-        <p className={panel.empty}>{copy.noTickets}</p>
+        <div className={panel.emptyBox}>
+          <div className={panel.emptyIconWrap}>
+            <LifeBuoy className={panel.emptyIcon} aria-hidden />
+          </div>
+          <p className={panel.empty}>{copy.noTickets}</p>
+        </div>
       ) : (
         <AdminRecordList
           items={items}

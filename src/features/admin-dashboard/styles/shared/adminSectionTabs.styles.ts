@@ -14,26 +14,26 @@ export const adminSectionTabsStyles = {
     "flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4",
   tabsRight: "min-w-0 lg:shrink-0",
   tabsList: cn(
-    "flex h-auto w-full flex-wrap justify-start gap-1 rounded-md border border-line-strong",
+    "flex h-auto min-h-11 w-full max-w-full flex-wrap items-center justify-start gap-1 overflow-visible rounded-xl border border-line-strong",
     "bg-paper p-1",
   ),
   tabsListCompact: cn(
-    "flex h-10 w-full items-center gap-1 rounded-lg border border-line",
-    "bg-paper p-1 lg:w-fit lg:shrink-0",
+    "flex h-auto min-h-10 w-full max-w-full flex-wrap items-center justify-start gap-1 overflow-visible rounded-xl border border-line",
+    "bg-paper p-1 lg:w-fit",
   ),
   tabsListCompactWrapping: cn(
-    "flex h-auto min-h-10 w-full flex-wrap items-center gap-1 rounded-lg border border-line",
-    "bg-paper p-1 xl:h-10 xl:w-fit xl:shrink-0 xl:flex-nowrap",
+    "flex h-auto min-h-10 w-full max-w-full flex-wrap items-center justify-start gap-1 overflow-visible rounded-xl border border-line",
+    "bg-paper p-1 xl:w-fit",
   ),
   tabTrigger: cn(
-    "group gap-2 rounded-sm border-0 border-b-0 px-4 py-2.5 text-body-sm",
+    "group shrink-0 gap-1.5 whitespace-nowrap rounded-lg border-0 border-b-0 px-3 py-1.5 text-caption sm:gap-2 sm:px-4 sm:py-2 sm:text-body-sm",
     "text-ink-muted hover:text-ink",
     "data-[state=active]:bg-brand data-[state=active]:text-paper",
     "data-[state=active]:hover:bg-brand-hover data-[state=active]:hover:text-paper",
     "data-[state=active]:shadow-none",
   ),
   tabTriggerCompact: cn(
-    "group flex-1 justify-center gap-1.5 whitespace-nowrap rounded-md border-0 border-b-0 px-3 py-1.5 text-body-sm font-medium lg:flex-initial",
+    "group shrink-0 justify-center gap-1.5 whitespace-nowrap rounded-lg border-0 border-b-0 px-2.5 py-1.5 text-caption font-medium sm:px-3 sm:text-body-sm",
     "text-ink-muted hover:text-ink",
     "data-[state=active]:bg-brand data-[state=active]:text-paper",
     "data-[state=active]:hover:bg-brand-hover data-[state=active]:hover:text-paper",

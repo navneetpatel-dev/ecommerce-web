@@ -45,6 +45,7 @@ function AdminTagChip({
         variant="inline"
         disabled={disabled}
         onClick={remove}
+        className={styles.chipClose}
         label={formatLabel(adminControlsLabels.tags.remove, { tag })}
       />
     </li>

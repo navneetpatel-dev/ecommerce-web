@@ -40,14 +40,14 @@ export function ActiveFilterTags({
       {tags.map((tag) => (
         <span
           key={tag.id}
-          className="group inline-flex h-6.5 items-center gap-1.5 rounded-full border border-line/70 bg-surface-raised/80 backdrop-blur-xs pl-2.5 pr-1 text-[12px] font-medium text-ink shadow-2xs transition-all hover:border-line-strong hover:bg-surface-raised"
+          className="group inline-flex h-6.5 items-center gap-1.5 rounded-full border border-brand/30 bg-brand-subtle pl-2.5 pr-1 text-[12px] font-medium text-brand shadow-2xs transition-all hover:border-brand/50"
         >
-          <span className="text-ink-muted/80 font-normal">{tag.label}:</span>
-          <span className="font-semibold text-ink">{tag.valueLabel}</span>
+          <span className="text-brand/75 font-normal">{tag.label}:</span>
+          <span className="font-semibold text-brand">{tag.valueLabel}</span>
           <IconCloseButton
             variant="inline"
             label={`Remove filter ${tag.label} ${tag.valueLabel}`}
-            className="size-5 hover:bg-danger/15 hover:text-danger"
+            className="size-5 text-brand/75 hover:bg-danger/15 hover:text-danger"
             onClick={tag.onRemove}
           />
         </span>

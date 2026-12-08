@@ -37,23 +37,25 @@ export function CustomerAddressItem({
     .filter(Boolean)
     .join(", ");
   return (
-    <li className={styles.item}>
-      <div className={styles.itemHead}>
-        <p className={styles.itemTitle}>{text}</p>
-        <div className={styles.chips}>
-          {address.verifiedAt ? (
-            <span className={styles.chipOk}>{copy.verified}</span>
-          ) : null}
-          {address.blacklistedAt ? (
-            <span className={styles.chipWarn}>{copy.blacklisted}</span>
-          ) : null}
+    <li className={styles.itemRow}>
+      <div className={styles.itemInfo}>
+        <div className={styles.itemHead}>
+          <p className={styles.itemTitle}>{text}</p>
+          <div className={styles.chips}>
+            {address.verifiedAt ? (
+              <span className={styles.chipOk}>{copy.verified}</span>
+            ) : null}
+            {address.blacklistedAt ? (
+              <span className={styles.chipWarn}>{copy.blacklisted}</span>
+            ) : null}
+          </div>
         </div>
+        {address.blacklistedReason ? (
+          <p className={styles.itemBody}>{address.blacklistedReason}</p>
+        ) : null}
       </div>
-      {address.blacklistedReason ? (
-        <p className={styles.itemBody}>{address.blacklistedReason}</p>
-      ) : null}
       {readOnly ? null : (
-        <div className={styles.actions}>
+        <div className={styles.itemActions}>
           <AdminFormAction
             inline
             label={copy.edit}

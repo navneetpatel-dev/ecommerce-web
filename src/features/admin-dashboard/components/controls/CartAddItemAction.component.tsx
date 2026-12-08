@@ -1,23 +1,21 @@
 "use client";
 
 import { PackagePlus } from "lucide-react";
+import { InfiniteMultiSelect } from "@/shared/components/InfiniteMultiSelect";
 import { FormFieldFrame } from "@/shared/components/forms";
-import { Button } from "@/shared/components/ui/button";
-import { Input } from "@/shared/components/ui/input";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
+import { productPickerApi } from "../../api/controls/productPicker.api";
 import { ADMIN_REASON_LIMITS } from "../../constants/reasonLimits";
-import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
 import { useCartAddItem } from "../../hooks/controls/useCartAddItem.hook";
+import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
 import { AdminFormAction } from "../shared/AdminFormAction.component";
-import { AdminOptionSelect } from "./AdminOptionSelect.component";
-import { ProductPickList } from "./ProductPickList.component";
+import { CartAddSelectedList } from "./CartAddSelectedList.component";
 
 const copy = adminCustomerControlsLabels.cart;
 
-/** Put something in the customer's cart: search the catalogue, pick a product and variant, give a quantity and a reason. */
+/** Put one or more items in the customer's cart using infinite-scroll search and multi-select. */
 export function CartAddItemAction({ userId }: { userId: string }) {
   const action = useCartAddItem(userId);
-  const picked = Boolean(action.productId);
   return (
     <AdminFormAction
       inline
@@ -25,6 +23,7 @@ export function CartAddItemAction({ userId }: { userId: string }) {
       icon={PackagePlus}
       dialogTone="brand"
       tone="neutral"
+      size="lg"
       title={copy.addTitle}
       description={copy.addHint}
       requireReason
@@ -34,57 +33,27 @@ export function CartAddItemAction({ userId }: { userId: string }) {
       onOpen={action.reset}
       onConfirm={action.submit}
     >
-      {picked ? (
-        <div className={styles.form}>
-          <p className={styles.itemTitle}>{action.productName}</p>
-          <AdminOptionSelect
-            id={`add-variant-${userId}`}
-            label={copy.variant}
-            value={action.variantId}
-            options={action.variantOptions}
-            onChange={action.changeVariant}
+      <div className={styles.form}>
+        <FormFieldFrame
+          label={copy.search}
+          htmlFor={`cart-add-${userId}-search`}
+        >
+          <InfiniteMultiSelect
+            value={action.selectedIds}
+            onChange={action.changeSelection}
+            fetchPage={productPickerApi.searchPage}
+            searchPlaceholder={copy.search}
+            emptyMessage={copy.noResults}
+            idPrefix={`cart-add-${userId}`}
           />
-          <FormFieldFrame label={copy.quantity} htmlFor={`add-qty-${userId}`}>
-            <Input
-              id={`add-qty-${userId}`}
-              inputMode="numeric"
-              maxLength={8}
-              value={action.quantity}
-              onChange={action.changeQuantity}
-            />
-          </FormFieldFrame>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={action.clearPick}
-          >
-            {copy.search}
-          </Button>
-        </div>
-      ) : (
-        <div className={styles.form}>
-          <FormFieldFrame
-            label={copy.search}
-            htmlFor={`add-search-${userId}`}
-            hint={copy.searchHint}
-          >
-            <Input
-              id={`add-search-${userId}`}
-              maxLength={100}
-              value={action.search}
-              onChange={action.changeSearch}
-              autoComplete="off"
-            />
-          </FormFieldFrame>
-          {action.searched &&
-          !action.searching &&
-          action.results.length === 0 ? (
-            <p className={styles.itemMeta}>{copy.noResults}</p>
-          ) : null}
-          <ProductPickList products={action.results} onPick={action.pick} />
-        </div>
-      )}
+        </FormFieldFrame>
+        <CartAddSelectedList
+          items={action.selectedItems}
+          onVariantChange={action.changeVariant}
+          onQuantityChange={action.changeQuantity}
+          onRemove={action.removeProduct}
+        />
+      </div>
     </AdminFormAction>
   );
 }

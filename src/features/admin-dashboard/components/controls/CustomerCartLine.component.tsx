@@ -4,12 +4,14 @@ import { Pencil, Trash2 } from "lucide-react";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { Input } from "@/shared/components/ui/input";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
+import { LABELS } from "@/shared/constants/labels";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import { ADMIN_REASON_LIMITS } from "../../constants/reasonLimits";
 import { adminAccountStyles as styles } from "../../styles/controls/adminAccount.styles";
 import { useCartLineActions } from "../../hooks/controls/useCartLineActions.hook";
 import type { CartLine } from "../../types/controls/customerControls.types";
 import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
+import { AdminFormAction } from "../shared/AdminFormAction.component";
 
 const copy = adminCustomerControlsLabels.cart;
 
@@ -23,24 +25,25 @@ export function CustomerCartLine({
 }) {
   const actions = useCartLineActions(userId, line);
   return (
-    <li className={styles.item}>
-      <div className={styles.itemHead}>
-        <span className={styles.itemTitle}>{line.product.name}</span>
-        <span className={styles.itemMeta}>
+    <li className={styles.itemRow}>
+      <div className={styles.itemInfo}>
+        <p className={styles.itemTitle}>{line.product.name}</p>
+        <p className={styles.itemMeta}>
+          {line.product.vendor.businessName} · {line.variant.sku} ·{" "}
+          {copy.quantity} {line.quantity}
+          {line.isAvailable ? "" : " · unavailable"}
+        </p>
+      </div>
+      <div className={styles.itemActions}>
+        <span className={styles.itemPrice}>
           {formatInr(line.lineDisplaySubtotal)}
         </span>
-      </div>
-      <p className={styles.itemMeta}>
-        {line.product.vendor.businessName} · {line.variant.sku} ·{" "}
-        {copy.quantity} {line.quantity}
-        {line.isAvailable ? "" : " · unavailable"}
-      </p>
-      <div className={styles.actions}>
-        <AdminConfirmAction
+        <AdminFormAction
           inline
           label={copy.quantity}
+          confirmLabel={LABELS.save}
           icon={Pencil}
-          dialogVariant="info"
+          dialogTone="brand"
           tone="neutral"
           title={line.product.name}
           description={copy.hint}
@@ -60,7 +63,7 @@ export function CustomerCartLine({
               onChange={actions.changeQuantity}
             />
           </FormFieldFrame>
-        </AdminConfirmAction>
+        </AdminFormAction>
         <AdminConfirmAction
           inline
           label={copy.remove}

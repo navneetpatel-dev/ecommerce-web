@@ -125,6 +125,7 @@ function TicketsRelated({ vendorId }: { vendorId: string }) {
     <AdminSectionCard
       id={`related-tickets-${vendorId}`}
       title={TITLES.tickets}
+      icon={LifeBuoy}
       error={query.error}
       errorFallback={adminControlsLabels.activity.couldNotLoad}
       onRetry={query.refetch}
@@ -132,7 +133,12 @@ function TicketsRelated({ vendorId }: { vendorId: string }) {
       {query.isPending ? (
         <Skeleton className={panel.skeletonSm} />
       ) : items.length === 0 ? (
-        <p className={panel.empty}>{adminControlsLabels.activity.empty}</p>
+        <div className={panel.emptyBox}>
+          <div className={panel.emptyIconWrap}>
+            <LifeBuoy className={panel.emptyIcon} aria-hidden />
+          </div>
+          <p className={panel.empty}>{adminControlsLabels.activity.empty}</p>
+        </div>
       ) : (
         <AdminRecordList items={items} getKey={rowKey} renderItem={renderRow} />
       )}

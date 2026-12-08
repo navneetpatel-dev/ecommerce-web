@@ -23,6 +23,9 @@ export function useCartLineActions(userId: string, line: CartLine) {
   const refresh = () => {
     void qc.invalidateQueries({ queryKey: customerControlKeys.cart(userId) });
     void qc.invalidateQueries({
+      queryKey: ["admin", "assisted-order-quote", userId],
+    });
+    void qc.invalidateQueries({
       queryKey: ["admin", "activity", "user", userId],
     });
   };

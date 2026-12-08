@@ -6,6 +6,7 @@ import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowAct
 import { RowActionsContext } from "@/shared/components/DataTable/RowActions/rowActionsContext";
 import { LABELS } from "@/shared/constants/labels";
 import { tableMenuButtonClass } from "@/shared/constants/table/tableActionTone";
+import { adminConfirmActionStyles } from "../../styles/shared/adminConfirmAction.styles";
 import { VendorKycDocumentsDialog } from "./VendorKycDocumentsDialog.component";
 
 interface VendorKycDocumentsMenuActionProps {
@@ -37,7 +38,7 @@ export function VendorKycDocumentsMenuAction({
         className={
           inRowMenu
             ? tableMenuButtonClass("edit")
-            : "rounded-lg border border-brand/35 bg-brand-subtle text-brand shadow-xs hover:border-brand hover:bg-brand hover:text-paper transition-all font-medium"
+            : adminConfirmActionStyles.triggerButton("edit", true)
         }
         onClick={handleOpenDialog}
       />

@@ -1,7 +1,7 @@
 "use client";
 
 import { ADMIN_REASON_LIMITS } from "../../../constants/reasonLimits";
-import { Eraser, Pencil } from "lucide-react";
+import { Eraser, Pencil, UserCog } from "lucide-react";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { Input } from "@/shared/components/ui/input";
 import { ROLES } from "@/shared/constants/labels";
@@ -9,6 +9,7 @@ import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import type { CurrentUser } from "@/shared/api/types";
 import { adminPanelStyles as panel } from "../../../styles/controls/adminDetailLayout.styles";
+import { adminUserDetailStyles as profileStyles } from "../../../pages/users/adminUserDetail.styles";
 import { userSecurityStyles as styles } from "../../../styles/controls/userSecurity.styles";
 import { useUserAnonymize } from "../../../hooks/controls/useUserAnonymize.hook";
 import { useUserEditDetails } from "../../../hooks/controls/useUserEditDetails.hook";
@@ -35,10 +36,21 @@ export function UserAccountDataCard({
   const anonymized = Boolean(user.anonymizedAt);
 
   return (
-    <section className={panel.section} aria-labelledby={`account-${user.id}`}>
-      <h2 id={`account-${user.id}`} className={panel.title}>
-        {copy.title}
-      </h2>
+    <section
+      className={profileStyles.cardSection}
+      aria-labelledby={`account-${user.id}`}
+    >
+      <div className={profileStyles.cardHeader}>
+        <div className={panel.titleRow}>
+          <UserCog className={panel.titleIcon} aria-hidden />
+          <h2
+            id={`account-${user.id}`}
+            className={profileStyles.cardSectionTitle}
+          >
+            {copy.title}
+          </h2>
+        </div>
+      </div>
       <p className={panel.hint}>
         {anonymized ? copy.anonymizedNotice : copy.hint}
       </p>

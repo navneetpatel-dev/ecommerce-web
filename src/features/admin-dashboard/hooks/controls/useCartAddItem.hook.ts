@@ -1,79 +1,118 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { useQueries, useQueryClient } from "@tanstack/react-query";
 import { notifySuccess } from "@/shared/stores/notifications/toast.store";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
-import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
+import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import { customerCartApi } from "../../api/controls/customerControls.api";
 import { customerControlKeys } from "../../api/controls/customerControls.queries";
 import { productPickerApi } from "../../api/controls/productPicker.api";
 
-const MIN_SEARCH = 2;
+interface CartItemDraft {
+  variantId: string;
+  quantity: string;
+}
 
-/** Adding an item to the customer's cart: search the catalogue, pick a product and one of its variants, and a quantity. */
+export interface SelectedCartProduct {
+  productId: string;
+  productName: string;
+  loading: boolean;
+  variantId: string;
+  variantOptions: { value: string; label: string }[];
+  quantity: string;
+  count: number;
+  valid: boolean;
+}
+
+/** Adding one or more items to the customer's cart with infinite-scroll search and multi-select. */
 export function useCartAddItem(userId: string) {
   const qc = useQueryClient();
-  const [search, setSearch] = useState("");
-  const [productId, setProductId] = useState("");
-  const [variantId, setVariantId] = useState("");
-  const [quantity, setQuantity] = useState("1");
-  const term = useDebouncedValue(search.trim(), 300);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [drafts, setDrafts] = useState<Record<string, CartItemDraft>>({});
 
-  const results = useQuery({
-    queryKey: ["admin", "cart-pick", term],
-    queryFn: () => productPickerApi.search(term),
-    enabled: term.length >= MIN_SEARCH && !productId,
+  const detailQueries = useQueries({
+    queries: selectedIds.map((id) => ({
+      queryKey: ["admin", "cart-pick-detail", id],
+      queryFn: () => productPickerApi.detail(id),
+      staleTime: 60_000,
+    })),
   });
-  const detail = useQuery({
-    queryKey: ["admin", "cart-pick-detail", productId],
-    queryFn: () => productPickerApi.detail(productId),
-    enabled: Boolean(productId),
+
+  const selectedItems: SelectedCartProduct[] = selectedIds.map((id, index) => {
+    const query = detailQueries[index];
+    const variants = query?.data?.variants ?? [];
+    const defaultVariant =
+      variants.find((variant) => variant.stock > 0) ?? variants[0];
+    const draft = drafts[id];
+    const variantId = draft?.variantId || defaultVariant?.id || "";
+    const quantity = draft?.quantity ?? "1";
+    const count = Math.floor(Number(quantity));
+    return {
+      productId: id,
+      productName: query?.data?.name ?? "...",
+      loading: Boolean(query?.isLoading),
+      variantId,
+      variantOptions: variants.map((variant) => ({
+        value: variant.id,
+        label: `${variant.sku} · ${formatInr(variant.price)}${
+          variant.stock <= 0 ? " · out of stock" : ""
+        }`,
+      })),
+      quantity,
+      count,
+      valid:
+        Boolean(variantId) &&
+        Number.isFinite(count) &&
+        count >= 1 &&
+        count <= 99,
+    };
   });
-  const variants = detail.data?.variants ?? [];
-  const chosen = variantId || variants[0]?.id || "";
-  const count = Math.floor(Number(quantity));
+
   const ready =
-    Boolean(chosen) && Number.isFinite(count) && count >= 1 && count <= 99;
+    selectedItems.length > 0 &&
+    selectedItems.every((item) => !item.loading && item.valid);
 
   return {
-    search,
-    quantity,
-    productId,
-    productName: detail.data?.name ?? "",
-    results: results.data ?? [],
-    searching: results.isFetching,
-    searched: term.length >= MIN_SEARCH,
-    variantOptions: variants.map((variant) => ({
-      value: variant.id,
-      label: `${variant.sku} · ${variant.price}${variant.stock <= 0 ? " · out of stock" : ""}`,
-    })),
-    variantId: chosen,
+    selectedIds,
+    selectedItems,
     ready,
-    changeSearch: (event: ChangeEvent<HTMLInputElement>) =>
-      setSearch(event.target.value),
-    changeQuantity: (event: ChangeEvent<HTMLInputElement>) =>
-      setQuantity(event.target.value),
-    changeVariant: setVariantId,
-    pick: (id: string) => {
-      setProductId(id);
-      setVariantId("");
-    },
-    clearPick: () => setProductId(""),
+    changeSelection: (ids: string[]) => setSelectedIds(ids),
+    removeProduct: (id: string) =>
+      setSelectedIds((prev) => prev.filter((item) => item !== id)),
+    changeVariant: (productId: string, variantId: string) =>
+      setDrafts((prev) => ({
+        ...prev,
+        [productId]: {
+          variantId,
+          quantity: prev[productId]?.quantity ?? "1",
+        },
+      })),
+    changeQuantity: (productId: string, quantity: string) =>
+      setDrafts((prev) => ({
+        ...prev,
+        [productId]: {
+          variantId: prev[productId]?.variantId ?? "",
+          quantity,
+        },
+      })),
     reset: () => {
-      setSearch("");
-      setProductId("");
-      setVariantId("");
-      setQuantity("1");
+      setSelectedIds([]);
+      setDrafts({});
     },
     submit: async (reason = "") => {
-      await customerCartApi.add(userId, {
-        variantId: chosen,
-        quantity: count,
-        reason,
-      });
+      for (const item of selectedItems) {
+        await customerCartApi.add(userId, {
+          variantId: item.variantId,
+          quantity: item.count,
+          reason,
+        });
+      }
       notifySuccess(adminCustomerControlsLabels.cart.updated);
       void qc.invalidateQueries({ queryKey: customerControlKeys.cart(userId) });
+      void qc.invalidateQueries({
+        queryKey: ["admin", "assisted-order-quote", userId],
+      });
       void qc.invalidateQueries({
         queryKey: ["admin", "activity", "user", userId],
       });

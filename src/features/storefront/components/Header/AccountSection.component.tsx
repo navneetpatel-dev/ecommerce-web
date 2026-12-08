@@ -54,7 +54,6 @@ export function AccountSection({
 
   return (
     <>
-      <InAppNotificationsBell />
       {isCustomerRole(currentUser.role) && showStorefrontChrome ? (
         <div className={styles.ordersLinkWrapper}>
           <Link
@@ -65,6 +64,8 @@ export function AccountSection({
           </Link>
         </div>
       ) : null}
+
+      <InAppNotificationsBell />
 
       {isVendorRole(currentUser.role) ? (
         <Link

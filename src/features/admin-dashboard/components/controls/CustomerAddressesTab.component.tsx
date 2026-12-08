@@ -1,5 +1,6 @@
 "use client";
 
+import { MapPin } from "lucide-react";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { adminPanelStyles as panel } from "../../styles/controls/adminDetailLayout.styles";
@@ -23,6 +24,7 @@ export function CustomerAddressesTab({
     <AdminSectionCard
       id={`addresses-${userId}`}
       title={copy.title}
+      icon={MapPin}
       hint={copy.hint}
       error={query.error}
       errorFallback={copy.loadFailed}
@@ -31,7 +33,12 @@ export function CustomerAddressesTab({
       {query.isPending ? (
         <Skeleton className={panel.skeletonSm} />
       ) : items.length === 0 ? (
-        <p className={panel.empty}>{copy.empty}</p>
+        <div className={panel.emptyBox}>
+          <div className={panel.emptyIconWrap}>
+            <MapPin className={panel.emptyIcon} aria-hidden />
+          </div>
+          <p className={panel.empty}>{copy.empty}</p>
+        </div>
       ) : (
         <CustomerAddressList
           userId={userId}

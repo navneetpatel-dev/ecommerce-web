@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageSquareOff } from "lucide-react";
+import { MessageSquare, MessageSquareOff } from "lucide-react";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
@@ -43,6 +43,7 @@ export function CustomerContentTab({
     <AdminSectionCard
       id={`content-${userId}`}
       title={copy.title}
+      icon={MessageSquare}
       hint={copy.hint}
       error={counts.error}
       errorFallback={copy.loadFailed}

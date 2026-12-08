@@ -43,7 +43,7 @@ export const adminConfirmActionStyles = {
       "select-none cursor-pointer",
       inline
         ? cn(
-            "w-auto gap-1.5",
+            "h-8 min-h-8 max-h-8 w-auto gap-1.5 rounded-lg px-3 sm:px-3 text-caption sm:text-caption [&_svg]:!size-3.5",
             inlineToneClass[resolvedTone] ?? inlineToneClass.neutral,
           )
         : tableMenuButtonClass(resolvedTone as TableActionTone),

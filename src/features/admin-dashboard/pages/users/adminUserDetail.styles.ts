@@ -17,7 +17,7 @@ export const adminUserDetailStyles = {
   gridTwoCols: "grid gap-6 lg:grid-cols-2",
   singleCol: "w-full",
   cardSection:
-    "space-y-5 rounded-lg border border-line bg-surface-raised p-5 sm:p-6 shadow-elevation-1",
+    "min-w-0 space-y-5 rounded-xl border border-line bg-surface-raised p-4 sm:p-6 shadow-elevation-1",
   cardHeader:
     "flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5",
   cardSectionTitle:

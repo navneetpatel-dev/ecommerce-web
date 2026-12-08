@@ -16,6 +16,7 @@ export function useAdminOrderFilters(props: {
   const urlPaymentMethod = searchParams.get("paymentMethod") ?? "";
   const urlCreatedFrom = searchParams.get("createdFrom") ?? "";
   const urlCreatedTo = searchParams.get("createdTo") ?? "";
+  const urlUserId = searchParams.get("userId") ?? "";
 
   const { initialSearch = urlSearch, initialStatus = urlStatus } = props;
   const [search, setSearch] = useState(initialSearch);
@@ -94,6 +95,7 @@ export function useAdminOrderFilters(props: {
   ]);
 
   return {
+    userId: urlUserId,
     search,
     status,
     paymentStatus,

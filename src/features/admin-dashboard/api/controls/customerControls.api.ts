@@ -91,7 +91,25 @@ export const customerCartApi = {
       grandTotal: number;
       discount: number;
       amountDue: number;
+      walletBalance: number;
       codAvailable: boolean;
+      codUnavailableReason?: string | null;
+      codReasons?: string[];
+      codBlockers?: Array<{
+        scope:
+          | "empty"
+          | "platform"
+          | "order_min"
+          | "order_max"
+          | "product"
+          | "seller"
+          | "category";
+        reason: string;
+        sellerName?: string | null;
+        productName?: string | null;
+        variantSku?: string | null;
+        categoryName?: string | null;
+      }>;
     }>(route.assistedQuote(id), payload),
   placeOrder: (id: string, payload: AssistedOrderPayload) =>
     apiClient.post<Record<string, unknown>>(route.assistedOrders(id), payload),

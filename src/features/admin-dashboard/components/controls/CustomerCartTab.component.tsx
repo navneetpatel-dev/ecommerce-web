@@ -1,5 +1,6 @@
 "use client";
 
+import { ShoppingCart } from "lucide-react";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
@@ -28,6 +29,7 @@ export function CustomerCartTab({
     <AdminSectionCard
       id={`cart-${userId}`}
       title={copy.title}
+      icon={ShoppingCart}
       hint={copy.hint}
       error={cart.error}
       errorFallback={copy.loadFailed}
@@ -36,7 +38,12 @@ export function CustomerCartTab({
       {cart.isPending ? (
         <Skeleton className={panel.skeletonLg} />
       ) : lines.length === 0 ? (
-        <p className={panel.empty}>{copy.empty}</p>
+        <div className={panel.emptyBox}>
+          <div className={panel.emptyIconWrap}>
+            <ShoppingCart className={panel.emptyIcon} aria-hidden />
+          </div>
+          <p className={panel.empty}>{copy.empty}</p>
+        </div>
       ) : (
         <CustomerCartLines userId={userId} lines={lines} />
       )}

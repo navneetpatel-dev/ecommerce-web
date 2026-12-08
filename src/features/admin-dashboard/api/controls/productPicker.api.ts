@@ -5,6 +5,10 @@ import {
 } from "@/shared/api/client/pagination";
 import { API } from "@/shared/constants/apiRoutes";
 import type { ProductVariant } from "@/shared/api/types";
+import type {
+  InfiniteMultiSelectPageQuery,
+  InfiniteMultiSelectPageResult,
+} from "@/shared/components/InfiniteMultiSelect";
 
 export interface PickableProduct {
   id: string;
@@ -25,6 +29,30 @@ export const productPickerApi = {
         ),
       ),
     ).items,
+  searchPage: async ({
+    page,
+    limit,
+    search,
+  }: InfiniteMultiSelectPageQuery): Promise<InfiniteMultiSelectPageResult> => {
+    const result = unwrapPaginatedList(
+      await apiClient.getWithResponse<PickableProduct[]>(
+        API.products.list(
+          buildSearchParams({
+            view: "shop",
+            search: search?.trim() || undefined,
+            page,
+            limit,
+          }).toString(),
+        ),
+      ),
+    );
+    return {
+      items: result.items.map((item) => ({ id: item.id, label: item.name })),
+      page: result.page,
+      totalPages: result.totalPages,
+      total: result.total,
+    };
+  },
   detail: (id: string) =>
     apiClient.get<PickableProductDetail>(API.products.detail(id)),
 };

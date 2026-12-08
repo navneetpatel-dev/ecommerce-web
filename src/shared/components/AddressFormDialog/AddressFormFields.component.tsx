@@ -49,6 +49,7 @@ export function AddressFormFields(props: AddressFormFieldsProps) {
   } = props;
 
   const fieldError = (field: keyof AddressFormValues) => getError?.(field);
+  const deliveryCounter = { value: form.deliveryInstructions, max: 500 };
 
   const handleDefaultChange = (checked: boolean) =>
     setField("isDefault", checked);
@@ -173,10 +174,7 @@ export function AddressFormFields(props: AddressFormFieldsProps) {
         htmlFor="shared-addr-delivery-instructions"
         className={addressFormDialogStyles.colSpan2}
         error={fieldError("deliveryInstructions")}
-        counter={{
-          value: form.deliveryInstructions,
-          max: ADDRESS_LIMITS.deliveryInstructionsMax,
-        }}
+        counter={deliveryCounter}
       >
         <Textarea
           id="shared-addr-delivery-instructions"

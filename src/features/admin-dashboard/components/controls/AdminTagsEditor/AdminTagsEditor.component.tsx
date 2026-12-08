@@ -74,7 +74,6 @@ export function AdminTagsEditor({ kind, entityId }: AdminTagsEditorProps) {
         />
         <Button
           type="button"
-          size="sm"
           disabled={!state.canAdd || state.saving}
           onClick={state.add}
         >

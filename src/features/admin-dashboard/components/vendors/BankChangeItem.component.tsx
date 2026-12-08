@@ -33,19 +33,21 @@ export function BankChangeItem({
     .filter(Boolean)
     .join(" · ");
   return (
-    <li className={styles.item}>
-      <div className={styles.itemHead}>
-        <span className={styles.itemTitle}>{who}</span>
-        <span className={pending ? styles.chipWarn : styles.chip}>
-          {copy.statuses[request.status]}
-        </span>
+    <li className={styles.itemRow}>
+      <div className={styles.itemInfo}>
+        <div className={styles.itemHead}>
+          <span className={styles.itemTitle}>{who}</span>
+          <span className={pending ? styles.chipWarn : styles.chip}>
+            {copy.statuses[request.status]}
+          </span>
+        </div>
+        <p className={styles.itemMeta}>{formatDateTime(request.requestedAt)}</p>
+        {request.decisionNote ? (
+          <p className={styles.itemBody}>{request.decisionNote}</p>
+        ) : null}
       </div>
-      <p className={styles.itemMeta}>{formatDateTime(request.requestedAt)}</p>
-      {request.decisionNote ? (
-        <p className={styles.itemBody}>{request.decisionNote}</p>
-      ) : null}
       {pending ? (
-        <div className={styles.actions}>
+        <div className={styles.itemActions}>
           <AdminConfirmAction
             inline
             label={copy.approve}

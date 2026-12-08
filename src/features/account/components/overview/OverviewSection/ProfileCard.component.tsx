@@ -78,6 +78,7 @@ export function ProfileCard({
             onClick={handleAvatarClick}
             disabled={uploadPending}
             className={styles.avatarButton}
+            title={LABELS.uploadProfilePhoto}
             aria-label={LABELS.uploadProfilePhoto}
           >
             <Avatar className={styles.avatar}>
@@ -86,9 +87,23 @@ export function ProfileCard({
                 {avatarInitials}
               </AvatarFallback>
             </Avatar>
-            <span className={styles.cameraBadge}>
-              <Camera size={14} strokeWidth={1.5} />
+            <span aria-hidden className={styles.avatarHoverOverlay}>
+              <Camera size={16} strokeWidth={1.75} />
+              <span className={styles.avatarHoverText}>
+                {uploadPending ? "Uploading..." : "Change"}
+              </span>
             </span>
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleAvatarClick}
+            disabled={uploadPending}
+            className={styles.changePhotoButton}
+          >
+            <Camera size={12} strokeWidth={1.75} aria-hidden />
+            <span>{uploadPending ? "Uploading..." : "Change photo"}</span>
           </Button>
           <input
             ref={fileInputRef}

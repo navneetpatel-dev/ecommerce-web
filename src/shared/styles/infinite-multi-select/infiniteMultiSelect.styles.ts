@@ -1,20 +1,20 @@
 export const infiniteMultiSelectStyles = {
-  root: "space-y-2",
+  root: "space-y-2.5 rounded-xl border border-line-strong/80 bg-paper/50 p-3 shadow-xs",
   listbox:
-    "max-h-48 space-y-1 overflow-y-auto overscroll-contain rounded-md border border-line p-2",
+    "max-h-52 space-y-1 overflow-y-auto overscroll-contain rounded-lg border border-line-strong/70 bg-surface p-2",
   listboxError: "border-danger",
   listboxDisabled: "pointer-events-none opacity-60",
-  loading: "px-1 py-2 text-body-sm text-ink-muted",
-  empty: "px-1 py-2 text-body-sm text-ink-muted",
+  loading: "px-2 py-2 text-body-sm text-ink-muted",
+  empty: "px-2 py-2 text-body-sm text-ink-muted",
   sentinel: "h-1 w-full",
-  loadingMore: "px-1 py-1 text-body-sm text-ink-muted",
-  summaryText: "text-body-sm text-ink-muted",
+  loadingMore: "px-2 py-1 text-body-sm text-ink-muted",
+  summaryText: "text-caption font-medium text-ink-muted",
   optionRow: {
     label:
-      "flex cursor-pointer items-start gap-2 rounded-sm px-1 py-1.5 hover:bg-surface",
+      "flex cursor-pointer items-start gap-2.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-surface-raised",
     checkbox: "mt-0.5",
     richLabel: "items-center",
     richCheckbox: "shrink-0",
-    text: "text-[0.875rem] leading-snug text-ink",
+    text: "text-body-sm leading-snug text-ink",
   },
 } as const;

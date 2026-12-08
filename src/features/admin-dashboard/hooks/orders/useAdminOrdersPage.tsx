@@ -23,6 +23,7 @@ export function useAdminOrdersPage(
   props: UseAdminOrdersPageProps = {},
 ): AdminOrdersPageModel {
   const {
+    userId,
     search,
     status,
     paymentStatus,
@@ -41,7 +42,7 @@ export function useAdminOrdersPage(
 
   const load = useCallback(
     ({ page, limit }: { page: number; limit: number }) =>
-      ordersApi.myOrders(page, limit, undefined, {
+      ordersApi.myOrders(page, limit, userId || undefined, {
         status: status || undefined,
         paymentStatus: paymentStatus || undefined,
         paymentMethod: paymentMethod || undefined,
@@ -50,6 +51,7 @@ export function useAdminOrdersPage(
         search: debouncedSearch || undefined,
       }),
     [
+      userId,
       debouncedSearch,
       status,
       paymentStatus,
@@ -67,6 +69,7 @@ export function useAdminOrdersPage(
     setCreatedFrom("");
     setCreatedTo("");
     update({
+      userId: undefined,
       search: undefined,
       status: undefined,
       paymentStatus: undefined,
