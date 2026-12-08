@@ -1,4 +1,3 @@
-import { PHONE_PAGE } from "@/shared/styles/layout/phonePage.styles";
 import { cn } from "@/shared/utils/dom/cn";
 
 export const accountLayoutStyles = {
@@ -9,22 +8,12 @@ export const accountLayoutStyles = {
   content: (isWorkspace: boolean) =>
     cn(
       "relative",
-      isWorkspace
-        ? "w-full min-w-0"
-        : `storefront-container py-6 md:py-8 ${PHONE_PAGE.page}`,
+      isWorkspace ? "w-full min-w-0" : "storefront-container py-6 md:py-8",
     ),
-  header: (isWorkspace: boolean) =>
-    isWorkspace ? "mb-6" : `mb-8 ${PHONE_PAGE.headerGap}`,
-  title: (isWorkspace: boolean) =>
-    cn(
-      "mt-1.5 font-display text-ink leading-[1.1] tracking-tight [font-size:var(--text-display-sm)]",
-      !isWorkspace && PHONE_PAGE.title,
-    ),
-  hint: (isWorkspace: boolean) =>
-    cn(
-      "mt-2 max-w-xl text-body text-ink-muted",
-      !isWorkspace && PHONE_PAGE.description,
-    ),
+  header: (isWorkspace: boolean) => cn(isWorkspace ? "mb-6" : "mb-8"),
+  title:
+    "mt-1.5 font-display text-ink leading-[1.1] tracking-tight [font-size:var(--text-display-sm)]",
+  hint: "mt-2 max-w-xl text-body text-ink-muted",
   mobileBack:
     "mb-5 inline-flex min-h-9 items-center gap-1 text-body-sm font-medium text-brand lg:hidden",
   workspaceNavContainer: "mb-6 flex flex-wrap gap-1 border-b border-line pb-3",
@@ -63,9 +52,5 @@ export const accountLayoutStyles = {
     "mt-0.5 block text-[0.75rem] leading-snug text-ink-faint",
   mainColumn: "min-w-0",
   mobileActiveHeader: "mb-5 lg:hidden",
-  mobileActiveDescription: (isWorkspace: boolean) =>
-    cn(
-      "mt-1 text-[0.875rem] text-ink-muted",
-      !isWorkspace && PHONE_PAGE.description,
-    ),
+  mobileActiveDescription: "mt-1 text-[0.875rem] text-ink-muted",
 } as const;

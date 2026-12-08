@@ -1,13 +1,13 @@
-import { PHONE_PAGE } from "@/shared/styles/layout/phonePage.styles";
 export const contactViewStyles = {
   root: "relative",
   heroGlow:
     "pointer-events-none absolute inset-x-0 top-0 h-[320px] bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
-  container: `storefront-container relative py-8 md:py-12 ${PHONE_PAGE.page}`,
-  header: `max-w-2xl pb-8 md:pb-10 ${PHONE_PAGE.headerPad}`,
+  container: "storefront-container relative py-8 md:py-12",
+  header: "max-w-2xl pb-8 md:pb-10",
   eyebrow: "text-eyebrow font-semibold uppercase tracking-[0.14em] text-brand",
-  heading: `mt-2 font-display text-display-sm leading-[1.1] tracking-tight text-ink md:text-display-md ${PHONE_PAGE.title}`,
-  intro: `mt-3 text-body text-ink-muted ${PHONE_PAGE.description}`,
+  heading:
+    "mt-2 font-display text-display-sm leading-[1.1] tracking-tight text-ink md:text-display-md",
+  intro: "mt-3 text-body text-ink-muted",
   layoutGrid: "grid grid-cols-1 items-start gap-8 lg:grid-cols-12",
   formColumn: "lg:col-span-7",
   formCard:

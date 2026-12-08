@@ -50,8 +50,8 @@ export function AccountLayout({
           className={styles.header(isWorkspace)}
         >
           <TextEyebrow brand>{LABELS.account}</TextEyebrow>
-          <h1 className={styles.title(isWorkspace)}>{LABELS.settings}</h1>
-          <p className={styles.hint(isWorkspace)}>{settingsHint}</p>
+          <h1 className={styles.title}>{LABELS.settings}</h1>
+          <p className={styles.hint}>{settingsHint}</p>
         </motion.header>
 
         {isWorkspace ? (
@@ -109,7 +109,7 @@ export function AccountLayout({
               }
             >
               <TextEyebrow>{active.label}</TextEyebrow>
-              <p className={styles.mobileActiveDescription(isWorkspace)}>
+              <p className={styles.mobileActiveDescription}>
                 {active.description}
               </p>
             </div>
