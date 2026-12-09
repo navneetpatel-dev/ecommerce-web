@@ -19,9 +19,13 @@ import { useSyncedDraft } from "@/shared/hooks/ui/useSyncedDraft.hook";
 
 interface TicketFiltersProps {
   showVendorId?: boolean;
+  className?: string;
 }
 
-export function TicketFilters({ showVendorId = true }: TicketFiltersProps) {
+export function TicketFilters({
+  showVendorId = true,
+  className,
+}: TicketFiltersProps) {
   const {
     currentSearch,
     currentStatus,
@@ -49,6 +53,7 @@ export function TicketFilters({ showVendorId = true }: TicketFiltersProps) {
 
   return (
     <CollapsibleTableFilters
+      className={className}
       activeCount={activeCount}
       onClear={() => {
         setSearchDraft("");

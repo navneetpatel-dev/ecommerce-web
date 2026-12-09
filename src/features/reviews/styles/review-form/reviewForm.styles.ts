@@ -8,7 +8,7 @@ export const reviewFormStyles = {
   mediaColumn:
     "min-w-0 space-y-2 border-t border-line pt-5 @3xl:border-l @3xl:border-t-0 @3xl:pl-10 @3xl:pt-0",
   actions:
-    "flex flex-col-reverse gap-2 border-t border-line pt-4 xs:flex-row xs:items-center xs:justify-end",
+    "flex flex-col-reverse gap-2 border-t border-line pt-4 xs:flex-row xs:items-center xs:justify-end max-sm:flex-col-reverse max-sm:items-stretch",
   submit: "w-full xs:w-auto xs:min-w-[10rem]",
   // Rating
   starsRow: "mt-1 flex flex-wrap items-center gap-x-3 gap-y-1",

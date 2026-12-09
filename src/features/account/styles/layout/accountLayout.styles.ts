@@ -10,12 +10,13 @@ export const accountLayoutStyles = {
       "relative",
       isWorkspace ? "w-full min-w-0" : "storefront-container py-6 md:py-8",
     ),
-  header: (isWorkspace: boolean) => cn(isWorkspace ? "mb-6" : "mb-8"),
+  header: (isWorkspace: boolean) =>
+    cn(isWorkspace ? "mb-6" : "mb-8 max-sm:mb-4"),
   title:
     "mt-1.5 font-display text-ink leading-[1.1] tracking-tight [font-size:var(--text-display-sm)]",
   hint: "mt-2 max-w-xl text-body text-ink-muted",
   mobileBack:
-    "mb-5 inline-flex min-h-9 items-center gap-1 text-body-sm font-medium text-brand lg:hidden",
+    "mb-5 max-sm:mb-2 inline-flex min-h-11 items-center gap-1 text-body-sm font-medium text-brand lg:hidden",
   workspaceNavContainer: "mb-6 flex flex-wrap gap-1 border-b border-line pb-3",
   workspaceNavList: "flex flex-wrap gap-1",
   workspaceActiveHeader: "mb-5",
@@ -51,6 +52,6 @@ export const accountLayoutStyles = {
   desktopNavDescription:
     "mt-0.5 block text-[0.75rem] leading-snug text-ink-faint",
   mainColumn: "min-w-0",
-  mobileActiveHeader: "mb-5 lg:hidden",
+  mobileActiveHeader: "mb-5 max-sm:mb-3 lg:hidden",
   mobileActiveDescription: "mt-1 text-[0.875rem] text-ink-muted",
 } as const;

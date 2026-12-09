@@ -86,29 +86,31 @@ export function WishlistView(props: WishlistViewProps) {
             return (
               <div key={wishlistItem.id} className={styles.unavailableCard}>
                 <ProductCardContainer product={product} showWishlist={false} />
-                <div className={styles.overlay}>
-                  <Badge variant="destructive" className={styles.badge}>
-                    {unavailableLabel(wishlistItem.unavailableReason)}
-                  </Badge>
-                  {wishlistItem.unavailableReason ===
-                  UNAVAILABLE_REASON.OUT_OF_STOCK ? (
-                    <div className={styles.notifyWrapper}>
-                      <WishlistNotifyAction product={product} />
-                    </div>
-                  ) : null}
+                <div className={styles.unavailableActions}>
+                  <div className={styles.overlay}>
+                    <Badge variant="destructive" className={styles.badge}>
+                      {unavailableLabel(wishlistItem.unavailableReason)}
+                    </Badge>
+                    {wishlistItem.unavailableReason ===
+                    UNAVAILABLE_REASON.OUT_OF_STOCK ? (
+                      <div className={styles.notifyWrapper}>
+                        <WishlistNotifyAction product={product} />
+                      </div>
+                    ) : null}
+                  </div>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="icon-sm"
+                    className={styles.removeButton}
+                    aria-label={formatLabel(LABELS.removeNamedFromWishlist, {
+                      name: product.name,
+                    })}
+                    onClick={removeFor(wishlistItem.productId)}
+                  >
+                    <Trash2 size={14} />
+                  </Button>
                 </div>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="icon-sm"
-                  className={styles.removeButton}
-                  aria-label={formatLabel(LABELS.removeNamedFromWishlist, {
-                    name: product.name,
-                  })}
-                  onClick={removeFor(wishlistItem.productId)}
-                >
-                  <Trash2 size={14} />
-                </Button>
               </div>
             );
           }

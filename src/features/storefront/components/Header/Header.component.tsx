@@ -128,7 +128,9 @@ export function Header({
                 isLoading={actionsLoading}
                 navLoading={navLoading}
                 onOpenCart={onOpenCart}
+                mobileSearchOpen={mobileSearchOpen}
                 onOpenMobileSearch={onOpenMobileSearch}
+                onCloseMobileSearch={onCloseMobileSearch}
               />
             ) : null}
 

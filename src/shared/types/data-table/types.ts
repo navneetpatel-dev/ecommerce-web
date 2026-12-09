@@ -24,6 +24,8 @@ export type DataTableColumn<T> = {
   hideOnMobile?: boolean;
   /** Whether the column can be sorted (defaults to true when enableSorting is active). */
   sortable?: boolean;
+  /** Exposes a card-view sort option using the underlying value, not formatted cell content. */
+  mobileSortValue?: (row: T) => string | number;
 };
 
 export type TableDensity = "comfortable" | "compact";
@@ -76,6 +78,10 @@ export type DataTableProps<T> = {
   /** A string title is the page's h1 unless the page has its own (B-62: then pass 2). */
   titleLevel?: 1 | 2;
   toolbar?: ReactNode;
+  /** Existing filter trigger placed alongside the tools on phones. */
+  mobileFilters?: ReactNode;
+  /** Extra table utility shown inline on desktop and under More on phones. */
+  secondaryToolbar?: ReactNode;
   onRefresh?: () => void;
   pagination?: DataTablePaginationProps;
   actions?: (row: T, index: number) => ReactNode;

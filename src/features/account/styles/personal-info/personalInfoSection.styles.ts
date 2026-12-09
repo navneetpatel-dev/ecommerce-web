@@ -1,11 +1,12 @@
 export const personalInfoSectionStyles = {
   container: "space-y-6",
-  grid: "grid gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.8fr)]",
+  grid: "grid min-w-0 gap-6 max-sm:gap-4 xl:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.8fr)]",
   skeletonCard:
     "space-y-4 border border-line bg-surface p-6 shadow-elevation-1",
   skeletonTitle: "h-5 w-32",
   skeletonInput: "h-11 w-full",
   errorContainer: "border border-line bg-surface px-5 py-10 text-center",
+  formActionHint: "max-sm:w-full",
   formNoticeWrapper: "sm:col-span-2 space-y-3",
   savedNotice: "text-[0.875rem] text-success",
   aside: "border border-line bg-surface shadow-elevation-1",
@@ -18,8 +19,10 @@ export const personalInfoSectionStyles = {
   asideDetails: "min-w-0",
   asideLabel:
     "text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-faint",
-  asideValue: "mt-1 text-body font-medium text-ink",
-  asideValueBreak: "mt-1 break-all text-body font-medium text-ink",
+  asideValue:
+    "mt-1 max-sm:[overflow-wrap:anywhere] text-body font-medium text-ink",
+  asideValueBreak:
+    "mt-1 break-all max-sm:break-normal max-sm:[overflow-wrap:anywhere] text-body font-medium text-ink",
   asideTextMuted: "mt-0.5 text-body-sm text-ink-muted",
   asideTextFaint: "mt-0.5 text-body-sm text-ink-faint",
   verificationWrapper: "mt-2",

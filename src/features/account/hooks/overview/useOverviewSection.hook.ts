@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Heart, LifeBuoy, Package } from "lucide-react";
+import { Heart, Bug, LifeBuoy, Package } from "lucide-react";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { LABELS } from "@/shared/constants/labels";
 import { formatOrderDate } from "@/shared/utils/formatting/orderFormat";
@@ -82,6 +82,7 @@ export function useOverviewSection({ onNavigate }: UseOverviewSectionParams) {
       {
         id: "bugReports",
         icon: LifeBuoy,
+        mobileIcon: Bug,
         label: LABELS.overviewBugReports,
         value: LABELS.reportABug,
         href: PATHS.bugReports,

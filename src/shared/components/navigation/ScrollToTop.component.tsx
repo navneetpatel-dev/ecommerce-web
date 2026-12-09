@@ -12,17 +12,19 @@ export function ScrollToTop({ visible, onScrollToTop }: ScrollToTopProps) {
   if (!visible) return null;
 
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="icon"
-      onClick={onScrollToTop}
-      className={scrollToTopStyles.button}
-      aria-label={LABELS.backToTop}
-    >
-      <span className={scrollToTopStyles.face} aria-hidden>
-        <ChevronUp size={16} />
-      </span>
-    </Button>
+    <div className={scrollToTopStyles.rail} data-back-to-top-rail>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        onClick={onScrollToTop}
+        className={scrollToTopStyles.button}
+        aria-label={LABELS.backToTop}
+      >
+        <span className={scrollToTopStyles.face} aria-hidden>
+          <ChevronUp size={16} />
+        </span>
+      </Button>
+    </div>
   );
 }

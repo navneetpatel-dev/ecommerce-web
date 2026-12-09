@@ -145,7 +145,7 @@ export const expandableTextStyles = {
     5: "line-clamp-5",
   },
   toggle:
-    "mt-1 inline-flex items-center gap-1 text-body-sm font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    "mt-1 inline-flex max-sm:min-h-11 max-sm:min-w-11 items-center gap-1 text-body-sm font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   toggleIcon: "h-3.5 w-3.5 transition-transform",
   toggleIconOpen: "rotate-180",
 } as const;

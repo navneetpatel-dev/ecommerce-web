@@ -48,7 +48,7 @@ export function MyGiftCardsPage() {
           <h1 className={styles.title}>{LABELS.myGiftCards}</h1>
           <p className={styles.subtitle}>{LABELS.myGiftCardsDescription}</p>
         </div>
-        <Button asChild variant="outline">
+        <Button asChild variant="outline" fullWidth="mobile">
           <Link href={PATHS.giftCards}>{LABELS.giftCardSendOne}</Link>
         </Button>
       </header>

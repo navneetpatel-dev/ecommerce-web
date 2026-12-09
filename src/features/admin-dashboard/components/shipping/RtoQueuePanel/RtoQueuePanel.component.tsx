@@ -42,13 +42,11 @@ export function RtoQueuePanel({
         emptyMessage={LABELS.rtoQueueEmpty}
         fetchRowDetail={getRowDetail}
         toolbar={
-          <>
-            {pendingBadge ? (
-              <span className={rtoQueuePanelStyles.badge}>{pendingBadge}</span>
-            ) : null}
-            <RtoQueueExport list={list} columns={columns} />
-          </>
+          pendingBadge ? (
+            <span className={rtoQueuePanelStyles.badge}>{pendingBadge}</span>
+          ) : undefined
         }
+        secondaryToolbar={<RtoQueueExport list={list} columns={columns} />}
         rowDetails
         showViewButton
         tableId="admin-rto-queue"

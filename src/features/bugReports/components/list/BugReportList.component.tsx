@@ -18,6 +18,7 @@ interface BugReportListProps {
   onLoadMore?: () => void;
   onRefresh?: () => void;
   toolbar?: React.ReactNode;
+  mobileFilters?: React.ReactNode;
   title?: React.ReactNode;
   showSeverity?: boolean;
   showReporter?: boolean;
@@ -36,6 +37,7 @@ export function BugReportList({
   onLoadMore,
   onRefresh,
   toolbar,
+  mobileFilters,
   title,
   showSeverity,
   showReporter,
@@ -52,6 +54,7 @@ export function BugReportList({
     <KeysetDataTable
       title={title}
       toolbar={toolbar}
+      mobileFilters={mobileFilters}
       columns={columns}
       rows={reports}
       getRowId={getRowId}

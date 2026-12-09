@@ -15,6 +15,7 @@ type Props<T> = {
   onRefresh?: () => void;
   onRowClick?: (row: T) => void;
   title?: ReactNode;
+  mobileFilters?: ReactNode;
   toolbar?: ReactNode;
   hasNextPage?: boolean;
   isFetchingNextPage?: boolean;
@@ -33,6 +34,7 @@ export function KeysetDataTable<T>({
   onRowClick,
   title,
   toolbar,
+  mobileFilters,
   hasNextPage,
   isFetchingNextPage,
   onLoadMore,
@@ -43,6 +45,7 @@ export function KeysetDataTable<T>({
       <DataTable
         title={title}
         toolbar={toolbar}
+        mobileFilters={mobileFilters}
         columns={columns}
         rows={rows}
         getRowId={getRowId}

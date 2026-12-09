@@ -1,6 +1,6 @@
 export const createTicketFormStyles = {
   form: "w-full min-w-0",
-  stack: "space-y-8",
+  stack: "space-y-8 max-sm:space-y-5",
 
   header:
     "flex flex-col gap-4 border-b border-line/70 pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6",
@@ -8,7 +8,8 @@ export const createTicketFormStyles = {
   headerTitle:
     "font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl",
   headerDesc: "max-w-3xl text-body leading-relaxed text-ink-muted",
-  headerSubmitBtn: "hidden shrink-0 sm:inline-flex",
+  submitHint: "max-sm:w-full",
+  headerSubmitBtn: "shrink-0 max-sm:w-full",
 
   counterText: "mt-1 text-[0.75rem] tabular-nums text-ink-muted",
 } as const;

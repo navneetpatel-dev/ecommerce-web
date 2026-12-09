@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 /** Row model shared by the vendor products table pieces (Rule 10). */
 export interface ProductTableRow {
   id: string;
@@ -51,6 +53,7 @@ export interface ProductsTableHeaderProps {
   onSortChange?: (value: string) => void;
   onClear?: () => void;
   onAddProduct?: () => void;
+  importAction?: ReactNode;
 }
 
 export interface ProductsTableContentProps extends ProductActionCallbacks {

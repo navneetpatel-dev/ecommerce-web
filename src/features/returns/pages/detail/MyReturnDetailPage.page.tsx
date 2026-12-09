@@ -10,7 +10,10 @@ import { PATHS } from "@/shared/constants/paths/paths";
 import { resolveQueryDetailState } from "@/shared/utils/resolveQueryDetailState";
 import { useReturn } from "../../api/returns/returns.queries";
 import { ReturnRequestCard } from "../../components/list/ReturnRequestCard.component";
-import { CancelReturnAction } from "../../components/detail/CancelReturnAction.component";
+import {
+  CancelReturnAction,
+  MobileCancelReturnButton,
+} from "../../components/detail/CancelReturnAction.component";
 import { useCancelReturnAction } from "../../hooks/detail/useCancelReturnAction.hook";
 import { returnsPageStyles as styles } from "../list/returnsPage.styles";
 
@@ -46,7 +49,14 @@ export function MyReturnDetailPage() {
         </div>
       ) : (
         <div className={styles.detailCardWrapper}>
-          <ReturnRequestCard row={data!} />
+          <ReturnRequestCard
+            row={data!}
+            mobileAction={
+              cancel.canCancel ? (
+                <MobileCancelReturnButton onOpen={cancel.handleOpen} />
+              ) : undefined
+            }
+          />
           {cancel.canCancel ? (
             <CancelReturnAction
               confirmOpen={cancel.confirmOpen}

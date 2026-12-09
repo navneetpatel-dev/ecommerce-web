@@ -17,6 +17,7 @@ interface TicketListProps {
   isFetchingNextPage?: boolean;
   onLoadMore?: () => void;
   onRefresh?: () => void;
+  mobileFilters?: React.ReactNode;
   toolbar?: React.ReactNode;
   title?: React.ReactNode;
   showCustomer?: boolean;
@@ -35,6 +36,7 @@ export function TicketList({
   onLoadMore,
   onRefresh,
   toolbar,
+  mobileFilters,
   title,
   showCustomer,
   showVendor,
@@ -46,6 +48,7 @@ export function TicketList({
     <KeysetDataTable
       title={title}
       toolbar={toolbar}
+      mobileFilters={mobileFilters}
       columns={columns}
       rows={tickets}
       getRowId={getRowId}

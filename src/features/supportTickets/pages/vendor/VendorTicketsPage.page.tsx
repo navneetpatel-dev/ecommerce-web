@@ -1,5 +1,7 @@
 "use client";
 
+import { useMediaQuery } from "@/shared/hooks/responsive/use-media-query.hook";
+import { responsiveTableFiltersStyles } from "@/shared/styles/filters/responsiveTableFilters.styles";
 import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { PATHS } from "@/shared/constants/paths/paths";
@@ -34,6 +36,7 @@ export function VendorTicketsPage() {
 
 function VendorTicketsContent() {
   const filters = useTicketFiltersFromUrl();
+  const isPhone = useMediaQuery("(width < 40rem)");
   const query = useVendorTicketsInfinite({
     search: filters.search,
     status: filters.status,
@@ -42,10 +45,20 @@ function VendorTicketsContent() {
   });
   const tickets = query.data?.pages.flatMap((p) => p.items) ?? [];
 
+  const filterControls = (
+    <TicketFilters
+      showVendorId={false}
+      className={
+        isPhone ? responsiveTableFiltersStyles.compactWrapper : undefined
+      }
+    />
+  );
+
   return (
     <div className={supportTicketsPagesStyles.vendorPageStack}>
-      <TicketFilters showVendorId={false} />
+      {!isPhone && filterControls}
       <TicketList
+        mobileFilters={isPhone ? filterControls : undefined}
         title={
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between w-full">
             <div className={supportTicketsPagesStyles.vendorTitleStack}>

@@ -49,6 +49,7 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
     onSortChange,
     onClear,
     onAddProduct,
+    importAction,
   } = props;
 
   const { data: categories } = useCategories();
@@ -78,11 +79,14 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
           <p className={styles.hint}>{LABELS.vendorProductsHint}</p>
         </div>
         {onAddProduct && (
-          <Button size="sm" type="button" onClick={onAddProduct}>
-            <Plus aria-hidden />
-            <span className="sm:hidden">Create</span>
-            <span className="hidden sm:inline">{LABELS.addProduct}</span>
-          </Button>
+          <div className={styles.actions}>
+            <Button size="sm" type="button" onClick={onAddProduct}>
+              <Plus aria-hidden />
+              <span className="sm:hidden">Create</span>
+              <span className="hidden sm:inline">{LABELS.addProduct}</span>
+            </Button>
+            {importAction}
+          </div>
         )}
       </div>
 

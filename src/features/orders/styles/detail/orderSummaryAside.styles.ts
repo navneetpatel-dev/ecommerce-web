@@ -8,7 +8,8 @@ export const ORDER_SUMMARY_ASIDE_STYLES = {
   eyebrow: "mt-4",
   title: "mt-1 font-display text-[1.25rem] text-ink",
   itemsRow: "mt-5 space-y-2.5 text-[0.875rem]",
-  itemsDl: "flex items-center justify-between gap-4",
+  itemsDl:
+    "flex items-center justify-between gap-4 max-sm:flex-wrap max-sm:gap-y-1",
   itemsLabel: "text-ink-muted",
   itemsValue: "tabular-nums text-ink",
   paymentSummary: "mt-5 border-t border-line pt-5",

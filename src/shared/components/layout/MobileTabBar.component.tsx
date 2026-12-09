@@ -14,10 +14,19 @@ import {
 } from "@/shared/components/badges/CartCountBadge.component";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { PATHS } from "@/shared/constants/paths/paths";
+import { SHOPPER_MENU_GROUPS } from "@/shared/constants/navigation/accountMenuGroups";
 import { LABELS } from "@/shared/constants/labels";
 import type { CurrentUser } from "@/shared/api/types";
 
 import { mobileTabBarStyles } from "../../styles/layout/layout.styles";
+
+const profileDestinations = [
+  PATHS.profile,
+  PATHS.giftCards,
+  ...SHOPPER_MENU_GROUPS.flatMap((group) =>
+    group.links.map(({ href }) => href),
+  ),
+];
 
 interface MobileTabBarProps {
   currentUser: CurrentUser | null;
@@ -40,7 +49,13 @@ export function MobileTabBar({
   const isHomeActive = pathname === PATHS.home;
   const isCategoriesActive = pathname.startsWith(PATHS.categories);
   const isWishlistActive = pathname.startsWith(PATHS.wishlist);
-  const isAccountActive = pathname.startsWith(PATHS.profile);
+  const isAccountActive =
+    Boolean(currentUser) &&
+    !isWishlistActive &&
+    profileDestinations.some(
+      (destination) =>
+        pathname === destination || pathname.startsWith(`${destination}/`),
+    );
 
   return (
     <nav

@@ -1,36 +1,27 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Maximize2, Minimize2, RefreshCw } from "lucide-react";
-import { Button } from "@/shared/components/ui/button";
 import { PaginationResultSummary } from "@/shared/components/navigation/PaginationResultSummary.component";
-import { LABELS } from "@/shared/constants/labels";
 import { dataTableHeaderStyles } from "../../styles/data-table/dataTable.styles";
 
 export type DataTableHeaderProps = {
   title?: ReactNode;
   titleLevel?: 1 | 2;
   toolbar?: ReactNode;
-  onRefresh?: () => void;
   from?: number;
   to?: number;
   total?: number;
   isFiltered?: boolean;
-  isFullscreen?: boolean;
-  onToggleFullscreen?: () => void;
 };
 
 export function DataTableHeader({
   title,
   titleLevel = 1,
   toolbar,
-  onRefresh,
   from,
   to,
   total,
   isFiltered,
-  isFullscreen,
-  onToggleFullscreen,
 }: DataTableHeaderProps) {
   const showSummary = total != null && from != null && to != null && total > 0;
 
@@ -50,6 +41,7 @@ export function DataTableHeader({
         ) : null}
         {showSummary ? (
           <PaginationResultSummary
+            className={dataTableHeaderStyles.resultCount}
             from={from!}
             to={to!}
             total={total!}
@@ -57,43 +49,7 @@ export function DataTableHeader({
           />
         ) : null}
       </div>
-      <div className={dataTableHeaderStyles.buttonGroup}>
-        {toolbar}
-        {onToggleFullscreen ? (
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={onToggleFullscreen}
-            className={dataTableHeaderStyles.fullscreenButton}
-            aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-            title={
-              isFullscreen ? "Exit fullscreen (Esc)" : "Fullscreen focus mode"
-            }
-          >
-            {isFullscreen ? (
-              <Minimize2 className="size-4 text-ink-muted" aria-hidden />
-            ) : (
-              <Maximize2 className="size-4 text-ink-muted" aria-hidden />
-            )}
-            <span>{isFullscreen ? "Exit Fullscreen" : "Fullscreen"}</span>
-          </Button>
-        ) : null}
-        {onRefresh ? (
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={onRefresh}
-            aria-label={LABELS.refresh}
-            title={LABELS.refresh}
-            className={dataTableHeaderStyles.compactIconButton}
-          >
-            <RefreshCw className="size-4 text-ink-muted" aria-hidden />
-            <span>{LABELS.refresh}</span>
-          </Button>
-        ) : null}
-      </div>
+      <div className={dataTableHeaderStyles.buttonGroup}>{toolbar}</div>
     </div>
   );
 }

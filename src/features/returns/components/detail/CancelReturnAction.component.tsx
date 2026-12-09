@@ -16,6 +16,22 @@ interface CancelReturnActionProps {
   onConfirm: () => void;
 }
 
+export function MobileCancelReturnButton({
+  onOpen,
+}: Pick<CancelReturnActionProps, "onOpen">) {
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      className={styles.mobileButton}
+      onClick={onOpen}
+      aria-haspopup="dialog"
+    >
+      {LABELS.cancelReturn}
+    </Button>
+  );
+}
+
 export function CancelReturnAction({
   confirmOpen,
   isPending,
@@ -30,7 +46,13 @@ export function CancelReturnAction({
 
   return (
     <div className={styles.container}>
-      <Button type="button" variant="outline" onClick={onOpen}>
+      <Button
+        type="button"
+        variant="outline"
+        className={styles.desktopButton}
+        onClick={onOpen}
+        aria-haspopup="dialog"
+      >
         {LABELS.cancelReturn}
       </Button>
       <FormError error={error} fallback={LABELS.couldNotCancelReturn} />

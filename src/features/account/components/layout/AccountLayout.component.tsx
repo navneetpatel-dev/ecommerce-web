@@ -83,7 +83,6 @@ export function AccountLayout({
           </nav>
         ) : null}
 
-        {showMobileMenu ? <AccountMobileMenu sections={sections} /> : null}
         {showMobileBack ? (
           <Link href={PATHS.profile} className={styles.mobileBack}>
             <ChevronLeft size={16} aria-hidden />
@@ -116,6 +115,7 @@ export function AccountLayout({
             {children}
           </div>
         </div>
+        {showMobileMenu ? <AccountMobileMenu sections={sections} /> : null}
       </div>
     </div>
   );

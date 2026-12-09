@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { SkeletonRows } from "@/shared/components/Skeletons.component";
 import { PaginationContainer } from "@/shared/containers/navigation/PaginationContainer.container";
 import { PaginationResultSummary } from "@/shared/components/navigation/PaginationResultSummary.component";
@@ -45,6 +46,7 @@ interface ProductsTableViewProps {
   onClear?: () => void;
   onPageChange: (page: number) => void;
   onAddProduct?: () => void;
+  importAction?: ReactNode;
   onEditProduct?: (product: ProductRow) => void;
   onDeleteProduct?: (product: ProductRow) => void;
   onSubmitForApproval?: (product: ProductRow) => void;
@@ -82,6 +84,7 @@ export function ProductsTableView(props: ProductsTableViewProps) {
     onClear,
     onPageChange,
     onAddProduct,
+    importAction,
     onEditProduct,
     onDeleteProduct,
     onSubmitForApproval,
@@ -153,6 +156,7 @@ export function ProductsTableView(props: ProductsTableViewProps) {
         onSortChange={onSortChange}
         onClear={onClear}
         onAddProduct={onAddProduct}
+        importAction={importAction}
       />
       {actionMessageNotice}
       {resultSummary}

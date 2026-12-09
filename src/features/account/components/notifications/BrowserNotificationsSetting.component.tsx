@@ -38,6 +38,7 @@ export function BrowserNotificationsSetting() {
           </div>
         </div>
         <Switch
+          className={styles.switch}
           aria-label="Browser notifications"
           checked={isEnabled}
           disabled={isSwitchDisabled}

@@ -2,9 +2,9 @@ import { MOBILE_TAB_BAR_HEIGHT_CLASS } from "@/shared/constants/layout/mobileRai
 import { OVERLAY_BACKDROP } from "../common.styles";
 
 export const mobileTabBarStyles = {
-  nav: `fixed bottom-0 max-md:bottom-[var(--visible-viewport-bottom,0px)] left-[env(safe-area-inset-left,0px)] right-[env(safe-area-inset-right,0px)] z-40 flex ${MOBILE_TAB_BAR_HEIGHT_CLASS} items-stretch justify-around overflow-visible border-t border-line bg-surface lg:hidden`,
+  nav: `fixed bottom-0 max-md:bottom-[var(--visible-viewport-bottom,0px)] left-[env(safe-area-inset-left,0px)] right-[env(safe-area-inset-right,0px)] z-40 flex ${MOBILE_TAB_BAR_HEIGHT_CLASS} items-stretch overflow-visible border-t border-line bg-surface lg:hidden`,
   tabItem:
-    "flex min-h-11 min-w-[3.25rem] flex-col items-center justify-center gap-0.5 overflow-visible px-2 py-1 text-ink-muted",
+    "flex min-h-11 min-w-11 flex-1 basis-0 flex-col items-center justify-center gap-0.5 overflow-visible px-0.5 py-1 text-ink-muted",
   tabItemActive: "text-brand",
   textLabel: "text-[0.75rem] leading-tight",
   textLabelNormal: "text-[0.75rem] leading-tight font-normal",
@@ -17,7 +17,7 @@ export const mobileTabBarStyles = {
   skeletonLabelW8: "h-2 w-8 rounded-sm",
   skeletonLabelW6: "h-2 w-6 rounded-sm",
   cartButton:
-    "flex min-h-11 min-w-[3.25rem] flex-col items-center justify-center gap-0.5 px-2 py-1 text-ink-muted h-auto max-h-none w-auto !overflow-visible hover:bg-transparent hover:text-ink-muted",
+    "flex min-h-11 min-w-11 flex-1 basis-0 flex-col items-center justify-center gap-0.5 px-0.5 py-1 text-ink-muted h-auto max-h-none w-auto !overflow-visible hover:bg-transparent hover:text-ink-muted",
 } as const;
 
 export const sidebarNavStyles = {

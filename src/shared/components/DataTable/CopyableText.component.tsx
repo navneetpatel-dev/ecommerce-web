@@ -2,6 +2,7 @@
 
 import { useState, type MouseEvent, type ReactNode } from "react";
 import { Check, Copy } from "lucide-react";
+import { copyableTextLayout as styles } from "../../styles/data-table/dataTableComponents.styles";
 import { cn } from "@/shared/utils/dom/cn";
 
 export interface CopyableTextProps {
@@ -70,10 +71,8 @@ export function CopyableText({
   };
 
   return (
-    <span
-      className={cn("group/copy inline-flex items-center gap-1.5", className)}
-    >
-      <span className="font-mono text-ink select-all">{children ?? value}</span>
+    <span className={cn(styles.root, className)}>
+      <span className={styles.value}>{children ?? value}</span>
       <button
         type="button"
         onClick={handleCopy}
@@ -82,10 +81,10 @@ export function CopyableText({
         }
         title={copied ? "Copied!" : "Copy to clipboard"}
         className={cn(
-          "inline-flex size-5 items-center justify-center rounded p-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+          styles.button,
           copied
             ? "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10"
-            : "text-ink-muted/50 hover:text-ink hover:bg-surface-raised opacity-0 group-hover/copy:opacity-100 focus-visible:opacity-100",
+            : styles.idle,
         )}
       >
         {copied ? (

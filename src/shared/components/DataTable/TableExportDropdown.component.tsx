@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Download, FileSpreadsheet, FileText } from "lucide-react";
+import { cn } from "@/shared/utils/dom/cn";
+import { mobileTableUtilityStyles as mobileStyles } from "../../styles/data-table/dataTableComponents.styles";
 import { Button } from "@/shared/components/ui/button";
 import {
   Popover,
@@ -106,7 +108,10 @@ export function TableExportDropdown<T>({
       <PopoverContent
         align="end"
         sideOffset={6}
-        className="w-56 p-2 space-y-1.5 z-50 bg-surface-raised border-line shadow-elevation-2"
+        className={cn(
+          "w-56 p-2 space-y-1.5 z-50 bg-surface-raised border-line shadow-elevation-2",
+          mobileStyles.exportPanel,
+        )}
       >
         <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
           {hasSelection
@@ -117,7 +122,10 @@ export function TableExportDropdown<T>({
         <button
           type="button"
           onClick={() => handleExport("excel", hasSelection)}
-          className="flex w-full items-center gap-2.5 rounded px-2 py-1.5 text-body-sm text-ink hover:bg-surface-muted transition-colors text-left"
+          className={cn(
+            "flex w-full items-center gap-2.5 rounded px-2 py-1.5 text-body-sm text-ink hover:bg-surface-muted transition-colors text-left",
+            mobileStyles.exportChoice,
+          )}
         >
           <FileSpreadsheet
             className="size-4 text-emerald-600 dark:text-emerald-400"
@@ -129,7 +137,10 @@ export function TableExportDropdown<T>({
         <button
           type="button"
           onClick={() => handleExport("pdf", hasSelection)}
-          className="flex w-full items-center gap-2.5 rounded px-2 py-1.5 text-body-sm text-ink hover:bg-surface-muted transition-colors text-left"
+          className={cn(
+            "flex w-full items-center gap-2.5 rounded px-2 py-1.5 text-body-sm text-ink hover:bg-surface-muted transition-colors text-left",
+            mobileStyles.exportChoice,
+          )}
         >
           <FileText
             className="size-4 text-rose-600 dark:text-rose-400"
@@ -144,7 +155,10 @@ export function TableExportDropdown<T>({
             <button
               type="button"
               onClick={() => handleExport("excel", false)}
-              className="flex w-full items-center justify-between rounded px-2 py-1.5 text-caption text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors text-left"
+              className={cn(
+                "flex w-full items-center justify-between rounded px-2 py-1.5 text-caption text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors text-left",
+                mobileStyles.exportChoice,
+              )}
             >
               <span>Export all rows instead</span>
               <span className="font-mono text-[10px]">({rows.length})</span>

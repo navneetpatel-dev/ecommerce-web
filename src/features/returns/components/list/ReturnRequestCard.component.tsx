@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { Button } from "@/shared/components/ui/button";
 import { Timeline } from "@/shared/components/display/Timeline.component";
@@ -13,9 +15,15 @@ import { ReturnRefundStatus } from "./ReturnRefundStatus.component";
 
 interface ReturnRequestCardProps {
   row: ReturnRequest;
+  href?: string;
+  mobileAction?: ReactNode;
 }
 
-export function ReturnRequestCard({ row }: ReturnRequestCardProps) {
+export function ReturnRequestCard({
+  row,
+  href,
+  mobileAction,
+}: ReturnRequestCardProps) {
   const {
     returnReference,
     orderReference,
@@ -38,12 +46,19 @@ export function ReturnRequestCard({ row }: ReturnRequestCardProps) {
     <div className={styles.card}>
       <div className={styles.header}>
         <div className={styles.contentCol}>
-          <p className={styles.title}>{productTitle}</p>
+          {href ? (
+            <Link href={href} className={styles.cardLink}>
+              {productTitle}
+            </Link>
+          ) : (
+            <p className={styles.title}>{productTitle}</p>
+          )}
           <p className={styles.subMeta}>
             {returnReference}
             {orderReference ? ` · ${orderReference}` : ""} · {reasonCodeLabel} ·{" "}
             {createdLabel}
           </p>
+          {mobileAction}
           <p className={styles.reason}>{row.reason}</p>
           {hasRefundAmount ? (
             <div className={styles.refundBox}>

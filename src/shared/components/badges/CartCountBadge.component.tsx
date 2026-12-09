@@ -41,7 +41,7 @@ export function IconBadgeAnchor({
       className={cn(
         "relative inline-flex shrink-0 items-center justify-center overflow-visible",
         variant === "tab"
-          ? "min-h-6 min-w-6 pt-1.5 pr-4"
+          ? "size-7 pt-1.5"
           : // Phones: leave room for the corner pill before the next icon.
             "size-5 max-lg:mr-2",
         className,
@@ -82,7 +82,7 @@ export function CartCountBadge({
       transition={{ type: "spring", stiffness: 520, damping: 22 }}
       className={cn(
         "pointer-events-none absolute z-[1] leading-none",
-        placement === "tab" && "right-0 top-0",
+        placement === "tab" && "left-1/2 top-0 ml-1",
         // The pill hangs off the icon's top-right corner, not over it.
         placement === "header" && "-top-2 left-[calc(100%-4px)]",
         className,

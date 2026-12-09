@@ -46,26 +46,28 @@ export function BugReportDetail({
             duplicateOfHref={duplicateOfHref}
           />
 
-          <BugCommentsSection
-            admin={mode === "admin"}
-            reporterVisible={actions.reporterVisible}
-            onReporterVisibleChange={actions.setReporterVisible}
-            onStillHappening={
-              actions.canReportStillHappening
-                ? actions.onStillHappening
-                : undefined
-            }
-            comments={actions.comments}
-            isLoading={actions.commentsQuery.isLoading}
-            hasNextPage={Boolean(actions.commentsQuery.hasNextPage)}
-            isFetchingNextPage={actions.commentsQuery.isFetchingNextPage}
-            onLoadMore={actions.commentsQuery.fetchNextPage}
-            comment={actions.comment}
-            onCommentChange={actions.setComment}
-            addPending={actions.addComment.isPending}
-            error={actions.error}
-            onAdd={actions.onAddComment}
-          />
+          <div className={bugReportDetailStyles.comments}>
+            <BugCommentsSection
+              admin={mode === "admin"}
+              reporterVisible={actions.reporterVisible}
+              onReporterVisibleChange={actions.setReporterVisible}
+              onStillHappening={
+                actions.canReportStillHappening
+                  ? actions.onStillHappening
+                  : undefined
+              }
+              comments={actions.comments}
+              isLoading={actions.commentsQuery.isLoading}
+              hasNextPage={Boolean(actions.commentsQuery.hasNextPage)}
+              isFetchingNextPage={actions.commentsQuery.isFetchingNextPage}
+              onLoadMore={actions.commentsQuery.fetchNextPage}
+              comment={actions.comment}
+              onCommentChange={actions.setComment}
+              addPending={actions.addComment.isPending}
+              error={actions.error}
+              onAdd={actions.onAddComment}
+            />
+          </div>
         </div>
 
         <aside className={bugReportDetailStyles.asideCol}>

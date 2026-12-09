@@ -61,7 +61,7 @@ export const orderConfirmationStyles = {
   vendorHeaderMargin: "mb-1",
   itemsList: "divide-y divide-line",
   lineRoot:
-    "grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 py-3 sm:gap-4",
+    "grid grid-cols-[auto_minmax(0,1fr)_auto] max-sm:grid-cols-[auto_minmax(0,1fr)] items-start gap-3 py-3 sm:gap-4",
   lineMediaWrapper:
     "relative size-14 shrink-0 overflow-hidden rounded-sm border border-line bg-paper sm:size-16",
   lineMediaImage: "object-cover",
@@ -72,7 +72,8 @@ export const orderConfirmationStyles = {
     "block break-words text-body font-medium leading-snug text-ink transition-colors hover:text-brand",
   lineAttrs: "font-mono text-[0.6875rem] tracking-wide text-ink-muted",
   lineQty: "mt-1 text-body-sm text-ink-muted",
-  lineTotalDesktopCol: "flex shrink-0 flex-col items-end gap-1 pt-0.5",
+  lineTotalDesktopCol:
+    "flex shrink-0 max-sm:col-start-2 flex-col items-end gap-1 pt-0.5",
   lineTotalDesktop:
     "text-right font-display text-[1.125rem] tabular-nums text-ink",
   lineUnitPrice: "text-right text-[0.75rem] tabular-nums text-ink-muted",

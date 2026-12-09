@@ -23,7 +23,11 @@ export function FormHeader({ canSubmit, disableHint, isPending }: Props) {
           {LABELS.newSupportTicketDescription}
         </p>
       </div>
-      <DisabledActionHint disabled={!canSubmit} message={disableHint}>
+      <DisabledActionHint
+        disabled={!canSubmit}
+        message={disableHint}
+        className={createTicketFormStyles.submitHint}
+      >
         <Button
           type="submit"
           className={createTicketFormStyles.headerSubmitBtn}

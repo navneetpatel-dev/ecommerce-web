@@ -51,7 +51,12 @@ export function ChangePasswordSection({
               {LABELS.changePasswordSuccess}
             </p>
             {onChangeAgain ? (
-              <Button type="button" variant="outline" onClick={onChangeAgain}>
+              <Button
+                type="button"
+                variant="outline"
+                fullWidth="mobile"
+                onClick={onChangeAgain}
+              >
                 {LABELS.changePasswordAgain}
               </Button>
             ) : null}
@@ -107,7 +112,7 @@ export function ChangePasswordSection({
             </FormFieldFrame>
             <FormError error={error} fallback={LABELS.couldNotChangePassword} />
             <FormActions>
-              <Button type="submit" loading={isPending}>
+              <Button type="submit" fullWidth="mobile" loading={isPending}>
                 {LABELS.changePassword}
               </Button>
             </FormActions>

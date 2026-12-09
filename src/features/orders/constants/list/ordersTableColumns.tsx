@@ -1,17 +1,24 @@
 import { ChevronRight } from "lucide-react";
+import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { LABELS } from "@/shared/constants/labels";
 import type { Order } from "@/shared/api/types";
 import { type DataTableColumn } from "@/shared/components/DataTable";
 import { OrderStatusGroup } from "../../components/list/OrderStatusGroup.component";
 import { OrderItemsTableCell } from "../../components/list/OrderItemsTableCell.component";
 import { OrderReferenceCell } from "../../components/list/OrderReferenceCell.component";
-import { formatInr, formatOrderDate } from "../../utils/detail/format";
+import {
+  countOrderItems,
+  formatInr,
+  formatOrderDate,
+  shortOrderId,
+} from "../../utils/detail/format";
 import { ORDERS_LIST_STYLES } from "../../styles/list/ordersList.styles";
 
 export const ORDER_COLUMNS: DataTableColumn<Order>[] = [
   {
     id: "order",
     header: LABELS.ordersColumnOrder,
+    mobileSortValue: (order) => shortOrderId(order.id),
     headerClassName: ORDERS_LIST_STYLES.colOrderHeader,
     className: ORDERS_LIST_STYLES.colOrderCell,
     truncate: false,
@@ -20,6 +27,7 @@ export const ORDER_COLUMNS: DataTableColumn<Order>[] = [
   {
     id: "placed",
     header: LABELS.ordersColumnPlaced,
+    mobileSortValue: (order) => Date.parse(order.createdAt),
     headerClassName: ORDERS_LIST_STYLES.colPlacedHeader,
     className: ORDERS_LIST_STYLES.colPlacedCell,
     cell: (order) => formatOrderDate(order.createdAt),
@@ -27,6 +35,7 @@ export const ORDER_COLUMNS: DataTableColumn<Order>[] = [
   {
     id: "items",
     header: LABELS.ordersColumnItems,
+    mobileSortValue: (order) => order.itemCount ?? countOrderItems(order),
     headerClassName: ORDERS_LIST_STYLES.colItemsHeader,
     className: ORDERS_LIST_STYLES.colItemsCell,
     truncate: false,
@@ -35,6 +44,7 @@ export const ORDER_COLUMNS: DataTableColumn<Order>[] = [
   {
     id: "total",
     header: LABELS.ordersColumnTotal,
+    mobileSortValue: (order) => order.totalAmount,
     headerClassName: ORDERS_LIST_STYLES.colTotalHeader,
     className: ORDERS_LIST_STYLES.colTotalCell,
     hideOnMobile: true,
@@ -47,6 +57,7 @@ export const ORDER_COLUMNS: DataTableColumn<Order>[] = [
   {
     id: "status",
     header: LABELS.ordersColumnStatus,
+    mobileSortValue: (order) => formatStatusLabel(order.status),
     headerClassName: ORDERS_LIST_STYLES.colStatusHeader,
     className: ORDERS_LIST_STYLES.colStatusCell,
     truncate: false,

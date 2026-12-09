@@ -1,7 +1,6 @@
 "use client";
 
 import { RotateCcw } from "lucide-react";
-import Link from "next/link";
 import { EmptyState } from "@/shared/components/display/EmptyState.component";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { PATHS } from "@/shared/constants/paths/paths";
@@ -63,10 +62,10 @@ export function MyReturnsPage() {
         <ul className={styles.returnsList}>
           {returns.map((row) => (
             <li key={row.id}>
-              <Link href={PATHS.myReturn(row.id)} className={styles.returnLink}>
-                <ReturnRequestCard row={row} />
-              </Link>
-              <ReturnQuickView record={row} />
+              <ReturnRequestCard row={row} href={PATHS.myReturn(row.id)} />
+              <div className={styles.quickViewAction}>
+                <ReturnQuickView record={row} />
+              </div>
             </li>
           ))}
         </ul>

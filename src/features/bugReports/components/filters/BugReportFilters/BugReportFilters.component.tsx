@@ -20,9 +20,13 @@ import { useSyncedDraft } from "@/shared/hooks/ui/useSyncedDraft.hook";
 interface BugReportFiltersProps {
   /** Admin queue shows module + reporter role; reporters only status + severity. */
   variant?: "admin" | "reporter";
+  className?: string;
 }
 
-export function BugReportFilters({ variant = "admin" }: BugReportFiltersProps) {
+export function BugReportFilters({
+  variant = "admin",
+  className,
+}: BugReportFiltersProps) {
   const isAdmin = variant === "admin";
   const {
     currentSearch,
@@ -50,6 +54,7 @@ export function BugReportFilters({ variant = "admin" }: BugReportFiltersProps) {
 
   return (
     <CollapsibleTableFilters
+      className={className}
       activeCount={activeCount}
       onClear={() => {
         setSearchDraft("");

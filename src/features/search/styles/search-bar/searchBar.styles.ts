@@ -1,3 +1,5 @@
+import { SEARCH_RESULTS_HEIGHT_CLASS } from "@/shared/constants/layout/mobileRails";
+
 export const searchBarStyles = {
   root: "relative w-full",
   // Not positioned, so the results measure from the header bar around it.
@@ -30,8 +32,7 @@ export const searchBarStyles = {
   panelMotionWrapper: "overflow-hidden",
   panelListbox: "border-t border-line",
   panelInline: "max-h-[min(24rem,calc(85vh-12rem))] overflow-auto",
-  panelDropdown:
-    "max-h-[min(24rem,60dvh)] overflow-y-auto overscroll-contain max-md:max-h-[min(24rem,calc(var(--visible-viewport-height,100dvh)-3.5rem-env(safe-area-inset-top,0px)))] md:max-h-80",
+  panelDropdown: `max-h-[min(24rem,60dvh)] overflow-y-auto overscroll-contain ${SEARCH_RESULTS_HEIGHT_CLASS} md:max-h-80`,
   skeletonStack: "space-y-2 p-3",
   skeletonItem: "flex items-center gap-3 rounded-lg px-1 py-1",
   skeletonThumb: "h-11 w-11 shrink-0 animate-pulse rounded-lg bg-line/60",

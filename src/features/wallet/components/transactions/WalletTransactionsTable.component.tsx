@@ -1,5 +1,7 @@
 "use client";
 
+import { useMediaQuery } from "@/shared/hooks/responsive/use-media-query.hook";
+import { responsiveTableFiltersStyles } from "@/shared/styles/filters/responsiveTableFilters.styles";
 import { Download } from "lucide-react";
 import { Input } from "@/shared/components/ui/input";
 import {
@@ -63,6 +65,45 @@ export function WalletTransactionsTable({
     filteredTransactions,
   } = useWalletTransactionFilters(transactions);
   const details = useWalletTransactionDetails();
+  const isPhone = useMediaQuery("(width < 40rem)");
+
+  const filterControls = (
+    <CollapsibleTableFilters
+      activeCount={activeCount}
+      onClear={handleClear}
+      className={
+        isPhone ? responsiveTableFiltersStyles.compactWrapper : undefined
+      }
+    >
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 items-end">
+        <FormFieldFrame label={LABELS.search} htmlFor="wallet-filter-search">
+          <Input
+            id="wallet-filter-search"
+            maxLength={120}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by description or reference..."
+          />
+        </FormFieldFrame>
+
+        <FormFieldFrame label="Transaction Type" htmlFor="wallet-filter-type">
+          <Select
+            value={type || "__ALL__"}
+            onValueChange={(val) => setType(val === "__ALL__" ? "" : val)}
+          >
+            <SelectTrigger id="wallet-filter-type">
+              <SelectValue placeholder="All Types" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="__ALL__">All Types</SelectItem>
+              <SelectItem value="CREDIT">Credits (+)</SelectItem>
+              <SelectItem value="DEBIT">Debits (−)</SelectItem>
+            </SelectContent>
+          </Select>
+        </FormFieldFrame>
+      </div>
+    </CollapsibleTableFilters>
+  );
 
   return (
     <div className="space-y-4">
@@ -70,38 +111,11 @@ export function WalletTransactionsTable({
         <h2 className={styles.tableTitle}>{LABELS.walletTransactionHistory}</h2>
       </div>
 
-      <CollapsibleTableFilters activeCount={activeCount} onClear={handleClear}>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 items-end">
-          <FormFieldFrame label={LABELS.search} htmlFor="wallet-filter-search">
-            <Input
-              id="wallet-filter-search"
-              maxLength={120}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by description or reference..."
-            />
-          </FormFieldFrame>
-
-          <FormFieldFrame label="Transaction Type" htmlFor="wallet-filter-type">
-            <Select
-              value={type || "__ALL__"}
-              onValueChange={(val) => setType(val === "__ALL__" ? "" : val)}
-            >
-              <SelectTrigger id="wallet-filter-type">
-                <SelectValue placeholder="All Types" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="__ALL__">All Types</SelectItem>
-                <SelectItem value="CREDIT">Credits (+)</SelectItem>
-                <SelectItem value="DEBIT">Debits (−)</SelectItem>
-              </SelectContent>
-            </Select>
-          </FormFieldFrame>
-        </div>
-      </CollapsibleTableFilters>
+      {!isPhone && filterControls}
 
       <DataTable
         columns={walletTransactionColumns}
+        mobileFilters={isPhone ? filterControls : undefined}
         rows={filteredTransactions}
         loading={loading}
         error={error}

@@ -28,25 +28,27 @@ export function AttachmentRow({
 
   return (
     <li className={ticketAttachmentUploaderStyles.item}>
-      {isVideoAttachment(item) ? (
-        <video
-          src={item.displayUrl ?? item.url}
-          className={ticketAttachmentUploaderStyles.video}
-          muted
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        />
-      ) : (
-        <PreviewableMediaImage
-          items={viewerItems}
-          index={index}
-          src={item.displayUrl ?? item.url}
-          alt=""
-          sizes="80px"
-          imageClassName={ticketAttachmentUploaderStyles.img}
-        />
-      )}
+      <div className={ticketAttachmentUploaderStyles.preview}>
+        {isVideoAttachment(item) ? (
+          <video
+            src={item.displayUrl ?? item.url}
+            className={ticketAttachmentUploaderStyles.video}
+            muted
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+          />
+        ) : (
+          <PreviewableMediaImage
+            items={viewerItems}
+            index={index}
+            src={item.displayUrl ?? item.url}
+            alt=""
+            sizes="80px"
+            imageClassName={ticketAttachmentUploaderStyles.img}
+          />
+        )}
+      </div>
       <button
         type="button"
         className={ticketAttachmentUploaderStyles.removeBtn}

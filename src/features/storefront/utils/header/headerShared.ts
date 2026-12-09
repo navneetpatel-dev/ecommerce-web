@@ -11,9 +11,9 @@ export const HEADER_WALLET_BTN =
  */
 export const ACCOUNT_TRIGGER_BOX = [
   "shrink-0 overflow-visible rounded-full border",
-  "flex size-8 items-center justify-center p-0",
+  "flex size-11 items-center justify-center p-0",
   "sm:size-auto sm:gap-0.5 sm:py-0.5 sm:pl-0.5 sm:pr-1.5",
-  "!h-8 !min-h-8 !max-h-8",
+  "max-sm:!h-11 max-sm:!min-h-11 max-sm:!max-h-11",
   "sm:!h-auto sm:!min-h-0 sm:!max-h-none sm:!w-auto",
 ].join(" ");
 

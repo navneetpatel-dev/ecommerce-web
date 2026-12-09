@@ -61,7 +61,10 @@ export function VendorSettlementReportPanel({
           className={dateRangeToolbarStyles.dateFields}
         />
         <div className={dateRangeToolbarStyles.actions}>
-          <ButtonGroup align="start">
+          <ButtonGroup
+            align="start"
+            className={dateRangeToolbarStyles.compactActionGroup}
+          >
             <DisabledActionHint
               disabled={isLoadDisabled}
               message={loadButtonHint}

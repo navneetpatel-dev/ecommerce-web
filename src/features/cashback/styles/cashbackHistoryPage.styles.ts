@@ -1,5 +1,6 @@
 export const cashbackHistoryPageStyles = {
-  container: "storefront-container max-w-4xl space-y-8 py-8 md:py-10",
+  container:
+    "storefront-container max-w-4xl space-y-8 max-sm:space-y-4 py-8 md:py-10",
   header: "space-y-2",
   title:
     "mt-1.5 font-display text-ink leading-[1.1] tracking-tight text-display-sm",
@@ -10,7 +11,8 @@ export const cashbackHistoryPageStyles = {
     "text-caption font-semibold uppercase tracking-wide text-ink-muted",
   totalValue: "mt-1 font-display text-[1.5rem] tabular-nums text-ink",
   totalValueBrand: "mt-1 font-display text-[1.5rem] tabular-nums text-brand",
-  orderLink: "font-mono text-body-sm text-brand hover:underline",
+  orderLink:
+    "max-sm:inline-flex max-sm:min-h-11 max-sm:items-center font-mono text-body-sm text-brand hover:underline",
   source: "flex flex-col text-body-sm",
   muted: "text-ink-muted",
 } as const;

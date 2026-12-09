@@ -52,7 +52,7 @@ export function EmailHealthBanner({
         <button
           type="button"
           onClick={health.refresh}
-          className="inline-flex items-center gap-1 text-caption font-medium text-brand hover:underline cursor-pointer"
+          className={styles.retryButton}
         >
           <RefreshCw className="size-3.5" aria-hidden />
           Retry
@@ -78,7 +78,7 @@ export function EmailHealthBanner({
       role={health.status === "OK" ? "status" : "alert"}
       className={cn(styles.base, TONE[health.status])}
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className={styles.statusRow}>
         <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span
@@ -128,7 +128,7 @@ export function EmailHealthBanner({
           type="button"
           onClick={health.refresh}
           aria-label="Refresh email health"
-          className="inline-flex items-center gap-1.5 rounded-md border border-line bg-paper px-2.5 py-1 text-caption font-medium text-ink-muted hover:text-ink cursor-pointer shrink-0"
+          className={styles.refreshButton}
         >
           <RefreshCw
             className={cn("size-3", health.isFetching && "animate-spin")}
@@ -162,10 +162,7 @@ export function EmailHealthBanner({
               key={category}
               type="button"
               onClick={() => onFilterCategory?.(category)}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-mono font-medium hover:opacity-85 cursor-pointer transition-opacity",
-                categoryTone(category),
-              )}
+              className={cn(styles.categoryButton, categoryTone(category))}
             >
               <span>{category}:</span>
               <strong>{count}</strong>

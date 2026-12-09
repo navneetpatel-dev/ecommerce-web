@@ -82,7 +82,8 @@ export const ordersComponentsStyles = {
   resultHeader:
     "flex flex-col gap-3 border-b border-line/70 pb-4 sm:flex-row sm:items-center sm:justify-between",
   resultHeaderLeft: "space-y-1.5",
-  resultMetaRow: "flex flex-wrap items-center gap-2.5",
+  resultMetaRow:
+    "flex min-w-0 flex-wrap items-center gap-2.5 max-sm:[overflow-wrap:anywhere]",
   trackingCode: "font-mono text-body font-semibold text-ink",
   liveRefreshPill:
     "inline-flex items-center gap-1.5 rounded-full border border-line bg-paper/70 px-2.5 py-0.5 text-caption text-ink-muted",

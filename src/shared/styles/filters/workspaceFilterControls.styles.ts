@@ -2,9 +2,10 @@ export const workspaceFilterControlsStyles = {
   header:
     "grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 gap-y-3 sm:gap-x-4 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-center",
   filterToolbar:
-    "col-span-2 row-start-2 justify-self-start md:col-span-1 md:col-start-2 md:row-start-1",
-  headerExport: "col-start-2 row-start-1 justify-self-end md:col-start-3",
-  headingGroup: "flex min-w-0 items-center gap-2.5 sm:gap-4",
+    "col-span-2 row-start-2 justify-self-start max-sm:col-span-1 md:col-span-1 md:col-start-2 md:row-start-1",
+  headerExport:
+    "col-start-2 row-start-1 justify-self-end max-sm:row-start-2 md:col-start-3",
+  headingGroup: "flex min-w-0 items-center gap-2.5 max-sm:col-span-2 sm:gap-4",
   headingIconBox:
     "flex size-10 shrink-0 items-center justify-center rounded-lg border border-brand/20 bg-brand-subtle text-brand sm:size-12 lg:size-14",
   headingIcon: "size-5 sm:size-6",

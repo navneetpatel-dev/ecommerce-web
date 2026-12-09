@@ -37,6 +37,7 @@ export function GiftCardPurchaseStatus({
         </p>
         <Button
           className={styles.buyAnotherButton}
+          fullWidth="mobile"
           variant="outline"
           onClick={reset}
         >

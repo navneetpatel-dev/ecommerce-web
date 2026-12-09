@@ -1,5 +1,6 @@
 "use client";
 
+import { useMediaQuery } from "@/shared/hooks/responsive/use-media-query.hook";
 import { useRouter } from "next/navigation";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
 import { StatusDialog } from "@/shared/components/dialogs/StatusDialog.component";
@@ -17,18 +18,23 @@ export function ProductsTable() {
   const page = useVendorProductsPage();
   const ImagesDialog = page.ImagesDialog;
   const router = useRouter();
+  const isPhone = useMediaQuery("(width < 40rem)");
 
   const handleImported = () => router.refresh();
+  const importAction = page.tableViewProps.onAddProduct ? (
+    <VendorBulkImportDialog onImported={handleImported} />
+  ) : null;
 
   return (
     <RequirePermission permission={[...page.permission]}>
       <>
-        {page.tableViewProps.onAddProduct ? (
-          <div className={vendorPagesStyles.headerActions}>
-            <VendorBulkImportDialog onImported={handleImported} />
-          </div>
+        {!isPhone && importAction ? (
+          <div className={vendorPagesStyles.headerActions}>{importAction}</div>
         ) : null}
-        <ProductsTableView {...page.tableViewProps} />
+        <ProductsTableView
+          {...page.tableViewProps}
+          importAction={isPhone ? importAction : undefined}
+        />
         <ProductEditorDialog {...page.formDialogProps} />
         <StatusDialog {...page.deleteDialogProps} />
         {page.imagesDialogProps ? (

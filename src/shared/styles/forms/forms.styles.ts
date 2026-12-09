@@ -29,8 +29,10 @@ export const formFieldFrameStyles = {
   hintWarning: "text-body-sm text-warning",
   footerActionWrapper: "ml-auto",
   /** Hint or error on the left, character count on the right: one row under the control. */
-  counterRow: "flex items-start justify-between gap-x-4 gap-y-1",
-  counterNote: "min-w-0 flex-1 space-y-1",
+  counterRow:
+    "flex items-start justify-between gap-x-4 gap-y-1 max-sm:flex-wrap",
+  counterNote:
+    "min-w-0 flex-1 space-y-1 max-sm:basis-full max-sm:[overflow-wrap:anywhere]",
 } as const;
 
 export const formSectionStyles = {

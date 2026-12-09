@@ -1,7 +1,9 @@
 export const returnRequestCardStyles = {
-  card: "border border-line bg-surface-raised px-5 py-4",
+  card: "relative border border-line bg-surface-raised px-5 py-4",
   header: "flex flex-wrap items-start justify-between gap-3",
-  contentCol: "min-w-0",
+  contentCol: "min-w-0 max-sm:[overflow-wrap:anywhere]",
+  cardLink:
+    "block font-medium text-ink after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-brand",
   title: "font-medium text-ink",
   subMeta: "mt-1 text-body-sm text-ink-muted",
   reason: "mt-1 text-[0.875rem] text-ink-muted",
@@ -9,7 +11,7 @@ export const returnRequestCardStyles = {
   refundMuted: "text-ink-muted",
   refundDanger: "text-danger",
   creditNote: "mt-1 text-body-sm text-ink-muted",
-  creditNoteAction: "mt-3",
+  creditNoteAction: "relative z-[1] mt-3 w-fit",
   timelineGrid: "mt-5 grid gap-6 border-t border-line pt-5 md:grid-cols-2",
   eyebrowMargin: "mb-3",
   sectionDivided: "mt-5 border-t border-line pt-5",

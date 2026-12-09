@@ -77,6 +77,7 @@ export function WalletRechargePanel({
           <div className={styles.customAmountRow}>
             <NumberInput
               id="wallet-recharge-amount"
+              className={styles.customAmountInput}
               value={panel.customAmount}
               min={panel.limits?.minInr}
               max={panel.limits?.maxInr}

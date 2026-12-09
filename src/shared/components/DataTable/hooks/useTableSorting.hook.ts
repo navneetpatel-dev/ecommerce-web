@@ -24,7 +24,20 @@ export function useTableSorting<T>({
   const [internalSortStates, setInternalSortStates] = useState<
     ColumnSortState[]
   >([]);
+  const [useMobileValues, setUseMobileValues] = useState(false);
   const sortStates = controlledSortStates ?? internalSortStates;
+
+  const applySort = (nextSorts: ColumnSortState[], mobile: boolean) => {
+    setUseMobileValues(mobile);
+    if (controlledSortStates === undefined) {
+      setInternalSortStates(nextSorts);
+    }
+    onSortChange?.(nextSorts);
+  };
+
+  const handleMobileSort = (sort: ColumnSortState | null) => {
+    applySort(sort ? [sort] : [], true);
+  };
 
   const handleSortColumn = (colId: string, isMultiSort: boolean) => {
     let nextSorts: ColumnSortState[] = [];
@@ -51,10 +64,7 @@ export function useTableSorting<T>({
       }
     }
 
-    if (controlledSortStates === undefined) {
-      setInternalSortStates(nextSorts);
-    }
-    onSortChange?.(nextSorts);
+    applySort(nextSorts, false);
   };
 
   // Client-side multi-sorting of rows
@@ -64,8 +74,17 @@ export function useTableSorting<T>({
       for (const sort of sortStates) {
         const col = orderedColumns.find((c) => c.id === sort.columnId);
         if (!col) continue;
-        const rawA = col.accessor ? a[col.accessor] : resolveCell(col, a, 0);
-        const rawB = col.accessor ? b[col.accessor] : resolveCell(col, b, 0);
+        const mobileValue = useMobileValues ? col.mobileSortValue : undefined;
+        const rawA = mobileValue
+          ? mobileValue(a)
+          : col.accessor
+            ? a[col.accessor]
+            : resolveCell(col, a, 0);
+        const rawB = mobileValue
+          ? mobileValue(b)
+          : col.accessor
+            ? b[col.accessor]
+            : resolveCell(col, b, 0);
         if (rawA === rawB) continue;
         if (rawA == null) return 1;
         if (rawB == null) return -1;
@@ -73,17 +92,25 @@ export function useTableSorting<T>({
           typeof rawA === "object" ? JSON.stringify(rawA) : String(rawA);
         const strB =
           typeof rawB === "object" ? JSON.stringify(rawB) : String(rawB);
-        const cmp = strA.localeCompare(strB, undefined, {
-          numeric: true,
-          sensitivity: "base",
-        });
+        const cmp =
+          mobileValue && typeof rawA === "number" && typeof rawB === "number"
+            ? rawA - rawB
+            : strA.localeCompare(strB, undefined, {
+                numeric: true,
+                sensitivity: "base",
+              });
         if (cmp !== 0) {
           return sort.direction === "asc" ? cmp : -cmp;
         }
       }
       return 0;
     });
-  }, [rows, sortStates, orderedColumns, enableSorting]);
+  }, [rows, sortStates, orderedColumns, enableSorting, useMobileValues]);
 
-  return { sortStates, sortedRows, handleSortColumn };
+  return {
+    sortStates,
+    sortedRows,
+    handleSortColumn,
+    onMobileSort: enableSorting ? handleMobileSort : undefined,
+  };
 }

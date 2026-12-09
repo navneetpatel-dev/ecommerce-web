@@ -99,9 +99,14 @@ export function PersonalInfoForm({
         </FormSection>
 
         <FormActions leading={footerLeading}>
-          <DisabledActionHint disabled={submitDisabled} message={disableHint}>
+          <DisabledActionHint
+            disabled={submitDisabled}
+            message={disableHint}
+            className={styles.formActionHint}
+          >
             <Button
               type="submit"
+              fullWidth="mobile"
               loading={pending}
               disabled={submitButtonDisabled}
             >

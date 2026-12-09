@@ -1,5 +1,7 @@
 "use client";
 
+import { useMediaQuery } from "@/shared/hooks/responsive/use-media-query.hook";
+import { responsiveTableFiltersStyles } from "@/shared/styles/filters/responsiveTableFilters.styles";
 import { Suspense } from "react";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
@@ -30,14 +32,24 @@ export function AdminBugReportsPage() {
 }
 
 function AdminBugReportsContent() {
+  const isPhone = useMediaQuery("(width < 40rem)");
   const filters = useBugFiltersFromUrl();
   const query = useAdminBugReportsInfinite(filters);
   const reports = query.data?.pages.flatMap((p) => p.items) ?? [];
 
+  const filterControls = (
+    <BugReportFilters
+      className={
+        isPhone ? responsiveTableFiltersStyles.compactWrapper : undefined
+      }
+    />
+  );
+
   return (
     <div className={bugReportsPagesStyles.adminPageStack}>
-      <BugReportFilters />
+      {!isPhone && filterControls}
       <BugReportList
+        mobileFilters={isPhone ? filterControls : undefined}
         title={
           <div className={bugReportsPagesStyles.adminTitleStack}>
             <h1 className={bugReportsPagesStyles.titleHeading}>

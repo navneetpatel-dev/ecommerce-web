@@ -14,11 +14,12 @@ export const bugReportsPagesStyles = {
   vendorNewBugContainer: "w-full min-w-0",
 
   customerPageContainer: "storefront-container py-8 md:py-10",
-  customerHeaderRow: "mb-8 flex flex-wrap items-end justify-between gap-4",
+  customerHeaderRow:
+    "mb-8 flex flex-wrap items-end justify-between gap-4 max-sm:mb-4 max-sm:flex-col max-sm:items-stretch",
   customerHeaderInfo: "min-w-0 max-w-2xl space-y-1",
   customerHeaderSubtitle: "text-body text-ink-muted",
   customerCreateButton: "shrink-0",
-  customerFiltersMargin: "mb-5",
+  customerFiltersMargin: "mb-5 max-sm:mb-3",
   customerNewBugContainer: "storefront-container py-8 md:py-10",
 
   errorBox: "border border-line bg-surface-raised px-5 py-10 text-center",

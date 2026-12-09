@@ -36,7 +36,9 @@ interface StorefrontActionButtonsProps {
   /** Session itself unresolved, so even the count-free search trigger is unknown. */
   navLoading?: boolean;
   onOpenCart: () => void;
+  mobileSearchOpen?: boolean;
   onOpenMobileSearch: () => void;
+  onCloseMobileSearch?: () => void;
 }
 
 export function StorefrontActionButtons({
@@ -46,7 +48,9 @@ export function StorefrontActionButtons({
   isLoading = false,
   navLoading = false,
   onOpenCart,
+  mobileSearchOpen = false,
   onOpenMobileSearch,
+  onCloseMobileSearch,
 }: StorefrontActionButtonsProps) {
   const walletAriaLabel =
     walletBalance == null
@@ -62,9 +66,14 @@ export function StorefrontActionButtons({
           type="button"
           variant="ghost"
           size="icon-sm"
-          onClick={onOpenMobileSearch}
-          className={cn("md:hidden", HEADER_ICON_BTN)}
+          onClick={mobileSearchOpen ? onCloseMobileSearch : onOpenMobileSearch}
+          className={cn(
+            "md:hidden",
+            HEADER_ICON_BTN,
+            mobileSearchOpen && headerStyles.activeSearchButton,
+          )}
           aria-label={LABELS.search}
+          aria-expanded={mobileSearchOpen}
         >
           <Search size={20} className={HEADER_INK_TONE} />
         </Button>

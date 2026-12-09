@@ -3,6 +3,8 @@ export const productsTableHeaderStyles = {
   wrapper: "mb-4 space-y-2",
   topRow: "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between",
   titleGroup: "flex flex-col gap-3 sm:flex-row sm:items-center",
+  actions:
+    "flex gap-2 max-sm:flex-wrap max-sm:[&>*]:min-w-0 max-sm:[&>*]:flex-1 sm:contents",
   heading: "text-h2 font-semibold text-ink",
   hint: "text-body-sm text-ink-muted",
   searchInput: "w-full text-body sm:w-64",

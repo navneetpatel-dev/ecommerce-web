@@ -31,6 +31,8 @@ export function DataTable<T>({
   title,
   titleLevel = 1,
   toolbar,
+  mobileFilters,
+  secondaryToolbar,
   onRefresh,
   pagination,
   actions,
@@ -76,7 +78,7 @@ export function DataTable<T>({
     visibleColumnIds: controlledVisibleColumnIds,
     onVisibleColumnIdsChange,
   });
-  const { sortStates, sortedRows, handleSortColumn } = useTableSorting({
+  const sorting = useTableSorting({
     rows,
     enableSorting,
     sortStates: controlledSortStates,
@@ -90,7 +92,7 @@ export function DataTable<T>({
     onSelectionChange,
   });
   const rowActivation = useTableRowActivation({
-    sortedRows,
+    sortedRows: sorting.sortedRows,
     getRowId,
     onRowClick,
     actions,
@@ -101,14 +103,10 @@ export function DataTable<T>({
     openDetailRow: detail.openRow,
     onToggleSelectRow: selection.handleToggleSelectRow,
   });
-
-  const resolvedAriaLabel =
-    ariaLabel ?? (typeof title === "string" ? title : undefined);
-
   const showHeader = shouldShowTableHeader({
     title,
     onRefresh,
-    toolbar,
+    toolbar: toolbar ?? mobileFilters ?? secondaryToolbar,
     pagination,
     hasExtraHeaderTools:
       enableDensityToggle || enableColumnVisibility || enableExport,
@@ -117,10 +115,15 @@ export function DataTable<T>({
     <DataTableHeaderTools
       {...view}
       toolbar={toolbar}
+      mobileFilters={mobileFilters}
+      secondaryToolbar={secondaryToolbar}
+      onRefresh={onRefresh}
+      isFullscreen={isFullscreen}
+      onToggleFullscreen={enableFullscreen ? toggleFullscreen : undefined}
       enableDensityToggle={enableDensityToggle}
       enableColumnVisibility={enableColumnVisibility}
       enableExport={enableExport}
-      sortedRows={sortedRows}
+      {...sorting}
       selectedIds={selection.selectedIds}
       getRowId={getRowId}
       exportActions={exportActions}
@@ -145,16 +148,12 @@ export function DataTable<T>({
             title={title}
             titleLevel={titleLevel}
             toolbar={headerToolbar}
-            onRefresh={onRefresh}
             from={pagination?.from}
             to={pagination?.to}
             total={pagination?.total}
             isFiltered={pagination?.isFiltered}
-            isFullscreen={isFullscreen}
-            onToggleFullscreen={enableFullscreen ? toggleFullscreen : undefined}
           />
         )}
-
         <DataTableBody
           {...view}
           {...selection}
@@ -164,25 +163,25 @@ export function DataTable<T>({
           error={error}
           emptyMessage={emptyMessage}
           onRefresh={onRefresh}
-          sortedRows={sortedRows}
+          {...sorting}
           getRowId={getRowId}
           tableLayout={tableLayout}
           selectable={selectable}
           stickyHeader={stickyHeader}
-          resolvedAriaLabel={resolvedAriaLabel}
+          resolvedAriaLabel={
+            ariaLabel ?? (typeof title === "string" ? title : undefined)
+          }
           actions={actions}
           actionsHeader={actionsHeader}
           actionsClassName={actionsClassName}
           enableSorting={enableSorting}
-          sortStates={sortStates}
-          handleSortColumn={handleSortColumn}
         />
 
         <DataTableFooter
           pagination={pagination}
           selectable={selectable}
           selectedIds={selection.selectedIds}
-          totalCount={pagination?.total ?? sortedRows.length}
+          totalCount={pagination?.total ?? sorting.sortedRows.length}
           onClearSelection={selection.handleClearSelection}
           bulkActions={bulkActions}
         />

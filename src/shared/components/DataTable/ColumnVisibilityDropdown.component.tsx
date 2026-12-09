@@ -1,6 +1,8 @@
 "use client";
 
 import { ChevronDown, ChevronUp, Columns3, RotateCcw } from "lucide-react";
+import { cn } from "@/shared/utils/dom/cn";
+import { mobileTableUtilityStyles as mobileStyles } from "../../styles/data-table/dataTableComponents.styles";
 import { Button } from "@/shared/components/ui/button";
 import { Checkbox } from "@/shared/components/ui/checkbox";
 import {
@@ -90,7 +92,10 @@ export function ColumnVisibilityDropdown<T>({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-muted hover:text-ink transition-colors"
+            className={cn(
+              "inline-flex items-center gap-1 text-[11px] font-medium text-ink-muted hover:text-ink transition-colors",
+              mobileStyles.resetColumns,
+            )}
           >
             <RotateCcw className="size-3" aria-hidden />
             <span>Reset</span>
@@ -109,7 +114,10 @@ export function ColumnVisibilityDropdown<T>({
             return (
               <label
                 key={col.id}
-                className="flex items-center gap-2.5 rounded px-2 py-1 text-body-sm text-ink hover:bg-surface-muted/60 cursor-pointer select-none transition-colors"
+                className={cn(
+                  "flex items-center gap-2.5 rounded px-2 py-1 text-body-sm text-ink hover:bg-surface-muted/60 cursor-pointer select-none transition-colors",
+                  mobileStyles.columnRow,
+                )}
               >
                 <Checkbox
                   checked={isVisible}
@@ -129,7 +137,10 @@ export function ColumnVisibilityDropdown<T>({
                       type="button"
                       disabled={idx === 0}
                       onClick={(e) => handleMove(col.id, "up", e)}
-                      className="p-0.5 rounded hover:bg-surface-muted disabled:opacity-20 text-ink-muted hover:text-ink"
+                      className={cn(
+                        "p-0.5 rounded hover:bg-surface-muted disabled:opacity-20 text-ink-muted hover:text-ink",
+                        mobileStyles.moveColumn,
+                      )}
                       aria-label={`Move column ${label} up`}
                       title="Move up"
                     >
@@ -139,7 +150,10 @@ export function ColumnVisibilityDropdown<T>({
                       type="button"
                       disabled={idx === columns.length - 1}
                       onClick={(e) => handleMove(col.id, "down", e)}
-                      className="p-0.5 rounded hover:bg-surface-muted disabled:opacity-20 text-ink-muted hover:text-ink"
+                      className={cn(
+                        "p-0.5 rounded hover:bg-surface-muted disabled:opacity-20 text-ink-muted hover:text-ink",
+                        mobileStyles.moveColumn,
+                      )}
                       aria-label={`Move column ${label} down`}
                       title="Move down"
                     >

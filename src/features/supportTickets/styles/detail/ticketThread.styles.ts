@@ -1,8 +1,8 @@
 export const ticketThreadStyles = {
   root: "w-full min-w-0 space-y-5 md:space-y-6",
-  grid: "grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6",
+  grid: "grid grid-cols-1 gap-5 max-sm:[reading-flow:grid-rows] lg:grid-cols-12 lg:gap-6",
   mainCol: "min-w-0 space-y-4 lg:col-span-8",
-  aside: "min-w-0 space-y-4 lg:col-span-4",
+  aside: "min-w-0 space-y-4 max-sm:order-first lg:col-span-4",
   panelCard:
     "relative overflow-hidden border border-line bg-surface shadow-elevation-1 lg:sticky lg:top-24",
   accentBar:
@@ -37,7 +37,7 @@ export const ticketThreadStyles = {
     "border border-dashed border-line bg-paper/40 px-4 py-8 text-center text-[0.875rem] text-ink-muted",
   convList: "space-y-3",
   convContainer:
-    "max-h-[min(70vh,36rem)] max-sm:max-h-[min(60dvh,var(--visible-viewport-height,100dvh))] overflow-y-auto overflow-x-hidden overscroll-contain rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    "max-h-[min(70vh,36rem)] max-sm:max-h-[clamp(6rem,calc(var(--visible-viewport-height,100dvh)-16rem),24rem)] overflow-y-auto overflow-x-hidden overscroll-contain rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   convViewport: "relative w-full",
   convItemWrapper: "absolute left-0 top-0 w-full pb-3",
 
@@ -81,7 +81,7 @@ export const ticketThreadStyles = {
   composerBox: "space-y-2 border-t border-line bg-paper/30 px-3 py-3 sm:px-4",
   composerTextarea: "min-h-[4.5rem] resize-y",
   composerCounterText: "text-[0.75rem] tabular-nums text-ink-muted",
-  composerActionsRow: "flex justify-end",
+  composerActionsRow: "flex justify-end max-sm:flex-col max-sm:gap-2",
   composerSendIcon: "mr-1.5",
 
   ratingCard: "border border-line bg-surface p-3 shadow-elevation-1 sm:p-4",

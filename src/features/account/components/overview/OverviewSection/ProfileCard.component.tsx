@@ -118,8 +118,12 @@ export function ProfileCard({
         </div>
 
         <div className={styles.detailsWrapper}>
-          <TextEyebrow brand>{LABELS.profile}</TextEyebrow>
-          <h2 className={styles.nameHeading}>{profile.name}</h2>
+          <div className={styles.identityHeading}>
+            <TextEyebrow brand className={styles.profileEyebrow}>
+              {LABELS.profile}
+            </TextEyebrow>
+            <h2 className={styles.nameHeading}>{profile.name}</h2>
+          </div>
           <div className={styles.emailRow}>
             <p className={styles.emailText}>{profile.email}</p>
             <EmailVerificationStatus emailVerified={profile.emailVerified} />
@@ -127,8 +131,10 @@ export function ProfileCard({
           {memberSinceLabel && (
             <p className={styles.memberSinceNotice}>{memberSinceLabel}</p>
           )}
-          <p className={styles.uploadHint}>{LABELS.uploadProfilePhotoHint}</p>
-          <FormError error={uploadFormError} fallback={LABELS.uploadFailed} />
+          <div className={styles.uploadFeedback}>
+            <p className={styles.uploadHint}>{LABELS.uploadProfilePhotoHint}</p>
+            <FormError error={uploadFormError} fallback={LABELS.uploadFailed} />
+          </div>
         </div>
       </div>
     </motion.section>

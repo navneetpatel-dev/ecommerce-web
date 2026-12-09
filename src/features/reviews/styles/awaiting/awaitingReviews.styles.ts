@@ -1,7 +1,7 @@
 export const awaitingReviewsStyles = {
   container: "storefront-container py-8 md:py-10",
   backLink:
-    "inline-flex items-center gap-1.5 text-body-sm font-medium text-ink-muted transition-colors hover:text-ink",
+    "inline-flex max-sm:min-h-11 items-center gap-1.5 text-body-sm font-medium text-ink-muted transition-colors hover:text-ink",
   backIcon: "h-4 w-4",
   header: "mt-4 mb-8 flex flex-wrap items-end justify-between gap-4",
   headerText: "max-w-2xl",
@@ -18,7 +18,7 @@ export const awaitingReviewsStyles = {
     "relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-line bg-paper sm:h-20 sm:w-20",
   thumbImage: "object-cover",
   body: "min-w-0 flex-1",
-  name: "line-clamp-2 text-body font-medium text-ink",
+  name: "sm:line-clamp-2 max-sm:[overflow-wrap:anywhere] text-body font-medium text-ink",
   meta: "mt-1 text-body-sm text-ink-muted",
   actionButton: "mt-auto w-full gap-2",
   actionIcon: "h-4 w-4",

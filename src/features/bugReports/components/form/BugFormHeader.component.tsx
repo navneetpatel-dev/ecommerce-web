@@ -25,7 +25,11 @@ export function BugFormHeader({
           {LABELS.newBugReportDescription}
         </p>
       </div>
-      <DisabledActionHint disabled={!canSubmit} message={disableHint}>
+      <DisabledActionHint
+        disabled={!canSubmit}
+        message={disableHint}
+        className={bugReportFormStyles.submitHint}
+      >
         <Button
           type="submit"
           className={bugReportFormStyles.headerSubmitBtn}

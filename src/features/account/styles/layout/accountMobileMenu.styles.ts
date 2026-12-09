@@ -1,5 +1,5 @@
 export const accountMobileMenuStyles = {
-  root: "mb-8 space-y-5 lg:hidden",
+  root: "mt-6 mb-8 space-y-5 lg:hidden",
   user: "border border-line bg-surface-raised px-4 py-3",
   userName:
     "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-body font-medium text-ink",

@@ -1,10 +1,11 @@
 export const ticketAttachmentUploaderStyles = {
   list: "flex flex-wrap gap-2",
-  item: "relative h-20 w-20 overflow-hidden border border-line bg-paper",
+  item: "relative h-20 w-20 overflow-hidden border border-line bg-paper max-sm:h-auto",
+  preview: "h-full w-full max-sm:relative max-sm:aspect-square max-sm:h-auto",
   video: "h-full w-full object-cover",
   img: "object-cover",
   removeBtn:
-    "absolute inset-x-0 bottom-0 bg-ink/70 px-1 py-0.5 text-[0.6875rem] text-paper",
+    "absolute inset-x-0 bottom-0 bg-ink/70 px-1 py-0.5 max-sm:static max-sm:flex max-sm:min-h-11 max-sm:w-full max-sm:items-center max-sm:justify-center max-sm:whitespace-normal text-[0.6875rem] text-paper",
 
   root: "space-y-2",
   label: "text-body-sm font-medium text-ink",

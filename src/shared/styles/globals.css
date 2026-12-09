@@ -833,6 +833,12 @@ html::-webkit-scrollbar-track {
   padding-inline: var(--space-4);
 }
 
+@media (width < 640px) {
+  body:has([data-back-to-top-rail]) {
+    --storefront-extra-rail: 2.8125rem;
+  }
+}
+
 .scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;

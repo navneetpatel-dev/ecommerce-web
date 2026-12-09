@@ -34,6 +34,7 @@ export function SavedPaymentMethodCard({
         type="button"
         variant="ghost"
         size="icon"
+        className={styles.cardRemove}
         disabled={isDeleting}
         onClick={handleDeleteClick}
         aria-label="Remove payment method"

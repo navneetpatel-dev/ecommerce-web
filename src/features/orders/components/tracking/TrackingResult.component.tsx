@@ -82,7 +82,7 @@ export function TrackingResult({
         </div>
 
         {result.trackingUrl ? (
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant="outline" size="sm" fullWidth="mobile">
             <a
               href={result.trackingUrl}
               target="_blank"

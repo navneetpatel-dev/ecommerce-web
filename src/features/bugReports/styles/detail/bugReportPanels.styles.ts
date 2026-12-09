@@ -19,10 +19,11 @@ export const bugReportPanelsStyles = {
   panelVerifyBox:
     "mt-4 border border-brand/30 bg-brand-subtle/50 px-3 py-3 sm:px-4 sm:py-4",
   panelVerifyText: "text-[0.875rem] text-ink",
-  panelVerifyBtn: "mt-3",
+  panelVerifyBtn: "mt-3 max-sm:w-full",
 
   timelineList: "mt-3 space-y-2.5 text-body-sm",
-  timelineRow: "flex items-center justify-between gap-3",
+  timelineRow:
+    "flex items-center justify-between gap-3 max-sm:flex-col max-sm:items-start max-sm:gap-0.5 max-sm:[overflow-wrap:anywhere]",
   timelineLabel: "text-ink-muted",
   timelineValue: "text-ink",
 
@@ -39,12 +40,13 @@ export const bugReportPanelsStyles = {
   commentMeta: "mb-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5",
   commentAuthor: "text-body-sm font-semibold text-ink",
   commentTime: "text-[0.6875rem] text-ink-muted",
-  commentText: "whitespace-pre-wrap text-body leading-relaxed text-ink",
+  commentText:
+    "whitespace-pre-wrap max-sm:[overflow-wrap:anywhere] text-body leading-relaxed text-ink",
   commentComposer:
     "space-y-3 border-t border-line bg-paper/30 px-4 py-4 sm:px-5",
   commentTextarea: "min-h-[5rem] resize-y",
   commentCounter: "mt-1 text-[0.75rem] tabular-nums text-ink-muted",
-  commentActions: "flex justify-end",
+  commentActions: "flex justify-end max-sm:flex-col max-sm:gap-2",
 
   trackList: "relative space-y-0",
   trackItem: "relative flex gap-3 pb-4 last:pb-0",

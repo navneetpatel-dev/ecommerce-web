@@ -9,11 +9,10 @@ export const returnsPageStyles = {
   emptyBox: "border border-dashed border-line bg-paper/50",
   emptyState: "py-14",
   returnsList: "space-y-4",
-  returnLink:
-    "block transition-colors hover:border-brand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+  quickViewAction: "max-sm:mt-2 max-sm:flex max-sm:justify-end",
   backLink:
-    "text-body-sm font-medium text-brand underline-offset-4 hover:underline",
+    "max-sm:inline-flex max-sm:min-h-11 max-sm:items-center text-body-sm font-medium text-brand underline-offset-4 hover:underline",
   detailSkeleton: "mt-6 space-y-3",
   detailEmptyWrapper: "mt-8",
-  detailCardWrapper: "mt-6",
+  detailCardWrapper: "mt-6 max-sm:mt-2",
 } as const;

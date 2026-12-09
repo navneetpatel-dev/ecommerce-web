@@ -14,5 +14,6 @@ export const ticketDetailsPanelStyles = {
   sectionDivided: "border-t border-line/60 pt-4",
   requestText:
     "mt-2 whitespace-pre-wrap text-body-sm leading-relaxed text-ink-muted",
-  actionsRow: "flex flex-wrap gap-2 border-t border-line/60 pt-4",
+  actionsRow:
+    "flex flex-wrap gap-2 max-sm:flex-col border-t border-line/60 pt-4",
 } as const;

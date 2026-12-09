@@ -62,9 +62,15 @@ export function CollapsibleTableFilters({
   );
 
   return (
-    <div ref={containerRef} className={cn("space-y-3 mb-4", className)}>
+    <div
+      ref={containerRef}
+      className={cn(styles.collapsibleWrapper, className)}
+    >
       <div className={styles.desktopTriggerRow}>
-        <div className={styles.desktopTriggerGroup}>
+        <div
+          data-filter-trigger-group=""
+          className={styles.desktopTriggerGroup}
+        >
           <Button
             type="button"
             variant={isOpen ? "secondary" : "outline"}
@@ -111,7 +117,7 @@ export function CollapsibleTableFilters({
           ) : null}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div data-filter-summary="" className="flex items-center gap-3">
           {resultCount != null && (
             <span className="text-body-sm text-ink-muted">
               Showing{" "}

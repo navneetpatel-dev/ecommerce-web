@@ -14,11 +14,19 @@ export const MOBILE_TAB_BAR_HEIGHT_CLASS = "min-h-14";
 
 /** Padding that keeps scrolled page content clear of the bar and home indicator. */
 export const CONTENT_CLEARANCE_CLASS =
-  "pb-[calc(3.5rem+env(safe-area-inset-bottom,0px)+var(--compare-rail-height,0px))]";
+  "pb-[calc(3.5rem+env(safe-area-inset-bottom,0px)+var(--compare-rail-height,0px)+var(--storefront-extra-rail,0px))]";
+
+/** Maximum search results height inside the visible phone viewport. */
+export const SEARCH_RESULTS_HEIGHT_CLASS =
+  "max-md:max-h-[min(24rem,calc(var(--visible-viewport-height,100dvh)-7rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px)-var(--storefront-extra-rail,0px)))]";
 
 /** Bottom offset for a bar sitting directly on top of the tab bar. */
 export const ABOVE_TAB_BAR_CLASS =
   "bottom-[calc(3.5rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px))]";
+
+/** The Back to top rail stacks above any existing purchase or compare rail. */
+export const BACK_TO_TOP_RAIL_CLASS =
+  "bottom-[calc(3.5rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px)+var(--back-to-top-clearance,0px))]";
 
 /** Bottom offset for floating cards and toasts, with a gap above the bar. */
 export const ABOVE_TAB_BAR_GAP_CLASS =

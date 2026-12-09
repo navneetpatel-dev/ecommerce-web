@@ -1,3 +1,5 @@
+import { dateRangeToolbarStyles } from "@/shared/styles/forms/dateRangeToolbar.styles";
+
 export const reportPanelStyles = {
   container:
     "rounded-lg border border-line bg-surface p-5 md:p-6 shadow-elevation-1 space-y-6",
@@ -11,7 +13,7 @@ export const reportPanelStyles = {
   subtitle: "text-body-sm text-ink-muted",
   filterCard: "rounded-lg border border-line bg-paper/40 p-4",
   filterFlex: "flex flex-col lg:flex-row lg:items-end gap-4 justify-between",
-  buttonGroup: "flex-wrap items-center gap-2",
+  buttonGroup: `flex-wrap items-center gap-2 ${dateRangeToolbarStyles.compactActionGroup}`,
   buttonHintWrapper: "w-full sm:w-auto",
   loadingWrapper: "flex items-center justify-center py-10",
   loadingText: "text-body text-ink-muted",
