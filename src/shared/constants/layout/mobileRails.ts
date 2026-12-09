@@ -26,7 +26,15 @@ export const ABOVE_TAB_BAR_CLASS =
 
 /** The Back to top rail stacks above any existing purchase or compare rail. */
 export const BACK_TO_TOP_RAIL_CLASS =
-  "bottom-[calc(3.5rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px)+var(--back-to-top-clearance,0px))]";
+  "bottom-[calc(3.75rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px)+var(--back-to-top-clearance,0px))]";
+
+/** Phone Help shares the rail above any existing purchase or compare rail. */
+export const MOBILE_HELP_RAIL_CLASS =
+  "max-sm:bottom-[calc(3.75rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px)+var(--back-to-top-clearance,0px))]";
+
+/** Maximum panel height above the mobile Help button. */
+export const MOBILE_HELP_PANEL_HEIGHT_CLASS =
+  "max-sm:max-h-[calc(var(--visible-viewport-height,100dvh)-3.5rem-var(--back-to-top-clearance,0px)-3.5rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))]";
 
 /** Bottom offset for floating cards and toasts, with a gap above the bar. */
 export const ABOVE_TAB_BAR_GAP_CLASS =

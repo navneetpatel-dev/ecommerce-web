@@ -5,22 +5,29 @@ export const mobileNavDrawerStyles = {
   overlayWrapper: "fixed inset-0 z-50 xl:hidden",
   backdrop: OVERLAY_BACKDROP,
   drawer:
-    "absolute left-[env(safe-area-inset-left,0px)] top-0 bottom-[env(safe-area-inset-bottom,0px)] w-72 bg-surface pt-[env(safe-area-inset-top,0px)] shadow-elevation-4 animate-slide-in-left flex flex-col",
-  header: "flex items-center justify-between px-4 h-14 border-b border-line",
-  title: "text-[1.125rem] font-semibold text-brand",
-  closeButton: "text-ink-muted",
-  nav: "flex-1 overflow-y-auto py-4 px-2",
+    "absolute left-[env(safe-area-inset-left,0px)] top-[var(--visible-viewport-top,0px)] bottom-[calc(env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px))] flex w-[min(20rem,calc(100%-2rem-env(safe-area-inset-left,0px)-env(safe-area-inset-right,0px)))] flex-col border-r border-line bg-surface pt-[env(safe-area-inset-top,0px)] shadow-elevation-4 motion-safe:animate-slide-in-left",
+  header:
+    "flex min-h-16 shrink-0 items-center justify-between border-b border-line px-4",
+  title: "font-display text-[1.5rem] leading-tight text-ink",
+  closeButton:
+    "size-11 border border-line bg-surface-raised hover:bg-brand-subtle",
+  nav: "min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-3",
+  linkGroup:
+    "space-y-2.5 rounded-lg border border-line bg-surface-raised p-2.5",
+  groupHeading:
+    "px-1.5 pt-0.5 text-caption font-semibold uppercase tracking-wide text-ink-muted",
+  linkGrid: "grid grid-cols-2 gap-1",
+  linkItem: "min-w-0 only:col-span-2",
   navLink:
-    "flex items-center px-3 py-2.5 max-sm:min-h-11 rounded-md text-body font-medium hover:bg-brand-subtle transition-colors",
-  skeletonWrapper: "mt-4 space-y-2 px-3",
+    "flex min-h-11 min-w-0 items-center gap-2 rounded-md px-1.5 py-2 text-body-sm font-medium text-ink transition-colors hover:bg-brand-subtle hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand",
+  navIcon: "size-4 shrink-0 text-brand",
+  navLabel: "min-w-0 [overflow-wrap:anywhere]",
+  skeletonWrapper:
+    "space-y-2 rounded-lg border border-line bg-surface-raised p-3",
   skeletonTitle: "h-4 w-16",
   skeletonItem: "h-10 w-full",
-  accountHeading: "px-3 py-2 text-body-sm font-medium text-ink-muted mt-4",
-  accountLink:
-    "flex items-center px-3 py-2.5 max-sm:min-h-11 rounded-md text-body hover:bg-brand-subtle transition-colors",
-  /** Phones only: from sm up the switch is in the header. */
   loginLink:
-    "flex items-center px-3 py-2.5 max-sm:min-h-11 rounded-md text-body font-medium text-brand hover:bg-brand-subtle transition-colors mt-4",
+    "flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-surface-raised px-3 py-2 text-body-sm font-medium text-brand transition-colors hover:bg-brand-subtle focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand",
 
   /*
    * Categories — the navbar's tile language (department tile with a brand icon square and
@@ -29,11 +36,10 @@ export const mobileNavDrawerStyles = {
    * tapped. Deliberately a local copy of that look: the mega menu is a wide hover panel and
    * must not inherit drawer spacing.
    */
-  categorySection: "mt-5 space-y-2",
-  categoryHeaderRow:
-    "flex items-center justify-between gap-2 px-3 max-sm:flex-wrap",
+  categorySection: "space-y-2 border-t border-line pt-2",
+  categoryHeaderRow: "flex items-center justify-between gap-1.5",
   categoryToggle:
-    "flex min-w-0 flex-1 items-center justify-between gap-2 rounded-md py-1 max-sm:min-h-11 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
+    "flex min-w-0 flex-1 items-center justify-between gap-2 rounded-md px-1.5 py-1 min-h-11 text-left hover:bg-brand-subtle outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
   categoryToggleText: "flex min-w-0 items-center gap-2",
   categoryChevron:
     "h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200",
@@ -47,9 +53,9 @@ export const mobileNavDrawerStyles = {
   categoryCountSrText: "sr-only",
   categoryEmptyText: "px-3 py-2 text-body-sm text-ink-faint",
   viewAllLink:
-    "inline-flex shrink-0 items-center gap-1 rounded-full max-sm:min-h-11 border border-line bg-surface px-3 py-1.5 text-body-sm font-medium text-brand transition-colors hover:border-brand/30 hover:bg-brand-subtle",
-  arrowIcon: "h-3 w-3",
-  categoryList: "space-y-2 px-3",
+    "inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md px-2 py-1.5 text-body-sm font-medium text-brand transition-colors hover:bg-brand-subtle focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand",
+  arrowIcon: "size-3 shrink-0",
+  categoryList: "space-y-2",
   categoryTile: cn(
     "group/tile rounded-lg border border-line bg-paper/40 transition-all duration-200",
     "hover:border-brand/30 hover:bg-brand-subtle hover:shadow-elevation-1",
@@ -68,14 +74,15 @@ export const mobileNavDrawerStyles = {
   categoryChildCount: "mt-0.5 block text-[0.6875rem] text-ink-faint",
   categoryPanel: "space-y-2 px-3 pb-3",
   categoryPills: "flex flex-wrap gap-1.5",
+  categoryPillItem: "min-w-0 max-w-full",
   categoryPill: cn(
-    "inline-flex max-w-full items-center rounded-full border border-line bg-surface px-2.5 py-1",
+    "inline-flex min-h-11 max-w-full items-center rounded-full border border-line bg-surface px-2.5 py-1",
     "text-[0.6875rem] font-medium text-ink-muted transition-colors",
     "hover:border-brand/25 hover:bg-brand-subtle hover:text-brand",
   ),
-  categoryPillName: "truncate",
+  categoryPillName: "min-w-0 [overflow-wrap:anywhere]",
   categoryMoreLink:
-    "inline-flex items-center rounded-full px-2 py-1 text-[0.6875rem] font-medium text-brand hover:underline",
+    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2 py-1 text-[0.6875rem] font-medium text-brand hover:underline",
   categoryDepartmentLink:
-    "inline-flex items-center gap-1 text-[0.75rem] font-medium text-brand hover:underline",
+    "inline-flex min-h-11 items-center gap-1 text-[0.75rem] font-medium text-brand hover:underline",
 } as const;

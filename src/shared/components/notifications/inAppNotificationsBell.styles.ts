@@ -1,9 +1,11 @@
 import { HOVER_ON_SURFACE } from "@/shared/styles/interaction.styles";
 
 export const inAppNotificationsBellStyles = {
-  container: "sm:relative",
+  container: "md:relative",
   panel:
-    "absolute right-0 z-50 mt-2 w-80 overflow-hidden rounded-xl border border-line bg-surface shadow-xl max-sm:inset-x-2 max-sm:top-full max-sm:mt-0 max-sm:w-auto sm:w-96",
+    "absolute right-0 z-50 overflow-hidden border-b border-line bg-surface max-md:inset-x-0 max-md:top-full max-md:pl-[env(safe-area-inset-left,0px)] max-md:pr-[env(safe-area-inset-right,0px)] max-md:shadow-elevation-2 max-md:motion-safe:transition-[opacity,translate,visibility] max-md:duration-[var(--motion-base)] max-md:ease-out md:mt-2 md:w-96 md:rounded-xl md:border md:shadow-xl",
+  panelClosed:
+    "pointer-events-none invisible opacity-0 max-md:-translate-y-1.5 md:hidden",
   panelHeader:
     "flex items-center justify-between gap-2 border-b border-line px-4 py-2.5 max-sm:flex-wrap",
   markAll:

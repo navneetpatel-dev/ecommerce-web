@@ -77,7 +77,7 @@ export function ChatWidget({
   );
 
   return (
-    <div className={chatWidgetStyles.container}>
+    <div data-mobile-help-widget className={chatWidgetStyles.container}>
       {panelElement}
       <Button
         ref={triggerRef}

@@ -27,9 +27,9 @@ export const paginationStyles = {
 } as const;
 
 export const scrollToTopStyles = {
-  rail: `max-sm:fixed max-sm:inset-x-0 max-sm:z-40 max-sm:flex max-sm:justify-end max-sm:border-t max-sm:border-line max-sm:bg-surface max-sm:pr-[env(safe-area-inset-right,0px)] ${BACK_TO_TOP_RAIL_CLASS} sm:contents`,
+  rail: `max-sm:fixed max-sm:right-[max(0.5rem,env(safe-area-inset-right,0px))] max-sm:z-40 max-sm:flex ${BACK_TO_TOP_RAIL_CLASS} sm:contents`,
   button: `group/back-to-top fixed ${ABOVE_TAB_BAR_GAP_CLASS} right-[max(0.5rem,env(safe-area-inset-right,0px))] z-40 mb-[calc(0.5rem+var(--back-to-top-clearance,0px))] rounded-full border-0 bg-transparent hover:bg-transparent motion-safe:animate-scale-in lg:bottom-6 lg:right-6 lg:mb-0 max-sm:static max-sm:mb-0`,
-  face: "pointer-events-none grid size-8 shrink-0 place-items-center rounded-full border border-line bg-surface/95 text-ink shadow-elevation-1 transition-colors group-hover/back-to-top:bg-brand-subtle",
+  face: "pointer-events-none grid size-8 shrink-0 place-items-center rounded-full border border-line bg-surface/95 text-ink shadow-elevation-1 transition-colors group-hover/back-to-top:bg-brand-subtle max-sm:size-11 max-sm:border-line-strong max-sm:bg-surface max-sm:shadow-elevation-2 max-sm:group-hover/back-to-top:shadow-elevation-3",
 } as const;
 
 export const continueShoppingStyles = {

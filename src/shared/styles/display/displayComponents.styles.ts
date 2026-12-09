@@ -1,3 +1,8 @@
+import {
+  MOBILE_HELP_PANEL_HEIGHT_CLASS,
+  MOBILE_HELP_RAIL_CLASS,
+} from "@/shared/constants/layout/mobileRails";
+
 export const detailQuerySkeletonStyles = {
   container: "storefront-container space-y-3 py-6 md:py-8",
   hero: "h-14 w-full max-w-xl",
@@ -105,11 +110,8 @@ export const shareButtonStyles = {
 } as const;
 
 export const chatWidgetStyles = {
-  // Keep the help panel in the page flow on phones so it clears the purchase rails.
-  container:
-    "fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] left-6 z-40 hidden max-sm:static max-sm:block max-sm:px-4 max-sm:pb-4 lg:block",
-  panel:
-    "mb-4 w-80 max-sm:w-full rounded-lg border border-line bg-surface-raised p-5 shadow-elevation-3 motion-safe:animate-scale-in",
+  container: `fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] left-6 z-40 hidden max-sm:z-[41] max-sm:left-auto max-sm:right-[calc(max(0.5rem,env(safe-area-inset-right,0px))+var(--mobile-help-offset,0px))] max-sm:block ${MOBILE_HELP_RAIL_CLASS} lg:block`,
+  panel: `mb-4 w-80 max-sm:absolute max-sm:right-[calc(-1*var(--mobile-help-offset,0px))] max-sm:bottom-full max-sm:mb-2 max-sm:w-[min(20rem,calc(100vw-max(0.5rem,env(safe-area-inset-left,0px))-max(0.5rem,env(safe-area-inset-right,0px))))] max-sm:overflow-y-auto max-sm:overscroll-contain ${MOBILE_HELP_PANEL_HEIGHT_CLASS} rounded-lg border border-line bg-surface-raised p-5 shadow-elevation-3 motion-safe:animate-scale-in`,
   header: "flex items-start justify-between gap-3",
   title: "text-[1.125rem] font-semibold leading-tight text-ink",
   closeBtn:
@@ -125,7 +127,7 @@ export const chatWidgetStyles = {
   linkIcon: "h-4 w-4 shrink-0",
   hours: "mt-4 border-t border-line pt-3 text-body-sm text-ink-muted",
   triggerBtn:
-    "h-14 w-14 min-h-14 max-h-14 rounded-full shadow-elevation-2 hover:shadow-elevation-3",
+    "h-14 w-14 min-h-14 max-h-14 max-sm:size-11 max-sm:min-h-11 max-sm:max-h-11 rounded-full shadow-elevation-2 hover:shadow-elevation-3",
   icon: "h-6 w-6 text-ink",
 } as const;
 

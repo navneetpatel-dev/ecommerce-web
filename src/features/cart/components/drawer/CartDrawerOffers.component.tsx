@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/shared/utils/dom/cn";
 import { CashbackOfferDetailList } from "@/features/cashback";
 import {
   Accordion,
@@ -13,16 +14,31 @@ import { cartDrawerOffersStyles as styles } from "../../styles/drawer/cartDrawer
 
 /** Offers and cashback, one open at a time, each scrolling inside its own capped panel. */
 export function CartDrawerOffers() {
-  const { couponProps, offersLabel, cashbackOffers, cashbackLabel } =
-    useCartDrawerOffers();
+  const {
+    couponProps,
+    offersLabel,
+    cashbackOffers,
+    cashbackLabel,
+    accordionRef,
+    openPanel,
+    setOpenPanel,
+    swapping,
+  } = useCartDrawerOffers();
 
   return (
-    <Accordion type="single" collapsible className={styles.root}>
+    <Accordion
+      ref={accordionRef}
+      type="single"
+      collapsible
+      value={openPanel}
+      onValueChange={setOpenPanel}
+      className={cn(styles.root, swapping && styles.swapping)}
+    >
       <AccordionItem value="offers" className={styles.item}>
         <AccordionTrigger className={styles.trigger}>
           {offersLabel}
         </AccordionTrigger>
-        <AccordionContent className={styles.content}>
+        <AccordionContent data-cart-offer-content="" className={styles.content}>
           <div className={styles.panel}>
             <CartCouponSection {...couponProps} compact plainOffers />
           </div>
@@ -33,7 +49,10 @@ export function CartDrawerOffers() {
           <AccordionTrigger className={styles.trigger}>
             {cashbackLabel}
           </AccordionTrigger>
-          <AccordionContent className={styles.content}>
+          <AccordionContent
+            data-cart-offer-content=""
+            className={styles.content}
+          >
             <div className={styles.panel}>
               <CashbackOfferDetailList offers={cashbackOffers} />
             </div>

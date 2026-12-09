@@ -834,8 +834,12 @@ html::-webkit-scrollbar-track {
 }
 
 @media (width < 640px) {
+  body:has([data-back-to-top-rail], [data-mobile-help-widget]) {
+    --storefront-extra-rail: 3rem;
+  }
+
   body:has([data-back-to-top-rail]) {
-    --storefront-extra-rail: 2.8125rem;
+    --mobile-help-offset: 3.125rem;
   }
 }
 

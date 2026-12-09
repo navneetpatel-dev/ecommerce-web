@@ -96,7 +96,7 @@ export function MobileNavCategoryTile({
             {visibleChildren.length ? (
               <ul className={styles.categoryPills}>
                 {visibleChildren.map((child) => (
-                  <li key={child.id}>
+                  <li key={child.id} className={styles.categoryPillItem}>
                     <Link
                       href={categoryHref(child, tree)}
                       onClick={onNavigate}

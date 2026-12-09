@@ -9,7 +9,7 @@ import { MoneyAmount } from "@/shared/components/display/MoneyAmount.component";
 import { AmountsUnavailableNotice } from "@/shared/components/notices/AmountsUnavailableNotice.component";
 import { OrderTaxShippingBreakdown } from "@/shared/components/orders/OrderTaxShippingBreakdown.component";
 import { InlineAmountSkeleton } from "@/shared/components/Skeletons/InlineAmountSkeleton.component";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronUp } from "lucide-react";
 import { useCartDrawerDetails } from "../../hooks/drawer/useCartDrawerDetails.hook";
 import { CartSummaryLink } from "./CartSummaryLink.component";
 import { CartMutationError } from "./CartMutationError.component";
@@ -55,7 +55,6 @@ export function CartDrawerSummary({
   onClose,
 }: CartDrawerSummaryProps) {
   const details = useCartDrawerDetails();
-  const DetailsIcon = details.expanded ? ChevronDown : ChevronUp;
   const amountsPending = pendingLineTotals && !amountsUnavailable;
   const totalRefreshing = total == null || amountsPending || totalsFetching;
   const dismissMutationError = onDismissMutationError ?? (() => undefined);
@@ -119,29 +118,34 @@ export function CartDrawerSummary({
 
   return (
     <div className={styles.summaryContainer}>
-      <div className={styles.summaryDetails}>
+      <div data-cart-summary-details className={styles.summaryDetails}>
         <CartMutationError
           message={mutationError}
           onDismiss={dismissMutationError}
         />
         <CartDrawerCouponNotice />
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className={styles.detailsToggle}
-          aria-expanded={details.expanded}
-          onClick={details.toggle}
-        >
-          {details.toggleLabel}
-          <DetailsIcon aria-hidden />
-        </Button>
-        <div className={styles.details(details.expanded)}>
+        <div id={details.panelId} className={styles.details(details.expanded)}>
           <div className={styles.detailsBody}>{previewElement}</div>
         </div>
 
         <div className={styles.totalRow}>
-          <span className={styles.totalLabel}>{LABELS.total}</span>
+          <div className={styles.totalHeading}>
+            <span className={styles.totalLabel}>{LABELS.total}</span>
+            {previewElement && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className={styles.detailsToggle}
+                aria-label={details.toggleLabel}
+                aria-expanded={details.expanded}
+                aria-controls={details.panelId}
+                onClick={details.toggle}
+              >
+                <ChevronUp aria-hidden />
+              </Button>
+            )}
+          </div>
           <span className={styles.totalValue}>
             <MoneyAmount
               value={total}
@@ -151,11 +155,7 @@ export function CartDrawerSummary({
             />
           </span>
         </div>
-        <div className={styles.details(details.expanded)}>
-          <div className={styles.detailsBody}>
-            <CartDrawerOffers />
-          </div>
-        </div>
+        <CartDrawerOffers />
       </div>
 
       <div className={styles.summaryActions}>

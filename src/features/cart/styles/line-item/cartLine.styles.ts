@@ -4,21 +4,27 @@ export const cartLineStyles = {
   // Compact cart line styles
   // B-63: only the image fades on an unavailable line; dimming the text dropped it
   // to 2.2–3.4:1 contrast. The "Out of stock" badge says why.
-  compactRoot: (_available: boolean) => "flex items-start gap-3 py-2",
+  compactRoot: (_available: boolean) =>
+    "flex items-start gap-3 py-2 max-sm:gap-2 max-sm:pb-0",
   compactImageWrapper: (available: boolean) =>
     cn(
-      "relative h-14 w-14 shrink-0 overflow-hidden rounded-sm",
+      "relative h-14 w-14 shrink-0 overflow-hidden rounded-sm max-sm:mt-0.5 max-sm:size-12",
       !available && "opacity-50 grayscale",
     ),
   compactGrid:
     "grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1",
+  compactProduct: "min-w-0",
+  compactProductWithVendor: "col-span-2",
+  compactVendorHeader: "flex items-center justify-between gap-2",
+  compactPurchaseRow:
+    "contents max-sm:col-span-2 max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:justify-between max-sm:gap-x-2 max-sm:gap-y-1",
   compactTitle:
-    "max-sm:[overflow-wrap:anywhere] sm:line-clamp-2 break-words text-body-sm font-medium leading-snug text-ink hover:text-brand",
+    "max-sm:block max-sm:[overflow-wrap:anywhere] sm:line-clamp-2 break-words text-body-sm font-medium leading-snug text-ink hover:text-brand",
   compactRemoveButton:
-    "h-8 w-8 min-h-8 max-h-8 max-sm:size-11 max-sm:min-h-11 max-sm:max-h-11 shrink-0 justify-self-end p-0 text-ink-muted hover:bg-danger-subtle hover:text-danger",
+    "h-8 w-8 min-h-8 max-h-8 max-sm:size-11 max-sm:min-h-11 max-sm:max-h-11 shrink-0 self-start justify-self-end p-0 text-ink-muted hover:bg-danger-subtle hover:text-danger",
   compactAmount: (isPendingOrNull: boolean) =>
     cn(
-      "max-sm:col-span-2 max-sm:[overflow-wrap:anywhere] sm:truncate text-body-sm font-semibold tabular-nums",
+      "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-body-sm font-semibold tabular-nums",
       isPendingOrNull ? "text-ink-muted" : "text-brand",
     ),
   compactBadge: "w-fit text-[0.6875rem]",
@@ -30,6 +36,7 @@ export const cartLineStyles = {
     direction ? "font-medium text-ink" : "",
   fullPriceChange: "mt-1 text-body-sm",
   compactSkeleton: "h-3.5 w-16",
+  compactQuantity: "contents max-sm:ml-auto max-sm:block",
   compactQuantityControl:
     "h-8 w-8 min-h-8 max-h-8 max-sm:size-11 max-sm:min-h-11 max-sm:max-h-11 [&_svg]:size-3.5",
   compactQuantityValue: "h-4 w-5 text-body-sm",

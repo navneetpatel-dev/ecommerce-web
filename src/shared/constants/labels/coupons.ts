@@ -18,7 +18,7 @@ export const couponsLabels = {
   showLessOffers: "Show less",
   ordersAndActivity: "Orders & activity",
   allAccountOptions: "All account options",
-  cartDetailsShow: "Show price details and offers",
+  cartDetailsShow: "Show price details",
   cartDetailsHide: "Hide details",
   couponsTabCount: "Coupons ({count})",
   cashbackTabCount: "Cashback ({count})",

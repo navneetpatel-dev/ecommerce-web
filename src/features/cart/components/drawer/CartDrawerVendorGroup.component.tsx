@@ -1,6 +1,5 @@
-import { VendorStrip } from "@/shared/components/orders/VendorStrip.component";
 import type { CartItem } from "@/shared/api/types";
-import { CartLineItem } from "../line-item/CartLineItem.component";
+import { CompactCartLine } from "../line-item/CartLineItem/CompactCartLine.component";
 import { cartDrawerStyles as styles } from "../../styles/drawer/cartDrawer.styles";
 
 interface CartDrawerVendorGroupProps {
@@ -22,14 +21,13 @@ export function CartDrawerVendorGroup({
 
   return (
     <div data-dialog-section="surface" className={styles.vendorGroup}>
-      <VendorStrip vendor={items[0].product.vendor} size="sm" />
-      {items.map((item) => (
-        <CartLineItem
+      {items.map((item, index) => (
+        <CompactCartLine
           key={item.id}
           item={item}
           onUpdateQuantity={onUpdateQuantity}
           onRemoveItem={onRemoveItem}
-          compact
+          showVendor={index === 0}
           amountsUnavailable={amountsUnavailable}
           disabled={disabled}
         />

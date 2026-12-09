@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { Bell, CheckCheck } from "lucide-react";
 import { apiClient } from "@/shared/api/client/client";
@@ -30,6 +30,7 @@ const ignoreFailure = () => undefined;
 
 export function InAppNotificationsBell() {
   const [open, setOpen] = useState(false);
+  const panelId = useId();
   const [items, setItems] = useState<InAppNotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -93,6 +94,8 @@ export function InAppNotificationsBell() {
           void load();
         }}
         aria-label="Notifications"
+        aria-expanded={open}
+        aria-controls={panelId}
         className={styles.trigger}
       >
         <IconBadgeAnchor>
@@ -104,74 +107,77 @@ export function InAppNotificationsBell() {
         </IconBadgeAnchor>
       </button>
 
-      {open && (
-        <div className={styles.panel}>
-          <div className={styles.panelHeader}>
-            <span className="text-body-sm font-semibold text-ink">
-              Notifications
-            </span>
-            {unreadCount > 0 && (
-              <button
-                type="button"
-                onClick={markAllRead}
-                className={styles.markAll}
-              >
-                <CheckCheck className="size-3.5" aria-hidden="true" />
-                Mark all read
-              </button>
-            )}
-          </div>
-
-          <div className={styles.list}>
-            {items.length === 0 ? (
-              <p className="px-4 py-8 text-center text-caption text-ink-muted">
-                No notifications yet.
-              </p>
-            ) : (
-              items.map((item) => (
-                <div
-                  key={item.id}
-                  className={cn(
-                    "px-4 py-3 space-y-1 transition-colors hover:bg-surface-muted/50",
-                    !item.isRead && "bg-brand/5",
-                  )}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <p className={styles.itemTitle}>{item.title}</p>
-                    {!item.isRead && (
-                      <button
-                        type="button"
-                        onClick={() => void markRead(item.id)}
-                        aria-label="Mark as read"
-                        title="Mark as read"
-                        className={styles.markRead}
-                      />
-                    )}
-                  </div>
-                  <p className={styles.message}>{item.message}</p>
-                  <div className={styles.itemFooter}>
-                    <span className={styles.date}>
-                      {formatDateTime(item.createdAt)}
-                    </span>
-                    {item.ctaUrl && (
-                      <Link
-                        href={item.ctaUrl}
-                        onClick={() => {
-                          if (!item.isRead) void markRead(item.id);
-                          setOpen(false);
-                        }}
-                        className={styles.link}
-                      >
-                        {item.ctaLabel || "View"} →
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
+      <div
+        id={panelId}
+        aria-hidden={!open}
+        inert={!open}
+        className={cn(styles.panel, !open && styles.panelClosed)}
+      >
+        <div className={styles.panelHeader}>
+          <span className="text-body-sm font-semibold text-ink">
+            Notifications
+          </span>
+          {unreadCount > 0 && (
+            <button
+              type="button"
+              onClick={markAllRead}
+              className={styles.markAll}
+            >
+              <CheckCheck className="size-3.5" aria-hidden="true" />
+              Mark all read
+            </button>
+          )}
         </div>
-      )}
+
+        <div className={styles.list}>
+          {items.length === 0 ? (
+            <p className="px-4 py-8 text-center text-caption text-ink-muted">
+              No notifications yet.
+            </p>
+          ) : (
+            items.map((item) => (
+              <div
+                key={item.id}
+                className={cn(
+                  "px-4 py-3 space-y-1 transition-colors hover:bg-surface-muted/50",
+                  !item.isRead && "bg-brand/5",
+                )}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <p className={styles.itemTitle}>{item.title}</p>
+                  {!item.isRead && (
+                    <button
+                      type="button"
+                      onClick={() => void markRead(item.id)}
+                      aria-label="Mark as read"
+                      title="Mark as read"
+                      className={styles.markRead}
+                    />
+                  )}
+                </div>
+                <p className={styles.message}>{item.message}</p>
+                <div className={styles.itemFooter}>
+                  <span className={styles.date}>
+                    {formatDateTime(item.createdAt)}
+                  </span>
+                  {item.ctaUrl && (
+                    <Link
+                      href={item.ctaUrl}
+                      onClick={() => {
+                        if (!item.isRead) void markRead(item.id);
+                        setOpen(false);
+                      }}
+                      className={styles.link}
+                    >
+                      {item.ctaLabel || "View"} →
+                    </Link>
+                  )}
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
     </div>
   );
 }
