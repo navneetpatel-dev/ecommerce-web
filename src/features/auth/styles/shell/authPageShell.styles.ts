@@ -14,10 +14,11 @@ export const authPageShellStyles = {
   layoutGrid:
     "relative grid min-h-[100dvh] w-full lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.95fr)] lg:gap-8 xl:grid-cols-[minmax(0,1.15fr)_minmax(22rem,0.95fr)] xl:gap-10 2xl:gap-14",
   brandAside:
-    "relative hidden min-w-0 overflow-y-auto lg:sticky lg:top-0 lg:flex lg:h-[100dvh]",
+    "relative hidden min-w-0 overflow-y-auto max-sm:order-2 max-sm:flex max-sm:overflow-visible lg:sticky lg:top-0 lg:flex lg:h-[100dvh]",
   brandContent:
-    "relative z-[1] flex min-h-[100dvh] w-full flex-col justify-between px-10 pb-10 pt-[calc(72px+env(safe-area-inset-top,0px))] 2xl:px-16 2xl:pb-12",
-  brandBlock: "my-auto max-w-xl space-y-6 2xl:max-w-2xl 2xl:space-y-7",
+    "relative z-[1] flex min-h-[100dvh] w-full flex-col justify-between px-10 pb-10 pt-[calc(72px+env(safe-area-inset-top,0px))] max-sm:min-h-0 max-sm:px-4 max-sm:py-6 2xl:px-16 2xl:pb-12",
+  brandBlock:
+    "my-auto max-w-xl space-y-6 max-sm:space-y-4 2xl:max-w-2xl 2xl:space-y-7",
   brandTextStack: "space-y-4",
   brandEyebrow:
     "text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-brand",
@@ -28,7 +29,7 @@ export const authPageShellStyles = {
   brandFeatures: "max-w-md",
   brandFooter: "mt-8 text-body-sm text-ink-faint",
   mainCol:
-    "relative flex min-h-[100dvh] min-w-0 flex-col items-center justify-center px-4 py-8 pt-16 outline-none sm:px-6 md:px-8 lg:px-10 lg:py-12 lg:pt-[calc(72px+env(safe-area-inset-top,0px))] 2xl:px-14",
+    "relative flex min-h-[100dvh] max-sm:min-h-0 min-w-0 flex-col items-center justify-center px-4 py-8 pt-16 max-sm:pt-[calc(4rem+env(safe-area-inset-top,0px))] outline-none sm:px-6 md:px-8 lg:px-10 lg:py-12 lg:pt-[calc(72px+env(safe-area-inset-top,0px))] 2xl:px-14",
   ambientBlob:
     "pointer-events-none fixed inset-y-[8%] right-[6%] hidden w-[min(42%,18rem)] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--brand)_14%,transparent),transparent_70%)] blur-2xl lg:block",
   formWrapper:

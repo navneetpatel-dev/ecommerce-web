@@ -7,7 +7,7 @@ export const FOOTER_SECTION_TITLE =
 export const FOOTER_DESKTOP_LIST = "space-y-3" as const;
 export const FOOTER_MOBILE_LIST = "space-y-2" as const;
 export const FOOTER_LINK =
-  "text-body-sm text-ink-muted hover:text-ink transition-colors" as const;
+  "text-body-sm text-ink-muted hover:text-ink transition-colors max-sm:flex max-sm:min-h-11 max-sm:items-center max-sm:[overflow-wrap:anywhere]" as const;
 export const FOOTER_NEWSLETTER_DESC =
   "text-body-sm text-ink-muted mb-3" as const;
 

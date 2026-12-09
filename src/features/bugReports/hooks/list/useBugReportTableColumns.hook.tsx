@@ -52,7 +52,6 @@ export function useBugReportTableColumns({
         id: "reporterName",
         header: LABELS.bugReporter,
         cell: (row: BugReport) => row.reporterName || LABELS.emptyCell,
-        hideOnMobile: true,
       });
     }
 
@@ -61,7 +60,6 @@ export function useBugReportTableColumns({
         id: "affectedModule",
         header: LABELS.bugAffectedModule,
         cell: (row: BugReport) => BUG_MODULE_LABEL[row.affectedModule],
-        hideOnMobile: true,
       });
     }
 
@@ -97,7 +95,6 @@ export function useBugReportTableColumns({
         id: "createdAt",
         header: LABELS.createdAt,
         cell: (row) => formatOrderDate(row.createdAt),
-        hideOnMobile: true,
       },
     );
 

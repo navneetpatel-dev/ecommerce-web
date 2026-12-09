@@ -24,7 +24,8 @@ export const importStyles = {
   group: "min-w-0 space-y-3 rounded-lg border border-border p-4",
   groupTitle: "break-words text-body-lg font-semibold",
   list: "list-inside list-disc space-y-1 break-words text-body-sm",
-  scroll: "max-h-72 space-y-2 overflow-y-auto",
+  scroll:
+    "max-h-72 space-y-2 overflow-y-auto max-sm:max-h-none max-sm:overflow-visible",
   assignment: "grid min-w-0 gap-2 rounded-md bg-muted/30 p-2 sm:grid-cols-2",
   controls: "flex flex-wrap items-center gap-2",
   primary: "text-caption font-medium text-primary",

@@ -59,7 +59,7 @@ export function BroadcastComposerControls({
                 type="button"
                 onClick={() => toggleChannel(ch.id)}
                 className={cn(
-                  "h-8 rounded-lg border px-3 text-xs font-medium cursor-pointer transition-colors",
+                  "h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-lg border px-3 text-xs font-medium cursor-pointer transition-colors",
                   active
                     ? "border-brand bg-brand/15 text-brand"
                     : "border-line bg-paper text-ink-muted hover:text-ink",
@@ -72,7 +72,7 @@ export function BroadcastComposerControls({
           })}
         </div>
         <Select onValueChange={onApplyPreset}>
-          <SelectTrigger className="w-full sm:w-auto min-w-[14.5rem] h-8 text-xs whitespace-nowrap">
+          <SelectTrigger className="w-full sm:w-auto sm:min-w-[14.5rem] h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 text-xs sm:whitespace-nowrap">
             <SelectValue placeholder="Load preset template" />
           </SelectTrigger>
           <SelectContent>
@@ -93,7 +93,10 @@ export function BroadcastComposerControls({
               patch({ classification: v as "operational" | "marketing" })
             }
           >
-            <SelectTrigger id="bc-class" className="h-9">
+            <SelectTrigger
+              id="bc-class"
+              className="h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -107,7 +110,10 @@ export function BroadcastComposerControls({
             value={state.priority}
             onValueChange={(v) => patch({ priority: v as "standard" | "high" })}
           >
-            <SelectTrigger id="bc-prio" className="h-9">
+            <SelectTrigger
+              id="bc-prio"
+              className="h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -122,7 +128,7 @@ export function BroadcastComposerControls({
         <Input
           ref={subjectRef}
           id="bc-subject"
-          className="h-9"
+          className="h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2"
           value={state.subject}
           onFocus={focusSubject}
           onChange={(e) => patch({ subject: e.target.value })}

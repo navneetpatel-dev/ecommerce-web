@@ -29,6 +29,12 @@ export function useCategoriesTableColumns() {
         truncate: false,
         className: categoriesTableStyles.imageColWidth,
         cell: (row) => <TableCellImage src={row.imageUrl} alt={row.name} />,
+        mobileCell: (row) => (
+          <div className={categoriesTableStyles.mobileImageAndHandle}>
+            <TableCellImage src={row.imageUrl} alt={row.name} />
+            <CategorySortableHandle id={row.id} mobile />
+          </div>
+        ),
       },
       {
         id: "name",

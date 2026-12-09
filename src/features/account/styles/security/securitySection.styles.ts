@@ -13,7 +13,10 @@ export const securitySectionStyles = {
   emptyState: "py-12 md:py-14",
   sessionsList: "divide-y divide-line",
   sessionRow: (current: boolean) =>
-    cn("flex items-center gap-3 px-4 py-3 sm:px-5", current && "bg-brand/5"),
+    cn(
+      "flex items-center gap-3 max-sm:flex-wrap px-4 py-3 sm:px-5",
+      current && "bg-brand/5",
+    ),
   deviceIcon: (current: boolean) =>
     cn(
       "flex size-9 shrink-0 items-center justify-center rounded-full border",
@@ -27,6 +30,6 @@ export const securitySectionStyles = {
   sessionMeta: "mt-0.5 text-[0.75rem] text-ink-muted",
   sessionIp: "text-[0.75rem] text-ink-faint",
   revokeButton:
-    "h-8 max-h-8 min-h-8 shrink-0 px-3 text-[0.75rem] text-danger hover:text-danger",
+    "h-8 max-h-8 min-h-8 max-sm:h-11 max-sm:max-h-11 max-sm:min-h-11 shrink-0 px-3 text-[0.75rem] text-danger hover:text-danger",
   errorWrapper: "px-5 pb-4",
 } as const;

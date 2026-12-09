@@ -1,3 +1,4 @@
+import { useIsDesktopBreakpoint } from "@/shared/hooks/ui/useIsDesktopBreakpoint.hook";
 import { useCallback, type MouseEvent } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -8,9 +9,20 @@ import { categoriesTableStyles } from "../../../styles/categories/categoriesTabl
 
 interface CategorySortableHandleProps {
   id: string;
+  mobile?: boolean;
 }
 
-export function CategorySortableHandle({ id }: CategorySortableHandleProps) {
+export function CategorySortableHandle({
+  id,
+  mobile = false,
+}: CategorySortableHandleProps) {
+  const isDesktop = useIsDesktopBreakpoint();
+  return isDesktop === mobile ? null : <ActiveCategorySortableHandle id={id} />;
+}
+
+function ActiveCategorySortableHandle({
+  id,
+}: Pick<CategorySortableHandleProps, "id">) {
   const {
     attributes,
     listeners,

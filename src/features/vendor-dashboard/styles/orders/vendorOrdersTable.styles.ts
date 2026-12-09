@@ -21,11 +21,12 @@ export const VENDOR_ORDERS_TABLE_STYLES = {
   returnRow: "flex items-center gap-2",
   mutedText: "text-body-sm text-ink-muted",
 
-  trackingRoot: "flex min-w-[14rem] flex-col gap-2",
+  trackingRoot: "flex min-w-[14rem] max-sm:min-w-0 flex-col gap-2",
   trackingActions: "flex flex-wrap items-center gap-2",
-  trackingInput: "h-8 min-w-[10rem] flex-1 text-body-sm",
+  trackingInput:
+    "h-8 min-w-[10rem] max-sm:h-11 max-sm:min-w-0 flex-1 max-sm:text-[1rem] sm:text-body-sm",
   trackingText: "text-body-sm text-ink-muted",
-  editorRoot: "flex min-w-[12rem] flex-col gap-2",
+  editorRoot: "flex min-w-[12rem] max-sm:min-w-0 flex-col gap-2",
   editorActions: "flex flex-wrap items-center gap-2",
 
   actionsRoot: "space-y-2",
@@ -34,7 +35,7 @@ export const VENDOR_ORDERS_TABLE_STYLES = {
 
   cardList: "space-y-3 lg:hidden",
   cardItem: "rounded-md border border-line bg-surface p-4 shadow-card-hairline",
-  cardHeader: "flex items-start justify-between gap-3",
+  cardHeader: "flex items-start justify-between gap-3 max-sm:flex-wrap",
   cardHeaderLeft: "min-w-0",
   cardOrderNum: "font-mono text-body-sm text-ink",
   cardBadgeWrap: "mt-2",

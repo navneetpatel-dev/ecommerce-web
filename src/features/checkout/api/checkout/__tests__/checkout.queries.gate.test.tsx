@@ -159,7 +159,6 @@ describe("saved addresses wait for the access token", () => {
       authBootstrapped: true,
       currentUser: customer,
     });
-
     const queryClient = new QueryClient();
     const quoteKey = checkoutKeys.quote({
       addressId: address.id,
@@ -183,7 +182,6 @@ describe("saved addresses wait for the access token", () => {
         pincode: "302001",
       }),
     );
-
     expect(update).toHaveBeenCalledWith(
       "saved",
       expect.objectContaining({ pincode: "302001" }),

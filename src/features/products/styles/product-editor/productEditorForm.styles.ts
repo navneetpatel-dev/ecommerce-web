@@ -14,23 +14,24 @@ export const productEditorFormStyles = {
     "@container flex min-w-0 flex-1 items-center gap-2 self-stretch @[17rem]:gap-2.5",
   categoryItem: [
     "h-auto min-h-12 py-1.5",
-    "h-auto min-h-10 py-0",
-    "h-auto min-h-9 py-0",
-    "h-auto min-h-9 py-0",
+    "h-auto min-h-10 max-sm:min-h-11 max-sm:whitespace-normal py-0",
+    "h-auto min-h-9 max-sm:min-h-11 max-sm:whitespace-normal py-0",
+    "h-auto min-h-9 max-sm:min-h-11 max-sm:whitespace-normal py-0",
   ],
   categoryThumb:
     "relative shrink-0 overflow-hidden rounded-md border border-line bg-surface",
   categoryThumbSize: ["size-9", "size-7", "size-6", "size-6"],
   categoryName: [
-    "line-clamp-2 break-words font-semibold text-ink",
-    "line-clamp-2 break-words text-ink",
-    "line-clamp-2 break-words text-ink-muted",
-    "line-clamp-2 break-words text-ink-muted",
+    "max-sm:[overflow-wrap:anywhere] sm:line-clamp-2 break-words font-semibold text-ink",
+    "max-sm:[overflow-wrap:anywhere] sm:line-clamp-2 break-words text-ink",
+    "max-sm:[overflow-wrap:anywhere] sm:line-clamp-2 break-words text-ink-muted",
+    "max-sm:[overflow-wrap:anywhere] sm:line-clamp-2 break-words text-ink-muted",
   ],
   categoryText:
     "flex min-w-0 flex-1 flex-col items-start gap-0.5 py-0.5 @[17rem]:flex-row @[17rem]:items-center @[17rem]:gap-2",
   categoryLabel: "flex min-w-0 max-w-full flex-col @[17rem]:flex-1",
-  categoryPath: "truncate text-caption text-ink-muted",
+  categoryPath:
+    "max-sm:[overflow-wrap:anywhere] sm:truncate text-caption text-ink-muted",
   categoryGst:
     "shrink-0 whitespace-nowrap rounded-full bg-brand-subtle px-2 py-0.5 text-caption font-medium tabular-nums text-brand @[17rem]:ml-auto @[17rem]:px-2.5",
   /** One column of the tree guide: a vertical line, with a short elbow into the row on the last one. */

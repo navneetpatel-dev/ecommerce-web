@@ -15,14 +15,14 @@ export function StorefrontLayout({ children }: { children: React.ReactNode }) {
     <div className={styles.container}>
       <OfflineNotice />
       <HeaderContainer />
+      <CookieBannerContainer />
       <main id={MAIN_CONTENT_ID} tabIndex={-1} className={styles.main}>
         {children}
       </main>
       <CartDrawerContainer />
+      <ChatWidgetMount />
       <Footer />
       <ScrollToTopContainer />
-      <CookieBannerContainer />
-      <ChatWidgetMount />
     </div>
   );
 }

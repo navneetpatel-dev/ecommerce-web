@@ -19,6 +19,7 @@ import {
 import { vendorDashboardWidgetsLabels } from "@/shared/constants/labels/vendorDashboardWidgets";
 import { LABELS } from "@/shared/constants/labels";
 import { AnalyticsSegments } from "@/shared/components/analytics/AnalyticsSegments.component";
+import { useMediaQuery } from "@/shared/hooks/responsive/use-media-query.hook";
 import { useAnalyticsGranularity } from "@/shared/hooks/analytics/useAnalyticsGranularity.hook";
 import { analyticsControlsStyles as controls } from "@/shared/styles/analytics/analyticsControls.styles";
 import {
@@ -72,6 +73,7 @@ export function VendorRevenueChartCard({
   const { groupBy, options, setGroupBy } = useAnalyticsGranularity(
     monthlyData !== undefined,
   );
+  const isPhone = useMediaQuery("(width < 40rem)");
   const points = groupBy === "month" && monthlyData ? monthlyData : chartData;
   const formatDate =
     groupBy === "month" ? formatAnalyticsMonth : formatAnalyticsDay;
@@ -94,7 +96,7 @@ export function VendorRevenueChartCard({
       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
         <LineChart
           data={points}
-          margin={{ top: 12, right: 12, left: 0, bottom: 4 }}
+          margin={{ top: 12, right: isPhone ? 8 : 12, left: 0, bottom: 4 }}
         >
           <CartesianGrid
             stroke={colors.line}
@@ -114,7 +116,7 @@ export function VendorRevenueChartCard({
             tick={{ fill: colors.inkMuted, fontSize: 11 }}
             tickLine={false}
             axisLine={false}
-            width={56}
+            width={isPhone ? 40 : 56}
             tickFormatter={(value: number) =>
               value >= 100000
                 ? `${Math.round(value / 100000)}L`

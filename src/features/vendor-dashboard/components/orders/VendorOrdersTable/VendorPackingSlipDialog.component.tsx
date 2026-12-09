@@ -45,7 +45,7 @@ export function VendorPackingSlipDialog({
         trigger={
           <button
             type="button"
-            className="text-left font-medium text-ink hover:text-amber-500 hover:underline max-w-[200px] truncate cursor-pointer text-body-sm"
+            className="text-left font-medium text-ink hover:text-amber-500 hover:underline max-sm:min-h-11 max-sm:[overflow-wrap:anywhere] sm:max-w-[200px] sm:truncate cursor-pointer text-body-sm"
             title="Click to view packing slip & delivery address"
           >
             {itemSummary}
@@ -117,7 +117,7 @@ export function VendorPackingSlipDialog({
               {items.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between gap-4 p-3 text-body-sm"
+                  className="flex items-center justify-between gap-4 p-3 text-body-sm max-sm:flex-wrap max-sm:gap-2"
                 >
                   <div className="min-w-0 flex-1">
                     <a
@@ -126,7 +126,9 @@ export function VendorPackingSlipDialog({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-medium text-ink hover:text-brand hover:underline max-w-full"
                     >
-                      <span className="truncate">{item.productName}</span>
+                      <span className="max-sm:[overflow-wrap:anywhere] sm:truncate">
+                        {item.productName}
+                      </span>
                       <ExternalLink
                         className="size-3 shrink-0 opacity-70"
                         aria-hidden

@@ -117,7 +117,7 @@ export function SuppressedEmailsTab() {
               className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4"
             >
               <div className="space-y-1 min-w-0">
-                <p className="font-mono text-body-sm font-medium text-ink truncate">
+                <p className="font-mono text-body-sm font-medium text-ink max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate">
                   {row.email}
                 </p>
                 <p className="text-caption text-ink-muted">{row.reason}</p>

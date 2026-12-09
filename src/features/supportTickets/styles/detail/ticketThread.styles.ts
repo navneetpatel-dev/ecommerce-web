@@ -11,7 +11,7 @@ export const ticketThreadStyles = {
   header: "space-y-2",
   navRow: "flex flex-wrap items-center gap-x-3 gap-y-1",
   backLink:
-    "inline-flex items-center gap-1 text-body-sm text-ink-muted transition-colors hover:text-brand",
+    "inline-flex max-sm:min-h-11 items-center gap-1 text-body-sm text-ink-muted transition-colors hover:text-brand",
   backIcon: "h-3.5 w-3.5",
   ticketId: "font-mono text-[0.6875rem] tabular-nums text-ink-faint",
   titleWrap: "min-w-0",
@@ -37,7 +37,7 @@ export const ticketThreadStyles = {
     "border border-dashed border-line bg-paper/40 px-4 py-8 text-center text-[0.875rem] text-ink-muted",
   convList: "space-y-3",
   convContainer:
-    "max-h-[min(70vh,36rem)] overflow-y-auto overflow-x-hidden overscroll-contain rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    "max-h-[min(70vh,36rem)] max-sm:max-h-[min(60dvh,var(--visible-viewport-height,100dvh))] overflow-y-auto overflow-x-hidden overscroll-contain rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   convViewport: "relative w-full",
   convItemWrapper: "absolute left-0 top-0 w-full pb-3",
 
@@ -58,9 +58,9 @@ export const ticketThreadStyles = {
   bubbleMetaOwn: "justify-end",
   bubbleMetaOther: "justify-start",
   bubbleSenderName: "text-[0.75rem] font-semibold text-ink sm:text-body-sm",
-  bubbleTimestamp: "text-[0.6875rem] text-ink-muted",
+  bubbleTimestamp: "text-[0.6875rem] max-sm:text-caption text-ink-muted",
   bubbleText:
-    "whitespace-pre-wrap break-words text-body leading-relaxed text-ink",
+    "whitespace-pre-wrap [overflow-wrap:anywhere] text-body leading-relaxed text-ink",
 
   thumbsList: "mt-3 flex flex-wrap gap-2",
   thumbBoxBase:
@@ -89,7 +89,7 @@ export const ticketThreadStyles = {
   ratingRow: "mt-3 flex flex-wrap items-center gap-3",
   ratingStars: "flex gap-0.5",
   starOption:
-    "relative inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm p-0.5 has-focus-visible:ring-2 has-focus-visible:ring-brand/50",
+    "relative inline-flex min-h-11 max-sm:min-w-11 cursor-pointer items-center justify-center rounded-sm p-0.5 has-focus-visible:ring-2 has-focus-visible:ring-brand/50",
   starInput: "sr-only",
   starIcon: "transition-colors",
   starActive: "fill-brand text-brand",

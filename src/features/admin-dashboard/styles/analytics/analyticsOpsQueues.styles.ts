@@ -19,6 +19,7 @@ export const analyticsOpsQueuesStyles = {
   iconWrapper:
     "flex h-9 w-9 items-center justify-center rounded-md bg-paper text-ink-muted group-hover:text-brand",
   icon: "h-4 w-4",
-  queueLabel: "truncate text-[0.875rem] text-ink-muted",
+  queueLabel:
+    "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-[0.875rem] text-ink-muted",
   countText: "font-mono text-[1.125rem] font-semibold text-ink",
 } as const;

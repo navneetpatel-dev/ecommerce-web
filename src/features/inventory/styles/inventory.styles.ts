@@ -8,7 +8,7 @@ export const inventoryStyles = {
   productName: "block min-w-0 break-words font-medium text-ink",
   productDetail: "block min-w-0 break-words text-body-sm text-ink-muted",
   dialog: "max-w-xl",
-  list: "max-h-[50vh] divide-y divide-line overflow-y-auto",
+  list: "max-h-[50vh] divide-y divide-line overflow-y-auto max-sm:max-h-none max-sm:overflow-visible",
   item: "flex min-w-0 items-start justify-between gap-3 py-3",
   itemText: "min-w-0",
   itemReason: "block break-words text-body-sm font-medium text-ink",

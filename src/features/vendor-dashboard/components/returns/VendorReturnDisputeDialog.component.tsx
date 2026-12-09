@@ -125,7 +125,7 @@ export function VendorReturnDisputeDialog({
               <p className="text-caption font-medium text-ink">
                 Evidence preview
               </p>
-              <p className="text-[11px] text-ink-muted truncate">
+              <p className="text-[11px] text-ink-muted max-sm:text-caption max-sm:[overflow-wrap:anywhere] sm:truncate">
                 {evidenceUrl.trim()}
               </p>
             </div>

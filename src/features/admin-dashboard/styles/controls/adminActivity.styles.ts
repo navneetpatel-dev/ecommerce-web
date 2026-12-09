@@ -49,5 +49,5 @@ export const adminActivityStyles = {
     "flex items-center justify-between gap-2 border-t border-line pt-3 text-body-sm text-ink-muted",
   pagerLabel: "tabular-nums font-medium",
   pagerButton:
-    "h-8 min-h-8 max-h-8 gap-1 rounded-lg px-2.5 sm:px-2.5 text-caption sm:text-caption [&_svg]:!size-3.5",
+    "h-8 min-h-8 max-h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal gap-1 rounded-lg px-2.5 sm:px-2.5 text-caption sm:text-caption [&_svg]:!size-3.5",
 } as const;

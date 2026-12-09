@@ -1,5 +1,6 @@
 "use client";
 
+import { useMobileRailHeight } from "@/shared/hooks/ui/useMobileRailHeight.hook";
 import Link from "next/link";
 import type { ProductListItem } from "@/shared/api/types";
 import { Button } from "@/shared/components/ui/button";
@@ -26,6 +27,7 @@ export function ProductCompareBar({
   onCompareNow,
   compareHref,
 }: ProductCompareBarProps) {
+  const railRef = useMobileRailHeight("compare");
   if (products.length === 0) return null;
 
   const atLimit = products.length >= MAX_COMPARED_PRODUCTS;
@@ -41,7 +43,7 @@ export function ProductCompareBar({
   });
 
   return (
-    <div className={productCompareBarStyles.root}>
+    <div ref={railRef} className={productCompareBarStyles.root}>
       <div className={productCompareBarStyles.container}>
         <div className={productCompareBarStyles.leftColumn}>
           <p className={productCompareBarStyles.countText} aria-live="polite">

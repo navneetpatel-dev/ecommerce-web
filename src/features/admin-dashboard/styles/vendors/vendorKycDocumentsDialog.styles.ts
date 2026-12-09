@@ -7,7 +7,7 @@ export const vendorKycDocumentsDialogStyles = {
     "flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line/70 bg-surface-raised/60 px-3 py-2 text-body-sm",
   expiryActions: "flex flex-wrap items-center gap-1.5",
   expiryButton:
-    "h-7 min-h-7 max-h-7 gap-1 rounded-md px-2.5 sm:px-2.5 text-caption sm:text-caption [&_svg]:!size-3.5",
+    "h-7 min-h-7 max-h-7 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal gap-1 rounded-md px-2.5 sm:px-2.5 text-caption sm:text-caption [&_svg]:!size-3.5",
   expiryText: "text-caption font-medium text-ink-muted",
   expiryExpired: "text-caption font-semibold text-danger",
   dialogContent: "max-w-2xl",

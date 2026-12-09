@@ -8,10 +8,12 @@ interface ProductCompareGridProps {
 
 export function ProductCompareGrid({ products }: ProductCompareGridProps) {
   return (
-    <div className={productCompareSectionStyles.grid}>
-      {products.map((product) => (
-        <ProductCompareCard key={product.id} product={product} />
-      ))}
+    <div className={productCompareSectionStyles.scrollRegion}>
+      <div className={productCompareSectionStyles.grid}>
+        {products.map((product) => (
+          <ProductCompareCard key={product.id} product={product} />
+        ))}
+      </div>
     </div>
   );
 }

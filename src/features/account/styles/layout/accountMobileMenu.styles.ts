@@ -1,8 +1,10 @@
 export const accountMobileMenuStyles = {
   root: "mb-8 space-y-5 lg:hidden",
   user: "border border-line bg-surface-raised px-4 py-3",
-  userName: "truncate text-body font-medium text-ink",
-  userEmail: "truncate text-body-sm text-ink-muted",
+  userName:
+    "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-body font-medium text-ink",
+  userEmail:
+    "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-body-sm text-ink-muted",
   group: "space-y-2",
   groupTitle:
     "text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-faint",

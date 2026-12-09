@@ -104,8 +104,10 @@ export function BroadcastRecipientSummary({
                   {initials(u.name || u.email)}
                 </span>
                 <div className="min-w-0">
-                  <p className="font-medium text-ink truncate">{u.name}</p>
-                  <p className="text-[11px] text-ink-muted truncate">
+                  <p className="font-medium text-ink max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate">
+                    {u.name}
+                  </p>
+                  <p className="text-[11px] text-ink-muted max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate">
                     {u.email}
                   </p>
                 </div>
@@ -126,7 +128,7 @@ export function BroadcastRecipientSummary({
             variant="ghost"
             disabled={loadingMore}
             onClick={onLoadMore}
-            className="h-8 text-xs"
+            className="h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 text-xs"
           >
             {loadingMore && (
               <Loader2 className="size-3.5 animate-spin mr-1.5" />

@@ -3,7 +3,7 @@ import { cn } from "@/shared/utils/dom/cn";
 export const categoryCardStyles = {
   cardLink: (hasImage: boolean, className?: string) =>
     cn(
-      "group relative block aspect-[4/3] overflow-hidden rounded-md border border-line bg-paper",
+      "group relative block aspect-[4/3] max-sm:flex max-sm:flex-col overflow-hidden rounded-md border border-line bg-paper",
       "transition-colors duration-200",
       !hasImage && "hover:border-brand",
       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
@@ -18,10 +18,10 @@ export const categoryCardStyles = {
   overlayWithoutImage:
     "pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-paper/90 to-transparent",
   labelRow:
-    "absolute inset-x-0 bottom-0 z-10 flex h-10 items-center justify-between gap-2 px-3 md:px-3.5",
+    "absolute inset-x-0 bottom-0 z-10 flex h-10 max-sm:relative max-sm:mt-auto max-sm:h-auto max-sm:min-h-11 max-sm:py-2 items-center justify-between gap-2 px-3 md:px-3.5",
   title: (hasImage: boolean) =>
     cn(
-      "truncate text-body font-medium leading-snug",
+      "max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-body font-medium leading-snug",
       hasImage ? "text-white" : "text-ink group-hover:text-brand",
     ),
   icon: (hasImage: boolean) =>
@@ -38,7 +38,8 @@ export const categoryCardStyles = {
     "pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10",
   moreOverlayTop:
     "pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/55 to-transparent",
-  moreTitle: "truncate text-body font-medium leading-snug text-white",
+  moreTitle:
+    "max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-body font-medium leading-snug text-white",
   moreIcon:
     "h-3.5 w-3.5 shrink-0 text-white/80 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white",
   mosaicGrid:

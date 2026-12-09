@@ -89,13 +89,13 @@ export function TableExportDropdown<T>({
           variant="outline"
           className={
             className ??
-            "h-9 w-9 p-0 sm:w-auto sm:px-3 gap-1.5 text-body-sm font-medium"
+            "h-9 w-9 p-0 max-sm:h-11 max-sm:w-auto max-sm:px-2.5 sm:w-auto sm:px-3 gap-1.5 text-body-sm font-medium"
           }
           disabled={disabled}
           aria-label="Export table data"
         >
           <Download className="size-4 text-ink-muted" aria-hidden />
-          <span className="hidden sm:inline">Export</span>
+          <span>Export</span>
           {hasSelection ? (
             <span className="flex size-5 items-center justify-center rounded-full bg-brand/10 text-caption font-semibold text-brand">
               {selectedRows.length}

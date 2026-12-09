@@ -94,7 +94,7 @@ export function SendTestConfirmDialog({
           </div>
           <div className="flex justify-between gap-4 py-2">
             <span className="text-ink-muted">Type / Subject</span>
-            <span className="font-mono text-ink text-right truncate max-w-[16rem]">
+            <span className="font-mono text-ink text-right max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate sm:max-w-[16rem]">
               {broadcast ? `[Test] ${broadcast.subject}` : "WELCOME (sample)"}
             </span>
           </div>

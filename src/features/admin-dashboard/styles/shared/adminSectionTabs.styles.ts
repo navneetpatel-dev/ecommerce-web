@@ -4,7 +4,7 @@ export const adminSectionTabsStyles = {
   root: (className?: string) =>
     cn("min-w-0 space-y-3 sm:space-y-4 lg:space-y-5", className),
   header: "space-y-1",
-  headerWithAction: "flex items-center justify-between gap-3",
+  headerWithAction: "flex items-center justify-between gap-3 max-sm:flex-wrap",
   headerCopy: "min-w-0 space-y-1",
   title:
     "font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl",
@@ -14,27 +14,27 @@ export const adminSectionTabsStyles = {
     "flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4",
   tabsRight: "min-w-0 lg:shrink-0",
   tabsList: cn(
-    "scrollbar-none flex min-h-11 w-full max-w-full flex-nowrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-xl border border-line-strong",
+    "scrollbar-none flex min-h-11 w-full max-w-full flex-nowrap max-sm:flex-wrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden max-sm:overflow-visible overscroll-x-contain rounded-xl border border-line-strong",
     "bg-paper p-1",
   ),
   tabsListCompact: cn(
-    "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-xl border border-line",
+    "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap max-sm:flex-wrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden max-sm:overflow-visible overscroll-x-contain rounded-xl border border-line",
     "bg-paper p-1 lg:w-fit",
   ),
   tabsListCompactWrapping: cn(
-    "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-xl border border-line",
+    "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap max-sm:flex-wrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden max-sm:overflow-visible overscroll-x-contain rounded-xl border border-line",
     "bg-paper p-1 xl:w-fit",
   ),
   tabsListFill: "md:flex-wrap md:overflow-visible xl:w-full",
   tabTrigger: cn(
-    "group shrink-0 gap-1.5 whitespace-nowrap rounded-lg border-0 border-b-0 px-3 py-1.5 text-caption sm:gap-2 sm:px-4 sm:py-2 sm:text-body-sm",
+    "group shrink-0 gap-1.5 whitespace-nowrap max-sm:min-h-11 max-sm:max-w-full max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere] rounded-lg border-0 border-b-0 px-3 py-1.5 text-caption sm:gap-2 sm:px-4 sm:py-2 sm:text-body-sm",
     "text-ink-muted hover:text-ink",
     "data-[state=active]:bg-brand data-[state=active]:text-paper",
     "data-[state=active]:hover:bg-brand-hover data-[state=active]:hover:text-paper",
     "data-[state=active]:shadow-none",
   ),
   tabTriggerCompact: cn(
-    "group shrink-0 justify-center gap-1.5 whitespace-nowrap rounded-lg border-0 border-b-0 px-2.5 py-1.5 text-caption font-medium sm:px-3 sm:text-body-sm",
+    "group shrink-0 justify-center gap-1.5 whitespace-nowrap max-sm:min-h-11 max-sm:max-w-full max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere] rounded-lg border-0 border-b-0 px-2.5 py-1.5 text-caption font-medium sm:px-3 sm:text-body-sm",
     "text-ink-muted hover:text-ink",
     "data-[state=active]:bg-brand data-[state=active]:text-paper",
     "data-[state=active]:hover:bg-brand-hover data-[state=active]:hover:text-paper",

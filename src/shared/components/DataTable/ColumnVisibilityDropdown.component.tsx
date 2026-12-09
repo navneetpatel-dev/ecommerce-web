@@ -67,12 +67,12 @@ export function ColumnVisibilityDropdown<T>({
           variant="outline"
           className={
             className ??
-            "h-9 w-9 p-0 sm:w-auto sm:px-3 gap-1.5 text-body-sm font-medium"
+            "h-9 w-9 p-0 max-sm:h-11 max-sm:w-auto max-sm:px-2.5 sm:w-auto sm:px-3 gap-1.5 text-body-sm font-medium"
           }
           aria-label="Toggle visible columns"
         >
           <Columns3 className="size-4 text-ink-muted" aria-hidden />
-          <span className="hidden sm:inline">Columns</span>
+          <span>Columns</span>
           {hiddenCount > 0 ? (
             <span className="flex size-5 items-center justify-center rounded-full bg-surface-muted text-caption font-semibold text-ink">
               {visibleColumnIds.length}

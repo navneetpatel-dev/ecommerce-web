@@ -17,8 +17,9 @@ export const returnRequestCardStyles = {
     "rounded-md border border-line bg-surface-muted px-3 py-2 text-body-sm text-danger",
   breakdownList:
     "mt-2 space-y-0.5 border-t border-line pt-2 text-body-sm text-ink-muted",
-  breakdownRow: "flex justify-between gap-4",
-  breakdownValue: "tabular-nums text-ink",
+  breakdownRow:
+    "flex justify-between gap-4 max-sm:flex-wrap max-sm:gap-x-3 max-sm:gap-y-1",
+  breakdownValue: "max-sm:[overflow-wrap:anywhere] tabular-nums text-ink",
   breakdownMethodGroup:
     "mt-2 space-y-0.5 border-t border-line pt-2 text-body-sm text-ink-muted",
   breakdownMethodList: "space-y-0.5",

@@ -49,13 +49,8 @@ function renderLine() {
   );
 }
 
-/**
- * The drawer row is a 56px thumbnail beside two content rows (title + remove button, then
- * amount + stepper). Page-sized 44px stepper cells made that block 80px tall, so the stepper
- * hung below the image and the row grew to 96px — the drawer has to stay drawer-sized.
- */
 describe("CompactCartLine sizing", () => {
-  it("sizes the stepper cells like the remove button beside them", () => {
+  it("keeps compact desktop controls and provides 44px phone targets", () => {
     renderLine();
 
     const decrement = screen.getByRole("button", {
@@ -68,12 +63,13 @@ describe("CompactCartLine sizing", () => {
 
     const cellHeight = heightOf(decrement.className);
     expect(cellHeight).toBe(heightOf(remove.className));
-    // 32px: comfortably inside the 56px thumbnail band the stepper sits in.
     expect(cellHeight).toBeLessThanOrEqual(36);
-    expect(increment.className).not.toContain("h-11");
+    for (const control of [decrement, increment, remove]) {
+      expect(control).toHaveClass("max-sm:size-11", "max-sm:min-h-11");
+    }
   });
 
-  it("keeps the two content rows within the thumbnail plus the row's padding", () => {
+  it("keeps the compact desktop rows within the thumbnail plus row padding", () => {
     const { container } = renderLine();
 
     const grid = container.querySelector("div.grid");

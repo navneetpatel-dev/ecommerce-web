@@ -30,7 +30,7 @@ export const contentDocStyles = {
   tocTitle:
     "text-caption font-semibold uppercase tracking-[0.12em] text-ink-faint",
   tocList: "space-y-1.5",
-  tocLink: `block rounded-sm px-2 py-1 text-body-sm text-ink-muted transition-colors ${HOVER_ON_SURFACE}`,
+  tocLink: `block rounded-sm px-2 py-1 max-sm:flex max-sm:min-h-11 max-sm:items-center text-body-sm text-ink-muted transition-colors ${HOVER_ON_SURFACE}`,
   legalDocCard:
     "border-line bg-surface p-6 sm:p-8 space-y-8 shadow-elevation-1",
   legalSection: "scroll-mt-24 space-y-2.5",

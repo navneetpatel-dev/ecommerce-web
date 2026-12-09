@@ -8,6 +8,8 @@ export type DataTableColumn<T> = {
   /** Prefer `cell` for custom render; `accessor` for simple field lookup. */
   accessor?: keyof T;
   cell?: (row: T, index: number) => ReactNode;
+  /** Render the same field with mobile controls or layout when needed. */
+  mobileCell?: DataTableColumn<T>["cell"];
   className?: string;
   headerClassName?: string;
   /** Truncate long text with hover tooltip (default true for string/number cells). */

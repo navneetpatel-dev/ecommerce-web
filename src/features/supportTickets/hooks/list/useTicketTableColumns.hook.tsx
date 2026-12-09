@@ -71,7 +71,6 @@ export function useTicketTableColumns({
         id: "vendorName",
         header: LABELS.ticketVendor,
         cell: (row: SupportTicket) => row.vendorName || LABELS.emptyCell,
-        hideOnMobile: true,
       });
     }
 
@@ -80,7 +79,6 @@ export function useTicketTableColumns({
         id: "category",
         header: LABELS.category,
         cell: (row) => TICKET_CATEGORY_LABEL[row.category],
-        hideOnMobile: true,
       },
       {
         id: "priority",
@@ -106,7 +104,6 @@ export function useTicketTableColumns({
         id: "createdAt",
         header: LABELS.createdAt,
         cell: (row) => formatOrderDate(row.createdAt),
-        hideOnMobile: true,
       },
     );
 

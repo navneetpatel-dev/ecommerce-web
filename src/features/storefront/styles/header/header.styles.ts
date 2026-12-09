@@ -95,7 +95,7 @@ export const headerStyles = {
 
   // Header Menu Button
   storefrontMenuButton:
-    "xl:hidden -ml-2 max-sm:h-9 max-sm:w-9 max-sm:min-h-9 max-sm:max-h-9",
+    "xl:hidden -ml-2 max-sm:size-11 max-sm:min-h-11 max-sm:max-h-11",
   workspaceMenuButton: "lg:hidden -ml-2",
   workspaceMenuIcon: "text-ink",
 } as const;

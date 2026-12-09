@@ -14,7 +14,8 @@ export const reviewFormStyles = {
   starsRow: "mt-1 flex flex-wrap items-center gap-x-3 gap-y-1",
   starsContainer: "flex gap-0.5",
   /** Vertical hit area is the house 44px; width stays ≥24px (WCAG 2.5.8). */
-  starButton: "h-auto min-h-11 max-h-none w-auto min-w-9 px-0.5",
+  starButton:
+    "h-auto min-h-11 max-h-none w-auto min-w-9 max-sm:min-w-11 px-0.5",
   starIcon: "h-7 w-7 transition-transform motion-safe:hover:scale-110",
   starActive: "fill-warning text-warning",
   starInactive: "text-line-strong",

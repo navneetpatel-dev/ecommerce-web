@@ -18,7 +18,8 @@ export const promoBannersListStyles = {
   list: "divide-y divide-line rounded-md border border-line bg-surface",
   item: "flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between",
   itemInfo: "min-w-0 space-y-1",
-  itemTitle: "truncate text-body font-medium text-ink",
+  itemTitle:
+    "max-sm:[overflow-wrap:anywhere] sm:truncate text-body font-medium text-ink",
   itemSubtitle: "text-body-sm text-ink-muted",
   actions: "shrink-0",
 } as const;

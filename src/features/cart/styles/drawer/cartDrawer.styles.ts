@@ -9,7 +9,7 @@ export const cartDrawerStyles = {
   title: "text-[1.125rem] font-semibold",
   headerActions: "flex items-center gap-1",
   scrollArea:
-    "min-h-24 flex-1 basis-0 space-y-4 overflow-y-auto overflow-x-hidden overscroll-contain p-4 [--dialog-section-base:var(--surface-raised)]",
+    "min-h-24 max-sm:min-h-0 flex-1 basis-0 space-y-4 overflow-y-auto overflow-x-hidden overscroll-contain p-4 [--dialog-section-base:var(--surface-raised)]",
   skeletonContainer: "space-y-3",
   skeletonItem: "h-20 w-full rounded-md",
   vendorGroupsList: "min-w-0",
@@ -20,9 +20,10 @@ export const cartDrawerStyles = {
     "flex min-h-0 flex-col gap-3 border-t border-line px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))]",
   // On a short screen only this part scrolls; the buttons stay in view.
   summaryDetails:
-    "min-h-0 space-y-3 overscroll-contain [@media(max-height:720px)]:overflow-y-auto",
+    "min-h-0 space-y-3 overscroll-contain [@media(max-height:720px)]:overflow-y-auto max-sm:max-h-[45dvh] max-sm:overflow-y-auto",
   summaryActions: "shrink-0 space-y-3",
-  detailsToggle: "h-8 w-full gap-1.5 text-[0.8125rem] text-brand sm:hidden",
+  detailsToggle:
+    "h-8 max-sm:h-11 max-sm:min-h-11 w-full gap-1.5 text-[0.8125rem] text-brand sm:hidden",
   // Opens and closes with the accordions' timing and easing. Phones only: wider screens
   // always show the details. `invisible` also takes closed controls out of the tab order.
   details: (expanded: boolean) =>

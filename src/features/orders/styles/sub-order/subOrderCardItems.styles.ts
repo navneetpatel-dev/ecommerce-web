@@ -13,7 +13,8 @@ export const SUB_ORDER_CARD_ITEMS_STYLES = {
   quantityText: "mt-1 text-body-sm text-ink-muted",
   // Review slot under a delivered line
   lineActions: "mt-2 flex flex-wrap items-center gap-2",
-  reviewButton: "h-8 gap-1.5 rounded-full px-3 text-body-sm",
+  reviewButton:
+    "h-8 max-sm:h-11 max-sm:min-h-11 gap-1.5 rounded-full px-3 text-body-sm",
   reviewIcon: "h-3.5 w-3.5",
   reviewStatus:
     "inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-ink-muted",

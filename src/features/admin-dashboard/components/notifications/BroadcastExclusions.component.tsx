@@ -49,7 +49,7 @@ export function BroadcastExclusions({
             type="button"
             onClick={() => toggleExcludeRole(role)}
             className={cn(
-              "h-7 rounded-lg border px-2.5 text-[11px] font-medium cursor-pointer transition-colors",
+              "h-7 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-lg border px-2.5 text-[11px] font-medium cursor-pointer transition-colors",
               state.excludeRoles.includes(role)
                 ? "border-danger/50 bg-danger/10 text-danger"
                 : "border-line bg-surface text-ink-muted hover:text-ink",

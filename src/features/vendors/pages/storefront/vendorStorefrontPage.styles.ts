@@ -8,9 +8,9 @@ export const vendorStorefrontPageStyles = {
   emptyContainer: "storefront-container py-20",
   pageRoot: "relative",
   bannerContainer:
-    "relative aspect-[16/5] w-full overflow-hidden border-b border-line bg-paper",
+    "relative aspect-[16/5] w-full overflow-hidden border-b border-line bg-paper max-sm:aspect-video",
   bannerMedia: "absolute inset-0",
-  bannerMediaImage: "object-cover",
+  bannerMediaImage: "object-cover max-sm:object-contain",
   bannerFallbackGlow:
     "pointer-events-none absolute inset-x-0 top-0 h-[200px] bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_10%,transparent),transparent_55%)]",
   contentContainer: "storefront-container relative py-8",
@@ -23,7 +23,8 @@ export const vendorStorefrontPageStyles = {
   storeIcon: "text-ink-muted",
   shopEyebrow:
     "text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-ink-muted",
-  vendorHeading: "font-display text-[1.75rem] leading-tight text-ink",
+  vendorHeading:
+    "max-sm:[overflow-wrap:anywhere] font-display text-[1.75rem] leading-tight text-ink",
   vendorDescription: "mt-1 max-w-prose text-body text-ink-muted",
 
   merchantBanner:

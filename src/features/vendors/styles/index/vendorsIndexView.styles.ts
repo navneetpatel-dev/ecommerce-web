@@ -33,11 +33,11 @@ export const vendorsIndexViewStyles = {
   logoFallbackText: "font-display text-body leading-none",
   tileContent: "min-w-0 flex-1",
   vendorName:
-    "block truncate text-body font-semibold text-ink transition-colors group-hover/tile:text-brand",
+    "block max-sm:[overflow-wrap:anywhere] sm:truncate text-body font-semibold text-ink transition-colors group-hover/tile:text-brand",
   vendorDescription:
-    "mt-1 line-clamp-2 min-h-[2lh] text-body-sm text-ink-muted",
+    "mt-1 max-sm:[overflow-wrap:anywhere] sm:line-clamp-2 min-h-[2lh] text-body-sm text-ink-muted",
   visitShopRow:
-    "mt-auto inline-flex items-center gap-1 self-start pt-4 text-body-sm font-medium text-brand",
+    "mt-auto inline-flex max-sm:min-h-11 items-center gap-1 self-start pt-4 text-body-sm font-medium text-brand",
   arrowIcon:
     "h-3.5 w-3.5 transition-transform group-hover/tile:translate-x-0.5",
 } as const;

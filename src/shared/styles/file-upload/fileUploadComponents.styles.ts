@@ -46,7 +46,8 @@ export const filePickerSelectedFileStyles = {
     "flex size-10 shrink-0 items-center justify-center rounded-lg border border-line/70 bg-paper/60",
   icon: "size-5 text-brand",
   textGroup: "min-w-0",
-  filename: "truncate text-body-sm font-semibold text-ink",
+  filename:
+    "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-body-sm font-semibold text-ink",
   filesize: "text-caption text-ink-muted",
 } as const;
 

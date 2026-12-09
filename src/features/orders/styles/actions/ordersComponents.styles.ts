@@ -43,13 +43,14 @@ export const ordersComponentsStyles = {
   inputWrap: "relative min-w-0 flex-1",
   inputIcon:
     "pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-faint",
-  inputWithIcon: "pl-9 pr-9 font-mono text-[0.9375rem]",
-  clearButton: `absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-sm text-ink-faint transition-colors ${HOVER_ON_SURFACE}`,
+  inputWithIcon:
+    "pl-9 pr-9 max-sm:pr-14 font-mono text-[0.9375rem] max-sm:text-[1rem]",
+  clearButton: `absolute right-2 top-1/2 flex h-7 w-7 max-sm:right-1 max-sm:size-11 -translate-y-1/2 items-center justify-center rounded-sm text-ink-faint transition-colors ${HOVER_ON_SURFACE}`,
   buttonShrink: "w-full shrink-0 sm:w-auto sm:min-w-[7.5rem]",
   formHelperRow:
     "flex flex-wrap items-center justify-between gap-2 text-body-sm text-ink-muted",
   formHelperLink:
-    "font-medium text-brand underline-offset-4 transition-colors hover:text-brand-hover hover:underline",
+    "max-sm:inline-flex max-sm:min-h-11 max-sm:items-center font-medium text-brand underline-offset-4 transition-colors hover:text-brand-hover hover:underline",
 
   // TrackingTimeline
   timelineWrap: "space-y-4",

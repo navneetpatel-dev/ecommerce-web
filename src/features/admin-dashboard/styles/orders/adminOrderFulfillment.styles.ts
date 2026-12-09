@@ -16,7 +16,7 @@ export const adminOrderFulfillmentStyles = {
   itemText: "min-w-0 flex-1",
   productLink:
     "inline-flex items-center gap-1 font-medium text-ink hover:text-brand hover:underline",
-  productName: "line-clamp-2 break-words",
+  productName: "max-sm:[overflow-wrap:anywhere] sm:line-clamp-2 break-words",
   productIcon: "size-3 shrink-0 opacity-70",
   quantity: "text-caption text-ink-muted",
   lineTotal: "ml-auto font-semibold text-ink shrink-0",

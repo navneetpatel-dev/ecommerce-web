@@ -4,7 +4,8 @@ export const responsiveTableFiltersStyles = {
   searchRow: "flex w-full min-w-0 items-center gap-2 lg:w-[24rem] xl:w-[26rem]",
   searchInputWrap: "min-w-0 flex-1",
   searchInput: "h-10 text-[1rem] sm:text-body",
-  mobileFilterButton: "relative h-10 w-10 shrink-0 rounded-lg px-0 lg:hidden",
+  mobileFilterButton:
+    "relative h-10 w-10 max-sm:size-11 shrink-0 rounded-lg px-0 lg:hidden",
   mobileFilterIcon: "size-4 text-ink-muted",
   mobileFilterBadge:
     "absolute right-0 -top-1.5 flex size-4 items-center justify-center rounded-full bg-brand text-caption font-semibold leading-none text-paper",

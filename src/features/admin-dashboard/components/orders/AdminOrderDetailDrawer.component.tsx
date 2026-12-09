@@ -73,7 +73,7 @@ export function AdminOrderDetailDrawer({
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-0.5 text-caption font-medium text-brand hover:border-brand/50 hover:bg-brand-subtle transition-colors"
+              className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-0.5 max-sm:min-h-11 max-sm:max-w-full max-sm:[overflow-wrap:anywhere] text-caption font-medium text-brand hover:border-brand/50 hover:bg-brand-subtle transition-colors"
             >
               <span>{active.customerName ?? "Customer"}</span>
               <ExternalLink className="size-3" aria-hidden />

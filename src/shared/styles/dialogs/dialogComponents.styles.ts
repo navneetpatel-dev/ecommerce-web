@@ -6,7 +6,7 @@ export const statusDialogStyles = {
   contentWide: "max-w-2xl rounded-2xl",
   body: "gap-5 px-5 pt-5 [--dialog-pad:1.25rem] sm:gap-5 sm:px-6 sm:pt-6 sm:[--dialog-pad:1.5rem]",
   closeButton: "bg-surface-raised",
-  header: "flex-row items-start gap-3.5 space-y-0 pr-10 text-left",
+  header: "flex-row items-start gap-3.5 space-y-0 pr-10 max-sm:pr-12 text-left",
   iconWrap:
     "flex size-10 shrink-0 items-center justify-center rounded-xl border shadow-xs",
   icon: "size-5",
@@ -49,7 +49,7 @@ export const bottomSheetViewStyles = {
   hideXl: "xl:hidden",
   backdrop: OVERLAY_BACKDROP,
   sheet:
-    "absolute bottom-0 left-[env(safe-area-inset-left,0px)] right-[env(safe-area-inset-right,0px)] flex max-h-[85dvh] flex-col rounded-t-2xl bg-surface shadow-elevation-4 max-md:landscape:max-h-[90dvh] md:max-h-[65dvh]",
+    "absolute bottom-0 left-[env(safe-area-inset-left,0px)] right-[env(safe-area-inset-right,0px)] max-sm:bottom-[var(--visible-viewport-bottom,0px)] flex max-h-[min(85dvh,var(--visible-viewport-height,100dvh))] flex-col rounded-t-2xl bg-surface shadow-elevation-4 max-md:landscape:max-h-[90dvh] md:max-h-[65dvh]",
   handleWrap: "flex items-center justify-center pt-3 pb-1",
   handle: "h-1 w-10 rounded-full bg-line",
   header: "flex items-center justify-between border-b border-line px-4 py-3",
@@ -57,7 +57,7 @@ export const bottomSheetViewStyles = {
   closeButton: "ml-auto",
   content: "flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4",
   footer:
-    "flex items-center gap-2 border-t border-line/70 bg-surface px-4 py-3",
+    "flex items-center gap-2 border-t border-line/70 bg-surface px-4 py-3 max-sm:flex-wrap max-sm:[&_button]:h-auto max-sm:[&_button]:min-h-11 max-sm:[&_button]:max-h-none max-sm:[&_button]:whitespace-normal max-sm:[&_button]:py-2",
 } as const;
 
 export const recordDetailDialogStyles = {
@@ -81,7 +81,7 @@ export const recordDetailDialogStyles = {
   list: "space-y-4",
   fieldRow: "flex min-w-0 flex-col gap-1 border-b border-line/50 py-3",
   fieldLabel:
-    "text-[10px] font-semibold uppercase tracking-wider text-ink-muted/80 truncate",
+    "text-[10px] font-semibold uppercase tracking-wider text-ink-muted/80 max-sm:[overflow-wrap:anywhere] sm:truncate",
   fieldValue: "min-w-0 text-body-sm font-medium text-ink break-words",
   pre: "max-h-48 overflow-auto rounded-lg border border-line bg-paper px-3 py-2 font-mono text-caption leading-relaxed text-ink whitespace-pre-wrap break-words",
   stringVal: "min-w-0 whitespace-pre-wrap break-words [overflow-wrap:anywhere]",

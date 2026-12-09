@@ -18,7 +18,7 @@ export const adminUserDetailStyles = {
   cardSectionTitle:
     "text-body-sm font-semibold uppercase tracking-wide text-ink-muted",
   headerActionButton:
-    "h-8 min-h-8 max-h-8 gap-1.5 rounded-lg px-3 sm:px-3 text-caption sm:text-caption [&_svg]:!size-3.5",
+    "h-8 min-h-8 max-h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal gap-1.5 rounded-lg px-3 sm:px-3 text-caption sm:text-caption [&_svg]:!size-3.5",
   dlList: "grid grid-cols-1 gap-x-6 gap-y-5 text-body-sm sm:grid-cols-2",
   /** Long values (names with emails) in a half-width card: one column until the screen is wide. */
   dlListNarrow: "grid grid-cols-1 gap-x-6 gap-y-5 text-body-sm 2xl:grid-cols-2",

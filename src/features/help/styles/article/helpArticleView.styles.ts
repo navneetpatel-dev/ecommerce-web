@@ -9,7 +9,7 @@ export const helpArticleViewStyles = {
   articleContainer: "storefront-container relative py-6 md:py-8",
   header: "max-w-2xl",
   backLink:
-    "mb-4 inline-flex items-center gap-1.5 text-[0.875rem] text-ink-muted transition-colors hover:text-brand",
+    "mb-4 inline-flex max-sm:min-h-11 items-center gap-1.5 text-[0.875rem] text-ink-muted transition-colors hover:text-brand",
   backArrow: "h-4 w-4",
   title:
     "mt-1.5 font-display text-ink leading-[1.1] tracking-tight text-display-sm",

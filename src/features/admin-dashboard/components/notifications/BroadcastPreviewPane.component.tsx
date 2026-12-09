@@ -63,7 +63,7 @@ export function BroadcastPreviewPane({
                 type="button"
                 onClick={() => setTab(id)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 h-7 rounded-md px-2.5 text-xs font-medium transition-colors cursor-pointer",
+                  "inline-flex items-center gap-1.5 h-7 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-md px-2.5 text-xs font-medium transition-colors cursor-pointer",
                   activeTab === id
                     ? "bg-brand/15 text-brand"
                     : "text-ink-muted hover:text-ink",
@@ -109,7 +109,7 @@ export function BroadcastPreviewPane({
 
       {activeTab === "EMAIL" ? (
         <div className="flex flex-col flex-1 min-h-0">
-          <div className="border-b border-line/60 bg-paper/40 px-4 py-2 text-xs text-ink-muted truncate shrink-0">
+          <div className="border-b border-line/60 bg-paper/40 px-4 py-2 text-xs text-ink-muted max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate shrink-0">
             <span className="font-medium text-ink">Subject:</span>{" "}
             {renderPreview?.subject || sampleTitle}
           </div>
@@ -134,7 +134,9 @@ export function BroadcastPreviewPane({
               <span>Marketplace · now</span>
             </div>
             <p className="text-sm font-semibold text-ink">{sampleTitle}</p>
-            <p className="text-xs text-ink-muted line-clamp-3">{sampleBody}</p>
+            <p className="text-xs text-ink-muted max-sm:[overflow-wrap:anywhere] sm:line-clamp-3">
+              {sampleBody}
+            </p>
           </div>
         </div>
       ) : (

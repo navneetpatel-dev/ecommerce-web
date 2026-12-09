@@ -31,7 +31,7 @@ export const adminAccountStyles = {
   selectedCard: "space-y-2.5 rounded-xl border border-line bg-paper/70 p-3",
   selectedCardHeader: "flex items-start justify-between gap-2",
   selectedRemoveButton:
-    "h-7 w-7 shrink-0 rounded-lg p-0 text-ink-muted hover:text-ink",
+    "h-7 w-7 max-sm:size-11 max-sm:min-h-11 shrink-0 rounded-lg p-0 text-ink-muted hover:text-ink",
   quoteBox:
     "overflow-hidden rounded-xl border border-line-strong/80 bg-paper/70 shadow-xs",
   quoteMetrics:
@@ -65,9 +65,9 @@ export const adminAccountStyles = {
     "flex flex-col gap-3 border-t border-line/60 pt-4 sm:flex-row sm:items-center sm:justify-between",
   contentKindTabs: "flex flex-wrap items-center gap-1.5",
   contentKindTab:
-    "inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-paper px-3 text-caption font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink",
+    "inline-flex h-8 max-sm:h-auto max-sm:min-h-11 max-sm:whitespace-normal items-center gap-1.5 rounded-lg border border-line bg-paper px-3 text-caption font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink",
   contentKindTabActive:
-    "inline-flex h-8 items-center gap-1.5 rounded-lg border border-brand/40 bg-brand text-caption font-semibold text-paper shadow-xs",
+    "inline-flex h-8 max-sm:h-auto max-sm:min-h-11 max-sm:whitespace-normal items-center gap-1.5 rounded-lg border border-brand/40 bg-brand text-caption font-semibold text-paper shadow-xs",
   contentKindCount: "tabular-nums opacity-80",
   contentStatusSelect: "w-full sm:w-44",
   contentMetaRow:

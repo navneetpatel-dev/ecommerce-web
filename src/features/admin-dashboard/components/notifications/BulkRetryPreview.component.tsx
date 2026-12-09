@@ -74,10 +74,10 @@ export function BulkRetryPreview({ loading, preview }: BulkRetryPreviewProps) {
                   className="flex items-center justify-between gap-3 py-2.5 text-xs"
                 >
                   <div className="min-w-0">
-                    <p className="font-medium text-ink truncate">
+                    <p className="font-medium text-ink max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate">
                       {row.recipient}
                     </p>
-                    <p className="text-[11px] text-ink-muted truncate">
+                    <p className="text-[11px] text-ink-muted max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate">
                       {row.type} · {row.error || "Stuck in queue"}
                     </p>
                   </div>

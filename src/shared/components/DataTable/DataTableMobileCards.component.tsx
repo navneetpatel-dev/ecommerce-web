@@ -54,7 +54,11 @@ export function DataTableMobileCards<T>({
         const isSelected = selectedIds?.includes(rowId) ?? false;
         const [primary, ...rest] = mobileColumns;
         const primaryContent = primary
-          ? resolveCell(primary, row, index)
+          ? resolveCell(
+              { ...primary, cell: primary.mobileCell ?? primary.cell },
+              row,
+              index,
+            )
           : null;
 
         const activateCard = () => onActivateRow(row, index);
@@ -81,7 +85,7 @@ export function DataTableMobileCards<T>({
             {selectable && (
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-line">
                 {/* eslint-disable-next-line jsx-a11y/label-has-associated-control -- Checkbox renders the control */}
-                <label className="flex items-center gap-2 cursor-pointer text-caption text-ink font-medium">
+                <label className="flex min-h-11 items-center gap-2 cursor-pointer text-caption text-ink font-medium">
                   <Checkbox
                     checked={isSelected}
                     onCheckedChange={() => onToggleSelectRow?.(rowId)}
@@ -120,7 +124,11 @@ export function DataTableMobileCards<T>({
                   )}
                 >
                   {rest.map((column) => {
-                    const content = resolveCell(column, row, index);
+                    const content = resolveCell(
+                      { ...column, cell: column.mobileCell ?? column.cell },
+                      row,
+                      index,
+                    );
                     return (
                       <div
                         key={column.id}

@@ -451,8 +451,11 @@ html::-webkit-scrollbar-track {
 }
 
 @media (width < 48rem) {
-  body:has([data-sticky-purchase-bar]) {
-    --back-to-top-clearance: 3.75rem;
+  body {
+    --back-to-top-clearance: max(
+      var(--purchase-rail-height, 0px),
+      var(--compare-rail-height, 0px)
+    );
   }
 }
 
@@ -684,6 +687,8 @@ html::-webkit-scrollbar-track {
 
 @media (max-width: 639.98px) {
   [data-dialog-layout] {
+    top: var(--visible-viewport-top, 0px);
+    bottom: var(--visible-viewport-bottom, 0px);
     align-items: stretch;
     padding: 0;
   }
@@ -700,8 +705,8 @@ html::-webkit-scrollbar-track {
   }
 
   [data-dialog-layout="full"] > [data-dialog-surface] {
-    height: 100dvh;
-    max-height: 100dvh;
+    height: var(--visible-viewport-height, 100dvh);
+    max-height: var(--visible-viewport-height, 100dvh);
     border-radius: 0;
     padding-top: env(safe-area-inset-top, 0px);
   }
@@ -711,7 +716,10 @@ html::-webkit-scrollbar-track {
   }
 
   [data-dialog-layout="compact"] > [data-dialog-surface] {
-    max-height: calc(100dvh - max(1rem, env(safe-area-inset-top, 0px)));
+    max-height: calc(
+      var(--visible-viewport-height, 100dvh) -
+        max(1rem, env(safe-area-inset-top, 0px))
+    );
     border-radius: 1rem 1rem 0 0;
   }
 }

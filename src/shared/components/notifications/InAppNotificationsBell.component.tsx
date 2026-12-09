@@ -85,7 +85,7 @@ export function InAppNotificationsBell() {
   };
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className={styles.container}>
       <button
         type="button"
         onClick={() => {
@@ -105,8 +105,8 @@ export function InAppNotificationsBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-80 sm:w-96 rounded-xl border border-line bg-surface shadow-xl overflow-hidden">
-          <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
+        <div className={styles.panel}>
+          <div className={styles.panelHeader}>
             <span className="text-body-sm font-semibold text-ink">
               Notifications
             </span>
@@ -114,7 +114,7 @@ export function InAppNotificationsBell() {
               <button
                 type="button"
                 onClick={markAllRead}
-                className="inline-flex items-center gap-1 text-caption font-medium text-brand hover:underline cursor-pointer"
+                className={styles.markAll}
               >
                 <CheckCheck className="size-3.5" aria-hidden="true" />
                 Mark all read
@@ -122,7 +122,7 @@ export function InAppNotificationsBell() {
             )}
           </div>
 
-          <div className="max-h-80 overflow-y-auto divide-y divide-line/50">
+          <div className={styles.list}>
             {items.length === 0 ? (
               <p className="px-4 py-8 text-center text-caption text-ink-muted">
                 No notifications yet.
@@ -137,24 +137,20 @@ export function InAppNotificationsBell() {
                   )}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-caption font-semibold text-ink">
-                      {item.title}
-                    </p>
+                    <p className={styles.itemTitle}>{item.title}</p>
                     {!item.isRead && (
                       <button
                         type="button"
                         onClick={() => void markRead(item.id)}
                         aria-label="Mark as read"
                         title="Mark as read"
-                        className="mt-0.5 size-2.5 rounded-full bg-brand shrink-0 cursor-pointer"
+                        className={styles.markRead}
                       />
                     )}
                   </div>
-                  <p className="text-caption text-ink-muted whitespace-pre-line line-clamp-3">
-                    {item.message}
-                  </p>
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="text-[10px] text-ink-muted/80">
+                  <p className={styles.message}>{item.message}</p>
+                  <div className={styles.itemFooter}>
+                    <span className={styles.date}>
                       {formatDateTime(item.createdAt)}
                     </span>
                     {item.ctaUrl && (
@@ -164,7 +160,7 @@ export function InAppNotificationsBell() {
                           if (!item.isRead) void markRead(item.id);
                           setOpen(false);
                         }}
-                        className="text-caption font-medium text-brand hover:underline"
+                        className={styles.link}
                       >
                         {item.ctaLabel || "View"} →
                       </Link>

@@ -24,7 +24,7 @@ export const helpHomeViewStyles = {
   articleList: "mt-4 divide-y divide-line border-t border-line",
   articleLink:
     "flex items-center justify-between gap-3 py-3 text-[0.875rem] text-ink transition-colors hover:text-brand",
-  articleLinkTitle: "min-w-0 truncate",
+  articleLinkTitle: "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate",
   articleLinkChevron: "shrink-0 text-ink-muted",
   quickLinksSection: "mt-10",
   quickLinksGrid: "mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3",
@@ -38,7 +38,8 @@ export const helpHomeViewStyles = {
     "mt-1.5 font-display text-ink leading-[1.15] tracking-tight text-display-sm",
   contactHint: "mt-2 max-w-xl text-body text-ink-muted",
   contactLinks: "mt-4 flex flex-wrap gap-3",
-  contactLink: "text-[0.875rem] font-medium text-brand hover:text-brand-hover",
+  contactLink:
+    "max-sm:inline-flex max-sm:min-h-11 max-sm:items-center text-[0.875rem] font-medium text-brand hover:text-brand-hover",
   contactFormWrapper: "mt-6",
   searchResultsSection:
     "mt-8 border border-line bg-surface-raised shadow-elevation-1",

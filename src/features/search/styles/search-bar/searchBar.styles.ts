@@ -30,7 +30,8 @@ export const searchBarStyles = {
   panelMotionWrapper: "overflow-hidden",
   panelListbox: "border-t border-line",
   panelInline: "max-h-[min(24rem,calc(85vh-12rem))] overflow-auto",
-  panelDropdown: "max-h-[min(24rem,60dvh)] overflow-auto md:max-h-80",
+  panelDropdown:
+    "max-h-[min(24rem,60dvh)] overflow-y-auto overscroll-contain max-md:max-h-[min(24rem,calc(var(--visible-viewport-height,100dvh)-3.5rem-env(safe-area-inset-top,0px)))] md:max-h-80",
   skeletonStack: "space-y-2 p-3",
   skeletonItem: "flex items-center gap-3 rounded-lg px-1 py-1",
   skeletonThumb: "h-11 w-11 shrink-0 animate-pulse rounded-lg bg-line/60",
@@ -49,9 +50,10 @@ export const searchBarStyles = {
     "px-4 pb-1 pt-2 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink-faint",
   sectionList: "px-1.5",
   recentHeader: "flex items-center justify-between gap-3 px-3.5 pt-2.5 pb-1",
-  recentClear: "text-body-sm font-medium text-brand hover:underline",
+  recentClear:
+    "max-sm:min-h-11 text-body-sm font-medium text-brand hover:underline",
   recentItem:
-    "flex w-full items-center gap-2 rounded-sm px-2 py-2 text-left text-body-sm text-ink hover:bg-brand-subtle",
+    "flex w-full items-center gap-2 rounded-sm px-2 py-2 max-sm:min-h-11 text-left text-body-sm text-ink hover:bg-brand-subtle",
   recentIcon: "shrink-0 text-ink-faint",
-  recentLabel: "min-w-0 truncate",
+  recentLabel: "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate",
 } as const;

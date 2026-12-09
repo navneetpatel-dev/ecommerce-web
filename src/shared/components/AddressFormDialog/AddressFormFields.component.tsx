@@ -3,16 +3,15 @@
 import type { ChangeEvent } from "react";
 import { CheckboxField } from "@/shared/components/forms/CheckboxField.component";
 import { FormFieldFrame, FormSection } from "@/shared/components/forms";
-import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { LABELS } from "@/shared/constants/labels";
 import type { LocationCaptureStatus } from "../../hooks/address-form-dialog/useCaptureLocation.hook";
 import {
   ADDRESS_LIMITS,
-  PINCODE_LENGTH,
   type AddressFormValues,
 } from "@/shared/schemas/address.schema";
+import { AddressPincodeField } from "./AddressPincodeField.component";
 import { AddressLocationStatusNotice } from "./AddressLocationStatusNotice.component";
 import { addressFormDialogStyles } from "../../styles/address-form-dialog/addressFormDialog.styles";
 
@@ -143,31 +142,13 @@ export function AddressFormFields(props: AddressFormFieldsProps) {
         />
       </FormFieldFrame>
 
-      <FormFieldFrame
-        label={LABELS.addressPincode}
-        htmlFor="shared-addr-pincode"
-        required
+      <AddressPincodeField
+        value={form.pincode}
         error={pincodeError ?? fieldError("pincode")}
         hint={pincodeHint}
-        footerAction={
-          onRetryPincode ? (
-            <Button type="button" variant="link" onClick={onRetryPincode}>
-              {LABELS.retry}
-            </Button>
-          ) : undefined
-        }
-      >
-        <Input
-          id="shared-addr-pincode"
-          name="pincode"
-          inputMode="numeric"
-          autoComplete="postal-code"
-          maxLength={PINCODE_LENGTH}
-          value={form.pincode}
-          onChange={onFieldInputChange}
-          required
-        />
-      </FormFieldFrame>
+        onRetry={onRetryPincode}
+        onChange={onFieldInputChange}
+      />
 
       <FormFieldFrame
         label={LABELS.addressCountry}

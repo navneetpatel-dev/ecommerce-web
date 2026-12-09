@@ -9,6 +9,7 @@ import {
   PopoverTrigger,
 } from "@/shared/components/ui/popover";
 import { LABELS } from "@/shared/constants/labels";
+import { useMediaQuery } from "@/shared/hooks/responsive/use-media-query.hook";
 import { cn } from "@/shared/utils/dom/cn";
 import { dateTimePickerStyles } from "../../styles/date-time-picker/dateTimePicker.styles";
 import { CalendarGrid } from "./CalendarGrid.component";
@@ -48,6 +49,7 @@ export function DateTimePicker({
   id,
 }: DateTimePickerProps) {
   const field = useFieldControl();
+  const isPhone = useMediaQuery("(width < 40rem)");
   const invalid = error || field?.invalid;
   const resolvedPlaceholder =
     placeholder ?? (mode === "date" ? LABELS.pickDate : LABELS.pickDateTime);
@@ -108,6 +110,7 @@ export function DateTimePicker({
       </PopoverTrigger>
 
       <PopoverContent
+        collisionPadding={isPhone ? 4 : 8}
         align="start"
         className={dateTimePickerStyles.popoverContent}
       >

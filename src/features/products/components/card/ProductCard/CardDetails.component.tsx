@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { cn } from "@/shared/utils/dom/cn";
 import type { ProductListItem } from "@/shared/api/types";
 import { RatingStars } from "@/shared/components/display/RatingStars.component";
 import { PATHS } from "@/shared/constants/paths/paths";
@@ -43,12 +42,7 @@ export function CardDetails({
           <MoneyAmount value={price} />
         </span>
         {showMrp && (
-          <span
-            className={cn(
-              CARD_DETAILS_STYLES.compareAtPrice,
-              product.hasPriceRange && CARD_DETAILS_STYLES.hiddenOnPhones,
-            )}
-          >
+          <span className={CARD_DETAILS_STYLES.compareAtPrice}>
             <MoneyAmount value={product.compareAtPrice} />
           </span>
         )}

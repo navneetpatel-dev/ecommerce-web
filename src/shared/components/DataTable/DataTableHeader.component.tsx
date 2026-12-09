@@ -65,7 +65,7 @@ export function DataTableHeader({
             size="sm"
             variant="outline"
             onClick={onToggleFullscreen}
-            className={dataTableHeaderStyles.desktopOnlyButton}
+            className={dataTableHeaderStyles.fullscreenButton}
             aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
             title={
               isFullscreen ? "Exit fullscreen (Esc)" : "Fullscreen focus mode"
@@ -90,7 +90,7 @@ export function DataTableHeader({
             className={dataTableHeaderStyles.compactIconButton}
           >
             <RefreshCw className="size-4 text-ink-muted" aria-hidden />
-            <span className="hidden sm:inline">{LABELS.refresh}</span>
+            <span>{LABELS.refresh}</span>
           </Button>
         ) : null}
       </div>

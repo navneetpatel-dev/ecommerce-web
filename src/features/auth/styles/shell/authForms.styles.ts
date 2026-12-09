@@ -10,7 +10,7 @@ export const authFormsStyles = {
   cardBody: "space-y-5 px-5 py-5 sm:space-y-6 sm:px-8 sm:py-8",
   cardFooter: "border-t border-line/80 bg-paper/30 px-5 py-4 sm:px-8 sm:py-5",
   footerLink:
-    "block text-center text-body font-medium text-brand transition-colors hover:text-brand-hover hover:underline",
+    "block max-sm:flex max-sm:min-h-11 max-sm:items-center max-sm:justify-center text-center text-body font-medium text-brand transition-colors hover:text-brand-hover hover:underline",
   footerText: "text-center text-body text-ink-muted",
   footerLinkInline:
     "font-medium text-brand transition-colors hover:text-brand-hover hover:underline",

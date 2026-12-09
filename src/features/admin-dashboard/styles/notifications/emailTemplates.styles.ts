@@ -16,7 +16,8 @@ export const emailTemplatesStyles = {
   toolbar:
     "flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3",
   toolbarTitle: "min-w-0 text-body-sm text-ink",
-  toolbarSubject: "block truncate font-medium",
+  toolbarSubject:
+    "block max-sm:[overflow-wrap:anywhere] sm:truncate font-medium",
   toolbarActions: "flex flex-wrap items-center gap-2",
   frame: "h-[70vh] w-full rounded-b-xl bg-paper",
   empty: "px-4 py-16 text-center text-body-sm text-ink-muted",

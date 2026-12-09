@@ -18,7 +18,7 @@ export const myQnaPagesStyles = {
   actions: "flex flex-wrap items-center justify-end gap-2",
   questionText: "mt-2 text-body font-medium leading-relaxed text-ink",
   quotedQuestion:
-    "mt-2 border-l-2 border-line pl-3 text-body-sm text-ink-muted line-clamp-2",
+    "mt-2 border-l-2 border-line pl-3 text-body-sm text-ink-muted max-sm:[overflow-wrap:anywhere] sm:line-clamp-2",
   answerBody: "mt-2 text-body leading-relaxed text-ink whitespace-pre-wrap",
   meta: "mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-ink-muted",
   editedTag: "text-[0.75rem] italic text-ink-faint",

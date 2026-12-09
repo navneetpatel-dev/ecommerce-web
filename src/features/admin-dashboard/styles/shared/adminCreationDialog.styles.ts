@@ -13,7 +13,7 @@ export const adminCreationDialogStyles = {
   title:
     "break-words font-display text-h3 sm:text-h2 font-semibold tracking-tight text-ink",
   description:
-    "max-w-2xl line-clamp-2 text-caption leading-relaxed text-ink-muted sm:line-clamp-none sm:text-body-sm [@media(max-height:500px)]:hidden",
+    "max-w-2xl text-caption leading-relaxed text-ink-muted [overflow-wrap:anywhere] sm:text-body-sm sm:[@media(max-height:500px)]:hidden",
   form: "flex min-h-0 flex-1 flex-col",
   fields:
     "min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-paper/40 p-4 sm:p-6",

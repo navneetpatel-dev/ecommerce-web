@@ -80,7 +80,6 @@ export const walletTransactionColumns: DataTableColumn<WalletTransaction>[] = [
     header: LABELS.walletColumnBalance,
     headerClassName: styles.colBalanceHeader,
     className: styles.colBalanceCell,
-    hideOnMobile: true,
     cell: (row) => formatPoints(row.balanceAfter),
   },
 ];

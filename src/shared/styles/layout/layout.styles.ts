@@ -2,12 +2,12 @@ import { MOBILE_TAB_BAR_HEIGHT_CLASS } from "@/shared/constants/layout/mobileRai
 import { OVERLAY_BACKDROP } from "../common.styles";
 
 export const mobileTabBarStyles = {
-  nav: `fixed bottom-0 left-[env(safe-area-inset-left,0px)] right-[env(safe-area-inset-right,0px)] z-40 flex ${MOBILE_TAB_BAR_HEIGHT_CLASS} items-stretch justify-around overflow-visible border-t border-line bg-surface lg:hidden`,
+  nav: `fixed bottom-0 max-md:bottom-[var(--visible-viewport-bottom,0px)] left-[env(safe-area-inset-left,0px)] right-[env(safe-area-inset-right,0px)] z-40 flex ${MOBILE_TAB_BAR_HEIGHT_CLASS} items-stretch justify-around overflow-visible border-t border-line bg-surface lg:hidden`,
   tabItem:
     "flex min-h-11 min-w-[3.25rem] flex-col items-center justify-center gap-0.5 overflow-visible px-2 py-1 text-ink-muted",
   tabItemActive: "text-brand",
-  textLabel: "text-[0.75rem] max-md:landscape:hidden",
-  textLabelNormal: "text-[0.75rem] font-normal max-md:landscape:hidden",
+  textLabel: "text-[0.75rem] leading-tight",
+  textLabelNormal: "text-[0.75rem] leading-tight font-normal",
   profileAvatar: "size-8 border border-line/70",
   profileAvatarActive: "ring-2 ring-brand ring-offset-2 ring-offset-surface",
   profileAvatarImage: "object-cover",

@@ -6,5 +6,6 @@ export const blogListViewStyles = {
   thumbnail: "aspect-[16/9] rounded-sm bg-brand-subtle mb-4",
   cardTitle: "text-[1.125rem] font-semibold text-ink",
   excerpt: "text-body text-ink-muted mt-2",
-  readMoreLink: "inline-flex mt-3 text-body-sm text-brand hover:underline",
+  readMoreLink:
+    "inline-flex mt-3 max-sm:min-h-11 max-sm:items-center text-body-sm text-brand hover:underline",
 } as const;

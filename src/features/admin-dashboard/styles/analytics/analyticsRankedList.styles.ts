@@ -9,7 +9,8 @@ export const analyticsRankedListStyles = {
   itemHeader: "flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1",
   itemLabelRow: "flex min-w-0 items-baseline gap-2",
   rankIndex: "w-4 shrink-0 font-mono text-[0.75rem] text-ink-faint",
-  itemLabel: "line-clamp-2 min-w-0 break-words text-body font-medium text-ink",
+  itemLabel:
+    "max-sm:[overflow-wrap:anywhere] sm:line-clamp-2 min-w-0 break-words text-body font-medium text-ink",
   itemRevenue: "ml-auto shrink-0 font-mono text-[0.875rem] text-ink",
   barTrack: "ml-6 h-1.5 overflow-hidden rounded-full bg-paper",
   barFill:

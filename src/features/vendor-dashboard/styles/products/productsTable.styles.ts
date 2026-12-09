@@ -12,7 +12,7 @@ export const productMobileCardStyles = {
   card: "rounded-md border border-line bg-surface p-4 shadow-card-hairline",
   topRow: "flex items-start justify-between gap-3",
   titleGroup: "min-w-0 space-y-1",
-  name: "truncate text-body font-medium text-ink",
+  name: "max-sm:[overflow-wrap:anywhere] sm:truncate text-body font-medium text-ink",
   sku: "font-mono text-body-sm text-ink-muted",
   metaGrid:
     "mt-3 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-line/80 pt-3 text-[0.875rem]",

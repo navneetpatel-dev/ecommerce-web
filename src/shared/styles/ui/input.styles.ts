@@ -7,7 +7,7 @@ export const inputStyles = {
   error: "border-danger",
   normal: "border-line-strong",
   passwordWrapper: "relative",
-  passwordInput: "pr-11",
+  passwordInput: "pr-11 max-sm:pr-14",
   passwordToggle:
-    "absolute right-2 top-1/2 -translate-y-1/2 rounded-sm p-1.5 text-ink-muted transition-colors hover:bg-brand-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+    "absolute right-2 top-1/2 -translate-y-1/2 rounded-sm p-1.5 max-sm:right-1 max-sm:grid max-sm:size-11 max-sm:place-items-center text-ink-muted transition-colors hover:bg-brand-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
 } as const;

@@ -2,7 +2,7 @@ import { cn } from "@/shared/utils/dom/cn";
 
 /** Layout for labeled buttons inside table row kebab menus. */
 export const TABLE_ROW_MENU_BUTTON_LAYOUT = cn(
-  "h-8 min-h-8 max-h-8 w-full min-w-0 justify-start overflow-visible rounded-none!",
+  "h-8 min-h-8 max-h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 w-full min-w-0 justify-start overflow-visible rounded-none!",
   "text-body-sm font-medium leading-none",
 );
 

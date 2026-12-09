@@ -4,13 +4,13 @@ import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
 import { useAutocomplete } from "../../api/search/search.queries";
 import { navigate } from "@/shared/utils/navigation/navigate";
 import { PATHS } from "@/shared/constants/paths/paths";
-import { SEARCH_DROPDOWN_CLOSE_MS } from "@/shared/constants/timing/timing";
 import {
   SEARCH_AUTOCOMPLETE_DEBOUNCE_MS,
   SEARCH_AUTOCOMPLETE_MIN_CHARS,
 } from "../../constants/search/index";
 import { suggestionHref } from "../../utils/suggestions/suggestionHref";
 import { useSuggestionKeyboardNav } from "../keyboard/useSuggestionKeyboardNav.hook";
+import { useSearchImagePreview } from "./useSearchImagePreview.hook";
 import { useSearchHotkey } from "../keyboard/useSearchHotkey.hook";
 import { useRecentSearches } from "../recent/useRecentSearches.hook";
 import type { SearchSuggestion } from "../../types/search/index";
@@ -18,10 +18,6 @@ import type { SearchSuggestion } from "../../types/search/index";
 export function useSearchNavigation(onAfterSubmit?: () => void) {
   const [term, setTerm] = useState("");
   const [open, setOpen] = useState(false);
-  const [imagePreview, setImagePreview] = useState<{
-    name: string;
-    url: string;
-  } | null>(null);
   const [activeIndex, setActiveIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const debouncedTerm = useDebouncedValue(
@@ -47,13 +43,16 @@ export function useSearchNavigation(onAfterSubmit?: () => void) {
     setActiveIndex(-1);
   }, []);
 
+  const { resetImagePreview, scheduleCloseDropdown, ...imagePreviewControls } =
+    useSearchImagePreview(inputRef, closeDropdown);
+
   // Close the dropdown and clear the term when the route changes.
   const [syncedPathname, setSyncedPathname] = useState(pathname);
   if (pathname !== syncedPathname) {
     setSyncedPathname(pathname);
     closeDropdown();
     setTerm("");
-    setImagePreview(null);
+    resetImagePreview();
   }
   const handleSelect = useCallback(
     (suggestion: SearchSuggestion) => {
@@ -106,23 +105,6 @@ export function useSearchNavigation(onAfterSubmit?: () => void) {
     refreshRecentSearches();
   }, [refreshRecentSearches]);
 
-  const showImagePreview = (suggestion: SearchSuggestion) => {
-    const url = suggestion.imageUrl?.trim();
-    if (url) setImagePreview({ name: suggestion.name, url });
-  };
-  const handlePreviewOpenChange = (open: boolean) => {
-    if (!open) setImagePreview(null);
-  };
-  const restoreSearchFocus = (event: Event) => {
-    if (!inputRef.current?.isConnected) return;
-    event.preventDefault();
-    inputRef.current.focus({ preventScroll: true });
-  };
-  const scheduleCloseDropdown = useCallback(() => {
-    if (imagePreview) return;
-    window.setTimeout(closeDropdown, SEARCH_DROPDOWN_CLOSE_MS);
-  }, [closeDropdown, imagePreview]);
-
   const handleKeyDown = useSuggestionKeyboardNav({
     open,
     canSuggest,
@@ -156,10 +138,7 @@ export function useSearchNavigation(onAfterSubmit?: () => void) {
     isFetching: canSuggest && isFetching,
     updateTerm,
     handleSelect,
-    imagePreview,
-    showImagePreview,
-    handlePreviewOpenChange,
-    restoreSearchFocus,
+    ...imagePreviewControls,
     handleSubmit,
     submitSearch,
     handleKeyDown,

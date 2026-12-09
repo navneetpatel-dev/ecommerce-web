@@ -1,5 +1,6 @@
 "use client";
 
+import { useMobileRailHeight } from "@/shared/hooks/ui/useMobileRailHeight.hook";
 import { PurchaseActions } from "./PurchaseActions.component";
 import type { ProductCartControl } from "../../../types/detail/types";
 import { MoneyAmount } from "@/shared/components/display/MoneyAmount.component";
@@ -28,10 +29,12 @@ export function StickyAddToCartBar({
   cartControl,
   onAddToCart,
 }: StickyAddToCartBarProps) {
+  const railRef = useMobileRailHeight("purchase");
   if (!visible) return null;
 
   return (
     <div
+      ref={railRef}
       data-sticky-purchase-bar
       className={PRODUCT_DETAIL_CONTENT_STYLES.stickyBarRoot}
     >

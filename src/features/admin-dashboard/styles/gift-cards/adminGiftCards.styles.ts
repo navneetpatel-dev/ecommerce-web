@@ -7,5 +7,6 @@ export const adminGiftCardsStyles = {
   filters: "grid w-full gap-3 sm:grid-cols-[minmax(0,1fr)_12rem]",
   code: "font-mono text-body-sm tracking-wide",
   person: "flex min-w-0 flex-col",
-  personEmail: "truncate text-caption text-ink-muted",
+  personEmail:
+    "max-sm:[overflow-wrap:anywhere] sm:truncate text-caption text-ink-muted",
 } as const;

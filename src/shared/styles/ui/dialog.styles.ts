@@ -7,7 +7,8 @@ export const dialogStyles = {
     "absolute right-[calc(0.75rem+env(safe-area-inset-right,0px))] top-[calc(0.875rem+env(safe-area-inset-top,0px))] z-20 sm:right-3 sm:top-3.5",
   portalWrap: "fixed inset-0 z-50 pointer-events-none",
   portalWrapFullscreen: "p-0",
-  portalWrapDefault: "flex items-center justify-center p-4",
+  portalWrapDefault:
+    "flex items-center justify-center p-4 max-sm:px-[max(0.5rem,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))]",
   contentBase:
     "pointer-events-auto overscroll-contain outline-none animate-scale-in flex flex-col",
   contentFullscreen:
@@ -15,7 +16,7 @@ export const dialogStyles = {
   contentDefault:
     "relative w-full max-w-xl max-h-[min(calc(100dvh-2rem),52rem)] overflow-hidden border border-line bg-surface shadow-elevation-3 rounded-2xl",
   bodyBase:
-    "dialog-body min-h-0 flex-1 flex flex-col overflow-y-auto [--dialog-pad:0px]",
+    "dialog-body min-h-0 flex-1 flex flex-col overflow-y-auto overscroll-contain [--dialog-pad:0px]",
   // No bottom padding: a dialog with an action row pins it to the bottom edge (see `.dialog-body`
   // in globals.css); one without gets the bottom padding back from the same stylesheet.
   bodyPadding:

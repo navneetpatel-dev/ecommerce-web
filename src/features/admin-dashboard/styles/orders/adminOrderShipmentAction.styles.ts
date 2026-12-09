@@ -4,7 +4,7 @@ export const adminOrderShipmentActionStyles = {
   itemCard: "space-y-2 border-b border-line/60 py-3.5",
   itemHeader: "flex items-center justify-between gap-3",
   vendorName:
-    "line-clamp-2 min-w-0 break-words text-body-sm font-medium text-ink",
+    "max-sm:[overflow-wrap:anywhere] sm:line-clamp-2 min-w-0 break-words text-body-sm font-medium text-ink",
   tracking: "font-mono text-body-sm text-ink-muted",
   refundRow: "flex items-center justify-between gap-3",
   refundText: "text-body-sm text-ink-muted",

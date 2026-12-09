@@ -16,14 +16,14 @@ export const categoryPlpPageStyles = {
   title:
     "text-h1 font-display font-semibold leading-[1.15] tracking-tight text-ink",
   seoDescription:
-    "mt-1 line-clamp-2 max-w-2xl text-body-sm leading-[1.4] text-ink-muted sm:line-clamp-none",
+    "mt-1 max-w-2xl [overflow-wrap:anywhere] text-body-sm leading-[1.4] text-ink-muted",
   nav: "min-w-0 flex-1 lg:pt-0.5",
   navEyebrow: "mb-1.5 text-eyebrow leading-none lg:text-right",
   navList:
-    "-mx-4 flex flex-nowrap gap-2 overflow-x-auto overscroll-x-contain px-4 pb-0.5 [scrollbar-width:none] touch-pan-x sm:mx-0 sm:px-0 lg:justify-end [&::-webkit-scrollbar]:hidden",
+    "-mx-4 flex flex-nowrap gap-2 overflow-x-auto overscroll-x-contain px-4 pb-0.5 [scrollbar-width:none] touch-pan-x max-sm:flex-wrap max-sm:overflow-visible max-sm:touch-auto sm:mx-0 sm:px-0 lg:justify-end [&::-webkit-scrollbar]:hidden",
   navItem: "shrink-0",
   childLink: cn(
-    "group inline-flex h-8 items-center gap-0.5 rounded-md border border-line bg-surface px-2.5",
+    "group inline-flex h-8 max-sm:h-auto max-sm:min-h-11 max-sm:py-2 items-center gap-0.5 rounded-md border border-line bg-surface px-2.5",
     "text-body-sm font-medium text-ink shadow-card-hairline-strong",
     "transition-colors hover:border-brand hover:bg-brand-subtle hover:text-brand",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",

@@ -31,7 +31,9 @@ export function BroadcastHistoryItem({
         <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge status={row.status} />
-            <span className="font-medium text-ink truncate">{row.subject}</span>
+            <span className="font-medium text-ink max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate">
+              {row.subject}
+            </span>
             <span className="rounded-full bg-paper px-2 py-0.5 text-[11px] font-mono text-ink-muted border border-line/60">
               {row.channels.join(" · ")}
             </span>

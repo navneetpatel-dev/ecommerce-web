@@ -12,7 +12,7 @@ export const categoryPickerStyles = {
   searchIcon:
     "pointer-events-none absolute left-3 top-3.5 size-4 text-ink-faint",
   input: "pl-9 pr-12",
-  clear: "absolute right-1 top-0.5 h-10 w-10",
+  clear: "absolute right-1 top-0.5 h-10 w-10 max-sm:size-11",
   breadcrumbs: "flex min-w-0 flex-wrap items-center gap-1",
   crumb: "inline-flex min-w-0 max-w-full items-center",
   crumbButton:
@@ -35,7 +35,7 @@ export const categoryPickerStyles = {
   card: "min-w-0 overflow-hidden rounded-xl border border-line-strong bg-paper transition-colors hover:border-brand/60",
   checkedCard:
     "min-w-0 overflow-hidden rounded-xl border border-brand bg-brand-subtle/40 transition-colors",
-  checkbox: "min-h-20 items-center p-3",
+  checkbox: "min-h-20 items-center p-3 max-sm:[&>button]:size-11",
   checkboxLabel: "min-w-0 flex-1",
   identity: "flex min-w-0 items-center gap-3",
   text: "min-w-0 flex-1",

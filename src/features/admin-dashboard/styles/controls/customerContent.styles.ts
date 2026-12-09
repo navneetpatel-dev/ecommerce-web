@@ -4,14 +4,14 @@ export const customerContentStyles = {
   tabList:
     "grid grid-cols-3 gap-1 rounded-xl border border-line bg-paper/70 p-[3px] sm:inline-flex sm:flex-wrap sm:items-center",
   tabBase:
-    "inline-flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg border px-1.5 py-2 sm:h-9 sm:flex-row sm:gap-2 sm:px-3.5 sm:py-0 text-caption font-medium transition-all cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    "inline-flex min-w-0 max-sm:min-h-11 flex-col items-center justify-center gap-1 rounded-lg border px-1.5 py-2 sm:h-9 sm:flex-row sm:gap-2 sm:px-3.5 sm:py-0 text-caption font-medium transition-all cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   tabInactive:
     "border-transparent bg-transparent text-ink-muted hover:bg-surface-raised/50 hover:text-ink",
   tabActive:
     "border-brand/45 bg-surface-raised text-ink font-semibold shadow-xs",
   tabIcon: "size-3.5 shrink-0",
   tabIconActive: "text-brand",
-  tabLabel: "max-w-full truncate",
+  tabLabel: "max-w-full max-sm:[overflow-wrap:anywhere] sm:truncate",
   tabCount:
     "inline-flex min-w-6 items-center justify-center rounded-full border px-2 py-0.5 text-caption font-semibold tabular-nums leading-none",
   tabCountInactive: "border-line bg-paper/80 text-ink-muted",

@@ -48,7 +48,7 @@ export function CommandPalette() {
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
             placeholder="Type a command or search..."
-            className="w-full bg-transparent text-body font-normal text-ink outline-none placeholder:text-ink-muted"
+            className="w-full bg-transparent text-body max-sm:text-[1rem] font-normal text-ink outline-none placeholder:text-ink-muted"
             aria-label="Search commands"
           />
           <kbd className="hidden sm:inline-flex h-5 items-center justify-center rounded border border-line bg-surface-muted px-1.5 font-mono text-[10px] text-ink-muted">
@@ -57,7 +57,7 @@ export function CommandPalette() {
         </div>
 
         {/* Command list */}
-        <div className="max-h-80 overflow-y-auto p-2 space-y-1">
+        <div className={commandPaletteStyles.list}>
           {filtered.length === 0 ? (
             <div className="py-8 text-center text-body-sm text-ink-muted">
               No matching commands or pages found.
@@ -74,7 +74,7 @@ export function CommandPalette() {
                   onClick={() => executeCommand(cmd)}
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={cn(
-                    "flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-body-sm transition-colors",
+                    "flex w-full items-center justify-between gap-3 rounded-xl max-sm:min-h-11 max-sm:flex-wrap max-sm:gap-y-1 px-3 py-2.5 text-left text-body-sm transition-colors",
                     isSelected
                       ? "bg-brand/10 text-brand font-medium"
                       : "text-ink hover:bg-surface-muted",
@@ -91,7 +91,9 @@ export function CommandPalette() {
                     >
                       <Icon className="size-4" aria-hidden />
                     </span>
-                    <span className="truncate">{cmd.title}</span>
+                    <span className={commandPaletteStyles.title}>
+                      {cmd.title}
+                    </span>
                   </div>
                   <span className="text-[11px] font-mono text-ink-muted/70 shrink-0">
                     {cmd.category}
@@ -103,7 +105,7 @@ export function CommandPalette() {
         </div>
 
         {/* Footer shortcuts hint */}
-        <div className="flex items-center justify-between border-t border-line bg-surface-muted/40 px-4 py-2 text-[11px] text-ink-muted">
+        <div className="flex items-center justify-between border-t border-line bg-surface-muted/40 max-sm:flex-wrap max-sm:gap-2 px-4 py-2 text-[11px] text-ink-muted">
           <span>
             Navigate with <kbd className="font-mono">↑</kbd>{" "}
             <kbd className="font-mono">↓</kbd>

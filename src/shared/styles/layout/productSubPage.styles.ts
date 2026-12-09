@@ -2,7 +2,7 @@
 export const productSubPageStyles = {
   container: "storefront-container pb-16 pt-4 sm:pt-6 md:pt-8",
   backLink:
-    "inline-flex items-center gap-1.5 text-body-sm font-medium text-ink-muted transition-colors hover:text-ink",
+    "inline-flex items-center gap-1.5 max-sm:min-h-11 text-body-sm font-medium text-ink-muted transition-colors hover:text-ink",
   backIcon: "h-4 w-4",
   header:
     "mt-4 mb-8 flex items-center gap-4 border-b border-line pb-6 md:mb-10",
@@ -22,7 +22,7 @@ export const productSubPageStyles = {
   toolbarFilters: "flex flex-wrap items-center gap-2",
   resultRow: "flex min-h-11 flex-wrap items-center justify-between gap-2 pt-4",
   resultText: "text-body-sm text-ink-muted",
-  clearButton: "h-8 px-2 text-body-sm",
+  clearButton: "h-8 max-sm:min-h-11 px-2 text-body-sm",
   results: "relative",
   resultsFetching: "opacity-60 transition-opacity",
   pagination: "mt-8",
@@ -30,7 +30,7 @@ export const productSubPageStyles = {
   searchWrap: "relative w-full md:max-w-sm",
   searchIcon:
     "pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted",
-  searchInput: "h-10 pl-9 text-[1rem] sm:text-body",
+  searchInput: "h-10 max-sm:h-11 pl-9 text-[1rem] sm:text-body",
   toolbarStack: "flex flex-col gap-3 border-b border-line pb-4",
   toolbarRow:
     "flex flex-col gap-3 md:flex-row md:items-center md:justify-between",

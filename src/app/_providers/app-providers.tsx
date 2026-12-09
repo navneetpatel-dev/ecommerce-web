@@ -8,6 +8,7 @@ import {
 } from "@tanstack/react-query";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { useState } from "react";
+import { useMobileVisualViewport } from "@/shared/hooks/ui/useMobileVisualViewport.hook";
 import { useAuthBootstrap, ImpersonationBanner } from "@/features/auth";
 import { LoginRequiredDialogContainer } from "@/shared/containers/dialogs/LoginRequiredDialogContainer.container";
 import { ToastStackContainer } from "@/shared/containers/notifications/ToastStackContainer.container";
@@ -42,6 +43,7 @@ function shouldDehydrateQuery(query: {
 }
 
 export function Providers({ children }: { children: React.ReactNode }) {
+  useMobileVisualViewport();
   const [queryClient] = useState(
     () =>
       new QueryClient({

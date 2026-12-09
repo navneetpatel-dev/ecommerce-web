@@ -32,7 +32,7 @@ export const analyticsStyles = {
   legendItem: "flex items-center justify-between gap-3",
   legendLabelGroup: "flex min-w-0 items-center gap-2",
   legendDot: "h-2.5 w-2.5 shrink-0 rounded-full",
-  legendLabelText: "max-w-full truncate",
+  legendLabelText: "max-w-full max-sm:[overflow-wrap:anywhere] sm:truncate",
   legendValueGroup: "shrink-0 text-right",
   legendValue: "font-mono text-[0.875rem] font-medium text-ink",
   legendPercent: "text-[0.6875rem] text-ink-faint",
@@ -43,7 +43,7 @@ export const analyticsStyles = {
   tooltipTitle: "mb-1.5 text-body-sm font-medium text-ink",
   tooltipList: "space-y-1",
   tooltipItem:
-    "flex items-center justify-between gap-6 text-body-sm text-ink-muted",
+    "flex items-center justify-between gap-6 max-sm:flex-wrap max-sm:gap-1 text-body-sm text-ink-muted",
   tooltipSeries: "flex items-center gap-2",
   tooltipDot: "h-2 w-2 rounded-full",
   tooltipValue: "font-mono font-medium text-ink",

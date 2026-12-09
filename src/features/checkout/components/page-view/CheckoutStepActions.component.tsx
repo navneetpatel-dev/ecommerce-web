@@ -1,3 +1,6 @@
+"use client";
+
+import { useMobileRailHeight } from "@/shared/hooks/ui/useMobileRailHeight.hook";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
@@ -27,9 +30,11 @@ export function CheckoutStepActions({
   disabledHint = "",
   loading = false,
 }: CheckoutStepActionsProps) {
+  const railRef = useMobileRailHeight("purchase");
+
   return (
     <div className={styles.clearance}>
-      <div data-sticky-purchase-bar className={styles.bar}>
+      <div ref={railRef} data-sticky-purchase-bar className={styles.bar}>
         <CheckoutBackAction {...back} compactOnMobile />
         <DisabledActionHint disabled={disabled} message={disabledHint} block>
           <Button

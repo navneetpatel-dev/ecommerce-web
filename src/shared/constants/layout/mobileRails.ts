@@ -14,12 +14,12 @@ export const MOBILE_TAB_BAR_HEIGHT_CLASS = "min-h-14";
 
 /** Padding that keeps scrolled page content clear of the bar and home indicator. */
 export const CONTENT_CLEARANCE_CLASS =
-  "pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))]";
+  "pb-[calc(3.5rem+env(safe-area-inset-bottom,0px)+var(--compare-rail-height,0px))]";
 
 /** Bottom offset for a bar sitting directly on top of the tab bar. */
 export const ABOVE_TAB_BAR_CLASS =
-  "bottom-[calc(3.5rem+env(safe-area-inset-bottom,0px))]";
+  "bottom-[calc(3.5rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px))]";
 
 /** Bottom offset for floating cards and toasts, with a gap above the bar. */
 export const ABOVE_TAB_BAR_GAP_CLASS =
-  "bottom-[calc(4rem+env(safe-area-inset-bottom,0px))]";
+  "bottom-[calc(4rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px))]";

@@ -3,13 +3,13 @@ const base =
 
 export const iconCloseButtonStyles = {
   /** Close for dialogs, drawers and sheets: a round, quiet target that is easy to hit. */
-  dialog: `${base} size-9 text-ink-muted hover:bg-surface hover:text-ink`,
+  dialog: `${base} size-9 max-sm:size-11 text-ink-muted hover:bg-surface hover:text-ink`,
   /** Floating on top of a fullscreen surface (needs its own backing to stay visible). */
-  floating: `${base} size-10 border border-line bg-surface/90 text-ink shadow-elevation-1 backdrop-blur-sm hover:bg-surface`,
+  floating: `${base} size-10 max-sm:size-11 border border-line bg-surface/90 text-ink shadow-elevation-1 backdrop-blur-sm hover:bg-surface`,
   /** Remove on an image or video tile: small, in the corner, always readable. */
-  overlay: `${base} absolute right-1.5 top-1.5 size-7 bg-ink/70 text-paper ring-1 ring-paper/30 backdrop-blur-sm hover:bg-danger`,
+  overlay: `${base} absolute right-1.5 top-1.5 size-7 max-sm:size-11 bg-ink/70 text-paper ring-1 ring-paper/30 backdrop-blur-sm hover:bg-danger`,
   /** Inside chips, badges, search fields and rows. */
-  inline: `${base} size-6 text-ink-muted hover:bg-brand-subtle hover:text-ink`,
+  inline: `${base} size-6 max-sm:size-11 text-ink-muted hover:bg-brand-subtle hover:text-ink`,
   iconDialog: "size-[1.125rem]",
   iconOverlay: "size-3.5",
   iconInline: "size-3.5",

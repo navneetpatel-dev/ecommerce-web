@@ -25,8 +25,10 @@ export const adminCashbackOffersStyles = {
   scopeThumb:
     "relative size-7 shrink-0 overflow-hidden rounded-sm border border-line",
   scopeChipText: "min-w-0",
-  scopeChipName: "block truncate text-body-sm font-medium",
-  scopeChipPath: "block truncate text-caption text-ink-muted",
+  scopeChipName:
+    "block max-sm:[overflow-wrap:anywhere] sm:truncate text-body-sm font-medium",
+  scopeChipPath:
+    "block max-sm:[overflow-wrap:anywhere] sm:truncate text-caption text-ink-muted",
   paymentMethods: "space-y-2",
   checkboxRow: "flex flex-wrap gap-2",
   paymentOption:

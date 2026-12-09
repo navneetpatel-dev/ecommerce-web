@@ -11,7 +11,8 @@ export const imageLightboxStyles = {
     "grid min-h-0 min-w-0 flex-1 grid-rows-[auto_minmax(0,1fr)_auto] pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)]",
   header:
     "flex min-w-0 items-center gap-3 border-b border-line bg-surface px-4 py-2 sm:gap-5 sm:px-7 sm:py-3",
-  title: "min-w-0 flex-1 truncate text-body font-semibold sm:text-body-lg",
+  title:
+    "min-w-0 flex-1 max-sm:[overflow-wrap:anywhere] sm:truncate text-body font-semibold sm:text-body-lg",
   closeButton: "size-11 shrink-0 hover:bg-brand-subtle",
   counterBadge:
     "shrink-0 rounded-full bg-paper px-3 py-1 text-caption font-medium tabular-nums text-ink-muted",

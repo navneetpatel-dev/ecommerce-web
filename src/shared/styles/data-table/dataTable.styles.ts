@@ -1,7 +1,7 @@
 export const dataTableStyles = {
   section: "min-w-0 space-y-5",
   sectionFullscreen:
-    "fixed inset-0 z-50 m-0 h-screen w-screen overflow-y-auto bg-canvas p-6 shadow-2xl backdrop-blur-md animate-in fade-in-50 duration-200",
+    "fixed inset-0 z-50 m-0 h-screen w-screen overflow-y-auto bg-canvas p-6 max-sm:h-[var(--visible-viewport-height,100dvh)] max-sm:px-[max(0.75rem,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))] max-sm:pt-[max(0.75rem,env(safe-area-inset-top,0px))] max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-2xl backdrop-blur-md animate-in fade-in-50 duration-200",
   /** Visually-hidden loading announcement paired with `aria-busy` on the section. */
   loadingHint: "sr-only",
   skeletonHeight: "h-12 w-full",
@@ -44,9 +44,9 @@ export const dataTableHeaderStyles = {
   buttonGroup:
     "flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 sm:shrink-0",
   compactIconButton:
-    "h-9 w-9 p-0 sm:w-auto sm:px-3 gap-1.5 text-body-sm font-medium",
-  desktopOnlyButton:
-    "hidden lg:inline-flex h-9 gap-1.5 text-body-sm font-medium",
+    "h-9 w-9 p-0 max-sm:h-11 max-sm:w-auto max-sm:px-2.5 sm:w-auto sm:px-3 gap-1.5 text-body-sm font-medium",
+  fullscreenButton:
+    "h-9 gap-1.5 text-body-sm font-medium max-sm:h-11 max-sm:px-2.5 sm:hidden lg:inline-flex",
 } as const;
 
 export const dataTableMobileStyles = {
@@ -60,7 +60,7 @@ export const dataTableMobileStyles = {
   rowItem:
     "grid grid-cols-1 gap-y-1 sm:grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)] sm:gap-x-3",
   dt: "text-[0.75rem] font-medium uppercase tracking-[0.04em] text-ink-muted",
-  dd: "min-w-0 w-full max-w-none break-words text-[0.875rem] text-ink",
+  dd: "min-w-0 w-full max-w-none [overflow-wrap:anywhere] text-[0.875rem] text-ink",
   actionsWrapper: "mt-4 border-t border-line/80 pt-3",
   actionsAlign: "justify-end",
 } as const;

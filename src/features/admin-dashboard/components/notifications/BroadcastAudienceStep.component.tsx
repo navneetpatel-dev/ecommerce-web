@@ -63,7 +63,7 @@ export function BroadcastAudienceStep({
                 type="button"
                 onClick={() => patch({ mode: m.id })}
                 className={cn(
-                  "h-9 rounded-lg px-2.5 text-xs font-medium transition-all cursor-pointer truncate",
+                  "h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-lg px-2.5 text-xs font-medium transition-all cursor-pointer max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate",
                   state.mode === m.id
                     ? "bg-brand text-paper shadow-xs"
                     : "text-ink-muted hover:text-ink",
@@ -87,7 +87,7 @@ export function BroadcastAudienceStep({
                   type="button"
                   onClick={() => patch({ allUsers: !state.allUsers })}
                   className={cn(
-                    "h-7 rounded-full border px-3 text-xs font-medium cursor-pointer transition-colors",
+                    "h-7 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-full border px-3 text-xs font-medium cursor-pointer transition-colors",
                     state.allUsers
                       ? "border-brand bg-brand/15 text-brand"
                       : "border-line bg-surface text-ink-muted hover:text-ink",
@@ -103,7 +103,7 @@ export function BroadcastAudienceStep({
                     type="button"
                     onClick={() => toggleRole(role)}
                     className={cn(
-                      "h-8 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer",
+                      "h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer",
                       !state.allUsers && state.roles.includes(role)
                         ? "border-brand bg-brand/15 text-brand"
                         : "border-line bg-surface text-ink-muted hover:text-ink",
@@ -184,7 +184,7 @@ export function BroadcastAudienceStep({
         <Button
           type="button"
           onClick={onNext}
-          className="w-full sm:w-auto h-9 px-5"
+          className="w-full sm:w-auto h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 px-5"
         >
           <span>Continue to Message & Preview</span>
           <ArrowRight className="size-4 ml-1.5" aria-hidden />

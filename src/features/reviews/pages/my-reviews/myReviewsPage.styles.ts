@@ -12,7 +12,7 @@ export const myReviewsPageStyles = {
   bannerText: "flex-1 text-body font-medium text-ink",
   bannerButton: "w-full gap-2 sm:w-auto",
   cardActions: "flex flex-wrap items-center justify-end gap-2",
-  editButton: "h-8 gap-1.5 rounded-full px-3",
+  editButton: "h-8 max-sm:h-11 max-sm:min-h-11 gap-1.5 rounded-full px-3",
   editIcon: "h-4 w-4",
   editedTag: "ml-1 text-[0.75rem] italic text-ink-faint",
   title: "font-display text-[1.75rem] text-ink md:text-[2rem]",

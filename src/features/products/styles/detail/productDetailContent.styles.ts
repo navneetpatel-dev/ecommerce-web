@@ -1,7 +1,8 @@
 import { ABOVE_TAB_BAR_CLASS } from "@/shared/constants/layout/mobileRails";
 
 export const PRODUCT_DETAIL_CONTENT_STYLES = {
-  container: "storefront-container pb-10 pt-4 sm:pt-6 md:pb-14 md:pt-8",
+  container:
+    "storefront-container pb-10 max-md:pb-[calc(2.5rem+var(--purchase-rail-height,0px))] pt-4 sm:pt-6 md:pb-14 md:pt-8",
   breadcrumbs: "mb-2 md:mb-6",
   layoutGrid:
     "grid grid-cols-1 items-start gap-8 md:grid-cols-12 max-md:landscape:grid-cols-12 lg:gap-10 xl:gap-14",
@@ -71,11 +72,12 @@ export const PRODUCT_DETAIL_CONTENT_STYLES = {
 
   // StickyAddToCartBar
   stickyBarRoot: `fixed ${ABOVE_TAB_BAR_CLASS} left-[env(safe-area-inset-left,0px)] right-[env(safe-area-inset-right,0px)] z-30 border-t border-line bg-surface/95 p-3 shadow-elevation-3 backdrop-blur-sm md:hidden`,
-  stickyBarRow: "flex items-center gap-3",
-  stickyBarInfo: "min-w-0 flex-1",
-  stickyBarTitle: "truncate text-body-sm font-medium text-ink",
+  stickyBarRow: "flex items-center gap-3 max-[359px]:flex-wrap",
+  stickyBarInfo: "min-w-0 flex-1 max-[359px]:basis-full",
+  stickyBarTitle:
+    "max-h-[min(9rem,22dvh)] overflow-y-auto overscroll-contain [overflow-wrap:anywhere] text-body-sm font-medium text-ink",
   stickyBarPrice: "text-body font-semibold text-brand",
-  stickyBarActionSlot: "w-36 shrink-0",
+  stickyBarActionSlot: "w-36 shrink-0 max-[359px]:w-full",
 
   // ProductHeadingBlock
   headingStack: "space-y-3",

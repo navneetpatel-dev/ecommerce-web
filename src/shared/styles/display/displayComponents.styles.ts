@@ -105,15 +105,15 @@ export const shareButtonStyles = {
 } as const;
 
 export const chatWidgetStyles = {
-  // Desktop only: on phones the bubble covered the first card's Quick add and
-  // order thumbnails (B-61); help is in the footer and account pages there.
+  // Keep the help panel in the page flow on phones so it clears the purchase rails.
   container:
-    "fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] left-6 z-40 hidden lg:block",
+    "fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] left-6 z-40 hidden max-sm:static max-sm:block max-sm:px-4 max-sm:pb-4 lg:block",
   panel:
-    "mb-4 w-80 rounded-lg border border-line bg-surface-raised p-5 shadow-elevation-3 motion-safe:animate-scale-in",
+    "mb-4 w-80 max-sm:w-full rounded-lg border border-line bg-surface-raised p-5 shadow-elevation-3 motion-safe:animate-scale-in",
   header: "flex items-start justify-between gap-3",
   title: "text-[1.125rem] font-semibold leading-tight text-ink",
-  closeBtn: "-mr-2 -mt-1.5 h-8 w-8 shrink-0 text-ink-muted hover:text-ink",
+  closeBtn:
+    "-mr-2 -mt-1.5 h-8 w-8 max-sm:size-11 shrink-0 text-ink-muted hover:text-ink",
   closeIcon: "h-4 w-4",
   message: "mt-2 text-body leading-relaxed text-ink-muted",
   actions: "mt-5 flex flex-col gap-2.5",
@@ -121,7 +121,7 @@ export const chatWidgetStyles = {
     "inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-brand px-4 text-body font-medium text-paper transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   secondaryRow: "grid grid-cols-2 gap-2.5",
   secondaryLink:
-    "inline-flex h-10 items-center justify-center gap-1.5 rounded-md border border-line bg-surface px-3 text-body-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-brand-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    "inline-flex h-10 max-sm:h-auto max-sm:min-h-11 max-sm:flex-wrap max-sm:py-2 items-center justify-center gap-1.5 rounded-md border border-line bg-surface px-3 text-body-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-brand-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   linkIcon: "h-4 w-4 shrink-0",
   hours: "mt-4 border-t border-line pt-3 text-body-sm text-ink-muted",
   triggerBtn:

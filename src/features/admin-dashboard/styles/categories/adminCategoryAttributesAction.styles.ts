@@ -12,7 +12,7 @@ export const adminCategoryAttributesActionStyles = {
   dragHandle:
     "h-auto min-h-0 max-h-none w-auto cursor-grab touch-none px-0 text-ink-faint hover:bg-transparent hover:text-ink active:cursor-grabbing",
   iconSize: "h-4 w-4",
-  rowLabel: "truncate",
+  rowLabel: "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate",
   rowType: "text-ink-muted",
   rowActions: "flex shrink-0 items-center gap-1",
   btnDanger: "text-danger",

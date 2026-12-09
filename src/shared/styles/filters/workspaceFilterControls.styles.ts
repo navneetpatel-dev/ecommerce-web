@@ -9,7 +9,7 @@ export const workspaceFilterControlsStyles = {
     "flex size-10 shrink-0 items-center justify-center rounded-lg border border-brand/20 bg-brand-subtle text-brand sm:size-12 lg:size-14",
   headingIcon: "size-5 sm:size-6",
   headingTitle:
-    "font-display text-display-md leading-none tracking-tight text-ink",
+    "max-sm:[overflow-wrap:anywhere] max-sm:text-h1 font-display text-display-md leading-none tracking-tight text-ink",
   headingText: "min-w-0",
   headingDetails:
     "mt-1 flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5 text-body-sm text-ink-muted",

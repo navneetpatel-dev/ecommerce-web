@@ -123,7 +123,7 @@ export function BroadcastComposerStep({
           variant="outline"
           disabled={pending}
           onClick={onBack}
-          className="w-full sm:w-auto h-9"
+          className="w-full sm:w-auto h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2"
         >
           <ArrowLeft className="size-4 mr-1.5" aria-hidden />
           Back to targeting
@@ -135,7 +135,7 @@ export function BroadcastComposerStep({
             disabled={pending}
             loading={pending && confirmMode === "test"}
             onClick={() => openConfirm("test")}
-            className="h-9"
+            className="h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2"
           >
             Send test to me
           </Button>
@@ -148,7 +148,7 @@ export function BroadcastComposerStep({
               disabled={pending || totalRecipients === 0}
               loading={pending && confirmMode === "broadcast"}
               onClick={() => openConfirm("broadcast")}
-              className="h-9 px-5"
+              className="h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 px-5"
             >
               <Send className="size-4 mr-1.5" aria-hidden />
               {state.scheduleEnabled

@@ -10,7 +10,9 @@ export const ticketCardListStyles = {
   badgesRow: "flex flex-wrap items-center gap-x-2 gap-y-1",
   unreadDot: "inline-block h-1.5 w-1.5 rounded-full bg-brand",
   ticketNumber: "font-mono text-[0.75rem] tabular-nums text-ink-muted",
-  subject: "line-clamp-2 font-medium text-ink group-hover:text-brand",
-  preview: "line-clamp-2 text-[0.875rem] text-ink-muted",
+  subject:
+    "max-sm:[overflow-wrap:anywhere] sm:line-clamp-2 font-medium text-ink group-hover:text-brand",
+  preview:
+    "max-sm:[overflow-wrap:anywhere] sm:line-clamp-2 text-[0.875rem] text-ink-muted",
   meta: "text-body-sm text-ink-faint",
 } as const;

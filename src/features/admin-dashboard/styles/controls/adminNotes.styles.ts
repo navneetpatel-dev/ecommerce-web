@@ -5,7 +5,7 @@ export const adminNotesStyles = {
   composer: "space-y-2.5",
   composerRow: "flex flex-wrap items-center justify-between gap-2",
   addButton:
-    "h-9 min-h-9 max-h-9 rounded-lg px-3.5 sm:px-3.5 text-body-sm sm:text-body-sm",
+    "h-9 min-h-9 max-h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal rounded-lg px-3.5 sm:px-3.5 text-body-sm sm:text-body-sm",
   listSection: "border-t border-line pt-4",
   list: record.list,
   item: cn(record.card, "space-y-2.5"),
@@ -18,9 +18,9 @@ export const adminNotesStyles = {
   editor: "space-y-2",
   actions: "flex flex-wrap items-center gap-1",
   actionButton:
-    "h-7 min-h-7 max-h-7 gap-1 rounded-md px-2 sm:px-2 text-caption sm:text-caption text-ink-muted hover:text-ink [&_svg]:!size-3.5",
+    "h-7 min-h-7 max-h-7 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal gap-1 rounded-md px-2 sm:px-2 text-caption sm:text-caption text-ink-muted hover:text-ink [&_svg]:!size-3.5",
   deleteActionButton:
-    "h-7 min-h-7 max-h-7 gap-1 rounded-md px-2 sm:px-2 text-caption sm:text-caption [&_svg]:!size-3.5",
+    "h-7 min-h-7 max-h-7 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal gap-1 rounded-md px-2 sm:px-2 text-caption sm:text-caption [&_svg]:!size-3.5",
   pager:
     "flex items-center justify-between gap-2 pt-2 text-body-sm text-ink-muted",
 } as const;

@@ -18,6 +18,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/shared/components/ui/card";
+import { useMediaQuery } from "@/shared/hooks/responsive/use-media-query.hook";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { formatRevenueTick } from "../../utils/analytics/analyticsFormat";
@@ -43,6 +44,7 @@ export function AnalyticsTrendChart(props: AnalyticsTrendChartProps) {
     tickFormatter,
     tooltipFormatter,
   } = useAnalyticsTrendChart(props);
+  const isPhone = useMediaQuery("(width < 40rem)");
 
   return (
     <Card className={analyticsStyles.fullHeightCard}>
@@ -77,7 +79,12 @@ export function AnalyticsTrendChart(props: AnalyticsTrendChartProps) {
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <ComposedChart
                 data={chartData}
-                margin={{ top: 12, right: 12, left: 0, bottom: 4 }}
+                margin={{
+                  top: 12,
+                  right: isPhone ? 8 : 12,
+                  left: 0,
+                  bottom: 4,
+                }}
                 barCategoryGap="18%"
               >
                 <CartesianGrid
@@ -111,7 +118,7 @@ export function AnalyticsTrendChart(props: AnalyticsTrendChartProps) {
                   tick={{ fill: colors.inkFaint, fontSize: 11 }}
                   tickLine={false}
                   axisLine={false}
-                  width={48}
+                  width={isPhone ? 40 : 48}
                   tickFormatter={formatRevenueTick}
                 />
                 <Tooltip
@@ -121,11 +128,12 @@ export function AnalyticsTrendChart(props: AnalyticsTrendChartProps) {
                   }
                 />
                 <Legend
-                  verticalAlign="top"
-                  align="right"
+                  verticalAlign={isPhone ? "bottom" : "top"}
+                  align={isPhone ? "center" : "right"}
                   iconType="circle"
                   wrapperStyle={{
-                    paddingBottom: 8,
+                    paddingBottom: isPhone ? 0 : 8,
+                    paddingTop: isPhone ? 8 : undefined,
                     fontSize: 12,
                     color: colors.inkMuted,
                   }}

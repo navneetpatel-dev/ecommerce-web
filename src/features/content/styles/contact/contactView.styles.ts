@@ -25,7 +25,7 @@ export const contactViewStyles = {
     "text-caption font-semibold uppercase tracking-wider text-ink-muted",
   infoValue: "mt-0.5 break-words text-body font-medium text-ink",
   infoLink:
-    "mt-0.5 inline-block break-words text-body font-medium text-brand underline-offset-4 hover:text-brand-hover hover:underline",
+    "mt-0.5 inline-block break-words max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:[overflow-wrap:anywhere] text-body font-medium text-brand underline-offset-4 hover:text-brand-hover hover:underline",
   infoMuted: "mt-0.5 text-body text-ink-muted",
   ticketSection: "mt-5",
   quickLinksList: "mt-4 divide-y divide-line border-t border-line",

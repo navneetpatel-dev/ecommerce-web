@@ -23,16 +23,20 @@ const NAMES: [string, RegExp][] = [
 ];
 
 describe("long shop and product names", () => {
-  it.each(NAMES)("take up to two lines: %s", (file, pattern) => {
-    const source = readFileSync(
-      path.resolve(__dirname, "../..", "..", file),
-      "utf8",
-    );
-    const classes = pattern.exec(source)?.[1]?.split(" ") ?? [];
-    expect(classes).toContain("line-clamp-2");
-    expect(classes).toContain("break-words");
-    expect(classes).not.toContain("truncate");
-  });
+  it.each(NAMES)(
+    "wrap on phones and retain the desktop clamp: %s",
+    (file, pattern) => {
+      const source = readFileSync(
+        path.resolve(__dirname, "../..", "..", file),
+        "utf8",
+      );
+      const classes = pattern.exec(source)?.[1]?.split(" ") ?? [];
+      expect(classes).toContain("sm:line-clamp-2");
+      expect(classes).toContain("max-sm:[overflow-wrap:anywhere]");
+      expect(classes).toContain("break-words");
+      expect(classes).not.toContain("truncate");
+    },
+  );
 });
 
 describe("shop pills", () => {

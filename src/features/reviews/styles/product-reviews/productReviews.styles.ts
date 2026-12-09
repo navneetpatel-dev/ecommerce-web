@@ -28,7 +28,7 @@ export const productReviewsStyles = {
 
   // Distribution row
   distRow:
-    "grid grid-cols-[3rem_1fr_2.75rem] items-center gap-3 rounded-md px-2 py-1.5 text-body-sm text-ink-muted transition-colors hover:bg-brand-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    "grid grid-cols-[3rem_1fr_2.75rem] items-center max-sm:min-h-11 gap-3 rounded-md px-2 py-1.5 text-body-sm text-ink-muted transition-colors hover:bg-brand-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   distRowActive: "bg-brand-subtle text-ink",
   distLabel: "inline-flex items-center gap-1 font-medium tabular-nums",
   distStar: "h-3.5 w-3.5 fill-brand text-brand",
@@ -73,10 +73,10 @@ export const productReviewsStyles = {
   helpfulGroup: "flex flex-wrap items-center gap-2",
   helpfulSummary: "text-body-sm text-ink-muted tabular-nums",
   voteChip:
-    "inline-flex h-9 min-w-[3.75rem] items-center justify-center gap-1.5 rounded-full border border-line px-3 text-body-sm font-medium tabular-nums text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    "inline-flex h-9 max-sm:h-11 min-w-[3.75rem] items-center justify-center gap-1.5 rounded-full border border-line px-3 text-body-sm font-medium tabular-nums text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   // The viewer's own vote: brand ring + filled thumb, so they can see what they chose.
   voteChipActive:
-    "inline-flex h-9 min-w-[3.75rem] items-center justify-center gap-1.5 rounded-full border border-brand/60 bg-brand-subtle px-3 text-body-sm font-semibold tabular-nums text-brand transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    "inline-flex h-9 max-sm:h-11 min-w-[3.75rem] items-center justify-center gap-1.5 rounded-full border border-brand/60 bg-brand-subtle px-3 text-body-sm font-semibold tabular-nums text-brand transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   voteLabel: "mr-1 text-body-sm text-ink-muted",
   voteIcon: "h-3.5 w-3.5",
   voteIconActive: "h-3.5 w-3.5 fill-current",
