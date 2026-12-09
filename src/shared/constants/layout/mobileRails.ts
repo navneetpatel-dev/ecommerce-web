@@ -36,6 +36,10 @@ export const MOBILE_HELP_RAIL_CLASS =
 export const MOBILE_HELP_PANEL_HEIGHT_CLASS =
   "max-sm:max-h-[calc(var(--visible-viewport-height,100dvh)-3.5rem-var(--back-to-top-clearance,0px)-3.5rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))]";
 
-/** Bottom offset for floating cards and toasts, with a gap above the bar. */
+/** Inset mobile toast cards over the tab bar and above the home indicator. */
+export const MOBILE_TOAST_BOTTOM_CLASS =
+  "max-md:bottom-[calc(0.5rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px))]";
+
+/** Bottom offset for floating cards, with a gap above the bar. */
 export const ABOVE_TAB_BAR_GAP_CLASS =
   "bottom-[calc(4rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px))]";

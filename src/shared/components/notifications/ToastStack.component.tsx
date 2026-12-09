@@ -12,8 +12,7 @@ interface ToastStackProps {
 
 /**
  * Toast region (design spec §4.4): stacks up to TOAST_MAX_VISIBLE toasts,
- * bottom-centre on phones / bottom-right from md up, always clear of the
- * mobile tab bar and the iOS home indicator.
+ * over the mobile tab bar on phones and bottom-right from md up.
  */
 export function ToastStack({ toasts, onDismiss, onAction }: ToastStackProps) {
   return (

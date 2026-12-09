@@ -53,7 +53,7 @@ export function ToastStackItem({
         className={toastStackStyles.action}
       >
         <button type="button" onClick={onAction}>
-          {actionLabel}
+          <span className={toastStackStyles.actionLabel}>{actionLabel}</span>
         </button>
       </ToastAction>
     ) : actionLabel && actionHref ? (
@@ -63,7 +63,7 @@ export function ToastStackItem({
         className={toastStackStyles.action}
       >
         <Link href={actionHref} onClick={onAction}>
-          {actionLabel}
+          <span className={toastStackStyles.actionLabel}>{actionLabel}</span>
         </Link>
       </ToastAction>
     ) : null;
@@ -75,28 +75,28 @@ export function ToastStackItem({
       type={toast.kind === "error" ? "foreground" : "background"}
       duration={TOAST_DURATION_MS[toast.kind]}
       onOpenChange={onOpenChange}
-      className={cn(
-        toastStackStyles.item,
-        toastStackStyles.variants[toast.kind],
-      )}
+      className={toastStackStyles.item}
     >
-      <Icon
+      <span
         aria-hidden
         className={cn(
-          toastStackStyles.iconBase,
-          toastStackStyles.icon[toast.kind],
+          toastStackStyles.status,
+          toastStackStyles.variants[toast.kind],
         )}
+      >
+        <Icon className={toastStackStyles.icon} />
+      </span>
+      <ToastTitle className={toastStackStyles.title}>
+        {TOAST_TITLES[toast.kind]}
+      </ToastTitle>
+      <ToastDescription className={toastStackStyles.message}>
+        {toast.message}
+      </ToastDescription>
+      {actionElement}
+      <ToastClose
+        aria-label={LABELS.dismiss}
+        className={toastStackStyles.close}
       />
-      <div className={toastStackStyles.body}>
-        <ToastTitle className={toastStackStyles.title}>
-          {TOAST_TITLES[toast.kind]}
-        </ToastTitle>
-        <ToastDescription className={toastStackStyles.message}>
-          {toast.message}
-        </ToastDescription>
-        {actionElement}
-      </div>
-      <ToastClose aria-label={LABELS.dismiss} />
     </Toast>
   );
 }
