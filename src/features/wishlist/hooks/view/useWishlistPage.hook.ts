@@ -9,6 +9,9 @@ import {
 import { notifySuccess } from "@/shared/stores/notifications/toast.store";
 import { useClientPagination } from "@/shared/hooks/pagination/useClientPagination.hook";
 import { LABELS } from "@/shared/constants/labels";
+import { wishlistPriceDropLabels } from "@/shared/constants/labels/wishlistPriceDrop";
+import { formatLabel } from "@/shared/utils/formatting/formatLabel";
+import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import type { ProductListItem, WishlistItem } from "@/shared/api/types";
 
@@ -16,6 +19,7 @@ export interface WishlistPageItem {
   wishlistItem: WishlistItem;
   product: ProductListItem;
   isAvailable: boolean;
+  priceNote?: string;
 }
 
 export function useWishlistPage() {
@@ -49,11 +53,16 @@ export function useWishlistPage() {
         variants,
         isWishlisted: true,
       };
+      const priceNote =
+        item.priceDropAmount != null
+          ? `${wishlistPriceDropLabels.wishlistPriceDropped} · ${formatLabel(wishlistPriceDropLabels.wishlistPriceDropSaved, { amount: formatInr(item.priceDropAmount) })}`
+          : undefined;
       return [
         {
           wishlistItem: item,
           product: hydratedProduct,
           isAvailable: item.isAvailable !== false,
+          priceNote,
         },
       ];
     });

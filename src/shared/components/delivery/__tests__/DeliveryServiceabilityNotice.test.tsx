@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import {
   isDeliveryAreaBlocked,
+  resolveDeliveryAreaStatus,
   UNKNOWN_DELIVERY_AREA,
 } from "@/shared/utils/delivery/deliveryArea";
 import { DeliveryServiceabilityNotice } from "../DeliveryServiceabilityNotice.component";
@@ -23,6 +24,17 @@ describe("DeliveryServiceabilityNotice", () => {
     expect(
       screen.getByText(/can’t be delivered to 560001/),
     ).toBeInTheDocument();
+  });
+
+  it("shows Invalid pincode when the API rejects the pincode, and blocks checkout", () => {
+    const status = resolveDeliveryAreaStatus(undefined, true);
+    render(<DeliveryServiceabilityNotice pincode="899999" status={status} />);
+
+    expect(screen.getByText("Invalid pincode")).toBeVisible();
+    expect(screen.queryByText(/can’t be delivered/)).not.toBeInTheDocument();
+    expect(
+      isDeliveryAreaBlocked({ pincode: "899999", status, isChecking: false }),
+    ).toBe(true);
   });
 
   it("promises the area, with the delivery window", () => {

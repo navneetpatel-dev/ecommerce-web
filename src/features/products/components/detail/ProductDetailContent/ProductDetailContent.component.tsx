@@ -17,14 +17,12 @@ export function ProductDetailContent({
   onToggleWishlist,
   onAddToCart,
   isAddingToCart = false,
+  cartControl,
   canAddToCart = true,
   needsOptionSelection = false,
   variantUnavailable = false,
   selectedImage,
   onSelectImage,
-  quantity,
-  onQuantityChange,
-  maxQuantity,
   showStickyBar = false,
   addSectionRef,
   breadcrumbItems,
@@ -38,11 +36,8 @@ export function ProductDetailContent({
     detailTab,
     setDetailTab,
     displayStock,
-    quantityMax,
     addDisabled,
     isSoldOut,
-    quantityDisabled,
-    quantityDisabledHint,
     reviewCount,
     avgRating,
     displayPrice,
@@ -55,14 +50,12 @@ export function ProductDetailContent({
     sellerScore,
     categoryName,
     addToCartLabel,
-    stickyAddLabel,
     addToCartHint,
     isStickyBarVisible,
     handleReviewsClick,
   } = useProductDetailContent({
     product,
     variantSelection,
-    maxQuantity,
     canAddToCart,
     needsOptionSelection,
     variantUnavailable,
@@ -75,6 +68,7 @@ export function ProductDetailContent({
     <div className={PRODUCT_DETAIL_CONTENT_STYLES.container}>
       <Breadcrumbs
         items={breadcrumbItems}
+        compactOnMobile={!preview}
         className={PRODUCT_DETAIL_CONTENT_STYLES.breadcrumbs}
       />
 
@@ -105,16 +99,12 @@ export function ProductDetailContent({
           variantUnavailable={variantUnavailable}
           canAddToCart={canAddToCart}
           variantSelection={variantSelection}
-          quantity={quantity}
-          onQuantityChange={onQuantityChange}
-          quantityMax={quantityMax}
-          quantityDisabled={quantityDisabled}
-          quantityDisabledHint={quantityDisabledHint}
           addDisabled={addDisabled}
           isSoldOut={isSoldOut}
           addToCartHint={addToCartHint}
           addToCartLabel={addToCartLabel}
           isAddingToCart={isAddingToCart}
+          cartControl={cartControl}
           onDeliveryBlockedChange={setDeliveryBlocked}
           isWishlisted={isWishlisted}
           onToggleWishlist={onToggleWishlist}
@@ -148,14 +138,17 @@ export function ProductDetailContent({
       )}
 
       <StickyAddToCartBar
-        visible={isStickyBarVisible && !preview}
+        visible={
+          (isStickyBarVisible || (showStickyBar && Boolean(cartControl))) &&
+          !preview
+        }
+        cartControl={cartControl}
         productName={product.name}
         displayPrice={displayPrice}
         addDisabled={addDisabled}
         addToCartHint={addToCartHint}
-        addLabel={stickyAddLabel}
+        addLabel={addToCartLabel}
         isAddingToCart={isAddingToCart}
-        quantity={quantity}
         onAddToCart={onAddToCart}
       />
     </div>

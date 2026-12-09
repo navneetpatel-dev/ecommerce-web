@@ -23,6 +23,7 @@ import {
   AUTH_SELLER_CALLOUT,
   AUTH_SELLER_ICON,
   AUTH_SELLER_LABEL,
+  AUTH_SELLER_LINK,
   AUTH_SESSION_EXPIRED_NOTICE,
   AUTH_SUBMIT_BUTTON,
 } from "../../styles/login/loginCard.styles";
@@ -78,7 +79,7 @@ export function LoginCard({
               <Store className={AUTH_SELLER_ICON} aria-hidden="true" />
               Want to sell on Marketplace?
             </span>
-            <Link href={PATHS.vendor.register} className={AUTH_LINK}>
+            <Link href={PATHS.vendor.register} className={AUTH_SELLER_LINK}>
               {LABELS.becomeSeller}
             </Link>
           </div>

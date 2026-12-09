@@ -39,7 +39,7 @@ export function CheckoutPageView({
   isPaymentOverlayOpen = false,
   paymentNotice,
   onClearPaymentNotice,
-  isCreatingAddress,
+  isSavingAddress,
   groupedByVendor,
   subtotal,
   subtotalPending = false,
@@ -64,6 +64,7 @@ export function CheckoutPageView({
   onContinueToReview,
   onPlaceOrder,
   onCreateAddress,
+  onUpdateAddress,
 }: CheckoutPageViewProps) {
   const { transitionPhase, showTransitionScreen, paymentOverlay } =
     useCheckoutPageView({
@@ -155,10 +156,11 @@ export function CheckoutPageView({
               isQuoteError={isQuoteError}
               quoteErrorMessage={quoteErrorMessage}
               isPending={isPending}
-              isCreatingAddress={isCreatingAddress}
+              isSavingAddress={isSavingAddress}
               groupedByVendor={groupedByVendor}
               shippingReady={shippingReady}
               hasUnavailableItems={hasUnavailableItems}
+              onStepClick={onStepClick}
               onSelectAddress={onSelectAddress}
               onSelectShipping={onSelectShipping}
               onContinueToShipping={onContinueToShipping}
@@ -172,6 +174,7 @@ export function CheckoutPageView({
               onContinueToReview={onContinueToReview}
               onPlaceOrder={onPlaceOrder}
               onCreateAddress={onCreateAddress}
+              onUpdateAddress={onUpdateAddress}
             />
           </div>
 

@@ -19,6 +19,13 @@ export interface VariantSelectionProps {
   onSelectValue: (key: string, value: string) => void;
 }
 
+export interface ProductCartControl {
+  quantity: number;
+  max: number;
+  disabled: boolean;
+  onChange: (quantity: number) => void;
+}
+
 export interface ProductDetailContentProps {
   product: ProductDetail;
   /**
@@ -28,16 +35,14 @@ export interface ProductDetailContentProps {
   preview?: boolean;
   isWishlisted: boolean;
   onToggleWishlist: () => void;
-  onAddToCart?: (quantity: number) => void;
+  onAddToCart?: () => void;
   isAddingToCart?: boolean;
+  cartControl?: ProductCartControl;
   canAddToCart?: boolean;
   needsOptionSelection?: boolean;
   variantUnavailable?: boolean;
   selectedImage: number;
   onSelectImage: (index: number) => void;
-  quantity: number;
-  onQuantityChange: (quantity: number) => void;
-  maxQuantity?: number;
   showStickyBar: boolean;
   addSectionRef: RefObject<HTMLDivElement | null>;
   breadcrumbItems: BreadcrumbItem[];

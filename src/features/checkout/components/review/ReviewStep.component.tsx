@@ -2,11 +2,11 @@
 
 import type { CheckoutQuote } from "@/shared/api/types";
 import { LABELS } from "@/shared/constants/labels";
-import { Button } from "@/shared/components/ui/button";
+import { CheckoutBackAction } from "../page-view/CheckoutBackAction.component";
+import { CheckoutStepActions } from "../page-view/CheckoutStepActions.component";
 import { CheckboxField } from "@/shared/components/forms/CheckboxField.component";
 import { FormFieldFrame } from "@/shared/components/forms";
 import { Textarea } from "@/shared/components/ui/textarea";
-import { ArrowRight } from "lucide-react";
 import { PayableSummary } from "./ReviewStep/PayableSummary.component";
 import { VendorBreakdownsList } from "./VendorBreakdownsList.component";
 import { UnavailableItemsWarning } from "./UnavailableItemsWarning.component";
@@ -29,7 +29,7 @@ interface ReviewStepProps {
   /**
    * Where the failure card sends the customer when the quote cannot be priced. The causes
    * (no rate for the address, an unserviceable method) live in the delivery steps, not in
-   * payment — which is why this defaults to `onBack` but is wired to the shipping step.
+   * payment, so this shortcut goes directly to the shipping step.
    */
   onFixDelivery?: () => void;
 }
@@ -67,6 +67,21 @@ export function ReviewStep(props: ReviewStepProps) {
     onGiftMessageChange,
   });
 
+  const actions = (
+    <CheckoutStepActions
+      back={{
+        label: LABELS.backToPayment,
+        onClick: onBack,
+        disabled: isPending,
+      }}
+      label={LABELS.placeOrder}
+      mobileLabel={LABELS.placeOrder}
+      onContinue={onPlaceOrder}
+      disabled={!quote || placeOrderDisabled || isPending}
+      loading={isPending}
+    />
+  );
+
   if (!quote && isQuoteError) {
     return (
       <div className={REVIEW_STEP_STYLES.root}>
@@ -80,13 +95,14 @@ export function ReviewStep(props: ReviewStepProps) {
             </p>
           ) : null}
         </div>
-        <Button
-          variant="outline"
-          onClick={onFixDelivery ?? onBack}
-          fullWidth="mobile"
-        >
-          {LABELS.backToShipping}
-        </Button>
+        {onFixDelivery && (
+          <CheckoutBackAction
+            label={LABELS.backToShipping}
+            onClick={onFixDelivery}
+            disabled={isPending}
+          />
+        )}
+        {actions}
       </div>
     );
   }
@@ -102,9 +118,7 @@ export function ReviewStep(props: ReviewStepProps) {
             {LABELS.calculatingShippingTaxes}
           </p>
         </div>
-        <Button variant="outline" onClick={onBack} fullWidth="mobile">
-          {LABELS.backToPayment}
-        </Button>
+        {actions}
       </div>
     );
   }
@@ -145,35 +159,7 @@ export function ReviewStep(props: ReviewStepProps) {
 
       {showsUnavailableWarning ? <UnavailableItemsWarning /> : null}
 
-      <div className={REVIEW_STEP_STYLES.actionsRow}>
-        <Button variant="outline" onClick={onBack} fullWidth="mobile">
-          {LABELS.backToPayment}
-        </Button>
-        <Button
-          size="lg"
-          fullWidth="mobile"
-          className={REVIEW_STEP_STYLES.placeOrderBtn}
-          onClick={onPlaceOrder}
-          loading={isPending}
-          disabled={placeOrderDisabled}
-        >
-          {LABELS.placeOrder}
-          <ArrowRight size={16} />
-        </Button>
-      </div>
-      <div className={REVIEW_STEP_STYLES.stickyPlaceOrderBar}>
-        <Button
-          size="lg"
-          fullWidth
-          className={REVIEW_STEP_STYLES.placeOrderBtn}
-          onClick={onPlaceOrder}
-          loading={isPending}
-          disabled={placeOrderDisabled}
-        >
-          {LABELS.placeOrder}
-          <ArrowRight size={16} />
-        </Button>
-      </div>
+      {actions}
     </div>
   );
 }

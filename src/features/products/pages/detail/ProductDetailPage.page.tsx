@@ -24,14 +24,12 @@ export function ProductDetailPage() {
       onToggleWishlist={detail.toggleWishlist}
       onAddToCart={detail.onAddToCart}
       isAddingToCart={detail.isAddingToCart}
+      cartControl={detail.cartControl}
       canAddToCart={detail.canAddToCart}
       needsOptionSelection={detail.needsOptionSelection}
       variantUnavailable={detail.variantUnavailable}
       selectedImage={detail.selectedImage}
       onSelectImage={detail.setSelectedImage}
-      quantity={detail.quantity}
-      onQuantityChange={detail.setQuantity}
-      maxQuantity={detail.maxQuantity}
       showStickyBar={detail.showStickyBar}
       addSectionRef={detail.addSectionRef}
       breadcrumbItems={detail.breadcrumbItems}

@@ -14,10 +14,7 @@ export function useProductDetailPreviewProps(
   product: ProductDetail | null | undefined,
 ) {
   const selection = useProductDetailSelection(product);
-  const gallery = useProductDetailGallery(
-    selection.resolvedVariantId,
-    selection.maxQuantity,
-  );
+  const gallery = useProductDetailGallery(selection.resolvedVariantId);
   if (!product) return null;
   return {
     product,
@@ -30,9 +27,6 @@ export function useProductDetailPreviewProps(
     variantUnavailable: selection.variantUnavailable,
     selectedImage: gallery.selectedImage,
     onSelectImage: gallery.setSelectedImage,
-    quantity: gallery.quantity,
-    onQuantityChange: gallery.handleQuantityChange,
-    maxQuantity: selection.maxQuantity,
     showStickyBar: false,
     addSectionRef: gallery.addSectionRef,
     breadcrumbItems: getProductBreadcrumbItems(product, []),

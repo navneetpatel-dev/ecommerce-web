@@ -124,10 +124,12 @@ export function CardMedia({
             isWishlisted ? LABELS.removeFromWishlist : LABELS.addToWishlist
           }
         >
-          <Heart
-            size={18}
-            className={CARD_MEDIA_STYLES.wishlistIcon(isWishlisted)}
-          />
+          <span className={CARD_MEDIA_STYLES.wishlistCircle} aria-hidden>
+            <Heart
+              size={18}
+              className={CARD_MEDIA_STYLES.wishlistIcon(isWishlisted)}
+            />
+          </span>
         </Button>
       )}
 

@@ -2,7 +2,7 @@ import { ABOVE_TAB_BAR_CLASS } from "@/shared/constants/layout/mobileRails";
 
 export const PRODUCT_DETAIL_CONTENT_STYLES = {
   container: "storefront-container pb-10 pt-4 sm:pt-6 md:pb-14 md:pt-8",
-  breadcrumbs: "mb-5 sm:mb-6",
+  breadcrumbs: "mb-2 md:mb-6",
   layoutGrid:
     "grid grid-cols-1 items-start gap-8 md:grid-cols-12 max-md:landscape:grid-cols-12 lg:gap-10 xl:gap-14",
 
@@ -49,18 +49,18 @@ export const PRODUCT_DETAIL_CONTENT_STYLES = {
 
   // PurchasePanel
   purchasePanelRoot:
-    "space-y-3 rounded-xl border border-line bg-paper/50 p-3 sm:p-4",
-  previewPurchasePanel: "min-w-0 space-y-3 py-3",
+    "@container/purchase min-w-0 space-y-3 rounded-xl border border-line bg-paper/50 p-3 sm:p-4",
+  previewPurchasePanel: "@container min-w-0 space-y-3 py-3",
   helperText: "text-body-sm text-info",
   outOfStockStack: "space-y-2",
-  actionRow:
-    "flex flex-wrap items-center gap-2 border-t border-line pt-3 sm:gap-2.5",
-  quantitySelector: "shrink-0",
-  quantityControl: "h-9 w-9 min-h-9 max-h-9 [&_svg]:size-3.5",
-  quantityValue: "h-5 w-6 text-body-sm",
-  addToCartWrapper: "min-w-0 flex-1",
-  addToCartButton: "w-full rounded-md sm:min-w-[10rem]",
-  wishlistButton: "shrink-0 rounded-md border-line",
+  actionRow: "flex min-w-0 flex-wrap items-center gap-2 sm:gap-3",
+  purchaseActionSlot: "min-w-0 flex-[1_1_7.5rem]",
+  cartCounter:
+    "h-12 w-full [&_button]:size-11 [&_button]:min-h-11 [&_button]:max-h-11",
+  secondaryActions: "ml-auto flex shrink-0 items-center gap-2",
+  addToCartButton:
+    "h-12 min-h-12 max-h-12 w-full rounded-full px-3 font-semibold",
+  wishlistButton: "size-11 shrink-0 rounded-full border-line",
   heartWishlisted: "fill-danger text-danger animate-pulse-scale",
   heartUnwishlisted: "text-ink-muted",
 
@@ -75,8 +75,7 @@ export const PRODUCT_DETAIL_CONTENT_STYLES = {
   stickyBarInfo: "min-w-0 flex-1",
   stickyBarTitle: "truncate text-body-sm font-medium text-ink",
   stickyBarPrice: "text-body font-semibold text-brand",
-  stickyBarActionWrapper: "shrink-0",
-  stickyBarButton: "rounded-full px-5",
+  stickyBarActionSlot: "w-36 shrink-0",
 
   // ProductHeadingBlock
   headingStack: "space-y-3",

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { cn } from "@/shared/utils/dom/cn";
 import type { ProductListItem } from "@/shared/api/types";
-import { VendorStrip } from "@/shared/components/orders/VendorStrip.component";
 import { RatingStars } from "@/shared/components/display/RatingStars.component";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { LABELS } from "@/shared/constants/labels";
@@ -16,17 +15,22 @@ interface CardDetailsProps {
   /** GST-inclusive price the customer pays. */
   price: number;
   showMrp: boolean;
+  priceNote?: string;
 }
 
-export function CardDetails({ product, price, showMrp }: CardDetailsProps) {
+export function CardDetails({
+  product,
+  price,
+  showMrp,
+  priceNote,
+}: CardDetailsProps) {
   return (
-    <div className={CARD_DETAILS_STYLES.root}>
-      <div className={CARD_DETAILS_STYLES.shopRow}>
-        <VendorStrip vendor={product.vendor} size="sm" />
-      </div>
-      <Link href={PATHS.product(product.slug)}>
-        <h3 className={CARD_DETAILS_STYLES.title}>{product.name}</h3>
-      </Link>
+    <Link
+      href={PATHS.product(product.slug)}
+      aria-label={product.name}
+      className={CARD_DETAILS_STYLES.root}
+    >
+      <h3 className={CARD_DETAILS_STYLES.title}>{product.name}</h3>
       <div className={CARD_DETAILS_STYLES.priceRow}>
         {product.hasPriceRange ? (
           <span className={CARD_DETAILS_STYLES.priceFrom}>
@@ -49,6 +53,9 @@ export function CardDetails({ product, price, showMrp }: CardDetailsProps) {
           </span>
         )}
       </div>
+      {priceNote ? (
+        <p className={CARD_DETAILS_STYLES.priceNote}>{priceNote}</p>
+      ) : null}
       <div className={CARD_DETAILS_STYLES.extraRow}>
         <CashbackOfferBadge categoryId={product.categoryId} />
       </div>
@@ -59,6 +66,6 @@ export function CardDetails({ product, price, showMrp }: CardDetailsProps) {
           size="sm"
         />
       </div>
-    </div>
+    </Link>
   );
 }

@@ -14,8 +14,4 @@ export const REVIEW_STEP_STYLES = {
     "flex items-start gap-2 rounded-sm border border-warning bg-warning-subtle px-4 py-3",
   warningIcon: "mt-0.5 shrink-0 text-warning",
   warningText: "text-[0.875rem] text-warning-foreground",
-  actionsRow: "flex flex-col-reverse gap-3 sm:flex-row sm:items-center",
-  placeOrderBtn: "gap-2",
-  stickyPlaceOrderBar:
-    "fixed bottom-14 left-[env(safe-area-inset-left,0px)] right-[env(safe-area-inset-right,0px)] z-30 border-t border-line bg-surface/95 p-3 shadow-elevation-3 backdrop-blur-sm md:hidden",
 } as const;

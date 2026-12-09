@@ -1,5 +1,12 @@
+import { ABOVE_TAB_BAR_GAP_CLASS } from "@/shared/constants/layout/mobileRails";
+
 export const breadcrumbStyles = {
   nav: "flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[0.75rem] leading-none text-ink-faint",
+  fullTrail: "hidden min-w-0 md:flex",
+  parentLink:
+    "inline-flex min-h-11 min-w-0 max-w-full items-center gap-1.5 rounded-md px-2 text-body-sm font-medium text-ink transition-colors hover:bg-brand-subtle hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:hidden",
+  parentIcon: "size-4 shrink-0 text-brand",
+  parentLabel: "min-w-0 truncate",
   entry: "inline-flex items-center gap-1",
   separator: "h-3 w-3 shrink-0 text-ink-faint/70",
   lastLabel: "font-medium text-ink-muted",
@@ -16,9 +23,8 @@ export const paginationStyles = {
 } as const;
 
 export const scrollToTopStyles = {
-  button:
-    "fixed bottom-20 right-6 z-40 h-14 w-14 min-h-14 max-h-14 rounded-full shadow-elevation-2 hover:shadow-elevation-3 animate-scale-in lg:bottom-6",
-  icon: "text-ink",
+  button: `group/back-to-top fixed ${ABOVE_TAB_BAR_GAP_CLASS} right-[max(0.5rem,env(safe-area-inset-right,0px))] z-40 mb-[calc(0.5rem+var(--back-to-top-clearance,0px))] rounded-full border-0 bg-transparent hover:bg-transparent motion-safe:animate-scale-in lg:bottom-6 lg:right-6 lg:mb-0`,
+  face: "pointer-events-none grid size-8 shrink-0 place-items-center rounded-full border border-line bg-surface/95 text-ink shadow-elevation-1 transition-colors group-hover/back-to-top:bg-brand-subtle",
 } as const;
 
 export const continueShoppingStyles = {

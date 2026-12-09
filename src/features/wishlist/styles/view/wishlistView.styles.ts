@@ -11,8 +11,6 @@ export const wishlistViewStyles = {
   notifyWrapper: "pointer-events-auto",
   removeButton:
     "absolute right-2 top-2 z-10 h-11 w-11 min-h-11 max-h-11 rounded-full text-ink-muted hover:bg-danger-subtle hover:text-danger",
-  availableCard: "relative",
-  priceDropBadgeWrapper: "absolute left-2 top-2 z-10 pointer-events-none",
   paginationWrapper: "mt-8",
   tabs: "mb-6 flex flex-wrap gap-2",
   tab: "min-h-11 rounded-full sm:min-h-0",

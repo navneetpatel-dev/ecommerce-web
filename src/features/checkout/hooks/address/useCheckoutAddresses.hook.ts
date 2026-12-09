@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useUpdateAccountAddress } from "@/features/account";
 import { useCheckoutStore } from "@/features/checkout/store/checkout.store";
 import {
+  checkoutKeys,
   useAddresses,
   useCreateAddress,
 } from "../../api/checkout/checkout.queries";
@@ -13,13 +16,11 @@ import {
 } from "@/shared/hooks/delivery/useDeliveryLocation.hook";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { LABELS } from "@/shared/constants/labels";
-import type { Address } from "@/shared/api/types";
-
-export type AddressDraft = Omit<Address, "id" | "userId">;
+import type { AddressInput } from "@/shared/api/types";
 
 /**
  * Checkout address concern (Rule 3): saved-address loading, default
- * selection, sign-in-guarded address creation, and the delivery area the chosen
+ * selection, sign-in-guarded address changes, and the delivery area the chosen
  * address implies.
  */
 export function useCheckoutAddresses() {
@@ -29,11 +30,13 @@ export function useCheckoutAddresses() {
   const authBootstrapped = useAuthStore((s) => s.authBootstrapped);
   const { data: addresses, isLoading } = useAddresses();
   const createAddress = useCreateAddress();
+  const updateAddress = useUpdateAccountAddress();
+  const queryClient = useQueryClient();
   const { requireAuth } = useRequireAuth();
   const { data: cart } = useCart();
   const { setDeliveryLocation } = useDeliveryLocation();
   const clearShippingMethods = useCheckoutStore((s) => s.clearShippingMethods);
-  const previousPincode = useRef<string | null>(null);
+  const previousArea = useRef<{ pincode: string; state: string } | null>(null);
 
   /**
    * `useAddresses` waits for the access token so a cold load cannot fire an
@@ -60,12 +63,19 @@ export function useCheckoutAddresses() {
   useEffect(() => {
     const selected = addresses?.find((address) => address.id === addressId);
     if (!selected?.pincode) return;
-    const nextPincode = selected.pincode.trim();
-    if (previousPincode.current && previousPincode.current !== nextPincode) {
+    const area = {
+      pincode: selected.pincode.trim(),
+      state: selected.state?.trim() ?? "",
+    };
+    if (
+      previousArea.current &&
+      (previousArea.current.pincode !== area.pincode ||
+        previousArea.current.state !== area.state)
+    ) {
       clearShippingMethods();
     }
-    previousPincode.current = nextPincode;
-    setDeliveryLocation(nextPincode, selected.state ?? null);
+    previousArea.current = area;
+    setDeliveryLocation(area.pincode, area.state || null);
   }, [addresses, addressId, setDeliveryLocation, clearShippingMethods]);
 
   // One vendor that doesn't serve the area blocks the address step: the order would be
@@ -77,24 +87,25 @@ export function useCheckoutAddresses() {
   );
   const deliveryArea = useDeliveryServiceability(vendorIds);
 
-  const onCreateAddress = (body: AddressDraft) => {
-    const authed = requireAuth({
+  const requireAddressSession = () =>
+    requireAuth({
       title: LABELS.addShippingAddressTitle,
       message: LABELS.addShippingAddressMessage,
       redirectTo: PATHS.checkout,
     });
-    if (!authed) {
-      return Promise.reject(new Error(LABELS.signInRequired));
-    }
-    return new Promise<void>((resolve, reject) => {
-      createAddress.mutate(body, {
-        onSuccess: (created) => {
-          setAddress(created.id);
-          resolve();
-        },
-        onError: (err) => reject(err),
-      });
-    });
+
+  const onCreateAddress = async (body: AddressInput) => {
+    if (!requireAddressSession()) throw new Error(LABELS.signInRequired);
+
+    const created = await createAddress.mutateAsync(body);
+    setAddress(created.id);
+  };
+
+  const onUpdateAddress = async (addressId: string, body: AddressInput) => {
+    if (!requireAddressSession()) throw new Error(LABELS.signInRequired);
+
+    await updateAddress.mutateAsync({ addressId, body });
+    void queryClient.invalidateQueries({ queryKey: checkoutKeys.quotes });
   };
 
   return {
@@ -102,8 +113,9 @@ export function useCheckoutAddresses() {
     addresses,
     deliveryArea,
     isLoadingAddresses: awaitingSession || isLoading,
-    isCreatingAddress: createAddress.isPending,
+    isSavingAddress: createAddress.isPending || updateAddress.isPending,
     onSelectAddress: setAddress,
     onCreateAddress,
+    onUpdateAddress,
   };
 }

@@ -19,7 +19,6 @@ interface SearchInputProps {
   inputRef?: React.RefObject<HTMLInputElement | null>;
   onTermChange: (value: string) => void;
   onFocus: () => void;
-  onBlur: () => void;
   onKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => void;
   onSubmit: (event: React.FormEvent) => void;
 }
@@ -35,7 +34,6 @@ export function SearchInput({
   inputRef,
   onTermChange,
   onFocus,
-  onBlur,
   onKeyDown,
   onSubmit,
 }: SearchInputProps) {
@@ -73,7 +71,6 @@ export function SearchInput({
         value={term}
         onChange={handleTermChange}
         onFocus={onFocus}
-        onBlur={onBlur}
         onKeyDown={onKeyDown}
         placeholder={LABELS.searchProductsVendors}
         className={cn(

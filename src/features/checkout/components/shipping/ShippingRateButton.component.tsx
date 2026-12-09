@@ -37,13 +37,9 @@ export const ShippingRateButton = memo(function ShippingRateButton({
       onClick={handleClick}
       className={SHIPPING_CARD_STYLES.rateButton(isSelected)}
     >
-      <div className={SHIPPING_CARD_STYLES.rateButtonContent}>
-        <span className={SHIPPING_CARD_STYLES.rateLabel}>{label}</span>
-        <span className={SHIPPING_CARD_STYLES.rateCost}>
-          {option.costLabel}
-        </span>
-      </div>
-      <p className={SHIPPING_CARD_STYLES.rateDays}>{daysText}</p>
+      <span className={SHIPPING_CARD_STYLES.rateLabel}>{label}</span>
+      <span className={SHIPPING_CARD_STYLES.rateCost}>{option.costLabel}</span>
+      <span className={SHIPPING_CARD_STYLES.rateDays}>{daysText}</span>
     </Button>
   );
 });

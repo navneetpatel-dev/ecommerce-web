@@ -4,7 +4,9 @@ import { productDetailSkeletonStyles as styles } from "../../styles/detail/produ
 export function ProductDetailSkeleton() {
   return (
     <div className={styles.container}>
-      <Skeleton className={styles.breadcrumb} />
+      <div className={styles.breadcrumbRow}>
+        <Skeleton className={styles.breadcrumb} />
+      </div>
       <div className={styles.grid}>
         <div className={styles.galleryCol}>
           <div className={styles.galleryFlex}>

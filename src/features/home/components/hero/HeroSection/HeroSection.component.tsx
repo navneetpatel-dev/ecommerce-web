@@ -4,7 +4,6 @@ import { AUTOPLAY_MS, DEFAULT_SLIDES } from "../../../constants/hero/constants";
 import { LABELS } from "@/shared/constants/labels";
 import { SlideControls } from "./SlideControls.component";
 import { SlideDots } from "./SlideDots.component";
-import { SlideCounter } from "./SlideCounter.component";
 import { SlideCopy } from "./SlideCopy.component";
 import { SlideImage } from "./SlideImage.component";
 import { useHeroCarousel } from "../../../hooks/hero/useHeroCarousel.hook";
@@ -33,9 +32,6 @@ export function HeroSection({
     onKeyDown,
     onTouchStart,
     onTouchEnd,
-    canTogglePause,
-    isPaused,
-    togglePause,
     handleMouseEnter,
     handleMouseLeave,
     handleFocus,
@@ -47,7 +43,7 @@ export function HeroSection({
   return (
     /* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions --
        Passive intent listeners only: autoplay pauses while a pointer or
-       keyboard focus is inside the carousel (WCAG 2.2.2). No click/keyboard
+       keyboard focus is inside the carousel. No click/keyboard
        action, and no interactive role, is implied. */
     <section
       aria-roledescription="carousel"
@@ -81,7 +77,6 @@ export function HeroSection({
           />
         </div>
 
-        {count > 1 ? <SlideCounter count={count} index={index} /> : null}
         {count > 1 ? (
           <SlideDots count={count} index={index} onSelect={goTo} />
         ) : null}
@@ -90,9 +85,6 @@ export function HeroSection({
             onPrev={goPrev}
             onNext={goNext}
             onKeyDown={onKeyDown}
-            canTogglePause={canTogglePause}
-            isPaused={isPaused}
-            onTogglePause={togglePause}
           />
         ) : null}
       </div>

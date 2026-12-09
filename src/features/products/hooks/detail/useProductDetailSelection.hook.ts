@@ -35,7 +35,7 @@ export function useProductDetailSelection(
   });
 
   const resolvedVariantId =
-    selection.variantId ??
+    selection.selectedVariant?.id ??
     (variants.length === 1 ? variants[0]?.id : null) ??
     null;
   const resolvedVariant = variants.find((v) => v.id === resolvedVariantId);

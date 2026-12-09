@@ -57,7 +57,11 @@ export function useDeliveryCheck(params: UseDeliveryCheckParams) {
 
   const handleCheck = () => {
     const next = pincode.trim();
-    if (!isValidPincode(next)) return;
+    if (!isValidPincode(next) || quoteQuery.isFetching) return;
+    if (next === submitted) {
+      void quoteQuery.refetch({ cancelRefetch: false });
+      return;
+    }
     setSubmitted(next);
     setDeliveryLocation(next);
   };

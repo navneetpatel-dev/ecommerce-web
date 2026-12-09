@@ -19,6 +19,7 @@ interface SearchSuggestionRowProps {
   active?: boolean;
   id?: string;
   onSelect: (suggestion: SearchSuggestion) => void;
+  onPreview: (suggestion: SearchSuggestion) => void;
 }
 
 function suggestionTypeLabel(type: SearchSuggestion["type"]): string {
@@ -106,6 +107,7 @@ export function SearchSuggestionRow({
   active = false,
   id,
   onSelect,
+  onPreview,
 }: SearchSuggestionRowProps) {
   const meta = suggestionMeta(suggestion);
   const typeLabel = suggestionTypeLabel(suggestion.type);
@@ -114,51 +116,73 @@ export function SearchSuggestionRow({
     .filter(Boolean)
     .join(", ");
 
-  const handleMouseDown = (event: MouseEvent<HTMLButtonElement>) => {
+  const canPreview =
+    suggestion.type === SEARCH_SUGGESTION_TYPE.PRODUCT &&
+    Boolean(suggestion.imageUrl?.trim());
+  const thumbnail = (
+    <SuggestionThumb
+      src={suggestion.imageUrl}
+      name={suggestion.name}
+      type={suggestion.type}
+    />
+  );
+  const handleMouseDown = (event: MouseEvent<HTMLButtonElement>) =>
     event.preventDefault();
-    onSelect(suggestion);
-  };
+  const handleSelect = () => onSelect(suggestion);
+  const handlePreview = () => onPreview(suggestion);
 
   return (
-    <button
-      type="button"
-      role="option"
-      aria-selected={active}
-      aria-label={accessibleName}
-      id={id}
-      className={cn(
-        styles.rowButton,
-        active ? styles.rowActive : styles.rowInactive,
-      )}
-      onMouseDown={handleMouseDown}
+    <div
+      className={cn(styles.row, active ? styles.rowActive : styles.rowInactive)}
     >
-      <SuggestionThumb
-        src={suggestion.imageUrl}
-        name={suggestion.name}
-        type={suggestion.type}
-      />
-
-      <span className={styles.contentCol}>
-        <span className={styles.nameRow}>
-          <span className={cn(styles.nameText, active && styles.nameActive)}>
-            <HighlightedText text={suggestion.name} term={term} />
-          </span>
-        </span>
-        <span className={styles.metaRow}>
-          <span className={styles.typeBadge}>
-            <TypeIcon type={suggestion.type} />
-            {typeLabel}
-          </span>
-          {meta ? <span className={styles.metaText}>{meta}</span> : null}
-        </span>
-      </span>
-
-      <span
-        className={cn(styles.arrowButton, active && styles.arrowActive)}
-        aria-hidden
+      {canPreview && (
+        <button
+          type="button"
+          aria-label={formatLabel(LABELS.productImageView, {
+            name: suggestion.name,
+            index: 1,
+          })}
+          aria-haspopup="dialog"
+          className={styles.previewButton}
+          onClick={handlePreview}
+        >
+          {thumbnail}
+        </button>
+      )}
+      <button
+        type="button"
+        role="option"
+        aria-selected={active}
+        aria-label={accessibleName}
+        id={id}
+        className={cn(styles.rowButton, canPreview && styles.optionWithPreview)}
+        onMouseDown={handleMouseDown}
+        onClick={handleSelect}
       >
-        <ArrowUpRight className={styles.arrowIcon} strokeWidth={1.75} />
-      </span>
-    </button>
+        {canPreview ? null : thumbnail}
+
+        <span className={styles.contentCol}>
+          <span className={styles.nameRow}>
+            <span className={cn(styles.nameText, active && styles.nameActive)}>
+              <HighlightedText text={suggestion.name} term={term} />
+            </span>
+          </span>
+          <span className={styles.metaRow}>
+            <span className={styles.typeBadge}>
+              <TypeIcon type={suggestion.type} />
+              {typeLabel}
+            </span>
+            {meta ? <span className={styles.metaText}>{meta}</span> : null}
+          </span>
+        </span>
+
+        <span
+          className={cn(styles.arrowButton, active && styles.arrowActive)}
+          aria-hidden
+        >
+          <ArrowUpRight className={styles.arrowIcon} strokeWidth={1.75} />
+        </span>
+      </button>
+    </div>
   );
 }

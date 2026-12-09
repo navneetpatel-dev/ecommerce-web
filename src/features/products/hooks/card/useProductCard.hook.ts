@@ -1,6 +1,6 @@
 "use client";
 
-import { useCart } from "@/features/cart";
+import { findProductCartItem, useCart } from "@/features/cart";
 import { usePrefetchProduct } from "../../api/listing/products.queries";
 import { useWishlistToggle } from "./useWishlistToggle.hook";
 import { useProductCardQuantity } from "./useProductCardQuantity/index";
@@ -18,12 +18,7 @@ export function useProductCard(product: ProductListItem) {
   const defaultVariantId = product.variants?.find(
     (variant) => !variant.aboveMrp,
   )?.id;
-  const cartItem =
-    cart?.items.find(
-      (item) =>
-        item.variantId === defaultVariantId || item.product.id === product.id,
-    ) ?? null;
-  const serverQty = cartItem?.quantity ?? 0;
+  const cartItem = findProductCartItem(cart, product.id) ?? null;
   const activeVariantId = cartItem?.variantId ?? defaultVariantId;
 
   const { cartQuantity, maxQuantity, setQuantity, isMutating } =
@@ -31,7 +26,6 @@ export function useProductCard(product: ProductListItem) {
       product,
       variantId: activeVariantId,
       cartItem,
-      serverQty,
     });
 
   return {

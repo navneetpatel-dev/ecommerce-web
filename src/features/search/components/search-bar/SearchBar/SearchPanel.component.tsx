@@ -30,6 +30,7 @@ interface SearchPanelProps {
   onSelectRecent: (term: string) => void;
   onClearRecent: () => void;
   onSelect: (suggestion: SearchSuggestion) => void;
+  onPreview: (suggestion: SearchSuggestion) => void;
   onExitComplete: () => void;
 }
 
@@ -57,6 +58,7 @@ export function SearchPanel({
   onSelectRecent,
   onClearRecent,
   onSelect,
+  onPreview,
   onExitComplete,
 }: SearchPanelProps) {
   const grouped = useMemo(() => {
@@ -131,6 +133,7 @@ export function SearchPanel({
                     active={index === activeIndex}
                     id={`${SEARCH_LIST_ID}-option-${index}`}
                     onSelect={onSelect}
+                    onPreview={onPreview}
                   />
                 </li>
               ))}

@@ -1,9 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
 import {
-  cartKeys,
   useAddToCart,
   useRemoveCartItem,
   useUpdateCartItem,
@@ -20,94 +17,72 @@ interface UseProductCardQuantityOptions {
   product: ProductListItem;
   variantId?: string;
   cartItem: CartItem | null;
-  serverQty: number;
 }
 
 export function useProductCardQuantity({
   product,
   variantId,
   cartItem,
-  serverQty,
 }: UseProductCardQuantityOptions) {
-  const queryClient = useQueryClient();
-  const { mutate: addToCart, isPending: isAdding } = useAddToCart();
-  const { mutate: updateCartItem, isPending: isUpdating } = useUpdateCartItem();
-  const { mutate: removeCartItem, isPending: isRemoving } = useRemoveCartItem();
-  const applyOptimisticCart = useOptimisticCartPatch(product);
-
-  const [optimisticQty, setOptimisticQty] = useState<number | null>(null);
-
-  // Clear the optimistic override during render once the server catches up
-  // (React's "adjust state on prop change" pattern; no sync-in-effect).
-  if (optimisticQty !== null && serverQty === optimisticQty) {
-    setOptimisticQty(null);
-  }
-
-  const cartQuantity = optimisticQty ?? serverQty;
-  /**
-   * Cap by the variant the card actually adds, not the product's summed stock —
-   * a product with plenty in other variants would otherwise let the stepper run
-   * past what this line can supply, and the API would silently clamp it back.
-   * Once the line exists, the server's own cap wins.
-   */
+  const add = useAddToCart();
+  const update = useUpdateCartItem();
+  const remove = useRemoveCartItem();
+  const addOptimisticLine = useOptimisticCartPatch(product);
+  const cartQuantity = cartItem?.quantity ?? 0;
   const variantStock = product.variants?.find(
     (variant) => variant.id === variantId,
   )?.stock;
   const maxQuantity =
-    cartItem?.maxQuantity ??
-    cartLineQuantityMax(variantStock ?? resolveProductStock(product));
-  const isMutating = isAdding || isUpdating || isRemoving;
+    cartItem?.isAvailable === false
+      ? cartQuantity
+      : (cartItem?.maxQuantity ??
+        cartLineQuantityMax(variantStock ?? resolveProductStock(product)));
+  const isMutating =
+    add.isPending ||
+    update.isPending ||
+    remove.isPending ||
+    Boolean(cartItem?.id.startsWith("optimistic-"));
 
   const setQuantity = (next: number, requestedVariantId = variantId) => {
-    if (!requestedVariantId) return;
+    if (!requestedVariantId || isMutating) return;
 
-    const matchingCartItem =
+    const matchingItem =
       cartItem?.variantId === requestedVariantId ? cartItem : null;
-
-    const clamped =
-      next <= 0 ? 0 : Math.min(maxQuantity, clampCartQuantity(next));
-    setOptimisticQty(clamped);
-    const previous = applyOptimisticCart(
-      requestedVariantId,
-      clamped,
-      matchingCartItem?.id,
-    );
-
-    const rollback = () => {
-      setOptimisticQty(null);
-      if (previous)
-        queryClient.setQueriesData({ queryKey: cartKeys.all }, previous);
-    };
-
-    if (clamped <= 0) {
-      if (matchingCartItem && !matchingCartItem.id.startsWith("optimistic-")) {
-        removeCartItem(matchingCartItem.id, { onError: rollback });
-      } else if (!matchingCartItem) {
-        setOptimisticQty(null);
+    if (matchingItem) {
+      if (next <= 0) {
+        remove.mutate(matchingItem.id);
+      } else if (
+        next < matchingItem.quantity ||
+        (matchingItem.isAvailable !== false &&
+          next > matchingItem.quantity &&
+          next <= maxQuantity)
+      ) {
+        update.mutate({
+          itemId: matchingItem.id,
+          quantity: clampCartQuantity(next),
+        });
       }
       return;
     }
 
-    if (!matchingCartItem) {
-      addToCart(
-        {
-          variantId: requestedVariantId,
-          quantity: clamped,
-          openDrawer: false,
-        },
-        { onError: rollback },
-      );
-      return;
-    }
-
-    if (matchingCartItem.id.startsWith("optimistic-")) {
-      return;
-    }
-
-    updateCartItem(
-      { itemId: matchingCartItem.id, quantity: clamped },
-      { onError: rollback },
+    if (next <= 0) return;
+    const requestedStock = product.variants?.find(
+      (variant) => variant.id === requestedVariantId,
+    )?.stock;
+    const limit = cartLineQuantityMax(
+      requestedStock ?? resolveProductStock(product),
     );
+    const quantity = Math.min(limit, clampCartQuantity(next));
+    if (quantity < 1) return;
+
+    const rollback = addOptimisticLine(requestedVariantId, quantity);
+    void add
+      .mutateAsync({
+        variantId: requestedVariantId,
+        quantity,
+        openDrawer: false,
+      })
+      .catch(rollback);
   };
 
   return { cartQuantity, maxQuantity, setQuantity, isMutating };

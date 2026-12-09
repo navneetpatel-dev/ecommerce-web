@@ -13,6 +13,7 @@ import type { ProductCardProps } from "../../../types/card/types";
 
 export function ProductCard({
   product,
+  priceNote,
   quickAddLabel = LABELS.quickAdd,
   showWishlist = true,
   showQuickAdd = true,
@@ -69,7 +70,12 @@ export function ProductCard({
         onQuantityChange={onQuantityChange}
       />
 
-      <CardDetails product={product} price={price} showMrp={showMrp} />
+      <CardDetails
+        product={product}
+        price={price}
+        showMrp={showMrp}
+        priceNote={priceNote}
+      />
 
       {/* Kept for a product that cannot be quick-added, so its card is no shorter. */}
       {showQuickAdd && (

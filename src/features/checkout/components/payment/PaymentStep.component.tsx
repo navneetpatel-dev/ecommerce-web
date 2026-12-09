@@ -1,9 +1,7 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import type { CheckoutQuote } from "@/shared/api/types";
-import { Button } from "@/shared/components/ui/button";
-import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
+import { CheckoutStepActions } from "../page-view/CheckoutStepActions.component";
 import { LABELS } from "@/shared/constants/labels";
 import { WalletApplySection } from "../wallet/WalletApplySection.component";
 import { CheckoutGiftCardSection } from "../wallet/CheckoutGiftCardSection.component";
@@ -86,27 +84,17 @@ export function PaymentStep({
         </div>
       ) : null}
 
-      <div className={PAYMENT_STEP_STYLES.actionsRow}>
-        <Button variant="outline" onClick={onBack} fullWidth="mobile">
-          {LABELS.backToShipping}
-        </Button>
-        <DisabledActionHint
-          disabled={!canContinue}
-          message={continueHint}
-          className={PAYMENT_STEP_STYLES.actionHint}
-        >
-          <Button
-            size="lg"
-            onClick={onContinue}
-            disabled={!canContinue || isPending}
-            fullWidth="mobile"
-            className={PAYMENT_STEP_STYLES.continueBtn}
-          >
-            {LABELS.continueToReview}
-            <ArrowRight size={16} />
-          </Button>
-        </DisabledActionHint>
-      </div>
+      <CheckoutStepActions
+        back={{
+          label: LABELS.backToShipping,
+          onClick: onBack,
+          disabled: isPending,
+        }}
+        label={LABELS.continueToReview}
+        onContinue={onContinue}
+        disabled={!canContinue || isPending}
+        disabledHint={continueHint}
+      />
     </div>
   );
 }

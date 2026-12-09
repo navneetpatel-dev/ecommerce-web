@@ -2,35 +2,33 @@ import { cn } from "@/shared/utils/dom/cn";
 
 export const productEligibleOffersStyles = {
   root: (className?: string) =>
-    cn("rounded-lg border border-line bg-surface/60 px-2.5 py-2", className),
+    cn("rounded-lg border border-line bg-surface/60 p-3", className),
   loading: (className?: string) => cn("text-body-sm text-ink-muted", className),
   empty: (className?: string) => cn("text-body-sm text-ink-muted", className),
-  header: "mb-1.5 flex items-center justify-between gap-2",
+  header: "flex items-center justify-between gap-2 pb-2.5",
   headerLeft: "flex min-w-0 items-center gap-1.5",
-  tagIcon: "h-3.5 w-3.5 shrink-0 text-brand",
-  title:
-    "truncate text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-muted",
+  tagIcon: "size-4 shrink-0 text-brand",
+  title: "text-body-sm font-semibold text-ink",
   countBadge:
-    "shrink-0 rounded-full bg-paper px-1.5 py-px text-[0.6875rem] tabular-nums text-ink-muted",
-  // Grows in place when expanded: a short scroll box showed 2 of 12 offers at a time.
-  list: "space-y-1",
-  // The saving moves under the code and name where a row cannot hold all three.
+    "shrink-0 rounded-full border border-line px-2 py-0.5 text-caption font-medium text-ink-muted tabular-nums",
+  list: "divide-y divide-line/75 border-y border-line/75",
   offerItem:
-    "flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-md border border-dashed border-brand/25 bg-brand-subtle/30 px-2.5 py-1.5",
-  offerLeft: "flex min-w-0 items-center gap-2",
-  copiedIcon: "size-3 text-success",
-  copyIcon: "size-3 opacity-60",
+    "grid min-w-0 grid-cols-[minmax(0,1fr)_fit-content(58%)] items-center gap-x-2.5 py-2.5",
+  offerInfo: "min-w-0",
+  offerName:
+    "min-w-0 [overflow-wrap:anywhere] text-body-sm font-semibold leading-snug text-ink",
   offerCodeBadge:
-    "inline-flex items-center gap-1 rounded bg-brand/10 px-1.5 py-0.5 font-mono text-[0.6875rem] font-bold tracking-wider text-brand hover:bg-brand/20 transition-colors cursor-pointer shrink-0 select-all",
-  offerName: "min-w-0 break-words text-[0.75rem] font-medium text-ink",
-  offerRight: "flex shrink-0 items-center gap-1.5 text-right",
+    "inline-flex min-h-11 min-w-11 max-w-full items-center justify-self-end gap-1.5 rounded-sm py-1.5 text-right text-brand transition-colors hover:text-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   offerCode:
-    "truncate font-mono text-[0.75rem] font-semibold tracking-wide text-ink",
+    "min-w-0 [overflow-wrap:anywhere] font-mono text-caption font-semibold leading-snug",
+  copiedIcon: "size-3.5 shrink-0 text-success",
+  copyIcon: "size-3.5 shrink-0",
   offerDetail:
-    "ml-auto min-w-0 break-words text-right text-[0.6875rem] text-ink-muted",
+    "mt-0.5 min-w-0 [overflow-wrap:anywhere] text-caption leading-snug text-ink-muted",
+  srOnly: "sr-only",
   expandButton:
-    "mt-1 h-auto min-h-0 max-h-none w-full gap-1 px-0 py-1 text-[0.75rem] font-medium text-brand hover:bg-transparent hover:text-brand-hover",
+    "mt-1 w-full gap-1.5 px-2 text-body-sm font-medium text-brand hover:bg-brand-subtle hover:text-brand",
   expandIcon: (expanded: boolean) =>
     cn("!size-3.5 transition-transform", expanded && "rotate-180"),
-  footerHint: "mt-1 text-[0.6875rem] leading-snug text-ink-faint",
+  footerHint: "mt-2 text-caption leading-snug text-ink-muted",
 } as const;

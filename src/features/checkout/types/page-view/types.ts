@@ -1,4 +1,9 @@
-import type { Address, CartItem, CheckoutQuote } from "@/shared/api/types";
+import type {
+  Address,
+  AddressInput,
+  CartItem,
+  CheckoutQuote,
+} from "@/shared/api/types";
 import type { ShippingMethod } from "@/shared/constants/statuses";
 import type { DeliveryAreaSummary } from "@/shared/utils/delivery/deliveryArea";
 import type { PaymentNotice } from "../../hooks/checkout/usePlaceOrder.hook";
@@ -26,7 +31,7 @@ export interface CheckoutPageViewProps {
   isPaymentOverlayOpen?: boolean;
   paymentNotice?: PaymentNotice | null;
   onClearPaymentNotice?: () => void;
-  isCreatingAddress?: boolean;
+  isSavingAddress?: boolean;
   groupedByVendor: Record<string, CartItem[]>;
   subtotal?: number;
   subtotalPending?: boolean;
@@ -55,5 +60,6 @@ export interface CheckoutPageViewProps {
   onGiftMessageChange?: (giftMessage: string) => void;
   onContinueToReview: () => void;
   onPlaceOrder: () => void;
-  onCreateAddress: (body: Omit<Address, "id" | "userId">) => Promise<void>;
+  onCreateAddress: (body: AddressInput) => Promise<void>;
+  onUpdateAddress: (id: string, body: AddressInput) => Promise<void>;
 }

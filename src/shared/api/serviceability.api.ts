@@ -5,8 +5,14 @@ import type { PincodeServiceability } from "@/shared/api/types";
 
 export const serviceabilityKeys = {
   /** The verdict for one delivery area, per vendor — the basket's vendors are part of the key. */
-  check: (pincode: string, vendorIds: string[]) =>
-    ["shipping", "serviceability", pincode, vendorIds.join(",")] as const,
+  check: (pincode: string, vendorIds: string[], state: string | null) =>
+    [
+      "shipping",
+      "serviceability",
+      pincode,
+      vendorIds.join(","),
+      state,
+    ] as const,
   all: ["shipping", "serviceability"] as const,
 };
 
@@ -30,3 +36,11 @@ export const serviceabilityApi = {
       })}`,
     ),
 };
+
+/** Checks postal-directory membership independently of shipping coverage. */
+export function validateDeliveryPincode(pincode: string, signal: AbortSignal) {
+  return apiClient.get<{ valid: boolean }>(
+    `${API.shipping.pincode}?${buildSearchParams({ pincode })}`,
+    { signal },
+  );
+}

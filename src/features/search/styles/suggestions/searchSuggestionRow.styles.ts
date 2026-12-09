@@ -7,8 +7,12 @@ export const searchSuggestionRowStyles = {
   fallbackThumb:
     "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-brand-subtle text-brand transition-colors duration-200 group-hover/row:border-brand/25 group-hover/row:bg-brand group-hover/row:text-paper",
   fallbackInitial: "font-display text-body leading-none tracking-tight",
+  row: "group/row flex w-full items-center transition-colors duration-150",
   rowButton:
-    "group/row flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors duration-150 outline-none focus-visible:bg-brand-subtle/70",
+    "flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 text-left outline-none focus-visible:bg-brand-subtle/70",
+  optionWithPreview: "min-h-16",
+  previewButton:
+    "ml-3 flex size-11 shrink-0 cursor-zoom-in items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   rowActive: "bg-brand-subtle/80",
   rowInactive: "hover:bg-brand-subtle/40",
   contentCol: "min-w-0 flex-1",

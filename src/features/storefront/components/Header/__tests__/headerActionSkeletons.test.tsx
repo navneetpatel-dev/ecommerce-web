@@ -8,6 +8,7 @@ import {
   HeaderSearchButtonSkeleton,
 } from "../HeaderActionSkeletons.component";
 import { MobileTabBar } from "@/shared/components/layout/MobileTabBar.component";
+import type { CurrentUser } from "@/shared/api/types";
 import { ACCOUNT_TRIGGER_BOX } from "../../../utils/header/headerShared";
 
 const baseProps = {
@@ -122,6 +123,52 @@ describe("MobileTabBar loading state", () => {
 
     expect(screen.getByLabelText("Cart, 4")).toBeInTheDocument();
     expect(screen.getByLabelText("Wishlist, 2")).toBeInTheDocument();
+  });
+
+  it("shows the default avatar as the sign-in link for guests", () => {
+    render(<MobileTabBar {...tabProps} />);
+
+    const link = screen.getByRole("link", { name: "Log in" });
+    expect(link).toHaveAttribute("href", "/login");
+    expect(link.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    expect(link).toHaveTextContent(/^$/);
+  });
+
+  it("uses the signed-in user's photo as the profile link", () => {
+    const currentUser: CurrentUser = {
+      id: "customer",
+      name: "Example Customer",
+      email: "customer@example.com",
+      phone: null,
+      role: "CUSTOMER",
+      vendorId: null,
+      emailVerified: true,
+      avatarUrl: "/avatar.jpg",
+    };
+    const loadedImage = document.createElement("img");
+    Object.defineProperties(loadedImage, {
+      complete: { value: true },
+      naturalWidth: { value: 32 },
+    });
+    const imageLoader = vi
+      .spyOn(window, "Image")
+      .mockImplementation(function () {
+        return loadedImage;
+      });
+
+    try {
+      render(<MobileTabBar {...tabProps} currentUser={currentUser} />);
+
+      const link = screen.getByRole("link", { name: "Profile" });
+      expect(link).toHaveAttribute("href", "/profile");
+      expect(link.querySelector("img")).toHaveAttribute(
+        "src",
+        currentUser.avatarUrl,
+      );
+      expect(link).toHaveTextContent(/^$/);
+    } finally {
+      imageLoader.mockRestore();
+    }
   });
 
   it("replaces the session-dependent tabs while loading", () => {

@@ -143,6 +143,7 @@ export const tables3Labels = {
   filteredCategoryNoindex: "Filtered category results",
   categoryBreadcrumbHome: "Home",
   breadcrumb: "Breadcrumb",
+  backToBreadcrumbParent: "Back to {name}",
   clearFacetFilters: "Clear filters",
   facetResults: "{count} results",
   facetDisabledHint: "No products match with current filters",

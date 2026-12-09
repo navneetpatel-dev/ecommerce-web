@@ -7,6 +7,7 @@ import type { ProductListItem } from "@/shared/api/types";
 
 interface ProductCardContainerProps {
   product: ProductListItem;
+  priceNote?: string;
   quickAddLabel?: string;
   moveFromWishlist?: boolean;
   showWishlist?: boolean;
@@ -19,6 +20,7 @@ interface ProductCardContainerProps {
 
 export function ProductCardContainer({
   product,
+  priceNote,
   moveFromWishlist,
   quickAddLabel,
   showWishlist,
@@ -41,6 +43,7 @@ export function ProductCardContainer({
     <>
       <ProductCard
         product={product}
+        priceNote={priceNote}
         quickAddLabel={quickAddLabel}
         showWishlist={showWishlist}
         showQuickAdd={showQuickAdd}

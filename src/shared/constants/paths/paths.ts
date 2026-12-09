@@ -1,8 +1,13 @@
+export const VARIANT_QUERY_PARAM = "variant";
+
 /** App Router path constants — single source for Link / router.push / redirects. */
 export const PATHS = {
   home: "/",
   products: "/products",
-  product: (slug: string) => `/products/${slug}`,
+  product: (slug: string, variantId?: string) =>
+    variantId
+      ? `/products/${slug}?${VARIANT_QUERY_PARAM}=${encodeURIComponent(variantId)}`
+      : `/products/${slug}`,
   /** Every review for a product, filterable (the PDP shows the top few). */
   productReviews: (slug: string) => `/products/${slug}/reviews`,
   /** Every question for a product, searchable (the PDP shows the top few). */

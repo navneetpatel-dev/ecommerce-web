@@ -11,7 +11,7 @@ import {
   CartCountBadge,
   IconBadgeAnchor,
 } from "@/shared/components/badges/CartCountBadge.component";
-import { HOVER_ON_SURFACE } from "@/shared/styles/interaction.styles";
+import { inAppNotificationsBellStyles as styles } from "./inAppNotificationsBell.styles";
 
 export interface InAppNotificationItem {
   id: string;
@@ -93,10 +93,7 @@ export function InAppNotificationsBell() {
           void load();
         }}
         aria-label="Notifications"
-        className={cn(
-          "relative inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink transition-colors max-sm:size-9",
-          HOVER_ON_SURFACE,
-        )}
+        className={styles.trigger}
       >
         <IconBadgeAnchor>
           <Bell className="size-5" aria-hidden="true" />

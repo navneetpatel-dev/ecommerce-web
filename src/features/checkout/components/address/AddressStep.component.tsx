@@ -1,16 +1,17 @@
 "use client";
 
-import { ArrowRight, Plus } from "lucide-react";
-import type { Address } from "@/shared/api/types";
+import { Plus } from "lucide-react";
+import type { Address, AddressInput } from "@/shared/api/types";
 import { Button } from "@/shared/components/ui/button";
 import { AddressFormDialog } from "@/shared/components/AddressFormDialog.component";
-import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
 import { DeliveryServiceabilityNotice } from "@/shared/components/delivery/DeliveryServiceabilityNotice.component";
 import {
   isDeliveryAreaBlocked,
   UNKNOWN_DELIVERY_AREA,
   type DeliveryAreaSummary,
 } from "@/shared/utils/delivery/deliveryArea";
+import { PATHS } from "@/shared/constants/paths/paths";
+import { CheckoutStepActions } from "../page-view/CheckoutStepActions.component";
 import { LABELS } from "@/shared/constants/labels";
 import { useAddressStep } from "../../hooks/address/useAddressStep.hook";
 import { AddressEmptyState } from "./AddressEmptyState.component";
@@ -21,27 +22,32 @@ import { ADDRESS_STEP_STYLES } from "../../styles/address/addressStep.styles";
 interface AddressStepProps {
   addresses?: Address[];
   selectedId: string | null;
-  isCreating?: boolean;
+  isSaving?: boolean;
   /** The delivery area the chosen address implies — warns, and blocks Continue on a "no". */
   deliveryArea?: DeliveryAreaSummary;
   onSelect: (id: string) => void;
   onContinue: () => void;
-  onCreateAddress: (body: Omit<Address, "id" | "userId">) => Promise<void>;
+  onCreateAddress: (body: AddressInput) => Promise<void>;
+  onUpdateAddress: (id: string, body: AddressInput) => Promise<void>;
 }
 
 export function AddressStep({
   addresses,
   selectedId,
-  isCreating,
+  isSaving,
   deliveryArea,
   onSelect,
   onContinue,
   onCreateAddress,
+  onUpdateAddress,
 }: AddressStepProps) {
   const {
     showDialog,
-    setShowDialog,
+    editingAddress,
+    handleDialogChange,
     openDialog,
+    editAddress,
+    saveAddress,
     hasAddresses,
     addressCountText,
     emptyHintMessage,
@@ -55,12 +61,24 @@ export function AddressStep({
     addresses,
     selectedId,
     onSelect,
+    onCreateAddress,
+    onUpdateAddress,
   });
 
-  const area = deliveryArea ?? UNKNOWN_DELIVERY_AREA;
-  // Hard gate: an address we can't deliver to isn't fixable here, so Continue stays closed
-  // and the hint says which decision to revisit. Saving the address itself is still allowed.
+  const selectedAddress = addresses?.find(
+    (address) => address.id === selectedId,
+  );
+  const area =
+    deliveryArea?.pincode &&
+    deliveryArea.pincode === selectedAddress?.pincode.trim()
+      ? deliveryArea
+      : UNKNOWN_DELIVERY_AREA;
   const isAreaBlocked = isDeliveryAreaBlocked(area);
+  const deliveryError = isAreaBlocked
+    ? area.status.invalidPincode
+      ? LABELS.deliveryPincodeNotFound
+      : LABELS.deliveryAddressNotDeliverable
+    : undefined;
   const canProceed = canContinue && !isAreaBlocked;
   const continueHint = isAreaBlocked
     ? LABELS.deliveryAreaChooseAnotherAddress
@@ -89,11 +107,11 @@ export function AddressStep({
 
       <AddressFormDialog
         open={showDialog}
-        onOpenChange={setShowDialog}
+        onOpenChange={handleDialogChange}
+        address={editingAddress}
         hasAddresses={hasAddresses}
-        isPending={isCreating}
-        title={LABELS.newAddress}
-        onSubmit={onCreateAddress}
+        isPending={isSaving}
+        onSubmit={saveAddress}
       />
 
       {showSearch ? (
@@ -108,32 +126,27 @@ export function AddressStep({
         <AddressList
           addresses={visibleAddresses}
           selectedId={selectedId}
+          deliveryError={deliveryError}
           onSelect={handleSelect}
+          onEdit={editAddress}
         />
       )}
 
-      <DeliveryServiceabilityNotice
-        pincode={area.pincode}
-        status={area.status}
-        isChecking={area.isChecking}
-      />
+      {!deliveryError && (
+        <DeliveryServiceabilityNotice
+          pincode={area.pincode}
+          status={area.status}
+          isChecking={area.isChecking}
+        />
+      )}
 
-      <DisabledActionHint
+      <CheckoutStepActions
+        back={{ label: LABELS.backToCart, href: PATHS.cart }}
+        label={LABELS.continueToShipping}
+        onContinue={onContinue}
         disabled={!canProceed}
-        message={continueHint}
-        className={ADDRESS_STEP_STYLES.actionHint}
-      >
-        <Button
-          size="lg"
-          onClick={onContinue}
-          disabled={!canProceed}
-          fullWidth="mobile"
-          className={ADDRESS_STEP_STYLES.continueButton}
-        >
-          {LABELS.continueToShipping}
-          <ArrowRight size={16} />
-        </Button>
-      </DisabledActionHint>
+        disabledHint={continueHint}
+      />
     </div>
   );
 }

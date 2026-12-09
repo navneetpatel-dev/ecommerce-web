@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Heart, Home, LayoutGrid, ShoppingCart, User } from "lucide-react";
+import { Heart, Home, LayoutGrid, ShoppingCart, UserRound } from "lucide-react";
 import { cn } from "@/shared/utils/dom/cn";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/shared/components/ui/avatar";
 import { Button } from "@/shared/components/ui/button";
 import {
   CartCountBadge,
@@ -125,22 +130,35 @@ export function MobileTabBar({
       )}
       {isLoading ? (
         <div className={mobileTabBarStyles.tabItem} aria-hidden>
-          <Skeleton className={mobileTabBarStyles.skeletonIcon} />
-          <Skeleton className={mobileTabBarStyles.skeletonLabelW8} />
+          <Skeleton className={mobileTabBarStyles.profileAvatarSkeleton} />
         </div>
       ) : (
         <Link
           href={currentUser ? PATHS.profile : PATHS.login}
+          aria-label={currentUser ? LABELS.profile : LABELS.logIn}
           aria-current={isAccountActive ? "page" : undefined}
           className={cn(
             mobileTabBarStyles.tabItem,
             isAccountActive && mobileTabBarStyles.tabItemActive,
           )}
         >
-          <User size={20} />
-          <span className={mobileTabBarStyles.textLabel}>
-            {currentUser ? LABELS.account : LABELS.logIn}
-          </span>
+          <Avatar
+            className={cn(
+              mobileTabBarStyles.profileAvatar,
+              isAccountActive && mobileTabBarStyles.profileAvatarActive,
+            )}
+          >
+            <AvatarImage
+              src={currentUser?.avatarUrl ?? undefined}
+              alt=""
+              className={mobileTabBarStyles.profileAvatarImage}
+            />
+            <AvatarFallback
+              className={mobileTabBarStyles.profileAvatarFallback}
+            >
+              <UserRound size={16} strokeWidth={1.8} aria-hidden />
+            </AvatarFallback>
+          </Avatar>
         </Link>
       )}
     </nav>

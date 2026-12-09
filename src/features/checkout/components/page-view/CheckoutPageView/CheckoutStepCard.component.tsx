@@ -8,7 +8,12 @@ import { PaymentStep } from "../../payment/PaymentStep.component";
 import { ReviewStep } from "../../review/ReviewStep.component";
 import { CheckoutStepTransition } from "./CheckoutStepTransition.component";
 import type { ShippingMethod } from "@/shared/constants/statuses";
-import type { Address, CartItem, CheckoutQuote } from "@/shared/api/types";
+import type {
+  Address,
+  AddressInput,
+  CartItem,
+  CheckoutQuote,
+} from "@/shared/api/types";
 import type { DeliveryAreaSummary } from "@/shared/utils/delivery/deliveryArea";
 import { useCheckoutStepCard } from "../../../hooks/page-view/useCheckoutStepCard.hook";
 import { CHECKOUT_STEP_CARD_STYLES } from "../../../styles/page-view/checkoutStepCard.styles";
@@ -28,10 +33,11 @@ interface CheckoutStepCardProps {
   isQuoteError?: boolean;
   quoteErrorMessage?: string;
   isPending: boolean;
-  isCreatingAddress?: boolean;
+  isSavingAddress?: boolean;
   groupedByVendor: Record<string, CartItem[]>;
   shippingReady: boolean;
   hasUnavailableItems?: boolean;
+  onStepClick: (step: number) => void;
   onSelectAddress: (id: string) => void;
   onSelectShipping: (vendorId: string, method: ShippingMethod) => void;
   onContinueToShipping: () => void;
@@ -44,7 +50,8 @@ interface CheckoutStepCardProps {
   onGiftMessageChange?: (giftMessage: string) => void;
   onContinueToReview: () => void;
   onPlaceOrder: () => void;
-  onCreateAddress: (body: Omit<Address, "id" | "userId">) => Promise<void>;
+  onCreateAddress: (body: AddressInput) => Promise<void>;
+  onUpdateAddress: (id: string, body: AddressInput) => Promise<void>;
 }
 
 export function CheckoutStepCard({
@@ -62,10 +69,11 @@ export function CheckoutStepCard({
   isQuoteError,
   quoteErrorMessage,
   isPending,
-  isCreatingAddress,
+  isSavingAddress,
   groupedByVendor,
   shippingReady,
   hasUnavailableItems,
+  onStepClick,
   onSelectAddress,
   onSelectShipping,
   onContinueToShipping,
@@ -79,7 +87,9 @@ export function CheckoutStepCard({
   onContinueToReview,
   onPlaceOrder,
   onCreateAddress,
+  onUpdateAddress,
 }: CheckoutStepCardProps) {
+  const handleBackToAddress = () => onStepClick(1);
   const { copy, pincode } = useCheckoutStepCard({
     step,
     addressId,
@@ -90,8 +100,8 @@ export function CheckoutStepCard({
     <section className={CHECKOUT_STEP_CARD_STYLES.card}>
       <motion.div
         key={step}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 0.28, ease: [0.2, 0, 0, 1] }}
       >
         <TextEyebrow>{copy.eyebrow}</TextEyebrow>
@@ -106,10 +116,11 @@ export function CheckoutStepCard({
                   addresses={addresses}
                   deliveryArea={deliveryArea}
                   selectedId={addressId}
-                  isCreating={isCreatingAddress}
+                  isSaving={isSavingAddress}
                   onSelect={onSelectAddress}
                   onContinue={onContinueToShipping}
                   onCreateAddress={onCreateAddress}
+                  onUpdateAddress={onUpdateAddress}
                 />
               </CheckoutStepTransition>
             )}
@@ -127,6 +138,7 @@ export function CheckoutStepCard({
                   canContinue={shippingReady}
                   onSelect={onSelectShipping}
                   onContinue={onContinueToPayment}
+                  onBack={handleBackToAddress}
                 />
               </CheckoutStepTransition>
             )}

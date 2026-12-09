@@ -18,6 +18,7 @@ export function useProductDetail() {
     onRetry: retryProduct,
     categories,
     settings,
+    cart,
     basePrice,
     selection,
     resolvedVariantId,
@@ -28,13 +29,16 @@ export function useProductDetail() {
   } = useProductDetailData();
   const { isWishlisted, toggle } = useWishlistToggle(product?.id);
   const isAuthenticated = useAuthStore((s) => Boolean(s.accessToken));
-  const gallery = useProductDetailGallery(resolvedVariantId, maxQuantity);
-  const { isAddingToCart, handleAddToCart } = useProductDetailActions({
-    resolvedVariantId,
-    needsOptionSelection,
-    variantUnavailable,
-    maxQuantity,
-  });
+  const gallery = useProductDetailGallery(resolvedVariantId);
+  const { cartControl, isAddingToCart, handleAddToCart } =
+    useProductDetailActions({
+      cart,
+      canAddToCart,
+      resolvedVariantId,
+      needsOptionSelection,
+      variantUnavailable,
+      maxQuantity,
+    });
 
   useEffect(() => {
     if (!product) return;
@@ -64,13 +68,11 @@ export function useProductDetail() {
     toggleWishlist: toggle,
     selectedImage: gallery.selectedImage,
     setSelectedImage: gallery.setSelectedImage,
-    quantity: gallery.quantity,
-    setQuantity: gallery.handleQuantityChange,
-    maxQuantity,
     showStickyBar: gallery.showStickyBar,
     addSectionRef: gallery.addSectionRef,
     breadcrumbItems,
     isAddingToCart,
+    cartControl,
     canAddToCart,
     needsOptionSelection,
     variantUnavailable,

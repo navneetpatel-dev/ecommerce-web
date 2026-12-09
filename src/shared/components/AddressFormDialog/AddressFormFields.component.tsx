@@ -3,6 +3,7 @@
 import type { ChangeEvent } from "react";
 import { CheckboxField } from "@/shared/components/forms/CheckboxField.component";
 import { FormFieldFrame, FormSection } from "@/shared/components/forms";
+import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { LABELS } from "@/shared/constants/labels";
@@ -28,6 +29,9 @@ interface AddressFormFieldsProps {
   getError?: (field: keyof AddressFormValues) => string | undefined;
   locationStatus?: LocationCaptureStatus;
   onRetryLocation?: () => void;
+  pincodeError?: string;
+  pincodeHint?: string;
+  onRetryPincode?: () => void;
   onFieldInputChange: (event: ChangeEvent<HTMLInputElement>) => void;
   onDeliveryInstructionsChange: (
     event: ChangeEvent<HTMLTextAreaElement>,
@@ -44,6 +48,9 @@ export function AddressFormFields(props: AddressFormFieldsProps) {
     getError,
     locationStatus,
     onRetryLocation,
+    pincodeError,
+    pincodeHint,
+    onRetryPincode,
     onFieldInputChange,
     onDeliveryInstructionsChange,
   } = props;
@@ -140,7 +147,15 @@ export function AddressFormFields(props: AddressFormFieldsProps) {
         label={LABELS.addressPincode}
         htmlFor="shared-addr-pincode"
         required
-        error={fieldError("pincode")}
+        error={pincodeError ?? fieldError("pincode")}
+        hint={pincodeHint}
+        footerAction={
+          onRetryPincode ? (
+            <Button type="button" variant="link" onClick={onRetryPincode}>
+              {LABELS.retry}
+            </Button>
+          ) : undefined
+        }
       >
         <Input
           id="shared-addr-pincode"

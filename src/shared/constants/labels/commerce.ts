@@ -39,14 +39,20 @@ export const commerceLabels = {
   returnShippingFree: "Free return pickup",
   checkPincode: "Check",
   enterDeliveryPincode: "Enter pincode",
+  deliveryCheckHeading: "Check delivery",
+  deliveryPincodePlaceholder: "Pincode",
   deliveryPincodeHint:
     "Check delivery time and cash-on-delivery for your area.",
   invalidPincode: "Enter a valid 6-digit pincode",
+  deliveryPincodeNotFound: "Invalid pincode",
+  checkingAddressPincode: "Checking pincode…",
+  addressPincodeCheckFailed: "Could not verify the pincode.",
   deliveryEtaDays: "Arrives in {days}",
   deliveryEtaWithCost: "Arrives in {days} · ₹{amount}",
   deliveryEtaFree: "Arrives in {days} · free delivery",
   deliveryNotServiceable: "Not deliverable to this pincode",
-  deliveryCheckFailed: "Could not check delivery for this pincode.",
+  deliveryAddressNotDeliverable: "Not deliverable",
+  deliveryCheckFailed: "Could not check delivery. Select Check to try again.",
   deliveryAreaHeading: "Delivery area",
   deliveryAreaChange: "Change",
   deliveryAreaChecking: "Checking delivery to {pincode}…",
@@ -56,8 +62,7 @@ export const commerceLabels = {
   deliveryAreaNotServiceable:
     "Some items in your bag can’t be delivered to {pincode}.",
   deliveryAreaChangeToContinue: "Change the delivery area to continue.",
-  deliveryAreaChooseAnotherAddress:
-    "Choose a delivery address we serve, or change the delivery area.",
+  deliveryAreaChooseAnotherAddress: "Edit this address or choose another one.",
   deliveryAreaCheckHint:
     "Check delivery on a product page to see if we reach you.",
   cashOnDelivery: "Cash on delivery",

@@ -27,14 +27,14 @@ beforeAll(() => {
   }));
 });
 
-describe("the home banner's position", () => {
-  /** Thirteen dots are wider than a phone, so phones are told the position instead. */
-  it("is a counter on phones, with the dots from tablets up", async () => {
+describe("the home banner controls", () => {
+  it("keeps arrow navigation and desktop dots without pause or a numeric counter", async () => {
     render(<HeroSection slides={slides} autoplayMs={600_000} />);
 
-    const counter = screen.getByText("1 / 13").closest("p")!;
-    expect(counter).toHaveClass("md:hidden");
-    expect(counter).toHaveTextContent("Slide 1 of 13");
+    expect(screen.queryByText("1 / 13")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /pause slideshow|play slideshow/i }),
+    ).not.toBeInTheDocument();
     expect(screen.getByRole("group", { name: LABELS.chooseSlide })).toHaveClass(
       "hidden",
       "md:flex",
@@ -45,6 +45,9 @@ describe("the home banner's position", () => {
         .setup()
         .click(screen.getAllByRole("button", { name: /next/i })[0]!),
     );
-    expect(screen.getByText("2 / 13")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Slide 2 of 13" }),
+    ).toHaveAttribute("aria-current", "true");
+    expect(screen.queryByText("2 / 13")).not.toBeInTheDocument();
   });
 });

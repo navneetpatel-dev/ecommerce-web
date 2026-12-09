@@ -1,8 +1,8 @@
-export const HEADER_ICON_BTN =
-  "relative !overflow-visible [&_svg]:!size-5 max-sm:h-9 max-sm:w-9 max-sm:min-h-9 max-sm:max-h-9";
+export const HEADER_ICON_BTN = "relative !overflow-visible [&_svg]:!size-5";
 
-/** Room on the right for the wallet amount, which is wider than its icon. */
-export const HEADER_WALLET_BTN = "mr-4";
+/** Phones lay out the icon and amount together. The desktop badge overhangs. */
+export const HEADER_WALLET_BTN =
+  "max-sm:w-auto max-sm:min-w-11 max-sm:px-0 sm:mr-4";
 
 /**
  * Box geometry of the account menu trigger, shared with its skeleton so the two

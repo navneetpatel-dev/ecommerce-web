@@ -50,6 +50,7 @@ export function CardControls({
           <CardQuantityControl
             value={cartQuantity}
             max={maxQuantity}
+            disabled={isAddingToCart}
             onChange={handleQuantityChange}
           />
         </motion.div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { motionSafeScrollBehavior } from "@/shared/utils/a11y/scrollMotion";
 import { Play } from "lucide-react";
 import type { ImageViewerItem } from "@/shared/types/imageViewer.types";
@@ -16,6 +16,7 @@ interface ImageGalleryThumbnailStripProps {
   images: readonly ImageViewerItem[];
   selectedIndex: number;
   onSelect: (index: number) => void;
+  onPreview?: (opener: HTMLButtonElement) => void;
   productName: string;
   orientation?: "horizontal" | "vertical" | "responsive";
   className?: string;
@@ -27,6 +28,7 @@ export function ImageGalleryThumbnailStrip({
   images,
   selectedIndex,
   onSelect,
+  onPreview,
   productName,
   orientation = "horizontal",
   className,
@@ -38,7 +40,9 @@ export function ImageGalleryThumbnailStrip({
   useEffect(() => {
     const strip = stripRef.current;
     if (!strip) return;
-    const selected = strip.querySelector<HTMLElement>('[aria-selected="true"]');
+    const selected = strip.querySelector<HTMLElement>(
+      '[aria-selected="true"], [aria-current="true"]',
+    );
     // Scroll the strip only — never the page (scrollIntoView would move the window too).
     if (selected)
       scrollWithinContainer(strip, selected, motionSafeScrollBehavior());
@@ -46,7 +50,11 @@ export function ImageGalleryThumbnailStrip({
 
   if (images.length <= 1) return null;
 
-  const selectThumb = (index: number) => () => onSelect(index);
+  const selectThumb =
+    (index: number) => (event: MouseEvent<HTMLButtonElement>) => {
+      onSelect(index);
+      onPreview?.(event.currentTarget);
+    };
 
   const isHorizontal =
     orientation === "horizontal" || orientation === "responsive";
@@ -54,7 +62,7 @@ export function ImageGalleryThumbnailStrip({
   return (
     <div
       ref={stripRef}
-      role="tablist"
+      role={onPreview ? "group" : "tablist"}
       aria-label={
         reviewMedia
           ? LABELS.reviewMediaViewerThumbs
@@ -75,10 +83,14 @@ export function ImageGalleryThumbnailStrip({
         <Button
           key={img.id}
           type="button"
-          role="tab"
+          role={onPreview ? undefined : "tab"}
+          aria-haspopup={onPreview ? "dialog" : undefined}
           variant="outline"
           size="icon-sm"
-          aria-selected={index === selectedIndex}
+          aria-selected={onPreview ? undefined : index === selectedIndex}
+          aria-current={
+            onPreview && index === selectedIndex ? "true" : undefined
+          }
           onClick={selectThumb(index)}
           className={cn(
             "relative shrink-0 overflow-hidden rounded-lg border p-0",

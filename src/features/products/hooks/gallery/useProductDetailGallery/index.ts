@@ -1,15 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { clampCartQuantity } from "@/shared/constants/cart/cart";
+import { useEffect, useRef, useState } from "react";
 
-export function useProductDetailGallery(
-  resolvedVariantId: string | null,
-  maxQuantity: number,
-) {
+export function useProductDetailGallery(resolvedVariantId: string | null) {
   const [selectedImage, setSelectedImage] = useState(0);
   const [galleryVariantId, setGalleryVariantId] = useState<string | null>(null);
-  const [quantity, setQuantity] = useState(1);
   const [showStickyBar, setShowStickyBar] = useState(false);
   const addSectionRef = useRef<HTMLDivElement>(null);
 
@@ -28,22 +23,9 @@ export function useProductDetailGallery(
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  if (quantity > maxQuantity) {
-    setQuantity(maxQuantity);
-  }
-
-  const handleQuantityChange = useCallback(
-    (qty: number) => {
-      setQuantity(Math.min(maxQuantity, clampCartQuantity(qty)));
-    },
-    [maxQuantity],
-  );
-
   return {
     selectedImage,
     setSelectedImage,
-    quantity,
-    handleQuantityChange,
     showStickyBar,
     addSectionRef,
   };

@@ -73,7 +73,10 @@ export function ProductEligibleOffers({
           </p>
         </div>
         <span className={productEligibleOffersStyles.countBadge}>
-          {offersCountLabel}
+          <span aria-hidden>{offers.length}</span>
+          <span className={productEligibleOffersStyles.srOnly}>
+            {offersCountLabel}
+          </span>
         </span>
       </div>
 

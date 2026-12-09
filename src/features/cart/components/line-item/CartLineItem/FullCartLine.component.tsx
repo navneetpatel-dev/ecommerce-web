@@ -60,7 +60,7 @@ export function FullCartLine(props: FullCartLineProps) {
         <div className={styles.fullHeaderRow}>
           <div className={styles.fullHeaderInfo}>
             <Link
-              href={PATHS.product(item.product.slug)}
+              href={PATHS.product(item.product.slug, item.variantId)}
               className={styles.fullTitle}
             >
               {item.product.name}

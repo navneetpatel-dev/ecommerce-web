@@ -61,6 +61,7 @@ export const reports2Labels = {
   nextSlide: "Next slide",
   chooseSlide: "Choose a slide",
   slideOfTotal: "Slide {index} of {total}",
+  // Dev tabs can still render the old counter during a hot update.
   slidePosition: "{index} / {total}",
   productImageView: "{name} - view {index}",
   productDetailsTabs: "Product details",
@@ -168,6 +169,7 @@ export const reports2Labels = {
   couldNotLoadProfile: "Could not load your profile. Please try again.",
   newAddress: "New address",
   editAddress: "Edit address",
+  editNamedAddress: "Edit address at {address}",
   addressFormHint: "All fields marked required must be filled.",
   addressLine1: "Address line 1",
   addressLine2Optional: "Address line 2 (optional)",

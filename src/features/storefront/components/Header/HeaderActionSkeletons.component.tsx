@@ -22,7 +22,10 @@ export function StorefrontActionButtonsSkeleton() {
         className={cn(styles.iconButtonBoxDesktop, styles.iconButtonBox)}
         aria-hidden
       />
-      <Skeleton className={styles.iconButtonBox} aria-hidden />
+      <Skeleton
+        className={cn(styles.iconButtonBox, styles.walletButtonSkeleton)}
+        aria-hidden
+      />
     </>
   );
 }

@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/shared/utils/dom/cn";
 import { LABELS } from "@/shared/constants/labels";
+import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { breadcrumbStyles } from "../../styles/navigation/navigationComponents.styles";
 
 interface BreadcrumbItem {
@@ -12,6 +13,7 @@ interface BreadcrumbItem {
 interface BreadcrumbsProps {
   items: BreadcrumbItem[];
   className?: string;
+  compactOnMobile?: boolean;
 }
 
 /** Compact trail navigation — visually quieter than page title / body copy. */
@@ -54,7 +56,12 @@ function BreadcrumbEntry({
   );
 }
 
-export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
+export function Breadcrumbs({
+  items,
+  className,
+  compactOnMobile = false,
+}: BreadcrumbsProps) {
+  const parent = compactOnMobile ? items.at(-2) : undefined;
   const entries = items.map((item, i) => (
     <BreadcrumbEntry
       key={`${item.label}-${i}`}
@@ -69,7 +76,23 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
       aria-label={LABELS.breadcrumb}
       className={cn(breadcrumbStyles.nav, className)}
     >
-      {entries}
+      {parent?.href ? (
+        <>
+          <Link href={parent.href} className={breadcrumbStyles.parentLink}>
+            <ChevronLeft className={breadcrumbStyles.parentIcon} aria-hidden />
+            <span className={breadcrumbStyles.parentLabel}>
+              {formatLabel(LABELS.backToBreadcrumbParent, {
+                name: parent.label,
+              })}
+            </span>
+          </Link>
+          <div className={cn(breadcrumbStyles.nav, breadcrumbStyles.fullTrail)}>
+            {entries}
+          </div>
+        </>
+      ) : (
+        entries
+      )}
     </nav>
   );
 }

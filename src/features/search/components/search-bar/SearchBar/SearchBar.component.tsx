@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FocusEvent } from "react";
 import { cn } from "@/shared/utils/dom/cn";
 import type { SearchPanelLayout } from "../../../constants/search/index";
 import type { SearchSuggestion } from "../../../types/search/index";
@@ -35,6 +35,7 @@ interface SearchBarProps {
   onKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => void;
   onSubmit: (event: React.FormEvent) => void;
   onSelect: (suggestion: SearchSuggestion) => void;
+  onPreview: (suggestion: SearchSuggestion) => void;
 }
 
 export function SearchBar({
@@ -59,12 +60,16 @@ export function SearchBar({
   onKeyDown,
   onSubmit,
   onSelect,
+  onPreview,
 }: SearchBarProps) {
   const isInline = panelLayout === "inline";
   const overlayDropdown = !isInline && !flush;
   const [shellExpanded, setShellExpanded] = useState(false);
 
   const handleExitComplete = () => setShellExpanded(false);
+  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) onBlur();
+  };
 
   // Latch the shell open while the panel is shown (during render — the shell
   // stays expanded through the exit animation, collapsed by onExitComplete).
@@ -73,7 +78,11 @@ export function SearchBar({
   }
 
   return (
-    <div className={cn(flush ? styles.rootFlush : styles.root, className)}>
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- Observe focus leaving the search controls.
+    <div
+      className={cn(flush ? styles.rootFlush : styles.root, className)}
+      onBlur={handleBlur}
+    >
       {shellExpanded && overlayDropdown ? (
         <div className={styles.placeholderSpacer} aria-hidden />
       ) : null}
@@ -96,7 +105,6 @@ export function SearchBar({
           inputRef={inputRef}
           onTermChange={onTermChange}
           onFocus={onFocus}
-          onBlur={onBlur}
           onKeyDown={onKeyDown}
           onSubmit={onSubmit}
         />
@@ -114,6 +122,7 @@ export function SearchBar({
             onSelectRecent={onSelectRecent}
             onClearRecent={onClearRecent}
             onSelect={onSelect}
+            onPreview={onPreview}
             onExitComplete={handleExitComplete}
           />
         </div>

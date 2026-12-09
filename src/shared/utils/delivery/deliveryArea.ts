@@ -6,6 +6,7 @@ import { formatInrAmount } from "@/shared/utils/formatting/orderFormat";
 export interface DeliveryAreaStatus {
   /** True once the check has answered for this area (a failed check leaves it false). */
   known: boolean;
+  invalidPincode?: boolean;
   serviceable: boolean;
   /** Vendors in the basket that do not deliver to the pincode. */
   unserviceableVendorIds: string[];
@@ -52,7 +53,11 @@ export function isDeliveryAreaBlocked(
 /** Turns the serviceability answer into what the funnel gates and labels on. */
 export function resolveDeliveryAreaStatus(
   serviceability: PincodeServiceability | undefined,
+  invalidPincode = false,
 ): DeliveryAreaStatus {
+  if (invalidPincode) {
+    return { ...UNKNOWN_DELIVERY_STATUS, known: true, invalidPincode: true };
+  }
   if (!serviceability) return UNKNOWN_DELIVERY_STATUS;
 
   const served = serviceability.vendors.filter((vendor) => vendor.serviceable);

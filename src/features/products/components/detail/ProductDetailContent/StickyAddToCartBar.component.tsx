@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/shared/components/ui/button";
-import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
+import { PurchaseActions } from "./PurchaseActions.component";
+import type { ProductCartControl } from "../../../types/detail/types";
 import { MoneyAmount } from "@/shared/components/display/MoneyAmount.component";
 import { PRODUCT_DETAIL_CONTENT_STYLES } from "../../../styles/detail/productDetailContent.styles";
 
@@ -13,8 +13,8 @@ interface StickyAddToCartBarProps {
   addToCartHint: string;
   addLabel: string;
   isAddingToCart?: boolean;
-  quantity: number;
-  onAddToCart?: (quantity: number) => void;
+  cartControl?: ProductCartControl;
+  onAddToCart?: () => void;
 }
 
 export function StickyAddToCartBar({
@@ -25,18 +25,16 @@ export function StickyAddToCartBar({
   addToCartHint,
   addLabel,
   isAddingToCart,
-  quantity,
+  cartControl,
   onAddToCart,
 }: StickyAddToCartBarProps) {
-  const handleAddToCartClick = () => {
-    if (addDisabled) return;
-    onAddToCart?.(quantity);
-  };
-
   if (!visible) return null;
 
   return (
-    <div className={PRODUCT_DETAIL_CONTENT_STYLES.stickyBarRoot}>
+    <div
+      data-sticky-purchase-bar
+      className={PRODUCT_DETAIL_CONTENT_STYLES.stickyBarRoot}
+    >
       <div className={PRODUCT_DETAIL_CONTENT_STYLES.stickyBarRow}>
         <div className={PRODUCT_DETAIL_CONTENT_STYLES.stickyBarInfo}>
           <p className={PRODUCT_DETAIL_CONTENT_STYLES.stickyBarTitle}>
@@ -46,21 +44,15 @@ export function StickyAddToCartBar({
             <MoneyAmount value={displayPrice} />
           </p>
         </div>
-        <DisabledActionHint
-          disabled={addDisabled}
-          message={addToCartHint}
-          className={PRODUCT_DETAIL_CONTENT_STYLES.stickyBarActionWrapper}
-        >
-          <Button
-            size="lg"
-            className={PRODUCT_DETAIL_CONTENT_STYLES.stickyBarButton}
-            disabled={addDisabled}
-            onClick={handleAddToCartClick}
-            loading={isAddingToCart}
-          >
-            {addLabel}
-          </Button>
-        </DisabledActionHint>
+        <PurchaseActions
+          className={PRODUCT_DETAIL_CONTENT_STYLES.stickyBarActionSlot}
+          cartControl={cartControl}
+          addDisabled={addDisabled}
+          addToCartHint={addToCartHint}
+          addToCartLabel={addLabel}
+          isAddingToCart={isAddingToCart}
+          onAddToCart={onAddToCart}
+        />
       </div>
     </div>
   );

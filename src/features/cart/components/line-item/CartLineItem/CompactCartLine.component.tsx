@@ -63,7 +63,7 @@ export function CompactCartLine(props: CompactCartLineProps) {
       <div className={styles.compactGrid}>
         <div className="min-w-0">
           <Link
-            href={PATHS.product(item.product.slug)}
+            href={PATHS.product(item.product.slug, item.variantId)}
             className={styles.compactTitle}
           >
             {item.product.name}

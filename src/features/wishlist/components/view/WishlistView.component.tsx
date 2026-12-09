@@ -10,10 +10,8 @@ import { PaginationContainer } from "@/shared/containers/navigation/PaginationCo
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
-import { wishlistPriceDropLabels } from "@/shared/constants/labels/wishlistPriceDrop";
 import { UNAVAILABLE_REASON } from "@/shared/constants/statuses";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
-import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import type { WishlistPageItem } from "../../hooks/view/useWishlistPage.hook";
 import type { UnavailableReason } from "@/shared/constants/statuses";
 import { wishlistViewStyles as styles } from "../../styles/view/wishlistView.styles";
@@ -70,7 +68,7 @@ export function WishlistView(props: WishlistViewProps) {
         </p>
       ) : null}
       <div className={styles.grid}>
-        {items.map(({ wishlistItem, product, isAvailable }) => {
+        {items.map(({ wishlistItem, product, isAvailable, priceNote }) => {
           if (
             wishlistItem.unavailableReason ===
             UNAVAILABLE_REASON.VARIANT_REMOVED
@@ -115,30 +113,15 @@ export function WishlistView(props: WishlistViewProps) {
             );
           }
 
-          const dropAmount = wishlistItem.priceDropAmount;
-
           return (
-            <div key={product.id} className={styles.availableCard}>
-              <ProductCardContainer
-                product={product}
-                quickAddLabel={LABELS.moveToCart}
-                moveFromWishlist
-                showWishlist
-              />
-              {dropAmount != null ? (
-                <div className={styles.priceDropBadgeWrapper}>
-                  <Badge variant="success" className={styles.badge}>
-                    {wishlistPriceDropLabels.wishlistPriceDropped} ·{" "}
-                    {formatLabel(
-                      wishlistPriceDropLabels.wishlistPriceDropSaved,
-                      {
-                        amount: formatInr(dropAmount),
-                      },
-                    )}
-                  </Badge>
-                </div>
-              ) : null}
-            </div>
+            <ProductCardContainer
+              key={product.id}
+              product={product}
+              priceNote={priceNote}
+              quickAddLabel={LABELS.moveToCart}
+              moveFromWishlist
+              showWishlist
+            />
           );
         })}
       </div>

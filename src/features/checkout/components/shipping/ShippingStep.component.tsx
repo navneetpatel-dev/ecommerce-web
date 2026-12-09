@@ -1,10 +1,8 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import type { CartItem, VendorBreakdown } from "@/shared/api/types";
 import type { ShippingMethod } from "@/shared/constants/statuses";
-import { Button } from "@/shared/components/ui/button";
-import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
+import { CheckoutStepActions } from "../page-view/CheckoutStepActions.component";
 import { LABELS } from "@/shared/constants/labels";
 import { useShippingStep } from "../../hooks/shipping/useShippingStep.hook";
 import { ShippingCardsList } from "./ShippingCardsList.component";
@@ -18,6 +16,7 @@ interface ShippingStepProps {
   canContinue: boolean;
   onSelect: (vendorId: string, method: ShippingMethod) => void;
   onContinue: () => void;
+  onBack: () => void;
 }
 
 export function ShippingStep({
@@ -28,6 +27,7 @@ export function ShippingStep({
   canContinue,
   onSelect,
   onContinue,
+  onBack,
 }: ShippingStepProps) {
   const {
     vendors,
@@ -76,28 +76,19 @@ export function ShippingStep({
         onSelect={onSelect}
       />
 
-      <DisabledActionHint
+      <CheckoutStepActions
+        back={{ label: LABELS.backToAddress, onClick: onBack }}
+        label={LABELS.continueToPayment}
+        onContinue={onContinue}
         disabled={!canContinueWithRates}
-        message={
+        disabledHint={
           isRateLookupPending
             ? LABELS.checkingDeliveryOptions
             : hasUnservableVendor
               ? LABELS.noRateForSelectedMethodHint
               : "Select a shipping method for each vendor to continue."
         }
-        className={SHIPPING_STEP_STYLES.actionHint}
-      >
-        <Button
-          size="lg"
-          onClick={onContinue}
-          disabled={!canContinueWithRates}
-          fullWidth="mobile"
-          className={SHIPPING_STEP_STYLES.continueButton}
-        >
-          {LABELS.continueToPayment}
-          <ArrowRight size={16} />
-        </Button>
-      </DisabledActionHint>
+      />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { LABELS } from "@/shared/constants/labels";
 import { EligibleOfferItem } from "../EligibleOfferItem.component";
 
 describe("EligibleOfferItem", () => {
@@ -33,11 +34,13 @@ describe("EligibleOfferItem", () => {
 
     expect(writeTextMock).toHaveBeenCalledWith("FESTIVE25");
     await waitFor(() => {
-      expect(screen.getByText("COPIED")).toBeDefined();
+      expect(screen.getByRole("status")).toHaveTextContent(
+        LABELS.offerCodeCopied,
+      );
+      expect(copyBtn).toHaveTextContent("FESTIVE25");
     });
   });
 
-  /** On a narrow phone the saving moves to its own line instead of running over the code. */
   it("lets a long saving wrap, and never cuts the offer's name short", () => {
     render(
       <EligibleOfferItem
@@ -53,8 +56,14 @@ describe("EligibleOfferItem", () => {
       />,
     );
 
-    expect(screen.getByRole("listitem")).toHaveClass("flex-wrap");
-    expect(screen.getByText(/Save ₹250/)).not.toHaveClass("shrink-0");
+    const detail = screen.getByText(/Save ₹250/);
+    const copyButton = screen.getByRole("button", {
+      name: /copy coupon code/i,
+    });
+    expect(detail.compareDocumentPosition(copyButton)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(copyButton).toHaveClass("min-h-11");
     expect(screen.getByText("Buy one, get one")).not.toHaveClass("truncate");
   });
 });

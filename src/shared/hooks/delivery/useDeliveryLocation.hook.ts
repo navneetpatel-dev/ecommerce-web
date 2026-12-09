@@ -7,6 +7,8 @@ import {
   serviceabilityKeys,
 } from "@/shared/api/serviceability.api";
 import { useDeliveryLocationStore } from "@/shared/stores/delivery-location/deliveryLocation.store";
+import { ERROR_CODES } from "@/shared/constants/http/errors";
+import { isApiErrorCode } from "@/shared/types/apiError.types";
 import { resolveDeliveryAreaStatus } from "@/shared/utils/delivery/deliveryArea";
 
 /**
@@ -51,7 +53,7 @@ export function useDeliveryServiceability(vendorIds: string[]) {
   const enabled = Boolean(pincode) && sortedVendorIds.length > 0;
 
   const query = useQuery({
-    queryKey: serviceabilityKeys.check(pincode ?? "", sortedVendorIds),
+    queryKey: serviceabilityKeys.check(pincode ?? "", sortedVendorIds, state),
     queryFn: () =>
       serviceabilityApi.check(pincode!, { state, vendorIds: sortedVendorIds }),
     enabled,
@@ -59,7 +61,10 @@ export function useDeliveryServiceability(vendorIds: string[]) {
     retry: false,
   });
 
-  const status = resolveDeliveryAreaStatus(query.data);
+  const status = resolveDeliveryAreaStatus(
+    query.data,
+    isApiErrorCode(query.error, ERROR_CODES.PINCODE_INVALID),
+  );
 
   return {
     pincode,

@@ -42,6 +42,14 @@ export function DeliveryServiceabilityNotice({
     ) : null;
   }
 
+  if (status.invalidPincode) {
+    return (
+      <p className={cn(deliveryAreaStyles.noticeDanger, className)}>
+        {LABELS.deliveryPincodeNotFound}
+      </p>
+    );
+  }
+
   if (!status.serviceable) {
     return (
       <p className={cn(deliveryAreaStyles.noticeDanger, className)}>

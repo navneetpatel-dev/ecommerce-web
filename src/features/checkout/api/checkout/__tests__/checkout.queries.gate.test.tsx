@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
-import { renderHook, waitFor } from "@testing-library/react";
+import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
-import type { CurrentUser } from "@/shared/api/types";
+import type { Address, CurrentUser } from "@/shared/api/types";
 import { checkoutApi } from "../checkout.api";
-import { useAddresses } from "../checkout.queries";
+import { checkoutKeys, useAddresses } from "../checkout.queries";
+import { usersApi } from "@/features/users";
+import { useCheckoutStore } from "../../../store/checkout.store";
 import { useCheckoutAddresses } from "../../../hooks/address/useCheckoutAddresses.hook";
 
 vi.mock("../checkout.api", () => ({
@@ -22,8 +24,11 @@ vi.mock("@/features/cart", () => ({
   groupItemsByVendor: () => ({}),
 }));
 
+const { setDeliveryLocation } = vi.hoisted(() => ({
+  setDeliveryLocation: vi.fn(),
+}));
 vi.mock("@/shared/hooks/delivery/useDeliveryLocation.hook", () => ({
-  useDeliveryLocation: () => ({ setDeliveryLocation: vi.fn() }),
+  useDeliveryLocation: () => ({ setDeliveryLocation }),
   useDeliveryServiceability: () => ({ isLoading: false }),
 }));
 
@@ -41,10 +46,9 @@ const customer: CurrentUser = {
   emailVerified: true,
 };
 
-function makeWrapper() {
-  const client = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
-  });
+function makeWrapper(
+  client = new QueryClient({ defaultOptions: { queries: { retry: false } } }),
+) {
   function Wrapper({ children }: { children: ReactNode }) {
     return (
       <QueryClientProvider client={client}>{children}</QueryClientProvider>
@@ -56,12 +60,16 @@ function makeWrapper() {
 describe("saved addresses wait for the access token", () => {
   beforeEach(() => {
     vi.mocked(checkoutApi.getAddresses).mockReset();
+    setDeliveryLocation.mockClear();
+    useCheckoutStore.getState().resetCheckout();
     useAuthStore.setState({
       accessToken: null,
       currentUser: null,
       authBootstrapped: false,
     });
   });
+
+  afterEach(() => vi.restoreAllMocks());
 
   it("does not ask for addresses when only a snapshot is hydrated", async () => {
     useAuthStore.setState({ currentUser: customer });
@@ -123,5 +131,72 @@ describe("saved addresses wait for the access token", () => {
     await waitFor(() => {
       expect(result.current.isLoadingAddresses).toBe(false);
     });
+  });
+
+  it("refreshes the selected delivery area, shipping methods and checkout quote after an edit", async () => {
+    let address: Address = {
+      id: "saved",
+      userId: customer.id,
+      line1: "721 Church Street",
+      line2: null,
+      city: "Jaipur",
+      state: "Rajasthan",
+      country: "India",
+      pincode: "302609",
+      isDefault: true,
+    };
+    vi.mocked(checkoutApi.getAddresses).mockImplementation(async () => [
+      address,
+    ]);
+    const update = vi
+      .spyOn(usersApi, "updateAddress")
+      .mockImplementation(async (_id, body) => {
+        address = { ...address, ...body };
+        return address;
+      });
+    useAuthStore.setState({
+      accessToken: "token",
+      authBootstrapped: true,
+      currentUser: customer,
+    });
+
+    const queryClient = new QueryClient();
+    const quoteKey = checkoutKeys.quote({
+      addressId: address.id,
+      shippingMethodByVendor: { vendor: "EXPRESS" },
+      walletAmountToUse: 0,
+    });
+    queryClient.setQueryData(quoteKey, {});
+    const { result } = renderHook(() => useCheckoutAddresses(), {
+      wrapper: makeWrapper(queryClient),
+    });
+    await waitFor(() =>
+      expect(setDeliveryLocation).toHaveBeenCalledWith("302609", "Rajasthan"),
+    );
+    act(() =>
+      useCheckoutStore.getState().setShippingMethod("vendor", "EXPRESS"),
+    );
+
+    await act(() =>
+      result.current.onUpdateAddress(address.id, {
+        ...address,
+        pincode: "302001",
+      }),
+    );
+
+    expect(update).toHaveBeenCalledWith(
+      "saved",
+      expect.objectContaining({ pincode: "302001" }),
+    );
+    expect(result.current.addressId).toBe("saved");
+    await waitFor(() => {
+      expect(result.current.addresses?.[0]?.pincode).toBe("302001");
+      expect(setDeliveryLocation).toHaveBeenLastCalledWith(
+        "302001",
+        "Rajasthan",
+      );
+    });
+    expect(useCheckoutStore.getState().shippingMethodByVendor).toEqual({});
+    expect(queryClient.getQueryState(quoteKey)?.isInvalidated).toBe(true);
   });
 });

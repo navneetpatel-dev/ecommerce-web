@@ -26,14 +26,10 @@ export const heroSectionStyles = {
   mobilePrev: "absolute bottom-5 left-3 z-20 md:hidden",
   mobileNext: "absolute bottom-5 right-3 z-20 md:hidden",
   dots: "absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-1 md:flex",
-  // Phones have no room for a dot per slide between the arrows: the position is written instead.
-  counter:
-    "absolute bottom-5 left-1/2 z-20 flex h-11 -translate-x-1/2 items-center whitespace-nowrap rounded-full bg-black/55 px-4 text-body-sm font-medium tabular-nums text-white backdrop-blur-md md:hidden",
   dotButton:
     "inline-flex h-8 w-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
   dot: "h-2 w-2 rounded-full bg-white/50 shadow-elevation-1 transition-all motion-reduce:transition-none",
   dotActive: "w-5 bg-white",
-  mobilePause: "absolute bottom-20 right-3 z-20 md:hidden",
   copyContainer: "max-w-xl",
   eyebrow:
     "text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-white/70",

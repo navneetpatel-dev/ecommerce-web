@@ -3,7 +3,6 @@
 import { useState, useMemo } from "react";
 import { useUrlTabState } from "@/shared/hooks/navigation/useUrlTabState.hook";
 import { LABELS } from "@/shared/constants/labels";
-import { cartLineQuantityMax } from "@/shared/constants/cart/cart";
 import { WARRANTY_TYPE } from "@/shared/constants/statuses";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import { resolveVariantPricing } from "../../utils/detail/variantPricing";
@@ -11,15 +10,12 @@ import { DETAIL_TABS } from "../../utils/detail/detailTabs";
 import {
   getAddToCartHint,
   getAddToCartLabel,
-  getQuantityDisabledHint,
-  getStickyAddLabel,
 } from "../../constants/detail/labels";
 import type { ProductDetailContentProps } from "../../types/detail/types";
 
 interface UseProductDetailContentParams {
   product: ProductDetailContentProps["product"];
   variantSelection: ProductDetailContentProps["variantSelection"];
-  maxQuantity?: number;
   canAddToCart?: boolean;
   needsOptionSelection?: boolean;
   variantUnavailable?: boolean;
@@ -32,7 +28,6 @@ interface UseProductDetailContentParams {
 export function useProductDetailContent({
   product,
   variantSelection,
-  maxQuantity,
   canAddToCart = true,
   needsOptionSelection = false,
   variantUnavailable = false,
@@ -60,7 +55,6 @@ export function useProductDetailContent({
     [product, variantSelection],
   );
 
-  const quantityMax = maxQuantity ?? cartLineQuantityMax(displayStock);
   // A real choice with nothing left: offer Notify me instead of a dead Add button.
   const isSoldOut =
     !needsOptionSelection && !variantUnavailable && displayStock === 0;
@@ -68,13 +62,6 @@ export function useProductDetailContent({
     !canAddToCart || deliveryBlocked || resolvedVariant?.aboveMrp,
   );
   const addDisabled = Boolean(purchaseBlocked || isAddingToCart);
-  const quantityDisabled = purchaseBlocked;
-
-  const quantityDisabledHint = getQuantityDisabledHint({
-    needsOptionSelection,
-    variantUnavailable,
-    canAddToCart,
-  });
 
   const reviewCount = product.reviewCount ?? 0;
   const avgRating = product.avgRating ?? 0;
@@ -97,12 +84,6 @@ export function useProductDetailContent({
     displayStock,
   });
 
-  const stickyAddLabel = getStickyAddLabel(
-    needsOptionSelection,
-    variantUnavailable,
-    formattedPrice,
-  );
-
   const addToCartHint = getAddToCartHint({
     needsOptionSelection,
     variantUnavailable,
@@ -124,11 +105,8 @@ export function useProductDetailContent({
     detailTab,
     setDetailTab,
     displayStock,
-    quantityMax,
     addDisabled,
     isSoldOut,
-    quantityDisabled,
-    quantityDisabledHint,
     reviewCount,
     avgRating,
     displayPrice,
@@ -142,7 +120,6 @@ export function useProductDetailContent({
     sellerScore,
     categoryName,
     addToCartLabel,
-    stickyAddLabel,
     addToCartHint,
     isStickyBarVisible,
     handleReviewsClick,

@@ -7,9 +7,9 @@ import { useProductDetailSelection } from "../useProductDetailSelection.hook";
 import { useCategories } from "@/features/categories";
 import { usePublicSettings } from "@/shared/hooks/usePublicSettings.hook";
 import { resolveQueryDetailState } from "@/shared/utils/resolveQueryDetailState";
-
-/** Query key that keeps the chosen variant in the product URL. */
-export const VARIANT_QUERY_PARAM = "variant";
+import { findProductCartItem, useCart } from "@/features/cart";
+import { VARIANT_QUERY_PARAM } from "@/shared/constants/paths/paths";
+import { useAuthStore } from "@/shared/stores/auth/auth.store";
 
 export function useProductDetailData() {
   const params = useParams<{ slug: string }>();
@@ -24,6 +24,16 @@ export function useProductDetailData() {
     isError,
   } = resolveQueryDetailState(productQuery, { enabled: Boolean(slug) });
   const refetch = productQuery.refetch;
+  const authBootstrapped = useAuthStore((state) => state.authBootstrapped);
+  const cartQuery = useCart();
+  const cart = cartQuery.isPlaceholderData ? undefined : cartQuery.data;
+  const waitingForCart =
+    !authBootstrapped ||
+    (cartQuery.isEnabled &&
+      (cartQuery.isPending || cartQuery.isPlaceholderData));
+  const cartVariantId = product
+    ? findProductCartItem(cart, product.id)?.variantId
+    : undefined;
   const { data: categories = [] } = useCategories({
     enabled: Boolean(product),
   });
@@ -38,21 +48,24 @@ export function useProductDetailData() {
     needsOptionSelection,
     variantUnavailable,
     canAddToCart,
-  } = useProductDetailSelection(product, { initialVariantId: urlVariantId });
+  } = useProductDetailSelection(product, {
+    initialVariantId: urlVariantId ?? cartVariantId,
+  });
 
   // Keep the chosen variant in the URL so reload and shared links keep it.
   const chosenVariantId = selection.selectedVariant?.id ?? null;
   useEffect(() => {
-    if (!chosenVariantId || variants.length < 2) return;
+    if (waitingForCart || !chosenVariantId || variants.length < 2) return;
     const url = new URL(window.location.href);
     if (url.searchParams.get(VARIANT_QUERY_PARAM) === chosenVariantId) return;
     url.searchParams.set(VARIANT_QUERY_PARAM, chosenVariantId);
     window.history.replaceState(window.history.state, "", url);
-  }, [chosenVariantId, variants.length]);
+  }, [waitingForCart, chosenVariantId, variants.length]);
 
   return {
     product,
-    isLoading,
+    isLoading: isLoading || (Boolean(product) && waitingForCart),
+    cart,
     isProductEmpty,
     isError,
     onRetry: () => void refetch(),

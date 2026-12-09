@@ -33,16 +33,12 @@ export function ProductBuyBoxColumn({
   variantUnavailable,
   canAddToCart,
   variantSelection,
-  quantity,
-  onQuantityChange,
-  quantityMax,
-  quantityDisabled,
-  quantityDisabledHint,
   addDisabled,
   isSoldOut,
   addToCartHint,
   addToCartLabel,
   isAddingToCart,
+  cartControl,
   onDeliveryBlockedChange,
   isWishlisted,
   onToggleWishlist,
@@ -124,17 +120,13 @@ export function ProductBuyBoxColumn({
           codMinOrderValue={product.codMinOrderValue}
           codMaxOrderValue={product.codMaxOrderValue}
           onDeliveryBlockedChange={onDeliveryBlockedChange}
-          quantity={quantity}
-          onQuantityChange={onQuantityChange}
-          quantityMax={quantityMax}
-          quantityDisabled={quantityDisabled}
-          quantityDisabledHint={quantityDisabledHint}
           addDisabled={addDisabled}
           offSale={Boolean(resolvedVariant?.aboveMrp)}
           isSoldOut={isSoldOut}
           addToCartHint={addToCartHint}
           addToCartLabel={addToCartLabel}
           isAddingToCart={isAddingToCart}
+          cartControl={cartControl}
           isWishlisted={isWishlisted}
           onToggleWishlist={onToggleWishlist}
           onAddToCart={onAddToCart}

@@ -25,7 +25,7 @@ export function CheckoutPage() {
       isPaymentOverlayOpen={checkout.isPaymentOverlayOpen}
       paymentNotice={checkout.paymentNotice}
       onClearPaymentNotice={checkout.clearPaymentNotice}
-      isCreatingAddress={checkout.isCreatingAddress}
+      isSavingAddress={checkout.isSavingAddress}
       groupedByVendor={checkout.groupedByVendor}
       deliveryArea={checkout.deliveryArea}
       subtotal={checkout.subtotal}
@@ -49,6 +49,7 @@ export function CheckoutPage() {
       onContinueToReview={checkout.onContinueToReview}
       onPlaceOrder={checkout.onPlaceOrder}
       onCreateAddress={checkout.onCreateAddress}
+      onUpdateAddress={checkout.onUpdateAddress}
     />
   );
 }

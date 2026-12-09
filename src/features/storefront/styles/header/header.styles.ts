@@ -14,15 +14,15 @@ export const headerStyles = {
   brandNameSolid: "text-brand",
   spacer: "hidden flex-1 xl:block",
   actionsNav:
-    "ml-auto flex shrink-0 items-center gap-2 overflow-visible min-[360px]:gap-4",
+    "ml-auto flex shrink-0 items-center gap-1 overflow-visible sm:gap-4",
 
-  // The amount starts just off the icon, like every other count pill.
-  walletAnchor: "max-lg:mr-0",
+  walletAnchor: "max-lg:mr-0 max-sm:size-auto max-sm:gap-1",
   walletAmount:
-    "pointer-events-none absolute -top-2 left-[calc(100%-4px)] whitespace-nowrap rounded-full bg-brand px-1 font-mono text-[0.625rem] font-medium leading-[0.875rem] text-paper tabular-nums",
+    "pointer-events-none absolute -top-2 left-[calc(100%-4px)] whitespace-nowrap rounded-full bg-brand px-1 font-mono text-[0.625rem] font-medium leading-[0.875rem] text-paper tabular-nums max-sm:static max-sm:max-w-12 max-sm:truncate max-sm:px-1 max-sm:leading-4",
 
   // Skeletons
-  iconButtonBox: "h-11 w-11 shrink-0 rounded-md max-sm:h-9 max-sm:w-9",
+  iconButtonBox: "h-11 w-11 shrink-0 rounded-md",
+  walletButtonSkeleton: "max-sm:w-18 sm:mr-4",
   iconButtonBoxDesktop: "hidden lg:block",
   skeletonPlaceholder: "invisible",
   skeletonOverlay: "absolute inset-0",

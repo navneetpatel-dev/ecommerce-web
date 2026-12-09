@@ -1,6 +1,6 @@
 import type { RefObject } from "react";
 import type { ProductDetail, ProductVariant } from "@/shared/api/types";
-import type { VariantSelectionProps } from "./types";
+import type { ProductCartControl, VariantSelectionProps } from "./types";
 
 export interface ProductBuyBoxColumnProps {
   product: ProductDetail;
@@ -24,20 +24,16 @@ export interface ProductBuyBoxColumnProps {
   variantUnavailable: boolean;
   canAddToCart: boolean;
   variantSelection: VariantSelectionProps;
-  quantity: number;
-  onQuantityChange: (quantity: number) => void;
-  quantityMax: number;
-  quantityDisabled: boolean;
-  quantityDisabledHint: string;
   addDisabled: boolean;
   isSoldOut: boolean;
   addToCartHint: string;
   addToCartLabel: string;
   isAddingToCart?: boolean;
+  cartControl?: ProductCartControl;
   onDeliveryBlockedChange: (blocked: boolean) => void;
   isWishlisted: boolean;
   onToggleWishlist: () => void;
-  onAddToCart?: (quantity: number) => void;
+  onAddToCart?: () => void;
   freeShippingThreshold?: number;
   returnWindowDays?: number | null;
   returnsAllowed?: boolean;

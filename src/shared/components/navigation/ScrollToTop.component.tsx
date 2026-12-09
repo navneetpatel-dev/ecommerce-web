@@ -14,13 +14,15 @@ export function ScrollToTop({ visible, onScrollToTop }: ScrollToTopProps) {
   return (
     <Button
       type="button"
-      variant="secondary"
+      variant="ghost"
       size="icon"
       onClick={onScrollToTop}
       className={scrollToTopStyles.button}
       aria-label={LABELS.backToTop}
     >
-      <ChevronUp size={24} className={scrollToTopStyles.icon} />
+      <span className={scrollToTopStyles.face} aria-hidden>
+        <ChevronUp size={16} />
+      </span>
     </Button>
   );
 }

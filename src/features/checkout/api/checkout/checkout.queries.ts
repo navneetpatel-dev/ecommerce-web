@@ -21,6 +21,8 @@ export type CheckoutQuoteInput = {
   paymentMethod?: string;
 };
 
+const checkoutQuoteKey = ["checkout", "quote"] as const;
+
 export const checkoutKeys = {
   addresses: ["addresses"] as const,
   shippingRates: (pincode: string, vendorId: string) =>
@@ -31,7 +33,8 @@ export const checkoutKeys = {
     variantId?: string | null,
     vendorId?: string | null,
   ) => ["shipping", "pdp", pincode, productId, variantId, vendorId] as const,
-  quote: (input: CheckoutQuoteInput) => ["checkout", "quote", input] as const,
+  quotes: checkoutQuoteKey,
+  quote: (input: CheckoutQuoteInput) => [...checkoutQuoteKey, input] as const,
 };
 
 function sortAddresses(list: Address[]) {

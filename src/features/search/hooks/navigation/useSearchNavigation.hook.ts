@@ -18,6 +18,10 @@ import type { SearchSuggestion } from "../../types/search/index";
 export function useSearchNavigation(onAfterSubmit?: () => void) {
   const [term, setTerm] = useState("");
   const [open, setOpen] = useState(false);
+  const [imagePreview, setImagePreview] = useState<{
+    name: string;
+    url: string;
+  } | null>(null);
   const [activeIndex, setActiveIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const debouncedTerm = useDebouncedValue(
@@ -49,6 +53,7 @@ export function useSearchNavigation(onAfterSubmit?: () => void) {
     setSyncedPathname(pathname);
     closeDropdown();
     setTerm("");
+    setImagePreview(null);
   }
   const handleSelect = useCallback(
     (suggestion: SearchSuggestion) => {
@@ -101,9 +106,22 @@ export function useSearchNavigation(onAfterSubmit?: () => void) {
     refreshRecentSearches();
   }, [refreshRecentSearches]);
 
+  const showImagePreview = (suggestion: SearchSuggestion) => {
+    const url = suggestion.imageUrl?.trim();
+    if (url) setImagePreview({ name: suggestion.name, url });
+  };
+  const handlePreviewOpenChange = (open: boolean) => {
+    if (!open) setImagePreview(null);
+  };
+  const restoreSearchFocus = (event: Event) => {
+    if (!inputRef.current?.isConnected) return;
+    event.preventDefault();
+    inputRef.current.focus({ preventScroll: true });
+  };
   const scheduleCloseDropdown = useCallback(() => {
-    window.setTimeout(() => closeDropdown(), SEARCH_DROPDOWN_CLOSE_MS);
-  }, [closeDropdown]);
+    if (imagePreview) return;
+    window.setTimeout(closeDropdown, SEARCH_DROPDOWN_CLOSE_MS);
+  }, [closeDropdown, imagePreview]);
 
   const handleKeyDown = useSuggestionKeyboardNav({
     open,
@@ -138,6 +156,10 @@ export function useSearchNavigation(onAfterSubmit?: () => void) {
     isFetching: canSuggest && isFetching,
     updateTerm,
     handleSelect,
+    imagePreview,
+    showImagePreview,
+    handlePreviewOpenChange,
+    restoreSearchFocus,
     handleSubmit,
     submitSearch,
     handleKeyDown,

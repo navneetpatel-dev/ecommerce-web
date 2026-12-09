@@ -37,6 +37,9 @@ export function AddressFormBody({
     formError,
     fieldErrors,
     getError,
+    pincodeError,
+    pincodeHint,
+    onRetryPincode,
     location,
     canSubmit,
     disableHint,
@@ -71,6 +74,9 @@ export function AddressFormBody({
           getError={getError}
           locationStatus={location.status}
           onRetryLocation={location.retry}
+          pincodeError={pincodeError}
+          pincodeHint={pincodeHint}
+          onRetryPincode={onRetryPincode}
           onFieldInputChange={handleFieldInputChange}
           onDeliveryInstructionsChange={handleDeliveryInstructionsChange}
         />

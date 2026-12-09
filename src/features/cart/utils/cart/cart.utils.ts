@@ -1,4 +1,9 @@
-import type { CartItem } from "@/shared/api/types";
+import type { Cart, CartItem } from "@/shared/api/types";
+
+/** The first cart line is the one represented by a product card's counter. */
+export function findProductCartItem(cart: Cart | undefined, productId: string) {
+  return cart?.items.find((item) => item.product.id === productId);
+}
 
 export function groupItemsByVendor(
   items: CartItem[],

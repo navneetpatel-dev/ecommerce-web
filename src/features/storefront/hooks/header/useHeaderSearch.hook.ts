@@ -14,7 +14,7 @@ export function useHeaderSearch(open: boolean, onClose: () => void) {
   }, [open]);
 
   const handleKeyDown = (event: KeyboardEvent) => {
-    if (event.key === "Escape") onClose();
+    if (event.key === "Escape" && !event.defaultPrevented) onClose();
   };
 
   return { containerRef, handleKeyDown };

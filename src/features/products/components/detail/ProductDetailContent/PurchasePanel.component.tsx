@@ -6,6 +6,7 @@ import { ProductDeliveryCheck } from "../../delivery-check/ProductDeliveryCheck.
 import { Heart } from "lucide-react";
 import { LABELS } from "@/shared/constants/labels";
 import { NotifyMeButton } from "@/features/stockAlerts";
+import type { ProductCartControl } from "../../../types/detail/types";
 import { PurchaseActions } from "./PurchaseActions.component";
 import { PRODUCT_DETAIL_CONTENT_STYLES } from "../../../styles/detail/productDetailContent.styles";
 
@@ -22,22 +23,18 @@ interface PurchasePanelProps {
   codMinOrderValue?: number;
   codMaxOrderValue?: number | null;
   onDeliveryBlockedChange: (blocked: boolean) => void;
-  quantity: number;
-  onQuantityChange: (quantity: number) => void;
-  quantityMax: number;
-  quantityDisabled: boolean;
-  quantityDisabledHint: string;
   addDisabled: boolean;
-  /** Nothing left of the chosen variant: hide quantity and Add, show Notify me. */
+  /** Nothing left of the chosen variant: hide Add to cart, show Notify me. */
   isSoldOut: boolean;
   /** The chosen variant is priced above its MRP: it cannot be bought, in stock or not. */
   offSale?: boolean;
   addToCartHint: string;
   addToCartLabel: string;
   isAddingToCart?: boolean;
+  cartControl?: ProductCartControl;
   isWishlisted: boolean;
   onToggleWishlist: () => void;
-  onAddToCart?: (quantity: number) => void;
+  onAddToCart?: () => void;
   productName: string;
   productUrl: string;
   imageUrl?: string;
@@ -60,17 +57,13 @@ export function PurchasePanel({
   codMinOrderValue,
   codMaxOrderValue,
   onDeliveryBlockedChange,
-  quantity,
-  onQuantityChange,
-  quantityMax,
-  quantityDisabled,
-  quantityDisabledHint,
   addDisabled,
   isSoldOut,
   offSale = false,
   addToCartHint,
   addToCartLabel,
   isAddingToCart,
+  cartControl,
   isWishlisted,
   onToggleWishlist,
   onAddToCart,
@@ -81,11 +74,36 @@ export function PurchasePanel({
   description,
   preview = false,
 }: PurchasePanelProps) {
-  const actionsQuantityMax = Math.max(quantityMax, 1);
-  const handleAddToCartClick = () => {
-    if (addDisabled) return;
-    onAddToCart?.(quantity);
-  };
+  const secondaryActions = preview ? null : (
+    <div className={PRODUCT_DETAIL_CONTENT_STYLES.secondaryActions}>
+      <Button
+        variant="outline"
+        size="icon"
+        className={PRODUCT_DETAIL_CONTENT_STYLES.wishlistButton}
+        onClick={onToggleWishlist}
+        aria-label={
+          isWishlisted ? LABELS.removeFromWishlist : LABELS.addToWishlist
+        }
+      >
+        <Heart
+          size={16}
+          className={
+            isWishlisted
+              ? PRODUCT_DETAIL_CONTENT_STYLES.heartWishlisted
+              : PRODUCT_DETAIL_CONTENT_STYLES.heartUnwishlisted
+          }
+        />
+      </Button>
+      <ShareButtonContainer
+        productId={productId}
+        title={productName}
+        url={productUrl}
+        imageUrl={imageUrl}
+        price={price}
+        description={description}
+      />
+    </div>
+  );
 
   return (
     <div
@@ -116,6 +134,21 @@ export function PurchasePanel({
         </div>
       ) : null}
 
+      <div className={PRODUCT_DETAIL_CONTENT_STYLES.actionRow}>
+        {cartControl || (!isSoldOut && !offSale) ? (
+          <PurchaseActions
+            className={PRODUCT_DETAIL_CONTENT_STYLES.purchaseActionSlot}
+            addDisabled={addDisabled}
+            addToCartHint={addToCartHint}
+            addToCartLabel={addToCartLabel}
+            isAddingToCart={isAddingToCart}
+            cartControl={cartControl}
+            onAddToCart={onAddToCart}
+          />
+        ) : null}
+        {secondaryActions}
+      </div>
+
       {preview ? null : (
         <ProductDeliveryCheck
           productId={productId}
@@ -128,53 +161,6 @@ export function PurchasePanel({
           onBlockedChange={onDeliveryBlockedChange}
         />
       )}
-
-      <div className={PRODUCT_DETAIL_CONTENT_STYLES.actionRow}>
-        {isSoldOut || offSale ? null : (
-          <PurchaseActions
-            quantity={quantity}
-            onQuantityChange={onQuantityChange}
-            quantityMax={actionsQuantityMax}
-            quantityDisabled={quantityDisabled}
-            quantityDisabledHint={quantityDisabledHint}
-            addDisabled={addDisabled}
-            addToCartHint={addToCartHint}
-            addToCartLabel={addToCartLabel}
-            isAddingToCart={isAddingToCart}
-            onAddToCart={handleAddToCartClick}
-          />
-        )}
-        {preview ? null : (
-          <>
-            <Button
-              variant="outline"
-              size="icon"
-              className={PRODUCT_DETAIL_CONTENT_STYLES.wishlistButton}
-              onClick={onToggleWishlist}
-              aria-label={
-                isWishlisted ? LABELS.removeFromWishlist : LABELS.addToWishlist
-              }
-            >
-              <Heart
-                size={16}
-                className={
-                  isWishlisted
-                    ? PRODUCT_DETAIL_CONTENT_STYLES.heartWishlisted
-                    : PRODUCT_DETAIL_CONTENT_STYLES.heartUnwishlisted
-                }
-              />
-            </Button>
-            <ShareButtonContainer
-              productId={productId}
-              title={productName}
-              url={productUrl}
-              imageUrl={imageUrl}
-              price={price}
-              description={description}
-            />
-          </>
-        )}
-      </div>
     </div>
   );
 }

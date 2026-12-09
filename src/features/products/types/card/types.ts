@@ -2,6 +2,7 @@ import type { ProductListItem } from "@/shared/api/types";
 
 export interface ProductCardProps {
   product: ProductListItem;
+  priceNote?: string;
   quickAddLabel?: string;
   showWishlist?: boolean;
   showQuickAdd?: boolean;

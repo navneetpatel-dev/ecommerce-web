@@ -20,13 +20,7 @@ export function ProductDeliveryEligibilityNotice({
   codMinOrderValue,
   codMaxOrderValue,
 }: ProductDeliveryEligibilityNoticeProps) {
-  const {
-    fastest,
-    notServiceable,
-    codConfirmed,
-    codBlockedByPincode,
-    belowCodMin,
-  } = eligibility;
+  const { fastest, notServiceable, codConfirmed, belowCodMin } = eligibility;
 
   const minOrderAmountFormatted = formatInrAmount(codMinOrderValue);
   const maxOrderAmountFormatted = formatInrAmount(codMaxOrderValue);
@@ -46,12 +40,6 @@ export function ProductDeliveryEligibilityNotice({
     ? formatLabel(LABELS.codMinOrder, { amount: minOrderAmountFormatted })
     : formatLabel(LABELS.codMaxOrder, { amount: maxOrderAmountFormatted });
 
-  const codConfirmationText = codConfirmed
-    ? LABELS.codAvailable
-    : codBlockedByPincode
-      ? LABELS.codUnavailable
-      : LABELS.codConfirmPincode;
-
   return (
     <>
       {etaLabel ? (
@@ -69,9 +57,11 @@ export function ProductDeliveryEligibilityNotice({
         <p className={productDeliveryCheckStyles.noticeMuted}>{belowMinText}</p>
       ) : (
         <>
-          <p className={productDeliveryCheckStyles.noticeMuted}>
-            {codConfirmationText}
-          </p>
+          {codConfirmed ? (
+            <p className={productDeliveryCheckStyles.noticeMuted}>
+              {LABELS.codAvailable}
+            </p>
+          ) : null}
           {Number(codMinOrderValue ?? 0) > 0 ? (
             <p className={productDeliveryCheckStyles.noticeMuted}>
               {formatLabel(LABELS.codMinOrder, {

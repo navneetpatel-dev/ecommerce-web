@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useMemo, type ChangeEvent } from "react";
-import type { Address } from "@/shared/api/types";
+import type { Address, AddressInput } from "@/shared/api/types";
 import {
   ADDRESS_SEARCH_THRESHOLD,
   filterAddresses,
@@ -11,14 +11,18 @@ interface UseAddressStepParams {
   addresses?: Address[];
   selectedId: string | null;
   onSelect: (id: string) => void;
+  onCreateAddress: (body: AddressInput) => Promise<void>;
+  onUpdateAddress: (id: string, body: AddressInput) => Promise<void>;
 }
 
 export function useAddressStep({
   addresses,
   selectedId,
   onSelect,
+  onCreateAddress,
+  onUpdateAddress,
 }: UseAddressStepParams) {
-  const [showDialog, setShowDialog] = useState(false);
+  const [dialog, setDialog] = useState<{ address?: Address } | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const hasAddresses = Boolean(addresses?.length);
   const showSearch = (addresses?.length ?? 0) > ADDRESS_SEARCH_THRESHOLD;
@@ -41,13 +45,18 @@ export function useAddressStep({
       : "Select a delivery address to continue.";
   }, [hasAddresses]);
 
-  const openDialog = useCallback(() => {
-    setShowDialog(true);
-  }, []);
-
-  const closeDialog = useCallback(() => {
-    setShowDialog(false);
-  }, []);
+  const openDialog = useCallback(() => setDialog({}), []);
+  const editAddress = useCallback(
+    (address: Address) => setDialog({ address }),
+    [],
+  );
+  const handleDialogChange = (open: boolean) => {
+    if (!open) setDialog(null);
+  };
+  const saveAddress = (body: AddressInput) =>
+    dialog?.address
+      ? onUpdateAddress(dialog.address.id, body)
+      : onCreateAddress(body);
 
   const handleSelect = useCallback(
     (id: string) => {
@@ -57,10 +66,12 @@ export function useAddressStep({
   );
 
   return {
-    showDialog,
-    setShowDialog,
+    showDialog: dialog !== null,
+    editingAddress: dialog?.address,
+    handleDialogChange,
     openDialog,
-    closeDialog,
+    editAddress,
+    saveAddress,
     hasAddresses,
     addressCountText,
     emptyHintMessage,

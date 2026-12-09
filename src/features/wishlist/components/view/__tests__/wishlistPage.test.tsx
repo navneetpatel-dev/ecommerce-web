@@ -45,11 +45,11 @@ describe("the wishlist page", () => {
   beforeEach(() => {
     items = [removed];
     useAuthStore.setState({ accessToken: "t" });
-    vi.spyOn(apiClient, "get").mockImplementation((path) =>
-      Promise.resolve(
-        (path === API.inventory.stockAlerts ? [alert] : { items }) as never,
-      ),
-    );
+    vi.spyOn(apiClient, "get").mockImplementation(async (path) => {
+      if (path === API.inventory.stockAlerts) return [alert] as never;
+      if (path === API.cashback.liveOffers) return [] as never;
+      return { items } as never;
+    });
   });
   afterEach(() => {
     vi.restoreAllMocks();
@@ -69,6 +69,39 @@ describe("the wishlist page", () => {
       .setup()
       .click(screen.getByRole("button", { name: /Remove Travel Mug/ }));
     expect(remove).toHaveBeenCalledWith(API.wishlist.item("p1"));
+  });
+
+  it("shows the price drop below the price and keeps the heart and review count visible", async () => {
+    items = [
+      {
+        ...removed,
+        priceDropAmount: 125.08,
+        isAvailable: true,
+        unavailableReason: null,
+        product: {
+          ...removed.product,
+          basePrice: 302.08,
+          displayPrice: 302.08,
+          avgRating: 4.33,
+          reviewCount: 3,
+          stock: 5,
+        },
+      },
+    ];
+    render(<WishlistPage />, { wrapper });
+
+    const note = await screen.findByText("Price dropped · You save ₹125.08");
+    const price = screen.getByText("₹302.08");
+    expect(
+      price.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Travel Mug" })).toContainElement(
+      note,
+    );
+    expect(screen.getByText("(3)")).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: LABELS.removeFromWishlist }),
+    ).toBeVisible();
   });
 
   it("lists the options being waited for and can stop an alert", async () => {

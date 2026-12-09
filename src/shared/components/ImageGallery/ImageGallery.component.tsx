@@ -86,10 +86,12 @@ export function ImageGallery(props: ImageGalleryProps) {
   };
 
   const lightboxOpener = useRef<HTMLButtonElement>(null);
-  const openFromStage = (event: MouseEvent<HTMLButtonElement>) => {
-    lightboxOpener.current = event.currentTarget;
+  const openFrom = (opener: HTMLButtonElement) => {
+    lightboxOpener.current = opener;
     onOpenLightbox();
   };
+  const openFromStage = (event: MouseEvent<HTMLButtonElement>) =>
+    openFrom(event.currentTarget);
 
   const restoreLightboxFocus = (event: Event) => {
     if (!lightboxOpener.current?.isConnected) return;
@@ -110,6 +112,7 @@ export function ImageGallery(props: ImageGalleryProps) {
             images={gallery}
             selectedIndex={safeIndex}
             onSelect={onSelect}
+            onPreview={openFrom}
             productName={productName}
             orientation="responsive"
             className={cn(

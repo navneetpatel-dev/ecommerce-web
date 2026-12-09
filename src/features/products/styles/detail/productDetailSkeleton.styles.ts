@@ -2,7 +2,8 @@ import { IMAGE_GALLERY_STAGE_HEIGHT_CLASS } from "@/shared/constants/media/image
 
 export const productDetailSkeletonStyles = {
   container: "storefront-container pb-10 pt-4 sm:pt-6 md:pb-14 md:pt-8",
-  breadcrumb: "mb-6 h-4 w-48",
+  breadcrumbRow: "mb-2 flex h-11 items-center md:mb-6 md:h-3",
+  breadcrumb: "h-4 w-28 md:h-3 md:w-48",
   grid: "grid grid-cols-1 items-start gap-8 md:grid-cols-12 max-md:landscape:grid-cols-12 lg:gap-10",
   galleryCol: "md:col-span-6 max-md:landscape:col-span-6 lg:col-span-7",
   galleryFlex: "flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-4",

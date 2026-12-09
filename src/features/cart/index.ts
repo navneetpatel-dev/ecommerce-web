@@ -8,7 +8,10 @@ export {
 } from "./api/cart/cart.queries";
 export { cartKeys, cartMutationKeys } from "./api/cart/cart.queries";
 export { useCartDrawerStore } from "./store/drawer/cart.store";
-export { groupItemsByVendor } from "./utils/cart/cart.utils";
+export {
+  findProductCartItem,
+  groupItemsByVendor,
+} from "./utils/cart/cart.utils";
 export { CartDrawer } from "./components/drawer/CartDrawer.component";
 export { CartDrawerContainer } from "./containers/drawer/CartDrawerContainer.container";
 export { CartPage } from "./pages/page/CartPage.page";

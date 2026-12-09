@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { scrollWithinContainer } from "@/shared/utils/dom/scrollWithinContainer";
+import { motionSafeScrollBehavior } from "@/shared/utils/a11y/scrollMotion";
 
 const SCROLL_STEP = 220;
 const EDGE_THRESHOLD = 2;
@@ -24,13 +26,7 @@ export function useTabListScroll<T extends HTMLElement>() {
     updateScrollState();
 
     const active = el.querySelector<HTMLElement>('[data-state="active"]');
-    if (active && typeof active.scrollIntoView === "function") {
-      active.scrollIntoView({
-        behavior: "auto",
-        block: "nearest",
-        inline: "nearest",
-      });
-    }
+    if (active) scrollWithinContainer(el, active);
 
     el.addEventListener("scroll", updateScrollState, { passive: true });
     let resizeObserver: ResizeObserver | undefined;
@@ -45,12 +41,8 @@ export function useTabListScroll<T extends HTMLElement>() {
         const nextActive = el.querySelector<HTMLElement>(
           '[data-state="active"]',
         );
-        if (nextActive && typeof nextActive.scrollIntoView === "function") {
-          nextActive.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest",
-            inline: "nearest",
-          });
+        if (nextActive) {
+          scrollWithinContainer(el, nextActive, motionSafeScrollBehavior());
         }
       });
       mutationObserver.observe(el, {

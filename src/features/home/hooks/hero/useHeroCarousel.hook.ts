@@ -16,7 +16,6 @@ export function useHeroCarousel({
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
-  const [userPaused, setUserPaused] = useState(false);
   const [hoverPaused, setHoverPaused] = useState(false);
   const [focusPaused, setFocusPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
@@ -24,16 +23,8 @@ export function useHeroCarousel({
 
   const count = slides.length;
   const active = slides[index] ?? slides[0];
-  // WCAG 2.2.2: autoplay yields to reduced motion, an explicit pause, and any
-  // hover/focus inside the carousel — a slide never moves under the pointer or
-  // while a control has keyboard focus.
   const paused =
-    Boolean(reduceMotion) ||
-    count <= 1 ||
-    userPaused ||
-    hoverPaused ||
-    focusPaused;
-  const canTogglePause = !reduceMotion && count > 1;
+    Boolean(reduceMotion) || count <= 1 || hoverPaused || focusPaused;
 
   const goTo = useCallback(
     (next: number, forcedDirection?: 1 | -1) => {
@@ -63,7 +54,6 @@ export function useHeroCarousel({
     return () => window.clearInterval(timer);
   }, [paused, autoplayMs, goNext]);
 
-  const togglePause = useCallback(() => setUserPaused((value) => !value), []);
   const handleMouseEnter = useCallback(() => setHoverPaused(true), []);
   const handleMouseLeave = useCallback(() => setHoverPaused(false), []);
   const handleFocus = useCallback(() => setFocusPaused(true), []);
@@ -111,9 +101,6 @@ export function useHeroCarousel({
     onKeyDown,
     onTouchStart,
     onTouchEnd,
-    canTogglePause,
-    isPaused: userPaused,
-    togglePause,
     handleMouseEnter,
     handleMouseLeave,
     handleFocus,

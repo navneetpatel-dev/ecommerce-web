@@ -1,12 +1,13 @@
 import {
   useCallback,
   useEffect,
-  useMemo,
   type ChangeEvent,
   type KeyboardEvent,
 } from "react";
 import { PINCODE_LENGTH } from "@/shared/constants/geo/pincode";
 import { LABELS } from "@/shared/constants/labels";
+import { ERROR_CODES } from "@/shared/constants/http/errors";
+import { isApiErrorCode } from "@/shared/types/apiError.types";
 import { useDeliveryCheck } from "./useDeliveryCheck.hook";
 import { computeDeliveryEligibility } from "../../utils/delivery-check/productDeliveryEligibility";
 
@@ -37,30 +38,27 @@ export function useProductDeliveryCheckPresentation({
     isValidPincode,
   } = delivery;
 
-  const pincodeError =
-    pincode.length > 0 && !isValidPincode(pincode)
-      ? LABELS.invalidPincode
-      : null;
-
-  const rates = useMemo(() => quoteQuery.data ?? [], [quoteQuery.data]);
-
-  const eligibility = useMemo(
-    () =>
-      computeDeliveryEligibility({
-        rates,
-        submitted: Boolean(submitted),
-        isFetching: quoteQuery.isFetching,
-        codAvailable,
-        codEligibleAtUnitPrice,
-      }),
-    [
-      rates,
-      submitted,
-      quoteQuery.isFetching,
-      codAvailable,
-      codEligibleAtUnitPrice,
-    ],
+  const pincodeNotFound = isApiErrorCode(
+    quoteQuery.error,
+    ERROR_CODES.PINCODE_INVALID,
   );
+  const pincodeError =
+    pincodeNotFound && pincode === submitted
+      ? LABELS.deliveryPincodeNotFound
+      : pincode.length === PINCODE_LENGTH && !isValidPincode(pincode)
+        ? LABELS.invalidPincode
+        : null;
+  const deliveryCheckError =
+    quoteQuery.isError && !pincodeNotFound ? LABELS.deliveryCheckFailed : null;
+
+  const eligibility = computeDeliveryEligibility({
+    rates:
+      quoteQuery.isSuccess && !quoteQuery.isPlaceholderData
+        ? quoteQuery.data
+        : undefined,
+    codAvailable,
+    codEligibleAtUnitPrice,
+  });
 
   const { notServiceable } = eligibility;
 
@@ -92,6 +90,7 @@ export function useProductDeliveryCheckPresentation({
   return {
     pincode,
     pincodeError,
+    deliveryCheckError,
     quoteQuery,
     eligibility,
     handleCheck,

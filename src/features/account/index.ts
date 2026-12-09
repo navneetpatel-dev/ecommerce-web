@@ -17,4 +17,5 @@ export {
   useUpdateProfile,
   useDeleteAccount,
   useAccountAddresses,
+  useUpdateAccountAddress,
 } from "./api/addresses/account.queries";

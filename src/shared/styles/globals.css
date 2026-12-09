@@ -299,7 +299,7 @@ body {
 }
 
 /* ============================================
-   Scrollbars — custom themed everywhere (page + every scroll container)
+   Scrollbars — desktop styling for the page and nested scroll containers
    WebKit/Blink (Chrome, Edge, Safari, Brave, Arc) use ::-webkit-scrollbar for
    identical slim rounded pill scrollbars; Firefox uses standard scrollbar-width
    and scrollbar-color scoped to Gecko so Chromium never overrides ::-webkit-scrollbar.
@@ -424,6 +424,36 @@ html::-webkit-scrollbar-track {
 
 *::-webkit-scrollbar-corner {
   background: transparent;
+}
+
+/* Match the compact app layout and cover touch-first tablets in landscape. */
+@media (width < 64rem), (hover: none) and (pointer: coarse) {
+  * {
+    scrollbar-width: none;
+  }
+
+  html,
+  [class*="overflow-y-auto"],
+  [class*="overflow-auto"],
+  [class*="overflow-y-scroll"] {
+    scrollbar-gutter: auto;
+  }
+
+  *::-webkit-scrollbar,
+  .table-scrollbar-rail {
+    display: none;
+  }
+
+  .table-scrollport-with-rail {
+    border-top-left-radius: var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+  }
+}
+
+@media (width < 48rem) {
+  body:has([data-sticky-purchase-bar]) {
+    --back-to-top-clearance: 3.75rem;
+  }
 }
 
 /* Display type — editorial tracking at Fraunces sizes (≥28px) */

@@ -1,32 +1,44 @@
-import { memo } from "react";
+import { memo, useId } from "react";
+import { Pencil } from "lucide-react";
 import type { Address } from "@/shared/api/types";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
+import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { formatAddressRecipient } from "@/shared/utils/formatting/addressRecipient";
 import { ADDRESS_STEP_STYLES } from "../../styles/address/addressStep.styles";
 
 interface AddressItemProps {
   address: Address;
   isSelected: boolean;
+  deliveryError?: string;
   onSelect: (id: string) => void;
+  onEdit: (address: Address) => void;
 }
 
 export const AddressItem = memo(function AddressItem({
   address,
   isSelected,
+  deliveryError,
   onSelect,
+  onEdit,
 }: AddressItemProps) {
+  const errorId = useId();
+  const hasDeliveryError = Boolean(deliveryError);
   const handleClick = () => onSelect(address.id);
+  const handleEdit = () => onEdit(address);
   const recipient = formatAddressRecipient(address);
 
   return (
-    <li>
+    <li
+      className={ADDRESS_STEP_STYLES.addressCard(isSelected, hasDeliveryError)}
+    >
       <Button
         type="button"
-        variant="outline"
+        variant="ghost"
         aria-pressed={isSelected}
+        aria-describedby={deliveryError ? errorId : undefined}
         onClick={handleClick}
-        className={ADDRESS_STEP_STYLES.addressButton(isSelected)}
+        className={ADDRESS_STEP_STYLES.addressButton(hasDeliveryError)}
       >
         <div className={ADDRESS_STEP_STYLES.addressContent}>
           <div className={ADDRESS_STEP_STYLES.addressDetails}>
@@ -47,7 +59,10 @@ export const AddressItem = memo(function AddressItem({
             </p>
           </div>
           <span
-            className={ADDRESS_STEP_STYLES.indicatorRing(isSelected)}
+            className={ADDRESS_STEP_STYLES.indicatorRing(
+              isSelected,
+              hasDeliveryError,
+            )}
             aria-hidden
           >
             {isSelected && (
@@ -60,6 +75,27 @@ export const AddressItem = memo(function AddressItem({
             {LABELS.addressDefault}
           </span>
         )}
+      </Button>
+      {deliveryError && (
+        <p
+          id={errorId}
+          role="alert"
+          className={ADDRESS_STEP_STYLES.deliveryError}
+        >
+          {deliveryError}
+        </p>
+      )}
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        className={ADDRESS_STEP_STYLES.editAddressButton}
+        aria-label={formatLabel(LABELS.editNamedAddress, {
+          address: address.line1,
+        })}
+        onClick={handleEdit}
+      >
+        <Pencil aria-hidden />
       </Button>
     </li>
   );

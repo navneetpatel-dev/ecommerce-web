@@ -118,7 +118,7 @@ export function useCheckoutPage() {
     cartPricingPreview: displayTotals.pricingPreview,
     hasUnavailableItems,
     shippingReady,
-    isCreatingAddress: addressesState.isCreatingAddress,
+    isSavingAddress: addressesState.isSavingAddress,
     onStepClick: navigation.onStepClick,
     onSelectAddress: addressesState.onSelectAddress,
     onSelectShipping: setShippingMethod,
@@ -133,5 +133,6 @@ export function useCheckoutPage() {
     onContinueToReview: navigation.onContinueToReview,
     onPlaceOrder: navigation.onPlaceOrder,
     onCreateAddress: addressesState.onCreateAddress,
+    onUpdateAddress: addressesState.onUpdateAddress,
   };
 }

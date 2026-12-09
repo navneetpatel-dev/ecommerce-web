@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { PurchasePanel } from "../PurchasePanel.component";
 
@@ -20,11 +21,6 @@ const base = {
   needsOptionSelection: false,
   variantUnavailable: false,
   onDeliveryBlockedChange: vi.fn(),
-  quantity: 1,
-  onQuantityChange: vi.fn(),
-  quantityMax: 5,
-  quantityDisabled: false,
-  quantityDisabledHint: "",
   addToCartHint: "",
   addToCartLabel: "Add to cart",
   isWishlisted: false,
@@ -53,20 +49,38 @@ describe("PurchasePanel", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("keeps Add to cart for an in-stock choice", () => {
-    render(
+  it("switches between Add to cart and the cart counter", async () => {
+    const user = userEvent.setup();
+    const onAddToCart = vi.fn();
+    const onChange = vi.fn();
+    const props = {
+      ...base,
+      variantId: "m-red",
+      canAddToCart: true,
+      displayStock: 4,
+      addDisabled: false,
+      isSoldOut: false,
+      onAddToCart,
+    };
+    const { rerender } = render(<PurchasePanel {...props} />);
+
+    expect(
+      screen.queryByRole("button", { name: "Increase quantity" }),
+    ).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Add to cart" }));
+    expect(onAddToCart).toHaveBeenCalledTimes(1);
+
+    rerender(
       <PurchasePanel
-        {...base}
-        variantId="m-red"
-        canAddToCart
-        displayStock={4}
-        addDisabled={false}
-        isSoldOut={false}
+        {...props}
+        cartControl={{ quantity: 1, max: 4, disabled: false, onChange }}
       />,
     );
+    expect(screen.queryByRole("button", { name: "Add to cart" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Decrease quantity" }));
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(0);
+
+    rerender(<PurchasePanel {...props} />);
     expect(screen.getByRole("button", { name: "Add to cart" })).toBeEnabled();
-    expect(
-      screen.queryByRole("button", { name: /Notify me/ }),
-    ).not.toBeInTheDocument();
   });
 });

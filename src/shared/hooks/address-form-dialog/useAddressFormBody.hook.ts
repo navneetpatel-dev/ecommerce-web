@@ -1,3 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
+import { validateDeliveryPincode } from "@/shared/api/serviceability.api";
+import { PINCODE_PATTERN } from "@/shared/constants/geo/pincode";
 import {
   useCallback,
   useEffect,
@@ -53,15 +56,42 @@ export function useAddressFormBody({
   );
   const [formError, setFormError] = useState<string | null>(null);
   const [isDirty, setIsDirty] = useState(false);
-  const { fieldErrors, clearAll, setErrors, getError } =
+  const { fieldErrors, clearAll, clearField, setErrors, getError } =
     useManualFormFieldErrors<AddressField>();
   const location = useCaptureLocation(
     address?.lat != null && address?.lng != null,
   );
+  const completePincode = form.pincode.length === PINCODE_LENGTH;
+  const hasPincodeFormat = PINCODE_PATTERN.test(form.pincode);
+  const pincodeQuery = useQuery({
+    queryKey: ["shipping", "pincode", form.pincode],
+    queryFn: ({ signal }) => validateDeliveryPincode(form.pincode, signal),
+    enabled: hasPincodeFormat,
+    retry: false,
+  });
+  const confirmedPincode =
+    hasPincodeFormat && pincodeQuery.isSuccess && pincodeQuery.data.valid;
+  const pincodeError =
+    completePincode && (!hasPincodeFormat || pincodeQuery.data?.valid === false)
+      ? LABELS.deliveryPincodeNotFound
+      : getError("pincode");
+  const canRetryPincode = hasPincodeFormat && pincodeQuery.isError;
+  const pincodeHint = canRetryPincode
+    ? LABELS.addressPincodeCheckFailed
+    : hasPincodeFormat && pincodeQuery.isPending
+      ? LABELS.checkingAddressPincode
+      : undefined;
+  const retryPincode = () => void pincodeQuery.refetch();
+
   const requiredChecks = addressFieldChecks(form);
   // GPS is optional: a denied or failed capture must not block Save.
-  const canSubmit = allRequiredFieldsMet(requiredChecks);
-  const disableHint = firstMissingRequiredHint(requiredChecks) ?? "";
+  const canSubmit =
+    allRequiredFieldsMet(requiredChecks) && confirmedPincode && !pincodeError;
+  const disableHint =
+    firstMissingRequiredHint(requiredChecks) ??
+    pincodeError ??
+    pincodeHint ??
+    "";
 
   // Fold captured GPS coordinates into the address draft during render
   // (React's "adjust state on prop change" pattern; no sync-in-effect).
@@ -91,8 +121,11 @@ export function useAddressFormBody({
     [],
   );
 
-  const updatePincode = (raw: string) =>
-    setField("pincode", raw.replace(/\D/g, "").slice(0, PINCODE_LENGTH));
+  const updatePincode = (raw: string) => {
+    const pincode = raw.replace(/\D/g, "").slice(0, PINCODE_LENGTH);
+    if (pincode !== form.pincode) clearField("pincode");
+    setField("pincode", pincode);
+  };
 
   const handleFieldInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
@@ -108,10 +141,7 @@ export function useAddressFormBody({
   const handleSubmit = useCallback(
     async (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
-      if (!canSubmit) {
-        setFormError(LABELS.addressRequiredFields);
-        return;
-      }
+      if (!canSubmit) return;
 
       setFormError(null);
       clearAll();
@@ -138,6 +168,9 @@ export function useAddressFormBody({
     formError,
     fieldErrors,
     getError,
+    pincodeError,
+    pincodeHint,
+    onRetryPincode: canRetryPincode ? retryPincode : undefined,
     location,
     canSubmit,
     disableHint,
