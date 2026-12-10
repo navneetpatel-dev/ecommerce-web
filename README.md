@@ -31,8 +31,8 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deployment
 
-Pushes to `main` run CI and then deploy to AWS ECS Fargate
-(`.github/workflows/deploy.yml`): the app is built into a standalone Next.js
+Pushes to `main` run CI. To deploy to AWS ECS Fargate, open **Actions → Deploy → Run workflow** and select `main`.
+The workflow runs CI and builds the app into a standalone Next.js
 Docker image with `NEXT_PUBLIC_*` values baked in from GitHub repository
 variables, pushed to ECR, and rolled out behind the load balancer.
 Health check: `GET /healthz`.

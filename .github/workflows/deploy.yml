@@ -1,6 +1,6 @@
 name: Deploy
 
-# main → CI → build image (NEXT_PUBLIC_* baked in) → roll the web service on ECS.
+# Manual deploy → CI → build image (NEXT_PUBLIC_* baked in) → roll the web service on ECS.
 #
 # Re-running an older successful run redeploys that commit (its image is reused
 # from ECR), which is the rollback path. Changing a NEXT_PUBLIC_* variable needs
@@ -8,8 +8,6 @@ name: Deploy
 # under a new tag.
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
