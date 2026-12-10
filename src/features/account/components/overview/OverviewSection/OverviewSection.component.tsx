@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { TextEyebrow } from "@/shared/components/display/TextEyebrow.component";
 import { LABELS } from "@/shared/constants/labels";
 import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.component";
 import type { AccountSectionId } from "../../../types/layout/types";
@@ -92,7 +91,7 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
 
       <section className={styles.cardSection}>
         <div className={styles.cardHeader}>
-          <TextEyebrow>At a glance</TextEyebrow>
+          <h2 className={styles.cardTitle}>At a glance</h2>
           <p className={styles.cardSubtitle}>Jump into what matters most.</p>
         </div>
         <GlanceList items={glanceItems} />

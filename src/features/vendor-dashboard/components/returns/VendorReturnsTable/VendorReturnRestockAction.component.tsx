@@ -5,6 +5,8 @@ import {
   RecordDetailRowAction,
 } from "@/shared/components/dialogs/RecordDetailRowAction.component";
 import { Flag, PackagePlus, Truck } from "lucide-react";
+import { tableCardStyles } from "@/shared/styles/table.styles";
+import { cn } from "@/shared/utils/dom/cn";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { TableRowActions } from "@/shared/components/DataTable/TableRowActions.component";
@@ -18,11 +20,13 @@ import { vendorReturnsTableStyles as styles } from "../../../styles/returns/vend
 
 interface VendorReturnRestockActionProps {
   row: VendorReturnRowViewModel;
+  inline?: boolean;
 }
 
 /** Restock and dispute controls for a returned package. */
 export function VendorReturnRestockAction({
   row,
+  inline,
 }: VendorReturnRestockActionProps) {
   const {
     disputeOpen,
@@ -35,10 +39,22 @@ export function VendorReturnRestockAction({
   } = useVendorReturnRestockAction({ row });
 
   if (row.restocked && !row.canDispatchReplacement) {
+    const restocked = (
+      <span
+        className={cn(styles.restockedText, inline && tableCardStyles.wide)}
+      >
+        {LABELS.returnRestocked}
+      </span>
+    );
     return (
       <>
-        <span className={styles.restockedText}>{LABELS.returnRestocked}</span>
-        <RecordDetailMenu detailPresentation="return" record={row.record} />
+        {!inline && restocked}
+        <RecordDetailMenu
+          detailPresentation="return"
+          record={row.record}
+          inline={inline}
+        />
+        {inline && restocked}
       </>
     );
   }
@@ -50,8 +66,13 @@ export function VendorReturnRestockAction({
         : (row.disputeStatus ?? "Disputed");
     return (
       <>
-        <RecordDetailMenu detailPresentation="return" record={row.record} />
+        <RecordDetailMenu
+          detailPresentation="return"
+          record={row.record}
+          inline={inline}
+        />
         <StatusBadge
+          className={inline ? tableCardStyles.wide : undefined}
           status={
             row.disputeStatus === "PENDING"
               ? "PENDING"
@@ -64,12 +85,18 @@ export function VendorReturnRestockAction({
   }
 
   if (!row.canRestock && !row.canDispute && !row.canDispatchReplacement) {
-    return <RecordDetailMenu detailPresentation="return" record={row.record} />;
+    return (
+      <RecordDetailMenu
+        detailPresentation="return"
+        record={row.record}
+        inline={inline}
+      />
+    );
   }
 
   return (
     <>
-      <TableRowActions>
+      <TableRowActions inline={inline}>
         {row.record && (
           <RecordDetailRowAction
             detailPresentation="return"

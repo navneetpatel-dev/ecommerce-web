@@ -1,6 +1,10 @@
 import { RecordDetailMenu } from "@/shared/components/dialogs/RecordDetailRowAction.component";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
-import { commissionLedgerTableStyles } from "../../../styles/commission/commissionLedgerTable.styles";
+import { TableCardField } from "@/shared/components/DataTable/TableCardField.component";
+import { tableCardStyles as styles } from "@/shared/styles/table.styles";
+import { cn } from "@/shared/utils/dom/cn";
+import { LABELS } from "@/shared/constants/labels";
+
 import type { CommissionRowViewModel } from "../../../hooks/commission/useCommissionLedgerPresentation.hook";
 
 interface CommissionMobileCardProps {
@@ -9,52 +13,46 @@ interface CommissionMobileCardProps {
 
 export function CommissionMobileCard({ row }: CommissionMobileCardProps) {
   return (
-    <li className={commissionLedgerTableStyles.mobileCard}>
-      <div className={commissionLedgerTableStyles.mobileCardHeader}>
-        <p className={commissionLedgerTableStyles.mobileCardDate}>
+    <li className={styles.card}>
+      <div
+        className={cn(
+          styles.headerWithActions,
+          styles.expandableHeader,
+          styles.headerStatusColumns,
+        )}
+        data-card-header-actions=""
+      >
+        <p className={cn(styles.identity, styles.headerIdentity)}>
           {row.dateLabel}
         </p>
-        <StatusBadge status={row.status} />
-        <RecordDetailMenu detailPresentation="commission" record={row.record} />
+        <div className={styles.headerStatus}>
+          <StatusBadge status={row.status} />
+        </div>
+        <RecordDetailMenu
+          detailPresentation="commission"
+          record={row.record}
+          inline
+        />
       </div>
-      <dl className={commissionLedgerTableStyles.mobileGrid}>
-        <div>
-          <dt className={commissionLedgerTableStyles.mobileLabel}>Sale</dt>
-          <dd className={commissionLedgerTableStyles.mobileValAmount}>
-            {row.saleAmountLabel}
-          </dd>
-        </div>
-        <div>
-          <dt className={commissionLedgerTableStyles.mobileLabel}>Rate</dt>
-          <dd className={commissionLedgerTableStyles.mobileValText}>
-            {row.rateLabel}
-          </dd>
-        </div>
-        <div className={commissionLedgerTableStyles.mobileCommissionCol}>
-          <dt className={commissionLedgerTableStyles.mobileLabel}>
-            Commission
-          </dt>
-          <dd className={commissionLedgerTableStyles.mobileValAmount}>
-            {row.commissionAmountLabel}
-          </dd>
-        </div>
-        <div>
-          <dt className={commissionLedgerTableStyles.mobileLabel}>
-            GST on sale
-          </dt>
-          <dd className={commissionLedgerTableStyles.mobileValAmount}>
-            {row.gstAmountLabel}
-          </dd>
-        </div>
-        <div>
-          <dt className={commissionLedgerTableStyles.mobileLabel}>TDS</dt>
-          <dd className={commissionLedgerTableStyles.mobileValAmount}>
-            {row.tdsAmountLabel}{" "}
-            <span className={commissionLedgerTableStyles.mobileTdsRate}>
-              ({row.tdsRateLabel})
-            </span>
-          </dd>
-        </div>
+      <dl className={cn(styles.section, styles.metrics)}>
+        <TableCardField label={LABELS.saleAmount} layout="metric">
+          {row.saleAmountLabel}
+        </TableCardField>
+        <TableCardField label={LABELS.commissionRate} layout="metric">
+          {row.rateLabel}
+        </TableCardField>
+        <TableCardField label={LABELS.commissionAmount} layout="metric">
+          {row.commissionAmountLabel}
+        </TableCardField>
+        <TableCardField label="GST on sale" layout="metric">
+          {row.gstAmountLabel}
+        </TableCardField>
+        <TableCardField label={LABELS.tdsAmount} layout="metric">
+          {row.tdsAmountLabel}
+        </TableCardField>
+        <TableCardField label="TDS rate" layout="metric">
+          {row.tdsRateLabel}
+        </TableCardField>
       </dl>
     </li>
   );

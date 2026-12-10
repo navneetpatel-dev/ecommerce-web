@@ -63,7 +63,7 @@ export function AdminProductsPage() {
 
   const countFilters = (f: typeof page.filters) =>
     [
-      f.status,
+      !f.statusDisabled && f.status,
       f.categoryId,
       f.vendorId,
       f.inStock,

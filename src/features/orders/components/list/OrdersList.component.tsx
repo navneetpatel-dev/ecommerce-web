@@ -61,6 +61,7 @@ export function OrdersList({ orders, filters, pagination }: OrdersListProps) {
     useOrdersList({ pagination });
 
   const isPhone = useMediaQuery("(width < 40rem)");
+  const usesCards = useMediaQuery("(width < 64rem)");
   const [searchDraft, setSearchDraft] = useSyncedDraft(filters?.search ?? "");
   const debouncedSearch = useDebouncedCallback(
     (val: string) => filters?.onSearchChange(val),
@@ -80,7 +81,7 @@ export function OrdersList({ orders, filters, pagination }: OrdersListProps) {
   const filterControls = filters && (
     <CollapsibleTableFilters
       className={
-        isPhone ? responsiveTableFiltersStyles.compactWrapper : undefined
+        usesCards ? responsiveTableFiltersStyles.compactWrapper : undefined
       }
       activeCount={activeCount}
       onClear={() => {
@@ -158,13 +159,13 @@ export function OrdersList({ orders, filters, pagination }: OrdersListProps) {
           </div>
         </motion.header>
 
-        {!isPhone && filterControls}
+        {!usesCards && filterControls}
 
         <DataTable
           ariaLabel={LABELS.ordersTableAria}
           className={ORDERS_LIST_STYLES.tableMargin}
           columns={ORDER_COLUMNS}
-          mobileFilters={isPhone ? filterControls : undefined}
+          mobileFilters={usesCards ? filterControls : undefined}
           secondaryToolbar={isPhone ? exportHistoryButton : undefined}
           rows={orders}
           getRowId={getRowId}

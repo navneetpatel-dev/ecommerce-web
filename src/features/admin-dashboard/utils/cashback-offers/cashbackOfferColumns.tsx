@@ -62,6 +62,7 @@ export function buildCashbackOfferColumns(): DataTableColumn<CashbackOffer>[] {
     { id: "name", header: LABELS.cashbackOfferName, cell: (row) => row.name },
     {
       id: "state",
+      mobileLayout: "status",
       header: LABELS.cashbackStatus,
       truncate: false,
       cell: (row) => (

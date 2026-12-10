@@ -46,6 +46,7 @@ function toReportTableColumn(
     ),
     headerClassName: styles.headerCell,
     mobileLabel: label,
+    mobileLayout: isNumber ? "metric" : undefined,
     className: isNumber ? styles.numberCell : styles.textCell,
     truncate: !isNumber,
     maxChars: REPORT_TABLE_MAX_CHARS,

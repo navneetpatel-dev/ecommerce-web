@@ -5,6 +5,7 @@ import { useState } from "react";
 const triggerSelector = "[data-row-actions-trigger]";
 const rowSelector = "[data-row-focus-key]";
 const scopeSelector = "[data-row-focus-scope]";
+const restoredFocusAttribute = "data-row-focus-restored";
 
 function focusedRowActionsTrigger() {
   if (typeof document === "undefined") return null;
@@ -23,7 +24,18 @@ function focusedRowActionsTrigger() {
 function focusTrigger(trigger: HTMLElement) {
   if (!trigger.isConnected) return false;
   trigger.focus({ preventScroll: true });
-  return document.activeElement === trigger;
+  if (document.activeElement !== trigger) return false;
+
+  // Pointer dismissal can restore focus without matching :focus-visible.
+  if (!trigger.hasAttribute(restoredFocusAttribute)) {
+    trigger.setAttribute(restoredFocusAttribute, "");
+    trigger.addEventListener(
+      "blur",
+      () => trigger.removeAttribute(restoredFocusAttribute),
+      { once: true },
+    );
+  }
+  return true;
 }
 
 /** Sends focus back to the row ⋮ button when a dialog opened from its menu closes. */

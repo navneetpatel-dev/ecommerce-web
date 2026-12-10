@@ -1,3 +1,5 @@
+import { TABLE_CARD_MOBILE_LIST } from "../table.styles";
+
 export const dataTableStyles = {
   section: "min-w-0 space-y-5",
   sectionFullscreen:
@@ -38,18 +40,24 @@ export const dataTableDesktopStyles = {
 
 export const dataTableHeaderStyles = {
   container:
-    "group/table-header flex flex-wrap items-center justify-between gap-2 sm:gap-3 max-sm:has-[[data-compact-table-toolbar]]:flex-col max-sm:has-[[data-compact-table-toolbar]]:flex-nowrap max-sm:has-[[data-compact-table-toolbar]]:items-stretch",
-  resultCount:
-    "text-body-sm text-ink-muted max-sm:group-has-[[data-compact-table-toolbar]]/table-header:order-last max-sm:group-has-[[data-compact-table-toolbar]]/table-header:mt-0",
+    "group/table-header flex flex-wrap items-center justify-between gap-2 sm:gap-3 max-lg:has-[[data-compact-table-toolbar]]:grid max-lg:has-[[data-compact-table-toolbar]]:grid-cols-[minmax(0,1fr)_auto]",
+  resultCount: "min-w-0 text-body-sm text-ink-muted",
+  summarySlot:
+    "max-lg:group-has-[[data-compact-table-toolbar]]/table-header:order-2 max-lg:group-has-[[data-compact-table-toolbar]]/table-header:col-start-1 max-lg:group-has-[[data-compact-table-toolbar]]/table-header:mt-0",
   titleGroup:
-    "min-w-0 space-y-1 max-sm:group-has-[[data-compact-table-toolbar]]/table-header:contents",
-
+    "min-w-0 space-y-1 empty:hidden max-lg:group-has-[[data-compact-table-toolbar]]/table-header:contents",
+  titleSlot: "min-w-0",
+  compactTitleFull:
+    "max-lg:group-has-[[data-compact-table-toolbar]]/table-header:col-span-full",
   title:
     "font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl",
   buttonGroup:
-    "flex flex-wrap items-center justify-end max-sm:min-w-0 gap-1.5 sm:gap-2 sm:shrink-0 max-sm:has-[[data-compact-table-toolbar]]:justify-start max-sm:has-[[data-compact-table-toolbar]]:w-full",
-  mobileToolbar: "flex w-full min-w-0 items-start gap-1.5",
-  moreButton: "ml-auto h-11 shrink-0 gap-1.5 px-2.5 text-body-sm font-medium",
+    "flex min-w-0 flex-wrap items-center justify-end gap-1.5 sm:gap-2 sm:shrink-0 max-lg:has-[[data-compact-table-toolbar]]:contents",
+  compactToolbar: "contents",
+  compactControls:
+    "order-1 col-span-full min-w-0 flex flex-wrap items-start gap-2 empty:hidden",
+  compactTools: "order-2 col-start-2 min-w-0 justify-self-end",
+  moreButton: "h-11 shrink-0 gap-1.5 px-2.5 text-body-sm font-medium",
   moreIcon: "size-4 text-ink-muted",
   morePanel:
     "grid w-56 max-w-[var(--radix-popover-content-available-width)] max-h-[var(--radix-popover-content-available-height)] gap-2 overflow-y-auto p-2 [&>button]:w-full [&>button]:justify-start",
@@ -60,21 +68,16 @@ export const dataTableHeaderStyles = {
     "h-9 gap-1.5 text-body-sm font-medium max-sm:h-11 max-sm:px-2.5 sm:hidden lg:inline-flex",
 } as const;
 
+const cardFocus =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+
 export const dataTableMobileStyles = {
-  list: "space-y-3 lg:hidden",
-  card: "min-w-0 max-sm:p-3 rounded-md border border-line bg-surface p-4 shadow-card-hairline",
-  cardInteractive:
-    "cursor-pointer transition-colors hover:border-brand/30 hover:bg-brand-subtle/20 active:bg-brand-subtle/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-  primaryCell:
-    "min-w-0 w-full max-w-none max-sm:[overflow-wrap:anywhere] text-body text-ink",
-  dl: "space-y-2.5",
-  dlWithPrimary: "mt-3 border-t border-line/80 pt-3",
-  rowItem:
-    "grid grid-cols-1 gap-y-1 sm:grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)] sm:gap-x-3",
-  dt: "text-[0.75rem] font-medium uppercase tracking-[0.04em] text-ink-muted",
-  dd: "min-w-0 w-full max-w-none [overflow-wrap:anywhere] text-[0.875rem] text-ink",
-  actionsWrapper: "mt-4 border-t border-line/80 pt-3",
-  actionsAlign: "flex-wrap justify-end",
+  list: TABLE_CARD_MOBILE_LIST,
+  cardInteractive: `cursor-pointer rounded-sm transition-colors hover:bg-brand-subtle/20 active:bg-brand-subtle/30 ${cardFocus}`,
+  cardFocus,
+  expandableHeading: "min-w-0 self-center rounded-sm",
+  leadingStatus:
+    "flex min-w-0 max-w-full flex-wrap items-center gap-x-3 gap-y-2 [overflow-wrap:anywhere]",
 } as const;
 
 export const dataTableUtilsStyles = {

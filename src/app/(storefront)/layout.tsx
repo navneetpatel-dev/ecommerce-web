@@ -1,3 +1,4 @@
+import { InlineTableCardActions } from "@/shared/components/DataTable/InlineTableCardActions.component";
 import { StorefrontLayout } from "@/features/storefront";
 
 export default function StorefrontRouteLayout({
@@ -5,5 +6,9 @@ export default function StorefrontRouteLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <StorefrontLayout>{children}</StorefrontLayout>;
+  return (
+    <StorefrontLayout>
+      <InlineTableCardActions>{children}</InlineTableCardActions>
+    </StorefrontLayout>
+  );
 }

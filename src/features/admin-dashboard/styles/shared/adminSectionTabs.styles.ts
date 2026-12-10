@@ -25,6 +25,8 @@ export const adminSectionTabsStyles = {
     "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap max-sm:flex-wrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden max-sm:overflow-visible overscroll-x-contain rounded-xl border border-line",
     "bg-paper p-1 xl:w-fit",
   ),
+  tabsListBalanced:
+    "max-sm:grid max-sm:grid-cols-2 max-sm:[&>[role=tab]]:min-w-0 max-lg:[&>[role=tab]]:flex-1",
   tabsListFill: "md:flex-wrap md:overflow-visible xl:w-full",
   tabTrigger: cn(
     "group shrink-0 gap-1.5 whitespace-nowrap max-sm:min-h-11 max-sm:max-w-full max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere] rounded-lg border-0 border-b-0 px-3 py-1.5 text-caption sm:gap-2 sm:px-4 sm:py-2 sm:text-body-sm",

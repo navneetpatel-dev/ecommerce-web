@@ -12,6 +12,8 @@ import {
 } from "@/shared/components/ui/select";
 import { TableRowActions } from "@/shared/components/DataTable/TableRowActions.component";
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
+import { tableCardStyles } from "@/shared/styles/table.styles";
+import { cn } from "@/shared/utils/dom/cn";
 import { LABELS } from "@/shared/constants/labels";
 import { AdminConfirmAction } from "@/features/admin-dashboard";
 import {
@@ -31,6 +33,7 @@ interface SubOrderActionsProps {
   subOrderId: string;
   status: string;
   canDownloadInvoice?: boolean;
+  inline?: boolean;
   updatingId: string | null;
   statusError?: string | null;
   onSetUpdatingId: (id: string | null) => void;
@@ -44,14 +47,18 @@ interface SubOrderActionsProps {
  * a select whose current value is already Ship would not fire a change.
  */
 export function SubOrderActions(props: SubOrderActionsProps) {
-  const { canDownloadInvoice = false, statusError = null } = props;
+  const { canDownloadInvoice = false, inline, statusError = null } = props;
   const actions = useSubOrderActions(props);
   const rootRef = useSubOrderEditorFocus(actions.isEditing);
   const showTracking = actions.pendingShipment || actions.shipOnly;
   const correctingTracking = props.status === SUB_ORDER_STATUS_SHIPPED;
 
+  const errorClassName = cn(
+    VENDOR_ORDERS_TABLE_STYLES.actionsError,
+    inline && tableCardStyles.wide,
+  );
   const error = statusError ? (
-    <p role="alert" className={VENDOR_ORDERS_TABLE_STYLES.actionsError}>
+    <p role="alert" className={errorClassName}>
       {statusError}
     </p>
   ) : null;
@@ -68,8 +75,15 @@ export function SubOrderActions(props: SubOrderActionsProps) {
 
   if (!actions.isEditing) {
     return (
-      <div ref={rootRef} className={VENDOR_ORDERS_TABLE_STYLES.actionsRoot}>
-        <TableRowActions>
+      <div
+        ref={rootRef}
+        className={
+          inline
+            ? tableCardStyles.headerActionContents
+            : VENDOR_ORDERS_TABLE_STYLES.actionsRoot
+        }
+      >
+        <TableRowActions inline={inline}>
           {props.record && (
             <RecordDetailRowAction
               detailPresentation="vendorOrder"
@@ -111,7 +125,7 @@ export function SubOrderActions(props: SubOrderActionsProps) {
           ) : null}
         </TableRowActions>
         {actions.invoiceError ? (
-          <p role="alert" className={VENDOR_ORDERS_TABLE_STYLES.actionsError}>
+          <p role="alert" className={errorClassName}>
             {actions.invoiceError}
           </p>
         ) : null}

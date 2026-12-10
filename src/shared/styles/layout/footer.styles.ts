@@ -1,5 +1,7 @@
+import { FOOTER_CONTROL_CLEARANCE_CLASS } from "@/shared/constants/layout/mobileRails";
+
 export const FOOTER_ROOT =
-  "mt-16 lg:mt-24 border-t border-line bg-surface" as const;
+  `mt-16 lg:mt-24 border-t border-line bg-surface ${FOOTER_CONTROL_CLEARANCE_CLASS}` as const;
 export const FOOTER_DESKTOP_GRID =
   "storefront-container hidden grid-cols-4 gap-8 py-16 lg:grid" as const;
 export const FOOTER_SECTION_TITLE =

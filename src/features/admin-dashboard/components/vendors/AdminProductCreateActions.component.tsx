@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PackagePlus, Plus } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { LABELS } from "@/shared/constants/labels";
+import { tablePageHeaderStyles } from "@/shared/styles/table.styles";
 import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 export function AdminProductCreateActions({
   onCreate,
@@ -10,7 +11,7 @@ export function AdminProductCreateActions({
   onCreate: () => void;
 }) {
   return (
-    <>
+    <div className={tablePageHeaderStyles.actions} data-list-page-actions="">
       <Button variant="outline" asChild>
         <Link href="/admin/products/import">Import products</Link>
       </Button>
@@ -22,6 +23,6 @@ export function AdminProductCreateActions({
           {LABELS.addProductForVendor}
         </span>
       </Button>
-    </>
+    </div>
   );
 }

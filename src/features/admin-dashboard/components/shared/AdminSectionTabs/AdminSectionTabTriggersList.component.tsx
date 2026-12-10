@@ -26,6 +26,9 @@ export function AdminSectionTabTriggersList({
             ? adminSectionTabsStyles.tabsListCompactWrapping
             : adminSectionTabsStyles.tabsListCompact
           : adminSectionTabsStyles.tabsList,
+        compact &&
+          (tabs.length === 2 || tabs.length === 4) &&
+          adminSectionTabsStyles.tabsListBalanced,
         fill && adminSectionTabsStyles.tabsListFill,
       )}
     >

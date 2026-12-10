@@ -43,7 +43,7 @@ interface DataTableHeaderToolsProps<T> extends DataTableHeaderActionsProps {
   handleColumnOrderChange: (ids: string[]) => void;
 }
 
-/** Keeps primary controls visible and groups table utilities on phones. */
+/** Keeps filters and sort visible, with secondary table tools grouped on card layouts. */
 export function DataTableHeaderTools<T>({
   toolbar,
   mobileFilters,
@@ -71,8 +71,9 @@ export function DataTableHeaderTools<T>({
   handleColumnOrderChange,
 }: DataTableHeaderToolsProps<T>) {
   const isPhone = useMediaQuery("(width < 40rem)");
+  const usesCards = useMediaQuery("(width < 64rem)");
   const compact =
-    isPhone &&
+    usesCards &&
     Boolean(
       mobileFilters ||
       secondaryToolbar ||
@@ -82,7 +83,7 @@ export function DataTableHeaderTools<T>({
   const sort = onMobileSort && (
     <DataTableMobileSort
       columns={orderedColumns}
-      compact={compact}
+      compact={compact && isPhone}
       sortStates={sortStates}
       onSort={onMobileSort}
     />
@@ -122,11 +123,13 @@ export function DataTableHeaderTools<T>({
 
   if (compact) {
     return (
-      <>
-        {toolbar}
-        <div data-compact-table-toolbar="" className={styles.mobileToolbar}>
+      <div data-compact-table-toolbar="" className={styles.compactToolbar}>
+        <div className={styles.compactControls}>
+          {toolbar}
           {mobileFilters}
           {sort}
+        </div>
+        <div className={styles.compactTools}>
           <DataTableMoreTools>
             {columns}
             {tableExport}
@@ -134,7 +137,7 @@ export function DataTableHeaderTools<T>({
             {actions}
           </DataTableMoreTools>
         </div>
-      </>
+      </div>
     );
   }
 

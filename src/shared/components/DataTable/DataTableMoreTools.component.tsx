@@ -8,7 +8,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/shared/components/ui/popover";
-import { LABELS } from "@/shared/constants/labels";
 import { dataTableHeaderStyles as styles } from "../../styles/data-table/dataTable.styles";
 
 export function DataTableMoreTools({ children }: { children: ReactNode }) {
@@ -19,16 +18,16 @@ export function DataTableMoreTools({ children }: { children: ReactNode }) {
           type="button"
           variant="outline"
           size="sm"
-          aria-label={LABELS.moreActions}
+          aria-label="Table tools"
           className={styles.moreButton}
         >
           <Ellipsis className={styles.moreIcon} aria-hidden />
-          <span>More</span>
+          <span>Table tools</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        aria-label={LABELS.moreActions}
+        aria-label="Table tools"
         className={styles.morePanel}
       >
         {children}

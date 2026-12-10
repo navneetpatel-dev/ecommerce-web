@@ -25,6 +25,46 @@ describe("mobile table sorting", () => {
     HTMLElement.prototype.scrollIntoView = vi.fn();
   });
 
+  it("keeps primary filters and sort outside the tablet table tools", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query === "(width < 64rem)",
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    try {
+      const user = userEvent.setup();
+      render(
+        <DataTable
+          title="Orders"
+          columns={columns}
+          rows={rows}
+          mobileFilters={<button type="button">Filters</button>}
+          enableSorting
+          enableColumnVisibility
+          onRefresh={vi.fn()}
+          pagination={{
+            page: 1,
+            totalPages: 1,
+            from: 1,
+            to: 2,
+            total: 2,
+            onPageChange: vi.fn(),
+          }}
+        />,
+      );
+
+      expect(screen.getByRole("button", { name: "Filters" })).toBeVisible();
+      expect(screen.getByRole("combobox", { name: "Sort by" })).toBeVisible();
+      expect(screen.getByRole("status")).toHaveTextContent("Showing");
+      await user.click(screen.getByRole("button", { name: "Table tools" }));
+      const tools = within(screen.getByRole("dialog", { name: "Table tools" }));
+      expect(tools.getByRole("button", { name: "Refresh" })).toBeVisible();
+      expect(tools.queryByRole("button", { name: "Filters" })).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("sorts the cards by the numeric value in both directions and can restore the original order", async () => {
     const user = userEvent.setup();
     render(

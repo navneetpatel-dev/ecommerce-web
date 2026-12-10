@@ -12,6 +12,7 @@ import { VendorOrdersFilters } from "../../components/orders/VendorOrdersFilters
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { LABELS } from "@/shared/constants/labels";
+import { tablePageHeaderStyles } from "@/shared/styles/table.styles";
 import { vendorPagesStyles } from "../overview/vendorPages.styles";
 
 export function VendorOrdersPage({
@@ -25,10 +26,12 @@ export function VendorOrdersPage({
         targetVendorId ? PERMISSIONS.ORDER_MANAGE : PERMISSIONS.SUBORDER_MANAGE
       }
     >
-      <h1 className={vendorPagesStyles.pageHeading}>
-        {LABELS.orderManagement}
-      </h1>
-      <VendorOrdersFilters {...orders.filters} />
+      <div className={tablePageHeaderStyles.aboveCardList}>
+        <h1 className={vendorPagesStyles.pageHeading}>
+          {LABELS.orderManagement}
+        </h1>
+        <VendorOrdersFilters {...orders.filters} />
+      </div>
       {orders.statusError ? (
         <p role="alert" className={vendorPagesStyles.errorAlert}>
           {orders.statusError}

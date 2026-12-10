@@ -87,6 +87,37 @@ describe("TableRowActions dialogs", () => {
     );
   });
 
+  it.each([
+    { layout: "card", inline: true, menuRole: "group" },
+    { layout: "table", inline: false, menuRole: "dialog" },
+  ])(
+    "shows restored focus on the $layout menu after clicking Close",
+    async ({ inline, menuRole }) => {
+      const user = userEvent.setup();
+      render(
+        <TableRowActions inline={inline}>
+          <ConfirmingAction onConfirm={vi.fn()} />
+        </TableRowActions>,
+      );
+
+      const trigger = screen.getByRole("button", { name: "More actions" });
+      expect(trigger).not.toHaveAttribute("data-row-focus-restored");
+      await user.click(trigger);
+      const menu = screen.getByRole(menuRole, { name: "More actions" });
+      await user.click(within(menu).getByRole("button", { name: "Archive" }));
+
+      const dialog = screen.getByRole("dialog", { name: "Archive this?" });
+      await user.click(within(dialog).getByRole("button", { name: "Close" }));
+
+      expect(dialog).not.toBeInTheDocument();
+      await waitFor(() => expect(trigger).toHaveFocus());
+      expect(trigger).toHaveAttribute("data-row-focus-restored");
+
+      await user.tab();
+      expect(trigger).not.toHaveAttribute("data-row-focus-restored");
+    },
+  );
+
   it("returns focus to the same row's alternate menu if the opener is hidden", async () => {
     const user = userEvent.setup();
     render(

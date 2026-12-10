@@ -3,12 +3,12 @@ import { cn } from "@/shared/utils/dom/cn";
 export const responsiveTableFiltersStyles = {
   searchRow: "flex w-full min-w-0 items-center gap-2 lg:w-[24rem] xl:w-[26rem]",
   searchInputWrap: "min-w-0 flex-1 max-sm:[&_input:has(+button)]:pr-14",
-  searchInput: "h-10 max-sm:h-11 text-[1rem] sm:text-body",
+  searchInput: "h-11 text-[1rem] sm:text-body lg:h-10",
   mobileFilterButton:
-    "relative h-10 w-10 max-sm:size-11 max-sm:min-w-11 shrink-0 rounded-lg px-0 lg:hidden",
+    "relative size-11 min-w-11 shrink-0 rounded-lg px-0 lg:hidden",
   mobileFilterIcon: "size-4 text-ink-muted",
   mobileFilterBadge:
-    "absolute right-0 -top-1.5 flex min-w-4 h-4 px-0.5 items-center justify-center rounded-full bg-brand text-caption font-semibold leading-none text-paper",
+    "absolute end-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-0.5 text-caption font-semibold leading-none text-paper",
   desktopWrapper: "hidden space-y-3 lg:block",
   collapsibleWrapper: "space-y-3 mb-4",
   compactWrapper:

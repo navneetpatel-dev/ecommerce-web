@@ -8,10 +8,14 @@ const itemBase = [
   "[&>svg]:size-4 [&>svg]:shrink-0",
 ].join(" ");
 
+const panelSurface =
+  "rounded-[12px] border border-line/70 bg-surface-raised p-1.5 shadow-elevation-3";
+
 /** The row ⋮ menu: View / Edit tiles on top, then a plain list with destructive actions last. */
 export const rowActionsStyles = {
-  panel:
-    "z-[80] w-[14.5rem] max-w-[calc(100vw-1.5rem)] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto rounded-[12px] border border-line/70 bg-surface-raised p-1.5 shadow-elevation-3",
+  panel: `z-[80] w-[14.5rem] max-w-[calc(100vw-1.5rem)] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto ${panelSurface}`,
+  inlineLayout: "contents",
+  inlinePanel: `col-span-full w-full max-w-[14.5rem] justify-self-end ${panelSurface}`,
   tiles: "grid grid-cols-2 gap-1.5",
   tilesSingle: "grid grid-cols-1",
   tile: `${itemBase} flex h-[60px] flex-col items-center justify-center gap-1 rounded-[8px] bg-ink/[0.05] px-1 text-center text-body-sm leading-tight hover:border-brand hover:text-brand`,

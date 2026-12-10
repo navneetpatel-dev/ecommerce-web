@@ -13,9 +13,12 @@ import type { ProductRowActionsProps } from "../../../types/products/ProductsTab
 import { ListingPauseAction } from "./ListingPauseAction.component";
 
 /** Row/card kebab actions: submit, manage images, edit, delete. */
-export function ProductActions(props: ProductRowActionsProps) {
+export function ProductActions(
+  props: ProductRowActionsProps & { inline?: boolean },
+) {
   const {
     product,
+    inline,
     onEdit,
     onDelete,
     onSubmitForApproval,
@@ -42,7 +45,7 @@ export function ProductActions(props: ProductRowActionsProps) {
   const handleDelete = () => onDelete?.(product);
 
   return (
-    <TableRowActions>
+    <TableRowActions inline={inline}>
       <RecordDetailRowAction
         record={product}
         fetchRecord={fetchProductDetailRecord}

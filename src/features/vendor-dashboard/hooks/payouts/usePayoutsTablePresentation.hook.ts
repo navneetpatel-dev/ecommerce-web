@@ -13,17 +13,43 @@ export interface PayoutRowViewModel {
   amountLabel: string;
   /** What the amount is made of, as the API returned it; null for older payouts. */
   breakdownLabel: string | null;
+  breakdown?: PayoutBreakdown;
   detailsLabel: string;
 }
 
-function formatPayoutBreakdown(payout: PayoutEntry): string | null {
-  if (payout.grossAmount == null) return null;
-  return formatLabel(LABELS.payoutBreakdownNote, {
+interface PayoutBreakdown {
+  gross: string;
+  tds: string;
+  gst: string;
+  adjustments: string;
+}
+
+function formatPayoutBreakdown(
+  payout: PayoutEntry,
+): PayoutBreakdown | undefined {
+  if (payout.grossAmount == null) return undefined;
+  return {
     gross: formatInr(payout.grossAmount),
     tds: formatInr(payout.tdsAmount),
     gst: formatInr(payout.commissionGstAmount),
     adjustments: formatInr(payout.adjustmentAmount),
-  });
+  };
+}
+
+function presentPayout(payout: PayoutEntry): PayoutRowViewModel {
+  const breakdown = formatPayoutBreakdown(payout);
+  return {
+    id: payout.id,
+    record: payout,
+    status: payout.status,
+    periodLabel: formatPayoutPeriod(payout),
+    amountLabel: formatInr(payout.amount),
+    breakdown,
+    breakdownLabel: breakdown
+      ? formatLabel(LABELS.payoutBreakdownNote, { ...breakdown })
+      : null,
+    detailsLabel: formatPayoutDetails(payout),
+  };
 }
 
 function formatPayoutPeriod(payout: PayoutEntry): string {
@@ -49,19 +75,7 @@ export function usePayoutsTablePresentation(payouts?: {
   const items = useMemo(() => payouts?.items ?? [], [payouts]);
   const isEmpty = items.length === 0;
 
-  const rows: PayoutRowViewModel[] = useMemo(
-    () =>
-      items.map((payout) => ({
-        id: payout.id,
-        record: payout,
-        status: payout.status,
-        periodLabel: formatPayoutPeriod(payout),
-        amountLabel: formatInr(payout.amount),
-        breakdownLabel: formatPayoutBreakdown(payout),
-        detailsLabel: formatPayoutDetails(payout),
-      })),
-    [items],
-  );
+  const rows = useMemo(() => items.map(presentPayout), [items]);
 
   return { isEmpty, rows };
 }

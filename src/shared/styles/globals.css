@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./data-table/tableCard.css";
 
 /* ============================================
    Theme baseline (Light mode — default palette "Ink & Brass")
@@ -843,11 +844,11 @@ html::-webkit-scrollbar-track {
 
 @media (width < 640px) {
   body:has([data-back-to-top-rail], [data-mobile-help-widget]) {
-    --storefront-extra-rail: 3rem;
+    --storefront-extra-rail: 3.5rem;
   }
 
   body:has([data-back-to-top-rail]) {
-    --mobile-help-offset: 3.125rem;
+    --mobile-help-offset: 3.25rem;
   }
 }
 

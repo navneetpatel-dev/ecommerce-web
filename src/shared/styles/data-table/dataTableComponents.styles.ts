@@ -13,8 +13,10 @@ export const keysetDataTableStyles = {
 
 export const tableRowActionsStyles = {
   container: "relative flex shrink-0 items-center justify-end",
-  triggerBtn:
+  triggerBtn: [
     "h-8 w-8 max-sm:size-11 shrink-0 p-0 text-ink-muted hover:text-ink [&_svg]:size-4",
+    "focus:data-[row-focus-restored]:outline-solid focus:data-[row-focus-restored]:outline-2 focus:data-[row-focus-restored]:-outline-offset-2 focus:data-[row-focus-restored]:outline-brand",
+  ].join(" "),
 } as const;
 
 export const mobileTableSortStyles = {

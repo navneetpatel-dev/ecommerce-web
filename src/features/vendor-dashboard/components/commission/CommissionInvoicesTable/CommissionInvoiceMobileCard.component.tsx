@@ -5,7 +5,10 @@ import { TableRowActions } from "@/shared/components/DataTable/TableRowActions.c
 import { RowActionButton } from "@/shared/components/DataTable/RowActions/RowActionButton.component";
 import { LABELS } from "@/shared/constants/labels";
 import type { CommissionInvoiceViewModel } from "../../../hooks/commission/useCommissionInvoices.hook";
-import { commissionInvoicesTableStyles as styles } from "../../../styles/commission/commissionInvoicesTable.styles";
+import { TableCardField } from "@/shared/components/DataTable/TableCardField.component";
+import { tableCardStyles as styles } from "@/shared/styles/table.styles";
+import { cn } from "@/shared/utils/dom/cn";
+import { CopyableText } from "@/shared/components/DataTable/CopyableText.component";
 
 interface CommissionInvoiceMobileCardProps {
   invoice: CommissionInvoiceViewModel;
@@ -31,12 +34,15 @@ export function CommissionInvoiceMobileCard({
   );
 
   return (
-    <li className={styles.mobileCard}>
-      <p className={styles.mobileCardNumber}>{invoice.number}</p>
-      <p className={styles.mobileCardDate}>{invoice.formattedDate}</p>
-      <p className={styles.mobileCardAmount}>{invoice.formattedAmount}</p>
-      <div className={styles.mobileCardActions}>
-        <TableRowActions>
+    <li className={styles.card}>
+      <div
+        className={cn(styles.headerWithActions, styles.expandableHeader)}
+        data-card-header-actions=""
+      >
+        <p className={cn(styles.identity, styles.headerIdentity)}>
+          <CopyableText value={invoice.number} />
+        </p>
+        <TableRowActions inline>
           {invoice.record && (
             <RecordDetailRowAction
               detailPresentation="invoice"
@@ -52,6 +58,14 @@ export function CommissionInvoiceMobileCard({
           />
         </TableRowActions>
       </div>
+      <dl className={cn(styles.section, styles.fields)}>
+        <TableCardField label={LABELS.issuedAt}>
+          {invoice.formattedDate}
+        </TableCardField>
+        <TableCardField label={LABELS.amount} layout="metric">
+          {invoice.formattedAmount}
+        </TableCardField>
+      </dl>
     </li>
   );
 }

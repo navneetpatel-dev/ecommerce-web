@@ -16,9 +16,9 @@ export function GlanceList({ items }: GlanceListProps) {
         <GlanceRow
           key={item.id}
           icon={item.icon}
-          mobileIcon={item.mobileIcon}
           label={item.label}
-          value={item.value}
+          count={item.count}
+          description={item.description}
           href={item.href}
           onDetails={item.onDetails}
         />

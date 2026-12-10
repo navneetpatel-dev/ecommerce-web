@@ -1,0 +1,48 @@
+/* Table cells keep their desktop styles when reused as content in a card. */
+.table-record-card :is(.truncate, [class*=":truncate"]) {
+  max-width: 100%;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.table-record-card :is([class*="line-clamp-"]) {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+.table-record-card .whitespace-nowrap {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.table-record-card [class~="group/copy"] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.table-record-card [class~="group/copy"] > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.table-record-card [class~="group/copy"] > button {
+  flex-shrink: 0;
+  opacity: 1;
+}
+
+/* Reserve the action's touch target only in the header of an actionable record. */
+.table-record-card
+  [data-card-content]:has(> [data-card-corner-actions]:not(:empty))
+  [data-card-heading] {
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline-end: 3rem;
+}
+
+.table-record-card [data-card-corner-actions] > div > button,
+.table-record-card [data-card-header-actions] [data-row-actions-trigger] {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}

@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import type { RecordDetailPresentation } from "@/shared/utils/formatting/recordDetailLayouts";
 
+export type TableCardFieldLayout = "fact" | "metric" | "status" | "wide";
+
 export type DataTableColumn<T> = {
   id: string;
   header: ReactNode;
@@ -18,6 +20,8 @@ export type DataTableColumn<T> = {
   maxChars?: number;
   /** Optional label for mobile card rows when `header` is not a string. */
   mobileLabel?: string;
+  /** Override the field treatment in cards only. */
+  mobileLayout?: TableCardFieldLayout;
   /** Extra classes for this column's mobile card row (`dt`/`dd` wrapper). */
   mobileRowClassName?: string;
   /** Hide this column in the mobile card list (still shown in table). */

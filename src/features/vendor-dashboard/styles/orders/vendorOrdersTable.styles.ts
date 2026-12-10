@@ -5,6 +5,7 @@ import {
   TABLE_PINNED_LAYOUT_CLASS,
 } from "@/shared/constants/table/table";
 import { cn } from "@/shared/utils/dom/cn";
+import { TABLE_CARD_MOBILE_LIST } from "@/shared/styles/table.styles";
 
 export const VENDOR_ORDERS_TABLE_STYLES = {
   root: "space-y-4",
@@ -33,14 +34,5 @@ export const VENDOR_ORDERS_TABLE_STYLES = {
   actionsError: "text-body-sm text-danger",
   actionsSelect: "w-full min-w-[8.5rem] rounded-sm px-2 text-body-sm",
 
-  cardList: "space-y-3 lg:hidden",
-  cardItem: "rounded-md border border-line bg-surface p-4 shadow-card-hairline",
-  cardHeader: "flex items-start justify-between gap-3 max-sm:flex-wrap",
-  cardHeaderLeft: "min-w-0",
-  cardOrderNum: "font-mono text-body-sm text-ink",
-  cardBadgeWrap: "mt-2",
-  cardSubtotal: "mt-3 tabular-nums text-body text-ink",
-  cardShipmentWrap: "mt-2 flex flex-wrap items-center gap-2",
-  cardReturnsWrap: "mt-2 space-y-1",
-  cardActionsWrap: "mt-4 border-t border-line/80 pt-3",
+  cardList: TABLE_CARD_MOBILE_LIST,
 } as const;

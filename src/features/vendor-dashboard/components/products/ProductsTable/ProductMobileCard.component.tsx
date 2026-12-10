@@ -2,7 +2,10 @@
 
 import { LABELS } from "@/shared/constants/labels";
 import { ProductActions } from "./ProductActions.component";
-import { productMobileCardStyles as styles } from "../../../styles/products/productsTable.styles";
+import { TableCardField } from "@/shared/components/DataTable/TableCardField.component";
+import { tableCardStyles as styles } from "@/shared/styles/table.styles";
+import { cn } from "@/shared/utils/dom/cn";
+import { CopyableText } from "@/shared/components/DataTable/CopyableText.component";
 import type { ProductRowActionsProps } from "../../../types/products/ProductsTable-types";
 import {
   PlatformListedBadge,
@@ -29,15 +32,26 @@ export function ProductMobileCard(props: ProductRowActionsProps) {
     isSubmitting,
   } = props;
   const lowStock = product.stock <= product.lowStockAt;
-  const stockValueClassName = lowStock ? styles.metaValueLow : styles.metaValue;
+  const stockValueClassName = lowStock ? styles.dangerValue : undefined;
 
   return (
     <li className={styles.card}>
-      <div className={styles.topRow}>
-        <div className={styles.titleGroup}>
-          <p className={styles.name}>{product.name}</p>
+      <div
+        className={cn(
+          styles.headerWithActions,
+          styles.expandableHeader,
+          styles.headerStatusColumns,
+        )}
+        data-card-header-actions=""
+      >
+        <div className={cn(styles.identity, styles.headerIdentity)}>
+          <p>{product.name}</p>
           {product.listedByPlatform ? <PlatformListedBadge /> : null}
-          <p className={styles.sku}>{product.sku}</p>
+          {product.sku && (
+            <p className={styles.secondary}>
+              <CopyableText value={product.sku} />
+            </p>
+          )}
           <ProductRejectionNote
             status={product.status}
             note={product.rejectionNote}
@@ -53,25 +67,14 @@ export function ProductMobileCard(props: ProductRowActionsProps) {
             viewer="vendor"
           />
         </div>
-        <ProductStatusBadge
-          status={product.status}
-          offSaleReason={product.offSaleReason}
-        />
-      </div>
-      <dl className={styles.metaGrid}>
-        <div>
-          <dt className={styles.metaLabel}>{LABELS.stock}</dt>
-          <dd className={stockValueClassName}>{product.stock}</dd>
+        <div className={styles.headerStatus}>
+          <ProductStatusBadge
+            status={product.status}
+            offSaleReason={product.offSaleReason}
+          />
         </div>
-        <div>
-          <dt className={styles.metaLabel}>{LABELS.priceExclGst}</dt>
-          <dd className={styles.metaValueAmount}>
-            {formatInr(product.basePrice)}
-          </dd>
-        </div>
-      </dl>
-      <div className={styles.actionsWrapper}>
         <ProductActions
+          inline
           product={product}
           onEdit={onEdit}
           onDelete={onDelete}
@@ -85,6 +88,18 @@ export function ProductMobileCard(props: ProductRowActionsProps) {
           isSubmitting={isSubmitting}
         />
       </div>
+      <dl className={cn(styles.section, styles.metrics)}>
+        <TableCardField
+          label={LABELS.stock}
+          layout="metric"
+          valueClassName={stockValueClassName}
+        >
+          {product.stock}
+        </TableCardField>
+        <TableCardField label={LABELS.priceExclGst} layout="metric">
+          {formatInr(product.basePrice)}
+        </TableCardField>
+      </dl>
     </li>
   );
 }

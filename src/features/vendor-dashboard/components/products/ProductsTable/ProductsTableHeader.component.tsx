@@ -74,18 +74,20 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
   return (
     <div className={styles.wrapper}>
       <div className={styles.topRow}>
-        <div>
+        <div className={styles.titleGroup}>
           <h1 className={styles.heading}>{LABELS.products}</h1>
           <p className={styles.hint}>{LABELS.vendorProductsHint}</p>
         </div>
         {onAddProduct && (
-          <div className={styles.actions}>
+          <div className={styles.actions} data-list-page-actions="">
+            {importAction}
             <Button size="sm" type="button" onClick={onAddProduct}>
               <Plus aria-hidden />
-              <span className="sm:hidden">Create</span>
-              <span className="hidden sm:inline">{LABELS.addProduct}</span>
+              <span className={styles.createLabelMobile}>Create</span>
+              <span className={styles.createLabelDesktop}>
+                {LABELS.addProduct}
+              </span>
             </Button>
-            {importAction}
           </div>
         )}
       </div>

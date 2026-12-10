@@ -59,17 +59,30 @@ const DialogContent = React.forwardRef<
     },
     ref,
   ) => {
-    const closedByPointerRef = React.useRef(false);
+    const pointerDismissal = React.useRef<"outside" | "close-button" | null>(
+      null,
+    );
     // An error appearing below the fold (after Save) scrolls into view.
     const bodyRef = useScrollAlertsIntoView<HTMLDivElement>();
     const isFullscreen = presentation === "fullscreen";
+
+    const handleCloseAutoFocus = (event: Event) => {
+      onCloseAutoFocus?.(event);
+      if (pointerDismissal.current === "outside") event.preventDefault();
+    };
+
+    const handleAfterCloseAutoFocus = (event: Event) => {
+      // A row action gets first chance to restore focus after the close button.
+      if (pointerDismissal.current === "close-button") event.preventDefault();
+      pointerDismissal.current = null;
+    };
 
     const closeButtonElement = !hideCloseButton && (
       <DialogCloseButton
         placement={isFullscreen ? "fullscreen" : closeButtonPlacement}
         className={closeButtonClassName}
         onPointerClose={() => {
-          closedByPointerRef.current = true;
+          pointerDismissal.current = "close-button";
         }}
       />
     );
@@ -100,21 +113,15 @@ const DialogContent = React.forwardRef<
             )}
             style={{ animationDuration: "var(--motion-moderate)" }}
             onPointerDownOutside={(event) => {
-              closedByPointerRef.current = true;
+              pointerDismissal.current = "outside";
               onPointerDownOutside?.(event);
             }}
             onEscapeKeyDown={(event) => {
-              closedByPointerRef.current = false;
+              pointerDismissal.current = null;
               onEscapeKeyDown?.(event);
             }}
-            onCloseAutoFocus={(event) => {
-              onCloseAutoFocus?.(event);
-              if (event.defaultPrevented) return;
-              if (closedByPointerRef.current) {
-                event.preventDefault();
-              }
-              closedByPointerRef.current = false;
-            }}
+            onCloseAutoFocus={handleCloseAutoFocus}
+            onAfterCloseAutoFocus={handleAfterCloseAutoFocus}
             {...props}
           >
             {closeButtonElement}

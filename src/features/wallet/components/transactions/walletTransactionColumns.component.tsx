@@ -54,7 +54,7 @@ export const walletTransactionColumns: DataTableColumn<WalletTransaction>[] = [
     header: LABELS.walletColumnDescription,
     headerClassName: styles.colDescriptionHeader,
     className: styles.colDescriptionCell,
-    mobileRowClassName: styles.mobileDescriptionRow,
+    mobileLayout: "wide",
     truncate: false,
     cell: (row) => {
       const sourceLabel = transactionSourceLabel(row);

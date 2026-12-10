@@ -48,12 +48,14 @@ export function RecordDetailRowAction({
 export function RecordDetailMenu({
   record,
   detailPresentation,
+  inline,
 }: Pick<RecordDetailRowActionProps, "detailPresentation"> & {
   record?: object;
+  inline?: boolean;
 }) {
   if (!record) return null;
   return (
-    <TableRowActions>
+    <TableRowActions inline={inline}>
       <RecordDetailRowAction
         record={record}
         detailPresentation={detailPresentation}

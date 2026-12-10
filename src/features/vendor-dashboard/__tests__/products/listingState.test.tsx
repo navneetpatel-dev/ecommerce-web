@@ -90,7 +90,8 @@ describe("the vendor's product table", () => {
   it.each([
     ["LIVE", LABELS.pauseListing],
     ["PAUSED", LABELS.resumeListing],
-  ])("offers it on a %s row: %s", (status, label) => {
+  ])("offers it on a %s row: %s", async (status, label) => {
+    const user = userEvent.setup();
     render(
       <ProductsTableView
         search=""
@@ -108,11 +109,10 @@ describe("the vendor's product table", () => {
     for (const trigger of screen.getAllByRole("button", {
       name: LABELS.moreActions,
     })) {
-      fireEvent.click(trigger);
+      await user.click(trigger);
       expect(action(label)).toBeInTheDocument();
-      fireEvent.keyDown(document.activeElement ?? document.body, {
-        key: "Escape",
-      });
+      await user.keyboard("{Escape}");
+      expect(action(label)).not.toBeInTheDocument();
     }
   });
 });

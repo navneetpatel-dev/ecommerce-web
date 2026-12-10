@@ -2,7 +2,7 @@ import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.s
 
 export const adminHeaderLayoutStyles = {
   pageStack: "min-w-0 space-y-3 sm:space-y-4 lg:space-y-5",
-  headerRow: "flex items-center justify-between gap-3",
+  headerRow: "flex items-center justify-between gap-3 max-sm:flex-wrap",
   title:
     "font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl",
   createButton: "shrink-0 gap-2 rounded-lg",

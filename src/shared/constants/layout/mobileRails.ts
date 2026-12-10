@@ -14,7 +14,11 @@ export const MOBILE_TAB_BAR_HEIGHT_CLASS = "min-h-14";
 
 /** Padding that keeps scrolled page content clear of the bar and home indicator. */
 export const CONTENT_CLEARANCE_CLASS =
-  "pb-[calc(3.5rem+env(safe-area-inset-bottom,0px)+var(--compare-rail-height,0px)+var(--storefront-extra-rail,0px))]";
+  "pb-[calc(3.5rem+env(safe-area-inset-bottom,0px)+var(--compare-rail-height,0px))]";
+
+/** Space for floating controls painted as part of the mobile footer. */
+export const FOOTER_CONTROL_CLEARANCE_CLASS =
+  "max-sm:pb-[var(--storefront-extra-rail,0px)]";
 
 /** Maximum search results height inside the visible phone viewport. */
 export const SEARCH_RESULTS_HEIGHT_CLASS =
@@ -26,11 +30,11 @@ export const ABOVE_TAB_BAR_CLASS =
 
 /** The Back to top rail stacks above any existing purchase or compare rail. */
 export const BACK_TO_TOP_RAIL_CLASS =
-  "bottom-[calc(3.75rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px)+var(--back-to-top-clearance,0px))]";
+  "bottom-[calc(4rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px)+var(--back-to-top-clearance,0px))]";
 
 /** Phone Help shares the rail above any existing purchase or compare rail. */
 export const MOBILE_HELP_RAIL_CLASS =
-  "max-sm:bottom-[calc(3.75rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px)+var(--back-to-top-clearance,0px))]";
+  "max-sm:bottom-[calc(4rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px)+var(--back-to-top-clearance,0px))]";
 
 /** Maximum panel height above the mobile Help button. */
 export const MOBILE_HELP_PANEL_HEIGHT_CLASS =

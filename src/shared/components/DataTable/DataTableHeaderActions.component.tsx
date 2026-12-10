@@ -25,7 +25,11 @@ export function DataTableHeaderActions({
       size="sm"
       variant="outline"
       onClick={onToggleFullscreen}
-      className={dataTableHeaderStyles.fullscreenButton}
+      className={
+        insideMore
+          ? dataTableHeaderStyles.compactIconButton
+          : dataTableHeaderStyles.fullscreenButton
+      }
       aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
       title={isFullscreen ? "Exit fullscreen (Esc)" : "Fullscreen focus mode"}
     >

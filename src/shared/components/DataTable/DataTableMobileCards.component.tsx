@@ -1,6 +1,6 @@
 "use client";
 
-import type { KeyboardEvent, ReactNode } from "react";
+import type { KeyboardEvent, MouseEvent, ReactNode } from "react";
 import { Eye } from "lucide-react";
 import { Checkbox } from "@/shared/components/ui/checkbox";
 import { TableRowActions } from "@/shared/components/DataTable/TableRowActions.component";
@@ -9,7 +9,13 @@ import { LABELS } from "@/shared/constants/labels";
 import { cn } from "@/shared/utils/dom/cn";
 import { dataTableMobileStyles } from "../../styles/data-table/dataTable.styles";
 import type { DataTableColumn } from "../../types/data-table/types";
-import { columnLabel, renderCellContent, resolveCell } from "./utils.component";
+import { tableCardStyles as styles } from "@/shared/styles/table.styles";
+import {
+  DataTableCardFields,
+  DataTableCardHeader,
+} from "./DataTableCardFields.component";
+import { useInlineTableCardActions } from "./InlineTableCardActions.component";
+import { resolveTableCardField } from "./tableCardFields.utils";
 
 export type DataTableMobileCardsProps<T> = {
   columns: DataTableColumn<T>[];
@@ -42,6 +48,7 @@ export function DataTableMobileCards<T>({
   onActivateRow,
   onRowKeyDown,
 }: DataTableMobileCardsProps<T>) {
+  const expandActions = useInlineTableCardActions();
   const mobileColumns = columns.filter((column) => !column.hideOnMobile);
   const hasActions = Boolean(actions) || (showViewButton && rowsInteractive);
 
@@ -52,129 +59,133 @@ export function DataTableMobileCards<T>({
           getRowId?.(row, index) ??
           String((row as { id?: unknown }).id ?? index);
         const isSelected = selectedIds?.includes(rowId) ?? false;
-        const [primary, ...rest] = mobileColumns;
-        const primaryContent = primary
-          ? resolveCell(
-              { ...primary, cell: primary.mobileCell ?? primary.cell },
-              row,
-              index,
-            )
-          : null;
+        const [primary, ...rest] = mobileColumns.map((column) =>
+          resolveTableCardField(column, row, index),
+        );
+        const statuses = rest.filter((field) => field.layout === "status");
+        const metrics = rest.filter((field) => field.layout === "metric");
+        const facts = rest.filter(
+          (field) => field.layout !== "status" && field.layout !== "metric",
+        );
 
         const activateCard = () => onActivateRow(row, index);
-        const rowActivationProps = rowsInteractive
+        const activateFromCardContent = (event: MouseEvent<HTMLDivElement>) => {
+          const target = event.target;
+          if (
+            target instanceof Element &&
+            event.currentTarget.contains(target) &&
+            !target.closest(
+              "a, button, input, label, select, textarea, [contenteditable=true]",
+            )
+          ) {
+            activateCard();
+          }
+        };
+        const toggleSelection = () => onToggleSelectRow?.(rowId);
+        const rowFocusProps = rowsInteractive
           ? {
               role: "button" as const,
               tabIndex: 0,
-              onClick: activateCard,
-              onKeyDown: (event: KeyboardEvent<HTMLElement>) =>
-                onRowKeyDown(event, row, index),
+              onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
+                if (event.target === event.currentTarget) {
+                  onRowKeyDown(event, row, index);
+                }
+              },
             }
           : {};
+
+        const rowActivationProps = rowsInteractive
+          ? { ...rowFocusProps, onClick: activateCard }
+          : {};
+        const inline = expandActions && hasActions;
+        const heading = (
+          <DataTableCardHeader primary={primary} statuses={statuses} />
+        );
+        const fields = <DataTableCardFields fields={[...metrics, ...facts]} />;
+        const rowMenu = hasActions ? (
+          <TableRowActions inline={inline}>
+            {showViewButton && rowsInteractive ? (
+              <RowActionButton
+                kind="view"
+                icon={Eye}
+                label={LABELS.view}
+                onClick={activateCard}
+              />
+            ) : null}
+            {actions?.(row, index)}
+          </TableRowActions>
+        ) : null;
 
         return (
           <li
             key={rowId}
             data-row-focus-key={rowId}
             data-state={isSelected ? "selected" : undefined}
-            className={cn(
-              dataTableMobileStyles.card,
-              isSelected && "ring-2 ring-brand/50 bg-brand/5",
-            )}
+            className={cn(styles.card, isSelected && styles.selected)}
           >
             {selectable && (
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-line">
+              <div className={styles.selection}>
                 {/* eslint-disable-next-line jsx-a11y/label-has-associated-control -- Checkbox renders the control */}
-                <label className="flex min-h-11 items-center gap-2 cursor-pointer text-caption text-ink font-medium">
+                <label className={styles.selectionLabel}>
                   <Checkbox
                     checked={isSelected}
-                    onCheckedChange={() => onToggleSelectRow?.(rowId)}
+                    onCheckedChange={toggleSelection}
                     aria-label={`Select item ${rowId}`}
                   />
                   <span>Select</span>
                 </label>
               </div>
             )}
-            <div
-              className={cn(
-                rowsInteractive && dataTableMobileStyles.cardInteractive,
-              )}
-              {...rowActivationProps}
-            >
-              {primary ? (
+            {inline ? (
+              <div
+                role="presentation"
+                className={cn(
+                  styles.content,
+                  rowsInteractive && dataTableMobileStyles.cardInteractive,
+                )}
+                onClick={rowsInteractive ? activateFromCardContent : undefined}
+              >
                 <div
                   className={cn(
-                    primary.className,
-                    dataTableMobileStyles.primaryCell,
+                    styles.headerWithActions,
+                    styles.expandableHeader,
                   )}
+                  data-card-header-actions=""
                 >
-                  {renderCellContent(
-                    { ...primary, truncate: false },
-                    primaryContent,
-                    row,
-                  )}
+                  <div
+                    className={cn(
+                      dataTableMobileStyles.expandableHeading,
+                      rowsInteractive && dataTableMobileStyles.cardFocus,
+                    )}
+                    {...rowFocusProps}
+                  >
+                    {heading}
+                  </div>
+                  {rowMenu}
                 </div>
-              ) : null}
-
-              {rest.length > 0 ? (
-                <dl
-                  className={cn(
-                    dataTableMobileStyles.dl,
-                    primary ? dataTableMobileStyles.dlWithPrimary : undefined,
-                  )}
-                >
-                  {rest.map((column) => {
-                    const content = resolveCell(
-                      { ...column, cell: column.mobileCell ?? column.cell },
-                      row,
-                      index,
-                    );
-                    return (
-                      <div
-                        key={column.id}
-                        className={cn(
-                          dataTableMobileStyles.rowItem,
-                          column.mobileRowClassName,
-                        )}
-                      >
-                        <dt className={dataTableMobileStyles.dt}>
-                          {columnLabel(column)}
-                        </dt>
-                        <dd
-                          className={cn(
-                            column.className,
-                            dataTableMobileStyles.dd,
-                          )}
-                        >
-                          {renderCellContent(
-                            { ...column, truncate: false },
-                            content,
-                            row,
-                          )}
-                        </dd>
-                      </div>
-                    );
-                  })}
-                </dl>
-              ) : null}
-            </div>
-
-            {hasActions ? (
-              // A row with nothing to offer renders no menu, so no footer line either.
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-line empty:hidden">
-                <TableRowActions>
-                  {showViewButton && rowsInteractive ? (
-                    <RowActionButton
-                      kind="view"
-                      icon={Eye}
-                      label={LABELS.view}
-                      onClick={activateCard}
-                    />
-                  ) : null}
-                  {actions?.(row, index)}
-                </TableRowActions>
+                {fields}
               </div>
-            ) : null}
+            ) : (
+              <div className={styles.content} data-card-content="">
+                <div
+                  className={cn(
+                    rowsInteractive && dataTableMobileStyles.cardInteractive,
+                  )}
+                  {...rowActivationProps}
+                >
+                  {heading}
+                  {fields}
+                </div>
+                {rowMenu && (
+                  <div
+                    className={styles.cornerActions}
+                    data-card-corner-actions=""
+                  >
+                    {rowMenu}
+                  </div>
+                )}
+              </div>
+            )}
           </li>
         );
       })}
