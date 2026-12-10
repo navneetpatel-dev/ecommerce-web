@@ -1,7 +1,7 @@
 export const SETTLEMENT_PANEL_SECTION =
   "space-y-4 rounded-md border border-line bg-surface p-4" as const;
 export const SETTLEMENT_PANEL_TITLE =
-  "text-[1rem] font-semibold text-ink" as const;
+  "font-display text-[1rem] font-semibold text-ink" as const;
 export const SETTLEMENT_HINT_CONTAINER = "w-full sm:w-auto" as const;
 
 export const SETTLEMENT_MESSAGE_MUTED = "text-body text-ink-muted" as const;

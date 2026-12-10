@@ -10,7 +10,7 @@ export const headerStyles = {
   container:
     "flex h-full w-full flex-nowrap items-center gap-1.5 px-4 sm:gap-3 md:px-6 lg:gap-4 2xl:gap-6 2xl:px-8 max-[359px]:px-2",
   brandName:
-    "min-w-0 shrink truncate max-md:block max-md:min-h-11 max-md:content-center max-md:whitespace-normal max-md:[overflow-wrap:anywhere] text-[1.25rem] font-display font-semibold leading-none max-[399px]:text-[1.125rem] max-[359px]:text-[1rem] sm:text-[1.5rem] lg:text-[1.625rem] xl:text-[1.75rem]",
+    "min-w-0 shrink truncate max-md:block max-md:min-h-11 max-md:content-center max-md:whitespace-normal max-md:[overflow-wrap:anywhere] text-[1.25rem] font-wordmark font-semibold leading-none max-[399px]:text-[1.125rem] max-[359px]:text-[1rem] sm:text-[1.5rem] lg:text-[1.625rem] xl:text-[1.75rem]",
   brandNameSolid: "text-brand",
   activeSearchButton:
     "max-md:absolute max-md:right-[max(0.25rem,env(safe-area-inset-right,0px))] max-md:bottom-1.5 max-md:z-20",
@@ -20,7 +20,7 @@ export const headerStyles = {
 
   walletAnchor: "max-lg:mr-0 max-sm:size-auto max-sm:gap-1",
   walletAmount:
-    "pointer-events-none absolute -top-2 left-[calc(100%-4px)] whitespace-nowrap rounded-full bg-brand px-1 font-mono text-[0.625rem] font-medium leading-[0.875rem] text-paper tabular-nums max-sm:static max-sm:max-w-[5.25rem] max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere] max-sm:px-1 max-sm:leading-4",
+    "pointer-events-none absolute -top-2 left-[calc(100%-4px)] whitespace-nowrap rounded-full bg-brand px-1 text-[0.625rem] font-medium leading-[0.875rem] text-paper tabular-nums max-sm:static max-sm:max-w-[5.25rem] max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere] max-sm:px-1 max-sm:leading-4",
 
   // Skeletons
   iconButtonBox: "h-11 w-11 shrink-0 rounded-md",

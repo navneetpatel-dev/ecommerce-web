@@ -3,7 +3,7 @@ export const ORDER_CARD_STYLES = {
   headerLeft: "flex items-center gap-4",
   orderIdText: "font-mono text-body-sm text-ink-muted",
   dateText: "text-body text-ink-muted",
-  totalAmount: "font-mono font-bold",
+  totalAmount: "tabular-nums font-bold",
   subOrdersList: "space-y-2",
   subOrderRow: "flex items-center justify-between text-body",
   subOrderLeft: "flex items-center gap-2",

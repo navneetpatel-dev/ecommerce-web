@@ -59,8 +59,7 @@ export const cartLineStyles = {
   fullHeaderInfo: "min-w-0",
   fullTitle:
     "block text-body font-medium leading-snug text-ink transition-colors hover:text-brand",
-  fullAttributes:
-    "mt-0.5 font-mono text-[0.6875rem] tracking-wide text-ink-muted",
+  fullAttributes: "mt-0.5 text-[0.6875rem] tracking-wide text-ink-muted",
   fullMobileEachPrice: "mt-1 text-body-sm text-ink-muted sm:hidden",
   fullBadge: "mt-1 text-[0.6875rem]",
   fullMobileRemoveButton:
@@ -73,7 +72,7 @@ export const cartLineStyles = {
   fullAmountColumn:
     "flex min-w-0 flex-col items-start justify-start gap-1 pt-0.5 max-sm:col-start-2 sm:items-end",
   fullTotalAmount:
-    "max-sm:[overflow-wrap:anywhere] font-display text-[1.125rem] tabular-nums text-ink",
+    "max-sm:[overflow-wrap:anywhere] font-semibold text-[1.125rem] tabular-nums text-ink",
   fullAmountSkeleton: "h-4 w-20",
   fullEachPrice: "hidden sm:block text-[0.75rem] text-ink-muted",
   fullEmptyAmountSpacer: "hidden sm:block",

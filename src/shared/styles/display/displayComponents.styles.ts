@@ -49,7 +49,7 @@ export const statCardStyles = {
   titleTone: "text-body-sm font-normal text-ink-muted",
   icon: "h-4 w-4 text-ink-faint",
   skeleton: "h-10 w-32",
-  value: "fit-figure font-mono font-bold",
+  value: "fit-figure tabular-nums font-bold",
 } as const;
 
 export const ratingStarsStyles = {

@@ -7,6 +7,7 @@ import { PayoutsTable } from "../../components/payouts/PayoutsTable.component";
 import { VendorSettlementReportPanel } from "../../components/payouts/VendorSettlementReportPanel.component";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
+import { LABELS } from "@/shared/constants/labels";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { vendorPagesStyles } from "../overview/vendorPages.styles";
 
@@ -16,6 +17,7 @@ export function PayoutsPage() {
   return (
     <RequirePermission permission={PERMISSIONS.PAYOUT_VIEW}>
       <div className={vendorPagesStyles.stackLg}>
+        <h1 className={vendorPagesStyles.srOnly}>{LABELS.payouts}</h1>
         <VendorSettlementReportPanel />
         {page.loadingComm ? (
           <Skeleton className={vendorPagesStyles.skeletonCard} />

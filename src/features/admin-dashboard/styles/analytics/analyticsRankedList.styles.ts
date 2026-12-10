@@ -11,7 +11,7 @@ export const analyticsRankedListStyles = {
   rankIndex: "w-4 shrink-0 font-mono text-[0.75rem] text-ink-faint",
   itemLabel:
     "max-sm:[overflow-wrap:anywhere] sm:line-clamp-2 min-w-0 break-words text-body font-medium text-ink",
-  itemRevenue: "ml-auto shrink-0 font-mono text-[0.875rem] text-ink",
+  itemRevenue: "ml-auto shrink-0 tabular-nums text-[0.875rem] text-ink",
   barTrack: "ml-6 h-1.5 overflow-hidden rounded-full bg-paper",
   barFill:
     "h-full rounded-full bg-brand transition-[width] duration-500 ease-out",

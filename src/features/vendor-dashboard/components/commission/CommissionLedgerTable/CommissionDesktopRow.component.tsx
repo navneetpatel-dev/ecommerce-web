@@ -14,19 +14,19 @@ export function CommissionDesktopRow({ row }: CommissionDesktopRowProps) {
       <TableCell className={commissionLedgerTableStyles.desktopCellBody}>
         {row.dateLabel}
       </TableCell>
-      <TableCell className={commissionLedgerTableStyles.desktopCellMono}>
+      <TableCell className={commissionLedgerTableStyles.desktopCellAmount}>
         {row.saleAmountLabel}
       </TableCell>
       <TableCell className={commissionLedgerTableStyles.desktopCell}>
         {row.rateLabel}
       </TableCell>
-      <TableCell className={commissionLedgerTableStyles.desktopCellMono}>
+      <TableCell className={commissionLedgerTableStyles.desktopCellAmount}>
         {row.commissionAmountLabel}
       </TableCell>
-      <TableCell className={commissionLedgerTableStyles.desktopCellMono}>
+      <TableCell className={commissionLedgerTableStyles.desktopCellAmount}>
         {row.gstAmountLabel}
       </TableCell>
-      <TableCell className={commissionLedgerTableStyles.desktopCellMono}>
+      <TableCell className={commissionLedgerTableStyles.desktopCellAmount}>
         {row.tdsAmountLabel}
       </TableCell>
       <TableCell className={commissionLedgerTableStyles.desktopCell}>

@@ -6,7 +6,7 @@ export const glanceRowStyles = {
   mobileIcon: "sm:hidden",
   textContainer: "min-w-0 max-sm:[overflow-wrap:anywhere]",
   label: "text-body text-ink",
-  value: "mt-0.5 font-display text-[1.25rem] tabular-nums text-ink",
+  value: "mt-0.5 font-semibold text-[1.25rem] tabular-nums text-ink",
   actionContainer: "flex shrink-0 items-center gap-3 max-sm:w-[4.25rem]",
   detailsButton:
     "h-auto min-h-0 max-h-none max-sm:min-h-11 max-sm:w-full max-sm:justify-start max-sm:gap-1.5 max-sm:border-0 gap-1 px-0 py-0 text-body-sm font-medium text-brand hover:text-brand-hover",

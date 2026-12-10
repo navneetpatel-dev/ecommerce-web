@@ -99,7 +99,7 @@ export function ProductVariantDialog({
                   {productName}
                 </p>
                 {selection.selectedVariant?.sku ? (
-                  <p className="font-mono text-caption text-ink-muted">
+                  <p className="text-caption text-ink-muted">
                     {LABELS.sku}: {selection.selectedVariant.sku}
                   </p>
                 ) : null}

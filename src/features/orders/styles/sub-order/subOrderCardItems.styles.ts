@@ -9,7 +9,7 @@ export const SUB_ORDER_CARD_ITEMS_STYLES = {
     "block break-words text-body font-medium leading-snug text-ink transition-colors",
   productLink:
     "block break-words max-sm:flex max-sm:min-h-11 max-sm:items-center max-sm:[overflow-wrap:anywhere] text-body font-medium leading-snug text-ink transition-colors hover:text-brand",
-  variantAttrs: "font-mono text-[0.6875rem] tracking-wide text-ink-muted",
+  variantAttrs: " text-[0.6875rem] tracking-wide text-ink-muted",
   quantityText: "mt-1 text-body-sm text-ink-muted",
   // Review slot under a delivered line
   lineActions: "mt-2 flex flex-wrap items-center gap-2",
@@ -28,6 +28,6 @@ export const SUB_ORDER_CARD_ITEMS_STYLES = {
   desktopPricingCol:
     "flex shrink-0 max-sm:col-start-2 max-sm:items-start flex-col items-end gap-1 pt-0.5",
   subtotalDesktop:
-    "text-right font-display text-[1.125rem] tabular-nums text-ink",
+    "text-right font-semibold text-[1.125rem] tabular-nums text-ink",
   unitPrice: "text-right text-[0.75rem] tabular-nums text-ink-muted",
 } as const;

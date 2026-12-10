@@ -16,7 +16,7 @@ export function PlatformSettingsHeader({
   return (
     <div className={styles.header}>
       <div className={styles.headerTextGroup}>
-        <h2 className={styles.headerTitle}>{LABELS.platformSettings}</h2>
+        <h1 className={styles.headerTitle}>{LABELS.platformSettings}</h1>
         <p className={styles.headerSubtitle}>{LABELS.platformSettingsHint}</p>
       </div>
       <Button

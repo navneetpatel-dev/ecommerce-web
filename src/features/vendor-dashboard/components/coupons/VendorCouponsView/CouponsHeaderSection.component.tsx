@@ -56,7 +56,7 @@ export function CouponsHeaderSection(props: CouponsHeaderSectionProps) {
   return (
     <div className={couponsHeaderSectionStyles.header}>
       <div className={couponsHeaderSectionStyles.titleGroup}>
-        <h2 className={couponsHeaderSectionStyles.heading}>{LABELS.coupons}</h2>
+        <h1 className={couponsHeaderSectionStyles.heading}>{LABELS.coupons}</h1>
         {summaryCopy ? (
           <p className={couponsHeaderSectionStyles.summary}>
             {summaryCopy} ({LABELS.absorbedThisPeriod})

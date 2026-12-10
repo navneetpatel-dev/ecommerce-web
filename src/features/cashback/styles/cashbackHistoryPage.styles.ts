@@ -9,8 +9,8 @@ export const cashbackHistoryPageStyles = {
   total: "border border-line bg-surface-raised p-4",
   totalLabel:
     "text-caption font-semibold uppercase tracking-wide text-ink-muted",
-  totalValue: "mt-1 font-display text-[1.5rem] tabular-nums text-ink",
-  totalValueBrand: "mt-1 font-display text-[1.5rem] tabular-nums text-brand",
+  totalValue: "mt-1 font-semibold text-[1.5rem] tabular-nums text-ink",
+  totalValueBrand: "mt-1 font-semibold text-[1.5rem] tabular-nums text-brand",
   orderLink:
     "max-sm:inline-flex max-sm:min-h-11 max-sm:items-center font-mono text-body-sm text-brand hover:underline",
   source: "flex flex-col text-body-sm",

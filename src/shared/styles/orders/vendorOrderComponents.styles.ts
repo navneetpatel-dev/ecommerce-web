@@ -20,7 +20,7 @@ export const vendorGroupTotalsStyles = {
   value: "tabular-nums text-ink",
   discountValue: "tabular-nums",
   totalLabel: "text-body-sm font-medium text-ink",
-  totalValue: "font-display text-[1.125rem] tabular-nums text-brand",
+  totalValue: "font-semibold text-[1.125rem] tabular-nums text-brand",
 } as const;
 
 export const vendorStripStyles = {

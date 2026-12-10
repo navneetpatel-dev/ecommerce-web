@@ -59,7 +59,7 @@ export const adminPagesStyles = {
   fieldFlex1MinW: "flex-1 min-w-[16rem]",
   wFullSmAuto: "w-full sm:w-auto",
   actionButtonH11: "w-full sm:w-auto h-11 px-6 font-medium",
-  colMetric: "font-mono font-medium text-ink",
+  colMetric: "tabular-nums font-medium text-ink",
   colMuted: "text-ink-muted",
   colInkMedium: "font-medium text-ink",
 } as const;

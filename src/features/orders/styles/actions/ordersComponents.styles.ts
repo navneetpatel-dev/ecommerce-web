@@ -25,7 +25,7 @@ export const ordersComponentsStyles = {
   totalLabel:
     "text-body-sm font-semibold uppercase tracking-[0.08em] text-brand",
   totalValue:
-    "font-display text-[1.25rem] leading-none tabular-nums text-brand",
+    "font-semibold text-[1.25rem] leading-none tabular-nums text-brand",
 
   // OrderPaymentSummary
   paymentWrapper: "space-y-2 text-[0.875rem]",

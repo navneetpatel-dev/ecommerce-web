@@ -56,7 +56,7 @@ export function shouldInferAdminColumn(key: string): boolean {
   return !SKIP_COLUMN_KEYS.has(key) && key !== "id" && !key.endsWith("Id");
 }
 
-const isMoneyColumnKey = (key: string): boolean => {
+export const isMoneyColumnKey = (key: string): boolean => {
   const lower = key.toLowerCase();
   if (
     lower.includes("count") ||

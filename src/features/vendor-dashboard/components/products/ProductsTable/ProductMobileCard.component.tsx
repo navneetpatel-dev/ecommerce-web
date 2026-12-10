@@ -65,7 +65,7 @@ export function ProductMobileCard(props: ProductRowActionsProps) {
         </div>
         <div>
           <dt className={styles.metaLabel}>{LABELS.priceExclGst}</dt>
-          <dd className={styles.metaValueMono}>
+          <dd className={styles.metaValueAmount}>
             {formatInr(product.basePrice)}
           </dd>
         </div>

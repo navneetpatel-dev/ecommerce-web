@@ -4,7 +4,18 @@ import { LABELS } from "@/shared/constants/labels";
 import { isImageFieldKey } from "@/shared/utils/media/imageField";
 import { inferAdminColumns, type AdminDataRow } from "./useAdminDataList.hook";
 import { AdminDataCell } from "../../components/shared/AdminDataListView/AdminDataCell.component";
-import { adminCellText } from "../../utils/shared/adminTableCells";
+import {
+  adminCellText,
+  isMoneyColumnKey,
+} from "../../utils/shared/adminTableCells";
+import { adminDataListViewStyles as styles } from "../../styles/shared/adminDataListView.styles";
+
+const IDENTIFIER_COLUMNS = new Set([
+  "orderReference",
+  "returnReference",
+  "reference",
+  "sku",
+]);
 
 const isRichCell = (key: string) =>
   key === "product" ||
@@ -38,6 +49,11 @@ export function useAdminDataListView(
         return {
           id: key,
           header: columnHeader(key),
+          className: IDENTIFIER_COLUMNS.has(key)
+            ? styles.identifierCell
+            : isMoneyColumnKey(key)
+              ? styles.amountCell
+              : undefined,
           truncate:
             !override &&
             key !== "product" &&

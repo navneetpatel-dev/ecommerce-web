@@ -15,7 +15,7 @@ import type {
 export const BASE_TYPOGRAPHY: TypographyTokens = {
   displayLg: "clamp(2rem, 5vw + 1rem, 3.5rem)",
   displayMd: "clamp(1.75rem, 3vw + 0.75rem, 2.5rem)",
-  // Fraunces only at ≥28px — floor display-sm at 1.75rem
+  // Display headings start at 1.75rem.
   displaySm: "clamp(1.75rem, 2vw + 0.5rem, 1.75rem)",
   h1: "clamp(1.375rem, 3vw + 0.5rem, 1.75rem)",
   h2: "1.375rem",

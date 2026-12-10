@@ -26,7 +26,7 @@ export const analyticsStyles = {
   donutWrapper: "relative h-44 w-full max-w-[11.5rem] shrink-0 sm:h-48",
   donutCenter:
     "pointer-events-none absolute inset-0 flex flex-col items-center justify-center",
-  donutTotal: "font-mono text-[1.25rem] font-semibold text-ink",
+  donutTotal: "tabular-nums text-[1.25rem] font-semibold text-ink",
   donutLabel: "text-[0.6875rem] uppercase tracking-wide text-ink-faint",
   legendList: "flex w-full flex-1 flex-col justify-center gap-2.5",
   legendItem: "flex items-center justify-between gap-3",
@@ -34,7 +34,7 @@ export const analyticsStyles = {
   legendDot: "h-2.5 w-2.5 shrink-0 rounded-full",
   legendLabelText: "max-w-full max-sm:[overflow-wrap:anywhere] sm:truncate",
   legendValueGroup: "shrink-0 text-right",
-  legendValue: "font-mono text-[0.875rem] font-medium text-ink",
+  legendValue: "tabular-nums text-[0.875rem] font-medium text-ink",
   legendPercent: "text-[0.6875rem] text-ink-faint",
 
   // AnalyticsTrendTooltip
@@ -46,7 +46,7 @@ export const analyticsStyles = {
     "flex items-center justify-between gap-6 max-sm:flex-wrap max-sm:gap-1 text-body-sm text-ink-muted",
   tooltipSeries: "flex items-center gap-2",
   tooltipDot: "h-2 w-2 rounded-full",
-  tooltipValue: "font-mono font-medium text-ink",
+  tooltipValue: "tabular-nums font-medium text-ink",
 
   // AnalyticsTrendChart
   trendCardContent: "pt-2",
@@ -72,7 +72,7 @@ export const analyticsStyles = {
   metricTitle: "text-body-sm font-medium text-ink-muted",
   metricIcon: "h-4 w-4",
   metricValue:
-    "fit-figure font-mono font-semibold tracking-tight text-ink sm:[--figure-max:1.625rem]",
+    "fit-figure tabular-nums font-semibold tracking-tight text-ink sm:[--figure-max:1.625rem]",
   metricFooter: "flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.75rem]",
   metricFaint: "text-ink-faint",
 } as const;

@@ -1,7 +1,7 @@
 export const vendorCouponsViewStyles = {
   stack: "space-y-6",
   colMono: "font-mono",
-  colMonoSm: "font-mono text-body-sm",
+  colUsage: "tabular-nums text-body-sm",
 } as const;
 
 export const couponsHeaderSectionStyles = {

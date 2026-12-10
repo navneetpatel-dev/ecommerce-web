@@ -4,7 +4,7 @@ export const marketplaceRoleBlockedStyles = {
   container: "relative z-10 w-full max-w-xl space-y-6",
   brandRow: "flex justify-center",
   brandTitle:
-    "font-display text-[1.75rem] font-semibold tracking-tight text-brand",
+    "font-wordmark text-[1.75rem] font-semibold tracking-tight text-brand",
   card: "border-line bg-surface shadow-elevation-2",
   cardHeader: "space-y-4 border-b border-line/70 pb-5",
   badgeRow: "flex items-center gap-3",

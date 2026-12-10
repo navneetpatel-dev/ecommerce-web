@@ -85,7 +85,7 @@ export const recordDetailDialogStyles = {
   fieldValue: "min-w-0 text-body-sm font-medium text-ink break-words",
   pre: "max-h-48 overflow-auto rounded-lg border border-line bg-paper px-3 py-2 font-mono text-caption leading-relaxed text-ink whitespace-pre-wrap break-words",
   stringVal: "min-w-0 whitespace-pre-wrap break-words [overflow-wrap:anywhere]",
-  numVal: "font-mono tabular-nums font-semibold",
+  numVal: "tabular-nums font-semibold",
   dash: "text-ink-faint",
 } as const;
 

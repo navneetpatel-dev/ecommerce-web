@@ -40,7 +40,7 @@ export function buildVendorCouponColumns(): DataTableColumn<Coupon>[] {
     {
       id: "usage",
       header: LABELS.couponUsage,
-      className: vendorCouponsViewStyles.colMonoSm,
+      className: vendorCouponsViewStyles.colUsage,
       cell: usageCell,
     },
     {

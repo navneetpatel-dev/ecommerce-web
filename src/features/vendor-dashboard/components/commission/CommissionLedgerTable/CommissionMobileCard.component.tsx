@@ -20,7 +20,7 @@ export function CommissionMobileCard({ row }: CommissionMobileCardProps) {
       <dl className={commissionLedgerTableStyles.mobileGrid}>
         <div>
           <dt className={commissionLedgerTableStyles.mobileLabel}>Sale</dt>
-          <dd className={commissionLedgerTableStyles.mobileValMono}>
+          <dd className={commissionLedgerTableStyles.mobileValAmount}>
             {row.saleAmountLabel}
           </dd>
         </div>
@@ -34,7 +34,7 @@ export function CommissionMobileCard({ row }: CommissionMobileCardProps) {
           <dt className={commissionLedgerTableStyles.mobileLabel}>
             Commission
           </dt>
-          <dd className={commissionLedgerTableStyles.mobileValMono}>
+          <dd className={commissionLedgerTableStyles.mobileValAmount}>
             {row.commissionAmountLabel}
           </dd>
         </div>
@@ -42,13 +42,13 @@ export function CommissionMobileCard({ row }: CommissionMobileCardProps) {
           <dt className={commissionLedgerTableStyles.mobileLabel}>
             GST on sale
           </dt>
-          <dd className={commissionLedgerTableStyles.mobileValMono}>
+          <dd className={commissionLedgerTableStyles.mobileValAmount}>
             {row.gstAmountLabel}
           </dd>
         </div>
         <div>
           <dt className={commissionLedgerTableStyles.mobileLabel}>TDS</dt>
-          <dd className={commissionLedgerTableStyles.mobileValMono}>
+          <dd className={commissionLedgerTableStyles.mobileValAmount}>
             {row.tdsAmountLabel}{" "}
             <span className={commissionLedgerTableStyles.mobileTdsRate}>
               ({row.tdsRateLabel})

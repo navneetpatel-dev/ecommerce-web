@@ -10,7 +10,7 @@ export const PAYABLE_SUMMARY_STYLES = {
     "text-body-sm font-semibold uppercase tracking-[0.08em] text-brand",
   payableHint: "mt-1 text-[0.875rem] text-ink-muted",
   payableAmount:
-    "font-display text-[1.75rem] leading-none tabular-nums text-brand",
+    "font-semibold text-[1.75rem] leading-none tabular-nums text-brand",
   couponsList: "mt-3 space-y-1",
   couponLine: "text-body-sm text-success",
   cashbackNotice: "mt-3 text-body-sm text-brand",

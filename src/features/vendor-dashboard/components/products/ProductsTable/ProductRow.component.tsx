@@ -48,7 +48,7 @@ export function ProductRow(props: ProductRowActionsProps) {
       <TableCell className={TABLE_DATA_CELL_CLASS}>
         <span className={stockClassName}>{product.stock}</span>
       </TableCell>
-      <TableCell className={cn(TABLE_DATA_CELL_CLASS, "font-mono")}>
+      <TableCell className={cn(TABLE_DATA_CELL_CLASS, "tabular-nums")}>
         {formatInr(product.basePrice)}
       </TableCell>
       <TableCell className={TABLE_DATA_CELL_CLASS}>

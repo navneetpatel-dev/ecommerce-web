@@ -10,7 +10,7 @@ import {
 } from "@/shared/styles/table.styles";
 
 export const payoutsTableStyles = {
-  title: TABLE_TITLE,
+  title: cn(TABLE_TITLE, "font-display"),
   mobileList: TABLE_CARD_MOBILE_LIST,
   mobileEmpty: TABLE_CARD_MOBILE_EMPTY,
   mobileCard: TABLE_CARD_MOBILE,
@@ -19,13 +19,13 @@ export const payoutsTableStyles = {
     "max-sm:flex-wrap max-sm:items-center",
   ),
   mobileCardPeriod: "text-[0.875rem] text-ink",
-  mobileCardAmount: "mt-2 font-mono text-[1rem] text-ink",
+  mobileCardAmount: "mt-2 tabular-nums text-[1rem] text-ink",
   breakdownNote:
     "block font-sans text-[0.7rem] max-sm:text-body-sm max-sm:[overflow-wrap:anywhere] text-ink-muted",
   mobileCardDetails: "mt-2 text-body-sm text-ink-muted",
   desktopCell: TABLE_DATA_CELL_CLASS,
   desktopCellBody: cn(TABLE_DATA_CELL_CLASS, "text-body"),
-  desktopCellMono: cn(TABLE_DATA_CELL_CLASS, "font-mono"),
+  desktopCellAmount: cn(TABLE_DATA_CELL_CLASS, "tabular-nums"),
   desktopCellMuted: cn(TABLE_DATA_CELL_CLASS, "text-body-sm text-ink-muted"),
   desktopEmptyCell: TABLE_CELL_EMPTY,
 } as const;

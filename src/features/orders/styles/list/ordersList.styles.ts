@@ -12,13 +12,13 @@ export const ORDERS_LIST_STYLES = {
   itemsCell: "min-w-0",
   itemsSummary: "lg:truncate text-body text-ink group-hover:text-brand",
   itemsCountText: "mt-0.5 text-[0.75rem] text-ink-faint",
-  totalAmount: "font-display text-[1.125rem] tabular-nums text-ink",
+  totalAmount: "font-semibold text-[1.125rem] tabular-nums text-ink",
   orderCell:
     "flex items-baseline justify-between gap-3 max-sm:flex-wrap max-sm:gap-y-1 lg:block",
   orderId: "min-w-0 break-all font-mono text-body-sm",
   orderInvoice: "block text-caption text-ink-muted break-all",
   mobileTotal:
-    "shrink-0 max-sm:max-w-full max-sm:[overflow-wrap:anywhere] font-display text-[1.125rem] tabular-nums text-ink lg:hidden",
+    "shrink-0 max-sm:max-w-full max-sm:[overflow-wrap:anywhere] font-sans font-semibold text-[1.125rem] tabular-nums text-ink lg:hidden",
   openIcon:
     "ml-auto h-4 w-4 text-ink-faint transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-brand",
   srOnly: "sr-only",

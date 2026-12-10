@@ -22,7 +22,7 @@ export const productMobileCardStyles = {
     "text-[0.75rem] font-medium uppercase tracking-[0.04em] text-ink-muted",
   metaValue: "text-ink",
   metaValueLow: "text-danger font-medium",
-  metaValueMono: "font-mono text-ink",
+  metaValueAmount: "tabular-nums text-ink",
   actionsWrapper: "mt-4 border-t border-line/80 pt-3",
 } as const;
 

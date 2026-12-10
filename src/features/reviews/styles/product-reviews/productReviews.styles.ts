@@ -20,7 +20,8 @@ export const productReviewsStyles = {
   summaryCard: "rounded-2xl border border-line bg-surface p-5 sm:p-6",
   summaryEyebrow: "text-eyebrow",
   averageRow: "mt-3 flex items-end gap-4",
-  averageValue: "font-display text-[3rem] leading-none tracking-tight text-ink",
+  averageValue:
+    "font-semibold text-[3rem] leading-none tabular-nums tracking-tight text-ink",
   averageMeta: "space-y-1 pb-1",
   countText: "text-body-sm text-ink-muted",
   distribution: "mt-6 space-y-1",

@@ -7,7 +7,7 @@ import {
 /** The one definition of the rupee glyph — every amount renderer builds on it. */
 export const CURRENCY_SYMBOL = "₹";
 
-/** Format INR for storefront display (Inter + tabular-nums — not mono). Missing → "—". */
+/** Format INR for storefront display. Missing → "—". */
 export function formatInr(value: DisplayAmountInput) {
   const amount = toDisplayAmount(value);
   if (amount == null) return MISSING_AMOUNT;

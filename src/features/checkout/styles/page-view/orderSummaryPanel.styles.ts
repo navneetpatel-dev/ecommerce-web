@@ -26,7 +26,7 @@ export const ORDER_SUMMARY_PANEL_STYLES = {
   finalTotalRow: "flex items-end justify-between gap-4",
   finalTotalLabel: "text-[0.875rem] font-medium text-ink",
   finalTotalValue:
-    "font-display text-[1.5rem] leading-none tabular-nums text-brand",
+    "font-semibold text-[1.5rem] leading-none tabular-nums text-brand",
   grandTotalReference: "mt-1.5 text-[0.75rem] text-ink-muted",
   amountsUnavailableNotice: "mt-2",
   totalHint: "mt-1.5 text-[0.75rem] text-ink-muted",

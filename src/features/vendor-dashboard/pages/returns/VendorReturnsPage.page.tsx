@@ -9,6 +9,7 @@ import { VendorReturnsFilters } from "../../components/returns/VendorReturnsFilt
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { LABELS } from "@/shared/constants/labels";
+import { vendorReturnsTableStyles as styles } from "../../styles/returns/vendorReturnsTable.styles";
 import { vendorPagesStyles } from "../overview/vendorPages.styles";
 
 export function VendorReturnsPage() {
@@ -17,6 +18,8 @@ export function VendorReturnsPage() {
   return (
     <RequirePermission permission={PERMISSIONS.SUBORDER_MANAGE}>
       <VendorReturnsFilters {...returns.filters} />
+      <h1 className={styles.title}>{LABELS.returnsPageTitle}</h1>
+      <p className={styles.hint}>{LABELS.vendorReturnsHint}</p>
       {returns.loadError ? (
         <p role="alert" className={vendorPagesStyles.errorAlert}>
           {returns.loadError}

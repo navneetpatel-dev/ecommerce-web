@@ -21,5 +21,5 @@ export const analyticsOpsQueuesStyles = {
   icon: "h-4 w-4",
   queueLabel:
     "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-[0.875rem] text-ink-muted",
-  countText: "font-mono text-[1.125rem] font-semibold text-ink",
+  countText: "tabular-nums text-[1.125rem] font-semibold text-ink",
 } as const;

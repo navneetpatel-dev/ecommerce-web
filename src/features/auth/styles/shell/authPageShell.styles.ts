@@ -10,7 +10,7 @@ export const authPageShellStyles = {
     "absolute inset-x-0 top-0 z-10 h-[calc(3.5rem+env(safe-area-inset-top,0px))] pt-[env(safe-area-inset-top,0px)] lg:h-[calc(72px+env(safe-area-inset-top,0px))]",
   topBarContainer: "storefront-container flex h-full items-center",
   brandLink:
-    "min-w-0 shrink truncate font-display text-[1.25rem] font-semibold leading-none text-brand sm:text-[1.5rem] lg:text-[1.625rem] xl:text-[1.75rem]",
+    "min-w-0 shrink truncate font-wordmark text-[1.25rem] font-semibold leading-none text-brand sm:text-[1.5rem] lg:text-[1.625rem] xl:text-[1.75rem]",
   layoutGrid:
     "relative grid min-h-[100dvh] w-full lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.95fr)] lg:gap-8 xl:grid-cols-[minmax(0,1.15fr)_minmax(22rem,0.95fr)] xl:gap-10 2xl:gap-14",
   brandAside:

@@ -1,5 +1,5 @@
 export const productModerationTableStyles = {
   productCell: "flex items-center gap-3",
   productName: "font-medium",
-  priceCell: "font-mono",
+  priceCell: "tabular-nums",
 } as const;

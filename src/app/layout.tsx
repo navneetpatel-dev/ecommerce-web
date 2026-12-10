@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Fraunces, IBM_Plex_Mono } from "next/font/google";
+import { DM_Sans, Fraunces, IBM_Plex_Mono, Manrope } from "next/font/google";
 import { SITE } from "@/shared/seo/constants";
 import { STORAGE_KEYS } from "@/shared/constants/storage/storage";
 import { generateRootMetadata, ROOT_VIEWPORT } from "@/shared/seo/rootMetadata";
@@ -11,22 +11,29 @@ import { SkipToContentLink } from "@/shared/components/a11y/SkipToContentLink.co
 import { RouteAnnouncer } from "@/shared/components/a11y/RouteAnnouncer.component";
 import { rootLayoutStyles } from "./_styles/root-layout.styles";
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-sans",
+  axes: ["opsz"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
 const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-fraunces",
   display: "swap",
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-mono",
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
@@ -56,7 +63,7 @@ const THEME_BOOTSTRAP_SCRIPT = `
 `;
 
 const rootLocale = SITE.locale.split("_")[0];
-const rootFontVariables = `${inter.variable} ${fraunces.variable} ${ibmPlexMono.variable}`;
+const rootFontVariables = `${dmSans.variable} ${manrope.variable} ${fraunces.variable} ${ibmPlexMono.variable}`;
 
 export default function RootLayout({
   children,

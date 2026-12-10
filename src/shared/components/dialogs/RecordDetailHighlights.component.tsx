@@ -69,7 +69,7 @@ export function RecordDetailHighlights({
           <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted truncate">
             {h.label}
           </span>
-          <span className="text-base sm:text-lg font-bold font-mono tabular-nums text-ink tracking-tight truncate">
+          <span className="text-base sm:text-lg font-bold tabular-nums text-ink tracking-tight truncate">
             {h.value}
           </span>
         </div>

@@ -94,7 +94,7 @@ export function CartCountBadge({
         animate={pulseAnimate}
         transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
         className={cn(
-          "flex items-center justify-center whitespace-nowrap rounded-full bg-brand font-mono font-medium leading-none text-paper tabular-nums",
+          "flex items-center justify-center whitespace-nowrap rounded-full bg-brand font-medium leading-none text-paper tabular-nums",
           placement === "header" && "shadow-[0_0_0_1px_rgba(0,0,0,0.28)]",
           size === "sm"
             ? "h-3.5 min-w-3.5 px-0.5 text-[0.625rem]"

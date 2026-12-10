@@ -34,7 +34,7 @@ export function CommissionInvoiceTableRow({
   return (
     <TableRow>
       <TableCell className={styles.tableCellMono}>{invoice.number}</TableCell>
-      <TableCell className={styles.tableCellMono}>
+      <TableCell className={styles.tableCellAmount}>
         {invoice.formattedAmount}
       </TableCell>
       <TableCell className={styles.tableCellStandard}>

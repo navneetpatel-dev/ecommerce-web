@@ -14,7 +14,7 @@ export function PayoutDesktopRow({ row }: PayoutDesktopRowProps) {
       <TableCell className={payoutsTableStyles.desktopCellBody}>
         {row.periodLabel}
       </TableCell>
-      <TableCell className={payoutsTableStyles.desktopCellMono}>
+      <TableCell className={payoutsTableStyles.desktopCellAmount}>
         {row.amountLabel}
         {row.breakdownLabel ? (
           <span className={payoutsTableStyles.breakdownNote}>

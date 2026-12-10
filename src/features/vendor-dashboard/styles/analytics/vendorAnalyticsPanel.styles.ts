@@ -9,4 +9,4 @@ export const TOP_PRODUCTS_EMPTY =
   "py-10 text-center text-body-sm text-ink-muted" as const;
 
 export const TOP_PRODUCTS_NAME_CELL = "text-body" as const;
-export const TOP_PRODUCTS_NUMERIC_CELL = "font-mono" as const;
+export const TOP_PRODUCTS_NUMERIC_CELL = "tabular-nums" as const;

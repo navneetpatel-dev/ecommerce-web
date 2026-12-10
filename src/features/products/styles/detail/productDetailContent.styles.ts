@@ -83,7 +83,7 @@ export const PRODUCT_DETAIL_CONTENT_STYLES = {
   headingStack: "space-y-3",
   eyebrowsRow: "flex flex-wrap items-center gap-2",
   headingTitle:
-    "text-display-sm font-display font-semibold leading-[1.15] tracking-tight text-ink",
+    "text-display-sm font-sans font-semibold leading-[1.15] tracking-tight text-ink",
   ratingRow: "flex flex-wrap items-center gap-x-3 gap-y-1",
   reviewsLink:
     "text-body-sm text-ink-muted underline-offset-2 hover:text-brand hover:underline",

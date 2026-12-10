@@ -21,9 +21,9 @@ export function ShopSettingsHeader({
   return (
     <div className={vendorShopSettingsFormStyles.header}>
       <div className={vendorShopSettingsFormStyles.headerLeft}>
-        <h2 className={vendorShopSettingsFormStyles.headerHeading}>
+        <h1 className={vendorShopSettingsFormStyles.headerHeading}>
           {isVendorOnboarding ? LABELS.kycChecklist : LABELS.vendorShopSettings}
-        </h2>
+        </h1>
         <p className={vendorShopSettingsFormStyles.headerDescription}>
           {isVendorOnboarding
             ? LABELS.kycChecklistHint

@@ -75,7 +75,7 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
     <div className={styles.wrapper}>
       <div className={styles.topRow}>
         <div>
-          <h2 className={styles.heading}>{LABELS.products}</h2>
+          <h1 className={styles.heading}>{LABELS.products}</h1>
           <p className={styles.hint}>{LABELS.vendorProductsHint}</p>
         </div>
         {onAddProduct && (
