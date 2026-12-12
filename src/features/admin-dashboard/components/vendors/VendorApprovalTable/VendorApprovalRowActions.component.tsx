@@ -28,17 +28,14 @@ export function VendorApprovalRowActions({
   onReject,
   onRefresh,
 }: VendorApprovalRowActionsProps) {
+  // Both return the request, so the dialog stays open and shows the error when the server refuses.
   const handleApprove = useCallback(
-    (commissionRate?: number) => {
-      void onApprove(vendor.id, commissionRate);
-    },
+    (commissionRate?: number) => onApprove(vendor.id, commissionRate),
     [onApprove, vendor.id],
   );
 
   const handleReject = useCallback(
-    (reason?: string) => {
-      void onReject(vendor.id, reason ?? "");
-    },
+    (reason?: string) => onReject(vendor.id, reason ?? ""),
     [onReject, vendor.id],
   );
 

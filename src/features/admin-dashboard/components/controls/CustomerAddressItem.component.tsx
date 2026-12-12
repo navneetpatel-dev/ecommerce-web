@@ -67,13 +67,14 @@ export function CustomerAddressItem({
             requireReason
             reasonLabel={copy.reason}
             reasonLimits={ADMIN_REASON_LIMITS}
-            confirmDisabledHint={actions.changed ? undefined : copy.edit}
+            confirmDisabledHint={actions.disabledHint}
             onOpen={actions.reset}
             onConfirm={actions.save}
           >
             <CustomerAddressFields
               idPrefix={`a-${id}`}
               values={actions.values}
+              errors={actions.errors}
               onChange={actions.change}
             />
           </AdminFormAction>

@@ -37,6 +37,7 @@ export function VendorKycDocumentsDialog({
     actionError,
     openingDocId,
     uploadingType,
+    reload,
     closeConfirm,
     runVerify,
     runReject,
@@ -87,6 +88,7 @@ export function VendorKycDocumentsDialog({
         onVerify={handleVerify}
         onReject={handleReject}
         onUpload={handleUpload}
+        onExpiryChanged={reload}
       />
     ) : null;
 

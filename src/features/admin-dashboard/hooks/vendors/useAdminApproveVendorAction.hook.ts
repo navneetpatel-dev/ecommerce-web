@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { RowActionsContext } from "@/shared/components/DataTable/RowActions/rowActionsContext";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { LABELS } from "@/shared/constants/labels";
+import { adminConfirmActionStyles } from "../../styles/shared/adminConfirmAction.styles";
 
 interface UseAdminApproveVendorActionParams {
   onApprove: (commissionRate?: number) => void | Promise<unknown>;
@@ -12,6 +14,8 @@ export function useAdminApproveVendorAction({
   onApprove,
 }: UseAdminApproveVendorActionParams) {
   const [open, setOpen] = useState(false);
+  // Looks like the Reject next to it: a menu item inside a row menu, a chip anywhere else (a page header).
+  const inRowMenu = Boolean(useContext(RowActionsContext));
   const [commissionRate, setCommissionRate] = useState<number | undefined>(
     undefined,
   );
@@ -48,6 +52,10 @@ export function useAdminApproveVendorAction({
   };
 
   return {
+    triggerClassName: adminConfirmActionStyles.triggerButton(
+      "success",
+      !inRowMenu,
+    ),
     open,
     commissionRate,
     setCommissionRate,

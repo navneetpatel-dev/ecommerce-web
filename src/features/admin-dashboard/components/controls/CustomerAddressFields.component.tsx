@@ -124,6 +124,22 @@ export function CustomerAddressFields({
           />
         </FormFieldFrame>
       </div>
+      <FormFieldFrame
+        label={copy.recipientPhone}
+        htmlFor={`${idPrefix}-phone`}
+        error={errors?.recipientPhone}
+        counter={{ value: values.recipientPhone, max: 20 }}
+      >
+        <Input
+          id={`${idPrefix}-phone`}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          value={values.recipientPhone}
+          onChange={onChange("recipientPhone")}
+          maxLength={20}
+        />
+      </FormFieldFrame>
     </div>
   );
 }

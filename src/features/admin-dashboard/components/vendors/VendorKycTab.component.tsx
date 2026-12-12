@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { FileCheck2 } from "lucide-react";
 import { SignedDocumentImageViewer } from "@/features/vendors";
 import { Skeleton } from "@/shared/components/ui/skeleton";
@@ -18,24 +17,6 @@ interface VendorKycTabProps {
 
 /** The store's KYC/KYB documents: open, approve or reject each one with a note, and set when it expires. */
 export function VendorKycTab({ vendorId, vendorName }: VendorKycTabProps) {
-  // Changing an expiry date loads the checklist again by starting the list fresh.
-  const [version, setVersion] = useState(0);
-  const reload = () => setVersion((current) => current + 1);
-  return (
-    <VendorKycChecklist
-      key={version}
-      vendorId={vendorId}
-      vendorName={vendorName}
-      reload={reload}
-    />
-  );
-}
-
-function VendorKycChecklist({
-  vendorId,
-  vendorName,
-  reload,
-}: VendorKycTabProps & { reload: () => void }) {
   const state = useVendorKycDialogHandlers(vendorId, true);
   return (
     <AdminSectionCard
@@ -49,7 +30,7 @@ function VendorKycChecklist({
       }
       error={state.error}
       errorFallback={LABELS.couldNotLoadKycChecklist}
-      onRetry={reload}
+      onRetry={state.reload}
     >
       {state.loading ? <Skeleton className={panel.skeletonLg} /> : null}
       {state.actionError ? (
@@ -75,7 +56,7 @@ function VendorKycChecklist({
           onVerify={state.handleVerify}
           onReject={state.handleReject}
           onUpload={state.handleUpload}
-          onExpiryChanged={reload}
+          onExpiryChanged={state.reload}
         />
       ) : null}
       <SignedDocumentImageViewer preview={state.documentPreview} />

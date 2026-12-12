@@ -7,6 +7,10 @@ import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCust
 import { customerAddressApi } from "../../api/controls/customerControls.api";
 import { customerControlKeys } from "../../api/controls/customerControls.queries";
 import type { AddressFormField } from "../../components/controls/CustomerAddressFields.component";
+import {
+  recipientPhoneError,
+  recipientPhonePayload,
+} from "../../utils/controls/addressPhone";
 
 const copy = adminCustomerControlsLabels.addresses;
 
@@ -40,16 +44,19 @@ export function useAddCustomerAddress(userId: string) {
   const pincodeMsg = !/^\d{6}$/.test(pincode)
     ? "Pincode must be 6 digits."
     : undefined;
+  const phoneMsg = recipientPhoneError(values.recipientPhone);
 
   const errors: Partial<Record<AddressFormField, string>> = {
     line1: touched.line1 ? line1Msg : undefined,
     city: touched.city ? cityMsg : undefined,
     state: touched.state ? stateMsg : undefined,
     pincode: touched.pincode || pincode !== "" ? pincodeMsg : undefined,
+    recipientPhone: phoneMsg,
   };
 
-  const ready = !line1Msg && !cityMsg && !stateMsg && !pincodeMsg;
-  const disabledHint = line1Msg ?? cityMsg ?? stateMsg ?? pincodeMsg;
+  const ready = !line1Msg && !cityMsg && !stateMsg && !pincodeMsg && !phoneMsg;
+  const disabledHint =
+    line1Msg ?? cityMsg ?? stateMsg ?? pincodeMsg ?? phoneMsg;
 
   return {
     values,
@@ -73,7 +80,7 @@ export function useAddCustomerAddress(userId: string) {
         state,
         pincode,
         recipientName: values.recipientName.trim() || null,
-        recipientPhone: values.recipientPhone.trim() || null,
+        recipientPhone: recipientPhonePayload(values.recipientPhone),
         reason,
       });
       notifySuccess(copy.added);

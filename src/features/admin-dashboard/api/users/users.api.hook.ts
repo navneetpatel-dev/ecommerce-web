@@ -6,7 +6,6 @@ import {
   type PaginationQuery,
 } from "@/shared/api/client/pagination";
 import { API } from "@/shared/constants/apiRoutes";
-import type { UserStatus } from "@/shared/constants/statuses";
 import type { Address, CurrentUser } from "@/shared/api/types";
 import { assigneesApi } from "@/shared/api/assignees.api";
 
@@ -115,7 +114,7 @@ export const adminUsersApi = {
   getById: (id: string) => apiClient.get<CurrentUser>(API.users.detail(id)),
   getAddresses: (id: string) =>
     apiClient.get<Address[]>(API.users.addresses(id)),
-  updateStatus: (id: string, status: UserStatus) =>
-    apiClient.patch<{ message: string }>(API.users.status(id), { status }),
-  delete: (id: string) => apiClient.delete(API.users.detail(id)),
+  /** Deleting is never undone from the screen, so the API asks why; the reason goes into the activity log. */
+  delete: (id: string, reason: string) =>
+    apiClient.delete(API.users.detail(id), { reason }),
 };

@@ -25,8 +25,6 @@ export const adminAccountStyles = {
   form: "space-y-3",
   formRow: "grid gap-3 sm:grid-cols-2",
   actions: "flex flex-wrap items-center gap-2",
-  pickList: "space-y-1.5",
-  pickButton: "h-auto w-full justify-start whitespace-normal py-2 text-left",
   selectedCards: "space-y-2.5",
   selectedCard: "space-y-2.5 rounded-xl border border-line bg-paper/70 p-3",
   selectedCardHeader: "flex items-start justify-between gap-2",

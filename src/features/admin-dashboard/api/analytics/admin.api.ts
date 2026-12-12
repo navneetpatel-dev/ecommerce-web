@@ -109,7 +109,9 @@ export const adminApi = {
       ...(cancelActiveOrders ? { cancelActiveOrders } : {}),
     }),
   unsuspendVendor: (id: string) => apiClient.patch(API.vendors.unsuspend(id)),
-  deleteVendor: (id: string) => apiClient.delete(API.vendors.delete(id)),
+  /** Same as deleting a user: the reason is required and kept in the activity log. */
+  deleteVendor: (id: string, reason: string) =>
+    apiClient.delete(API.vendors.delete(id), { reason }),
   createVendor: (payload: AdminCreateVendorPayload, operationKey?: string) =>
     apiClient.post<{
       vendor: VendorDetail;

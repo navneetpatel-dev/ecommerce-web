@@ -50,9 +50,12 @@ const renderEntry = (entry: WalletTransaction) => <LedgerItem entry={entry} />;
 export function CustomerWalletTab({
   userId,
   name,
+  readOnly,
 }: {
   userId: string;
   name: string;
+  /** True for an account an admin may not act on: the balance can be read but not changed. */
+  readOnly: boolean;
 }) {
   const pager = usePager();
   const wallet = useCustomerWallet(userId, pager.page);
@@ -66,7 +69,9 @@ export function CustomerWalletTab({
       title={copy.title}
       icon={Wallet}
       hint={copy.hint}
-      actions={<AdjustBalanceAction userId={userId} name={name} />}
+      actions={
+        readOnly ? null : <AdjustBalanceAction userId={userId} name={name} />
+      }
       error={wallet.error}
       errorFallback={copy.loadFailed}
       onRetry={wallet.refetch}

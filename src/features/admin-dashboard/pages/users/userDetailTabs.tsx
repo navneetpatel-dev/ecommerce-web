@@ -71,7 +71,13 @@ export function buildUserTabs({
           value: "wallet",
           label: tabs.wallet,
           icon: Wallet,
-          content: <CustomerWalletTab userId={id} name={user.name} />,
+          content: (
+            <CustomerWalletTab
+              userId={id}
+              name={user.name}
+              readOnly={readOnly}
+            />
+          ),
         },
         {
           value: "addresses",

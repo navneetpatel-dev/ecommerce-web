@@ -1,12 +1,13 @@
 "use client";
 
 import { Check, CircleX } from "lucide-react";
-import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
-import { usePermissions } from "@/shared/hooks/auth/usePermissions.hook";
 import { LABELS } from "@/shared/constants/labels";
+import { VENDOR_STATUS } from "@/shared/constants/statuses";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
-import { adminApi } from "../../api/analytics/admin.api";
+import { useAdminVendorDetailActions } from "../../hooks/vendors/useAdminVendorDetailActions.hook";
 import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
+import { RestrictAction } from "../controls/RestrictAction.component";
+import { AdminApproveVendorAction } from "./AdminApproveVendorAction.component";
 import { VendorKycDocumentsMenuAction } from "./VendorKycDocumentsMenuAction.component";
 import { SuspendVendorAction } from "./SuspendVendorAction.component";
 
@@ -14,33 +15,26 @@ interface AdminVendorDetailActionsProps {
   vendorId: string;
   vendorName: string;
   status: string;
+  kycComplete: boolean;
+  restricted: boolean;
   onRefresh: () => void;
 }
 
+/**
+ * The store page's review and status buttons. Approve is the Pending review tab's own dialog (commission rate,
+ * disabled until KYC is complete). Restrict only means something for a store that can sell, so it is offered
+ * for an approved store; a restriction already in place can always be lifted.
+ */
 export function AdminVendorDetailActions({
   vendorId,
   vendorName,
   status,
+  kycComplete,
+  restricted,
   onRefresh,
 }: AdminVendorDetailActionsProps) {
-  const { hasPermission } = usePermissions();
-  const canManage = hasPermission(PERMISSIONS.VENDOR_MANAGE);
-  const canApprove = hasPermission(PERMISSIONS.VENDOR_APPROVE);
-
-  const handleApprove = async () => {
-    await adminApi.approveVendor(vendorId);
-    onRefresh();
-  };
-
-  const handleReject = async (reason?: string) => {
-    await adminApi.rejectVendor(vendorId, reason ?? "");
-    onRefresh();
-  };
-
-  const handleUnsuspend = async () => {
-    await adminApi.unsuspendVendor(vendorId);
-    onRefresh();
-  };
+  const actions = useAdminVendorDetailActions(vendorId, onRefresh);
+  const approved = status === VENDOR_STATUS.APPROVED;
 
   return (
     <>
@@ -49,18 +43,25 @@ export function AdminVendorDetailActions({
         vendorName={vendorName}
       />
 
-      {canApprove && status === "PENDING" && (
+      {actions.canManage && (restricted || approved) ? (
+        <RestrictAction
+          kind="vendor"
+          id={vendorId}
+          name={vendorName}
+          restricted={restricted}
+          onDone={onRefresh}
+        />
+      ) : null}
+
+      {actions.canApprove && status === VENDOR_STATUS.PENDING ? (
         <>
-          <AdminConfirmAction
-            label={LABELS.approve}
-            dialogVariant="success"
-            tone="success"
-            title={LABELS.confirmApproveVendorTitle}
-            description={formatLabel(LABELS.confirmApproveVendorBody, {
+          <AdminApproveVendorAction
+            vendorName={formatLabel(LABELS.confirmApproveVendorBody, {
               name: vendorName,
             })}
-            confirmLabel={LABELS.approve}
-            onConfirm={handleApprove}
+            onApprove={actions.approve}
+            disabled={!kycComplete}
+            disabledHint={kycComplete ? undefined : LABELS.kycApproveBlocked}
           />
           <AdminConfirmAction
             label={LABELS.reject}
@@ -75,20 +76,20 @@ export function AdminVendorDetailActions({
             requireReason
             reasonLabel={LABELS.rejectionNote}
             reasonHint={LABELS.enterRejectionNote}
-            onConfirm={handleReject}
+            onConfirm={actions.reject}
           />
         </>
-      )}
+      ) : null}
 
-      {canManage && status === "APPROVED" && (
+      {actions.canManage && approved ? (
         <SuspendVendorAction
           vendorId={vendorId}
           vendorName={vendorName}
           onDone={onRefresh}
         />
-      )}
+      ) : null}
 
-      {canManage && status === "SUSPENDED" && (
+      {actions.canManage && status === VENDOR_STATUS.SUSPENDED ? (
         <AdminConfirmAction
           label={LABELS.unsuspend}
           icon={Check}
@@ -98,9 +99,9 @@ export function AdminVendorDetailActions({
           description={formatLabel(LABELS.confirmUnsuspendVendorBody, {
             name: vendorName,
           })}
-          onConfirm={handleUnsuspend}
+          onConfirm={actions.unsuspend}
         />
-      )}
+      ) : null}
     </>
   );
 }

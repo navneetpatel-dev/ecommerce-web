@@ -76,6 +76,7 @@ function AdminVendorDetailContent() {
           vendorId={vendor.id}
           vendorName={vendor.businessName}
           status={vendor.status ?? ""}
+          kycComplete={Boolean(vendor.kycComplete)}
           restricted={Boolean(vendor.restrictedAt)}
           ownerId={vendor.owner?.id}
           onRefresh={page.refetch}

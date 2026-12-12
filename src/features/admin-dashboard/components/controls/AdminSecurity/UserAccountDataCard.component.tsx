@@ -24,7 +24,7 @@ interface UserAccountDataCardProps {
   onChanged: () => void;
 }
 
-/** Correct a customer's details, download their data, or anonymize the account. Customers only. */
+/** Correct a customer's details, or anonymize the account. Customers only. */
 export function UserAccountDataCard({
   user,
   readOnly,

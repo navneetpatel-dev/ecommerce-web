@@ -8,7 +8,7 @@ import {
 import { LABELS } from "@/shared/constants/labels";
 import { useVendorApprovalTableColumns } from "../../../hooks/vendors/useVendorApprovalTableColumns.hook";
 import { VendorApprovalRowActions } from "./VendorApprovalRowActions.component";
-import { vendorsApi } from "@/features/vendors";
+import { useVendorRowNavigation } from "../../../hooks/vendors/useVendorRowNavigation.hook";
 
 interface Vendor {
   id: string;
@@ -43,11 +43,8 @@ export function VendorApprovalTable({
 
   const getRowId = useCallback((row: Vendor) => row.id, []);
 
-  const fetchRowDetail = useCallback(
-    async (row: Vendor) =>
-      (await vendorsApi.getById(row.id)) as unknown as Record<string, unknown>,
-    [],
-  );
+  // View and a row click open the store's page, as on the All vendors tab.
+  const onRowClick = useVendorRowNavigation();
 
   const renderActions = useCallback(
     (v: Vendor) => (
@@ -73,7 +70,7 @@ export function VendorApprovalTable({
       getRowId={getRowId}
       pagination={pagination}
       actions={renderActions}
-      fetchRowDetail={fetchRowDetail}
+      onRowClick={onRowClick}
       tableId="admin-vendor-approvals"
       enableColumnVisibility
       enableDensityToggle

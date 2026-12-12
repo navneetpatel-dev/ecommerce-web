@@ -109,9 +109,9 @@ export function AdminSecurityActions({
                 </div>
               </RadioGroup>
             </AdminConfirmAction>
+            <AdminMessageAction kind={kind} entityId={entityId} name={name} />
           </>
         )}
-        <AdminMessageAction kind={kind} entityId={entityId} name={name} />
       </div>
     </section>
   );

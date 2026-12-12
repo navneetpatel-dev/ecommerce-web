@@ -7,6 +7,10 @@ import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCust
 import { customerAddressApi } from "../../api/controls/customerControls.api";
 import { customerControlKeys } from "../../api/controls/customerControls.queries";
 import type { AdminAddress } from "../../types/controls/customerControls.types";
+import {
+  recipientPhoneError,
+  recipientPhonePayload,
+} from "../../utils/controls/addressPhone";
 
 const copy = adminCustomerControlsLabels.addresses;
 type Field =
@@ -47,14 +51,25 @@ export function useAddressActions(userId: string, address: AdminAddress) {
   const changes = Object.fromEntries(
     FIELDS.filter(
       (key) => values[key].trim() !== String(address[key] ?? ""),
-    ).map((key) => [key, values[key].trim() || null]),
+    ).map((key) => [
+      key,
+      key === "recipientPhone"
+        ? recipientPhonePayload(values[key])
+        : values[key].trim() || null,
+    ]),
   );
+  const phoneError = recipientPhoneError(values.recipientPhone);
+  const changed = Object.keys(changes).length > 0;
   const field = (key: Field) => (event: ChangeEvent<HTMLInputElement>) =>
     setValues((current) => ({ ...current, [key]: event.target.value }));
 
   return {
     values,
-    changed: Object.keys(changes).length > 0,
+    errors: { recipientPhone: phoneError },
+    /** Why Save is off: nothing changed yet, or the phone is not a phone. */
+    disabledHint:
+      phoneError ??
+      (changed ? undefined : adminCustomerControlsLabels.account.editNothing),
     change: field,
     reset: () => setValues(start(address)),
     save: async (reason = "") => {

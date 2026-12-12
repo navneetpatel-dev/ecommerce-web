@@ -10,10 +10,13 @@ export function useVendorRowActionsHandlers(
     onReload();
   }, [vendorId, onReload]);
 
-  const handleDelete = useCallback(async () => {
-    await adminApi.deleteVendor(vendorId);
-    onReload();
-  }, [vendorId, onReload]);
+  const handleDelete = useCallback(
+    async (reason?: string) => {
+      await adminApi.deleteVendor(vendorId, reason ?? "");
+      onReload();
+    },
+    [vendorId, onReload],
+  );
 
   return {
     handleUnsuspend,

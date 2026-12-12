@@ -21,14 +21,6 @@ export interface PickableProductDetail extends PickableProduct {
 
 /** Finding something to put in a customer's cart: only what is on sale, so every pick can be bought. */
 export const productPickerApi = {
-  search: async (search: string): Promise<PickableProduct[]> =>
-    unwrapPaginatedList(
-      await apiClient.getWithResponse<PickableProduct[]>(
-        API.products.list(
-          buildSearchParams({ view: "shop", search, limit: 8 }).toString(),
-        ),
-      ),
-    ).items,
   searchPage: async ({
     page,
     limit,

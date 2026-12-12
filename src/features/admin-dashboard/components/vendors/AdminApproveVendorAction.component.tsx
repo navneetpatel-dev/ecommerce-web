@@ -7,7 +7,6 @@ import { FormFieldFrame } from "@/shared/components/forms";
 import { StatusDialog } from "@/shared/components/dialogs/StatusDialog.component";
 import { LABELS } from "@/shared/constants/labels";
 import { adminEntityDetailLabels } from "@/shared/constants/labels/adminEntityDetail";
-import { actionChipClass } from "@/shared/constants/table/actionChip";
 import { useAdminApproveVendorAction } from "../../hooks/vendors/useAdminApproveVendorAction.hook";
 import { adminApproveVendorActionStyles as styles } from "../../styles/vendors/adminApproveVendorAction.styles";
 
@@ -34,6 +33,7 @@ export function AdminApproveVendorAction({
     handleClose,
     handleOpenChange,
     handleSubmit,
+    triggerClassName,
   } = useAdminApproveVendorAction({ onApprove });
 
   const errorMessage = error ? (
@@ -47,7 +47,7 @@ export function AdminApproveVendorAction({
       <RowActionButton
         label={LABELS.approve}
         icon={Check}
-        className={actionChipClass("success")}
+        className={triggerClassName}
         disabled={disabled || loading}
         disabledHint={disabled ? disabledHint : undefined}
         onClick={handleOpen}

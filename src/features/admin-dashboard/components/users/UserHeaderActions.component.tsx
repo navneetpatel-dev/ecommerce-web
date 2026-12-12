@@ -39,7 +39,7 @@ export function UserHeaderActions({
 }: UserHeaderActionsProps) {
   const { canResend, canRevoke } = creationOnboardingStatus(user);
   const blocked = user.status === USER_STATUS.BLOCKED;
-  const unblock = () => unblockUser(user.id).then(onChanged);
+  const unblock = () => unblockUser(user.id, onChanged).then(onChanged);
 
   return (
     <>

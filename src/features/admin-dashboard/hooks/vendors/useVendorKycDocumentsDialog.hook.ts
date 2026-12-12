@@ -2,19 +2,27 @@
 
 import { useSignedDocumentPreview } from "@/features/vendors";
 import { useCallback, useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { LABELS } from "@/shared/constants/labels";
 import type { VendorDocumentType } from "@/shared/constants/statuses";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { notifySuccess } from "@/shared/stores/notifications/toast.store";
-import { vendorsApi, type KycChecklistItem } from "@/features/vendors";
+import {
+  vendorKeys,
+  vendorsApi,
+  type KycChecklistItem,
+} from "@/features/vendors";
+import { adminKeys } from "../../api/analytics/admin.queries";
 
 export type VendorKycConfirmMode = "verify" | "reject" | null;
 
 /** Owns the admin vendor-KYC-review dialog's checklist data + verify/reject actions. */
 export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
+  const queryClient = useQueryClient();
   const [items, setItems] = useState<KycChecklistItem[]>([]);
   const [isComplete, setIsComplete] = useState(false);
-  const [loading, setLoading] = useState(false);
+  // Starts loading when opened at once (the KYC tab), so "No documents" never flashes before the first answer.
+  const [loading, setLoading] = useState(open);
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<VendorKycConfirmMode>(null);
   const [activeItem, setActiveItem] = useState<KycChecklistItem | null>(null);
@@ -46,6 +54,23 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
     if (!open) return;
     void load();
   }, [open, load]);
+
+  /** Loads the checklist again (after a document's expiry changes, or to retry). */
+  const reload = () => {
+    setLoading(true);
+    void load();
+  };
+
+  /**
+   * A decision or upload can complete the KYC checklist, which unlocks Approve on the store page and changes the
+   * Pending review list, so both are refreshed with the checklist.
+   */
+  const refreshAfterChange = async () => {
+    setLoading(true);
+    void queryClient.invalidateQueries({ queryKey: vendorKeys.byId(vendorId) });
+    void queryClient.invalidateQueries({ queryKey: adminKeys.vendors.all });
+    await load();
+  };
 
   // Re-arm the spinner while the dialog is closed so the next open starts
   // fresh (during render — keeps `load` free of synchronous setState).
@@ -92,8 +117,7 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
     try {
       await send(activeItem.documentId);
       closeConfirm();
-      setLoading(true);
-      await load();
+      await refreshAfterChange();
     } catch (err) {
       setActionError(getApiErrorMessage(err, LABELS.couldNotLoadKycChecklist));
     } finally {
@@ -112,8 +136,7 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
     try {
       await vendorsApi.uploadDocument(vendorId, { type: documentType, url });
       notifySuccess(LABELS.kycDocumentUploaded);
-      setLoading(true);
-      await load();
+      await refreshAfterChange();
     } catch (err) {
       setActionError(getApiErrorMessage(err, LABELS.couldNotUploadKycDocument));
     } finally {
@@ -138,6 +161,7 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
     openingDocId,
     uploadingType,
     openDocument,
+    reload,
     closeConfirm,
     runVerify,
     runReject,

@@ -43,27 +43,29 @@ export function VendorAccountCard({
       </div>
       <p className={panel.hint}>{anonymized ? copy.anonymized : copy.hint}</p>
       <div className={security.actions}>
-        <AdminFormAction
-          inline
-          label={adminControlsLabels.account.edit}
-          confirmLabel={LABELS.save}
-          icon={Pencil}
-          tone="neutral"
-          size="lg"
-          title={formatLabel(copy.editTitle, { name: vendor.businessName })}
-          description={adminEntityDetailLabels.vendorEditSectionHint}
-          confirmDisabledHint={edit.disabledHint}
-          onOpen={edit.reset}
-          onConfirm={edit.save}
-        >
-          <VendorEditFields form={edit.form} patchForm={edit.patchForm} />
-        </AdminFormAction>
         {anonymized ? null : (
-          <VendorAnonymizeAction
-            vendorId={vendor.id}
-            name={vendor.businessName}
-            onChanged={onChanged}
-          />
+          <>
+            <AdminFormAction
+              inline
+              label={adminControlsLabels.account.edit}
+              confirmLabel={LABELS.save}
+              icon={Pencil}
+              tone="neutral"
+              size="lg"
+              title={formatLabel(copy.editTitle, { name: vendor.businessName })}
+              description={adminEntityDetailLabels.vendorEditSectionHint}
+              confirmDisabledHint={edit.disabledHint}
+              onOpen={edit.reset}
+              onConfirm={edit.save}
+            >
+              <VendorEditFields form={edit.form} patchForm={edit.patchForm} />
+            </AdminFormAction>
+            <VendorAnonymizeAction
+              vendorId={vendor.id}
+              name={vendor.businessName}
+              onChanged={onChanged}
+            />
+          </>
         )}
       </div>
     </section>

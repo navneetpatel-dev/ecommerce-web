@@ -4,6 +4,8 @@ import { RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
+import { adminControlsLabels } from "@/shared/constants/labels/adminControls";
+import { ADMIN_REASON_LIMITS } from "../../../constants/reasonLimits";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { usePermissions } from "@/shared/hooks/auth/usePermissions.hook";
 import { AdminConfirmAction } from "../../shared/AdminConfirmAction.component";
@@ -56,6 +58,9 @@ export function VendorRowActions({ row, onReload }: VendorRowActionsProps) {
           tone="danger"
           title={LABELS.confirmDeleteVendorTitle}
           description={formatLabel(LABELS.confirmDeleteVendorBody, { name })}
+          requireReason
+          reasonLabel={adminControlsLabels.delete.reason}
+          reasonLimits={ADMIN_REASON_LIMITS}
           onConfirm={handleDelete}
         />
       ) : null}

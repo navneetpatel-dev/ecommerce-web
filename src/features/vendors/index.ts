@@ -5,6 +5,7 @@ export type {
   VendorDirectoryItem,
 } from "./api/directory/vendors.api";
 export {
+  vendorKeys,
   useVendorById,
   useUpdateVendor,
 } from "./api/directory/vendors.queries";

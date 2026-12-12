@@ -46,27 +46,3 @@ export const adminUserDetailStyles = {
   vendorInlineLink:
     "inline-flex items-center gap-1 font-medium text-ink transition-colors hover:text-brand",
 } as const;
-
-export const userAddressesCardStyles = {
-  addressItem: "text-body-sm text-ink",
-  addressMeta: "text-ink-muted",
-  list: "space-y-3",
-  empty: "text-body-sm text-ink-muted",
-  section:
-    "space-y-3 rounded-lg border border-line bg-surface-raised p-4 sm:p-5 shadow-elevation-1",
-  title: "text-body-sm font-semibold uppercase tracking-wide text-ink-muted",
-} as const;
-
-export const userRecentOrdersCardStyles = {
-  orderItem:
-    "flex flex-wrap items-center justify-between gap-3 py-3 text-body-sm",
-  orderInfo: "min-w-0",
-  orderId: "font-medium text-ink",
-  orderDate: "text-ink-muted",
-  orderTotal: "tabular-nums text-ink",
-  list: "divide-y divide-line",
-  empty: "text-body-sm text-ink-muted",
-  section:
-    "space-y-3 rounded-lg border border-line bg-surface-raised p-4 sm:p-5 shadow-elevation-1",
-  title: "text-body-sm font-semibold uppercase tracking-wide text-ink-muted",
-} as const;

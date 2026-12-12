@@ -1,7 +1,6 @@
 "use client";
 
 import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
-import { RestrictAction } from "../controls/RestrictAction.component";
 import { ImpersonateUserButton } from "../users/ImpersonateUserButton.component";
 import { AdminVendorDetailActions } from "./AdminVendorDetailActions.component";
 
@@ -9,6 +8,7 @@ interface VendorHeaderActionsProps {
   vendorId: string;
   vendorName: string;
   status: string;
+  kycComplete: boolean;
   restricted: boolean;
   ownerId: string | undefined;
   onRefresh: () => void;
@@ -19,6 +19,7 @@ export function VendorHeaderActions({
   vendorId,
   vendorName,
   status,
+  kycComplete,
   restricted,
   ownerId,
   onRefresh,
@@ -31,17 +32,12 @@ export function VendorHeaderActions({
           label={adminCustomerControlsLabels.impersonate.asOwner}
         />
       ) : null}
-      <RestrictAction
-        kind="vendor"
-        id={vendorId}
-        name={vendorName}
-        restricted={restricted}
-        onDone={onRefresh}
-      />
       <AdminVendorDetailActions
         vendorId={vendorId}
         vendorName={vendorName}
         status={status}
+        kycComplete={kycComplete}
+        restricted={restricted}
         onRefresh={onRefresh}
       />
     </>
