@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DEFAULT_PAGE_LIMIT } from "@/shared/constants/pagination/pagination";
 import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
@@ -12,6 +12,7 @@ export type AdminDataRow = Record<string, unknown>;
 export type AdminListLoadFn = (params: {
   page: number;
   limit: number;
+  signal?: AbortSignal;
 }) => Promise<unknown>;
 
 export function useAdminDataList(
@@ -25,7 +26,10 @@ export function useAdminDataList(
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [pending, setPending] = useState<"load" | "reload" | null>("load");
-  const loading = pending === "load";
+  const [settledLoad, setSettledLoad] = useState<AdminListLoadFn>();
+  const requestSequence = useRef(0);
+  const pendingRequest = useRef<AbortController | null>(null);
+  const loading = pending === "load" || settledLoad !== load;
   const refreshing = pending === "reload";
   const [error, setError] = useState<string | null>(null);
 
@@ -33,48 +37,55 @@ export function useAdminDataList(
 
   const fetchPage = useCallback(
     function fetchPage(nextPage: number, background = false) {
+      const request = ++requestSequence.current;
+      pendingRequest.current?.abort();
+      const controller = new AbortController();
+      pendingRequest.current = controller;
       setPending(background ? "reload" : "load");
       setError(null);
-      load({ page: nextPage, limit: pageSize })
+      load({ page: nextPage, limit: pageSize, signal: controller.signal })
         .then((raw) => {
+          if (request !== requestSequence.current) return;
           const data = normalizeResult(raw);
+          setMode(Array.isArray(data) ? "client" : "server");
           if (Array.isArray(data)) {
-            setMode("client");
             setClientRows(data);
-            setPage(1);
-            setTotal(data.length);
-            setTotalPages(Math.max(1, Math.ceil(data.length / pageSize)));
             return;
           }
-          setMode("server");
           const resolvedPage = data.page || nextPage;
           const resolvedTotalPages = Math.max(1, data.totalPages);
           // Inflated totals can leave empty deep pages — clamp to last real page.
           if (
-            data.items.length === 0 &&
+            !data.items.length &&
             data.total > 0 &&
             resolvedPage > resolvedTotalPages
-          ) {
-            // Recurse through the named function expression, not the outer
-            // binding (rule: immutability / access-before-declared).
-            fetchPage(resolvedTotalPages);
-            return;
-          }
+          )
+            return fetchPage(resolvedTotalPages);
           setServerRows(data.items);
           setPage(resolvedPage);
           setTotal(data.total);
           setTotalPages(resolvedTotalPages);
         })
-        .catch((err) =>
-          setError(getApiErrorMessage(err, LABELS.couldNotLoadData)),
-        )
-        .finally(() => setPending(null));
+        .catch((err) => {
+          if (request !== requestSequence.current) return;
+          setError(getApiErrorMessage(err, LABELS.couldNotLoadData));
+        })
+        .finally(() => {
+          if (request !== requestSequence.current) return;
+          pendingRequest.current = null;
+          setSettledLoad(() => load);
+          setPending(null);
+        });
     },
     [load, pageSize],
   );
 
   useEffect(() => {
     fetchPage(1);
+    return () => {
+      requestSequence.current += 1;
+      pendingRequest.current?.abort();
+    };
   }, [fetchPage]);
 
   const onPageChange = useCallback(
@@ -143,7 +154,4 @@ export function useAdminDataList(
   );
 }
 
-// Re-exported for existing "../hooks/useAdminDataList.hook" import sites —
-// the implementation lives in ./adminDataListNormalize, split out to stay
-// under the per-file line ceiling.
 export { inferAdminColumns } from "../../utils/shared/adminDataListNormalize";

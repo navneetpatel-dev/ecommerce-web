@@ -1,7 +1,10 @@
-import { MOBILE_TOAST_BOTTOM_CLASS } from "@/shared/constants/layout/mobileRails";
+import {
+  DESKTOP_TOAST_BOTTOM_CLASS,
+  MOBILE_TOAST_BOTTOM_CLASS,
+} from "@/shared/constants/layout/mobileRails";
 
 export const toastStackStyles = {
-  viewport: `${MOBILE_TOAST_BOTTOM_CLASS} max-md:pointer-events-none max-md:flex-col max-md:py-0 pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))]`,
+  viewport: `${MOBILE_TOAST_BOTTOM_CLASS} ${DESKTOP_TOAST_BOTTOM_CLASS} pointer-events-none max-md:flex-col max-md:py-0 pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))]`,
   item: "grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-0 rounded-xl px-3 pt-1 pb-3 shadow-elevation-2 max-md:max-w-[22rem] max-md:self-center max-md:pb-2",
   status:
     "col-start-1 row-start-1 grid size-7 shrink-0 place-items-center rounded-full",

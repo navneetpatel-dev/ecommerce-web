@@ -18,16 +18,19 @@ export function useTableSelection<T>({
   const [internalSelectedIds, setInternalSelectedIds] = useState<string[]>([]);
   const selectedIds = controlledSelectedIds ?? internalSelectedIds;
 
-  // Row selection handlers
   const rowIds = rows.map(
     (row, idx) =>
       getRowId?.(row, idx) ?? String((row as { id?: unknown }).id ?? idx),
   );
 
+  const allRowsChecked =
+    rowIds.length > 0 && rowIds.every((id) => selectedIds.includes(id));
+  const someRowsChecked = rowIds.some((id) => selectedIds.includes(id));
+  const selectAllChecked: boolean | "indeterminate" =
+    allRowsChecked || (someRowsChecked && "indeterminate");
+
   const handleToggleSelectAll = () => {
-    const isAllSelected =
-      rowIds.length > 0 && rowIds.every((id) => selectedIds.includes(id));
-    const nextSelected = isAllSelected ? [] : [...rowIds];
+    const nextSelected = allRowsChecked ? [] : rowIds;
     if (controlledSelectedIds === undefined) {
       setInternalSelectedIds(nextSelected);
     }
@@ -53,6 +56,7 @@ export function useTableSelection<T>({
 
   return {
     selectedIds,
+    selectAllChecked,
     handleToggleSelectAll,
     handleToggleSelectRow,
     handleClearSelection,

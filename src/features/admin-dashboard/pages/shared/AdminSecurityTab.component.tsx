@@ -11,6 +11,7 @@ interface AdminSecurityTabProps {
   name: string;
   /** True for an account an admin may not act on (their own, or a Super Admin's). */
   readOnly: boolean;
+  canResetPassword: boolean;
 }
 
 /** Signed-in devices and the actions that end them or force a password reset: the same for a customer and a store. */
@@ -19,6 +20,7 @@ export function AdminSecurityTab({
   entityId,
   name,
   readOnly,
+  canResetPassword,
 }: AdminSecurityTabProps) {
   return (
     <div className={panel.stack}>
@@ -27,6 +29,7 @@ export function AdminSecurityTab({
         entityId={entityId}
         name={name}
         readOnly={readOnly}
+        canResetPassword={canResetPassword}
       />
       <AdminSessionsCard kind={kind} entityId={entityId} readOnly={readOnly} />
     </div>

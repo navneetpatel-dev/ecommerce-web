@@ -2,11 +2,12 @@
 
 import { useCallback } from "react";
 
-type Rail = "purchase" | "compare";
+type Rail = "purchase" | "compare" | "bulk-action";
 
 const railHeights: Record<Rail, Map<HTMLElement, number>> = {
   purchase: new Map(),
   compare: new Map(),
+  "bulk-action": new Map(),
 };
 
 function publishRailHeight(rail: Rail) {
@@ -24,13 +25,17 @@ function publishRailHeight(rail: Rail) {
 
 export function useMobileRailHeight(rail: Rail) {
   return useCallback(
-    (element: HTMLDivElement | null) => {
+    (element: HTMLElement | null) => {
       if (!element) return;
 
-      const media = window.matchMedia?.("(width < 48rem)");
+      const allViewports = rail === "bulk-action";
+      const media = allViewports
+        ? undefined
+        : window.matchMedia?.("(width < 48rem)");
       const heights = railHeights[rail];
       const measure = () => {
-        const height = media?.matches ? Math.ceil(element.offsetHeight) : 0;
+        const height =
+          allViewports || media?.matches ? Math.ceil(element.offsetHeight) : 0;
         if (heights.get(element) === height) return;
         heights.set(element, height);
         publishRailHeight(rail);

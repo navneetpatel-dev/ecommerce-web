@@ -119,6 +119,7 @@ export function buildUserTabs({
           entityId={id}
           name={user.name}
           readOnly={readOnly}
+          canResetPassword={user.hasPassword !== false}
         />
       ),
     },

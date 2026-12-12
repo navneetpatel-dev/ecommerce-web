@@ -17,6 +17,8 @@ import type { AdminEntityKind } from "../../types/controls/adminControls.types";
 import { AdminConfirmAction } from "../shared/AdminConfirmAction.component";
 import { AdminEndDateField } from "./AdminEndDateField.component";
 import { AdminOptionSelect } from "./AdminOptionSelect.component";
+import { AdminBulkResultDialog } from "./AdminBulkResultDialog.component";
+import type { AdminDataRow } from "../../hooks/shared/useAdminDataList.hook";
 
 const copy = adminCustomerControlsLabels.bulk;
 const security = adminControlsLabels.security;
@@ -34,6 +36,7 @@ interface AdminBulkActionsProps {
   ids: string[];
   deselectAll: () => void;
   onDone: () => void;
+  rows: AdminDataRow[];
 }
 
 /** What can be done to the selected rows at once: tag, message, or change status. Capped, and each asks for confirmation with the count. */
@@ -42,9 +45,12 @@ export function AdminBulkActions({
   ids,
   deselectAll,
   onDone,
+  rows,
 }: AdminBulkActionsProps) {
   const action = useBulkActions(kind, ids, deselectAll, onDone);
   const count = ids.length;
+  const endDateCopy =
+    kind === "user" ? adminControlsLabels.block : adminControlsLabels.suspend;
   const confirm = formatLabel(copy.confirmCount, { count });
 
   if (action.tooMany)
@@ -55,9 +61,6 @@ export function AdminBulkActions({
     );
   return (
     <div className={styles.actions}>
-      <span className={styles.itemMeta}>
-        {formatLabel(copy.selected, { count })}
-      </span>
       <AdminConfirmAction
         inline
         label={copy.tag}
@@ -66,7 +69,7 @@ export function AdminBulkActions({
         tone="neutral"
         title={formatLabel(copy.tagTitle, { count })}
         description={confirm}
-        confirmDisabledHint={action.tagReady ? undefined : copy.tagLabel}
+        confirmDisabledHint={action.tagReady ? undefined : copy.invalidTag}
         onOpen={action.reset}
         onConfirm={action.addTag}
       >
@@ -87,7 +90,7 @@ export function AdminBulkActions({
         tone="neutral"
         title={formatLabel(copy.untagTitle, { count })}
         description={confirm}
-        confirmDisabledHint={action.tagReady ? undefined : copy.tagLabel}
+        confirmDisabledHint={action.tagReady ? undefined : copy.invalidTag}
         onOpen={action.reset}
         onConfirm={action.removeTag}
       >
@@ -162,13 +165,14 @@ export function AdminBulkActions({
         {action.needsReason ? (
           <AdminEndDateField
             id={`bulk-until-${kind}`}
-            label={adminControlsLabels.block.untilLabel}
-            hint={adminControlsLabels.block.untilHint}
+            label={endDateCopy.untilLabel}
+            hint={endDateCopy.untilHint}
             value={action.until}
             onChange={action.changeUntil}
           />
         ) : null}
       </AdminConfirmAction>
+      <AdminBulkResultDialog action={action} kind={kind} rows={rows} />
     </div>
   );
 }

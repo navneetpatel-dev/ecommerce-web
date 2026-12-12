@@ -67,6 +67,7 @@ export const adminUsersApi = {
       createdFrom?: string;
       createdTo?: string;
     } = {},
+    signal?: AbortSignal,
   ): Promise<PaginatedList<CurrentUser>> => {
     const res = await apiClient.getWithResponse<CurrentUser[]>(
       API.users.list(
@@ -76,6 +77,8 @@ export const adminUsersApi = {
           status: params.status,
           roleId: params.roleId,
           search: params.search,
+          tag: params.tag,
+          restricted: params.restricted,
           unlinkedOnly: params.unlinkedOnly,
           accountType: params.accountType,
           emailVerified: params.emailVerified,
@@ -84,6 +87,7 @@ export const adminUsersApi = {
           createdTo: params.createdTo,
         }).toString(),
       ),
+      { signal },
     );
     return unwrapPaginatedList(res);
   },

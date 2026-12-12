@@ -161,10 +161,12 @@ export const adminBulkApi = {
 export const adminVendorListApi = {
   list: async (
     params: PaginationQuery & Record<string, string | number | undefined>,
+    signal?: AbortSignal,
   ): Promise<PaginatedList<VendorInfo>> =>
     unwrapPaginatedList(
       await apiClient.getWithResponse<VendorInfo[]>(
         API.vendors.list(buildSearchParams(params).toString()),
+        { signal },
       ),
     ),
 };

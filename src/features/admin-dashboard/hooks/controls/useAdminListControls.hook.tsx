@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { API } from "@/shared/constants/apiRoutes";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { useUrlFilterParams } from "@/shared/hooks/navigation/useUrlFilterParams.hook";
+import type { AdminListBulkActions } from "../../types/shared/adminListPage.types";
 import type { AdminDataRow } from "../shared/useAdminDataList.hook";
 import { AdminBulkActions } from "../../components/controls/AdminBulkActions.component";
 import { useServerCsvExport } from "../shared/useServerCsvExport.hook";
@@ -29,7 +30,6 @@ export function useAdminListControls(
     () => ({ tag: tag || undefined, restricted: restricted || undefined }),
     [tag, restricted],
   );
-  const [refreshNonce, setRefreshNonce] = useState(0);
   const routes =
     kind === "user" ? API.adminUserControls : API.adminVendorControls;
 
@@ -52,18 +52,22 @@ export function useAdminListControls(
     kind === "user" ? "users.csv" : "vendors.csv",
   );
 
-  const reloadList = () => setRefreshNonce((current) => current + 1);
-  const bulkActions = (ids: string[], deselectAll: () => void): ReactNode => (
+  const bulkActions: AdminListBulkActions = (
+    ids,
+    deselectAll,
+    rows,
+    reload,
+  ) => (
     <AdminBulkActions
       kind={kind}
       ids={ids}
       deselectAll={deselectAll}
-      onDone={reloadList}
+      rows={rows}
+      onDone={reload}
     />
   );
 
   return {
-    refreshNonce,
     bulkActions,
     tag,
     restricted,

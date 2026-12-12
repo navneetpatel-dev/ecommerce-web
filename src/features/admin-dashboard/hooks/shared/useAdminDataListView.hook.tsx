@@ -10,6 +10,15 @@ import {
 } from "../../utils/shared/adminTableCells";
 import { adminDataListViewStyles as styles } from "../../styles/shared/adminDataListView.styles";
 
+const BULK_MOBILE_SORT_COLUMNS = new Set([
+  "name",
+  "email",
+  "role",
+  "businessName",
+  "state",
+  "status",
+]);
+
 const IDENTIFIER_COLUMNS = new Set([
   "orderReference",
   "returnReference",
@@ -36,6 +45,7 @@ export function useAdminDataListView(
   actions?: (row: AdminDataRow, reload: () => void) => ReactNode,
   onRefresh?: () => void,
   cellOverrides?: Record<string, (row: AdminDataRow) => ReactNode>,
+  enableBulkMobileSort = false,
 ) {
   const keys = useMemo(
     () => columnKeys ?? inferAdminColumns(rows),
@@ -49,6 +59,10 @@ export function useAdminDataListView(
         return {
           id: key,
           header: columnHeader(key),
+          mobileSortValue:
+            enableBulkMobileSort && BULK_MOBILE_SORT_COLUMNS.has(key)
+              ? (row) => adminCellText(row, key)
+              : undefined,
           className: IDENTIFIER_COLUMNS.has(key)
             ? styles.identifierCell
             : isMoneyColumnKey(key)
@@ -72,7 +86,7 @@ export function useAdminDataListView(
             ),
         };
       }),
-    [keys, cellOverrides],
+    [keys, cellOverrides, enableBulkMobileSort],
   );
 
   const getRowId = (row: AdminDataRow, index: number) =>

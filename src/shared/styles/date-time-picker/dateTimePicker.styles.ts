@@ -9,7 +9,7 @@ export const dateTimePickerStyles = {
     icon: "shrink-0 ml-1 text-ink-muted",
   },
   popoverContent:
-    "w-[min(100vw-2rem,20rem)] space-y-4 p-3 max-sm:w-[min(100vw-0.5rem,22rem)] max-sm:p-px max-sm:max-h-[var(--radix-popover-content-available-height)] max-sm:overflow-y-auto",
+    "w-[min(100vw-2rem,20rem)] max-h-[var(--radix-popover-content-available-height)] space-y-4 overflow-y-auto overscroll-contain p-3 max-sm:w-[min(100vw-0.5rem,22rem)] max-sm:p-px",
   header: "flex items-center justify-between gap-2",
   navButton:
     "flex h-8 w-8 max-sm:size-11 items-center justify-center rounded-sm text-ink-muted transition-colors enabled:hover:bg-brand-subtle enabled:hover:text-ink disabled:cursor-not-allowed disabled:opacity-40",

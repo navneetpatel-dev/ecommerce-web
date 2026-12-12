@@ -4,6 +4,7 @@ export const tablesLabels = {
   loading: "Loading…",
   refreshing: "Refreshing…",
   noRecordsFound: "No records found.",
+  selectAllOnPage: "Select all on this page",
   recordDetails: "Record details",
   recordDetailsHint:
     "Full fields for this row, including values not shown in the table.",

@@ -84,6 +84,7 @@ export function buildVendorTabs({
           entityId={vendorId}
           name={vendorName}
           readOnly={false}
+          canResetPassword={Boolean(storefront.vendor.owner?.hasPassword)}
         />
       ),
     },

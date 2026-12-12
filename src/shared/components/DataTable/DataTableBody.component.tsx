@@ -1,12 +1,16 @@
 "use client";
 
-import type { KeyboardEvent, ReactNode } from "react";
+import { useId, type KeyboardEvent, type ReactNode } from "react";
 import { Inbox } from "lucide-react";
+import { Checkbox } from "@/shared/components/ui/checkbox";
 import { SkeletonRows } from "@/shared/components/Skeletons.component";
 import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.component";
 import { EmptyState } from "@/shared/components/display/EmptyState.component";
 import { LABELS } from "@/shared/constants/labels";
-import { dataTableStyles } from "../../styles/data-table/dataTable.styles";
+import {
+  dataTableMobileStyles,
+  dataTableStyles,
+} from "../../styles/data-table/dataTable.styles";
 import type {
   ColumnSortState,
   DataTableColumn,
@@ -29,6 +33,8 @@ interface DataTableBodyProps<T> {
   rowsInteractive: boolean;
   density: TableDensity;
   selectable: boolean;
+  enableMobileSelectAll?: boolean;
+  selectAllChecked: boolean | "indeterminate";
   selectedIds: string[];
   handleToggleSelectAll: () => void;
   handleToggleSelectRow: (rowId: string) => void;
@@ -64,6 +70,8 @@ export function DataTableBody<T>({
   rowsInteractive,
   density,
   selectable,
+  enableMobileSelectAll,
+  selectAllChecked,
   selectedIds,
   handleToggleSelectAll,
   handleToggleSelectRow,
@@ -80,6 +88,7 @@ export function DataTableBody<T>({
   activateRow,
   onRowKeyDown,
 }: DataTableBodyProps<T>) {
+  const mobileSelectAllId = useId();
   return (
     <>
       {error ? (
@@ -103,6 +112,19 @@ export function DataTableBody<T>({
         <EmptyState icon={Inbox} message={emptyMessage} />
       ) : (
         <>
+          {selectable && enableMobileSelectAll && (
+            <label
+              htmlFor={mobileSelectAllId}
+              className={dataTableMobileStyles.selectPage}
+            >
+              <Checkbox
+                id={mobileSelectAllId}
+                checked={selectAllChecked}
+                onCheckedChange={handleToggleSelectAll}
+              />
+              {LABELS.selectAllOnPage}
+            </label>
+          )}
           {/* Below lg: stacked cards — row actions collapse to kebab */}
           <DataTableMobileCards
             columns={resolvedColumns}

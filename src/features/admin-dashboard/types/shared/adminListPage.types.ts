@@ -6,6 +6,13 @@ import type {
   AdminListLoadFn,
 } from "../../hooks/shared/useAdminDataList.hook";
 
+export type AdminListBulkActions = (
+  selectedIds: string[],
+  deselectAll: () => void,
+  rows: AdminDataRow[],
+  reload: () => void,
+) => ReactNode;
+
 /** Shared shape returned by admin list-page hooks. */
 export type AdminListPageModel = {
   title: string;
@@ -19,5 +26,5 @@ export type AdminListPageModel = {
   exportActions?: TableExportAction[];
   /** Row checkboxes with a bulk-action bar. */
   selectable?: boolean;
-  bulkActions?: (selectedIds: string[], deselectAll: () => void) => ReactNode;
+  bulkActions?: AdminListBulkActions;
 };

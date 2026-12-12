@@ -35,6 +35,7 @@ export function useSuspendedSellerOrders(vendorId: string) {
     parts: parts.map((part) => ({
       id: part.id,
       orderId: part.orderId,
+      status: part.status,
       reference: part.orderReference || part.orderId.slice(0, 8),
       detail: `${formatStatusLabel(part.status)} · ${formatInr(part.subtotal)}`,
     })),

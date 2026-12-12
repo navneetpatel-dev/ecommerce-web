@@ -13,6 +13,7 @@ import { VendorPackingSlipDialog } from "./VendorPackingSlipDialog.component";
 import { VENDOR_ORDERS_TABLE_STYLES } from "../../../styles/orders/vendorOrdersTable.styles";
 
 interface VendorSubOrderCardsProps {
+  targetVendorId?: string;
   rows: SubOrderRow[];
   updatingId: string | null;
   renderActions: (
@@ -25,7 +26,7 @@ interface VendorSubOrderCardsProps {
 
 /** Below-lg card list for vendor sub-orders (Rule 3 split). */
 export function VendorSubOrderCards(props: VendorSubOrderCardsProps) {
-  const { rows, updatingId, renderActions } = props;
+  const { rows, updatingId, renderActions, targetVendorId } = props;
 
   const renderCard = (row: SubOrderRow) => {
     const refCode = (
@@ -76,7 +77,10 @@ export function VendorSubOrderCards(props: VendorSubOrderCardsProps) {
         </dl>
         <dl className={cn(styles.section, styles.fields)}>
           <TableCardField label={LABELS.ordersColumnItems} layout="wide">
-            <VendorPackingSlipDialog subOrder={row.subOrder} />
+            <VendorPackingSlipDialog
+              subOrder={row.subOrder}
+              targetVendorId={targetVendorId}
+            />
           </TableCardField>
           <TableCardField label={LABELS.shipment}>
             <ShipmentCell row={row} />

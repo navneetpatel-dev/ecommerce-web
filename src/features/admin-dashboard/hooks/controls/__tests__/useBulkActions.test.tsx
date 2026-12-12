@@ -58,4 +58,29 @@ describe("useBulkActions", () => {
     expect(deselect).toHaveBeenCalled();
     expect(done).toHaveBeenCalled();
   });
+
+  it("does not refresh an old page after an in-flight action finishes", async () => {
+    let resolve!: (results: { id: string; ok: boolean }[]) => void;
+    vi.mocked(adminBulkApi.run).mockReturnValueOnce(
+      new Promise((done) => {
+        resolve = done;
+      }),
+    );
+    const clear = vi.fn();
+    const reload = vi.fn();
+    const { result, unmount } = renderHook(() =>
+      useBulkActions("user", ["a"], clear, reload),
+    );
+    act(() =>
+      result.current.changeTag({ target: { value: "valid" } } as never),
+    );
+    const request = result.current.addTag();
+    unmount();
+    await act(async () => {
+      resolve([{ id: "a", ok: true }]);
+      await request;
+    });
+    expect(clear).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+  });
 });

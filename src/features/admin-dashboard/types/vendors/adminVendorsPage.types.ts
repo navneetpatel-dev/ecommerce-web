@@ -40,7 +40,6 @@ export type AdminVendorsPageModel = AdminListPageModel & {
   gatePermission: PermissionKey[];
   controlFilters: ReturnType<typeof useAdminListControls>;
   /** Changes when a bulk action finishes, so the list loads again. */
-  refreshNonce: number;
   showApprovalQueue: boolean;
   pendingCount: number;
   allCount?: number;

@@ -136,6 +136,8 @@ export type DataTableProps<T> = {
   onDensityChange?: (density: TableDensity) => void;
   /** Enable row selection */
   selectable?: boolean;
+  /** Show a page-wide selection checkbox above the mobile cards. */
+  enableMobileSelectAll?: boolean;
   /** Controlled selected row IDs */
   selectedIds?: string[];
   /** Callback when selected row IDs change */

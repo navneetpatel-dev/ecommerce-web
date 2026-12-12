@@ -5,6 +5,7 @@ interface SuspendedPartListProps {
   parts: Array<{
     id: string;
     orderId: string;
+    status: string;
     reference: string;
     detail: string;
   }>;
@@ -24,6 +25,7 @@ export function SuspendedPartList({
           <SellerPartActions
             orderId={part.orderId}
             subOrderId={part.id}
+            status={part.status}
             onChanged={onChanged}
           />
         </li>

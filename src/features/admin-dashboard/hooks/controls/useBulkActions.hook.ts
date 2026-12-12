@@ -1,18 +1,12 @@
 "use client";
 
 import { useState, type ChangeEvent } from "react";
-import { notifyError } from "@/shared/stores/notifications/errorToast.store";
-import { notifySuccess } from "@/shared/stores/notifications/toast.store";
-import { adminCustomerControlsLabels } from "@/shared/constants/labels/adminCustomerControls";
-import { formatLabel } from "@/shared/utils/formatting/formatLabel";
-import { adminBulkApi } from "../../api/controls/adminControls.api";
 import type {
   AdminEntityKind,
   BulkChange,
-  BulkResult,
 } from "../../types/controls/adminControls.types";
+import { useBulkActionRun } from "./useBulkActionRun.hook";
 
-const copy = adminCustomerControlsLabels.bulk;
 /** One request changes at most this many accounts; the API enforces the same ceiling. */
 export const BULK_MAX = 100;
 
@@ -38,20 +32,11 @@ export function useBulkActions(
     (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       set(event.target.value);
 
-  const run = async (change: BulkChange) => {
-    const results: BulkResult[] = await adminBulkApi.run(kind, ids, change);
-    const failed = results.filter((row) => !row.ok);
-    if (failed.length === 0)
-      notifySuccess(formatLabel(copy.allDone, { count: results.length }));
-    else
-      notifyError(
-        `${formatLabel(copy.result, { ok: results.length - failed.length, failed: failed.length })} ${failed[0]?.error ?? ""}`.trim(),
-      );
-    deselectAll();
-    onDone();
-  };
+  const execution = useBulkActionRun(kind, ids, deselectAll, onDone);
 
-  const statusChange = (reason?: string): BulkChange => {
+  const statusChange = (
+    reason?: string,
+  ): Extract<BulkChange, { action: "STATUS" }> => {
     const date = until ? new Date(until).toISOString() : undefined;
     if (kind === "user")
       return {
@@ -69,13 +54,14 @@ export function useBulkActions(
   };
 
   return {
+    ...execution,
     tag,
     subject,
     message,
     status,
     until,
     tooMany: ids.length > BULK_MAX,
-    tagReady: normalizeTag(tag).length > 0,
+    tagReady: /^[a-z0-9][a-z0-9-]{0,29}$/.test(normalizeTag(tag)),
     messageReady: subject.trim().length >= 3 && message.trim().length >= 10,
     needsReason:
       kind === "user" ? status === "BLOCKED" : status === "SUSPENDED",
@@ -91,15 +77,16 @@ export function useBulkActions(
       setUntil("");
       setStatus(kind === "user" ? "BLOCKED" : "SUSPENDED");
     },
-    addTag: () => run({ action: "TAG_ADD", tag: normalizeTag(tag) }),
-    removeTag: () => run({ action: "TAG_REMOVE", tag: normalizeTag(tag) }),
+    addTag: () => execution.run({ action: "TAG_ADD", tag: normalizeTag(tag) }),
+    removeTag: () =>
+      execution.run({ action: "TAG_REMOVE", tag: normalizeTag(tag) }),
     sendMessage: () =>
-      run({
+      execution.run({
         action: "MESSAGE",
         subject: subject.trim(),
         message: message.trim(),
         channels: ["EMAIL", "IN_APP"],
       }),
-    changeStatusRun: (reason?: string) => run(statusChange(reason)),
+    changeStatusRun: (reason?: string) => execution.run(statusChange(reason)),
   };
 }

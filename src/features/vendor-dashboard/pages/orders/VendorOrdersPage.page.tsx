@@ -50,6 +50,7 @@ export function VendorOrdersPage({
       ) : (
         <>
           <VendorOrdersTable
+            targetVendorId={targetVendorId}
             orders={orders.data.items as unknown as VendorSubOrder[]}
             updatingId={orders.updatingId}
             statusError={orders.statusError}

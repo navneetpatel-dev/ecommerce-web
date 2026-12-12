@@ -4,6 +4,7 @@ import type { SubOrderRow } from "../../../types/orders/vendorOrders.types";
 import { VendorOrdersTableRow } from "./VendorOrdersTableRow.component";
 
 interface VendorOrdersTableBodyProps {
+  targetVendorId?: string;
   rows: SubOrderRow[];
   updatingId: string | null;
   statusError: string | null;
@@ -13,6 +14,7 @@ interface VendorOrdersTableBodyProps {
 }
 
 export const VendorOrdersTableBody = memo(function VendorOrdersTableBody({
+  targetVendorId,
   rows,
   updatingId,
   statusError,
@@ -24,6 +26,7 @@ export const VendorOrdersTableBody = memo(function VendorOrdersTableBody({
     <TableBody>
       {rows.map((row) => (
         <VendorOrdersTableRow
+          targetVendorId={targetVendorId}
           key={row.subOrder.id}
           row={row}
           updatingId={updatingId}

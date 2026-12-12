@@ -5,5 +5,6 @@ export const impersonationLabels = {
     "Starts a 30-minute support session as this user. Every action you take is logged under your own account.",
   impersonationStartFailed: "Could not start impersonation",
   viewingAsBanner: "Viewing as {name} — support session",
+  impersonationStopFailed: "Could not end the support session. Try again.",
   exitImpersonation: "Exit impersonation",
 } as const;

@@ -37,18 +37,29 @@ export function useAdminUsersPage(): AdminUsersPageModel {
   const [refreshNonce, setRefreshNonce] = useState(0);
 
   const load = useCallback(
-    ({ page, limit }: { page: number; limit: number }) =>
-      adminUsersApi.list({
-        page,
-        limit,
-        search: f.debouncedSearch || undefined,
-        status: f.status || undefined,
-        emailVerified: f.emailVerified || undefined,
-        emailMarketingConsent: f.emailMarketingConsent || undefined,
-        createdFrom: f.createdFrom || undefined,
-        createdTo: f.createdTo || undefined,
-        ...controls.params,
-      }),
+    ({
+      page,
+      limit,
+      signal,
+    }: {
+      page: number;
+      limit: number;
+      signal?: AbortSignal;
+    }) =>
+      adminUsersApi.list(
+        {
+          page,
+          limit,
+          search: f.debouncedSearch || undefined,
+          status: f.status || undefined,
+          emailVerified: f.emailVerified || undefined,
+          emailMarketingConsent: f.emailMarketingConsent || undefined,
+          createdFrom: f.createdFrom || undefined,
+          createdTo: f.createdTo || undefined,
+          ...controls.params,
+        },
+        signal,
+      ),
     [
       f.debouncedSearch,
       f.status,
@@ -96,7 +107,7 @@ export function useAdminUsersPage(): AdminUsersPageModel {
     bulkActions: controls.bulkActions,
     controlFilters: controls,
     createDialogOpen,
-    refreshNonce: refreshNonce + controls.refreshNonce,
+    refreshNonce,
     openCreateDialog,
     setCreateDialogOpen,
     handleUserCreated,

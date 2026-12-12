@@ -73,6 +73,8 @@ const cardFocus =
 
 export const dataTableMobileStyles = {
   list: TABLE_CARD_MOBILE_LIST,
+  selectPage:
+    "inline-flex min-h-11 w-fit max-w-full cursor-pointer items-center gap-2.5 rounded-md border border-line bg-surface px-3 text-body-sm font-medium text-ink lg:hidden",
   cardInteractive: `cursor-pointer rounded-sm transition-colors hover:bg-brand-subtle/20 active:bg-brand-subtle/30 ${cardFocus}`,
   cardFocus,
   expandableHeading: "min-w-0 self-center rounded-sm",

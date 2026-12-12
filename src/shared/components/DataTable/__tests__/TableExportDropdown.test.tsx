@@ -34,6 +34,32 @@ describe("TableExportDropdown", () => {
     expect(screen.queryByText(/TSV/i)).not.toBeInTheDocument();
   });
 
+  it("distinguishes current-page export from a supplied all-matching action", async () => {
+    const user = userEvent.setup();
+    const exportMatching = vi.fn();
+    render(
+      <TableExportDropdown
+        columns={columns}
+        rows={rows}
+        totalRows={48}
+        exportActions={[
+          {
+            id: "matching",
+            label: "Export all matching (CSV)",
+            onClick: exportMatching,
+          },
+        ]}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Export table data" }));
+    expect(screen.getByText("Export current page (2)")).toBeInTheDocument();
+    await user.click(
+      screen.getByRole("button", { name: "Export all matching (CSV)" }),
+    );
+    expect(exportMatching).toHaveBeenCalledOnce();
+  });
+
   it("calls custom onExport with selected rows when selection is active", async () => {
     const user = userEvent.setup();
     const handleExport = vi.fn();

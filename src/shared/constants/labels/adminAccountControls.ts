@@ -82,7 +82,13 @@ export const adminAccountControlsLabels = {
     unsuspend: "Unsuspend",
     reason: "Reason (shown to the person)",
     result: "{ok} done, {failed} could not be changed.",
-    failedList: "Not changed: {names}",
+    invalidTag:
+      "Use up to 30 letters, numbers or hyphens, starting with a letter or number.",
+    resultTitle: "Bulk action result",
+    retryFailed: "Retry failed records",
+    retryError: "Could not retry the failed records. Please try again.",
+    rowError: "This change could not be confirmed.",
+    done: "Done",
     allDone: "All {count} done.",
   },
 } as const;

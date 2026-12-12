@@ -24,6 +24,7 @@ interface AdminSecurityActionsProps {
   name: string;
   /** True for an account an admin may not sign out or reset (their own, or a Super Admin's). */
   readOnly: boolean;
+  canResetPassword: boolean;
 }
 
 /** Sign out everywhere, force a password reset, or send a message. */
@@ -32,6 +33,7 @@ export function AdminSecurityActions({
   entityId,
   name,
   readOnly,
+  canResetPassword,
 }: AdminSecurityActionsProps) {
   const actions = useAdminSecurityActions(kind, entityId);
   const changeMode = (value: string) =>
@@ -67,6 +69,10 @@ export function AdminSecurityActions({
             <AdminConfirmAction
               inline
               label={copy.resetPassword}
+              disabled={!canResetPassword}
+              disabledHint={
+                !canResetPassword ? copy.resetUnavailable : undefined
+              }
               icon={KeyRound}
               dialogVariant="warning"
               tone="neutral"

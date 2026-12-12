@@ -17,6 +17,7 @@ import { VENDOR_ORDERS_TABLE_STYLES } from "../../styles/orders/vendorOrdersTabl
 export type { VendorSubOrder } from "../../types/orders/vendorOrders.types";
 
 interface VendorOrdersTableProps {
+  targetVendorId?: string;
   orders: VendorSubOrder[];
   updatingId: string | null;
   statusError: string | null;
@@ -28,6 +29,7 @@ interface VendorOrdersTableProps {
 /** Vendor order management table with inline status updates. */
 export function VendorOrdersTable(props: VendorOrdersTableProps) {
   const {
+    targetVendorId,
     orders,
     updatingId,
     statusError,
@@ -58,6 +60,7 @@ export function VendorOrdersTable(props: VendorOrdersTableProps) {
     <div className={VENDOR_ORDERS_TABLE_STYLES.root} data-row-focus-scope="">
       {/* Below lg: card list */}
       <VendorSubOrderCards
+        targetVendorId={targetVendorId}
         rows={rows}
         updatingId={updatingId}
         renderActions={renderActions}
@@ -95,6 +98,7 @@ export function VendorOrdersTable(props: VendorOrdersTableProps) {
             </TableRow>
           </TableHeader>
           <VendorOrdersTableBody
+            targetVendorId={targetVendorId}
             rows={rows}
             updatingId={updatingId}
             statusError={statusError}

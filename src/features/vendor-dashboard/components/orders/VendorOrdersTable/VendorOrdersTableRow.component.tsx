@@ -11,6 +11,7 @@ import { VendorPackingSlipDialog } from "./VendorPackingSlipDialog.component";
 import { VENDOR_ORDERS_TABLE_STYLES } from "../../../styles/orders/vendorOrdersTable.styles";
 
 interface VendorOrdersTableRowProps {
+  targetVendorId?: string;
   row: SubOrderRow;
   updatingId: string | null;
   statusError: string | null;
@@ -19,6 +20,7 @@ interface VendorOrdersTableRowProps {
 }
 
 export const VendorOrdersTableRow = memo(function VendorOrdersTableRow({
+  targetVendorId,
   row,
   updatingId,
   statusError,
@@ -43,7 +45,10 @@ export const VendorOrdersTableRow = memo(function VendorOrdersTableRow({
         </div>
       </TableCell>
       <TableCell className={VENDOR_ORDERS_TABLE_STYLES.cellData}>
-        <VendorPackingSlipDialog subOrder={row.subOrder} />
+        <VendorPackingSlipDialog
+          subOrder={row.subOrder}
+          targetVendorId={targetVendorId}
+        />
       </TableCell>
       <TableCell className={VENDOR_ORDERS_TABLE_STYLES.cellDataSubtotal}>
         {formatInr(row.subOrder.subtotal)}

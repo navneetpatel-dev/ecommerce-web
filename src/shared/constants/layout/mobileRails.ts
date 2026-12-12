@@ -42,7 +42,15 @@ export const MOBILE_HELP_PANEL_HEIGHT_CLASS =
 
 /** Inset mobile toast cards over the tab bar and above the home indicator. */
 export const MOBILE_TOAST_BOTTOM_CLASS =
-  "max-md:bottom-[calc(0.5rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px))]";
+  "max-md:bottom-[calc(0.5rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px)+var(--bulk-action-rail-height,0px)+min(0.5rem,var(--bulk-action-rail-height,0px)))]";
+
+/** A desktop toast's padding supplies the gap from the viewport edge. */
+export const DESKTOP_TOAST_BOTTOM_CLASS =
+  "md:bottom-[calc(env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px)+var(--bulk-action-rail-height,0px)+min(0.5rem,var(--bulk-action-rail-height,0px)))]";
+
+/** The selection bar sits above the home indicator and the visual viewport boundary. */
+export const BULK_ACTION_BOTTOM_CLASS =
+  "bottom-[calc(0.5rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px))] md:bottom-[calc(1rem+env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px))]";
 
 /** Bottom offset for floating cards, with a gap above the bar. */
 export const ABOVE_TAB_BAR_GAP_CLASS =

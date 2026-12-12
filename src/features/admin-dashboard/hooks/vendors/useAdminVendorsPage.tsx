@@ -43,13 +43,24 @@ export function useAdminVendorsPage(
   const unfiltered = !debouncedSearch && filters.activeFilterCount === 0;
 
   const load = useCallback(
-    async ({ page, limit }: { page: number; limit: number }) => {
-      const res = await adminVendorListApi.list({
-        page,
-        limit,
-        ...JSON.parse(baseKey),
-        ...controls.params,
-      });
+    async ({
+      page,
+      limit,
+      signal,
+    }: {
+      page: number;
+      limit: number;
+      signal?: AbortSignal;
+    }) => {
+      const res = await adminVendorListApi.list(
+        {
+          page,
+          limit,
+          ...JSON.parse(baseKey),
+          ...controls.params,
+        },
+        signal,
+      );
       if (unfiltered && typeof res.total === "number") setAllCount(res.total);
       return res;
     },
@@ -117,7 +128,6 @@ export function useAdminVendorsPage(
     selectable: true,
     bulkActions: controls.bulkActions,
     controlFilters: controls,
-    refreshNonce: controls.refreshNonce,
     showApprovalQueue,
     pendingCount,
     allCount,

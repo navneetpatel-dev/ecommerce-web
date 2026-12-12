@@ -7,6 +7,9 @@ import { persistSessionUser } from "@/shared/api/client/sessionAdapter";
 import { STORAGE_KEYS } from "@/shared/constants/storage/storage";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { LABELS } from "@/shared/constants/labels";
+import { ERROR_CODES } from "@/shared/constants/http/errors";
+import { isApiErrorCode } from "@/shared/types/apiError.types";
+import { notifyError } from "@/shared/stores/notifications/errorToast.store";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { authApi } from "../../api/auth/auth.api";
 import type { CurrentUser } from "@/shared/api/types";
@@ -22,6 +25,7 @@ export function useImpersonation() {
   const currentUser = useAuthStore((s) => s.currentUser);
   const router = useRouter();
   const [starting, setStarting] = useState(false);
+  const [ending, setEnding] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const isImpersonating = Boolean(currentUser?.impersonatedBy);
@@ -51,10 +55,22 @@ export function useImpersonation() {
     }
   };
 
-  const exitImpersonation = () => {
-    if (typeof window === "undefined") return;
-    // The server is told first, with the support token still in place, so that token dies at once.
-    void authApi.stopImpersonation().catch(() => undefined);
+  const exitImpersonation = async () => {
+    if (typeof window === "undefined" || ending) return;
+    setEnding(true);
+    try {
+      await authApi.stopImpersonation();
+    } catch (error) {
+      if (
+        !isApiErrorCode(error, ERROR_CODES.UNAUTHORIZED) &&
+        !isApiErrorCode(error, ERROR_CODES.TOKEN_EXPIRED)
+      ) {
+        notifyError(getApiErrorMessage(error, LABELS.impersonationStopFailed));
+        return;
+      }
+    } finally {
+      setEnding(false);
+    }
     const raw = window.localStorage.getItem(
       STORAGE_KEYS.IMPERSONATION_ORIGINAL_SESSION,
     );
@@ -80,6 +96,7 @@ export function useImpersonation() {
     startImpersonation,
     exitImpersonation,
     starting,
+    ending,
     error,
   };
 }

@@ -55,6 +55,7 @@ export function DataTable<T>({
   density: controlledDensity,
   onDensityChange,
   selectable = false,
+  enableMobileSelectAll,
   selectedIds: controlledSelectedIds,
   onSelectionChange,
   bulkActions,
@@ -167,6 +168,7 @@ export function DataTable<T>({
           getRowId={getRowId}
           tableLayout={tableLayout}
           selectable={selectable}
+          enableMobileSelectAll={enableMobileSelectAll}
           stickyHeader={stickyHeader}
           resolvedAriaLabel={
             ariaLabel ?? (typeof title === "string" ? title : undefined)
@@ -176,7 +178,6 @@ export function DataTable<T>({
           actionsClassName={actionsClassName}
           enableSorting={enableSorting}
         />
-
         <DataTableFooter
           pagination={pagination}
           selectable={selectable}

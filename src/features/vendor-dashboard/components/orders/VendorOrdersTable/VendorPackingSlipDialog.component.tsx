@@ -13,10 +13,12 @@ import type { VendorSubOrder } from "../../../types/orders/vendorOrders.types";
 
 interface VendorPackingSlipDialogProps {
   subOrder: VendorSubOrder;
+  targetVendorId?: string;
 }
 
 export function VendorPackingSlipDialog({
   subOrder,
+  targetVendorId,
 }: VendorPackingSlipDialogProps) {
   const [open, setOpen] = useState(false);
   const items: OrderItem[] = subOrder.items ?? [];
@@ -35,6 +37,12 @@ export function VendorPackingSlipDialog({
     items.length > 1
       ? `${primaryItemName} (+${items.length - 1} more)`
       : primaryItemName;
+  const productsPath = targetVendorId
+    ? PATHS.admin.products
+    : PATHS.vendor.products;
+  const vendorQuery = targetVendorId
+    ? `&vendorId=${encodeURIComponent(targetVendorId)}`
+    : "";
   const handleClose = () => setOpen(false);
 
   return (
@@ -121,7 +129,7 @@ export function VendorPackingSlipDialog({
                 >
                   <div className="min-w-0 flex-1">
                     <a
-                      href={`${PATHS.vendor.products}?search=${encodeURIComponent(item.productName)}`}
+                      href={`${productsPath}?search=${encodeURIComponent(item.productName)}${vendorQuery}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-medium text-ink hover:text-brand hover:underline max-w-full"

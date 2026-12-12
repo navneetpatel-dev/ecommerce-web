@@ -10,7 +10,7 @@ import { authFormsStyles } from "../../styles/shell/authForms.styles";
 /** Persistent, high-visibility bar shown for the duration of a support impersonation session. */
 export function ImpersonationBanner() {
   const currentUser = useAuthStore((s) => s.currentUser);
-  const { isImpersonating, exitImpersonation } = useImpersonation();
+  const { isImpersonating, exitImpersonation, ending } = useImpersonation();
 
   if (!isImpersonating || !currentUser) return null;
 
@@ -25,6 +25,7 @@ export function ImpersonationBanner() {
         variant="outline"
         className={authFormsStyles.impersonationButton}
         onClick={exitImpersonation}
+        loading={ending}
       >
         {LABELS.exitImpersonation}
       </Button>

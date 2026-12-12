@@ -96,7 +96,6 @@ export function AdminVendorsPage({
         actions={page.actions}
         columnKeys={page.columnKeys}
         hideTitle
-        key={page.refreshNonce}
         fetchRowDetail={page.fetchDetail}
         onRowClick={page.onRowClick}
         exportActions={page.exportActions}

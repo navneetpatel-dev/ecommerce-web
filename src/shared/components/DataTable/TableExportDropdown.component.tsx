@@ -37,13 +37,12 @@ export interface TableExportDropdownProps<T> {
 export function TableExportDropdown<T>({
   columns,
   rows,
-  totalRows = rows.length,
   disabled = false,
   selectedIds,
   getRowId,
   filename = "table-export",
   className,
-  exportActions: _exportActions,
+  exportActions = [],
   onExport,
 }: TableExportDropdownProps<T>) {
   const [open, setOpen] = useState(false);
@@ -116,7 +115,7 @@ export function TableExportDropdown<T>({
         <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
           {hasSelection
             ? `Export Selected (${selectedRows.length})`
-            : `Export All (${totalRows})`}
+            : `Export current page (${rows.length})`}
         </p>
 
         <button
@@ -160,11 +159,28 @@ export function TableExportDropdown<T>({
                 mobileStyles.exportChoice,
               )}
             >
-              <span>Export all rows instead</span>
+              <span>Export current page instead</span>
               <span className="font-mono text-[10px]">({rows.length})</span>
             </button>
           </>
         ) : null}
+
+        {exportActions.length > 0 ? (
+          <div className="my-1 border-t border-line" />
+        ) : null}
+        {exportActions.map((action) => (
+          <Button
+            key={action.id}
+            type="button"
+            variant="ghost"
+            disabled={action.disabled}
+            loading={action.loading}
+            onClick={action.onClick}
+            className={cn("w-full justify-start", mobileStyles.exportChoice)}
+          >
+            {action.label}
+          </Button>
+        ))}
       </PopoverContent>
     </Popover>
   );

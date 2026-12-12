@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
 import { DataTable } from "@/shared/components/DataTable";
-import type {
-  DataTableProps,
-  TableExportAction,
-} from "@/shared/types/data-table/types";
+import type { TableExportAction } from "@/shared/types/data-table/types";
 import { LABELS } from "@/shared/constants/labels";
 import type { AdminDataRow } from "../../../hooks/shared/useAdminDataList.hook";
+import type { AdminListBulkActions } from "../../../types/shared/adminListPage.types";
+import { useAdminBulkSelection } from "../../../hooks/shared/useAdminBulkSelection.hook";
 import { useAdminDataListView } from "../../../hooks/shared/useAdminDataListView.hook";
 
 import type { RecordDetailPresentation } from "@/shared/utils/formatting/recordDetailLayouts";
@@ -42,7 +41,7 @@ export interface AdminDataListViewProps {
   >;
   /** Row checkboxes with a bulk-action bar; off unless a list asks for it. */
   selectable?: boolean;
-  bulkActions?: DataTableProps<AdminDataRow>["bulkActions"];
+  bulkActions?: AdminListBulkActions;
 }
 
 export function AdminDataListView({
@@ -73,13 +72,22 @@ export function AdminDataListView({
   selectable,
   bulkActions,
 }: AdminDataListViewProps) {
+  const enableMobileBulkControls = Boolean(selectable && bulkActions);
   const { columns, getRowId, renderActions } = useAdminDataListView(
     rows,
     columnKeys,
     actions,
     onRefresh,
     cellOverrides,
+    enableMobileBulkControls,
   );
+
+  const selection = useAdminBulkSelection({
+    rows,
+    available: Boolean(selectable && !loading && !refreshing && !error),
+    onRefresh,
+    bulkActions,
+  });
 
   const paginationConfig = { page, totalPages, total, from, to, onPageChange };
 
@@ -102,8 +110,8 @@ export function AdminDataListView({
       onRowClick={onRowClick}
       fetchRowDetail={fetchRowDetail}
       detailFieldLinks={detailFieldLinks}
-      selectable={selectable}
-      bulkActions={bulkActions}
+      {...selection}
+      enableMobileSelectAll={enableMobileBulkControls}
       exportFilename={exportFilename}
       exportActions={exportActions}
       tableId={tableId ?? `admin-${title.toLowerCase().replace(/\s+/g, "-")}`}

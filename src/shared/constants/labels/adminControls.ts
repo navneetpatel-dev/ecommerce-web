@@ -96,6 +96,7 @@ export const adminControlsLabels = {
       "{name} is signed out of every device immediately and must sign in again.",
     signOutDone: "Signed out of {count} session(s).",
     resetPassword: "Force password reset",
+    resetUnavailable: "This account has no password to reset.",
     resetTitle: "Force a password reset?",
     resetBody:
       "{name} is signed out everywhere and must choose a new password at the next sign-in.",

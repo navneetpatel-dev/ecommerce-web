@@ -78,7 +78,7 @@ export interface BulkResult {
 
 export type BulkChange =
   | { action: "TAG_ADD" | "TAG_REMOVE"; tag: string }
-  | ({ action: "MESSAGE" } & AdminMessagePayload)
+  | ({ action: "MESSAGE"; operationId: string } & AdminMessagePayload)
   | {
       action: "STATUS";
       status: string;
