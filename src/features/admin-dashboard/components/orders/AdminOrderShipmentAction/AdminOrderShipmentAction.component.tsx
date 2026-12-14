@@ -11,10 +11,12 @@ import { AdminOrderShipmentList } from "./AdminOrderShipmentList.component";
 
 interface AdminOrderShipmentActionProps {
   row: AdminDataRow;
+  onStatusUpdated: () => void;
 }
 
 export function AdminOrderShipmentAction({
   row,
+  onStatusUpdated,
 }: AdminOrderShipmentActionProps) {
   const shipment = useAdminOrderShipmentAction(row);
 
@@ -42,6 +44,7 @@ export function AdminOrderShipmentAction({
         isEmpty={shipment.isEmpty}
         retryingSubOrderId={shipment.retryingSubOrderId}
         onRetryRefund={shipment.handleRetryRefund}
+        onStatusUpdated={onStatusUpdated}
       />
       {shipment.retryError ? (
         <p className={styles.refundFailedText}>{shipment.retryError}</p>

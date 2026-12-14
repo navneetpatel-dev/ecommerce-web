@@ -13,9 +13,9 @@ export const giftCardsLabels = {
   giftCardFormInvalidHint:
     "Enter a valid amount and recipient email to continue.",
   giftCardBuyButtonBusy: "Processing…",
-  giftCardPurchaseSuccessTitle: "Gift card sent!",
+  giftCardPurchaseSuccessTitle: "Gift card purchased",
   giftCardPurchaseSuccessBody:
-    "We've emailed a gift card worth {amount} to {email}.",
+    "Your {amount} gift card for {email} is ready. You can find it in My gift cards.",
   giftCardBuyAnother: "Buy another gift card",
   giftCardRedeemTitle: "You've received a gift card",
   giftCardFrom: "From {name}",

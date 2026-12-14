@@ -9,6 +9,8 @@ export type OrderShipmentSummary = {
   shipmentId: string | null;
   /** Cash on delivery: marking it delivered must say whether the cash was collected. */
   isCashOnDelivery: boolean;
+  codAmount: number | null;
+  codCollected: boolean;
   uncollectedCodAmount: number | null;
   /** Card refund for a cancelled or RTO'd part, and where it stands. */
   refundAmount: number | null;
@@ -50,6 +52,9 @@ export function mapSubOrderToShipmentSummary(
     typeof shipment?.status === "string" ? shipment.status : null;
   const subOrderStatus =
     typeof subOrder.status === "string" ? subOrder.status : "";
+  const codAmount =
+    shipment?.codAmount == null ? null : Number(shipment.codAmount);
+  const codCollected = shipment?.codCollected === true;
 
   return {
     id: subOrder.id,
@@ -62,11 +67,11 @@ export function mapSubOrderToShipmentSummary(
         : null,
     trackingNumber,
     shipmentId: typeof shipment?.id === "string" ? shipment.id : null,
-    isCashOnDelivery: shipment?.codAmount != null,
+    isCashOnDelivery: codAmount != null,
+    codAmount,
+    codCollected,
     uncollectedCodAmount:
-      shipment?.codCollected === false && Number(shipment.codAmount) > 0
-        ? Number(shipment.codAmount)
-        : null,
+      !codCollected && codAmount != null && codAmount > 0 ? codAmount : null,
     refundAmount:
       typeof subOrder.cancelRefundAmount === "number"
         ? subOrder.cancelRefundAmount

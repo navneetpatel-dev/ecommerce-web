@@ -63,6 +63,9 @@ export const walletLabels = {
     "Cashback pending — credited as points after delivery",
   cashbackCreditedToWallet: "{amount} cashback credited as points",
   cashbackPayNowMessage: "Pay {payNow} now, {cashback} cashback after delivery",
+  cashbackPayOnDeliveryMessage:
+    "Pay {payNow} on delivery, {cashback} cashback after delivery",
+  cashbackAfterDeliveryMessage: "Earn {cashback} cashback after delivery",
   couponCashbackApplied: "Cashback coupon {code}",
   cashbackOfferIncluded: "Includes {offer}",
 
@@ -82,6 +85,7 @@ export const walletLabels = {
   continueToReview: "Continue to review",
   walletAppliedAtCheckout: "Points applied",
   amountDueToday: "Due today",
+  amountDueOnDelivery: "Due on delivery",
   orderTotalLabel: "Order total",
   estimatedTotalLabel: "Estimated total",
 

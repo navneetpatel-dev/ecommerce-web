@@ -15,6 +15,7 @@ import { REVIEW_STEP_STYLES } from "../../styles/review/reviewStep.styles";
 
 interface ReviewStepProps {
   quote: CheckoutQuote | null;
+  cashOnDelivery?: boolean;
   isQuoteLoading?: boolean;
   isQuoteError?: boolean;
   quoteErrorMessage?: string;
@@ -38,6 +39,7 @@ interface ReviewStepProps {
 export function ReviewStep(props: ReviewStepProps) {
   const {
     quote,
+    cashOnDelivery,
     isQuoteLoading,
     isQuoteError,
     quoteErrorMessage,
@@ -155,7 +157,11 @@ export function ReviewStep(props: ReviewStepProps) {
         ) : null}
       </div>
 
-      <PayableSummary quote={quote} payable={payable} />
+      <PayableSummary
+        quote={quote}
+        payable={payable}
+        cashOnDelivery={cashOnDelivery}
+      />
 
       {showsUnavailableWarning ? <UnavailableItemsWarning /> : null}
 

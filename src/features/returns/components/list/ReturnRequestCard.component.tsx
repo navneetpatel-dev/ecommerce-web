@@ -109,12 +109,14 @@ export function ReturnRequestCard({
       ) : null}
 
       <div className={styles.timelineGrid}>
-        <div>
-          <TextEyebrow className={styles.eyebrowMargin}>
-            {LABELS.returnTimelineRefundTrack}
-          </TextEyebrow>
-          <Timeline steps={refundTimeline} />
-        </div>
+        {refundTimeline.length > 0 ? (
+          <div>
+            <TextEyebrow className={styles.eyebrowMargin}>
+              {LABELS.returnTimelineRefundTrack}
+            </TextEyebrow>
+            <Timeline steps={refundTimeline} />
+          </div>
+        ) : null}
         <div>
           <TextEyebrow className={styles.eyebrowMargin}>
             {LABELS.returnTimelineLogisticsTrack}

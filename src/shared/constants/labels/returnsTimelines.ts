@@ -67,6 +67,7 @@ export const returnsTimelinesLabels = {
   couldNotLoadReturns: "Could not load returns.",
   orderItemFallback: "Order item",
   requestReturn: "Request return",
+  viewReturnRequest: "View return request",
   returnWindowClosed: "The return window for this item has closed.",
   submitReturn: "Submit return",
   cancelReturn: "Cancel",
@@ -80,7 +81,8 @@ export const returnsTimelinesLabels = {
   returnDetailsLabel: "Details",
   returnResolutionLabel: "Resolution",
   returnQuantityLabel: "How many to return",
-  returnQuantityHint: "Up to {max}. A line can be returned once.",
+  returnQuantityHint:
+    "Up to {max}. After this return is received and refunded, you can request a return for any remaining eligible units.",
   returnTypeRefund: "Refund",
   returnTypeExchange: "Exchange",
   subOrderProgress: "Progress",

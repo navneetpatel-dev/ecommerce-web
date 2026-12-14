@@ -9,10 +9,15 @@ import { PAYABLE_SUMMARY_STYLES } from "../../../styles/review/payableSummary.st
 interface PayableSummaryProps {
   quote: CheckoutQuote;
   payable: number;
+  cashOnDelivery?: boolean;
 }
 
 /** Amount-due block of the order review, incl. wallet/coupon/cashback (Rule 3). */
-export function PayableSummary({ quote, payable }: PayableSummaryProps) {
+export function PayableSummary({
+  quote,
+  payable,
+  cashOnDelivery = false,
+}: PayableSummaryProps) {
   const {
     showsWallet,
     cashbackAmount,
@@ -52,7 +57,9 @@ export function PayableSummary({ quote, payable }: PayableSummaryProps) {
       <div className={PAYABLE_SUMMARY_STYLES.payableRow}>
         <div>
           <p className={PAYABLE_SUMMARY_STYLES.payableLabel}>
-            {LABELS.amountDueToday}
+            {cashOnDelivery
+              ? LABELS.amountDueOnDelivery
+              : LABELS.amountDueToday}
           </p>
           <p className={PAYABLE_SUMMARY_STYLES.payableHint}>
             {LABELS.includingShippingTaxes}
@@ -70,6 +77,7 @@ export function PayableSummary({ quote, payable }: PayableSummaryProps) {
           className={PAYABLE_SUMMARY_STYLES.cashbackNotice}
           payNow={payable}
           cashbackAmount={quote.cashbackAmount}
+          cashOnDelivery={cashOnDelivery}
           code={cashbackCouponCode(quote.appliedCoupon)}
           offerName={quote.cashbackOffer?.name}
         />

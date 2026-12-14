@@ -73,7 +73,14 @@ export const SubOrderCardItemRow = memo(function SubOrderCardItemRow({
 
         <OrderLineReviewSlot item={item} onWriteReview={handleWriteReview} />
 
-        {showReturn ? (
+        {item.returnRequestId ? (
+          <Link
+            href={PATHS.myReturn(item.returnRequestId)}
+            className={SUB_ORDER_CARD_ITEMS_STYLES.productLink}
+          >
+            {LABELS.viewReturnRequest}
+          </Link>
+        ) : showReturn ? (
           <Button
             type="button"
             variant="ghost"

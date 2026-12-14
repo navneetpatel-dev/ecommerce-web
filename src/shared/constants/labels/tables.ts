@@ -42,7 +42,7 @@ export const tablesLabels = {
   cancelSubOrder: "Cancel order",
   confirmCancelSubOrderTitle: "Cancel this order?",
   confirmCancelSubOrderBody:
-    "Items go back into stock and the customer is refunded for this part. This can't be undone.",
+    "Items go back into stock. Any amount the customer already paid for this part will be refunded. This can't be undone.",
   processPayouts: "Process payouts",
   commissions: "Commissions",
   couponCode: "Code",

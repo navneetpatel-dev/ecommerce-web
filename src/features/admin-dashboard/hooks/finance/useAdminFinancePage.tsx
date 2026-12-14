@@ -59,15 +59,17 @@ export function useAdminFinancePage(): AdminFinancePageModel {
       if (status === "PENDING") {
         return (
           <>
-            <AdminMarkPayoutPaidAction
-              payoutId={String(row.id)}
-              bankDetails={
-                row.bankDetails as Parameters<
-                  typeof AdminMarkPayoutPaidAction
-                >[0]["bankDetails"]
-              }
-              onDone={reload}
-            />
+            {row.canMarkPaid !== false ? (
+              <AdminMarkPayoutPaidAction
+                payoutId={String(row.id)}
+                bankDetails={
+                  row.bankDetails as Parameters<
+                    typeof AdminMarkPayoutPaidAction
+                  >[0]["bankDetails"]
+                }
+                onDone={reload}
+              />
+            ) : null}
             <AdminConfirmAction
               label={LABELS.markPayoutFailed}
               icon={CircleX}
@@ -81,7 +83,7 @@ export function useAdminFinancePage(): AdminFinancePageModel {
           </>
         );
       }
-      if (status === "FAILED" && row.preparedAt) {
+      if (status === "FAILED" && row.canRetry) {
         return (
           <AdminConfirmAction
             label={LABELS.retryPayout}

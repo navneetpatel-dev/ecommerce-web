@@ -39,7 +39,7 @@ export function useAdminOrderRowActions() {
 
       return (
         <>
-          <AdminOrderShipmentAction row={row} />
+          <AdminOrderShipmentAction row={row} onStatusUpdated={reload} />
           {isPending && (
             <AdminConfirmAction
               label={LABELS.confirm}

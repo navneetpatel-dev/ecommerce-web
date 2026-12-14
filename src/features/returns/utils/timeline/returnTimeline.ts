@@ -41,6 +41,7 @@ const LOGISTICS_LABELS: Record<string, string> = {
 };
 
 export function buildRefundTimeline(row: ReturnRequest): OrderTimelineStep[] {
+  if (row.type === "EXCHANGE") return [];
   const refundStatus = row.refundStatus ?? REFUND_STATUS.NONE;
 
   if (row.status === RETURN_STATUS.REJECTED) {

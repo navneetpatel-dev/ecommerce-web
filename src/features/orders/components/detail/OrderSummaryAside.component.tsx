@@ -39,6 +39,7 @@ export function OrderSummaryAside(props: OrderSummaryAsideProps) {
     address,
     subOrders,
     hasMultipleSellers,
+    summaryItemCount,
     itemCopy,
     formattedTotalAmount,
     moneyHeading,
@@ -81,7 +82,9 @@ export function OrderSummaryAside(props: OrderSummaryAsideProps) {
           <dt className={ORDER_SUMMARY_ASIDE_STYLES.itemsLabel}>
             {LABELS.itemsLine}
           </dt>
-          <dd className={ORDER_SUMMARY_ASIDE_STYLES.itemsValue}>{itemCount}</dd>
+          <dd className={ORDER_SUMMARY_ASIDE_STYLES.itemsValue}>
+            {summaryItemCount}
+          </dd>
         </dl>
         <OrderMoneyBreakdown order={order} />
       </div>

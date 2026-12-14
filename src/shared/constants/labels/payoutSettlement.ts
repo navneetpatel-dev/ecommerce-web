@@ -17,7 +17,7 @@ export const payoutSettlementLabels = {
   markPayoutFailed: "Mark failed",
   confirmMarkPayoutFailedTitle: "Mark payout as failed?",
   confirmMarkPayoutFailedBody:
-    "Record why the external transfer could not be completed.",
+    "Record why the external transfer could not be completed. Released sales will be included when you process payouts again.",
   retryPayout: "Retry payout",
   confirmRetryPayoutTitle: "Retry this payout?",
   confirmRetryPayoutBody:

@@ -99,6 +99,7 @@ export function CheckoutPageView({
       estimatedTotal={estimatedTotal}
       estimatedTotalPending={estimatedTotalPending}
       quote={quote}
+      cashOnDelivery={paymentMethod === "cod"}
       cartPricingPreview={cartPricingPreview}
     />
   );

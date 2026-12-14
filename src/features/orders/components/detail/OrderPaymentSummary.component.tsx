@@ -8,7 +8,7 @@ import {
   hasOrderPaymentSummaryContent,
   resolveOrderRazorpayPaid,
 } from "../../utils/detail/orderPaymentSummary.utils";
-import { PAYMENT_STATUS } from "@/shared/constants/statuses";
+import { PAYMENT_STATUS, REFUND_STATUS } from "@/shared/constants/statuses";
 import type { Order } from "@/shared/api/types";
 import { ordersComponentsStyles } from "../../styles/actions/ordersComponents.styles";
 
@@ -24,6 +24,7 @@ interface OrderPaymentSummaryProps {
     | "paymentMethod"
     | "amountDue"
     | "paymentStatus"
+    | "cancelRefundStatus"
     | "cancellationRefundAmount"
   >;
   className?: string;
@@ -49,6 +50,10 @@ export function OrderPaymentSummary({
    */
   const isSettled = order.paymentStatus === PAYMENT_STATUS.PAID;
   const cancellationRefund = Number(order.cancellationRefundAmount ?? 0);
+  const cancellationRefundLabel =
+    order.cancelRefundStatus === REFUND_STATUS.COMPLETED
+      ? LABELS.cancellationRefundedToCard
+      : LABELS.cancellationRefundToCard;
 
   return (
     <div className={className}>
@@ -89,7 +94,7 @@ export function OrderPaymentSummary({
 
       {cancellationRefund > 0 ? (
         <p className={ordersComponentsStyles.paymentMuted}>
-          {formatLabel(LABELS.cancellationRefundedToCard, {
+          {formatLabel(cancellationRefundLabel, {
             amount: formatInr(cancellationRefund),
           })}
         </p>

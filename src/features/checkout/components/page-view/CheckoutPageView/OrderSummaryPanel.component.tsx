@@ -23,6 +23,7 @@ export interface OrderSummaryPanelProps {
   estimatedTotal?: number;
   estimatedTotalPending?: boolean;
   quote?: CheckoutQuote | null;
+  cashOnDelivery?: boolean;
   cartPricingPreview?: CartPricingPreview;
   cartCashback?: CartCashback;
   title?: string;
@@ -44,6 +45,7 @@ export function OrderSummaryPanel({
   estimatedTotal,
   estimatedTotalPending = false,
   quote,
+  cashOnDelivery,
   cartPricingPreview,
   cartCashback,
   title = "Your bag",
@@ -94,6 +96,7 @@ export function OrderSummaryPanel({
         <OrderSummaryPriceRows
           view={view}
           quote={quote}
+          cashOnDelivery={cashOnDelivery}
           amountsUnavailable={amountsUnavailable}
           estimatedTotal={estimatedTotal}
           cartPricingPreview={cartPricingPreview}

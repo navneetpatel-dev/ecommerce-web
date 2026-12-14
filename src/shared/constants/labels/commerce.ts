@@ -160,6 +160,8 @@ export const commerceLabels = {
   orderCancelRefundFailed: "Refund issue — contact support if needed",
   cancellationRefundedToCard:
     "{amount} refunded to your card for cancelled items",
+  cancellationRefundToCard:
+    "{amount} refund to your original payment method for cancelled items",
   partRefundToCard: "{amount} refund to your card",
   partRefundPending: "processing",
   partRefundInitiated: "on its way to your bank",

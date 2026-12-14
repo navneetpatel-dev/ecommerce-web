@@ -32,7 +32,7 @@ export type ReturnQuantityField = {
   onChange: (value: number | undefined) => void;
 };
 
-export function useSubOrderReturn() {
+export function useSubOrderReturn(orderId: string) {
   const [target, setTarget] = useState<OrderItem | null>(null);
   const [returnQuantity, setReturnQuantity] = useState(1);
   const [reasonCode, setReasonCode] = useState<ReturnReasonCode>(
@@ -42,7 +42,7 @@ export function useSubOrderReturn() {
   const [type, setType] = useState<"REFUND" | "EXCHANGE">("REFUND");
   const [photoUrls, setPhotoUrls] = useState<string[]>([]);
   const [draftUploadId, setDraftUploadId] = useState(() => crypto.randomUUID());
-  const createReturn = useCreateReturn();
+  const createReturn = useCreateReturn(orderId);
 
   const openDialog = (item: OrderItem) => {
     setTarget(item);

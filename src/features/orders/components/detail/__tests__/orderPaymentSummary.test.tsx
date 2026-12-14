@@ -23,6 +23,27 @@ function order(partial: Partial<Order> = {}) {
 }
 
 describe("OrderPaymentSummary payment wording", () => {
+  it("shows that a cancellation refund completed only after settlement", () => {
+    const refundOrder = order({
+      walletAmountUsed: 0,
+      cancellationRefundAmount: 283.2,
+      cancelRefundStatus: "INITIATED",
+    });
+    const { rerender } = render(<OrderPaymentSummary order={refundOrder} />);
+
+    expect(
+      screen.getByText(/₹283\.20 refund to your original payment method/),
+    ).toBeVisible();
+    expect(screen.queryByText(/refunded to your card/)).toBeNull();
+
+    rerender(
+      <OrderPaymentSummary
+        order={{ ...refundOrder, cancelRefundStatus: "COMPLETED" }}
+      />,
+    );
+    expect(screen.getByText(/₹283\.20 refunded to your card/)).toBeVisible();
+  });
+
   it("says the Razorpay leg is still due while payment is unconfirmed", () => {
     render(<OrderPaymentSummary order={order()} />);
 

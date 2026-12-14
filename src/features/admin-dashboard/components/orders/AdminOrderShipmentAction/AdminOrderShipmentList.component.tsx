@@ -11,6 +11,7 @@ interface AdminOrderShipmentListProps {
   isEmpty: boolean;
   retryingSubOrderId: string | null;
   onRetryRefund: (subOrderId: string) => void;
+  onStatusUpdated: () => void;
 }
 
 export function AdminOrderShipmentList({
@@ -20,6 +21,7 @@ export function AdminOrderShipmentList({
   isEmpty,
   retryingSubOrderId,
   onRetryRefund,
+  onStatusUpdated,
 }: AdminOrderShipmentListProps) {
   if (isLoading) {
     return (
@@ -50,6 +52,7 @@ export function AdminOrderShipmentList({
       shipment={shipment}
       isRetrying={retryingSubOrderId === shipment.id}
       onRetryRefund={onRetryRefund}
+      onStatusUpdated={onStatusUpdated}
     />
   ));
 

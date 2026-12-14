@@ -22,6 +22,7 @@ interface AdminShipmentStatusControlProps {
   status: string;
   isCashOnDelivery: boolean;
   uncollectedCodAmount?: number | null;
+  onStatusUpdated?: () => void;
 }
 
 export function AdminShipmentStatusControl(

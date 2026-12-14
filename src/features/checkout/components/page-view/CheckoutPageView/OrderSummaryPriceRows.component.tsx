@@ -19,6 +19,7 @@ import { AppliedCouponsSummaryList } from "./AppliedCouponsSummaryList.component
 interface OrderSummaryPriceRowsProps {
   view: ReturnType<typeof useOrderSummaryPanel>;
   quote?: CheckoutQuote | null;
+  cashOnDelivery?: boolean;
   amountsUnavailable: boolean;
   estimatedTotal?: number;
   cartPricingPreview?: CartPricingPreview;
@@ -30,6 +31,7 @@ interface OrderSummaryPriceRowsProps {
 export function OrderSummaryPriceRows({
   view,
   quote,
+  cashOnDelivery,
   amountsUnavailable,
   estimatedTotal,
   cartPricingPreview,
@@ -64,6 +66,7 @@ export function OrderSummaryPriceRows({
         <CashbackCouponNotice
           payNow={quote?.amountDue ?? estimatedTotal!}
           cashbackAmount={quote?.cashbackAmount ?? 0}
+          cashOnDelivery={cashOnDelivery}
           code={cashbackCouponCode(quote?.appliedCoupon)}
           offerName={quote?.cashbackOffer?.name}
           className={styles.cashbackNotice}

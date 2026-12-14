@@ -23,6 +23,7 @@ interface UseAdminShipmentStatusControlArgs {
   status: string;
   isCashOnDelivery: boolean;
   uncollectedCodAmount?: number | null;
+  onStatusUpdated?: () => void;
 }
 
 /** Moving one parcel on by hand: delivered (with COD cash or not), failed attempt, RTO, received back. */
@@ -32,6 +33,7 @@ export function useAdminShipmentStatusControl({
   status,
   isCashOnDelivery,
   uncollectedCodAmount,
+  onStatusUpdated,
 }: UseAdminShipmentStatusControlArgs) {
   const queryClient = useQueryClient();
   const options = useMemo(() => nextAdminShipmentStatuses(status), [status]);
@@ -49,6 +51,7 @@ export function useAdminShipmentStatusControl({
       setNextStatus(null);
       setReason("");
       setCodCollected(false);
+      onStatusUpdated?.();
     },
     onSettled: () => {
       void queryClient.invalidateQueries({

@@ -1,4 +1,5 @@
 import { Download } from "lucide-react";
+import { formatCodAmountLabel } from "@/features/orders";
 import { useAdminSubOrderInvoice } from "../../../hooks/orders/useAdminSubOrderInvoice.hook";
 import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { Button } from "@/shared/components/ui/button";
@@ -15,6 +16,7 @@ interface AdminOrderShipmentItemProps {
   shipment: OrderShipmentSummary;
   isRetrying: boolean;
   onRetryRefund: (subOrderId: string) => void;
+  onStatusUpdated?: () => void;
 }
 
 export function AdminOrderShipmentItem({
@@ -22,6 +24,7 @@ export function AdminOrderShipmentItem({
   shipment,
   isRetrying,
   onRetryRefund,
+  onStatusUpdated,
 }: AdminOrderShipmentItemProps) {
   const trackingLabel = shipment.trackingNumber
     ? `${LABELS.shipmentTrackingNumber} ${shipment.trackingNumber}`
@@ -38,6 +41,7 @@ export function AdminOrderShipmentItem({
   const canManagePart = ["PENDING", "CONFIRMED", "SHIPPED"].includes(
     shipment.subOrderStatus,
   );
+  const codLabel = formatCodAmountLabel(shipment);
 
   return (
     <li data-dialog-section="surface" className={styles.itemCard}>
@@ -48,6 +52,7 @@ export function AdminOrderShipmentItem({
         {shipment.status ? <StatusBadge status={shipment.status} /> : null}
       </div>
       <p className={styles.tracking}>{trackingLabel}</p>
+      {codLabel ? <p className={styles.statusHint}>{codLabel}</p> : null}
       {shipment.refundAmount != null ? (
         <div className={styles.refundRow}>
           <span
@@ -100,6 +105,7 @@ export function AdminOrderShipmentItem({
           status={shipment.status}
           isCashOnDelivery={shipment.isCashOnDelivery}
           uncollectedCodAmount={shipment.uncollectedCodAmount}
+          onStatusUpdated={onStatusUpdated}
         />
       ) : null}
     </li>

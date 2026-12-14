@@ -160,6 +160,7 @@ export function CheckoutStepCard({
               <CheckoutStepTransition stepKey="review">
                 <ReviewStep
                   quote={quote ?? null}
+                  cashOnDelivery={paymentMethod === "cod"}
                   isQuoteLoading={isQuoteLoading}
                   isQuoteError={isQuoteError}
                   quoteErrorMessage={quoteErrorMessage}

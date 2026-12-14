@@ -11,7 +11,7 @@ interface SubOrderCardContainerProps {
 export function SubOrderCardContainer({
   subOrder,
 }: SubOrderCardContainerProps) {
-  const returnDialog = useSubOrderReturn();
+  const returnDialog = useSubOrderReturn(subOrder.orderId);
 
   return (
     <SubOrderCard

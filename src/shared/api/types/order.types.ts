@@ -17,6 +17,8 @@ export interface OrderItem {
    * the window), as the server decides. Absent on older payloads.
    */
   canReturn?: boolean;
+  /** Existing request that prevents another return for this line. */
+  returnRequestId?: string | null;
   /** Delivered, but the return window has closed and no return was requested. */
   returnWindowClosed?: boolean;
   /** The product this line was bought as (reviews are posted against it). */

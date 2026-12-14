@@ -17,6 +17,7 @@ export const coupons2Labels = {
   itemPlural: "items",
   orderSummary: "Order summary",
   whatYouPaid: "What you paid",
+  remainingOrderTotal: "Remaining order total",
   amountDueHeading: "Amount due",
   whatYouOrdered: "What you ordered",
   orderTotalsHeading: "Order total",
