@@ -37,7 +37,7 @@ export function BulkRetryPreview({ loading, preview }: BulkRetryPreviewProps) {
             </div>
             <div className={broadcastModalStyles.retryStat}>
               <p className="text-[11px] text-ink-muted">Stuck Pending</p>
-              <p className="text-base font-mono font-semibold text-amber-600 dark:text-amber-400">
+              <p className="text-base font-mono font-semibold text-warning">
                 {preview.stuckPendingCount}
               </p>
             </div>

@@ -1,6 +1,6 @@
 export const authFormsStyles = {
   cardRoot:
-    "relative overflow-hidden rounded-xl border border-line/90 bg-surface/95 shadow-elevation-3 ring-1 ring-inset ring-white/[0.04] backdrop-blur-sm",
+    "relative overflow-hidden rounded-xl border border-line/90 bg-surface/95 shadow-elevation-3 ring-1 ring-inset ring-ink/[0.04] backdrop-blur-sm",
   cardHeader:
     "space-y-1.5 border-b border-line/80 bg-gradient-to-b from-paper/55 to-paper/25 px-5 py-5 sm:space-y-2 sm:px-8 sm:py-8",
   cardTitle:

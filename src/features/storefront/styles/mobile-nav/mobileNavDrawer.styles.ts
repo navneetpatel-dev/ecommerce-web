@@ -64,7 +64,7 @@ export const mobileNavDrawerStyles = {
   categoryTileHeader:
     "flex w-full items-center gap-3 rounded-lg p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
   categoryIconWrapper:
-    "relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-brand-subtle text-brand transition-colors group-hover/tile:bg-brand group-hover/tile:text-paper",
+    "relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-brand-subtle text-brand transition-colors group-hover/tile:bg-brand group-hover/tile:text-on-brand",
   categoryCoverImage: "object-cover",
   categoryCoverLayer: "absolute inset-0",
   categoryIcon: "h-4 w-4",

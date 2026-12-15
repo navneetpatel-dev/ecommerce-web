@@ -2,13 +2,10 @@
 export const STORAGE_KEYS = {
   ACCESS_TOKEN: "accessToken",
   SESSION: "session",
+  FIRST_PAINT_THEME: "ownThemeFirstPaint",
   /** The acting admin's own session, stashed while impersonating another user. */
   IMPERSONATION_ORIGINAL_SESSION: "impersonationOriginalSession",
   KYC_NAME_MISMATCH_WARNING: "kycNameMismatchWarning",
-  /** Preferred color mode: 'light' | 'dark' (Rule 29 runtime theming). */
-  THEME_MODE: "theme",
-  /** Selected theme palette preset id (Rule 29 runtime theming). */
-  THEME_PALETTE: "themePalette",
   /** Compare tray selection (sessionStorage — survives navigation, not the tab). */
   COMPARE_SELECTION: "compareSelection",
   /**

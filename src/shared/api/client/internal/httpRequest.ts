@@ -12,6 +12,7 @@ const BASE_URL = CLIENT_API_BASE_URL;
 export type RequestConfig = {
   timeoutMs?: number;
   signal?: AbortSignal;
+  isSessionCurrent?: () => boolean;
   /** Prevents infinite 401 → refresh → retry loops. */
   retriedAfter401?: boolean;
 };
@@ -48,6 +49,9 @@ export async function request<T>(
   options: RequestInit = {},
   config?: RequestConfig,
 ): Promise<T> {
+  if (config?.isSessionCurrent && !config.isSessionCurrent()) {
+    throw new DOMException("The signed-in account changed.", "AbortError");
+  }
   const token = getApiSessionAdapter().getAccessToken();
 
   const res = await fetchWithTimeout(
@@ -90,6 +94,9 @@ export async function requestWithResponse<T>(
   options: RequestInit = {},
   config?: RequestConfig,
 ): Promise<ApiSuccess<T>> {
+  if (config?.isSessionCurrent && !config.isSessionCurrent()) {
+    throw new DOMException("The signed-in account changed.", "AbortError");
+  }
   const token = getApiSessionAdapter().getAccessToken();
 
   const res = await fetchWithTimeout(

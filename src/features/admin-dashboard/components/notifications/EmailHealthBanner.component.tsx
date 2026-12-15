@@ -13,9 +13,8 @@ const TONE = {
 } as const;
 
 const STATUS_BADGE = {
-  OK: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25",
-  DEGRADED:
-    "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25",
+  OK: "bg-success-subtle text-success border-success/35",
+  DEGRADED: "bg-warning-subtle text-warning border-warning/35",
   DOWN: "bg-danger/10 text-danger border-danger/25",
 } as const;
 
@@ -24,7 +23,7 @@ function categoryTone(category: string): string {
     return "border-danger/30 bg-danger/10 text-danger";
   }
   if (category === "TEMPORARY" || category === "RECIPIENT") {
-    return "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400";
+    return "border-warning/35 bg-warning-subtle text-warning";
   }
   return "border-line bg-paper text-ink";
 }
@@ -93,7 +92,7 @@ export function EmailHealthBanner({
             {health.counts && (
               <div className="flex flex-wrap items-center gap-2 text-caption text-ink-muted">
                 <span>Last {health.counts.windowMinutes}m:</span>
-                <span className="font-mono text-emerald-600 dark:text-emerald-400">
+                <span className="font-mono text-success">
                   {health.counts.sent} sent
                 </span>
                 <span>·</span>
@@ -112,7 +111,7 @@ export function EmailHealthBanner({
                   className={cn(
                     "font-mono",
                     health.counts.stuck > 0
-                      ? "text-amber-600 dark:text-amber-400 font-semibold"
+                      ? "text-warning font-semibold"
                       : "text-ink-muted",
                   )}
                 >

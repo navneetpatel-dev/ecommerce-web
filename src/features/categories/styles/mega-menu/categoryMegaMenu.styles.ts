@@ -24,7 +24,7 @@ export const categoryMegaMenuStyles = {
   asideTitle: "mt-3 font-display text-[1.125rem] leading-snug text-ink",
   asideSubtitle: "mt-1.5 text-body-sm leading-relaxed text-ink-muted",
   asideCta:
-    "inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brand px-4 py-2.5 text-body-sm font-semibold text-paper transition-colors hover:bg-brand-hover sm:w-auto",
+    "inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brand px-4 py-2.5 text-body-sm font-semibold text-on-brand transition-colors hover:bg-brand-hover sm:w-auto",
   asideArrowIcon: "h-3.5 w-3.5",
   tileItem: "min-w-0",
   tileCard: cn(
@@ -34,7 +34,7 @@ export const categoryMegaMenuStyles = {
   tileHeaderLink:
     "mb-3 flex items-start gap-3 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
   tileIconWrapper:
-    "relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-brand-subtle text-brand transition-colors group-hover/tile:bg-brand group-hover/tile:text-paper",
+    "relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-brand-subtle text-brand transition-colors group-hover/tile:bg-brand group-hover/tile:text-on-brand",
   tileCoverImage: "object-cover",
   tileMediaImage: "absolute inset-0",
   tileIcon: "h-4 w-4",

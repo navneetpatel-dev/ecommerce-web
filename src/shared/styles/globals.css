@@ -148,6 +148,10 @@
 @theme inline {
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
+  --color-brand-pressed: var(--brand-pressed, var(--brand-hover));
+  --color-on-brand: var(--on-brand, var(--paper));
+  --color-disabled-fill: var(--disabled-fill, var(--surface-raised));
+  --color-disabled-text: var(--disabled-text, var(--ink-muted));
   --color-brand-subtle: var(--brand-subtle);
   --color-accent: var(--accent);
   --color-accent-subtle: var(--accent-subtle);
@@ -157,6 +161,11 @@
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
+  --color-surface-muted: color-mix(in oklab, var(--surface) 94%, var(--ink));
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-muted-foreground: var(--ink-muted);
+  --color-input: var(--line-strong);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-danger: var(--danger);
@@ -168,6 +177,9 @@
   --color-info: var(--info);
   --color-info-subtle: var(--info-subtle);
   --color-overlay: var(--overlay);
+  /* Foreground and scrim for content drawn over a photograph or video. */
+  --color-media-ink: #ffffff;
+  --color-media-scrim: #000000;
 
   --font-display: var(--font-manrope, Manrope), sans-serif;
   --font-sans: var(--font-dm-sans, "DM Sans"), sans-serif;
@@ -248,6 +260,11 @@
     grid-auto-columns: minmax(0, 1fr);
   }
 
+  ::selection {
+    color: var(--on-brand, var(--paper));
+    background-color: var(--brand);
+  }
+
   :where(input, select, textarea, fieldset) {
     min-width: 0;
   }
@@ -257,7 +274,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--line, currentcolor);
   }
 
   /* Mouse / non-keyboard focus: no ring. Keyboard keeps :focus-visible styles. */
@@ -308,6 +325,7 @@ body {
    ============================================ */
 :root {
   color-scheme: light;
+  accent-color: var(--brand);
   --scrollbar-thumb: color-mix(in oklab, var(--ink) 26%, transparent);
   --scrollbar-thumb-hover: color-mix(in oklab, var(--brand) 78%, transparent);
   --scrollbar-thumb-active: var(--brand);

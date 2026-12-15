@@ -26,7 +26,7 @@ export const adminPagesStyles = {
   tabsListStrong:
     "flex h-auto w-full flex-wrap justify-start gap-1 rounded-md border border-line-strong bg-paper p-1",
   tabTriggerBrand:
-    "rounded-sm px-4 py-2.5 text-body-sm text-ink-muted hover:text-ink data-[state=active]:bg-brand data-[state=active]:text-paper data-[state=active]:shadow-none",
+    "rounded-sm px-4 py-2.5 text-body-sm text-ink-muted hover:text-ink data-[state=active]:bg-brand data-[state=active]:text-on-brand data-[state=active]:shadow-none",
   formStack: "space-y-8",
   colSpan2: "sm:col-span-2",
   backLink:

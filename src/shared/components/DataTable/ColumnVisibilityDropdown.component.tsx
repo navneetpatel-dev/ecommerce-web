@@ -127,7 +127,7 @@ export function ColumnVisibilityDropdown<T>({
                 />
                 <span className="min-w-0 flex-1 break-words">{label}</span>
                 {isFirst && (
-                  <span className="text-[10px] text-ink-muted/70 font-mono">
+                  <span className="text-[10px] text-ink-muted font-mono">
                     required
                   </span>
                 )}

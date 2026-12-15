@@ -1,6 +1,6 @@
 export const recordRelationsStyles = {
   warning:
-    "flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-caption text-amber-700 dark:text-amber-400",
+    "flex items-center gap-2 rounded-lg border border-warning/35 bg-warning-subtle p-3 text-caption text-warning",
   warningIcon: "size-4 shrink-0",
   section: "min-w-0 space-y-3",
   heading:

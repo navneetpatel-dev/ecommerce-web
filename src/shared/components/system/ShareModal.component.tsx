@@ -9,6 +9,7 @@ import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import { SocialShareGrid } from "./SocialShareGrid.component";
+import { shareDialogStyles as styles } from "@/shared/styles/system/shareDialog.styles";
 import type { SocialPlatform } from "@/shared/utils/sharing/socialShare";
 
 export interface ShareModalProps {
@@ -134,7 +135,7 @@ export function ShareModal({
           >
             {copied ? (
               <>
-                <Check size={16} className="text-emerald-500" />
+                <Check size={16} />
                 <span>Copied!</span>
               </>
             ) : (
@@ -146,7 +147,7 @@ export function ShareModal({
           </Button>
         </div>
         {copyFailed ? (
-          <p className="text-caption text-error">
+          <p role="alert" className={styles.copyFailure}>
             Copying was blocked by your browser. Please select and copy the link
             manually.
           </p>

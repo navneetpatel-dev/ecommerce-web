@@ -65,7 +65,7 @@ export const adminAccountStyles = {
   contentKindTab:
     "inline-flex h-8 max-sm:h-auto max-sm:min-h-11 max-sm:whitespace-normal items-center gap-1.5 rounded-lg border border-line bg-paper px-3 text-caption font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink",
   contentKindTabActive:
-    "inline-flex h-8 max-sm:h-auto max-sm:min-h-11 max-sm:whitespace-normal items-center gap-1.5 rounded-lg border border-brand/40 bg-brand text-caption font-semibold text-paper shadow-xs",
+    "inline-flex h-8 max-sm:h-auto max-sm:min-h-11 max-sm:whitespace-normal items-center gap-1.5 rounded-lg border border-brand/40 bg-brand text-caption font-semibold text-on-brand shadow-xs",
   contentKindCount: "tabular-nums opacity-80",
   contentStatusSelect: "w-full sm:w-44",
   contentMetaRow:

@@ -62,7 +62,7 @@ export function BroadcastNotificationDialog({
               className={cn(
                 "rounded-md px-3 py-1.5 text-xs font-medium transition-all cursor-pointer",
                 builder.state.step === item.step
-                  ? "bg-brand text-paper shadow-xs"
+                  ? "bg-brand text-on-brand shadow-xs"
                   : "text-ink-muted hover:text-ink",
               )}
             >

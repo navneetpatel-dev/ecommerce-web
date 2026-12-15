@@ -6,7 +6,7 @@ export const PAYMENT_METHOD_OPTION_STYLES = {
       "h-auto min-h-11 max-h-none w-full items-start gap-4 whitespace-normal px-4 py-4 text-left font-normal leading-normal",
       selected
         ? "border-brand bg-brand-subtle shadow-[inset_3px_0_0_0_var(--brand)] hover:bg-brand-subtle hover:text-ink"
-        : "border-line hover:border-ink/25",
+        : "border-line-strong hover:border-brand",
     ),
   iconWrapper: (selected: boolean) =>
     cn(
@@ -21,8 +21,8 @@ export const PAYMENT_METHOD_OPTION_STYLES = {
   indicatorRing: (selected: boolean) =>
     cn(
       "mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-      selected ? "border-brand bg-brand" : "border-line bg-surface",
+      selected ? "border-brand bg-brand" : "border-line-strong bg-surface",
     ),
-  indicatorDot: "h-1.5 w-1.5 rounded-full bg-paper",
+  indicatorDot: "h-1.5 w-1.5 rounded-full bg-on-brand",
   wrapper: "w-full",
 } as const;

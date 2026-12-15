@@ -45,7 +45,7 @@ export function BroadcastHistoryItem({
             {row.stats && (
               <>
                 <span>·</span>
-                <span className="text-emerald-600 dark:text-emerald-400">
+                <span className="text-success">
                   Sent: {row.stats.sentCount}
                 </span>
                 {row.stats.failedCount > 0 && (
@@ -54,7 +54,7 @@ export function BroadcastHistoryItem({
                   </span>
                 )}
                 {row.stats.bouncedCount > 0 && (
-                  <span className="text-amber-600 dark:text-amber-400">
+                  <span className="text-warning">
                     · Bounced: {row.stats.bouncedCount}
                   </span>
                 )}

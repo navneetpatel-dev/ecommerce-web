@@ -1,6 +1,5 @@
 "use client";
 
-import { useSignedDocumentPreview } from "@/features/vendors";
 import { useCallback, useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { LABELS } from "@/shared/constants/labels";
@@ -13,6 +12,7 @@ import {
   type KycChecklistItem,
 } from "@/features/vendors";
 import { adminKeys } from "../../api/analytics/admin.queries";
+import { useVendorKycDocumentPreview } from "./useVendorKycDocumentPreview.hook";
 
 export type VendorKycConfirmMode = "verify" | "reject" | null;
 
@@ -30,7 +30,6 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
   const [submitting, setSubmitting] = useState(false);
 
   const [actionError, setActionError] = useState<string | null>(null);
-  const [openingDocId, setOpeningDocId] = useState<string | null>(null);
   const [uploadingType, setUploadingType] = useState<VendorDocumentType | null>(
     null,
   );
@@ -58,18 +57,14 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
   /** Loads the checklist again (after a document's expiry changes, or to retry). */
   const reload = () => {
     setLoading(true);
-    void load();
+    return load();
   };
 
-  /**
-   * A decision or upload can complete the KYC checklist, which unlocks Approve on the store page and changes the
-   * Pending review list, so both are refreshed with the checklist.
-   */
-  const refreshAfterChange = async () => {
-    setLoading(true);
+  /** A decision or upload can unlock approval and change the pending review list. */
+  const refreshAfterChange = () => {
     void queryClient.invalidateQueries({ queryKey: vendorKeys.byId(vendorId) });
     void queryClient.invalidateQueries({ queryKey: adminKeys.vendors.all });
-    await load();
+    return reload();
   };
 
   // Re-arm the spinner while the dialog is closed so the next open starts
@@ -83,24 +78,8 @@ export function useVendorKycDocumentsDialog(vendorId: string, open: boolean) {
     }
   }
 
-  const documentPreview = useSignedDocumentPreview();
-
-  const openDocument = async (documentId: string) => {
-    setOpeningDocId(documentId);
-    setActionError(null);
-    const opener = document.activeElement;
-    try {
-      const { url } = await vendorsApi.getDocumentViewUrl(documentId);
-      const originalUrl = items.find(
-        (item) => item.documentId === documentId,
-      )?.url;
-      documentPreview.openDocument(documentId, url, originalUrl, opener);
-    } catch (err) {
-      setActionError(getApiErrorMessage(err, LABELS.couldNotOpenDocument));
-    } finally {
-      setOpeningDocId(null);
-    }
-  };
+  const { documentPreview, openingDocId, openDocument } =
+    useVendorKycDocumentPreview(items, setActionError);
 
   const closeConfirm = () => {
     if (submitting) return;

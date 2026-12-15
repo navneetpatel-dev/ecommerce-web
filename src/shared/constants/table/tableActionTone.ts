@@ -10,7 +10,7 @@ export const TABLE_ROW_MENU_BUTTON_LAYOUT = cn(
 export const tableActionTone = {
   edit: cn(
     "border-transparent bg-transparent text-ink shadow-none",
-    "hover:border-transparent hover:bg-brand hover:text-paper",
+    "hover:border-transparent hover:bg-brand hover:text-on-brand",
     "gap-1.5 px-3 font-medium tracking-wide",
     "[&_svg]:!size-3.5 [&_svg]:shrink-0",
   ),

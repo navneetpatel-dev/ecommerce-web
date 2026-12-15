@@ -22,7 +22,7 @@ export const dateTimePickerStyles = {
     emptyCell: "h-8",
     dayButtonBase:
       "flex h-8 max-sm:h-11 items-center justify-center rounded-sm text-body-sm tabular-nums transition-colors",
-    dayButtonSelected: "bg-brand font-semibold text-paper",
+    dayButtonSelected: "bg-brand font-semibold text-on-brand",
     dayButtonDefault:
       "text-ink enabled:hover:bg-brand-subtle disabled:cursor-not-allowed disabled:opacity-40",
     dayButtonToday: "ring-1 ring-brand/50",

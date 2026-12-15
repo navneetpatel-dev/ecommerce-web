@@ -22,8 +22,7 @@ export const vendorShopSettingsFormStyles = {
   bannerLeft: "flex items-center gap-3",
   bannerIconCircle:
     "flex size-10 shrink-0 items-center justify-center rounded-full",
-  bannerIconComplete:
-    "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 ring-2 ring-emerald-500/30",
+  bannerIconComplete: "bg-success-subtle text-success ring-2 ring-success/35",
   bannerIconPending: "bg-brand-subtle text-brand ring-2 ring-brand/30",
   bannerIcon: "size-5",
   bannerHeading: "text-body font-semibold tracking-tight text-ink",

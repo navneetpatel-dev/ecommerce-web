@@ -61,10 +61,12 @@ export const bottomSheetViewStyles = {
 } as const;
 
 export const recordDetailDialogStyles = {
+  skeletonLabel: "h-4 w-28",
+  skeletonValue: "h-4 w-44",
   content:
     "sm:max-w-3xl lg:max-w-5xl max-h-[90dvh] p-0 gap-0 overflow-hidden animate-in fade-in-50 zoom-in-95",
   header:
-    "relative border-b border-line/70 bg-surface-subtle/30 px-5 py-4 sm:px-6 sm:py-5",
+    "relative border-b border-line/70 bg-surface-raised px-5 py-4 sm:px-6 sm:py-5",
   title:
     "text-lg sm:text-xl font-bold tracking-tight text-ink pr-10 flex items-center gap-3",
   titleIconWrap:
@@ -81,7 +83,7 @@ export const recordDetailDialogStyles = {
   list: "space-y-4",
   fieldRow: "flex min-w-0 flex-col gap-1 border-b border-line/50 py-3",
   fieldLabel:
-    "text-[10px] font-semibold uppercase tracking-wider text-ink-muted/80 max-sm:[overflow-wrap:anywhere] sm:truncate",
+    "text-[10px] font-semibold uppercase tracking-wider text-ink-muted max-sm:[overflow-wrap:anywhere] sm:truncate",
   fieldValue: "min-w-0 text-body-sm font-medium text-ink break-words",
   pre: "max-h-48 overflow-auto rounded-lg border border-line bg-paper px-3 py-2 font-mono text-caption leading-relaxed text-ink whitespace-pre-wrap break-words",
   stringVal: "min-w-0 whitespace-pre-wrap break-words [overflow-wrap:anywhere]",

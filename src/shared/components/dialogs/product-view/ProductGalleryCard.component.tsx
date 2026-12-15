@@ -98,16 +98,16 @@ export function ProductGalleryCard({ product }: ProductGalleryCardProps) {
               imageClassName="object-cover group-hover:scale-105 transition-transform duration-200"
             />
             {img.isPrimary && (
-              <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-brand/90 backdrop-blur-xs text-[9px] font-bold text-white shadow-xs">
+              <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-brand backdrop-blur-xs text-[9px] font-bold text-on-brand shadow-xs">
                 Primary
               </span>
             )}
             {img.variantSku && (
-              <span className="absolute inset-x-1 bottom-1 truncate rounded bg-ink/80 px-1.5 py-0.5 text-center font-mono text-[9px] font-medium text-paper backdrop-blur-xs">
+              <span className="absolute inset-x-1 bottom-1 truncate rounded bg-media-scrim/80 px-1.5 py-0.5 text-center font-mono text-[9px] font-medium text-media-ink backdrop-blur-xs">
                 {img.variantSku}
               </span>
             )}
-            <div className="absolute inset-0 bg-ink/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+            <div className="absolute inset-0 bg-media-scrim/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-media-ink">
               <Expand className="size-4 drop-shadow" aria-hidden />
             </div>
           </ImageViewerTrigger>

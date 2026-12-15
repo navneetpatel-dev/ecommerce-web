@@ -21,7 +21,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "border border-transparent bg-ink text-paper hover:bg-ink/90",
+        default:
+          "border border-transparent bg-brand text-on-brand hover:bg-brand-hover active:bg-brand-pressed disabled:bg-disabled-fill disabled:text-disabled-text disabled:opacity-100",
         destructive:
           "border border-transparent bg-danger text-paper hover:bg-danger/90",
         /** Stronger edge so outline reads equal height to solid fills in dark mode. */

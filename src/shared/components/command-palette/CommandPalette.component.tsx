@@ -95,7 +95,7 @@ export function CommandPalette() {
                       {cmd.title}
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono text-ink-muted/70 shrink-0">
+                  <span className="text-[11px] font-mono text-ink-muted shrink-0">
                     {cmd.category}
                   </span>
                 </button>

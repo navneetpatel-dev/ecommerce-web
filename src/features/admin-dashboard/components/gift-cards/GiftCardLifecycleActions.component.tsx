@@ -148,7 +148,7 @@ export function GiftCardLifecycleActions({
               {LABELS.loading}
             </p>
           ) : timelineError ? (
-            <p role="alert" className="text-body-sm text-destructive">
+            <p role="alert" className="text-body-sm text-danger">
               {timelineError}
             </p>
           ) : timelineEvents.length === 0 ? (

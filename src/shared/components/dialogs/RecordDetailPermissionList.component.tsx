@@ -23,7 +23,7 @@ function actionBadgeTone(action: string): string {
     return "bg-surface-muted/80 text-ink-muted border-line/60";
   }
   if (lower === "create" || lower === "approve" || lower === "publish") {
-    return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20";
+    return "bg-success-subtle text-success border-success/35";
   }
   if (lower === "delete" || lower === "revoke" || lower === "suspend") {
     return "bg-danger/10 text-danger border-danger/25";
@@ -79,7 +79,7 @@ export function RecordDetailPermissionList({
             {title}
           </span>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono text-ink-muted/80">
+            <span className="text-[11px] font-mono text-ink-muted">
               {items.length}
             </span>
             <RecordDetailCopyButton

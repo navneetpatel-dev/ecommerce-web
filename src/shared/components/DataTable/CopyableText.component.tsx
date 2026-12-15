@@ -82,9 +82,7 @@ export function CopyableText({
         title={copied ? "Copied!" : "Copy to clipboard"}
         className={cn(
           styles.button,
-          copied
-            ? "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10"
-            : styles.idle,
+          copied ? "text-success bg-success-subtle" : styles.idle,
         )}
       >
         {copied ? (

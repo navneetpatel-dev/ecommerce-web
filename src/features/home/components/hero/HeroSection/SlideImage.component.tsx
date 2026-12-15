@@ -59,6 +59,7 @@ export function SlideImage(props: SlideImageProps) {
               ease: "linear",
             }}
           >
+            <div className={styles.brandedBackdrop} aria-hidden />
             {hasImage ? (
               <MediaImage
                 src={activeSrc}
@@ -69,10 +70,7 @@ export function SlideImage(props: SlideImageProps) {
                 sizes={HERO_IMAGE_SIZES}
                 className={styles.mediaInset}
               />
-            ) : (
-              /* Branded backdrop for the built-in fallback slide. */
-              <div className={styles.brandedBackdrop} aria-hidden />
-            )}
+            ) : null}
           </motion.div>
         </div>
 

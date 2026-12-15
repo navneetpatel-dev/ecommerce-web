@@ -65,7 +65,7 @@ export function BroadcastAudienceStep({
                 className={cn(
                   "h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-lg px-2.5 text-xs font-medium transition-all cursor-pointer max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate",
                   state.mode === m.id
-                    ? "bg-brand text-paper shadow-xs"
+                    ? "bg-brand text-on-brand shadow-xs"
                     : "text-ink-muted hover:text-ink",
                 )}
               >

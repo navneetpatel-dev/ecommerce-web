@@ -129,8 +129,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Pages only: not the API rewrite, Next's own files, or static assets.
+  // Pages only: not the API and socket rewrites, Next's own files, or static assets.
   matcher: [
-    "/((?!api/|_next/|favicon|icons/|images/|sw\\.js|manifest|robots\\.txt|sitemap).*)",
+    "/((?!api/|socket\\.io|_next/|favicon|icons/|images/|sw\\.js|manifest|robots\\.txt|sitemap).*)",
   ],
 };

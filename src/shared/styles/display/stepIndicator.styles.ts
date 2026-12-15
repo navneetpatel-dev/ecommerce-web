@@ -1,7 +1,7 @@
 export const stepIndicatorStyles = {
   dotBase:
     "flex h-8 w-8 items-center justify-center rounded-full text-[0.6875rem] font-semibold",
-  dotDone: "bg-brand text-paper",
+  dotDone: "bg-brand text-on-brand",
   dotActive: "border-2 border-brand bg-surface text-brand",
   dotUpcoming: "border border-line bg-surface text-ink-muted",
 
@@ -17,7 +17,7 @@ export const stepIndicatorStyles = {
   badgeBase:
     "flex h-10 w-10 items-center justify-center rounded-full text-body-sm font-semibold transition-colors",
   badgeCompleted:
-    "bg-brand text-paper shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_18%,transparent)]",
+    "bg-brand text-on-brand shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_18%,transparent)]",
   badgeCurrent: "border-2 border-brand bg-surface text-brand",
   badgeUpcoming: "border border-line bg-surface text-ink-muted",
 

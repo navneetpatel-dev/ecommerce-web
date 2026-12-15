@@ -1,92 +1,54 @@
 import type { ColorModeTokens, ThemeMode } from "@/shared/types/theme.types";
-import { STORAGE_KEYS } from "@/shared/constants/storage/storage";
-import {
-  activeThemeConfig,
-  getThemePalette,
-} from "@/shared/config/theme.config";
+import type { CSSProperties } from "react";
 
-/**
- * CSS custom property names for every color token, in application order.
- * Names mirror the stylesheet baseline in globals.css so inline overrides
- * (set here) win over the :root / [data-theme] defaults after hydration.
- */
-const COLOR_VAR_NAMES: readonly (keyof ColorModeTokens)[] = [
-  "brand",
-  "brandHover",
-  "brandSubtle",
-  "accent",
-  "accentSubtle",
-  "ink",
-  "inkMuted",
-  "inkFaint",
-  "paper",
-  "surface",
-  "surfaceRaised",
-  "line",
-  "lineStrong",
-  "danger",
-  "dangerSubtle",
-  "success",
-  "successSubtle",
-  "warning",
-  "warningSubtle",
-  "overlay",
-];
-
-function kebab(name: string): string {
-  return name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+export function themeVariables(
+  tokens: ColorModeTokens,
+): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(tokens).map(([name, value]) => [
+      `--${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`,
+      value,
+    ]),
+  );
 }
 
-export function readStoredMode(): ThemeMode | null {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEYS.THEME_MODE);
-    return stored === "light" || stored === "dark" ? stored : null;
-  } catch {
-    // Storage unavailable (private mode / SSR guard) — fall back to system.
-    return null;
-  }
+export function scopedThemeStyle(
+  tokens: ColorModeTokens,
+  mode: ThemeMode,
+): CSSProperties {
+  return { ...themeVariables(tokens), colorScheme: mode };
 }
 
-export function readStoredPaletteId(): string | null {
-  try {
-    return localStorage.getItem(STORAGE_KEYS.THEME_PALETTE);
-  } catch {
-    // Storage unavailable — keep the default palette.
-    return null;
-  }
-}
+let appliedProperties = new Set<string>();
 
-/** Writes the resolved token set onto <html> as inline CSS custom properties. */
 export function applyThemeToDocument(
-  palette: { modes: Record<ThemeMode, ColorModeTokens> },
+  tokens: ColorModeTokens,
   mode: ThemeMode,
 ): void {
-  if (typeof document === "undefined") return;
   const root = document.documentElement;
-  const tokens = palette.modes[mode];
-  COLOR_VAR_NAMES.forEach((name) => {
-    root.style.setProperty(`--${kebab(name)}`, tokens[name]);
-  });
+  const variables = themeVariables(tokens);
+  const preloaded = root.getAttribute("data-theme-preloaded");
+  if (preloaded) {
+    for (const property of preloaded.split(" ")) {
+      if (/^--[a-z-]+$/.test(property) && !Object.hasOwn(variables, property)) {
+        root.style.removeProperty(property);
+      }
+    }
+    root.removeAttribute("data-theme-preloaded");
+  }
+  for (const property of appliedProperties) {
+    if (!Object.hasOwn(variables, property))
+      root.style.removeProperty(property);
+  }
+  for (const [property, value] of Object.entries(variables)) {
+    root.style.setProperty(property, value);
+  }
+  appliedProperties = new Set(Object.keys(variables));
+  root.style.colorScheme = mode;
   root.setAttribute("data-theme", mode);
-}
-
-/** Resolves stored preferences (falling back to system/default). */
-export function resolveStoredSelection(): {
-  paletteId: string;
-  mode: ThemeMode;
-} {
-  const paletteId = readStoredPaletteId();
-  const mode = readStoredMode();
-  return {
-    paletteId:
-      paletteId && Boolean(getThemePalette(paletteId))
-        ? paletteId
-        : activeThemeConfig.paletteId,
-    mode:
-      mode ??
-      (typeof window !== "undefined" &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : activeThemeConfig.mode),
-  };
+  for (const meta of document.querySelectorAll<HTMLMetaElement>(
+    'meta[name="theme-color"]',
+  )) {
+    meta.content = tokens.paper;
+  }
 }

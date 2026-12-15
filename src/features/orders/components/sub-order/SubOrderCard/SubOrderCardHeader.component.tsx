@@ -51,12 +51,12 @@ export function SubOrderCardHeader({
         }
       />
       {isCancelled && (actorLabel || cancellationReason) && (
-        <div className="mt-1 mb-2 rounded bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 border border-amber-200">
+        <div className="mt-1 mb-2 rounded bg-warning-subtle px-2.5 py-1.5 text-xs text-warning border border-warning/35">
           <span className="font-semibold">
             {actorLabel ? `Cancelled by ${actorLabel}` : "Cancelled"}
           </span>
           {cancellationReason && (
-            <span className="text-amber-800">
+            <span className="text-warning">
               {" "}
               · Reason: {cancellationReason}
             </span>

@@ -91,8 +91,11 @@ export function AnalyticsRatingChart({ data }: AnalyticsRatingChartProps) {
                 />
                 <Tooltip
                   cursor={{ fill: colors.brandSubtle, opacity: 0.45 }}
+                  itemStyle={{ color: colors.ink }}
+                  labelStyle={{ color: colors.ink }}
                   contentStyle={{
                     background: colors.surface,
+                    color: colors.ink,
                     border: `1px solid ${colors.line}`,
                     borderRadius: 8,
                     fontSize: 13,

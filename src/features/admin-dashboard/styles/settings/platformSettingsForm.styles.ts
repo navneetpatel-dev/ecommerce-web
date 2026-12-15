@@ -20,7 +20,7 @@ export const platformSettingsFormStyles = {
   tabsList:
     "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap max-sm:flex-wrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-md border border-line-strong bg-paper p-1",
   tabTrigger:
-    "group gap-1.5 rounded-sm border-0 border-b-0 px-3 py-1.5 text-body-sm text-ink-muted hover:text-ink data-[state=active]:bg-brand data-[state=active]:text-paper data-[state=active]:hover:bg-brand-hover",
+    "group gap-1.5 rounded-sm border-0 border-b-0 px-3 py-1.5 text-body-sm text-ink-muted hover:text-ink data-[state=active]:bg-brand data-[state=active]:text-on-brand data-[state=active]:hover:bg-brand-hover",
   tabCountBadge:
     "inline-flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full px-1 text-[0.6875rem] font-bold leading-none bg-line-strong/60 text-ink-muted group-data-[state=active]:bg-paper group-data-[state=active]:text-brand",
   searchContainer: "relative w-full sm:w-64 sm:max-w-64 shrink-0",

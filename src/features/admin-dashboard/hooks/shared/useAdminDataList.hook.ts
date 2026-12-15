@@ -98,29 +98,20 @@ export function useAdminDataList(
   );
 
   const reload = useCallback(() => {
-    if (mode === "client") {
-      fetchPage(1, true);
-      return;
-    }
-    fetchPage(page, true);
+    fetchPage(mode === "client" ? 1 : page, true);
   }, [mode, fetchPage, page]);
 
   const rows = mode === "client" ? client.pageRows : serverRows;
   const currentPage = mode === "client" ? client.page : page;
   const pages = mode === "client" ? client.totalPages : totalPages;
   const resultTotal = mode === "client" ? client.total : total;
-  const from =
-    mode === "client"
-      ? client.from
-      : resultTotal === 0 || rows.length === 0
-        ? 0
-        : (currentPage - 1) * pageSize + 1;
-  const to =
-    mode === "client"
-      ? client.to
-      : rows.length === 0
-        ? 0
-        : Math.min((currentPage - 1) * pageSize + rows.length, resultTotal);
+  const offset = (page - 1) * pageSize;
+  const serverFrom = total !== 0 && serverRows.length > 0 ? offset + 1 : 0;
+  const serverTo = serverRows.length
+    ? Math.min(offset + serverRows.length, total)
+    : 0;
+  const from = mode === "client" ? client.from : serverFrom;
+  const to = mode === "client" ? client.to : serverTo;
 
   return useMemo(
     () => ({

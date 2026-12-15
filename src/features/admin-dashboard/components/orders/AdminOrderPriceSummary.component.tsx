@@ -26,7 +26,7 @@ export function AdminOrderPriceSummary({ order }: AdminOrderPriceSummaryProps) {
         {order.couponSavings ? (
           <div className="flex justify-between text-ink-muted">
             <dt>{LABELS.couponDiscount}</dt>
-            <dd className="font-medium text-emerald-600">
+            <dd className="font-medium text-success">
               -{formatInr(order.couponSavings)}
             </dd>
           </div>

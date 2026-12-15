@@ -15,6 +15,6 @@ export const floatingBulkActionBarStyles = {
   countLabel: "text-ink-muted",
   actions: "flex min-w-0 flex-wrap items-center gap-2 empty:hidden",
   clear:
-    "h-8 gap-1.5 px-2.5 text-body-sm text-ink-muted hover:bg-surface-subtle hover:text-ink",
+    "h-8 gap-1.5 px-2.5 text-body-sm text-ink-muted hover:bg-brand-subtle hover:text-ink",
   clearIcon: "size-3.5 shrink-0",
 } as const;

@@ -19,7 +19,7 @@ const inlineToneClass: Record<TableActionTone, string> = {
   ),
   edit: cn(
     "border border-brand/35 bg-brand-subtle text-brand shadow-xs",
-    "hover:border-brand hover:bg-brand hover:text-paper",
+    "hover:border-brand hover:bg-brand hover:text-on-brand",
     "transition-all font-medium rounded-lg",
   ),
   archive: cn(

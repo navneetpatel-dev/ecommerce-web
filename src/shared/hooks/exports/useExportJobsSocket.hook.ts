@@ -55,6 +55,7 @@ export function useExportJobsSocket({
       const token = getApiSessionAdapter().getAccessToken();
       const socket = io(SOCKET_BASE_URL, {
         path: "/socket.io",
+        addTrailingSlash: Boolean(SOCKET_BASE_URL),
         auth: token ? { token } : {},
       });
       socketRef.current = socket;

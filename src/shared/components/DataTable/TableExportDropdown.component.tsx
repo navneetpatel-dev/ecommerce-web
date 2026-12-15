@@ -126,10 +126,7 @@ export function TableExportDropdown<T>({
             mobileStyles.exportChoice,
           )}
         >
-          <FileSpreadsheet
-            className="size-4 text-emerald-600 dark:text-emerald-400"
-            aria-hidden
-          />
+          <FileSpreadsheet className="size-4 text-success" aria-hidden />
           <span>Excel</span>
         </button>
 
@@ -141,10 +138,7 @@ export function TableExportDropdown<T>({
             mobileStyles.exportChoice,
           )}
         >
-          <FileText
-            className="size-4 text-rose-600 dark:text-rose-400"
-            aria-hidden
-          />
+          <FileText className="size-4 text-danger" aria-hidden />
           <span>PDF</span>
         </button>
 

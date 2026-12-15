@@ -35,7 +35,7 @@ export function ProductSpecsCard({ product }: ProductSpecsCardProps) {
       <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
         {specs.map(([specKey, specVal]) => (
           <div key={specKey} className={productDetailSectionStyles.spec}>
-            <dt className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted/80 truncate">
+            <dt className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted truncate">
               {specKey}
             </dt>
             <dd className="text-caption font-medium text-ink break-words">

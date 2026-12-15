@@ -88,7 +88,7 @@ export function SavedFilterViews({
               <button
                 type="button"
                 onClick={(e) => handleDeleteView(view.id, e)}
-                className="opacity-0 group-hover:opacity-100 hover:text-rose-500 transition-opacity ml-1 p-0.5 rounded"
+                className="opacity-0 group-hover:opacity-100 hover:text-danger transition-opacity ml-1 p-0.5 rounded"
                 aria-label={`Delete view ${view.name}`}
                 title="Delete view"
               >
@@ -121,10 +121,8 @@ export function SavedFilterViews({
         >
           {copiedLink ? (
             <>
-              <Check className="size-3 text-emerald-500" aria-hidden />
-              <span className="text-emerald-600 dark:text-emerald-400 font-medium">
-                Link copied!
-              </span>
+              <Check className="size-3 text-success" aria-hidden />
+              <span className="text-success font-medium">Link copied!</span>
             </>
           ) : (
             <>

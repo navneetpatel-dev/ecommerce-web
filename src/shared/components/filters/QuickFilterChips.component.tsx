@@ -26,28 +26,28 @@ const activeToneStyles: Record<QuickFilterTone, string> = {
   default:
     "border-brand/40 bg-brand/10 text-brand font-semibold shadow-2xs ring-1 ring-brand/20",
   success:
-    "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold shadow-2xs ring-1 ring-emerald-500/20",
+    "border-success/35 bg-success-subtle text-success font-semibold shadow-2xs ring-1 ring-success/35",
   warning:
-    "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-semibold shadow-2xs ring-1 ring-amber-500/20",
+    "border-warning/35 bg-warning-subtle text-warning font-semibold shadow-2xs ring-1 ring-warning/35",
   danger:
-    "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300 font-semibold shadow-2xs ring-1 ring-rose-500/20",
-  info: "border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 font-semibold shadow-2xs ring-1 ring-sky-500/20",
+    "border-danger/35 bg-danger-subtle text-danger font-semibold shadow-2xs ring-1 ring-danger/35",
+  info: "border-info/35 bg-info-subtle text-info font-semibold shadow-2xs ring-1 ring-info/35",
 };
 
 const activeBadgeStyles: Record<QuickFilterTone, string> = {
-  default: "bg-brand text-paper",
-  success: "bg-emerald-600 text-white",
-  warning: "bg-amber-600 text-white",
-  danger: "bg-rose-600 text-white",
-  info: "bg-sky-600 text-white",
+  default: "bg-brand text-on-brand",
+  success: "bg-success text-paper",
+  warning: "bg-warning text-paper",
+  danger: "bg-danger text-paper",
+  info: "bg-info text-paper",
 };
 
 const toneIndicatorDot: Record<QuickFilterTone, string | null> = {
   default: null,
-  success: "bg-emerald-500",
-  warning: "bg-amber-500",
-  danger: "bg-rose-500",
-  info: "bg-sky-500",
+  success: "bg-success",
+  warning: "bg-warning",
+  danger: "bg-danger",
+  info: "bg-info",
 };
 
 /**

@@ -1,3 +1,4 @@
+import { Skeleton } from "@/shared/components/ui/skeleton";
 import { recordDetailDialogStyles } from "../../styles/dialogs/dialogComponents.styles";
 
 export function RecordDetailSkeleton() {
@@ -8,8 +9,8 @@ export function RecordDetailSkeleton() {
     >
       {Array.from({ length: 6 }).map((_, idx) => (
         <div key={idx} className={recordDetailDialogStyles.fieldRow}>
-          <div className="h-4 w-28 bg-muted animate-pulse rounded" />
-          <div className="h-4 w-44 bg-muted animate-pulse rounded" />
+          <Skeleton className={recordDetailDialogStyles.skeletonLabel} />
+          <Skeleton className={recordDetailDialogStyles.skeletonValue} />
         </div>
       ))}
     </div>

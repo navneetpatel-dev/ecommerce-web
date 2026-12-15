@@ -11,6 +11,7 @@ export type AccountProfile = CurrentUser & {
 export type AccountSectionId =
   | "overview"
   | "personal"
+  | "appearance"
   | "security"
   | "addresses"
   | "paymentMethods"

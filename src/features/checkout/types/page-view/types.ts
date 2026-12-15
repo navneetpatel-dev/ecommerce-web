@@ -20,8 +20,8 @@ export interface CheckoutPageViewProps {
   deliveryArea?: DeliveryAreaSummary;
   paymentMethod?: string | null;
   walletAmountToUse?: number;
-  giftWrap?: boolean;
-  giftMessage?: string;
+  giftWrap: boolean;
+  giftMessage: string;
   quote?: CheckoutQuote | null;
   isQuoteLoading?: boolean;
   isQuoteError?: boolean;
@@ -56,8 +56,8 @@ export interface CheckoutPageViewProps {
   onBackToPayment: () => void;
   onSelectPayment: (method: string) => void;
   onWalletAmountChange: (amount: number) => void;
-  onGiftWrapChange?: (giftWrap: boolean) => void;
-  onGiftMessageChange?: (giftMessage: string) => void;
+  onGiftWrapChange: (giftWrap: boolean) => void;
+  onGiftMessageChange: (giftMessage: string) => void;
   onContinueToReview: () => void;
   onPlaceOrder: () => void;
   onCreateAddress: (body: AddressInput) => Promise<void>;

@@ -89,7 +89,7 @@ export function RecordDetailListView({
             <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
               {title}
             </span>
-            <span className="text-[11px] font-mono text-ink-muted/80">
+            <span className="text-[11px] font-mono text-ink-muted">
               {items.length}
             </span>
           </div>
@@ -148,7 +148,7 @@ export function RecordDetailListView({
             <Package className="size-3.5 text-brand" aria-hidden />
             <span>{title}</span>
           </div>
-          <span className="text-[11px] font-mono text-ink-muted/80">
+          <span className="text-[11px] font-mono text-ink-muted">
             {items.length} {items.length === 1 ? "item" : "items"}
           </span>
         </div>

@@ -1,6 +1,5 @@
 /**
- * Admin controls on the user and vendor pages: tabs, notes, tags, activity, security and the
- * reason dialogs. Imported directly (like adminEntityDetail), not merged into LABELS.
+ * User and vendor controls, imported directly rather than merged into LABELS.
  */
 import { adminCustomerControlsLabels } from "./adminCustomerControls";
 

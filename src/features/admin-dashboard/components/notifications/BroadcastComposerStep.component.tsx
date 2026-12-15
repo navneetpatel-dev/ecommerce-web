@@ -87,18 +87,12 @@ export function BroadcastComposerStep({
             </p>
           )}
           {testNotice && (
-            <p
-              role="status"
-              className="text-xs font-medium text-emerald-600 dark:text-emerald-400"
-            >
+            <p role="status" className="text-xs font-medium text-success">
               {testNotice}
             </p>
           )}
           {resultMsg && (
-            <p
-              role="status"
-              className="text-xs font-medium text-emerald-600 dark:text-emerald-400"
-            >
+            <p role="status" className="text-xs font-medium text-success">
               {resultMsg}
             </p>
           )}

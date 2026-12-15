@@ -77,7 +77,7 @@ export function RecordDetailImage({
               controls
               preload="metadata"
               playsInline
-              className="h-full w-full rounded-sm object-cover bg-black"
+              className="h-full w-full rounded-sm object-cover bg-media-scrim"
             />
           </div>
         ) : (

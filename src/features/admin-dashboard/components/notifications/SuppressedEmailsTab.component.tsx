@@ -95,7 +95,7 @@ export function SuppressedEmailsTab() {
       {notice ? (
         <div
           role="status"
-          className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-body-sm text-emerald-700 dark:text-emerald-400"
+          className="rounded-xl border border-success/35 bg-success-subtle px-4 py-3 text-body-sm text-success"
         >
           {notice}
         </div>
@@ -121,7 +121,7 @@ export function SuppressedEmailsTab() {
                   {row.email}
                 </p>
                 <p className="text-caption text-ink-muted">{row.reason}</p>
-                <p className="text-[11px] text-ink-muted/80">
+                <p className="text-[11px] text-ink-muted">
                   Expires {formatDateTime(row.expiresAt)} · Updated{" "}
                   {formatDateTime(row.updatedAt)}
                 </p>

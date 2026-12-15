@@ -51,7 +51,7 @@ export function renderFieldValue(key: string, value: unknown): ReactNode {
       <span
         className={`inline-flex items-center px-2 py-0.5 rounded text-caption font-semibold ${
           value
-            ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
+            ? "bg-success-subtle text-success border border-success/35"
             : "bg-ink-muted/10 text-ink-muted border border-ink-muted/20"
         }`}
       >
@@ -137,7 +137,7 @@ export function RecordDetailFieldGrid({
         <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
           {title}
         </h3>
-        <span className="text-[11px] font-mono text-ink-muted/80">
+        <span className="text-[11px] font-mono text-ink-muted">
           {fields.length} {fields.length === 1 ? "field" : "fields"}
         </span>
       </div>

@@ -8,7 +8,7 @@ export const productEditImagesStyles = {
   media: "relative aspect-square w-full overflow-hidden bg-paper",
   mediaImg: "object-cover",
   mainBadge:
-    "absolute left-3 top-3 inline-flex items-center gap-1 rounded-sm bg-brand px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wide text-paper",
+    "absolute left-3 top-3 inline-flex items-center gap-1 rounded-sm bg-brand px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wide text-on-brand",
   starIcon: "size-3.5",
   body: "flex flex-1 flex-col gap-3 p-3.5",
   meta: "flex items-center justify-between gap-2",

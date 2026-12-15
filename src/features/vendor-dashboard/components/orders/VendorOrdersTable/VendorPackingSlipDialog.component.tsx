@@ -53,7 +53,7 @@ export function VendorPackingSlipDialog({
         trigger={
           <button
             type="button"
-            className="text-left font-medium text-ink hover:text-amber-500 hover:underline max-sm:min-h-11 max-sm:[overflow-wrap:anywhere] sm:max-w-[200px] sm:truncate cursor-pointer text-body-sm"
+            className="text-left font-medium text-ink hover:text-brand hover:underline max-sm:min-h-11 max-sm:[overflow-wrap:anywhere] sm:max-w-[200px] sm:truncate cursor-pointer text-body-sm"
             title="Click to view packing slip & delivery address"
           >
             {itemSummary}
@@ -86,7 +86,7 @@ export function VendorPackingSlipDialog({
           {/* Delivery Destination */}
           <div data-dialog-section="surface">
             <div className="flex items-center gap-2 text-body-sm font-semibold text-ink mb-1">
-              <MapPin className="h-4 w-4 text-emerald-600" />
+              <MapPin className="h-4 w-4 text-success" />
               <h4>Delivery Address</h4>
             </div>
             <p className="text-body-sm font-medium text-ink">

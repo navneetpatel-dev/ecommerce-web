@@ -1,4 +1,3 @@
-/** Table and pagination copy (part 1); merged via labels.ts. */
 export const tablesLabels = {
   refresh: "Refresh",
   loading: "Loading…",

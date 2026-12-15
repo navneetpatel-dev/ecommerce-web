@@ -8,7 +8,7 @@ export const responsiveTableFiltersStyles = {
     "relative size-11 min-w-11 shrink-0 rounded-lg px-0 lg:hidden",
   mobileFilterIcon: "size-4 text-ink-muted",
   mobileFilterBadge:
-    "absolute end-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-0.5 text-caption font-semibold leading-none text-paper",
+    "absolute end-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-0.5 text-caption font-semibold leading-none text-on-brand",
   desktopWrapper: "hidden space-y-3 lg:block",
   collapsibleWrapper: "space-y-3 mb-4",
   compactWrapper:

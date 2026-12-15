@@ -70,6 +70,12 @@ const nextConfig = {
         source: "/api/:path*",
         destination: `${apiUrl}/api/:path*`,
       },
+      {
+        // The browser path avoids Next's trailing-slash redirect; Engine.IO
+        // accepts the original trailing-slash path on the backend.
+        source: "/socket.io",
+        destination: `${apiUrl}/socket.io/`,
+      },
     ];
   },
   images: {

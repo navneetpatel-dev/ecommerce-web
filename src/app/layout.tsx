@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces, IBM_Plex_Mono, Manrope } from "next/font/google";
 import { SITE } from "@/shared/seo/constants";
-import { STORAGE_KEYS } from "@/shared/constants/storage/storage";
 import { generateRootMetadata, ROOT_VIEWPORT } from "@/shared/seo/rootMetadata";
 import "@/shared/styles/globals.css";
-import Script from "next/script";
+import { THEME_BOOTSTRAP_SCRIPT } from "@/shared/config/themePresets/themeFirstPaint";
 import { Providers } from "./_providers/app-providers";
 import { WebVitalsReporter } from "@/shared/components/system/WebVitalsReporter.component";
 import { SkipToContentLink } from "@/shared/components/a11y/SkipToContentLink.component";
@@ -41,27 +40,6 @@ export const viewport: Viewport = ROOT_VIEWPORT;
 
 export const metadata: Metadata = generateRootMetadata();
 
-/**
- * Pre-hydration theme hint (Rule 29 hydration safety): applies the stored
- * color mode before first paint so the default-palette dark mode never
- * flashes. The stylesheet baseline matches `activeThemeConfig`, so no
- * script is needed for the default light mode or non-default palettes —
- * ThemePaletteProvider resolves those after mount.
- */
-const THEME_BOOTSTRAP_SCRIPT = `
-  (function() {
-    try {
-      var stored = localStorage.getItem('${STORAGE_KEYS.THEME_MODE}');
-      var theme = stored === 'light' || stored === 'dark'
-        ? stored
-        : window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light';
-      document.documentElement.setAttribute('data-theme', theme);
-    } catch (e) {}
-  })();
-`;
-
 const rootLocale = SITE.locale.split("_")[0];
 const rootFontVariables = `${dmSans.variable} ${manrope.variable} ${fraunces.variable} ${ibmPlexMono.variable}`;
 
@@ -76,12 +54,13 @@ export default function RootLayout({
       className={rootFontVariables}
       suppressHydrationWarning
     >
-      <body className={rootLayoutStyles.body}>
-        <Script
+      <head>
+        <script
           id="theme-bootstrap"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }}
         />
+      </head>
+      <body className={rootLayoutStyles.body}>
         <SkipToContentLink />
         <RouteAnnouncer />
         <Providers>{children}</Providers>

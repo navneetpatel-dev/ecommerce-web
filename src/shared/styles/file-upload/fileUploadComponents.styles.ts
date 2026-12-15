@@ -69,5 +69,5 @@ export const fileUploadCardStyles = {
   tilePdf:
     "flex aspect-square items-center justify-center rounded-md border border-line bg-surface text-body-sm text-ink-muted",
   mainBadge:
-    "absolute left-2 top-2 rounded-sm bg-brand px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-paper",
+    "absolute left-2 top-2 rounded-sm bg-brand px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-on-brand",
 } as const;

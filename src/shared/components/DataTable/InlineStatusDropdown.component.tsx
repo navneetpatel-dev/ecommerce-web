@@ -31,27 +31,23 @@ const TONE_CLASSES: Record<
 > = {
   default: {
     dot: "bg-ink-muted",
-    badge: "border-line bg-surface-muted text-ink",
+    badge: "border-line bg-surface-raised text-ink",
   },
   success: {
-    dot: "bg-emerald-500",
-    badge:
-      "border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300",
+    dot: "bg-success",
+    badge: "border-success/35 bg-success-subtle text-success",
   },
   warning: {
-    dot: "bg-amber-500",
-    badge:
-      "border-amber-200 dark:border-amber-800/60 bg-amber-50/80 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300",
+    dot: "bg-warning",
+    badge: "border-warning/35 bg-warning-subtle text-warning",
   },
   danger: {
-    dot: "bg-rose-500",
-    badge:
-      "border-rose-200 dark:border-rose-800/60 bg-rose-50/80 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300",
+    dot: "bg-danger",
+    badge: "border-danger/35 bg-danger-subtle text-danger",
   },
   info: {
-    dot: "bg-sky-500",
-    badge:
-      "border-sky-200 dark:border-sky-800/60 bg-sky-50/80 dark:bg-sky-950/40 text-sky-800 dark:text-sky-300",
+    dot: "bg-info",
+    badge: "border-info/35 bg-info-subtle text-info",
   },
 };
 
@@ -149,7 +145,7 @@ export function InlineStatusDropdown({
                 "flex w-full items-center gap-2 rounded px-2 py-1.5 text-caption text-ink transition-colors text-left",
                 isSelected
                   ? "bg-brand/10 text-brand font-semibold"
-                  : "hover:bg-surface-muted",
+                  : "hover:bg-surface-raised",
               )}
             >
               <span

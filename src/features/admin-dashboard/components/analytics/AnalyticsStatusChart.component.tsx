@@ -80,8 +80,13 @@ export function AnalyticsStatusChart({
                     ))}
                   </Pie>
                   <Tooltip
+                    // Keep the tooltip above the center total while Recharts fits it horizontally.
+                    position={{ y: 0 }}
+                    itemStyle={{ color: colors.ink }}
+                    labelStyle={{ color: colors.ink }}
                     contentStyle={{
                       background: colors.surface,
+                      color: colors.ink,
                       border: `1px solid ${colors.line}`,
                       borderRadius: 8,
                       fontSize: 13,

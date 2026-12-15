@@ -120,7 +120,7 @@ export const chatWidgetStyles = {
   message: "mt-2 text-body leading-relaxed text-ink-muted",
   actions: "mt-5 flex flex-col gap-2.5",
   primaryLink:
-    "inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-brand px-4 text-body font-medium text-paper transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    "inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-brand px-4 text-body font-medium text-on-brand transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   secondaryRow: "grid grid-cols-2 gap-2.5",
   secondaryLink:
     "inline-flex h-10 max-sm:h-auto max-sm:min-h-11 max-sm:flex-wrap max-sm:py-2 items-center justify-center gap-1.5 rounded-md border border-line bg-surface px-3 text-body-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-brand-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",

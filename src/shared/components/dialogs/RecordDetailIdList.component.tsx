@@ -22,7 +22,7 @@ export function RecordDetailIdList({ title, items }: RecordDetailIdListProps) {
             {title}
           </span>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono text-ink-muted/80">
+            <span className="text-[11px] font-mono text-ink-muted">
               {items.length}
             </span>
             {items.length > 1 && (
@@ -43,7 +43,7 @@ export function RecordDetailIdList({ title, items }: RecordDetailIdListProps) {
           >
             <div className="flex items-center gap-2.5 min-w-0">
               {items.length > 1 && (
-                <span className="text-[11px] font-mono text-ink-muted/70 w-6 shrink-0">
+                <span className="text-[11px] font-mono text-ink-muted w-6 shrink-0">
                   #{idx + 1}
                 </span>
               )}

@@ -56,7 +56,7 @@ describe("StatusDialog", () => {
     ["danger", "bg-danger"],
     ["warning", "bg-warning"],
     ["success", "bg-success"],
-    ["info", "bg-ink"],
+    ["info", "bg-brand"],
   ] as const)("colours the %s confirm button", (variant, colour) => {
     renderDialog(variant);
 

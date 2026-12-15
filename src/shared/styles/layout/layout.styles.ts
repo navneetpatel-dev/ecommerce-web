@@ -31,7 +31,7 @@ export const sidebarNavStyles = {
   navWithoutHeader: "pt-4",
   categoryGroup: "space-y-1 not-first:mt-5",
   categoryHeader:
-    "px-4 pb-0.5 text-[0.6875rem] leading-snug font-semibold uppercase tracking-wider text-ink-muted/80",
+    "px-4 pb-0.5 text-[0.6875rem] leading-snug font-semibold uppercase tracking-wider text-ink-muted",
   linkBase:
     "flex h-11 items-center gap-3 rounded-md border-l-[3px] px-3 text-body-sm font-medium transition-colors",
   linkActive: "border-l-brand bg-brand-subtle text-brand",

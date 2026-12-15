@@ -21,7 +21,7 @@ export const imageLightboxStyles = {
     "absolute inset-0 px-3 py-3 will-change-transform sm:px-20 sm:py-5",
   imageWrapper: "relative h-full w-full",
   imageFit: "object-contain",
-  video: "h-full w-full bg-black object-contain",
+  video: "h-full w-full bg-media-scrim object-contain",
   videoThumb: "size-5 text-ink",
   loading: "grid h-full place-items-center p-6",
   skeleton: "h-full max-h-[28rem] w-full max-w-2xl rounded-xl",

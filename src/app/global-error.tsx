@@ -33,14 +33,21 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           gap: "1rem",
           padding: "2rem",
           fontFamily: "system-ui, sans-serif",
-          background: "#faf9f7",
-          color: "#1a1a1a",
+          colorScheme: "light dark",
+          background: "Canvas",
+          color: "CanvasText",
         }}
       >
         <h1 style={{ fontSize: "1.375rem", fontWeight: 600, margin: 0 }}>
           Something went wrong
         </h1>
-        <p style={{ maxWidth: "28rem", textAlign: "center", color: "#666" }}>
+        <p
+          style={{
+            maxWidth: "28rem",
+            textAlign: "center",
+            color: "CanvasText",
+          }}
+        >
           Please try again. If the problem continues, contact support.
         </p>
         <div style={{ display: "flex", gap: "0.5rem" }}>
@@ -50,9 +57,9 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
             style={{
               padding: "0.5rem 1rem",
               borderRadius: "0.375rem",
-              border: "1px solid #1a1a1a",
-              background: "#1a1a1a",
-              color: "#fff",
+              border: "1px solid CanvasText",
+              background: "CanvasText",
+              color: "Canvas",
               cursor: "pointer",
             }}
           >
@@ -70,8 +77,8 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
             style={{
               padding: "0.5rem 1rem",
               borderRadius: "0.375rem",
-              border: "1px solid #ccc",
-              color: "#1a1a1a",
+              border: "1px solid CanvasText",
+              color: "CanvasText",
               textDecoration: "none",
             }}
           >

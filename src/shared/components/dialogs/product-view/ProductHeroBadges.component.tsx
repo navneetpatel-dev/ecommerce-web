@@ -49,7 +49,7 @@ export function ProductHeroBadges({
           target="_blank"
           rel="noopener noreferrer"
           title="Search brand in Admin catalog in new tab"
-          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-subtle text-brand text-[11px] font-semibold border border-brand/30 hover:bg-brand hover:text-paper hover:border-brand transition-all"
+          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-subtle text-brand text-[11px] font-semibold border border-brand/30 hover:bg-brand hover:text-on-brand hover:border-brand transition-all"
         >
           <span>{brand}</span>
           <ExternalLink className="size-2.5 opacity-70" />

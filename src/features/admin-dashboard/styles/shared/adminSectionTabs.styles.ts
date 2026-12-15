@@ -31,15 +31,15 @@ export const adminSectionTabsStyles = {
   tabTrigger: cn(
     "group shrink-0 gap-1.5 whitespace-nowrap max-sm:min-h-11 max-sm:max-w-full max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere] rounded-lg border-0 border-b-0 px-3 py-1.5 text-caption sm:gap-2 sm:px-4 sm:py-2 sm:text-body-sm",
     "text-ink-muted hover:text-ink",
-    "data-[state=active]:bg-brand data-[state=active]:text-paper",
-    "data-[state=active]:hover:bg-brand-hover data-[state=active]:hover:text-paper",
+    "data-[state=active]:bg-brand data-[state=active]:text-on-brand",
+    "data-[state=active]:hover:bg-brand-hover data-[state=active]:hover:text-on-brand",
     "data-[state=active]:shadow-none",
   ),
   tabTriggerCompact: cn(
     "group shrink-0 justify-center gap-1.5 whitespace-nowrap max-sm:min-h-11 max-sm:max-w-full max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere] rounded-lg border-0 border-b-0 px-2.5 py-1.5 text-caption font-medium sm:px-3 sm:text-body-sm",
     "text-ink-muted hover:text-ink",
-    "data-[state=active]:bg-brand data-[state=active]:text-paper",
-    "data-[state=active]:hover:bg-brand-hover data-[state=active]:hover:text-paper",
+    "data-[state=active]:bg-brand data-[state=active]:text-on-brand",
+    "data-[state=active]:hover:bg-brand-hover data-[state=active]:hover:text-on-brand",
     "data-[state=active]:shadow-none",
   ),
   badge: cn(

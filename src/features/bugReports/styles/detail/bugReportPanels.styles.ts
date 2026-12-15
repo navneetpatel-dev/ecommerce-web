@@ -55,7 +55,7 @@ export const bugReportPanelsStyles = {
   trackLineIncomplete: "bg-line",
   trackIcon:
     "relative z-10 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[0.6875rem] font-semibold",
-  trackIconCompleted: "border-brand bg-brand text-paper",
+  trackIconCompleted: "border-brand bg-brand text-on-brand",
   trackIconCurrent: "border-brand bg-brand-subtle text-brand",
   trackIconUpcoming: "border-line bg-paper text-ink-muted",
   trackContent: "min-w-0 pt-0.5",

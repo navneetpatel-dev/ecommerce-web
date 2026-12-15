@@ -1,7 +1,7 @@
 export const issueGiftCardDialogStyles = {
   fields: "space-y-4 py-4",
   pairedFields: "grid grid-cols-1 gap-4 sm:grid-cols-2",
-  error: "text-caption font-medium text-destructive",
+  error: "text-caption font-medium text-danger",
   trigger: "gap-1.5",
   triggerIcon: "size-4",
   dialog: "max-w-xl",

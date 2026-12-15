@@ -13,7 +13,7 @@ export const variantSelectorStyles = {
     cn(
       "h-10 min-h-10 max-h-none max-sm:h-auto max-sm:min-h-11 max-sm:max-w-full max-sm:whitespace-normal max-sm:py-2 rounded-full px-4 font-medium transition-all",
       active
-        ? "border-brand bg-brand text-paper hover:bg-brand-hover hover:text-paper"
+        ? "border-brand bg-brand text-on-brand hover:bg-brand-hover hover:text-on-brand"
         : available
           ? "border-line bg-surface hover:border-brand hover:text-brand"
           : "border-line bg-paper text-ink-muted line-through hover:border-brand",

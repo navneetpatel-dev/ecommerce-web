@@ -12,7 +12,7 @@ export const profileCardStyles = {
     "size-16 sm:size-24 border border-line text-[1.25rem] font-semibold text-ink ring-2 ring-transparent transition-all group-hover:border-brand/60 group-hover:ring-brand/30",
   avatarFallback: "bg-brand-subtle text-ink",
   avatarHoverOverlay:
-    "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-full bg-black/55 text-white opacity-0 backdrop-blur-[1px] transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100",
+    "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-full bg-media-scrim/55 text-media-ink opacity-0 backdrop-blur-[1px] transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100",
   avatarHoverText: "text-[11px] font-semibold leading-none tracking-wide",
   changePhotoButton:
     "h-8 min-h-8 max-h-8 max-sm:h-11 max-sm:min-h-11 max-sm:max-h-11 max-sm:col-span-2 max-sm:row-start-2 max-sm:mt-1 justify-self-start w-auto gap-1.5 rounded-lg px-3 sm:px-3 text-caption sm:text-caption font-medium text-ink-muted hover:border-brand/50 hover:text-ink [&_svg]:!size-3.5",

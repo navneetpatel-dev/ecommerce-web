@@ -8,7 +8,7 @@ export const reviewMediaGalleryStyles = {
   thumbButton: `${thumbBase} size-20 border-line`,
   thumbMedia: "size-full object-cover",
   playBadge:
-    "absolute inset-0 flex items-center justify-center bg-ink/30 text-paper",
+    "absolute inset-0 flex items-center justify-center bg-media-scrim/55 text-media-ink",
   playIcon: "size-6",
   counter:
     "shrink-0 rounded-full border border-line bg-surface px-2.5 py-0.5 text-body-sm tabular-nums text-ink-muted",

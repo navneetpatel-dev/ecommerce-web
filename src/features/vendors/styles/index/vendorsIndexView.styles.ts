@@ -27,7 +27,7 @@ export const vendorsIndexViewStyles = {
   ),
   tileRow: "flex items-start gap-3",
   logoWrapper:
-    "relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-brand-subtle text-brand transition-colors group-hover/tile:bg-brand group-hover/tile:text-paper",
+    "relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-brand-subtle text-brand transition-colors group-hover/tile:bg-brand group-hover/tile:text-on-brand",
   logoImage: "absolute inset-0",
   logoImageCover: "object-cover",
   logoFallbackText: "font-display text-body leading-none",

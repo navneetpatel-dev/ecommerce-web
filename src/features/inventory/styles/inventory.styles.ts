@@ -20,7 +20,7 @@ export const inventoryStyles = {
   error: "py-4 text-body-sm text-danger",
   pager: "flex justify-between gap-3",
   editorBody: "space-y-4 py-4",
-  editorError: "text-body-sm font-medium text-destructive",
+  editorError: "text-body-sm font-medium text-danger",
   editorFooter: "gap-2 sm:gap-0",
   editorSaveIcon: "size-3.5",
 } as const;

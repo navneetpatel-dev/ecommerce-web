@@ -96,7 +96,7 @@ export function ProductHeroCard({
             sizes="96px"
             imageClassName="object-cover group-hover:scale-105 transition-transform"
           />
-          <div className="absolute inset-0 bg-ink/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <div className="absolute inset-0 bg-media-scrim/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-media-ink">
             <Expand className="size-4 drop-shadow" aria-hidden />
           </div>
         </ImageViewerTrigger>
@@ -141,7 +141,7 @@ export function ProductHeroCard({
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 font-semibold text-ink hover:text-brand transition-colors"
               >
-                <Star className="size-3.5 fill-amber-400 text-amber-500" />
+                <Star className="size-3.5 fill-warning text-warning" />
                 <span>{avgRating.toFixed(1)}</span>
                 <span className="text-ink-muted font-normal">
                   ({reviewCount} reviews)

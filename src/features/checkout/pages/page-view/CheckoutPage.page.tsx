@@ -16,6 +16,8 @@ export function CheckoutPage() {
       addresses={checkout.addresses}
       paymentMethod={checkout.paymentMethod}
       walletAmountToUse={checkout.walletAmountToUse}
+      giftWrap={checkout.giftWrap}
+      giftMessage={checkout.giftMessage}
       quote={checkout.quote}
       isQuoteLoading={checkout.isQuoteLoading}
       isQuoteError={checkout.isQuoteError}
@@ -46,6 +48,8 @@ export function CheckoutPage() {
       onBackToPayment={checkout.onBackToPayment}
       onSelectPayment={checkout.onSelectPayment}
       onWalletAmountChange={checkout.onWalletAmountChange}
+      onGiftWrapChange={checkout.onGiftWrapChange}
+      onGiftMessageChange={checkout.onGiftMessageChange}
       onContinueToReview={checkout.onContinueToReview}
       onPlaceOrder={checkout.onPlaceOrder}
       onCreateAddress={checkout.onCreateAddress}

@@ -36,6 +36,13 @@ describe("ShareModal component", () => {
     expect(screen.getByText("Copied!")).toBeInTheDocument();
   });
 
+  it("announces a blocked copy with the theme's danger color", () => {
+    render(<ShareModal {...defaultProps} copyFailed />);
+    const error = screen.getByRole("alert");
+    expect(error).toHaveTextContent("Copying was blocked by your browser.");
+    expect(error).toHaveClass("text-danger");
+  });
+
   it("triggers social share on clicking WhatsApp, Facebook, X, etc.", () => {
     const onSocial = vi.fn();
     render(<ShareModal {...defaultProps} onShareSocial={onSocial} />);

@@ -20,7 +20,7 @@ export const headerStyles = {
 
   walletAnchor: "max-lg:mr-0 max-sm:size-auto max-sm:gap-1",
   walletAmount:
-    "pointer-events-none absolute -top-2 left-[calc(100%-4px)] whitespace-nowrap rounded-full bg-brand px-1 text-[0.625rem] font-medium leading-[0.875rem] text-paper tabular-nums max-sm:static max-sm:max-w-[5.25rem] max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere] max-sm:px-1 max-sm:leading-4",
+    "pointer-events-none absolute -top-2 left-[calc(100%-4px)] whitespace-nowrap rounded-full bg-brand px-1 text-[0.625rem] font-medium leading-[0.875rem] text-on-brand tabular-nums max-sm:static max-sm:max-w-[5.25rem] max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere] max-sm:px-1 max-sm:leading-4",
 
   // Skeletons
   iconButtonBox: "h-11 w-11 shrink-0 rounded-md",

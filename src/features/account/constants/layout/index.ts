@@ -3,6 +3,7 @@ import {
   Lock,
   MapPin,
   Package,
+  Palette,
   Shield,
   User,
   UserRound,
@@ -27,6 +28,12 @@ export const ACCOUNT_SECTIONS: AccountNavItem[] = [
     label: LABELS.personalInfo,
     description: "Name, phone, and email",
     icon: User,
+  },
+  {
+    id: "appearance",
+    label: "Appearance",
+    description: "Color mode and accent",
+    icon: Palette,
   },
   {
     id: "security",
@@ -63,6 +70,7 @@ export const ACCOUNT_SECTIONS: AccountNavItem[] = [
 /** Admin and vendor profile — no shopper-only sections. */
 const WORKSPACE_ACCOUNT_SECTION_IDS: AccountSectionId[] = [
   "personal",
+  "appearance",
   "security",
   "privacy",
 ];
@@ -70,6 +78,7 @@ const WORKSPACE_ACCOUNT_SECTION_IDS: AccountSectionId[] = [
 const CUSTOMER_ACCOUNT_SECTION_IDS: AccountSectionId[] = [
   "overview",
   "personal",
+  "appearance",
   "security",
   "addresses",
   "paymentMethods",

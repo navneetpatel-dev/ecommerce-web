@@ -5,7 +5,7 @@ export const searchSuggestionRowStyles = {
   thumbImage:
     "h-full w-full object-cover transition-transform duration-300 group-hover/row:scale-[1.04]",
   fallbackThumb:
-    "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-brand-subtle text-brand transition-colors duration-200 group-hover/row:border-brand/25 group-hover/row:bg-brand group-hover/row:text-paper",
+    "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-brand-subtle text-brand transition-colors duration-200 group-hover/row:border-brand/25 group-hover/row:bg-brand group-hover/row:text-on-brand",
   fallbackInitial: "font-display text-body leading-none tracking-tight",
   row: "group/row flex w-full items-center transition-colors duration-150",
   rowButton:

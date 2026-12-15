@@ -10,16 +10,17 @@ export const heroSectionStyles = {
   innerOverflow: "absolute inset-0 overflow-hidden",
   motionImage: "absolute inset-0",
   mediaCover: "object-cover",
-  mediaInset: "absolute inset-0",
+  mediaInset:
+    "absolute inset-0 data-[image-state=unavailable]:bg-transparent data-[image-state=unavailable]:text-media-ink/50",
   gradientHorizontal:
-    "absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/25",
+    "absolute inset-0 bg-gradient-to-r from-media-scrim/75 via-media-scrim/50 to-media-scrim/25",
   gradientVertical:
-    "absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20",
-  /** Text-only fallback slide: brand gradient instead of borrowed imagery. */
+    "absolute inset-0 bg-gradient-to-t from-media-scrim/55 via-transparent to-media-scrim/20",
+  /** Keep the branded fallback dark enough for the same media copy in either mode. */
   brandedBackdrop:
-    "absolute inset-0 bg-gradient-to-br from-ink via-brand to-ink",
+    "absolute inset-0 bg-linear-to-br from-media-scrim via-[color-mix(in_srgb,var(--brand)_30%,var(--color-media-scrim))] to-media-scrim",
   iconButton:
-    "rounded-full border-white/40 bg-black/55 text-white shadow-elevation-2 backdrop-blur-md hover:border-white/70 hover:bg-black/70 hover:text-white",
+    "rounded-full border-media-ink/40 bg-media-scrim/55 text-media-ink shadow-elevation-2 backdrop-blur-md hover:border-media-ink/70 hover:bg-media-scrim/70 hover:text-media-ink",
   desktopControls:
     "pointer-events-none absolute inset-y-0 right-0 z-20 hidden items-center pr-4 md:flex lg:pr-8",
   desktopGroup: "pointer-events-auto flex flex-col gap-2",
@@ -28,16 +29,16 @@ export const heroSectionStyles = {
   dots: "absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-1 md:flex",
   dotButton:
     "inline-flex h-8 w-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
-  dot: "h-2 w-2 rounded-full bg-white/50 shadow-elevation-1 transition-all motion-reduce:transition-none",
-  dotActive: "w-5 bg-white",
+  dot: "h-2 w-2 rounded-full bg-media-ink/50 shadow-elevation-1 transition-all motion-reduce:transition-none",
+  dotActive: "w-5 bg-media-ink",
   copyContainer: "max-w-xl",
   eyebrow:
-    "text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-white/70",
-  headline: "mt-3 font-display leading-[1.05] text-white text-display-lg",
-  subheadline: "mt-4 max-w-md text-body-lg text-white/80",
+    "text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-media-ink/70",
+  headline: "mt-3 font-display leading-[1.05] text-media-ink text-display-lg",
+  subheadline: "mt-4 max-w-md text-body-lg text-media-ink/80",
   ctaGroup: "mt-8 flex flex-wrap items-center gap-3",
   primaryCta:
-    "inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-body font-medium tracking-tight text-neutral-950 transition-[transform,background-color] duration-200 hover:bg-white/92 active:scale-[0.98]",
+    "inline-flex h-12 items-center gap-2 rounded-full bg-media-ink px-7 text-body font-medium tracking-tight text-media-scrim transition-[transform,background-color] duration-200 hover:bg-media-ink/92 active:scale-[0.98]",
   secondaryCta:
-    "inline-flex h-12 items-center rounded-full border border-white/35 px-7 text-body font-medium tracking-tight text-white bg-white/5 backdrop-blur-sm transition-[transform,background-color,border-color] duration-200 hover:border-white/55 hover:bg-white/12 active:scale-[0.98]",
+    "inline-flex h-12 items-center rounded-full border border-media-ink/35 px-7 text-body font-medium tracking-tight text-media-ink bg-media-ink/5 backdrop-blur-sm transition-[transform,background-color,border-color] duration-200 hover:border-media-ink/55 hover:bg-media-ink/12 active:scale-[0.98]",
 } as const;

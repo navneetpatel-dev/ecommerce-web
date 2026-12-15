@@ -118,10 +118,7 @@ export function SendTestConfirmDialog({
           </p>
         ) : null}
         {successMsg ? (
-          <p
-            role="status"
-            className="text-xs font-medium text-emerald-600 dark:text-emerald-400"
-          >
+          <p role="status" className="text-xs font-medium text-success">
             {successMsg}
           </p>
         ) : null}

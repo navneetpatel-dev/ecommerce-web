@@ -14,5 +14,5 @@ export const offlinePageStyles = {
   body: "max-w-md text-body text-ink-muted",
   actions: "flex flex-wrap items-center justify-center gap-3",
   primaryAction:
-    "inline-flex h-11 items-center rounded-md bg-brand px-5 text-body font-medium text-paper transition-colors hover:bg-brand-hover",
+    "inline-flex h-11 items-center rounded-md bg-brand px-5 text-body font-medium text-on-brand transition-colors hover:bg-brand-hover",
 } as const;

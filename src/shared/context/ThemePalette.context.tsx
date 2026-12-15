@@ -1,140 +1,54 @@
 "use client";
 
+import { useLayoutEffect, type ReactNode } from "react";
 import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
-import type {
-  ActiveThemeSelection,
-  ThemeMode,
-} from "@/shared/types/theme.types";
-import { STORAGE_KEYS } from "@/shared/constants/storage/storage";
-import {
-  activeThemeConfig,
+  DEFAULT_PALETTE_ID,
   getThemePalette,
 } from "@/shared/config/theme.config";
 import {
-  applyThemeToDocument,
-  resolveStoredSelection,
-} from "./themePaletteDom";
-import { useThemeShortcut } from "@/shared/hooks/theme/useThemeShortcut.hook";
+  DEFAULT_THEME_PREFERENCES,
+  getPersonalTheme,
+  resolveThemeMode,
+} from "@/shared/config/themePresets/personalThemes";
+import { useSystemThemeMode } from "@/shared/hooks/theme/useSystemThemeMode.hook";
+import { useThemePreferences } from "@/shared/hooks/theme/useThemePreferences.hook";
+import {
+  FIRST_PAINT_THEME_ATTRIBUTE,
+  cacheFirstPaintTheme,
+  clearFirstPaintTheme,
+  readFirstPaintTheme,
+} from "@/shared/config/themePresets/themeFirstPaint";
+import { useAuthStore } from "@/shared/stores/auth/auth.store";
+import { applyThemeToDocument } from "./themePaletteDom";
 
-interface ThemePaletteContextValue extends ActiveThemeSelection {
-  /** True once client preferences have been synchronized after mount. */
-  mounted: boolean;
-  /** Switch color mode; persists and re-resolves all tokens. */
-  setMode: (mode: ThemeMode) => void;
-  /** Toggle between light and dark. */
-  toggleMode: () => void;
-  /** Switch palette preset; persists and re-resolves all tokens. */
-  setPaletteId: (paletteId: string) => void;
-}
+const guestTheme = getThemePalette(DEFAULT_PALETTE_ID)!;
 
-const ThemePaletteContext = createContext<ThemePaletteContextValue | null>(
-  null,
-);
-
-function persistPreferences(selection: ActiveThemeSelection) {
-  try {
-    localStorage.setItem(STORAGE_KEYS.THEME_MODE, selection.mode);
-    localStorage.setItem(STORAGE_KEYS.THEME_PALETTE, selection.paletteId);
-  } catch {
-    // Persistence is best-effort; the runtime switch still applies.
-  }
-}
-
-/**
- * Runtime theme synchronization (Rule 29): persists preferences, resolves
- * the active palette/mode into CSS custom properties on
- * `document.documentElement`, and follows the OS scheme until the user picks
- * a mode explicitly. Hydration-safe: SSR and first render always use the
- * stylesheet baseline (`activeThemeConfig`) before client storage is read.
- */
 export function ThemePaletteProvider({ children }: { children: ReactNode }) {
-  const [selection, setSelection] = useState<ActiveThemeSelection>(() => ({
-    paletteId: activeThemeConfig.paletteId,
-    mode: activeThemeConfig.mode,
-  }));
-  const [mounted, setMounted] = useState(false);
+  const systemMode = useSystemThemeMode();
+  const { account, preferences } = useThemePreferences();
+  const authBootstrapped = useAuthStore((state) => state.authBootstrapped);
+  const role = account?.role;
+  const accountId = account?.id;
 
-  // Client-only storage read must happen after hydration; the compiler
-  // heuristic cannot see that this is an external-store sync (Rule 29), not
-  // render state — hence the disable on the first write below.
-  useEffect(() => {
-    // Mount-time sync of persisted preferences: storage is client-only, so
-    // the read must happen in an effect after hydration (Rule 29).
-    const stored = resolveStoredSelection();
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSelection(stored);
-    setMounted(true);
-    const palette = getThemePalette(stored.paletteId);
-    if (palette) applyThemeToDocument(palette, stored.mode);
-  }, []);
+  useLayoutEffect(() => {
+    if (
+      !authBootstrapped &&
+      !accountId &&
+      document.documentElement.hasAttribute(FIRST_PAINT_THEME_ATTRIBUTE)
+    )
+      return;
+    const cached =
+      accountId && role ? readFirstPaintTheme(accountId, role) : undefined;
+    const selection = preferences ?? cached ?? DEFAULT_THEME_PREFERENCES;
+    const mode = resolveThemeMode(selection.colorMode, systemMode);
+    const tokens = role
+      ? getPersonalTheme(role, mode, selection.accent).tokens
+      : guestTheme.modes[mode];
+    applyThemeToDocument(tokens, mode);
+    if (accountId && role && preferences)
+      cacheFirstPaintTheme(accountId, role, preferences);
+    if (authBootstrapped && !accountId) clearFirstPaintTheme();
+  }, [accountId, authBootstrapped, preferences, role, systemMode]);
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleSystemChange = (event: MediaQueryListEvent) => {
-      if (localStorage.getItem(STORAGE_KEYS.THEME_MODE)) return;
-      const nextMode: ThemeMode = event.matches ? "dark" : "light";
-      setSelection((current) => {
-        const palette = getThemePalette(current.paletteId);
-        if (palette) applyThemeToDocument(palette, nextMode);
-        return { ...current, mode: nextMode };
-      });
-    };
-    mediaQuery.addEventListener("change", handleSystemChange);
-    return () => mediaQuery.removeEventListener("change", handleSystemChange);
-  }, []);
-
-  const persistAndApply = useCallback((next: ActiveThemeSelection) => {
-    const palette = getThemePalette(next.paletteId);
-    if (!palette) return;
-    persistPreferences(next);
-    applyThemeToDocument(palette, next.mode);
-    setSelection(next);
-  }, []);
-
-  const setMode = useCallback(
-    (mode: ThemeMode) => persistAndApply({ ...selection, mode }),
-    [persistAndApply, selection],
-  );
-
-  const toggleMode = useCallback(() => {
-    const nextMode: ThemeMode = selection.mode === "light" ? "dark" : "light";
-    persistAndApply({ ...selection, mode: nextMode });
-  }, [persistAndApply, selection]);
-
-  useThemeShortcut(toggleMode);
-
-  const setPaletteId = useCallback(
-    (paletteId: string) => persistAndApply({ ...selection, paletteId }),
-    [persistAndApply, selection],
-  );
-
-  const value = useMemo<ThemePaletteContextValue>(
-    () => ({
-      paletteId: selection.paletteId,
-      mode: selection.mode,
-      mounted,
-      setMode,
-      toggleMode,
-      setPaletteId,
-    }),
-    [selection, mounted, setMode, toggleMode, setPaletteId],
-  );
-
-  return (
-    <ThemePaletteContext.Provider value={value}>
-      {children}
-    </ThemePaletteContext.Provider>
-  );
-}
-
-export function useThemePaletteContext(): ThemePaletteContextValue | null {
-  return useContext(ThemePaletteContext);
+  return children;
 }
