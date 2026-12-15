@@ -2,6 +2,8 @@ import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { exportJobsApi } from "@/shared/api/exports/exportJobs.api";
 import { LABELS } from "@/shared/constants/labels";
+import { ERROR_CODES } from "@/shared/constants/http/errors";
+import { ApiError } from "@/shared/types/apiError.types";
 import { useExportJobsStore } from "@/shared/stores/exports/exportJobs.store";
 import { useExportJobsTray } from "../useExportJobsTray.hook";
 
@@ -87,6 +89,23 @@ describe("useExportJobsTray", () => {
       useExportJobsStore.getState().jobs.find((j) => j.jobId === "job-1")
         ?.status,
     ).toBe("CANCELLED");
+  });
+
+  it("shows how to recover an unavailable report without acknowledging it", async () => {
+    const message =
+      "This report file is unavailable. Generate the export again.";
+    vi.mocked(exportJobsApi.downloadUrl).mockRejectedValue(
+      new ApiError(ERROR_CODES.EXPORT_REPORT_FILE_UNAVAILABLE, message),
+    );
+    useExportJobsStore
+      .getState()
+      .trackJob("old", "Report", { status: "COMPLETED" });
+    const { result } = renderHook(() => useExportJobsTray());
+
+    await act(async () => result.current.handleDownload("old"));
+
+    expect(useExportJobsStore.getState().jobs[0]?.errorMessage).toBe(message);
+    expect(exportJobsApi.acknowledge).not.toHaveBeenCalled();
   });
 
   it("annotates a lost cancel race without changing status", async () => {

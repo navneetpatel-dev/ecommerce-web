@@ -82,6 +82,7 @@ export function ProductModerationTable({
         onRowClick={(p) => setPreviewProduct(p)}
         fetchRowDetail={fetchRowDetail}
         tableId="admin-product-moderation"
+        exportFilename="products-pending-review"
         enableColumnVisibility
         enableDensityToggle
         enableExport

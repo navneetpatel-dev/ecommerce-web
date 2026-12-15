@@ -5,6 +5,8 @@ import { PenLine, Star } from "lucide-react";
 import { EmptyState } from "@/shared/components/display/EmptyState.component";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { Button } from "@/shared/components/ui/button";
+import { ButtonGroup } from "@/shared/components/ui/button-group";
+import { CustomerListExport } from "@/shared/components/DataTable/CustomerListExport.component";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { LABELS } from "@/shared/constants/labels";
 import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.component";
@@ -14,6 +16,10 @@ import { MyReviewList } from "../../components/my-reviews/MyReviewList.component
 import { AwaitingReviewsBanner } from "../../components/my-reviews/AwaitingReviewsBanner.component";
 import { ReviewEditProvider } from "../../containers/review-edit/ReviewEditProvider.container";
 import { myReviewsPageStyles as styles } from "./myReviewsPage.styles";
+import {
+  customerReviewExportColumns,
+  fetchCustomerReviewExportPage,
+} from "../../utils/customerReviewExport";
 
 function MyReviewsBody({
   view,
@@ -67,12 +73,22 @@ export function MyReviewsPage() {
             <h1 className={styles.title}>{LABELS.myReviewsTitle}</h1>
             <p className={styles.subtitle}>{LABELS.myReviewsSubtitle}</p>
           </div>
-          <Button asChild className={styles.writeButton}>
-            <Link href={PATHS.reviewsAwaiting}>
-              <PenLine className={styles.editIcon} aria-hidden />
-              {LABELS.writeAReview}
-            </Link>
-          </Button>
+          <ButtonGroup>
+            <CustomerListExport
+              columns={customerReviewExportColumns}
+              filename="my-reviews"
+              fetchPage={fetchCustomerReviewExportPage}
+              rows={view.reviews}
+              totalRows={view.total}
+              disabled={view.isLoading || view.isError}
+            />
+            <Button asChild className={styles.writeButton}>
+              <Link href={PATHS.reviewsAwaiting}>
+                <PenLine className={styles.editIcon} aria-hidden />
+                {LABELS.writeAReview}
+              </Link>
+            </Button>
+          </ButtonGroup>
         </header>
 
         {view.awaitingCount ? (

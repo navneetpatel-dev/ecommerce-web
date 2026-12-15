@@ -11,6 +11,7 @@ export function VendorReviewsPage({
   const {
     reviews,
     isLoading,
+    refresh,
     loadError,
     submitting,
     handleRespond,
@@ -28,6 +29,7 @@ export function VendorReviewsPage({
       <VendorReviewsView
         reviews={reviews}
         isLoading={isLoading}
+        onRefresh={refresh}
         embedded={Boolean(targetVendorId)}
         loadError={loadError}
         submitting={submitting}

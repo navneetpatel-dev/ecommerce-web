@@ -107,6 +107,8 @@ export function useAdminOrdersPage(
       "orderReference",
       "customerName",
       "status",
+      "paymentStatus",
+      "paymentMethod",
       "totalAmount",
       "createdAt",
     ],

@@ -23,7 +23,10 @@ export function approvedDetailFields<T>(
   columns: DataTableColumn<T>[],
   extra?: readonly string[],
 ): string[] {
-  return [...columns.map(columnFieldKey), ...(extra ?? [])];
+  return [
+    ...columns.filter((column) => !column.exportOnly).map(columnFieldKey),
+    ...(extra ?? []),
+  ];
 }
 
 export function columnLabel<T>(column: DataTableColumn<T>): string {

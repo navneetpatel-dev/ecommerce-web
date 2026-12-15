@@ -28,6 +28,7 @@ export function useTicketTableColumns({
       {
         id: "ticketNumber",
         header: LABELS.ticketNumber,
+        exportValue: (row) => row.ticketNumber,
         cell: (row) => (
           <span className={ticketListStyles.ticketNumberCell}>
             {row.hasUnread ? (
@@ -44,6 +45,8 @@ export function useTicketTableColumns({
       {
         id: "subject",
         header: LABELS.ticketSubject,
+        exportValue: (row) =>
+          [row.subject, row.latestMessagePreview].filter(Boolean).join("\n"),
         cell: (row) => (
           <div className={ticketListStyles.subjectWrapper}>
             <p className={ticketListStyles.subjectText}>{row.subject}</p>
@@ -83,6 +86,7 @@ export function useTicketTableColumns({
       {
         id: "priority",
         header: LABELS.priority,
+        exportValue: (row) => TICKET_PRIORITY_LABEL[row.priority],
         cell: (row) => (
           <StatusBadge
             status={row.priority}
@@ -93,6 +97,7 @@ export function useTicketTableColumns({
       {
         id: "status",
         header: LABELS.status,
+        exportValue: (row) => TICKET_STATUS_LABEL[row.status],
         cell: (row) => (
           <StatusBadge
             status={row.status}

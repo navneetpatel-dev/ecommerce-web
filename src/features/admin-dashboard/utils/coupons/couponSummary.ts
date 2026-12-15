@@ -66,6 +66,20 @@ export function couponRestrictionLabel(
   return USER_RESTRICTIONS.find((row) => row.value === type)?.label ?? type;
 }
 
+export function couponRejectionNote(
+  coupon: Pick<Coupon, "status" | "rejectionNote">,
+): string | null | undefined {
+  return coupon.status === "REJECTED" ? coupon.rejectionNote : null;
+}
+
+export function couponStatusExportText(
+  coupon: Pick<Coupon, "status" | "rejectionNote">,
+): string {
+  return [coupon.status.replace(/_/g, " "), couponRejectionNote(coupon)]
+    .filter(Boolean)
+    .join("\n");
+}
+
 /** A plain CSV of a batch's codes, saved by the browser. */
 export function downloadCouponCodesCsv(
   fileName: string,

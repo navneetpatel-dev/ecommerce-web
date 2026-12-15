@@ -13,13 +13,8 @@ import {
 import { useTaxCategoryFocus } from "./useTaxCategoryFocus.hook";
 import { useTaxRuleDialog } from "./useTaxRuleDialog.hook";
 import { TaxRuleRowActions } from "../../components/tax/TaxRuleRowActions.component";
-import {
-  TaxRuleAppliesToCell,
-  TaxRuleScopeCell,
-} from "../../components/tax/TaxRuleCells.component";
 import type { AdminDataRow } from "../shared/useAdminDataList.hook";
-
-const asRule = (row: AdminDataRow) => row as unknown as TaxRuleRow;
+import { asTaxRule } from "../../utils/tax/taxRuleColumns";
 
 export function useAdminTaxPage() {
   const urlFilters = useUrlFilterParams<
@@ -78,22 +73,13 @@ export function useAdminTaxPage() {
   const actions = useCallback(
     (row: AdminDataRow): ReactNode => (
       <TaxRuleRowActions
-        rule={asRule(row)}
+        rule={asTaxRule(row)}
         onEdit={openEdit}
         onDelete={handleDelete}
       />
     ),
     [openEdit, handleDelete],
   );
-
-  const cellOverrides = {
-    categoryName: (row: AdminDataRow) => (
-      <TaxRuleScopeCell rule={asRule(row)} />
-    ),
-    appliesToCount: (row: AdminDataRow) => (
-      <TaxRuleAppliesToCell rule={asRule(row)} />
-    ),
-  };
 
   const fetchDetail = useCallback(
     async (row: AdminDataRow) => ({ ...row }),
@@ -135,15 +121,5 @@ export function useAdminTaxPage() {
     permission: PERMISSIONS.TAX_MANAGE,
     load,
     actions,
-    cellOverrides,
-    columnKeys: [
-      "categoryName",
-      "appliesToCount",
-      "hsnCode",
-      "gstPercentage",
-      "priceBandThreshold",
-      "gstPercentageAbove",
-      "createdAt",
-    ],
   };
 }

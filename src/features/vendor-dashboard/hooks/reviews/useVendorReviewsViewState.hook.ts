@@ -57,7 +57,7 @@ export function useVendorReviewsViewState({
 
   const handleRemoveReply = useCallback(
     (reviewId: string) => {
-      void onRespond(reviewId, "");
+      return onRespond(reviewId, "");
     },
     [onRespond],
   );

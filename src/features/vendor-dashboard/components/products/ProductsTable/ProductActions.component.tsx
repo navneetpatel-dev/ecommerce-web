@@ -16,9 +16,16 @@ import { ListingPauseAction } from "./ListingPauseAction.component";
 export function ProductActions(
   props: ProductRowActionsProps & { inline?: boolean },
 ) {
+  return (
+    <TableRowActions inline={props.inline}>
+      <ProductActionItems {...props} />
+    </TableRowActions>
+  );
+}
+
+export function ProductActionItems(props: ProductRowActionsProps) {
   const {
     product,
-    inline,
     onEdit,
     onDelete,
     onSubmitForApproval,
@@ -45,7 +52,7 @@ export function ProductActions(
   const handleDelete = () => onDelete?.(product);
 
   return (
-    <TableRowActions inline={inline}>
+    <>
       <RecordDetailRowAction
         record={product}
         fetchRecord={fetchProductDetailRecord}
@@ -107,6 +114,6 @@ export function ProductActions(
           onClick={handleDelete}
         />
       ) : null}
-    </TableRowActions>
+    </>
   );
 }

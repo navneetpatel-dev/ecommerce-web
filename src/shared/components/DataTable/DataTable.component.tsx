@@ -1,5 +1,4 @@
 "use client";
-
 import { TooltipProvider } from "@/shared/components/ui/tooltip";
 import { LABELS } from "@/shared/constants/labels";
 import { cn } from "@/shared/utils/dom/cn";
@@ -36,6 +35,7 @@ export function DataTable<T>({
   onRefresh,
   pagination,
   actions,
+  renderActionCell,
   actionsHeader = LABELS.actions,
   actionsClassName,
   className,
@@ -62,6 +62,7 @@ export function DataTable<T>({
   enableExport = false,
   exportActions,
   exportFilename,
+  exportScope,
   stickyHeader = true,
   enableKeyboardNavigation = true,
   enableSorting = false,
@@ -69,6 +70,7 @@ export function DataTable<T>({
   onSortChange,
   enableFullscreen = true,
 }: DataTableProps<T>) {
+  const label = ariaLabel ?? (typeof title === "string" ? title : undefined);
   const detail = useRowDetailFetcher({ fetchRowDetail, getRowId });
   const { isFullscreen, toggleFullscreen } = useTableFullscreen();
   const view = useTableViewPreferences({
@@ -129,10 +131,10 @@ export function DataTable<T>({
       getRowId={getRowId}
       exportActions={exportActions}
       exportFilename={exportFilename}
+      exportScope={exportScope}
       title={title}
     />
   );
-
   return (
     <TooltipProvider delayDuration={250}>
       <section
@@ -170,10 +172,9 @@ export function DataTable<T>({
           selectable={selectable}
           enableMobileSelectAll={enableMobileSelectAll}
           stickyHeader={stickyHeader}
-          resolvedAriaLabel={
-            ariaLabel ?? (typeof title === "string" ? title : undefined)
-          }
+          resolvedAriaLabel={label}
           actions={actions}
+          renderActionCell={renderActionCell}
           actionsHeader={actionsHeader}
           actionsClassName={actionsClassName}
           enableSorting={enableSorting}
@@ -186,7 +187,6 @@ export function DataTable<T>({
           onClearSelection={selection.handleClearSelection}
           bulkActions={bulkActions}
         />
-
         <DataTableDetailDialog
           detailPresentation={detailPresentation}
           enabled={rowDetails}

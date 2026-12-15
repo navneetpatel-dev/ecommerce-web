@@ -65,6 +65,7 @@ export function buildCashbackOfferColumns(): DataTableColumn<CashbackOffer>[] {
       mobileLayout: "status",
       header: LABELS.cashbackStatus,
       truncate: false,
+      exportValue: (row) => STATE_LABEL[row.state],
       cell: (row) => (
         <StatusBadge
           status={STATE_TONE[row.state]}

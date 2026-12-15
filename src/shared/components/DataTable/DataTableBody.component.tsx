@@ -41,6 +41,7 @@ interface DataTableBodyProps<T> {
   stickyHeader: boolean;
   focusedIndex: number | null;
   resolvedAriaLabel?: string;
+  renderActionCell?: (row: T, inline: boolean) => ReactNode;
   actions?: DataTableProps<T>["actions"];
   actionsHeader: ReactNode;
   actionsClassName?: string;
@@ -79,6 +80,7 @@ export function DataTableBody<T>({
   focusedIndex,
   resolvedAriaLabel,
   actions,
+  renderActionCell,
   actionsHeader,
   actionsClassName,
   shouldShowViewButton,
@@ -135,6 +137,7 @@ export function DataTableBody<T>({
             selectedIds={selectedIds}
             onToggleSelectRow={handleToggleSelectRow}
             actions={actions}
+            renderActionCell={renderActionCell}
             showViewButton={shouldShowViewButton}
             onActivateRow={activateRow}
             onRowKeyDown={onRowKeyDown}
@@ -156,6 +159,7 @@ export function DataTableBody<T>({
             focusedIndex={focusedIndex}
             ariaLabel={resolvedAriaLabel}
             actions={actions}
+            renderActionCell={renderActionCell}
             actionsHeader={actionsHeader}
             actionsClassName={actionsClassName}
             showViewButton={shouldShowViewButton}

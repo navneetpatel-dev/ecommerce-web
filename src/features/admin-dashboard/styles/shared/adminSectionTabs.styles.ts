@@ -1,14 +1,14 @@
 import { cn } from "@/shared/utils/dom/cn";
 
+import { workspacePageStyles } from "@/shared/styles/layout/workspacePage.styles";
+
 export const adminSectionTabsStyles = {
-  root: (className?: string) =>
-    cn("min-w-0 space-y-3 sm:space-y-4 lg:space-y-5", className),
+  root: (className?: string) => cn(workspacePageStyles.pageStack, className),
   header: "space-y-1",
-  headerWithAction: "flex items-center justify-between gap-3 max-sm:flex-wrap",
-  headerCopy: "min-w-0 space-y-1",
-  title:
-    "font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl",
-  description: "max-w-2xl text-body text-ink-muted",
+  headerWithAction: workspacePageStyles.headerRow,
+  headerCopy: workspacePageStyles.headerCopy,
+  title: workspacePageStyles.title,
+  description: workspacePageStyles.description,
   tabsRoot: "min-w-0",
   tabsBarRow:
     "flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4",

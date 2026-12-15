@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { vendorAnswerFor } from "../../utils/qna/vendorAnswerFor";
 import type { ProductQuestion } from "@/shared/api/types";
 
 interface UseVendorQnaViewStateOptions {
@@ -17,9 +18,7 @@ export function useVendorQnaViewState({
   const [targetId, setTargetId] = useState<string | null>(null);
 
   const activeQuestion = questions.find((q) => q.id === targetId);
-  const vendorAnswer = activeQuestion?.answers?.find(
-    (a) => a.authorType === "VENDOR",
-  );
+  const vendorAnswer = vendorAnswerFor(activeQuestion);
   const initialAnswer = vendorAnswer?.answer ?? "";
 
   const handleOpenAnswer = useCallback((questionId: string) => {

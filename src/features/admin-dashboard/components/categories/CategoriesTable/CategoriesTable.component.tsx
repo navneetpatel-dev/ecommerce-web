@@ -110,6 +110,8 @@ export function CategoriesTable({
             pagination={pagination}
             actions={actions}
             fetchRowDetail={fetchRowDetail}
+            enableExport
+            exportFilename="categories"
           />
         </SortableContext>
       </DndContext>

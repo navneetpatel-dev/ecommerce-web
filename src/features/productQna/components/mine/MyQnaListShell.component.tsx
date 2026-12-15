@@ -25,6 +25,7 @@ interface MyQnaListShellProps {
   errorFallback: string;
   empty: { icon: LucideIcon; heading: string; message: string };
   children: ReactNode;
+  exportAction?: ReactNode;
 }
 
 function Body({
@@ -81,6 +82,7 @@ export function MyQnaListShell(props: MyQnaListShellProps) {
       <header className={styles.header}>
         <h1 className={styles.title}>{props.title}</h1>
         <p className={styles.subtitle}>{props.subtitle}</p>
+        {props.exportAction}
       </header>
       <Body {...props} />
       <InfiniteLoadMore

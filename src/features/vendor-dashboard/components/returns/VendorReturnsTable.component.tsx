@@ -1,23 +1,50 @@
 "use client";
 
+import { LABELS } from "@/shared/constants/labels";
 import type { ReturnRequest } from "@/shared/api/types";
-import { useVendorReturnsTablePresentation } from "../../hooks/returns/useVendorReturnsTablePresentation.hook";
+import type { DataTableProps } from "@/shared/types/data-table/types";
 import {
-  VendorReturnCards,
-  VendorReturnsDesktopTable,
-} from "./VendorReturnsTable";
+  useVendorReturnsTablePresentation,
+  type VendorReturnRowViewModel,
+} from "../../hooks/returns/useVendorReturnsTablePresentation.hook";
+import { VendorDataTable } from "../shared/VendorDataTable.component";
+import { VendorReturnRestockAction } from "./VendorReturnsTable/VendorReturnRestockAction.component";
+import { vendorReturnColumns } from "./VendorReturnsTable/vendorReturnColumns";
 
-interface VendorReturnsTableProps {
-  returns: ReturnRequest[];
-}
+type VendorReturnsTableProps = Pick<
+  DataTableProps<VendorReturnRowViewModel>,
+  | "loading"
+  | "refreshing"
+  | "error"
+  | "onRefresh"
+  | "pagination"
+  | "emptyMessage"
+> & {
+  returns?: ReturnRequest[];
+};
 
-export function VendorReturnsTable({ returns }: VendorReturnsTableProps) {
-  const { rows, isEmpty } = useVendorReturnsTablePresentation(returns);
+const emptyReturns: ReturnRequest[] = [];
+const getReturnId = (row: VendorReturnRowViewModel) => row.id;
+const renderActionCell = (row: VendorReturnRowViewModel, inline: boolean) => (
+  <VendorReturnRestockAction row={row} inline={inline} />
+);
+
+export function VendorReturnsTable({
+  returns = emptyReturns,
+  ...table
+}: VendorReturnsTableProps) {
+  const { rows } = useVendorReturnsTablePresentation(returns);
 
   return (
-    <div>
-      <VendorReturnCards rows={rows} isEmpty={isEmpty} />
-      <VendorReturnsDesktopTable rows={rows} isEmpty={isEmpty} />
-    </div>
+    <VendorDataTable
+      {...table}
+      ariaLabel={LABELS.returnsPageTitle}
+      tableId="vendor-returns"
+      exportFilename="vendor-returns"
+      rows={rows}
+      columns={vendorReturnColumns}
+      getRowId={getReturnId}
+      renderActionCell={renderActionCell}
+    />
   );
 }

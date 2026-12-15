@@ -52,6 +52,7 @@ export const reports3Labels = {
     "Track each seller's package separately — multi-vendor orders ship on their own timelines.",
   ordersColumnOrder: "Order",
   ordersColumnPlaced: "Placed",
+  ordersColumnDate: "Order Date",
   ordersColumnItems: "Items",
   ordersColumnTotal: "Total",
   ordersColumnStatus: "Status",

@@ -5,7 +5,7 @@ import { LABELS } from "@/shared/constants/labels";
 import { productModerationTableStyles } from "../../styles/vendors/productModerationTable.styles";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
 import type { ProductDetail } from "@/shared/api/types";
-import { ProductListingNotes } from "@/features/products";
+import { listingNotes, ProductListingNotes } from "@/features/products";
 
 export function useProductModerationTableColumns() {
   const columns: DataTableColumn<ProductDetail>[] = useMemo(
@@ -14,6 +14,7 @@ export function useProductModerationTableColumns() {
         id: "product",
         header: LABELS.product,
         truncate: false,
+        exportValue: (p) => p.name,
         cell: (p) => (
           <div className={productModerationTableStyles.productCell}>
             <TableCellImage src={p.imageUrl} alt={p.name} />
@@ -31,6 +32,11 @@ export function useProductModerationTableColumns() {
       {
         id: "category",
         header: LABELS.category,
+        exportValue: (p) =>
+          [
+            p.category?.name || p.categoryName || LABELS.emptyCell,
+            ...listingNotes(p, "admin"),
+          ].join("\n"),
         cell: (p) => (
           <>
             {p.category?.name || p.categoryName || "—"}
@@ -47,6 +53,12 @@ export function useProductModerationTableColumns() {
         header: LABELS.priceExclGst,
         className: productModerationTableStyles.priceCell,
         cell: (p) => formatInr(p.basePrice),
+      },
+      {
+        id: "brand",
+        header: LABELS.productBrand,
+        exportOnly: true,
+        exportValue: (p) => p.brand || LABELS.emptyCell,
       },
     ],
     [],

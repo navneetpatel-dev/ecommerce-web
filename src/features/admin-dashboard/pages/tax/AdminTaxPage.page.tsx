@@ -16,6 +16,7 @@ import { TaxRuleDialog } from "../../components/tax/TaxRuleDialog.component";
 import { useAdminTaxPage } from "../../hooks/tax/useAdminTaxPage";
 import { adminTaxStyles as styles } from "../../styles/tax/adminTax.styles";
 import { adminHeaderLayoutStyles as layoutStyles } from "../../styles/shared/adminHeaderLayout.styles";
+import { taxRuleColumns } from "../../utils/tax/taxRuleColumns";
 
 export function AdminTaxPage() {
   const page = useAdminTaxPage();
@@ -94,8 +95,7 @@ export function AdminTaxPage() {
         permission={page.permission}
         load={page.load}
         actions={page.actions}
-        columnKeys={page.columnKeys}
-        cellOverrides={page.cellOverrides}
+        {...taxRuleColumns}
         hideTitle
         fetchRowDetail={page.fetchDetail}
       />

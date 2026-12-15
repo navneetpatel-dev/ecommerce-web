@@ -54,7 +54,7 @@ export function CouponsHeaderSection(props: CouponsHeaderSectionProps) {
   };
 
   return (
-    <div className={couponsHeaderSectionStyles.header}>
+    <header className={couponsHeaderSectionStyles.header}>
       <div className={couponsHeaderSectionStyles.titleGroup}>
         <h1 className={couponsHeaderSectionStyles.heading}>{LABELS.coupons}</h1>
         {summaryCopy ? (
@@ -99,6 +99,6 @@ export function CouponsHeaderSection(props: CouponsHeaderSectionProps) {
           </form>
         </AppDialog>
       </ButtonGroup>
-    </div>
+    </header>
   );
 }

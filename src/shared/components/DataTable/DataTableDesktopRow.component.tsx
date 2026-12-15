@@ -29,6 +29,7 @@ export interface DataTableDesktopRowProps<T> {
   selectable?: boolean;
   hasActions: boolean;
   showViewButton: boolean;
+  renderActionCell?: (row: T, inline: boolean) => ReactNode;
   actions?: (row: T, index: number) => ReactNode;
   actionsClassName?: string;
   onToggleSelectRow?: (rowId: string) => void;
@@ -54,6 +55,7 @@ export function DataTableDesktopRow<T>({
   hasActions,
   showViewButton,
   actions,
+  renderActionCell,
   actionsClassName,
   onToggleSelectRow,
   onActivateRow,
@@ -124,17 +126,21 @@ export function DataTableDesktopRow<T>({
           onClick={stopRowEvent}
           onKeyDown={stopRowEvent}
         >
-          <TableRowActions>
-            {showViewButton && rowsInteractive ? (
-              <RowActionButton
-                kind="view"
-                icon={Eye}
-                label={LABELS.view}
-                onClick={activateRow}
-              />
-            ) : null}
-            {actions?.(row, index)}
-          </TableRowActions>
+          {renderActionCell ? (
+            renderActionCell(row, false)
+          ) : (
+            <TableRowActions>
+              {showViewButton && rowsInteractive ? (
+                <RowActionButton
+                  kind="view"
+                  icon={Eye}
+                  label={LABELS.view}
+                  onClick={activateRow}
+                />
+              ) : null}
+              {actions?.(row, index)}
+            </TableRowActions>
+          )}
         </TableCell>
       ) : null}
     </TableRow>

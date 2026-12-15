@@ -1,24 +1,15 @@
 import { Badge } from "@/shared/components/ui/badge";
-import { LABELS } from "@/shared/constants/labels";
-import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import type { TaxRuleRow } from "../../api/tax/tax.api";
+import {
+  getTaxRuleAppliesToLabel,
+  getTaxRuleScopeLabel,
+} from "../../utils/tax/taxRuleLabels";
 
 export function TaxRuleScopeCell({ rule }: { rule: TaxRuleRow }) {
-  return rule.isDefault ? (
-    <Badge>{LABELS.taxRulePlatformDefault}</Badge>
-  ) : (
-    <span>{rule.categoryName}</span>
-  );
+  const label = getTaxRuleScopeLabel(rule);
+  return rule.isDefault ? <Badge>{label}</Badge> : <span>{label}</span>;
 }
 
 export function TaxRuleAppliesToCell({ rule }: { rule: TaxRuleRow }) {
-  return (
-    <span>
-      {rule.appliesToCount === 1
-        ? LABELS.taxRuleAppliesToOne
-        : formatLabel(LABELS.taxRuleAppliesToCount, {
-            count: String(rule.appliesToCount),
-          })}
-    </span>
-  );
+  return <span>{getTaxRuleAppliesToLabel(rule)}</span>;
 }

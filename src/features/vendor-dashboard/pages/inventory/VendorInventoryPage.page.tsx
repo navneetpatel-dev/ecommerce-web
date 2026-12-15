@@ -22,6 +22,8 @@ export function VendorInventoryPage() {
         permission={PERMISSIONS.PRODUCT_UPDATE}
         load={stock.load}
         columnKeys={stock.columnKeys}
+        columnPresentation={stock.columnPresentation}
+        exportFilename="vendor-inventory"
         cellOverrides={stock.cellOverrides}
         actions={stock.actions}
         hideTitle

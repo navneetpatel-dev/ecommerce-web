@@ -13,12 +13,21 @@ import {
   shortOrderId,
 } from "../../utils/detail/format";
 import { ORDERS_LIST_STYLES } from "../../styles/list/ordersList.styles";
+import { getOrderItemsLabel } from "../../utils/list/orderItemsLabel";
+import {
+  displayLabel,
+  effectivePaymentStatus,
+} from "../../utils/list/orderStatusDisplay.utils";
 
 export const ORDER_COLUMNS: DataTableColumn<Order>[] = [
   {
     id: "order",
     header: LABELS.ordersColumnOrder,
     mobileSortValue: (order) => shortOrderId(order.id),
+    exportValue: (order) =>
+      [`#${shortOrderId(order.id)}`, order.subOrders?.[0]?.taxInvoiceNumber]
+        .filter(Boolean)
+        .join("\n"),
     headerClassName: ORDERS_LIST_STYLES.colOrderHeader,
     className: ORDERS_LIST_STYLES.colOrderCell,
     truncate: false,
@@ -36,6 +45,10 @@ export const ORDER_COLUMNS: DataTableColumn<Order>[] = [
     id: "items",
     header: LABELS.ordersColumnItems,
     mobileSortValue: (order) => order.itemCount ?? countOrderItems(order),
+    exportValue: (order) => {
+      const { summary, counts } = getOrderItemsLabel(order);
+      return `${summary}\n${counts}`;
+    },
     headerClassName: ORDERS_LIST_STYLES.colItemsHeader,
     className: ORDERS_LIST_STYLES.colItemsCell,
     truncate: false,
@@ -45,6 +58,7 @@ export const ORDER_COLUMNS: DataTableColumn<Order>[] = [
     id: "total",
     header: LABELS.ordersColumnTotal,
     mobileSortValue: (order) => order.totalAmount,
+    exportValue: (order) => formatInr(order.totalAmount),
     headerClassName: ORDERS_LIST_STYLES.colTotalHeader,
     className: ORDERS_LIST_STYLES.colTotalCell,
     hideOnMobile: true,
@@ -58,6 +72,13 @@ export const ORDER_COLUMNS: DataTableColumn<Order>[] = [
     id: "status",
     header: LABELS.ordersColumnStatus,
     mobileSortValue: (order) => formatStatusLabel(order.status),
+    exportValue: (order) => {
+      const payment = effectivePaymentStatus(order.status, order.paymentStatus);
+      const status = displayLabel("order", order.status, "compact");
+      return payment
+        ? `${status}\n${displayLabel("payment", payment, "compact")}`
+        : status;
+    },
     headerClassName: ORDERS_LIST_STYLES.colStatusHeader,
     className: ORDERS_LIST_STYLES.colStatusCell,
     truncate: false,
@@ -71,6 +92,7 @@ export const ORDER_COLUMNS: DataTableColumn<Order>[] = [
   },
   {
     id: "open",
+    excludeFromExport: true,
     header: (
       <span className={ORDERS_LIST_STYLES.srOnly}>
         {LABELS.ordersColumnOpen}

@@ -26,18 +26,29 @@ const IDENTIFIER_COLUMNS = new Set([
   "sku",
 ]);
 
+const isStatusColumn = (key: string) =>
+  key === "status" || key.endsWith(".status") || key.endsWith("Status");
+
 const isRichCell = (key: string) =>
-  key === "product" ||
-  key === "status" ||
-  key.endsWith(".status") ||
-  key.endsWith("Status") ||
-  isImageFieldKey(key);
+  key === "product" || isStatusColumn(key) || isImageFieldKey(key);
 
 function columnHeader(key: string): string {
   const leaf = key.includes(".") ? key.split(".").pop()! : key;
   const labels = LABELS as Record<string, string>;
   return labels[leaf] ?? labels[key] ?? leaf;
 }
+
+export type ColumnPresentation = Readonly<
+  Record<
+    string,
+    Partial<
+      Pick<
+        DataTableColumn<AdminDataRow>,
+        "header" | "pdfWidth" | "exportValue" | "exportOnly"
+      >
+    >
+  >
+>;
 
 export function useAdminDataListView(
   rows: AdminDataRow[],
@@ -46,6 +57,7 @@ export function useAdminDataListView(
   onRefresh?: () => void,
   cellOverrides?: Record<string, (row: AdminDataRow) => ReactNode>,
   enableBulkMobileSort = false,
+  columnPresentation?: ColumnPresentation,
 ) {
   const keys = useMemo(
     () => columnKeys ?? inferAdminColumns(rows),
@@ -59,6 +71,11 @@ export function useAdminDataListView(
         return {
           id: key,
           header: columnHeader(key),
+          exportValue:
+            !override && isStatusColumn(key)
+              ? (row) => adminCellText(row, key).replace(/_/g, " ")
+              : undefined,
+          ...columnPresentation?.[key],
           mobileSortValue:
             enableBulkMobileSort && BULK_MOBILE_SORT_COLUMNS.has(key)
               ? (row) => adminCellText(row, key)
@@ -86,7 +103,7 @@ export function useAdminDataListView(
             ),
         };
       }),
-    [keys, cellOverrides, enableBulkMobileSort],
+    [keys, cellOverrides, enableBulkMobileSort, columnPresentation],
   );
 
   const getRowId = (row: AdminDataRow, index: number) =>

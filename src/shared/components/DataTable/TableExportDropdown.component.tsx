@@ -21,6 +21,12 @@ import {
 
 export type { ExportFormat } from "../../utils/data-table/downloadTable";
 
+const exportScopeLabels = {
+  page: "Export current page",
+  loaded: "Export loaded rows",
+  matching: "Export all matching",
+};
+
 export interface TableExportDropdownProps<T> {
   columns: DataTableColumn<T>[];
   rows: T[];
@@ -31,24 +37,28 @@ export interface TableExportDropdownProps<T> {
   filename?: string;
   className?: string;
   exportActions?: TableExportAction[];
+  exportScope?: keyof typeof exportScopeLabels;
   onExport?: (format: ExportFormat, rowsToExport: T[]) => void;
 }
 
 export function TableExportDropdown<T>({
   columns,
   rows,
+  totalRows,
   disabled = false,
   selectedIds,
   getRowId,
   filename = "table-export",
   className,
   exportActions = [],
+  exportScope = "page",
   onExport,
 }: TableExportDropdownProps<T>) {
   const [open, setOpen] = useState(false);
 
   const exportableColumns = columns.filter(
-    (col) => col.id !== "actions" && Boolean(col.header),
+    (col) =>
+      col.id !== "actions" && !col.excludeFromExport && Boolean(col.header),
   );
 
   const getRowIdentifier = (row: T, index: number): string => {
@@ -80,6 +90,10 @@ export function TableExportDropdown<T>({
   };
 
   const hasSelection = selectedRows.length > 0;
+  const exportRowsLabel = exportScopeLabels[exportScope];
+  const exportRowCount = exportScope === "matching" ? totalRows : rows.length;
+  const exportCountLabel =
+    exportRowCount === undefined ? "" : ` (${exportRowCount})`;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -115,7 +129,7 @@ export function TableExportDropdown<T>({
         <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
           {hasSelection
             ? `Export Selected (${selectedRows.length})`
-            : `Export current page (${rows.length})`}
+            : `${exportRowsLabel}${exportCountLabel}`}
         </p>
 
         <button
@@ -153,8 +167,8 @@ export function TableExportDropdown<T>({
                 mobileStyles.exportChoice,
               )}
             >
-              <span>Export current page instead</span>
-              <span className="font-mono text-[10px]">({rows.length})</span>
+              <span>{exportRowsLabel} instead</span>
+              <span className="font-mono text-[10px]">{exportCountLabel}</span>
             </button>
           </>
         ) : null}

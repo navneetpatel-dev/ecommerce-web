@@ -1,5 +1,4 @@
-import { LABELS } from "@/shared/constants/labels";
-import { formatLabel } from "@/shared/utils/formatting/formatLabel";
+import { aboveMrpNote } from "../../utils/status/listingNotes";
 import { productStatusNoteStyles as styles } from "../../styles/status/productStatusNote.styles";
 
 interface ProductAboveMrpNoteProps {
@@ -14,10 +13,6 @@ export function ProductAboveMrpNote({
   all = false,
   count = 0,
 }: ProductAboveMrpNoteProps) {
-  if (!all && count === 0) return null;
-  return (
-    <p className={styles.rejection}>
-      {all ? LABELS.aboveMrpAll : formatLabel(LABELS.aboveMrpSome, { count })}
-    </p>
-  );
+  const note = aboveMrpNote(all, count);
+  return note ? <p className={styles.rejection}>{note}</p> : null;
 }

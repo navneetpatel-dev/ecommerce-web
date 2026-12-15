@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
+import { useClientPagination } from "@/shared/hooks/pagination/useClientPagination.hook";
 import type { Review } from "@/shared/api/types";
 
 const REVIEWS_PAGE_SIZE = 20;
@@ -11,7 +12,6 @@ export function useVendorReviewFilters(reviews: Review[]) {
   const [search, setSearch] = useState("");
   const [rating, setRating] = useState("");
   const [responseStatus, setResponseStatus] = useState("");
-  const [page, setPage] = useState(1);
 
   const debouncedSearch = useDebouncedValue(search.trim(), 350);
 
@@ -52,32 +52,30 @@ export function useVendorReviewFilters(reviews: Review[]) {
     setSearch("");
     setRating("");
     setResponseStatus("");
+    pagination.setPage(1);
   };
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredReviews.length / REVIEWS_PAGE_SIZE),
+  const { pageRows, ...pagination } = useClientPagination(
+    filteredReviews,
+    REVIEWS_PAGE_SIZE,
   );
-  const currentPage = Math.min(page, totalPages);
-  const pagedReviews = useMemo(() => {
-    const start = (currentPage - 1) * REVIEWS_PAGE_SIZE;
-    return filteredReviews.slice(start, start + REVIEWS_PAGE_SIZE);
-  }, [filteredReviews, currentPage]);
+
+  const setFilter = (update: (value: string) => void) => (value: string) => {
+    update(value);
+    pagination.setPage(1);
+  };
 
   return {
     search,
-    setSearch,
+    setSearch: setFilter(setSearch),
     rating,
-    setRating,
+    setRating: setFilter(setRating),
     responseStatus,
-    setResponseStatus,
-    setPage,
+    setResponseStatus: setFilter(setResponseStatus),
     activeCount,
     handleClear,
-    filteredReviews,
-    pagedReviews,
-    totalPages,
-    currentPage,
+    pagedReviews: pageRows,
+    pagination,
   };
 }
 

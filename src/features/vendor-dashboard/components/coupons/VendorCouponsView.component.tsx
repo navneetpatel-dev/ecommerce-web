@@ -73,6 +73,7 @@ export function VendorCouponsView(props: VendorCouponsViewProps) {
   } = props;
   const closeDetail = () => setDetailCoupon(null);
   const closeEdit = () => setEditCoupon(null);
+  const getRowId = (row: Coupon) => row.id;
   const columns = buildVendorCouponColumns();
 
   const renderActions = (row: Coupon) => (
@@ -106,7 +107,12 @@ export function VendorCouponsView(props: VendorCouponsViewProps) {
         rows={coupons}
         loading={loading}
         emptyMessage={LABELS.noVendorCoupons}
-        getRowId={(row) => row.id}
+        getRowId={getRowId}
+        tableId="vendor-coupons"
+        exportFilename="vendor-coupons"
+        enableExport
+        enableColumnVisibility
+        enableDensityToggle
         pagination={pagination}
         actions={renderActions}
         rowDetails={false}

@@ -24,6 +24,8 @@ export function toVendorProductRows(items?: RichProductItem[]) {
     id: product.id,
     name: product.name,
     slug: product.slug,
+    categoryName: product.categoryName,
+    brand: product.brand,
     sku: product.variants?.[0]?.sku ?? product.sku ?? "—",
     stock: product.stock ?? product.variants?.[0]?.stock ?? 0,
     lowStockAt: product.variants?.[0]?.lowStockAt ?? 5,

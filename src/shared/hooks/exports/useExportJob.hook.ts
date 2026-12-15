@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { exportJobsApi } from "@/shared/api/exports/exportJobs.api";
 import { useExportJobsStore } from "@/shared/stores/exports/exportJobs.store";
+import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import { LABELS } from "@/shared/constants/labels";
 import type { ExportFileFormat } from "@/shared/types/exports.types";
 
@@ -24,6 +25,7 @@ export function useExportJob(domain: string, label: string) {
     ) => {
       if (submittingRef.current) return null; // a second click before the first POST resolves is a no-op, not a second job
       submittingRef.current = true;
+      const ownerId = useAuthStore.getState().currentUser?.id;
       setSubmitting(true);
       setCreateError(null);
       try {
@@ -33,6 +35,7 @@ export function useExportJob(domain: string, label: string) {
           format,
           filters,
         });
+        if (useAuthStore.getState().currentUser?.id !== ownerId) return null;
         setJobId(newJobId);
         trackJob(newJobId, label);
         return newJobId;

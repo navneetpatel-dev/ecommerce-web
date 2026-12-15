@@ -73,7 +73,7 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
 
   return (
     <div className={styles.wrapper}>
-      <div className={styles.topRow}>
+      <header className={styles.topRow}>
         <div className={styles.titleGroup}>
           <h1 className={styles.heading}>{LABELS.products}</h1>
           <p className={styles.hint}>{LABELS.vendorProductsHint}</p>
@@ -90,7 +90,7 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
             </Button>
           </div>
         )}
-      </div>
+      </header>
 
       <ResponsiveFiltersPanel
         title="Filters"

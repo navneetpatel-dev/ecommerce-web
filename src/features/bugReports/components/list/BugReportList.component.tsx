@@ -23,6 +23,7 @@ interface BugReportListProps {
   showSeverity?: boolean;
   showReporter?: boolean;
   showModule?: boolean;
+  exportFilename?: string;
 }
 
 export function BugReportList({
@@ -42,6 +43,7 @@ export function BugReportList({
   showSeverity,
   showReporter,
   showModule,
+  exportFilename,
 }: BugReportListProps) {
   const columns = useBugReportTableColumns({
     showReporter,
@@ -66,6 +68,7 @@ export function BugReportList({
       isFetchingNextPage={isFetchingNextPage}
       onLoadMore={onLoadMore}
       onRowClick={handleRowClick}
+      exportFilename={exportFilename}
     />
   );
 }

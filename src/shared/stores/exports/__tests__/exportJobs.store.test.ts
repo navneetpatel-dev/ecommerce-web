@@ -1,7 +1,27 @@
 import { describe, expect, it } from "vitest";
+import type { CurrentUser } from "@/shared/api/types";
+import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import { useExportJobsStore } from "../exportJobs.store";
 
 describe("useExportJobsStore", () => {
+  it("keeps jobs through token rotation and clears them when the account changes", () => {
+    const seller = { id: "seller" } as CurrentUser;
+    const customer = { id: "customer" } as CurrentUser;
+    const auth = useAuthStore.getState();
+    auth.setSession("seller-token", seller);
+    useExportJobsStore.getState().trackJob("seller-job", "Seller report");
+
+    auth.setSession("rotated-token", seller);
+    expect(useExportJobsStore.getState().jobs).toHaveLength(1);
+
+    auth.setSession("customer-token", customer);
+    expect(useExportJobsStore.getState().jobs).toEqual([]);
+
+    useExportJobsStore.getState().trackJob("customer-job", "Customer report");
+    auth.clearSession();
+    expect(useExportJobsStore.getState().jobs).toEqual([]);
+  });
+
   it("tracks, updates, and dismisses jobs", () => {
     useExportJobsStore.setState({ jobs: [] });
     useExportJobsStore.getState().trackJob("a", "one");

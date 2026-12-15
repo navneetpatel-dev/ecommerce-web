@@ -18,7 +18,7 @@ export function VendorNewTicketPage({
         targetVendorId ? PERMISSIONS.TICKET_MANAGE : VENDOR_SUPPORT_ACCESS
       }
     >
-      <div className={supportTicketsPagesStyles.customerNewTicketContainer}>
+      <div className={supportTicketsPagesStyles.vendorNewTicketContainer}>
         <CreateTicketForm
           targetVendorId={targetVendorId}
           successHref={

@@ -2,6 +2,7 @@ import { create } from "zustand";
 import type { RoleName } from "@/shared/constants/labels";
 import type { CurrentUser } from "@/shared/api/types";
 import { clearPersistedCredentials } from "@/shared/api/client/sessionAdapter";
+import { useExportJobsStore } from "@/shared/stores/exports/exportJobs.store";
 import {
   defaultRouteForRole as defaultRouteForRoleFromSurface,
   postAuthPath as postAuthPathFromSurface,
@@ -18,11 +19,16 @@ interface AuthState {
   setAuthBootstrapped: (value: boolean) => void;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
+export const useAuthStore = create<AuthState>((set, get) => ({
   accessToken: null,
   currentUser: null,
   authBootstrapped: false,
-  setSession: (accessToken, currentUser) => set({ accessToken, currentUser }),
+  setSession: (accessToken, currentUser) => {
+    if (get().currentUser?.id !== currentUser.id) {
+      useExportJobsStore.setState({ jobs: [] });
+    }
+    set({ accessToken, currentUser });
+  },
   setAccessToken: (accessToken) => set({ accessToken }),
   /**
    * Clears the in-memory session AND the persisted credentials (Rule 21:
@@ -30,6 +36,7 @@ export const useAuthStore = create<AuthState>((set) => ({
    */
   clearSession: () => {
     clearPersistedCredentials();
+    useExportJobsStore.setState({ jobs: [] });
     set({ accessToken: null, currentUser: null });
   },
   setAuthBootstrapped: (authBootstrapped) => set({ authBootstrapped }),

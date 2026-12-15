@@ -5,7 +5,10 @@ import { LABELS } from "@/shared/constants/labels";
 import type { AdminDataRow } from "../../../hooks/shared/useAdminDataList.hook";
 import type { AdminListBulkActions } from "../../../types/shared/adminListPage.types";
 import { useAdminBulkSelection } from "../../../hooks/shared/useAdminBulkSelection.hook";
-import { useAdminDataListView } from "../../../hooks/shared/useAdminDataListView.hook";
+import {
+  useAdminDataListView,
+  type ColumnPresentation,
+} from "../../../hooks/shared/useAdminDataListView.hook";
 
 import type { RecordDetailPresentation } from "@/shared/utils/formatting/recordDetailLayouts";
 
@@ -31,6 +34,7 @@ export interface AdminDataListViewProps {
   actions?: (row: AdminDataRow, reload: () => void) => ReactNode;
   /** Prefer explicit columns; falls back to inferred keys from the first row. */
   columnKeys?: string[];
+  columnPresentation?: ColumnPresentation;
   cellOverrides?: Record<string, (row: AdminDataRow) => ReactNode>;
   titleLevel?: 1 | 2;
   onRowClick?: (row: AdminDataRow) => void;
@@ -63,6 +67,7 @@ export function AdminDataListView({
   onPageChange,
   actions,
   columnKeys,
+  columnPresentation,
   cellOverrides,
   titleLevel,
   onRowClick,
@@ -80,6 +85,7 @@ export function AdminDataListView({
     onRefresh,
     cellOverrides,
     enableMobileBulkControls,
+    columnPresentation,
   );
 
   const selection = useAdminBulkSelection({

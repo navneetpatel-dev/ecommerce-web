@@ -2,7 +2,9 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { TableExportDropdown } from "../TableExportDropdown.component";
+import { DataTable } from "../DataTable.component";
 import type { DataTableColumn } from "@/shared/types/data-table/types";
+import * as tableDownload from "@/shared/utils/data-table/downloadTable";
 
 type Product = { id: string; name: string; price: string };
 
@@ -17,6 +19,51 @@ const rows: Product[] = [
 ];
 
 describe("TableExportDropdown", () => {
+  it("includes export-only columns in downloads without adding them to the table", async () => {
+    const user = userEvent.setup();
+    const download = vi
+      .spyOn(tableDownload, "downloadTable")
+      .mockImplementation(() => {});
+    const brandColumn: DataTableColumn<Product> = {
+      id: "brand",
+      header: "Brand",
+      exportOnly: true,
+      exportValue: () => "Test Brand",
+    };
+    const openColumn: DataTableColumn<Product> = {
+      id: "open",
+      header: "Open",
+      excludeFromExport: true,
+    };
+
+    try {
+      render(
+        <DataTable
+          columns={[...columns, brandColumn, openColumn]}
+          rows={rows}
+          enableExport
+        />,
+      );
+      expect(screen.queryByRole("columnheader", { name: "Brand" })).toBeNull();
+      expect(
+        screen.getByRole("columnheader", { name: "Open" }),
+      ).toBeInTheDocument();
+
+      await user.click(
+        screen.getByRole("button", { name: "Export table data" }),
+      );
+      await user.click(screen.getByRole("button", { name: "Excel" }));
+      expect(download).toHaveBeenCalledWith(
+        "excel",
+        [...columns, brandColumn],
+        rows,
+        "table-export",
+      );
+    } finally {
+      download.mockRestore();
+    }
+  });
+
   it("renders export button and shows format options when clicked", async () => {
     const user = userEvent.setup();
 
@@ -80,5 +127,23 @@ describe("TableExportDropdown", () => {
     await user.click(excelOption);
 
     expect(handleExport).toHaveBeenCalledWith("excel", [rows[0]]);
+  });
+
+  it("labels an incremental export and passes every loaded row to it", async () => {
+    const user = userEvent.setup();
+    const handleExport = vi.fn();
+    render(
+      <TableExportDropdown
+        columns={columns}
+        rows={rows}
+        exportScope="loaded"
+        onExport={handleExport}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Export table data" }));
+    expect(screen.getByText("Export loaded rows (2)")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "PDF" }));
+    expect(handleExport).toHaveBeenCalledWith("pdf", rows);
   });
 });

@@ -65,6 +65,9 @@ export function CouponsTable({
         actions={renderActions}
         rowDetails={false}
         tableId="admin-coupons"
+        exportFilename={
+          allowReject ? "admin-vendor-coupons" : "platform-coupons"
+        }
         enableColumnVisibility
         enableDensityToggle
         enableExport

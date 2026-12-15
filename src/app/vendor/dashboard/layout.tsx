@@ -1,5 +1,6 @@
 "use client";
 
+import { InlineTableCardActions } from "@/shared/components/DataTable/InlineTableCardActions.component";
 import { VendorLayout } from "@/shared/components/layout/VendorLayout.component";
 import { HeaderContainer } from "@/features/storefront";
 
@@ -18,7 +19,7 @@ export default function VendorDashboardLayout({
         />
       )}
     >
-      {children}
+      <InlineTableCardActions>{children}</InlineTableCardActions>
     </VendorLayout>
   );
 }

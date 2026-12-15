@@ -12,6 +12,14 @@ export type DataTableColumn<T> = {
   cell?: (row: T, index: number) => ReactNode;
   /** Render the same field with mobile controls or layout when needed. */
   mobileCell?: DataTableColumn<T>["cell"];
+  /** Plain export text for cells rendered as interactive controls or badges. */
+  exportValue?: (row: T) => string | number;
+  /** Include in exports without rendering a table or card column. */
+  exportOnly?: boolean;
+  /** Omit a display-only control from exported data. */
+  excludeFromExport?: boolean;
+  /** Preferred width in points for the PDF export. */
+  pdfWidth?: number;
   className?: string;
   headerClassName?: string;
   /** Truncate long text with hover tooltip (default true for string/number cells). */
@@ -89,6 +97,8 @@ export type DataTableProps<T> = {
   onRefresh?: () => void;
   pagination?: DataTablePaginationProps;
   actions?: (row: T, index: number) => ReactNode;
+  /** Owns the cell when a workflow needs to replace its menu with an editor. */
+  renderActionCell?: (row: T, inline: boolean) => ReactNode;
   actionsHeader?: ReactNode;
   /** Extra classes merged onto the sticky actions column header/cells. */
   actionsClassName?: string;
@@ -151,6 +161,8 @@ export type DataTableProps<T> = {
   exportActions?: TableExportAction[];
   /** Custom export file name prefix */
   exportFilename?: string;
+  /** Whether the exported rows are from a page or an incrementally loaded list. */
+  exportScope?: "page" | "loaded";
   /** Whether the table header sticks to the top during vertical scroll (default true) */
   stickyHeader?: boolean;
   /** Enable arrow keys and j/k row keyboard navigation (default true when rowsInteractive or selectable) */

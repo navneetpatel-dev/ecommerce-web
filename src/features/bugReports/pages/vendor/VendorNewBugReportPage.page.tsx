@@ -18,7 +18,7 @@ export function VendorNewBugReportPage({
         targetVendorId ? PERMISSIONS.BUG_REPORT_MANAGE : VENDOR_SUPPORT_ACCESS
       }
     >
-      <div className={bugReportsPagesStyles.customerNewBugContainer}>
+      <div className={bugReportsPagesStyles.vendorNewBugContainer}>
         <BugReportForm
           targetVendorId={targetVendorId}
           successHref={

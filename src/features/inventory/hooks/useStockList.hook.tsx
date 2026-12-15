@@ -4,7 +4,8 @@ import { useCallback, useState, type ChangeEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { inventoryApi, type StockRow } from "@/shared/api/inventory.api";
 import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
-import type { StockViewer } from "../constants/stockViews";
+import { STOCK_LEVEL_BADGES, type StockViewer } from "../constants/stockViews";
+import { stockProductDetails } from "../utils/stockProductDetails";
 import {
   StockLevelBadge,
   StockProductCell,
@@ -20,6 +21,19 @@ const cells = {
   stockLevel: (row: Record<string, unknown>) => (
     <StockLevelBadge row={row as StockRow} />
   ),
+};
+
+const columnPresentation = {
+  productName: {
+    exportValue: (row: Record<string, unknown>) =>
+      [row.productName, stockProductDetails(row as StockRow)]
+        .filter(Boolean)
+        .join("\n"),
+  },
+  stockLevel: {
+    exportValue: (row: Record<string, unknown>) =>
+      STOCK_LEVEL_BADGES[(row as StockRow).stockLevel].label,
+  },
 };
 
 /** The inventory table of either page: its filters, columns, rows and row actions. */
@@ -80,6 +94,7 @@ export function useStockList(viewer: StockViewer) {
     setVendorId,
     columnKeys: viewer === "admin" ? [...COLUMNS, "sellerName"] : COLUMNS,
     cellOverrides: cells,
+    columnPresentation,
     filters: {
       search,
       level,

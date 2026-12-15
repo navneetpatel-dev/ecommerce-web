@@ -19,8 +19,8 @@ export interface AdminFinanceFiltersProps {
   search: string;
   searchPlaceholder: string;
   onSearchChange: (value: string) => void;
-  vendorId: string;
-  onVendorChange: (value: string) => void;
+  vendorId?: string;
+  onVendorChange?: (value: string) => void;
   from: string;
   to: string;
   onFromChange: (value: string) => void;
@@ -39,7 +39,7 @@ export function AdminFinanceFilters({
   search,
   searchPlaceholder,
   onSearchChange,
-  vendorId,
+  vendorId = "",
   onVendorChange,
   from,
   to,
@@ -120,9 +120,14 @@ export function AdminFinanceFilters({
             />
           </div>
         ) : null}
-        <div>
-          <AdminVendorFilterSelect value={vendorId} onChange={onVendorChange} />
-        </div>
+        {onVendorChange ? (
+          <div>
+            <AdminVendorFilterSelect
+              value={vendorId}
+              onChange={onVendorChange}
+            />
+          </div>
+        ) : null}
       </div>
     </ResponsiveFiltersPanel>
   );

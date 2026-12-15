@@ -6,7 +6,11 @@ import {
   type PermissionKey,
 } from "@/shared/constants/permissions/permissions";
 import { LABELS } from "@/shared/constants/labels";
-import { PlatformListedBadge, productsApi } from "@/features/products";
+import {
+  PlatformListedBadge,
+  productsApi,
+  productStatusExportText,
+} from "@/features/products";
 import { usePendingProducts } from "../../api/analytics/admin.queries";
 import { usePermissions } from "@/shared/hooks/auth/usePermissions.hook";
 import { useAdminProductEditor } from "./useAdminProductEditor.hook";
@@ -16,6 +20,8 @@ import { AdminProductStatusCell } from "../../components/vendors/AdminProductSta
 import type { AdminProductsFiltersProps } from "../../components/vendors/AdminProductsFilters.component";
 import type { AdminDataRow } from "../shared/useAdminDataList.hook";
 import type { AdminListPageModel } from "../../types/shared/adminListPage.types";
+import type { ColumnPresentation } from "../shared/useAdminDataListView.hook";
+import { adminProductListingState } from "../../utils/vendors/adminProductListingState";
 
 export type AdminProductsPageModel = AdminListPageModel & {
   approvePermission: PermissionKey;
@@ -23,7 +29,28 @@ export type AdminProductsPageModel = AdminListPageModel & {
   pendingCount: number;
   filters: AdminProductsFiltersProps;
   cellOverrides: Record<string, (row: AdminDataRow) => ReactNode>;
+  columnPresentation: ColumnPresentation;
   editor: ReturnType<typeof useAdminProductEditor>;
+};
+
+const columnPresentation: ColumnPresentation = {
+  product: {
+    exportValue: (row) =>
+      String(row.name ?? row.productName ?? LABELS.emptyCell),
+  },
+  status: {
+    exportValue: (row) =>
+      productStatusExportText(adminProductListingState(row), "admin"),
+  },
+  listedByPlatform: {
+    exportValue: (row) =>
+      row.listedByPlatform ? LABELS.listedByPlatform : LABELS.emptyCell,
+  },
+  brand: {
+    header: LABELS.productBrand,
+    exportOnly: true,
+    exportValue: (row) => String(row.brand || LABELS.emptyCell),
+  },
 };
 
 export function useAdminProductsPage(): AdminProductsPageModel {
@@ -75,8 +102,10 @@ export function useAdminProductsPage(): AdminProductsPageModel {
       "status",
       "basePrice",
       "listedByPlatform",
+      "brand",
     ],
     cellOverrides,
+    columnPresentation,
     editor,
     showApprovalQueue: hasPermission(PERMISSIONS.PRODUCT_APPROVE),
     pendingCount: pendingProducts?.total ?? 0,

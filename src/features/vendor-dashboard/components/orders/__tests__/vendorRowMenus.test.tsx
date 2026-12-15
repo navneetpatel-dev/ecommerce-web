@@ -3,12 +3,23 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
-import { CommissionMobileCard } from "../../commission/CommissionLedgerTable/CommissionMobileCard.component";
-import { CommissionInvoiceTableRow } from "../../commission/CommissionInvoicesTable/CommissionInvoiceTableRow.component";
+import { CommissionLedgerTable } from "../../commission/CommissionLedgerTable.component";
+import { InlineTableCardActions } from "@/shared/components/DataTable/InlineTableCardActions.component";
+import { TableRowActions } from "@/shared/components/DataTable/TableRowActions.component";
+import { CommissionInvoiceActions } from "../../commission/CommissionInvoicesTable/CommissionInvoiceActions.component";
 import { VendorReturnRestockAction } from "../../returns/VendorReturnsTable/VendorReturnRestockAction.component";
-import { VendorSubOrderCards } from "../VendorOrdersTable/VendorSubOrderCards.component";
-import { useVendorOrdersTable } from "../../../hooks/orders/useVendorOrdersTable.hook";
+import { VendorOrdersTable } from "../VendorOrdersTable.component";
 import type { VendorReturnRowViewModel } from "../../../hooks/returns/useVendorReturnsTablePresentation.hook";
+
+vi.mock("@/shared/components/DataTable/TableScrollShell.component", () => ({
+  TableScrollShell: ({
+    children,
+    desktopOnly,
+  }: {
+    children: React.ReactNode;
+    desktopOnly?: boolean;
+  }) => (desktopOnly ? null : children),
+}));
 
 type User = ReturnType<typeof userEvent.setup>;
 
@@ -16,13 +27,6 @@ async function openMenu(user: User) {
   await user.click(screen.getByRole("button", { name: "More actions" }));
   return screen.getByRole("dialog", { name: "More actions" });
 }
-
-const inTable = (row: React.ReactNode) =>
-  render(
-    <table>
-      <tbody>{row}</tbody>
-    </table>,
-  );
 
 describe("vendor row menus", () => {
   it("downloads a commission invoice from the menu", async () => {
@@ -35,11 +39,10 @@ describe("vendor row menus", () => {
       formattedDate: "1 Jan",
       isDownloading: false,
     };
-    inTable(
-      <CommissionInvoiceTableRow
-        invoice={invoice as never}
-        onDownload={onDownload}
-      />,
+    render(
+      <TableRowActions>
+        <CommissionInvoiceActions invoice={invoice} onDownload={onDownload} />
+      </TableRowActions>,
     );
 
     const menu = await openMenu(user);
@@ -52,28 +55,29 @@ describe("vendor row menus", () => {
     const user = userEvent.setup();
     const status = "PENDING";
     render(
-      <ul>
-        <CommissionMobileCard
-          row={{
-            id: "commission-1",
-            record: { id: "commission-1", status },
-            status,
-            dateLabel: "28 Nov 2026",
-            saleAmountLabel: "₹12,34,56,789.12",
-            rateLabel: "10%",
-            commissionAmountLabel: "₹1,23,45,678.91",
-            gstAmountLabel: "₹22,22,222.20",
-            tdsAmountLabel: "₹1,23,456.79",
-            tdsRateLabel: "—",
+      <InlineTableCardActions>
+        <CommissionLedgerTable
+          commissions={{
+            items: [
+              {
+                id: "commission-1",
+                createdAt: "2026-11-28T00:00:00.000Z",
+                status,
+                saleAmount: 123456789.12,
+                commissionRate: 10,
+                commissionAmount: 12345678.91,
+              },
+            ],
           }}
         />
-      </ul>,
+      </InlineTableCardActions>,
     );
 
-    const trigger = screen.getByRole("button", { name: "More actions" });
+    const cards = screen.getByRole("list");
+    const trigger = within(cards).getByRole("button", { name: "More actions" });
     await user.click(trigger);
     const menu = screen.getByRole("group", { name: "More actions" });
-    const amount = screen.getByText("₹12,34,56,789.12");
+    const amount = within(cards).getByText("₹12,34,56,789.12");
     expect(menu.closest("[data-card-header-actions]")).toContainElement(
       trigger,
     );
@@ -123,38 +127,36 @@ describe("vendor row menus", () => {
     const user = userEvent.setup();
     function Harness() {
       const [updatingId, setUpdatingId] = useState<string | null>(null);
-      const table = useVendorOrdersTable({
-        orders: [
-          {
-            id: "s1",
-            orderId: "order-1",
-            status: "PENDING",
-            subtotal: 650,
-            vendor: {
-              id: "v1",
-              businessName: "Vendor",
-              slug: "vendor",
-              logoUrl: null,
-            },
-          },
-        ],
-        updatingId,
-        statusError: null,
-        statusErrorId: null,
-        onSetUpdatingId: setUpdatingId,
-        onStatusChange: vi.fn(),
-      });
       return (
-        <VendorSubOrderCards
-          rows={table.rows}
-          updatingId={updatingId}
-          renderActions={table.renderActions}
-        />
+        <InlineTableCardActions>
+          <VendorOrdersTable
+            orders={[
+              {
+                id: "s1",
+                orderId: "order-1",
+                status: "PENDING",
+                subtotal: 650,
+                vendor: {
+                  id: "v1",
+                  businessName: "Vendor",
+                  slug: "vendor",
+                  logoUrl: null,
+                },
+              },
+            ]}
+            updatingId={updatingId}
+            statusError={null}
+            statusErrorId={null}
+            onSetUpdatingId={setUpdatingId}
+            onStatusChange={vi.fn()}
+          />
+        </InlineTableCardActions>
       );
     }
     render(<Harness />);
 
-    const trigger = screen.getByRole("button", { name: "More actions" });
+    const cards = screen.getByRole("list");
+    const trigger = within(cards).getByRole("button", { name: "More actions" });
     const headerActions = trigger.closest("[data-card-header-actions]");
     expect(headerActions).toBeInTheDocument();
 
@@ -165,7 +167,9 @@ describe("vendor row menus", () => {
     await user.click(within(menu).getByRole("button", { name: "Update" }));
 
     await waitFor(() => expect(document.activeElement).not.toBe(document.body));
-    expect(headerActions).toHaveClass("col-span-full");
+    expect(
+      within(headerActions as HTMLElement).getByRole("combobox"),
+    ).toHaveFocus();
     await user.click(
       within(headerActions as HTMLElement).getByRole("button", {
         name: "Close",
@@ -174,7 +178,7 @@ describe("vendor row menus", () => {
 
     await waitFor(() =>
       expect(
-        screen.getByRole("button", { name: "More actions" }),
+        within(cards).getByRole("button", { name: "More actions" }),
       ).toHaveFocus(),
     );
   });

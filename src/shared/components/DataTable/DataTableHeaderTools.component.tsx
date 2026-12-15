@@ -29,6 +29,7 @@ interface DataTableHeaderToolsProps<T> extends DataTableHeaderActionsProps {
   exportActions?: TableExportAction[];
   density: TableDensity;
   orderedColumns: DataTableColumn<T>[];
+  exportColumns: DataTableColumn<T>[];
   visibleColumnIds: string[];
   sortedRows: T[];
   sortStates: ColumnSortState[];
@@ -36,6 +37,7 @@ interface DataTableHeaderToolsProps<T> extends DataTableHeaderActionsProps {
   selectedIds: string[];
   getRowId?: (row: T, index: number) => string;
   exportFilename?: string;
+  exportScope?: "page" | "loaded";
   title?: ReactNode;
   handleDensityChange: (density: TableDensity) => void;
   handleVisibleColumnIdsChange: (ids: string[]) => void;
@@ -57,6 +59,7 @@ export function DataTableHeaderTools<T>({
   exportActions,
   density,
   orderedColumns,
+  exportColumns,
   visibleColumnIds,
   sortedRows,
   sortStates,
@@ -64,6 +67,7 @@ export function DataTableHeaderTools<T>({
   selectedIds,
   getRowId,
   exportFilename,
+  exportScope,
   title,
   handleDensityChange,
   handleVisibleColumnIdsChange,
@@ -99,11 +103,12 @@ export function DataTableHeaderTools<T>({
   );
   const tableExport = enableExport && (
     <TableExportDropdown
-      columns={orderedColumns}
+      columns={exportColumns}
       rows={sortedRows}
       selectedIds={selectedIds}
       getRowId={getRowId}
       exportActions={exportActions}
+      exportScope={exportScope}
       filename={
         exportFilename ??
         (typeof title === "string"

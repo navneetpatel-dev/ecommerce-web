@@ -145,6 +145,7 @@ function AdminCashbackOffersContent() {
         enableColumnVisibility
         enableDensityToggle
         enableExport
+        exportFilename="cashback-offers"
         enableSorting
         enableFullscreen
         fetchRowDetail={async (row) =>

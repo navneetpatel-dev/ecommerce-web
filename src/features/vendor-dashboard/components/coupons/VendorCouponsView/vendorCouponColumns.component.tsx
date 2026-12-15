@@ -1,6 +1,7 @@
 import {
   CouponStatusCell,
   couponScopeLabel,
+  couponStatusExportText,
   couponTypeLabel,
   couponValueLabel,
 } from "@/features/admin-dashboard";
@@ -47,6 +48,7 @@ export function buildVendorCouponColumns(): DataTableColumn<Coupon>[] {
       id: "status",
       header: LABELS.status,
       truncate: false,
+      exportValue: couponStatusExportText,
       cell: (row) => <CouponStatusCell coupon={row} />,
     },
     {

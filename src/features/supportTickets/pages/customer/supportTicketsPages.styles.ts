@@ -1,12 +1,9 @@
 export const supportTicketsPagesStyles = {
   skeletonFallback: "h-40 w-full",
-  vendorPageStack: "w-full min-w-0 space-y-8",
   adminPageStack: "w-full min-w-0 space-y-5",
-  vendorTitleStack: "min-w-0 space-y-1.5",
   adminTitleStack: "min-w-0 space-y-1",
   titleHeading:
     "font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl",
-  vendorTitleDescription: "max-w-3xl text-body leading-relaxed text-ink-muted",
   adminTitleDescription: "text-body-sm text-ink-muted",
   customerPageContainer: "storefront-container py-8 md:py-10",
   customerHeaderRow:
@@ -15,6 +12,8 @@ export const supportTicketsPagesStyles = {
   customerHeaderSubtitle: "text-body text-ink-muted",
   customerCreateButton: "shrink-0",
   customerFiltersMargin: "mb-5 max-sm:mb-3",
+  vendorNewTicketContainer: "w-full min-w-0",
+  vendorCreateButton: "shrink-0 gap-2",
   customerNewTicketContainer: "storefront-container py-8 md:py-10",
   errorBox: "border border-line bg-surface-raised px-5 py-10 text-center",
   detailSkeletonMargin: "space-y-3 py-4",

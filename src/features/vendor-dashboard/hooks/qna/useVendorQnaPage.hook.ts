@@ -14,6 +14,12 @@ export function useVendorQnaPage(targetVendorId?: string) {
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [refreshVersion, setRefreshVersion] = useState(0);
+
+  const refresh = () => {
+    setIsLoading(true);
+    setRefreshVersion((version) => version + 1);
+  };
 
   useEffect(() => {
     if (!vendorId) return;
@@ -44,7 +50,7 @@ export function useVendorQnaPage(targetVendorId?: string) {
     return () => {
       cancelled = true;
     };
-  }, [targetVendorId, vendorId]);
+  }, [targetVendorId, vendorId, refreshVersion]);
 
   const handleAnswer = async (questionId: string, answer: string) => {
     setSubmitting(true);
@@ -67,6 +73,7 @@ export function useVendorQnaPage(targetVendorId?: string) {
           return {
             ...q,
             answers: [...answers, answerObj],
+            myAnswer: answerObj,
           };
         }),
       );
@@ -83,10 +90,16 @@ export function useVendorQnaPage(targetVendorId?: string) {
         : productQnaApi.updateAnswer(answerId, { answer }));
       setQuestions((prev) =>
         prev.map((q) => {
-          const hasAnswer = q.answers?.some((a) => a.id === answerId);
+          const hasAnswer =
+            q.myAnswer?.id === answerId ||
+            q.answers?.some((a) => a.id === answerId);
           if (!hasAnswer) return q;
           return {
             ...q,
+            myAnswer:
+              q.myAnswer?.id === answerId
+                ? { ...q.myAnswer, ...updated, answer }
+                : q.myAnswer,
             answers: (q.answers ?? []).map((a) =>
               a.id === answerId ? { ...a, ...updated, answer } : a,
             ),
@@ -103,6 +116,7 @@ export function useVendorQnaPage(targetVendorId?: string) {
     setQuestions((prev) =>
       prev.map((question) => ({
         ...question,
+        myAnswer: question.myAnswer?.id === answerId ? null : question.myAnswer,
         answers: (question.answers ?? []).filter(
           (answer) => answer.id !== answerId,
         ),
@@ -111,6 +125,7 @@ export function useVendorQnaPage(targetVendorId?: string) {
   };
 
   return {
+    refresh,
     questions,
     handleDeleteAnswer,
     isLoading: vendorId ? isLoading : false,

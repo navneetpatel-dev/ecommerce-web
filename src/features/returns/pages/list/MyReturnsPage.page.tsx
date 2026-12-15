@@ -7,11 +7,16 @@ import { PATHS } from "@/shared/constants/paths/paths";
 import { LABELS } from "@/shared/constants/labels";
 import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.component";
 import { InfiniteLoadMore } from "@/shared/components/DataTable/InfiniteLoadMore.component";
+import { CustomerListExport } from "@/shared/components/DataTable/CustomerListExport.component";
 import { flattenPages } from "@/shared/api/client/pagination";
 import { useMyReturns } from "../../api/returns/returns.queries";
 import { ReturnQuickView } from "../../components/detail/ReturnQuickView.component";
 import { ReturnRequestCard } from "../../components/list/ReturnRequestCard.component";
 import { returnsPageStyles as styles } from "./returnsPage.styles";
+import {
+  customerReturnExportColumns,
+  fetchCustomerReturnExportPage,
+} from "../../utils/list/customerReturnExport";
 
 export function MyReturnsPage() {
   const {
@@ -32,6 +37,14 @@ export function MyReturnsPage() {
       <header className={styles.header}>
         <h1 className={styles.title}>{LABELS.returnsPageTitle}</h1>
         <p className={styles.subtitle}>{LABELS.returnsPageDescription}</p>
+        <CustomerListExport
+          columns={customerReturnExportColumns}
+          filename="my-returns"
+          fetchPage={fetchCustomerReturnExportPage}
+          rows={returns}
+          totalRows={data?.pages[0]?.total}
+          disabled={isLoading || isError}
+        />
       </header>
 
       {isLoading ? (

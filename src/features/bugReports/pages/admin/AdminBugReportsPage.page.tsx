@@ -62,6 +62,7 @@ function AdminBugReportsContent() {
         }
         reports={reports}
         detailHref={PATHS.admin.bugReport}
+        exportFilename="bug-reports"
         isLoading={query.isLoading}
         isError={query.isError}
         errorMessage={

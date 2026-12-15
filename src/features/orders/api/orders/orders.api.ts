@@ -66,6 +66,10 @@ export const subOrdersApi = {
       search?: string;
       status?: string;
       vendorId?: string;
+      paymentStatus?: string;
+      paymentMethod?: string;
+      createdFrom?: string;
+      createdTo?: string;
       /** Only the parts still to be shipped or cancelled. */
       open?: boolean;
     },
@@ -76,6 +80,12 @@ export const subOrdersApi = {
     });
     if (filters?.search?.trim()) params.set("search", filters.search.trim());
     if (filters?.status?.trim()) params.set("status", filters.status.trim());
+    if (filters?.paymentStatus)
+      params.set("paymentStatus", filters.paymentStatus);
+    if (filters?.paymentMethod)
+      params.set("paymentMethod", filters.paymentMethod);
+    if (filters?.createdFrom) params.set("createdFrom", filters.createdFrom);
+    if (filters?.createdTo) params.set("createdTo", filters.createdTo);
     if (filters?.open) params.set("open", "true");
     // Platform only: one seller's parts (a seller's own requests are already scoped).
     if (filters?.vendorId) params.set("vendorId", filters.vendorId);

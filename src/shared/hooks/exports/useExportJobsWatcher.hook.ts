@@ -35,11 +35,15 @@ export function useExportJobsWatcher() {
   const activeJobIdsKey = activeJobIds.join(",");
 
   async function handleCompleted(jobId: string) {
+    const isTracked = () =>
+      useExportJobsStore.getState().jobs.some((job) => job.jobId === jobId);
+    if (!isTracked()) return;
     updateJob(jobId, { status: "COMPLETED", progressPercent: 100 });
     if (downloadedRef.current.has(jobId)) return; // guards against a duplicate download if both the socket and a poll observe completion
     downloadedRef.current.add(jobId);
     try {
       const { url } = await exportJobsApi.downloadUrl(jobId);
+      if (!isTracked()) return;
       const a = document.createElement("a");
       a.href = url;
       a.click();

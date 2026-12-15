@@ -23,6 +23,8 @@ import { AdminSelectFilterField } from "../../shared/AdminSelectFilterField.comp
 import { adminHeaderLayoutStyles as styles } from "../../../styles/shared/adminHeaderLayout.styles";
 
 export type AdminOrdersFiltersProps = {
+  idPrefix?: string;
+  searchPlaceholder?: string;
   search: string;
   status: string;
   paymentStatus?: string;
@@ -52,6 +54,8 @@ const PAYMENT_METHOD_OPTIONS = [
 ] as const;
 
 export function AdminOrdersFilters({
+  idPrefix = "admin-orders-filter",
+  searchPlaceholder = LABELS.searchOrdersPlaceholder,
   search,
   status,
   paymentStatus = "",
@@ -84,9 +88,9 @@ export function AdminOrdersFilters({
 
   const searchBar = (
     <ResponsiveSearchBar
-      id="admin-orders-filter-search"
+      id={`${idPrefix}-search`}
       value={search}
-      placeholder={LABELS.searchOrdersPlaceholder}
+      placeholder={searchPlaceholder}
       onChange={responsive.handleSearchInputChange}
       onClear={responsive.handleSearchClear}
       onOpenMobileFilters={responsive.handleOpenMobileSheet}
@@ -115,22 +119,22 @@ export function AdminOrdersFilters({
                 to={createdTo}
                 onFromChange={onCreatedFromChange}
                 onToChange={onCreatedToChange}
-                fromId="admin-orders-filter-from"
-                toId="admin-orders-filter-to"
+                fromId={`${idPrefix}-from`}
+                toId={`${idPrefix}-to`}
                 layout="inline"
               />
             ) : null}
 
             <FormFieldFrame
               label={LABELS.orderStatus}
-              htmlFor="admin-orders-filter-status"
+              htmlFor={`${idPrefix}-status`}
             >
               <Select
                 value={status || ALL_STATUSES_VALUE}
                 onValueChange={handleStatusChange}
               >
                 <SelectTrigger
-                  id="admin-orders-filter-status"
+                  id={`${idPrefix}-status`}
                   className={styles.filterSelectTrigger}
                 >
                   <SelectValue />
@@ -143,7 +147,7 @@ export function AdminOrdersFilters({
 
             {onPaymentStatusChange ? (
               <AdminSelectFilterField
-                id="admin-orders-filter-payment-status"
+                id={`${idPrefix}-payment-status`}
                 label="Payment Status"
                 value={paymentStatus}
                 allLabel="All Payment Statuses"
@@ -154,7 +158,7 @@ export function AdminOrdersFilters({
 
             {onPaymentMethodChange ? (
               <AdminSelectFilterField
-                id="admin-orders-filter-payment-method"
+                id={`${idPrefix}-payment-method`}
                 label="Payment Method"
                 value={paymentMethod}
                 allLabel="All Methods"

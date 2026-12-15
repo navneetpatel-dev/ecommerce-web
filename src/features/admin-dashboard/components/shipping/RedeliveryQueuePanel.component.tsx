@@ -23,6 +23,7 @@ const columns: DataTableColumn<PendingRedelivery>[] = [
     id: "status",
     header: LABELS.status,
     cell: (row) => <StatusBadge status={row.status} />,
+    exportValue: (row) => row.status.replace(/_/g, " "),
   },
   {
     id: "attempts",
@@ -81,6 +82,8 @@ export function RedeliveryQueuePanel({
         pagination={list.pagination}
         emptyMessage={LABELS.redeliveryQueueEmpty}
         tableId="admin-redelivery-queue"
+        enableExport
+        exportFilename="admin-redelivery-queue"
         enableColumnVisibility
         enableDensityToggle
       />

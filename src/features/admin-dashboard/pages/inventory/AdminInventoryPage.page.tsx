@@ -29,6 +29,7 @@ export function AdminInventoryPage() {
         permission={PERMISSIONS.PRODUCT_MANAGE}
         load={stock.load}
         columnKeys={stock.columnKeys}
+        columnPresentation={stock.columnPresentation}
         cellOverrides={stock.cellOverrides}
         actions={stock.actions}
         hideTitle

@@ -21,6 +21,7 @@ export function RtoQueueExport({
       totalRows={list.pagination.total}
       disabled={exporting || list.invalidFilters || !list.pagination.total}
       filename="admin-rto-queue"
+      exportScope="matching"
       onExport={exportRows}
     />
   );

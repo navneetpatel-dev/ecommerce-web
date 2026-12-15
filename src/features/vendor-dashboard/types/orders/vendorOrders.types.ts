@@ -1,5 +1,6 @@
 import type {
   Address,
+  Order,
   OrderItem,
   Shipment,
   VendorInfo,
@@ -21,6 +22,9 @@ export interface VendorSubOrder {
   /** Parent order id — the backend returns a flat list of sub-orders, each carrying its own orderId. */
   orderId: string;
   orderReference?: string | null;
+  order?: Partial<
+    Pick<Order, "paymentStatus" | "paymentMethod" | "createdAt">
+  > | null;
   vendor: VendorInfo;
   subtotal: number;
   status: string;

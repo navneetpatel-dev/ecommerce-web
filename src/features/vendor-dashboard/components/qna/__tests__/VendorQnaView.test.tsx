@@ -1,4 +1,5 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { VendorQnaView } from "../VendorQnaView.component";
 import type { ProductQuestion } from "@/shared/api/types";
@@ -17,27 +18,40 @@ const mockQuestions: ProductQuestion[] = [
   },
 ];
 
+async function openAction(name: string) {
+  const user = userEvent.setup();
+  const table = screen.getByRole("table", { name: "Questions & Answers" });
+  await user.click(within(table).getByRole("button", { name: "More actions" }));
+  await user.click(screen.getByRole("button", { name }));
+  return within(screen.getByRole("dialog"));
+}
+
 describe("VendorQnaView", () => {
-  it("renders questions and allows opening answer dialog and submitting answer", () => {
+  it("renders questions and allows opening answer dialog and submitting answer", async () => {
     const handleAnswer = vi.fn().mockResolvedValue(undefined);
 
     render(<VendorQnaView questions={mockQuestions} onAnswer={handleAnswer} />);
 
     expect(screen.getByText("Questions & Answers")).toBeInTheDocument();
-    expect(screen.getByText("Premium Wireless Headphones")).toBeInTheDocument();
     expect(
-      screen.getByText("Does it support active noise cancellation?"),
+      within(screen.getByRole("table")).getByText(
+        "Premium Wireless Headphones",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("table")).getByText(
+        "Does it support active noise cancellation?",
+      ),
     ).toBeInTheDocument();
 
-    const answerBtn = screen.getByRole("button", { name: "Answer" });
-    fireEvent.click(answerBtn);
+    const dialog = await openAction("Answer");
 
-    const textarea = screen.getByRole("textbox");
+    const textarea = dialog.getByRole("textbox");
     fireEvent.change(textarea, {
       target: { value: "Yes, it supports hybrid active noise cancellation." },
     });
 
-    const submitBtn = screen.getByRole("button", { name: "Submit answer" });
+    const submitBtn = dialog.getByRole("button", { name: "Submit answer" });
     fireEvent.click(submitBtn);
 
     expect(handleAnswer).toHaveBeenCalledWith(
@@ -46,7 +60,7 @@ describe("VendorQnaView", () => {
     );
   });
 
-  it("renders existing vendor answer and allows editing", () => {
+  it("renders existing vendor answer and allows editing", async () => {
     const handleUpdateAnswer = vi.fn().mockResolvedValue(undefined);
     const questionsWithAnswer: ProductQuestion[] = [
       {
@@ -73,20 +87,23 @@ describe("VendorQnaView", () => {
       />,
     );
 
-    expect(screen.getByText("Your Answer:")).toBeInTheDocument();
-    expect(screen.getByText("Initial vendor answer text")).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("table")).getByText("Your Answer:"),
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("table")).getByText("Initial vendor answer text"),
+    ).toBeInTheDocument();
 
-    const editBtn = screen.getByRole("button", { name: "Edit Answer" });
-    fireEvent.click(editBtn);
+    const dialog = await openAction("Edit Answer");
 
-    const textarea = screen.getByRole("textbox");
+    const textarea = dialog.getByRole("textbox");
     expect(textarea).toHaveValue("Initial vendor answer text");
 
     fireEvent.change(textarea, {
       target: { value: "Updated vendor answer text" },
     });
 
-    const submitBtn = screen.getByRole("button", { name: "Submit answer" });
+    const submitBtn = dialog.getByRole("button", { name: "Submit answer" });
     fireEvent.click(submitBtn);
 
     expect(handleUpdateAnswer).toHaveBeenCalledWith(

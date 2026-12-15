@@ -78,6 +78,10 @@ export { ProductStatusBadge } from "./components/status/ProductStatusBadge.compo
 export { ProductListingNotes } from "./components/status/ProductListingNotes.component";
 export { ProductStatusSummary } from "./components/status/ProductStatusSummary.component";
 export { ProductAboveMrpNote } from "./components/status/ProductAboveMrpNote.component";
+export {
+  listingNotes,
+  productStatusExportText,
+} from "./utils/status/listingNotes";
 export { keepsLastItem } from "./utils/product-editor/listingRules";
 export { useDirtyFormHandlers } from "./hooks/product-editor/useDirtyFormHandlers.hook";
 

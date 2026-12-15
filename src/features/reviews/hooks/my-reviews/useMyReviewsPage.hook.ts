@@ -16,6 +16,7 @@ export function useMyReviewsPage() {
 
   return {
     reviews: flattenPages(reviewsQuery.data),
+    total: reviewsQuery.data?.pages[0]?.total,
     isLoading: reviewsQuery.isLoading,
     isError: reviewsQuery.isError,
     error: reviewsQuery.error,

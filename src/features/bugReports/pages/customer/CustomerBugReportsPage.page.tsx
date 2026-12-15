@@ -3,12 +3,16 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { Button } from "@/shared/components/ui/button";
+import { ButtonGroup } from "@/shared/components/ui/button-group";
+import { CustomerListExport } from "@/shared/components/DataTable/CustomerListExport.component";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { SupportAuthGate } from "@/features/supportTickets";
 import { useMyBugReportsInfinite } from "../../api/list/bugReports.queries";
+import { bugReportsApi } from "../../api/list/bugReports.api";
+import { customerBugExportColumns } from "../../utils/list/customerBugExport";
 import { BugReportCardList } from "../../components/list/BugReportCardList.component";
 import {
   BugReportFilters,
@@ -35,12 +39,15 @@ export function CustomerBugReportsPage() {
 
 function CustomerBugReportsContent() {
   const filters = useBugFiltersFromUrl();
-  const query = useMyBugReportsInfinite({
+  const listFilters = {
     search: filters.search,
     status: filters.status,
     severity: filters.severity,
-  });
+  };
+  const query = useMyBugReportsInfinite(listFilters);
   const reports = query.data?.pages.flatMap((p) => p.items) ?? [];
+  const fetchExportPage = (cursor: string | null) =>
+    bugReportsApi.listMine({ ...listFilters, cursor });
 
   return (
     <div className={bugReportsPagesStyles.customerPageContainer}>
@@ -53,9 +60,21 @@ function CustomerBugReportsContent() {
             {LABELS.bugReportsPageDescription}
           </p>
         </div>
-        <Button asChild className={bugReportsPagesStyles.customerCreateButton}>
-          <Link href={PATHS.bugReportNew}>{LABELS.reportABug}</Link>
-        </Button>
+        <ButtonGroup>
+          <CustomerListExport
+            columns={customerBugExportColumns}
+            filename="my-bug-reports"
+            fetchPage={fetchExportPage}
+            rows={reports}
+            disabled={query.isLoading || query.isError}
+          />
+          <Button
+            asChild
+            className={bugReportsPagesStyles.customerCreateButton}
+          >
+            <Link href={PATHS.bugReportNew}>{LABELS.reportABug}</Link>
+          </Button>
+        </ButtonGroup>
       </header>
 
       <div className={bugReportsPagesStyles.customerFiltersMargin}>

@@ -1,20 +1,16 @@
 "use client";
 
+import { Receipt } from "lucide-react";
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
 import { DisabledActionHint } from "@/shared/components/forms/DisabledActionHint.component";
 import { Button } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
 import { LABELS } from "@/shared/constants/labels";
 import { ReportExportButtons, ReportExportStatus } from "@/features/reports";
-import { dateRangeToolbarStyles } from "@/shared/styles/forms/dateRangeToolbar.styles";
+import { reportPanelStyles as styles } from "@/shared/styles/forms/reportPanel.styles";
 import { useVendorSettlementReportPanel } from "../../hooks/payouts/useVendorSettlementReportPanel.hook";
 import { SettlementSummaryDl } from "./VendorSettlementReportPanel/SettlementSummaryDl.component";
-import {
-  SETTLEMENT_HINT_CONTAINER,
-  SETTLEMENT_MESSAGE_MUTED,
-  SETTLEMENT_PANEL_SECTION,
-  SETTLEMENT_PANEL_TITLE,
-} from "../../styles/payouts/vendorSettlementReportPanel.styles";
+import { SETTLEMENT_MESSAGE_MUTED } from "../../styles/payouts/vendorSettlementReportPanel.styles";
 
 export function VendorSettlementReportPanel({
   targetVendorId,
@@ -46,30 +42,33 @@ export function VendorSettlementReportPanel({
       : "";
 
   return (
-    <section className={SETTLEMENT_PANEL_SECTION}>
-      <h2 className={SETTLEMENT_PANEL_TITLE}>{LABELS.settlementReports}</h2>
-      <div className={dateRangeToolbarStyles.toolbar}>
-        <DateRangeFields
-          from={from}
-          to={to}
-          onFromChange={setFrom}
-          onToChange={setTo}
-          fromId="vendor-report-from"
-          toId="vendor-report-to"
-          disabled={controlsDisabled}
-          disabledHint={filterHint}
-          className={dateRangeToolbarStyles.dateFields}
-        />
-        <div className={dateRangeToolbarStyles.actions}>
-          <ButtonGroup
-            align="start"
-            className={dateRangeToolbarStyles.compactActionGroup}
-          >
+    <section className={styles.container}>
+      <header className={styles.header}>
+        <div className={styles.headerLeft}>
+          <div className={styles.iconWrapper}>
+            <Receipt className={styles.icon} aria-hidden />
+          </div>
+          <h2 className={styles.title}>{LABELS.settlementReports}</h2>
+        </div>
+      </header>
+      <div className={styles.filterCard}>
+        <div className={styles.filterFlex}>
+          <DateRangeFields
+            from={from}
+            to={to}
+            onFromChange={setFrom}
+            onToChange={setTo}
+            fromId="vendor-report-from"
+            toId="vendor-report-to"
+            disabled={controlsDisabled}
+            disabledHint={filterHint}
+          />
+          <ButtonGroup align="start" className={styles.buttonGroup}>
             <DisabledActionHint
               disabled={isLoadDisabled}
               message={loadButtonHint}
               block
-              className={SETTLEMENT_HINT_CONTAINER}
+              className={styles.buttonHintWrapper}
             >
               <Button
                 type="button"

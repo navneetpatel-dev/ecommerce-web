@@ -25,6 +25,7 @@ export type DataTableMobileCardsProps<T> = {
   selectable?: boolean;
   selectedIds?: string[];
   onToggleSelectRow?: (rowId: string) => void;
+  renderActionCell?: (row: T, inline: boolean) => ReactNode;
   actions?: (row: T, index: number) => ReactNode;
   showViewButton?: boolean;
   onActivateRow: (row: T, index: number) => void;
@@ -44,13 +45,15 @@ export function DataTableMobileCards<T>({
   selectedIds,
   onToggleSelectRow,
   actions,
+  renderActionCell,
   showViewButton = true,
   onActivateRow,
   onRowKeyDown,
 }: DataTableMobileCardsProps<T>) {
   const expandActions = useInlineTableCardActions();
   const mobileColumns = columns.filter((column) => !column.hideOnMobile);
-  const hasActions = Boolean(actions) || (showViewButton && rowsInteractive);
+  const hasActions =
+    Boolean(renderActionCell || actions) || (showViewButton && rowsInteractive);
 
   return (
     <ul className={dataTableMobileStyles.list}>
@@ -102,7 +105,9 @@ export function DataTableMobileCards<T>({
           <DataTableCardHeader primary={primary} statuses={statuses} />
         );
         const fields = <DataTableCardFields fields={[...metrics, ...facts]} />;
-        const rowMenu = hasActions ? (
+        const rowMenu = renderActionCell ? (
+          renderActionCell(row, inline)
+        ) : hasActions ? (
           <TableRowActions inline={inline}>
             {showViewButton && rowsInteractive ? (
               <RowActionButton

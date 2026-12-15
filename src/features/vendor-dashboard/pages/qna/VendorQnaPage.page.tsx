@@ -11,6 +11,7 @@ export function VendorQnaPage({
   const {
     questions,
     isLoading,
+    refresh,
     loadError,
     submitting,
     handleAnswer,
@@ -29,6 +30,7 @@ export function VendorQnaPage({
       <VendorQnaView
         questions={questions}
         isLoading={isLoading}
+        onRefresh={refresh}
         embedded={Boolean(targetVendorId)}
         loadError={loadError}
         submitting={submitting}

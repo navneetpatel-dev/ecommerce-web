@@ -3,7 +3,11 @@
 import { useCallback } from "react";
 import { exportJobsApi } from "@/shared/api/exports/exportJobs.api";
 import { useExportJobsStore } from "@/shared/stores/exports/exportJobs.store";
+import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import { LABELS } from "@/shared/constants/labels";
+import { ERROR_CODES } from "@/shared/constants/http/errors";
+import { isApiErrorCode } from "@/shared/types/apiError.types";
+import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 
 export function useExportJobsTray() {
   const jobs = useExportJobsStore((s) => s.jobs);
@@ -29,9 +33,11 @@ export function useExportJobsTray() {
 
   const handleDownload = useCallback(
     (jobId: string) => {
+      const ownerId = useAuthStore.getState().currentUser?.id;
       void exportJobsApi
         .downloadUrl(jobId)
         .then(({ url }) => {
+          if (useAuthStore.getState().currentUser?.id !== ownerId) return;
           const a = document.createElement("a");
           a.href = url;
           a.click();
@@ -45,17 +51,16 @@ export function useExportJobsTray() {
           // `handleDismiss` does: worst case, the job asks to be seen again.
           void exportJobsApi.acknowledge(jobId).catch(() => undefined);
         })
-        .catch(() => {
-          // This is the manual Download button's own failure path — a
-          // separate bug from the one Step 17's handleCompleted already
-          // guards against (the *automatic* download that fires the
-          // instant a live job completes). An earlier draft of this
-          // function had `.catch(() => undefined)` here: a user explicitly
-          // clicking Download, having it fail, and getting *zero*
-          // feedback — no error, no retry indication, the button just
-          // silently does nothing. Same fix, same label, applied to the
-          // path that was actually missing it.
-          updateJob(jobId, { errorMessage: LABELS.exportDownloadLinkFailed });
+        .catch((err: unknown) => {
+          const fallback = LABELS.exportDownloadLinkFailed;
+          updateJob(jobId, {
+            errorMessage: isApiErrorCode(
+              err,
+              ERROR_CODES.EXPORT_REPORT_FILE_UNAVAILABLE,
+            )
+              ? getApiErrorMessage(err, fallback)
+              : fallback,
+          });
         });
     },
     [updateJob],

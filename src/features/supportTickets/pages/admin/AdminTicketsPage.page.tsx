@@ -62,6 +62,7 @@ function AdminTicketsContent() {
         }
         tickets={tickets}
         detailHref={PATHS.admin.supportTicket}
+        exportFilename="support-tickets"
         isLoading={query.isLoading}
         isError={query.isError}
         errorMessage={

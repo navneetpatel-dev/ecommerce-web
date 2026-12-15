@@ -14,6 +14,12 @@ export function useVendorReviewsPage(targetVendorId?: string) {
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [refreshVersion, setRefreshVersion] = useState(0);
+
+  const refresh = () => {
+    setIsLoading(true);
+    setRefreshVersion((version) => version + 1);
+  };
 
   useEffect(() => {
     if (!vendorId) return;
@@ -44,7 +50,7 @@ export function useVendorReviewsPage(targetVendorId?: string) {
     return () => {
       cancelled = true;
     };
-  }, [targetVendorId, vendorId]);
+  }, [targetVendorId, vendorId, refreshVersion]);
 
   const handleRespond = async (reviewId: string, response: string) => {
     setSubmitting(true);
@@ -88,6 +94,7 @@ export function useVendorReviewsPage(targetVendorId?: string) {
   };
 
   return {
+    refresh,
     reviews,
     isLoading: vendorId ? isLoading : false,
     loadError,

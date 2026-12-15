@@ -38,3 +38,39 @@ export function listingNotes(
 /** A listing that says it is on sale but cannot be bought. */
 export const isOffSale = ({ status, offSaleReason }: ListingState): boolean =>
   status === PRODUCT_STATUS.LIVE && Boolean(offSaleReason);
+
+export function aboveMrpNote(all = false, count = 0): string | undefined {
+  if (all) return LABELS.aboveMrpAll;
+  return count === 0 ? undefined : formatLabel(LABELS.aboveMrpSome, { count });
+}
+
+export function rejectionNote(
+  status?: string | null,
+  note?: string | null,
+): string | undefined {
+  if (status === PRODUCT_STATUS.REJECTED && note) {
+    return formatLabel(LABELS.productRejectedBecause, { note });
+  }
+  return undefined;
+}
+
+export function productStatusExportText(
+  state: ListingState & {
+    aboveMrp?: boolean;
+    aboveMrpVariants?: number;
+    rejectionNote?: string | null;
+  },
+  viewer: ListingViewer,
+): string {
+  const status = isOffSale(state)
+    ? LABELS.listingOffSale
+    : state.status.replace(/_/g, " ") || LABELS.emptyCell;
+  return [
+    status,
+    ...listingNotes(state, viewer),
+    rejectionNote(state.status, state.rejectionNote),
+    aboveMrpNote(state.aboveMrp, state.aboveMrpVariants),
+  ]
+    .filter(Boolean)
+    .join("\n");
+}

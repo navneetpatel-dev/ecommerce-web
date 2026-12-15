@@ -9,6 +9,7 @@ export function useRecoverExportJobs() {
   const trackJob = useExportJobsStore((s) => s.trackJob);
   const authBootstrapped = useAuthStore((s) => s.authBootstrapped);
   const accessToken = useAuthStore((s) => s.accessToken);
+  const userId = useAuthStore((s) => s.currentUser?.id);
 
   useEffect(() => {
     // Same reasoning as `useCart`'s `enabled: authBootstrapped`: the access
@@ -32,7 +33,8 @@ export function useRecoverExportJobs() {
     void exportJobsApi
       .list()
       .then((jobs) => {
-        if (cancelled) return;
+        if (cancelled || useAuthStore.getState().currentUser?.id !== userId)
+          return;
         for (const job of jobs) {
           if (job.status === "QUEUED" || job.status === "PROCESSING") {
             // Still running — re-enter the normal live-progress path, seeded
@@ -84,5 +86,5 @@ export function useRecoverExportJobs() {
     // seeds from the server's *current* state, so a re-run re-syncs instead of
     // duplicating — and it's what makes recovery work after signing in on a
     // page that was first loaded as a guest.
-  }, [authBootstrapped, accessToken, trackJob]);
+  }, [authBootstrapped, accessToken, trackJob, userId]);
 }

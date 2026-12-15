@@ -65,6 +65,11 @@ describe("the inventory list", () => {
       sellerName: "Kettle House",
     });
     expect(result.current.columnKeys).toContain("sellerName");
+    const { productName, stockLevel } = result.current.columnPresentation;
+    expect(productName.exportValue(page.items[0]!)).toBe(
+      "Steel Kettle\nKTL-15 · Size: 1.5 L · Live",
+    );
+    expect(stockLevel.exportValue(page.items[0]!)).toBe(LABELS.stockLevelOut);
   });
 
   it("has no seller column on the vendor's own page", () => {

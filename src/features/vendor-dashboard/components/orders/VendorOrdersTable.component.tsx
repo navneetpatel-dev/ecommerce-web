@@ -1,24 +1,28 @@
 "use client";
 
-import {
-  Table,
-  TableHeader,
-  TableRow,
-  TableHead,
-} from "@/shared/components/ui/table";
-import { TableScrollShell } from "@/shared/components/DataTable/TableScrollShell.component";
 import { LABELS } from "@/shared/constants/labels";
-import type { VendorSubOrder } from "../../types/orders/vendorOrders.types";
-import { VendorSubOrderCards } from "./VendorOrdersTable/VendorSubOrderCards.component";
-import { VendorOrdersTableBody } from "./VendorOrdersTable/VendorOrdersTableBody.component";
+import type { DataTableProps } from "@/shared/types/data-table/types";
+import type {
+  SubOrderRow,
+  VendorSubOrder,
+} from "../../types/orders/vendorOrders.types";
 import { useVendorOrdersTable } from "../../hooks/orders/useVendorOrdersTable.hook";
-import { VENDOR_ORDERS_TABLE_STYLES } from "../../styles/orders/vendorOrdersTable.styles";
+import { VendorDataTable } from "../shared/VendorDataTable.component";
+import { vendorOrderColumns } from "./VendorOrdersTable/vendorOrderColumns";
 
 export type { VendorSubOrder } from "../../types/orders/vendorOrders.types";
 
-interface VendorOrdersTableProps {
+interface VendorOrdersTableProps extends Pick<
+  DataTableProps<SubOrderRow>,
+  | "loading"
+  | "refreshing"
+  | "error"
+  | "onRefresh"
+  | "pagination"
+  | "emptyMessage"
+> {
   targetVendorId?: string;
-  orders: VendorSubOrder[];
+  orders?: VendorSubOrder[];
   updatingId: string | null;
   statusError: string | null;
   statusErrorId: string | null;
@@ -26,18 +30,20 @@ interface VendorOrdersTableProps {
   onStatusChange: (id: string, status: string, trackingId?: string) => void;
 }
 
-/** Vendor order management table with inline status updates. */
-export function VendorOrdersTable(props: VendorOrdersTableProps) {
-  const {
-    targetVendorId,
-    orders,
-    updatingId,
-    statusError,
-    statusErrorId,
-    onSetUpdatingId,
-    onStatusChange,
-  } = props;
-  const { rows, isEmpty, renderActions } = useVendorOrdersTable({
+const emptyOrders: VendorSubOrder[] = [];
+const getOrderId = (row: SubOrderRow) => row.subOrder.id;
+
+export function VendorOrdersTable({
+  targetVendorId,
+  orders = emptyOrders,
+  updatingId,
+  statusError,
+  statusErrorId,
+  onSetUpdatingId,
+  onStatusChange,
+  ...table
+}: VendorOrdersTableProps) {
+  const { rows, renderActions } = useVendorOrdersTable({
     orders,
     updatingId,
     statusError,
@@ -45,69 +51,24 @@ export function VendorOrdersTable(props: VendorOrdersTableProps) {
     onSetUpdatingId,
     onStatusChange,
   });
-
-  if (isEmpty) {
-    return (
-      <div className={VENDOR_ORDERS_TABLE_STYLES.root}>
-        <div className={VENDOR_ORDERS_TABLE_STYLES.emptyState}>
-          {LABELS.noOrdersFound}
-        </div>
-      </div>
+  const renderActionCell = ({ subOrder }: SubOrderRow, inline: boolean) =>
+    renderActions(
+      subOrder.id,
+      subOrder.status,
+      Boolean(subOrder.taxInvoiceNumber),
+      inline,
     );
-  }
 
   return (
-    <div className={VENDOR_ORDERS_TABLE_STYLES.root} data-row-focus-scope="">
-      {/* Below lg: card list */}
-      <VendorSubOrderCards
-        targetVendorId={targetVendorId}
-        rows={rows}
-        updatingId={updatingId}
-        renderActions={renderActions}
-      />
-
-      {/* lg+: scroll + pinned actions */}
-      <TableScrollShell desktopOnly>
-        <Table
-          scrollContainer={false}
-          className={VENDOR_ORDERS_TABLE_STYLES.tableLayout}
-        >
-          <TableHeader>
-            <TableRow>
-              <TableHead className={VENDOR_ORDERS_TABLE_STYLES.cellData}>
-                {LABELS.ordersColumnOrder}
-              </TableHead>
-              <TableHead className={VENDOR_ORDERS_TABLE_STYLES.cellData}>
-                {LABELS.ordersColumnItems}
-              </TableHead>
-              <TableHead className={VENDOR_ORDERS_TABLE_STYLES.cellData}>
-                {LABELS.subtotal}
-              </TableHead>
-              <TableHead className={VENDOR_ORDERS_TABLE_STYLES.cellData}>
-                {LABELS.status}
-              </TableHead>
-              <TableHead className={VENDOR_ORDERS_TABLE_STYLES.cellData}>
-                {LABELS.delivery}
-              </TableHead>
-              <TableHead className={VENDOR_ORDERS_TABLE_STYLES.cellData}>
-                {LABELS.returnPickup}
-              </TableHead>
-              <TableHead className={VENDOR_ORDERS_TABLE_STYLES.headActions}>
-                {LABELS.actions}
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <VendorOrdersTableBody
-            targetVendorId={targetVendorId}
-            rows={rows}
-            updatingId={updatingId}
-            statusError={statusError}
-            statusErrorId={statusErrorId}
-            onSetUpdatingId={onSetUpdatingId}
-            onStatusChange={onStatusChange}
-          />
-        </Table>
-      </TableScrollShell>
-    </div>
+    <VendorDataTable
+      {...table}
+      ariaLabel={LABELS.orders}
+      tableId="vendor-orders"
+      exportFilename="vendor-orders"
+      columns={vendorOrderColumns(targetVendorId)}
+      rows={rows}
+      getRowId={getOrderId}
+      renderActionCell={renderActionCell}
+    />
   );
 }

@@ -9,12 +9,18 @@ import { useUrlFilterParams } from "@/shared/hooks/navigation/useUrlFilterParams
 import { VendorReturnPhotosCell } from "@/features/vendor-dashboard";
 import { buildReturnRowActions } from "../../utils/returns/returnRowActions";
 import type { AdminDataRow } from "../shared/useAdminDataList.hook";
+import type { ColumnPresentation } from "../shared/useAdminDataListView.hook";
 import type { AdminListPageModel } from "../../types/shared/adminListPage.types";
 import type { AdminReturnsFiltersProps } from "../../components/returns/AdminReturnsFilters.component";
 
 export type AdminReturnsPageModel = AdminListPageModel & {
   filters: AdminReturnsFiltersProps;
   cellOverrides: Record<string, (row: AdminDataRow) => ReactNode>;
+  columnPresentation: ColumnPresentation;
+};
+
+const returnColumnPresentation: ColumnPresentation = {
+  photoCount: { exportValue: (row) => Number(row.photoCount ?? 0) },
 };
 
 type ReturnFilterKey =
@@ -79,6 +85,7 @@ export function useAdminReturnsPage(): AdminReturnsPageModel {
     load,
     actions,
     fetchDetail,
+    columnPresentation: returnColumnPresentation,
     cellOverrides: {
       photoCount: (row) => (
         <VendorReturnPhotosCell

@@ -27,6 +27,9 @@ export const SERVER_API_ORIGIN = (
  */
 export const CLIENT_API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
+/** Generate report files directly in local development, where S3 is optional. */
+export const USE_DIRECT_REPORT_EXPORTS = process.env.NODE_ENV === "development";
+
 /** Use the API origin when configured and the same-origin socket rewrite otherwise. */
 export const SOCKET_BASE_URL = CLIENT_API_BASE_URL || undefined;
 

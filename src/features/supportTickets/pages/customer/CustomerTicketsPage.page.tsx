@@ -3,11 +3,15 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Button } from "@/shared/components/ui/button";
+import { ButtonGroup } from "@/shared/components/ui/button-group";
+import { CustomerListExport } from "@/shared/components/DataTable/CustomerListExport.component";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { useMyTicketsInfinite } from "../../api/list/supportTickets.queries";
+import { supportTicketsApi } from "../../api/list/supportTickets.api";
+import { customerTicketExportColumns } from "../../utils/list/customerTicketExport";
 import { SupportAuthGate } from "../../components/list/SupportAuthGate.component";
 import { TicketCardList } from "../../components/list/TicketCardList.component";
 import {
@@ -35,13 +39,16 @@ export function CustomerTicketsPage() {
 
 function CustomerTicketsContent() {
   const filters = useTicketFiltersFromUrl();
-  const query = useMyTicketsInfinite({
+  const listFilters = {
     search: filters.search,
     status: filters.status,
     priority: filters.priority,
     category: filters.category,
-  });
+  };
+  const query = useMyTicketsInfinite(listFilters);
   const tickets = query.data?.pages.flatMap((p) => p.items) ?? [];
+  const fetchExportPage = (cursor: string | null) =>
+    supportTicketsApi.listMine({ ...listFilters, cursor });
 
   return (
     <div className={supportTicketsPagesStyles.customerPageContainer}>
@@ -54,14 +61,23 @@ function CustomerTicketsContent() {
             {LABELS.supportTicketsPageDescription}
           </p>
         </div>
-        <Button
-          asChild
-          className={supportTicketsPagesStyles.customerCreateButton}
-        >
-          <Link href={PATHS.supportTicketNew}>
-            {LABELS.createSupportTicket}
-          </Link>
-        </Button>
+        <ButtonGroup>
+          <CustomerListExport
+            columns={customerTicketExportColumns}
+            filename="my-support-tickets"
+            fetchPage={fetchExportPage}
+            rows={tickets}
+            disabled={query.isLoading || query.isError}
+          />
+          <Button
+            asChild
+            className={supportTicketsPagesStyles.customerCreateButton}
+          >
+            <Link href={PATHS.supportTicketNew}>
+              {LABELS.createSupportTicket}
+            </Link>
+          </Button>
+        </ButtonGroup>
       </header>
 
       <div className={supportTicketsPagesStyles.customerFiltersMargin}>

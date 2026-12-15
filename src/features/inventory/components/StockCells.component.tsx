@@ -1,14 +1,12 @@
 import { Badge } from "@/shared/components/ui/badge";
 import type { StockRow } from "@/shared/api/inventory.api";
-import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { STOCK_LEVEL_BADGES } from "../constants/stockViews";
 import { inventoryStyles as styles } from "../styles/inventory.styles";
+import { stockProductDetails } from "../utils/stockProductDetails";
 
 /** The product, with the option's SKU, choices and the listing's status under it. */
 export function StockProductCell({ row }: { row: StockRow }) {
-  const detail = [row.sku, row.options, formatStatusLabel(row.productStatus)]
-    .filter(Boolean)
-    .join(" · ");
+  const detail = stockProductDetails(row);
   return (
     <>
       <span className={styles.productName}>{row.productName}</span>

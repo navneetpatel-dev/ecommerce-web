@@ -12,6 +12,11 @@ import {
 } from "../../components/categories/CategoriesTable/CategoryCells.component";
 import { CategorySortableHandle } from "../../components/categories/CategoriesTable/CategorySortableHandle.component";
 
+const categoryStatusLabel = (row: Category) =>
+  row.status === CATEGORY_STATUS.ARCHIVED
+    ? LABELS.categoryStatusArchived
+    : LABELS.categoryStatusActive;
+
 export function useCategoriesTableColumns() {
   const columns: DataTableColumn<Category>[] = useMemo(
     () => [
@@ -28,6 +33,7 @@ export function useCategoriesTableColumns() {
         header: LABELS.imageUrl,
         truncate: false,
         className: categoriesTableStyles.imageColWidth,
+        exportValue: (row) => row.imageUrl || LABELS.emptyCell,
         cell: (row) => <TableCellImage src={row.imageUrl} alt={row.name} />,
         mobileCell: (row) => (
           <div className={categoriesTableStyles.mobileImageAndHandle}>
@@ -40,6 +46,8 @@ export function useCategoriesTableColumns() {
         id: "name",
         header: LABELS.name,
         className: categoriesTableStyles.nameColumn,
+        exportValue: (row) =>
+          row.path ? `${row.name}\n${row.path}` : row.name,
         cell: (row) => <CategoryNameCell category={row} />,
       },
       {
@@ -52,14 +60,11 @@ export function useCategoriesTableColumns() {
         id: "status",
         header: LABELS.status,
         truncate: false,
+        exportValue: categoryStatusLabel,
         cell: (row) => (
           <StatusBadge
             status={row.status || CATEGORY_STATUS.ACTIVE}
-            label={
-              row.status === CATEGORY_STATUS.ARCHIVED
-                ? LABELS.categoryStatusArchived
-                : LABELS.categoryStatusActive
-            }
+            label={categoryStatusLabel(row)}
           />
         ),
       },
@@ -82,6 +87,8 @@ export function useCategoriesTableColumns() {
         id: "gst",
         header: LABELS.categoryGst,
         truncate: false,
+        exportValue: (row) =>
+          row.gst ? `${row.gst.percent}%` : LABELS.emptyCell,
         cell: (row) => <CategoryGstCell category={row} />,
       },
     ],

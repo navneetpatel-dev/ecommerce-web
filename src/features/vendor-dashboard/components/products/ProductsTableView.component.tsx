@@ -1,24 +1,11 @@
 import type { ReactNode } from "react";
-import { SkeletonRows } from "@/shared/components/Skeletons.component";
-import { PaginationContainer } from "@/shared/containers/navigation/PaginationContainer.container";
-import { PaginationResultSummary } from "@/shared/components/navigation/PaginationResultSummary.component";
+import type { ProductTableRow } from "../../types/products/ProductsTable-types";
 import { DEFAULT_PAGE_LIMIT } from "@/shared/constants/pagination/pagination";
 import {
   ProductsTableHeader,
   ProductsTableContent,
 } from "./ProductsTable/index";
 import { productsTableViewStyles } from "../../styles/products/productsTable.styles";
-
-interface ProductRow {
-  id: string;
-  name: string;
-  slug?: string;
-  sku: string;
-  stock: number;
-  lowStockAt: number;
-  basePrice: number;
-  status: string;
-}
 
 interface ProductsTableViewProps {
   search: string;
@@ -29,7 +16,7 @@ interface ProductsTableViewProps {
   maxPrice?: string;
   sort?: string;
   isLoading: boolean;
-  products?: ProductRow[];
+  products?: ProductTableRow[];
   page: number;
   totalPages?: number;
   total?: number;
@@ -47,14 +34,14 @@ interface ProductsTableViewProps {
   onPageChange: (page: number) => void;
   onAddProduct?: () => void;
   importAction?: ReactNode;
-  onEditProduct?: (product: ProductRow) => void;
-  onDeleteProduct?: (product: ProductRow) => void;
-  onSubmitForApproval?: (product: ProductRow) => void;
-  onManageImages?: (product: ProductRow) => void;
-  onManageVariants?: (product: ProductRow) => void;
-  onPreview?: (product: ProductRow) => void;
-  onPause?: (product: ProductRow) => Promise<unknown>;
-  onResume?: (product: ProductRow) => Promise<unknown>;
+  onEditProduct?: (product: ProductTableRow) => void;
+  onDeleteProduct?: (product: ProductTableRow) => void;
+  onSubmitForApproval?: (product: ProductTableRow) => void;
+  onManageImages?: (product: ProductTableRow) => void;
+  onManageVariants?: (product: ProductTableRow) => void;
+  onPreview?: (product: ProductTableRow) => void;
+  onPause?: (product: ProductTableRow) => Promise<unknown>;
+  onResume?: (product: ProductTableRow) => Promise<unknown>;
 }
 
 export function ProductsTableView(props: ProductsTableViewProps) {
@@ -94,51 +81,17 @@ export function ProductsTableView(props: ProductsTableViewProps) {
     onPause,
     onResume,
   } = props;
-  const hasTotal = typeof total === "number" && total > 0;
-  const resultFrom = (page - 1) * DEFAULT_PAGE_LIMIT + 1;
-  const resultTo = hasTotal ? Math.min(page * DEFAULT_PAGE_LIMIT, total) : 0;
-
-  const actionMessageNotice = actionMessage ? (
-    <p className={productsTableViewStyles.notice}>{actionMessage}</p>
-  ) : null;
-
-  const resultSummary = hasTotal ? (
-    <PaginationResultSummary
-      from={resultFrom}
-      to={resultTo}
-      total={total}
-      className={productsTableViewStyles.notice}
-    />
-  ) : null;
-
-  const tableContent = isLoading ? (
-    <SkeletonRows count={5} height="h-10 w-full" />
-  ) : (
-    <ProductsTableContent
-      products={products}
-      onEdit={onEditProduct}
-      onDelete={onDeleteProduct}
-      onSubmitForApproval={onSubmitForApproval}
-      onManageImages={onManageImages}
-      onManageVariants={onManageVariants}
-      onPreview={onPreview}
-      onPause={onPause}
-      onResume={onResume}
-      isDeleting={isDeleting}
-      isSubmitting={isSubmitting}
-    />
-  );
-
-  const pagination = totalPages ? (
-    <PaginationContainer
-      currentPage={page}
-      totalPages={totalPages}
-      onPageChange={onPageChange}
-    />
-  ) : null;
+  const pagination = {
+    page,
+    totalPages: totalPages ?? 1,
+    onPageChange,
+    total,
+    from: total ? (page - 1) * DEFAULT_PAGE_LIMIT + 1 : 0,
+    to: total ? Math.min(page * DEFAULT_PAGE_LIMIT, total) : 0,
+  };
 
   return (
-    <div>
+    <div className={productsTableViewStyles.stack}>
       <ProductsTableHeader
         search={search}
         onSearchChange={onSearchChange}
@@ -158,10 +111,26 @@ export function ProductsTableView(props: ProductsTableViewProps) {
         onAddProduct={onAddProduct}
         importAction={importAction}
       />
-      {actionMessageNotice}
-      {resultSummary}
-      {tableContent}
-      {pagination}
+      {actionMessage ? (
+        <p role="status" className={productsTableViewStyles.notice}>
+          {actionMessage}
+        </p>
+      ) : null}
+      <ProductsTableContent
+        loading={isLoading}
+        products={products}
+        pagination={pagination}
+        onEdit={onEditProduct}
+        onDelete={onDeleteProduct}
+        onSubmitForApproval={onSubmitForApproval}
+        onManageImages={onManageImages}
+        onManageVariants={onManageVariants}
+        onPreview={onPreview}
+        onPause={onPause}
+        onResume={onResume}
+        isDeleting={isDeleting}
+        isSubmitting={isSubmitting}
+      />
     </div>
   );
 }

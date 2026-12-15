@@ -1,5 +1,6 @@
 import type { DataTableColumn } from "../../types/data-table/types";
 import { resolveCell } from "../../components/DataTable/utils.component";
+import { buildExcelWorkbook } from "./tableExcel";
 import { buildTablePdfBlob } from "./tablePdf";
 
 export type ExportFormat = "csv" | "excel" | "json" | "tsv" | "pdf";
@@ -43,47 +44,6 @@ function triggerDownload(content: string, filename: string, mimeType: string) {
   triggerBlobDownload(new Blob([content], { type: mimeType }), filename);
 }
 
-function escapeXml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
-
-function buildExcelXml(headers: string[], rows: string[][]): string {
-  const headerCells = headers
-    .map(
-      (h) =>
-        `<Cell ss:StyleID="Header"><Data ss:Type="String">${escapeXml(h)}</Data></Cell>`,
-    )
-    .join("");
-  const dataRows = rows
-    .map((row) => {
-      const cells = row
-        .map(
-          (cell) =>
-            `<Cell><Data ss:Type="String">${escapeXml(cell)}</Data></Cell>`,
-        )
-        .join("");
-      return `<Row>${cells}</Row>`;
-    })
-    .join("");
-  return [
-    '<?xml version="1.0"?>',
-    '<?mso-application progid="Excel.Sheet"?>',
-    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">',
-    "<Styles>",
-    '<Style ss:ID="Header"><Font ss:Bold="1"/></Style>',
-    "</Styles>",
-    '<Worksheet ss:Name="Export">',
-    `<Table><Row>${headerCells}</Row>${dataRows}</Table>`,
-    "</Worksheet>",
-    "</Workbook>",
-  ].join("");
-}
-
 /** Builds the chosen file from the rows' text cells and hands it to the browser. */
 export function downloadTable<T>(
   format: ExportFormat,
@@ -97,7 +57,9 @@ export function downloadTable<T>(
 
   const rowsData = targetRows.map((row, rowIdx) =>
     exportableColumns.map((col) => {
-      const raw = resolveCell(col, row, rowIdx);
+      const raw = col.exportValue
+        ? col.exportValue(row)
+        : resolveCell(col, row, rowIdx);
       return extractCellText(raw);
     }),
   );
@@ -129,14 +91,17 @@ export function downloadTable<T>(
       "text/tab-separated-values;charset=utf-8",
     );
   } else if (format === "pdf") {
-    const blob = buildTablePdfBlob(baseName, headers, rowsData);
+    const blob = buildTablePdfBlob(
+      baseName,
+      headers,
+      rowsData,
+      exportableColumns.map((column) => column.pdfWidth),
+    );
     triggerBlobDownload(blob, `${baseName}.pdf`);
   } else if (format === "excel") {
-    const xmlContent = buildExcelXml(headers, rowsData);
-    triggerDownload(
-      xmlContent,
-      `${baseName}.xls`,
-      "application/vnd.ms-excel;charset=utf-8",
+    triggerBlobDownload(
+      buildExcelWorkbook(headers, rowsData),
+      `${baseName}.xlsx`,
     );
   } else {
     // CSV with UTF-8 BOM

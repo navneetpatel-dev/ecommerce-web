@@ -20,6 +20,9 @@ interface UseBugReportTableColumnsParams {
   showSeverity?: boolean;
 }
 
+const severityLabel = (row: BugReport) =>
+  row.severity ? BUG_SEVERITY_LABEL[row.severity] : LABELS.bugSeverityNone;
+
 export function useBugReportTableColumns({
   showReporter,
   showModule,
@@ -30,6 +33,7 @@ export function useBugReportTableColumns({
       {
         id: "reportNumber",
         header: LABELS.bugReportNumber,
+        exportValue: (row) => row.reportNumber,
         cell: (row) => (
           <CopyableText
             value={row.reportNumber}
@@ -41,6 +45,7 @@ export function useBugReportTableColumns({
       {
         id: "title",
         header: LABELS.bugTitle,
+        exportValue: (row) => row.title,
         cell: (row) => (
           <span className={bugReportListStyles.titleCell}>{row.title}</span>
         ),
@@ -67,14 +72,11 @@ export function useBugReportTableColumns({
       cols.push({
         id: "severity",
         header: LABELS.bugSeverity,
+        exportValue: severityLabel,
         cell: (row: BugReport) => (
           <StatusBadge
             status={row.severity ?? "NONE"}
-            label={
-              row.severity
-                ? BUG_SEVERITY_LABEL[row.severity]
-                : LABELS.bugSeverityNone
-            }
+            label={severityLabel(row)}
           />
         ),
       });
@@ -84,6 +86,7 @@ export function useBugReportTableColumns({
       {
         id: "status",
         header: LABELS.status,
+        exportValue: (row) => BUG_STATUS_LABEL[row.status],
         cell: (row) => (
           <StatusBadge
             status={row.status}

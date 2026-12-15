@@ -33,7 +33,7 @@ function parseColumnIds(stored: string | null): string[] {
 
 /** Row density and which columns show in what order, remembered per table. */
 export function useTableViewPreferences<T>({
-  columns,
+  columns: allColumns,
   tableId,
   density: controlledDensity,
   onDensityChange,
@@ -50,6 +50,10 @@ export function useTableViewPreferences<T>({
     controlledDensity ??
     (storedDensity === "compact" ? "compact" : "comfortable");
 
+  const columns = useMemo(
+    () => allColumns.filter((column) => !column.exportOnly),
+    [allColumns],
+  );
   const allColumnIds = useMemo(() => columns.map((col) => col.id), [columns]);
   const internalVisibleColumnIds = useMemo(() => {
     const known = parseColumnIds(storedVisible).filter((id) =>
@@ -111,6 +115,10 @@ export function useTableViewPreferences<T>({
     density,
     visibleColumnIds,
     orderedColumns,
+    exportColumns: [
+      ...orderedColumns,
+      ...allColumns.filter((col) => col.exportOnly),
+    ],
     resolvedColumns,
     handleDensityChange,
     handleVisibleColumnIdsChange,

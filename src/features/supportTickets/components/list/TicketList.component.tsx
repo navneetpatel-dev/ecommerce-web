@@ -22,6 +22,7 @@ interface TicketListProps {
   title?: React.ReactNode;
   showCustomer?: boolean;
   showVendor?: boolean;
+  exportFilename?: string;
 }
 
 export function TicketList({
@@ -40,6 +41,7 @@ export function TicketList({
   title,
   showCustomer,
   showVendor,
+  exportFilename,
 }: TicketListProps) {
   const columns = useTicketTableColumns({ showCustomer, showVendor });
   const { handleRowClick, getRowId } = useTicketListHandlers(detailHref);
@@ -60,6 +62,7 @@ export function TicketList({
       isFetchingNextPage={isFetchingNextPage}
       onLoadMore={onLoadMore}
       onRowClick={handleRowClick}
+      exportFilename={exportFilename}
     />
   );
 }

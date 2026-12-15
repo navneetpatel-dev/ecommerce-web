@@ -21,6 +21,7 @@ type Props<T> = {
   isFetchingNextPage?: boolean;
   onLoadMore?: () => void;
   rowDetails?: boolean;
+  exportFilename?: string;
 };
 
 export function KeysetDataTable<T>({
@@ -39,6 +40,7 @@ export function KeysetDataTable<T>({
   isFetchingNextPage,
   onLoadMore,
   rowDetails = false,
+  exportFilename,
 }: Props<T>) {
   return (
     <div className={keysetDataTableStyles.container}>
@@ -55,6 +57,11 @@ export function KeysetDataTable<T>({
         onRefresh={onRefresh}
         rowDetails={rowDetails}
         onRowClick={onRowClick}
+        enableExport={
+          Boolean(exportFilename) && !loading && !error && rows.length > 0
+        }
+        exportFilename={exportFilename}
+        exportScope="loaded"
       />
       <InfiniteLoadMore
         hasNextPage={hasNextPage}

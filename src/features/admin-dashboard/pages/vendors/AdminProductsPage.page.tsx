@@ -114,6 +114,7 @@ export function AdminProductsPage() {
         load={page.load}
         actions={page.actions}
         columnKeys={page.columnKeys}
+        columnPresentation={page.columnPresentation}
         hideTitle
         fetchRowDetail={page.fetchDetail}
         cellOverrides={page.cellOverrides}

@@ -41,7 +41,7 @@ function VendorBugReportDetailContent({ id }: { id: string }) {
 
   if (isEmpty) {
     return (
-      <div className={bugReportsPagesStyles.customerDetailErrorContainer}>
+      <>
         <VisuallyHiddenHeading>{LABELS.bugDetailHeading}</VisuallyHiddenHeading>
         <div className={bugReportsPagesStyles.errorBox}>
           <QueryErrorAlert
@@ -50,20 +50,15 @@ function VendorBugReportDetailContent({ id }: { id: string }) {
             onRetry={query.refetch}
           />
         </div>
-      </div>
+      </>
     );
   }
 
   return (
-    <div className={bugReportsPagesStyles.customerDetailRoot}>
-      <div aria-hidden className={bugReportsPagesStyles.customerDetailGlow} />
-      <div className={bugReportsPagesStyles.customerDetailContainer}>
-        <BugReportDetail
-          report={data!}
-          mode="reporter"
-          backHref={PATHS.vendor.bugReports}
-        />
-      </div>
-    </div>
+    <BugReportDetail
+      report={data!}
+      mode="reporter"
+      backHref={PATHS.vendor.bugReports}
+    />
   );
 }

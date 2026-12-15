@@ -1,12 +1,13 @@
+import { workspacePageStyles } from "@/shared/styles/layout/workspacePage.styles";
+
 export const vendorShopSettingsFormStyles = {
   root: "w-full min-w-0",
   stack: "space-y-8",
   header:
-    "flex flex-col gap-4 border-b border-line/70 pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6",
+    "flex flex-col gap-4 border-b border-line/70 pb-6 sm:flex-row sm:items-start sm:justify-between sm:gap-6",
   headerLeft: "min-w-0 space-y-1.5",
-  headerHeading:
-    "font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl",
-  headerDescription: "max-w-3xl text-body leading-relaxed text-ink-muted",
+  headerHeading: workspacePageStyles.title,
+  headerDescription: workspacePageStyles.description,
   headerBusinessName: "text-body-sm text-ink-faint",
   headerSubmitBtn: "hidden shrink-0 sm:inline-flex",
 

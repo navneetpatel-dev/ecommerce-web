@@ -30,6 +30,7 @@ export interface ProductListItem {
   /** Present on list payloads when the API includes variants (used for quick-add). */
   variants?: Array<{ id: string; stock?: number; aboveMrp?: boolean }>;
   categoryId?: string;
+  categoryName?: string | null;
   /** Team views only: why a rejected listing was refused. */
   rejectionNote?: string | null;
   /** Team views only: why an approved or waiting listing cannot be bought. */
@@ -87,7 +88,6 @@ export interface ProductDetail extends ProductListItem {
   deliveryNote?: string | null;
   returnNote?: string | null;
   vendorFreeShippingThreshold?: number | null;
-  categoryName?: string | null;
   category?: Category | null;
   variants: ProductVariant[];
   images: ProductImage[];

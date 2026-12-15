@@ -1,6 +1,7 @@
 "use client";
 
 import { useMediaQuery } from "@/shared/hooks/responsive/use-media-query.hook";
+import { workspacePageStyles } from "@/shared/styles/layout/workspacePage.styles";
 import { responsiveTableFiltersStyles } from "@/shared/styles/filters/responsiveTableFilters.styles";
 import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
@@ -55,30 +56,35 @@ function VendorTicketsContent() {
   );
 
   return (
-    <div className={supportTicketsPagesStyles.vendorPageStack}>
+    <div className={supportTicketsPagesStyles.adminPageStack}>
       {!isPhone && filterControls}
       <TicketList
         mobileFilters={isPhone ? filterControls : undefined}
         title={
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between w-full">
-            <div className={supportTicketsPagesStyles.vendorTitleStack}>
+          <header className={workspacePageStyles.headerRow}>
+            <div className={supportTicketsPagesStyles.adminTitleStack}>
               <h1 className={supportTicketsPagesStyles.titleHeading}>
                 {LABELS.supportTickets}
               </h1>
-              <p className={supportTicketsPagesStyles.vendorTitleDescription}>
+              <p className={supportTicketsPagesStyles.adminTitleDescription}>
                 {LABELS.ticketVendorQueueDescription}
               </p>
             </div>
-            <Button asChild size="sm" className="gap-2 shrink-0">
+            <Button
+              asChild
+              size="sm"
+              className={supportTicketsPagesStyles.vendorCreateButton}
+            >
               <Link href={PATHS.vendor.supportTicketNew}>
-                <Plus className="h-4 w-4" />
+                <Plus aria-hidden />
                 Open Support Ticket
               </Link>
             </Button>
-          </div>
+          </header>
         }
         tickets={tickets}
         detailHref={PATHS.vendor.supportTicket}
+        exportFilename="vendor-support-tickets"
         isLoading={query.isLoading}
         isError={query.isError}
         errorMessage={

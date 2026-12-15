@@ -23,6 +23,7 @@ interface AdminDataPageProps {
   load: AdminListLoadFn;
   actions?: (row: AdminDataRow, reload: () => void) => ReactNode;
   columnKeys?: string[];
+  columnPresentation?: AdminDataListViewProps["columnPresentation"];
   cellOverrides?: Record<string, (row: AdminDataRow) => ReactNode>;
   /** Hide the list title when the parent page already provides one (e.g. tabs). */
   hideTitle?: boolean;
@@ -34,6 +35,7 @@ interface AdminDataPageProps {
     (value: unknown, record: Record<string, unknown>) => string | null
   >;
   exportActions?: TableExportAction[];
+  exportFilename?: string;
   detailPresentation?: RecordDetailPresentation;
   /** Row checkboxes with a bulk-action bar; off unless a list asks for it. */
   selectable?: boolean;
@@ -46,6 +48,7 @@ export function AdminDataPage({
   load,
   actions,
   columnKeys,
+  columnPresentation,
   cellOverrides,
   hideTitle = false,
   titleLevel,
@@ -54,6 +57,7 @@ export function AdminDataPage({
   detailPresentation,
   detailFieldLinks,
   exportActions,
+  exportFilename,
   selectable,
   bulkActions,
 }: AdminDataPageProps) {
@@ -71,7 +75,7 @@ export function AdminDataPage({
         detailPresentation={detailPresentation}
         title={displayTitle}
         tableId={derivedSlug ? `admin-${derivedSlug}` : undefined}
-        exportFilename={derivedSlug || undefined}
+        exportFilename={exportFilename ?? (derivedSlug || undefined)}
         titleLevel={titleLevel}
         rows={list.rows}
         loading={list.loading}
@@ -86,6 +90,7 @@ export function AdminDataPage({
         onPageChange={list.onPageChange}
         actions={actions}
         columnKeys={columnKeys}
+        columnPresentation={columnPresentation}
         cellOverrides={cellOverrides}
         onRowClick={onRowClick}
         fetchRowDetail={fetchRowDetail}

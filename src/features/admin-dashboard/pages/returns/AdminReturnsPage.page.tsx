@@ -21,6 +21,7 @@ export function AdminReturnsPage() {
         load={page.load}
         actions={page.actions}
         columnKeys={page.columnKeys}
+        columnPresentation={page.columnPresentation}
         cellOverrides={page.cellOverrides}
         hideTitle
         fetchRowDetail={page.fetchDetail}

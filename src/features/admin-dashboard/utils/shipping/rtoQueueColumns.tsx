@@ -16,6 +16,7 @@ export function buildRtoQueueColumns(): DataTableColumn<RtoQueueShipment>[] {
       className: styles.tableCellMono,
       cell: (row) =>
         row.trackingNumber ? <CopyableText value={row.trackingNumber} /> : "—",
+      exportValue: (row) => row.trackingNumber || LABELS.emptyCell,
     },
     { id: "carrier", header: LABELS.carrier, accessor: "carrier" },
     {
@@ -28,6 +29,7 @@ export function buildRtoQueueColumns(): DataTableColumn<RtoQueueShipment>[] {
       header: LABELS.status,
       truncate: false,
       cell: (row) => <StatusBadge status={row.status} />,
+      exportValue: (row) => row.status.replace(/_/g, " "),
     },
     {
       id: "customer",

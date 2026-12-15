@@ -1,6 +1,4 @@
-import { LABELS } from "@/shared/constants/labels";
-import { PRODUCT_STATUS } from "@/shared/constants/statuses";
-import { formatLabel } from "@/shared/utils/formatting/formatLabel";
+import { rejectionNote } from "../../utils/status/listingNotes";
 import { productStatusNoteStyles as styles } from "../../styles/status/productStatusNote.styles";
 
 interface ProductRejectionNoteProps {
@@ -13,10 +11,6 @@ export function ProductRejectionNote({
   status,
   note,
 }: ProductRejectionNoteProps) {
-  if (status !== PRODUCT_STATUS.REJECTED || !note) return null;
-  return (
-    <p className={styles.rejection}>
-      {formatLabel(LABELS.productRejectedBecause, { note })}
-    </p>
-  );
+  const message = rejectionNote(status, note);
+  return message ? <p className={styles.rejection}>{message}</p> : null;
 }

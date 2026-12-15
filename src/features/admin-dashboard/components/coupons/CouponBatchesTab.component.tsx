@@ -178,6 +178,7 @@ export function CouponBatchesTab({
         enableColumnVisibility
         enableDensityToggle
         enableExport
+        exportFilename="coupon-batches"
         enableSorting
         enableFullscreen
         onRowClick={(row) => setBatchDetail(row)}

@@ -1,6 +1,7 @@
 import { apiClient } from "@/shared/api/client/client";
 import { downloadFile } from "@/shared/api/client/downloadFile";
 import {
+  buildSearchParams,
   unwrapPaginatedList,
   withQuery,
   type PaginatedList,
@@ -29,6 +30,15 @@ export type ReturnEstimate = {
   returnShippingFee: number;
 };
 
+type ReturnListFilters = {
+  status?: string;
+  type?: string;
+  reasonCode?: string;
+  createdFrom?: string;
+  createdTo?: string;
+  search?: string;
+};
+
 export const returnsApi = {
   estimate: (params: {
     orderItemId: string;
@@ -55,14 +65,7 @@ export const returnsApi = {
   cancel: (id: string) =>
     apiClient.post<{ cancelled: true }>(API.returns.cancel(id), {}),
   listAdmin: async (
-    params: PaginationQuery & {
-      status?: string;
-      type?: string;
-      reasonCode?: string;
-      createdFrom?: string;
-      createdTo?: string;
-      search?: string;
-    } = {},
+    params: PaginationQuery & ReturnListFilters = {},
   ): Promise<PaginatedList<ReturnRequest>> => {
     const res = await apiClient.getWithResponse<ReturnRequest[]>(
       withQuery(API.returns.admin, params),
@@ -72,14 +75,15 @@ export const returnsApi = {
   vendorList: async (
     page = 1,
     limit = DEFAULT_PAGE_LIMIT,
-    filters?: { status?: string; search?: string },
+    filters: ReturnListFilters = {},
   ) => {
-    const params = new URLSearchParams({
-      page: String(page),
-      limit: String(limit),
+    const params = buildSearchParams({
+      ...filters,
+      page,
+      limit,
+      status: filters.status?.trim(),
+      search: filters.search?.trim(),
     });
-    if (filters?.status?.trim()) params.set("status", filters.status.trim());
-    if (filters?.search?.trim()) params.set("search", filters.search.trim());
     const res = await apiClient.getWithResponse<ReturnRequest[]>(
       API.returns.vendorList(`?${params.toString()}`),
     );

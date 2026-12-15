@@ -136,7 +136,13 @@ export function SubOrderActions(props: SubOrderActionsProps) {
 
   if (showTracking) {
     return (
-      <div ref={rootRef} className={VENDOR_ORDERS_TABLE_STYLES.actionsRoot}>
+      <div
+        ref={rootRef}
+        className={cn(
+          VENDOR_ORDERS_TABLE_STYLES.actionsRoot,
+          inline && tableCardStyles.wide,
+        )}
+      >
         <ShipTrackingNumberFields
           trackingId={actions.trackingId}
           correctingTracking={correctingTracking}
@@ -150,7 +156,13 @@ export function SubOrderActions(props: SubOrderActionsProps) {
   }
 
   return (
-    <div ref={rootRef} className={VENDOR_ORDERS_TABLE_STYLES.editorRoot}>
+    <div
+      ref={rootRef}
+      className={cn(
+        VENDOR_ORDERS_TABLE_STYLES.editorRoot,
+        inline && tableCardStyles.wide,
+      )}
+    >
       <div className={VENDOR_ORDERS_TABLE_STYLES.editorActions}>
         {actions.otherStatuses.length > 0 ? (
           <Select onValueChange={actions.handleStatusSelect}>

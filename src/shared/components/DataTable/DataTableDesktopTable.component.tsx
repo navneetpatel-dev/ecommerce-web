@@ -28,6 +28,7 @@ export type DataTableDesktopTableProps<T> = {
   stickyHeader?: boolean;
   focusedIndex?: number | null;
   ariaLabel?: string;
+  renderActionCell?: (row: T, inline: boolean) => ReactNode;
   actions?: (row: T, index: number) => ReactNode;
   actionsHeader?: ReactNode;
   actionsClassName?: string;
@@ -58,6 +59,7 @@ export function DataTableDesktopTable<T>({
   focusedIndex,
   ariaLabel,
   actions,
+  renderActionCell,
   actionsHeader,
   actionsClassName,
   showViewButton = true,
@@ -68,7 +70,8 @@ export function DataTableDesktopTable<T>({
   onRowKeyDown,
 }: DataTableDesktopTableProps<T>) {
   const isCompact = density === "compact";
-  const hasActions = Boolean(actions) || (showViewButton && rowsInteractive);
+  const hasActions =
+    Boolean(renderActionCell || actions) || (showViewButton && rowsInteractive);
   const rowIds = rows.map(
     (row, idx) =>
       getRowId?.(row, idx) ?? String((row as { id?: unknown }).id ?? idx),
@@ -128,6 +131,7 @@ export function DataTableDesktopTable<T>({
                 hasActions={hasActions}
                 showViewButton={showViewButton}
                 actions={actions}
+                renderActionCell={renderActionCell}
                 actionsClassName={actionsClassName}
                 onToggleSelectRow={onToggleSelectRow}
                 onActivateRow={onActivateRow}

@@ -1,15 +1,15 @@
 "use client";
 
+import { VendorDataTable } from "../shared/VendorDataTable.component";
+import { VendorReviewActions } from "./VendorReviewsView/VendorReviewActions.component";
+import { vendorReviewColumns } from "./VendorReviewsView/vendorReviewColumns";
 import { LABELS } from "@/shared/constants/labels";
 import type { Review } from "@/shared/api/types";
 import { VendorReviewRespondDialog } from "./VendorReviewRespondDialog.component";
 import { VendorReviewFlagDialog } from "./VendorReviewFlagDialog.component";
-import { VendorReviewsList } from "./VendorReviewsView/VendorReviewsList.component";
-import { VendorReviewsSkeletonList } from "./VendorReviewsView/VendorReviewsSkeletonList.component";
 import { useVendorReviewsViewState } from "../../hooks/reviews/useVendorReviewsViewState.hook";
 import { useVendorReviewFilters } from "../../hooks/reviews/useVendorReviewFilters.hook";
 import { VendorReviewFilters } from "./VendorReviewFilters.component";
-import { VendorReviewsPager } from "./VendorReviewsPager.component";
 import { vendorFeedbackViewsStyles as styles } from "../../styles/reviews/vendorFeedbackViews.styles";
 
 interface VendorReviewsViewProps {
@@ -17,6 +17,7 @@ interface VendorReviewsViewProps {
   isLoading?: boolean;
   embedded?: boolean;
   loadError?: string | null;
+  onRefresh?: () => void;
   submitting?: boolean;
   onRespond: (reviewId: string, response: string) => void | Promise<void>;
   onFlag?: (reviewId: string, reason: string) => void | Promise<void>;
@@ -27,6 +28,7 @@ export function VendorReviewsView({
   isLoading = false,
   embedded = false,
   loadError = null,
+  onRefresh,
   submitting = false,
   onRespond,
   onFlag,
@@ -47,48 +49,42 @@ export function VendorReviewsView({
 
   const filters = useVendorReviewFilters(reviews);
 
-  const loadingContent = isLoading ? <VendorReviewsSkeletonList /> : null;
-
-  const errorContent = loadError ? (
-    <p role="alert" className={styles.errorBox}>
-      {loadError}
-    </p>
-  ) : null;
-
-  const emptyContent =
-    !isLoading && !loadError && !filters.filteredReviews.length ? (
-      <p className={styles.emptyText}>{LABELS.noReviewsFound}</p>
-    ) : null;
-
-  const listContent =
-    !isLoading && !loadError && filters.filteredReviews.length > 0 ? (
-      <>
-        <VendorReviewsList
-          reviews={filters.pagedReviews}
-          onOpenRespond={handleOpenRespond}
-          onOpenFlag={handleOpenFlag}
-          onRemoveReply={handleRemoveReply}
-          canFlag={Boolean(onFlag)}
-        />
-        <VendorReviewsPager filters={filters} />
-      </>
-    ) : null;
+  const renderActions = (review: Review) => (
+    <VendorReviewActions
+      review={review}
+      onOpenRespond={handleOpenRespond}
+      onOpenFlag={handleOpenFlag}
+      onRemoveReply={handleRemoveReply}
+      canFlag={Boolean(onFlag)}
+    />
+  );
 
   return (
     <section className={styles.section}>
       <div className={styles.header}>
         <div className={styles.headerInfo}>
           <Heading className={styles.title}>{LABELS.reviews}</Heading>
-          <p className={styles.hint}>{LABELS.vendorReviewsHint}</p>
         </div>
       </div>
 
-      <VendorReviewFilters filters={filters} total={reviews.length} />
+      <VendorReviewFilters filters={filters} />
 
-      {loadingContent}
-      {errorContent}
-      {emptyContent}
-      {listContent}
+      <VendorDataTable
+        ariaLabel={LABELS.reviews}
+        tableId="vendor-reviews"
+        exportFilename="vendor-reviews"
+        columns={vendorReviewColumns}
+        rows={filters.pagedReviews}
+        pagination={{
+          ...filters.pagination,
+          isFiltered: Boolean(filters.activeCount),
+        }}
+        actions={renderActions}
+        loading={isLoading}
+        error={loadError}
+        onRefresh={onRefresh}
+        emptyMessage={LABELS.noReviewsFound}
+      />
 
       <VendorReviewRespondDialog
         open={Boolean(targetId)}

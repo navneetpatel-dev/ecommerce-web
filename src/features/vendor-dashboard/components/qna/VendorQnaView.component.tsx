@@ -2,6 +2,10 @@
 
 import { useState, useMemo } from "react";
 import { useDebouncedValue } from "@/shared/hooks/ui/use-debounce.hook";
+import { VendorDataTable } from "../shared/VendorDataTable.component";
+import { useClientPagination } from "@/shared/hooks/pagination/useClientPagination.hook";
+import { VendorQuestionActions } from "./VendorQnaView/VendorQuestionActions.component";
+import { vendorQuestionColumns } from "./VendorQnaView/vendorQuestionColumns";
 import { LABELS } from "@/shared/constants/labels";
 import type { ProductQuestion } from "@/shared/api/types";
 import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
@@ -19,8 +23,6 @@ import {
 } from "@/shared/components/filters";
 import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
 import { VendorQnaAnswerDialog } from "./VendorQnaAnswerDialog.component";
-import { VendorQnaList } from "./VendorQnaView/VendorQnaList.component";
-import { VendorQnaSkeletonList } from "./VendorQnaView/VendorQnaSkeletonList.component";
 import { useVendorQnaViewState } from "../../hooks/qna/useVendorQnaViewState.hook";
 import { vendorFeedbackViewsStyles as styles } from "../../styles/reviews/vendorFeedbackViews.styles";
 
@@ -29,6 +31,7 @@ interface VendorQnaViewProps {
   isLoading?: boolean;
   embedded?: boolean;
   loadError?: string | null;
+  onRefresh?: () => void;
   submitting?: boolean;
   onAnswer: (questionId: string, answer: string) => void | Promise<void>;
   onUpdateAnswer?: (answerId: string, answer: string) => void | Promise<void>;
@@ -40,6 +43,7 @@ export function VendorQnaView({
   isLoading = false,
   embedded = false,
   loadError = null,
+  onRefresh,
   submitting = false,
   onAnswer,
   onUpdateAnswer,
@@ -88,37 +92,34 @@ export function VendorQnaView({
     });
   }, [questions, debouncedSearch, status]);
 
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setPage(1);
+  };
   const handleClear = () => {
+    setPage(1);
     setSearch("");
     setStatus("");
   };
   const responsive = useResponsiveTableFilters({
-    onSearchChange: setSearch,
+    onSearchChange: handleSearchChange,
     onClear: handleClear,
   });
+  const handleStatusChange = (value: string) => {
+    setStatus(value === "__ALL__" ? "" : value);
+    setPage(1);
+  };
   const activeFilterCount = status ? 1 : 0;
 
-  const loadingContent = isLoading ? <VendorQnaSkeletonList /> : null;
-
-  const errorContent = loadError ? (
-    <p role="alert" className={styles.errorBox}>
-      {loadError}
-    </p>
-  ) : null;
-
-  const emptyContent =
-    !isLoading && !loadError && !filteredQuestions.length ? (
-      <p className={styles.emptyText}>{LABELS.noQuestionsFound}</p>
-    ) : null;
-
-  const listContent =
-    !isLoading && !loadError && filteredQuestions.length > 0 ? (
-      <VendorQnaList
-        onDeleteAnswer={onDeleteAnswer}
-        questions={filteredQuestions}
-        onOpenAnswer={handleOpenAnswer}
-      />
-    ) : null;
+  const { pageRows, setPage, ...pagination } =
+    useClientPagination(filteredQuestions);
+  const renderActions = (question: ProductQuestion) => (
+    <VendorQuestionActions
+      question={question}
+      onOpenAnswer={handleOpenAnswer}
+      onDeleteAnswer={onDeleteAnswer}
+    />
+  );
 
   return (
     <section className={styles.section}>
@@ -127,60 +128,62 @@ export function VendorQnaView({
           <Heading className={styles.title}>
             {LABELS.questionsAndAnswers}
           </Heading>
-          <p className={styles.hint}>{LABELS.vendorQnaHint}</p>
         </div>
       </div>
 
-      {questions.length > 0 && (
-        <div className="space-y-3 sm:space-y-4">
-          <ResponsiveFiltersPanel
-            title="Filters"
+      <ResponsiveFiltersPanel
+        title="Filters"
+        activeFilterCount={activeFilterCount}
+        desktopOpen={responsive.desktopOpen}
+        mobileSheetOpen={responsive.mobileSheetOpen}
+        onToggleDesktop={responsive.handleToggleDesktop}
+        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onClear={handleClear}
+        searchBar={
+          <ResponsiveSearchBar
+            id="vendor-qna-search"
+            value={search}
+            placeholder="Search questions, answers, or products..."
+            onChange={responsive.handleSearchInputChange}
+            onClear={responsive.handleSearchClear}
+            onOpenMobileFilters={responsive.handleOpenMobileSheet}
             activeFilterCount={activeFilterCount}
-            desktopOpen={responsive.desktopOpen}
-            mobileSheetOpen={responsive.mobileSheetOpen}
-            onToggleDesktop={responsive.handleToggleDesktop}
-            onCloseMobileSheet={responsive.handleCloseMobileSheet}
-            onClear={handleClear}
-            searchBar={
-              <ResponsiveSearchBar
-                id="vendor-qna-search"
-                value={search}
-                placeholder="Search questions, answers, or products..."
-                onChange={responsive.handleSearchInputChange}
-                onClear={responsive.handleSearchClear}
-                onOpenMobileFilters={responsive.handleOpenMobileSheet}
-                activeFilterCount={activeFilterCount}
-                showShortcutHint
-              />
-            }
-          >
-            <div className={filterFieldGridStyles.two}>
-              <FormFieldFrame label={LABELS.status} htmlFor="vendor-qna-status">
-                <Select
-                  value={status || "__ALL__"}
-                  onValueChange={(val) =>
-                    setStatus(val === "__ALL__" ? "" : val)
-                  }
-                >
-                  <SelectTrigger id="vendor-qna-status">
-                    <SelectValue placeholder="All Statuses" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="__ALL__">All Questions</SelectItem>
-                    <SelectItem value="UNANSWERED">Unanswered</SelectItem>
-                    <SelectItem value="ANSWERED">Answered</SelectItem>
-                  </SelectContent>
-                </Select>
-              </FormFieldFrame>
-            </div>
-          </ResponsiveFiltersPanel>
+            showShortcutHint
+          />
+        }
+      >
+        <div className={filterFieldGridStyles.two}>
+          <FormFieldFrame label={LABELS.status} htmlFor="vendor-qna-status">
+            <Select
+              value={status || "__ALL__"}
+              onValueChange={handleStatusChange}
+            >
+              <SelectTrigger id="vendor-qna-status">
+                <SelectValue placeholder="All Statuses" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="__ALL__">All Questions</SelectItem>
+                <SelectItem value="UNANSWERED">Unanswered</SelectItem>
+                <SelectItem value="ANSWERED">Answered</SelectItem>
+              </SelectContent>
+            </Select>
+          </FormFieldFrame>
         </div>
-      )}
+      </ResponsiveFiltersPanel>
 
-      {loadingContent}
-      {errorContent}
-      {emptyContent}
-      {listContent}
+      <VendorDataTable
+        ariaLabel={LABELS.questionsAndAnswers}
+        tableId="vendor-qna"
+        exportFilename="vendor-questions"
+        columns={vendorQuestionColumns}
+        rows={pageRows}
+        pagination={{ ...pagination, isFiltered: Boolean(search || status) }}
+        actions={renderActions}
+        loading={isLoading}
+        error={loadError}
+        onRefresh={onRefresh}
+        emptyMessage={LABELS.noQuestionsFound}
+      />
 
       <VendorQnaAnswerDialog
         open={Boolean(targetId)}

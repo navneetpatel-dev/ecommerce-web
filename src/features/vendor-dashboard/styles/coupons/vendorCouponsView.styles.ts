@@ -1,14 +1,15 @@
+import { workspacePageStyles } from "@/shared/styles/layout/workspacePage.styles";
+
 export const vendorCouponsViewStyles = {
-  stack: "space-y-6",
+  stack: workspacePageStyles.pageStack,
   colMono: "font-mono",
   colUsage: "tabular-nums text-body-sm",
 } as const;
 
 export const couponsHeaderSectionStyles = {
-  header:
-    "flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between",
-  titleGroup: "min-w-0 space-y-1",
-  heading: "text-[1.25rem] font-semibold text-ink sm:text-[1.375rem]",
+  header: workspacePageStyles.headerRow,
+  titleGroup: workspacePageStyles.headerCopy,
+  heading: workspacePageStyles.title,
   summary: "text-[0.875rem] text-ink-muted",
   dialogContent: "max-w-2xl",
 } as const;

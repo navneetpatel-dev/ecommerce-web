@@ -6,6 +6,8 @@ export interface ProductTableRow {
   name: string;
   slug?: string;
   sku: string;
+  categoryName?: string | null;
+  brand?: string | null;
   stock: number;
   lowStockAt: number;
   basePrice: number;
@@ -56,6 +58,4 @@ export interface ProductsTableHeaderProps {
   importAction?: ReactNode;
 }
 
-export interface ProductsTableContentProps extends ProductActionCallbacks {
-  products?: ProductTableRow[];
-}
+export type ProductsTableContentProps = ProductActionCallbacks;

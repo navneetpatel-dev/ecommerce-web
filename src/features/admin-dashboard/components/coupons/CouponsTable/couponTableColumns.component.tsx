@@ -5,6 +5,7 @@ import type { Coupon } from "@/shared/api/types";
 import {
   couponRestrictionLabel,
   couponScopeLabel,
+  couponStatusExportText,
   couponTypeLabel,
   couponValidityLabel,
   couponValueLabel,
@@ -25,6 +26,7 @@ export function buildCouponColumns(
       id: "code",
       header: LABELS.couponCode,
       className: styles.columnMono,
+      exportValue: (row) => row.code,
       cell: (row) => (
         <span className={styles.codeCell}>
           {row.code}
@@ -36,6 +38,7 @@ export function buildCouponColumns(
       id: "status",
       header: LABELS.status,
       truncate: false,
+      exportValue: couponStatusExportText,
       cell: (row) => <CouponStatusCell coupon={row} />,
     },
     {

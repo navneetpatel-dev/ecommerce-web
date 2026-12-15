@@ -1,6 +1,10 @@
 import { describe, it } from "vitest";
 import assert from "node:assert/strict";
-import { couponValidityLabel, couponValueLabel } from "../couponSummary";
+import {
+  couponStatusExportText,
+  couponValidityLabel,
+  couponValueLabel,
+} from "../couponSummary";
 
 describe("U26: a tiered coupon shows every tier", () => {
   it("5% · 20% over ₹2,000.00", () => {
@@ -44,4 +48,16 @@ describe("U3: both dates in one column", () => {
     });
     assert.match(label, /^8 Nov 2026 – 28 Nov 2026$/);
   });
+});
+
+it("exports the status label and the full rejection note only for rejected coupons", () => {
+  const rejectionNote = "The advertised discount must match the coupon terms.";
+  assert.equal(
+    couponStatusExportText({ status: "REJECTED", rejectionNote }),
+    `REJECTED\n${rejectionNote}`,
+  );
+  assert.equal(
+    couponStatusExportText({ status: "PENDING_APPROVAL", rejectionNote }),
+    "PENDING APPROVAL",
+  );
 });

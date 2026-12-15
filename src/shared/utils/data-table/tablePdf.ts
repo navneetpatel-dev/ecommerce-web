@@ -1,77 +1,112 @@
-const PAGE_WIDTH = 792; // Letter landscape
+import { positionTablePdfColumns } from "./positionTablePdfColumns";
+import {
+  layoutPdfRow,
+  paginatePdfRows,
+  type PdfTableRow,
+} from "./tablePdfRows";
+import {
+  escapePdfText,
+  measurePdfText,
+  PDF_TABLE_FONT_SIZE,
+  PDF_TABLE_LINE_HEIGHT,
+} from "./tablePdfText";
+
 const PAGE_HEIGHT = 612;
 const MARGIN = 36;
 const HEADER_Y = PAGE_HEIGHT - 44;
 const TABLE_TOP_Y = PAGE_HEIGHT - 74;
-const ROW_HEIGHT = 18;
 const BOTTOM_MARGIN = 40;
 
-function sanitizePdfText(value: string): string {
-  return value
-    .replace(/[^\x20-\x7E]/g, " ")
-    .replace(/\\/g, "\\\\")
-    .replace(/\(/g, "\\(")
-    .replace(/\)/g, "\\)");
-}
-
-function fitCell(text: string, maxChars: number): string {
-  const clean = text.replace(/\s+/g, " ").trim();
-  if (clean.length <= maxChars) return clean;
-  return `${clean.slice(0, Math.max(1, maxChars - 1))}...`;
+function measuredPdfWidths(
+  headers: string[],
+  rows: string[][],
+  tableWidth: number,
+) {
+  const sizes = headers.map((header, index) => {
+    let ideal = measurePdfText(header, true);
+    let minimum = Math.min(
+      88,
+      Math.max(
+        24,
+        ...header.split(/\s+/).map((word) => measurePdfText(word, true)),
+      ),
+    );
+    for (const row of rows) {
+      for (const line of (row[index] ?? "").split(/\r?\n/)) {
+        ideal = Math.max(ideal, measurePdfText(line));
+        for (const word of line.split(/\s+/)) {
+          minimum = Math.max(minimum, Math.min(88, measurePdfText(word)));
+        }
+      }
+    }
+    return {
+      ideal: Math.min(195, Math.max(ideal, minimum) + 8),
+      minimum: minimum + 8,
+    };
+  });
+  const minimumWidth = sizes.reduce((width, size) => width + size.minimum, 0);
+  const flexibleWidth = sizes.reduce(
+    (width, size) => width + size.ideal - size.minimum,
+    0,
+  );
+  const available = tableWidth - minimumWidth;
+  if (available <= 0) return sizes.map(({ minimum }) => minimum);
+  if (flexibleWidth <= available) {
+    return sizes.map(
+      ({ ideal }) => ideal + (available - flexibleWidth) / sizes.length,
+    );
+  }
+  return sizes.map(
+    ({ ideal, minimum }) =>
+      minimum + ((ideal - minimum) * available) / flexibleWidth,
+  );
 }
 
 function buildPageStream(
   title: string,
-  headers: string[],
-  rows: string[][],
+  header: PdfTableRow,
+  rows: PdfTableRow[],
   pageNum: number,
   totalPages: number,
+  columns: ReturnType<typeof positionTablePdfColumns>,
+  pageWidth: number,
 ): string {
-  const usableWidth = PAGE_WIDTH - MARGIN * 2;
-  const colCount = Math.max(1, headers.length);
-  const colWidth = usableWidth / colCount;
-  const maxChars = Math.max(8, Math.floor(colWidth / 5.2));
-
   const lines: string[] = [];
   lines.push("BT");
   lines.push("/F2 12 Tf");
   lines.push(`${MARGIN} ${HEADER_Y} Td`);
-  lines.push(`(${sanitizePdfText(title)}) Tj`);
+  lines.push(`(${escapePdfText(title)}) Tj`);
   lines.push("ET");
 
   lines.push("BT");
   lines.push("/F1 8 Tf");
-  lines.push(`${PAGE_WIDTH - MARGIN - 70} ${HEADER_Y} Td`);
+  lines.push(`${pageWidth - MARGIN - 70} ${HEADER_Y} Td`);
   lines.push(`(Page ${pageNum} of ${totalPages}) Tj`);
   lines.push("ET");
 
-  // Header row background
   lines.push("0.92 0.93 0.95 rg");
   lines.push(
-    `${MARGIN} ${TABLE_TOP_Y - ROW_HEIGHT + 4} ${usableWidth} ${ROW_HEIGHT} re f`,
+    `${MARGIN} ${TABLE_TOP_Y - header.height} ${pageWidth - MARGIN * 2} ${header.height} re f`,
   );
   lines.push("0 0 0 rg");
 
-  headers.forEach((header, i) => {
-    const x = MARGIN + i * colWidth + 4;
-    const y = TABLE_TOP_Y - 10;
-    lines.push("BT");
-    lines.push("/F2 8 Tf");
-    lines.push(`${x.toFixed(1)} ${y.toFixed(1)} Td`);
-    lines.push(`(${sanitizePdfText(fitCell(header, maxChars))}) Tj`);
-    lines.push("ET");
-  });
-
-  rows.forEach((row, rIdx) => {
-    const y = TABLE_TOP_Y - (rIdx + 1) * ROW_HEIGHT - 10;
-    row.forEach((cell, cIdx) => {
-      const x = MARGIN + cIdx * colWidth + 4;
-      lines.push("BT");
-      lines.push("/F1 8 Tf");
-      lines.push(`${x.toFixed(1)} ${y.toFixed(1)} Td`);
-      lines.push(`(${sanitizePdfText(fitCell(cell ?? "", maxChars))}) Tj`);
-      lines.push("ET");
+  let top = TABLE_TOP_Y;
+  [header, ...rows].forEach((row, rowIndex) => {
+    const font = rowIndex === 0 ? "/F2" : "/F1";
+    row.cells.forEach((cell, columnIndex) => {
+      const { x } = columns[columnIndex]!;
+      cell.forEach((value, lineIndex) => {
+        const y = top - 11 - lineIndex * PDF_TABLE_LINE_HEIGHT;
+        lines.push(
+          "BT",
+          `${font} ${PDF_TABLE_FONT_SIZE} Tf`,
+          `${x.toFixed(1)} ${y.toFixed(1)} Td`,
+          `(${escapePdfText(value)}) Tj`,
+          "ET",
+        );
+      });
     });
+    top -= row.height;
   });
 
   return lines.join("\n");
@@ -82,16 +117,26 @@ export function buildTablePdfBlob(
   title: string,
   headers: string[],
   rows: string[][],
+  preferredWidths: (number | undefined)[] = [],
 ): Blob {
-  const rowsPerPage = Math.max(
-    1,
-    Math.floor((TABLE_TOP_Y - BOTTOM_MARGIN) / ROW_HEIGHT) - 1,
+  // Dense tables need enough printable width for dates and references.
+  const pageWidth = headers.length >= 12 ? 1008 : 792;
+  const tableWidth = pageWidth - MARGIN * 2;
+  const widths = preferredWidths.some((width) => width !== undefined)
+    ? preferredWidths
+    : measuredPdfWidths(headers, rows, tableWidth);
+  const columns = positionTablePdfColumns(
+    headers.length,
+    widths,
+    tableWidth,
+    MARGIN,
   );
-  const chunks: string[][][] = [];
-  for (let i = 0; i < rows.length; i += rowsPerPage) {
-    chunks.push(rows.slice(i, i + rowsPerPage));
-  }
-  if (chunks.length === 0) chunks.push([]);
+  const header = layoutPdfRow(headers, columns, true);
+  const body = rows.map((row) => layoutPdfRow(row, columns));
+  const chunks = paginatePdfRows(
+    body,
+    TABLE_TOP_Y - BOTTOM_MARGIN - header.height,
+  );
 
   const objects: string[] = [];
   const pageObjIds: number[] = [];
@@ -101,21 +146,29 @@ export function buildTablePdfBlob(
   objects.push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
   objects.push(""); // placeholder for Pages
   objects.push(
-    "3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+    "3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n",
   );
   objects.push(
-    "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n",
+    "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n",
   );
 
   chunks.forEach((chunk, idx) => {
     const contentId = objects.length + 1;
     const pageId = objects.length + 2;
-    const stream = buildPageStream(title, headers, chunk, idx + 1, totalPages);
+    const stream = buildPageStream(
+      title,
+      header,
+      chunk,
+      idx + 1,
+      totalPages,
+      columns,
+      pageWidth,
+    );
     objects.push(
       `${contentId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`,
     );
     objects.push(
-      `${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_WIDTH} ${PAGE_HEIGHT}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >>\nendobj\n`,
+      `${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWidth} ${PAGE_HEIGHT}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >>\nendobj\n`,
     );
     pageObjIds.push(pageId);
   });
