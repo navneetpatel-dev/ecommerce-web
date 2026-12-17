@@ -11,25 +11,30 @@ export function trackRecentlyViewed(
   const productSnapshot = toProductListItem(product);
 
   try {
-    const current = JSON.parse(
-      localStorage.getItem(RECENT_KEY) || "[]",
-    ) as ProductListItem[];
+    const current = getRecentlyViewedProducts();
     const withoutCurrent = current.filter(
       (item) => item.id !== productSnapshot.id,
     );
     const next = [productSnapshot, ...withoutCurrent].slice(0, 12);
     localStorage.setItem(RECENT_KEY, JSON.stringify(next));
   } catch {
-    localStorage.setItem(RECENT_KEY, JSON.stringify([productSnapshot]));
+    // Storage can be blocked or full. History is optional.
   }
 }
 
 export function getRecentlyViewedProducts(): ProductListItem[] {
   if (typeof window === "undefined") return [];
   try {
-    return JSON.parse(
-      localStorage.getItem(RECENT_KEY) || "[]",
-    ) as ProductListItem[];
+    const items: unknown = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+    if (!Array.isArray(items)) return [];
+    return items.filter(
+      (item): item is ProductListItem =>
+        typeof item?.id === "string" &&
+        typeof item.slug === "string" &&
+        typeof item.name === "string" &&
+        typeof item.basePrice === "number" &&
+        typeof item.vendor?.businessName === "string",
+    );
   } catch {
     return [];
   }
