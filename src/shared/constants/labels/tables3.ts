@@ -1,5 +1,11 @@
 /** Table and pagination copy (part 3); merged via labels.ts. */
 export const tables3Labels = {
+  couldNotLoadProduct: "Could not load product.",
+  productNotFoundTitle: "Product Not Found",
+  couldNotSaveProduct: "Could not save product.",
+  couldNotSaveProductImages: "Could not save product images.",
+  vendorProductsHint:
+    "Manage your catalog — create, edit listing details, and delete products you own.",
   addProduct: "Add product",
   createProductBody:
     "Add a new product to your catalog. Upload images during creation or manage them later.",

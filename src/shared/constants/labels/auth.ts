@@ -90,6 +90,8 @@ export const authLabels = {
   verifyEmailTimeout:
     "This is taking longer than expected. Check your connection and try again.",
   tryAgain: "Try again",
+  sessionCheckUnavailable:
+    "We couldn't check your session. Please try again in a moment.",
   continueToAccount: "Continue to account",
   resendVerificationEmail: "Resend verification email",
   verificationEmailSent: "A new verification email is on its way.",

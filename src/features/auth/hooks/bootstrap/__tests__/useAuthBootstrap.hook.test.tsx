@@ -4,6 +4,8 @@ import { STORAGE_KEYS } from "@/shared/constants/storage/storage";
 import { ERROR_CODES } from "@/shared/constants/http/errors";
 import { ApiError } from "@/shared/types/apiError.types";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
+import { useToastStore } from "@/shared/stores/notifications/toast.store";
+import { LABELS } from "@/shared/constants/labels";
 import { adminUser, wrapper } from "./authBootstrapFixtures";
 
 vi.mock("@/shared/api/client/internal/sessionRefresh", () => ({
@@ -23,6 +25,13 @@ import {
   useAuthBootstrap,
 } from "../useAuthBootstrap.hook";
 
+async function bootstrap() {
+  renderHook(() => useAuthBootstrap(), { wrapper });
+  await waitFor(() =>
+    expect(useAuthStore.getState().authBootstrapped).toBe(true),
+  );
+}
+
 describe("storeSessionAdapter + useAuthBootstrap (F-14 / F-25)", () => {
   const assign = vi.fn();
 
@@ -30,6 +39,7 @@ describe("storeSessionAdapter + useAuthBootstrap (F-14 / F-25)", () => {
     vi.mocked(refreshSessionOrThrow).mockReset();
     vi.mocked(authApi.me).mockReset();
     assign.mockReset();
+    useToastStore.setState({ toasts: [] });
     localStorage.clear();
     useAuthStore.setState({
       accessToken: null,
@@ -63,11 +73,7 @@ describe("storeSessionAdapter + useAuthBootstrap (F-14 / F-25)", () => {
     });
     vi.mocked(authApi.me).mockResolvedValue(adminUser);
 
-    renderHook(() => useAuthBootstrap(), { wrapper });
-
-    await waitFor(() => {
-      expect(useAuthStore.getState().authBootstrapped).toBe(true);
-    });
+    await bootstrap();
 
     expect(useAuthStore.getState().accessToken).toBe("refreshed-token");
     expect(useAuthStore.getState().currentUser).toEqual(adminUser);
@@ -75,6 +81,21 @@ describe("storeSessionAdapter + useAuthBootstrap (F-14 / F-25)", () => {
     expect(
       JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION) ?? "null"),
     ).toEqual(adminUser);
+  });
+
+  it("offers a retry without discarding the session on a temporary outage", async () => {
+    localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(adminUser));
+    vi.mocked(refreshSessionOrThrow).mockRejectedValue(
+      new ApiError(ERROR_CODES.REQUEST_FAILED, "offline"),
+    );
+    const page = window.location.href;
+    await bootstrap();
+    expect(useAuthStore.getState().accessToken).toBeNull();
+    expect(localStorage.getItem(STORAGE_KEYS.SESSION)).toBeTruthy();
+    const [toast] = useToastStore.getState().toasts;
+    expect(toast.message).toBe(LABELS.sessionCheckUnavailable);
+    useToastStore.getState().runAction(toast.id);
+    expect(assign).toHaveBeenCalledWith(page);
   });
 
   it("resolves as guest when silent refresh fails and does not retry forever", async () => {
@@ -85,11 +106,7 @@ describe("storeSessionAdapter + useAuthBootstrap (F-14 / F-25)", () => {
       new ApiError(ERROR_CODES.UNAUTHORIZED, "expired"),
     );
 
-    renderHook(() => useAuthBootstrap(), { wrapper });
-
-    await waitFor(() => {
-      expect(useAuthStore.getState().authBootstrapped).toBe(true);
-    });
+    await bootstrap();
 
     expect(useAuthStore.getState().accessToken).toBeNull();
     // The snapshot was hydrated into `currentUser` before the attempt, so this
@@ -103,11 +120,7 @@ describe("storeSessionAdapter + useAuthBootstrap (F-14 / F-25)", () => {
   });
 
   it("treats a browser with no persisted session as a guest without calling refresh", async () => {
-    renderHook(() => useAuthBootstrap(), { wrapper });
-
-    await waitFor(() => {
-      expect(useAuthStore.getState().authBootstrapped).toBe(true);
-    });
+    await bootstrap();
 
     // No login ever wrote a snapshot here, so no refresh cookie can belong to
     // this browser: the request could only come back 401, and `sessionRefresh`
@@ -121,11 +134,7 @@ describe("storeSessionAdapter + useAuthBootstrap (F-14 / F-25)", () => {
   it("drops a corrupt session snapshot instead of asking the server about it", async () => {
     localStorage.setItem(STORAGE_KEYS.SESSION, "{not-json");
 
-    renderHook(() => useAuthBootstrap(), { wrapper });
-
-    await waitFor(() => {
-      expect(useAuthStore.getState().authBootstrapped).toBe(true);
-    });
+    await bootstrap();
 
     expect(refreshSessionOrThrow).not.toHaveBeenCalled();
     expect(authApi.me).not.toHaveBeenCalled();

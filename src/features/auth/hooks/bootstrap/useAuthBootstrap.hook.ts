@@ -13,6 +13,10 @@ import {
 import { refreshSessionOrThrow } from "@/shared/api/client/internal/sessionRefresh";
 import { STORAGE_KEYS } from "@/shared/constants/storage/storage";
 import { isDefinitiveAuthFailure } from "@/shared/utils/auth/authSessionError";
+import { ERROR_CODES } from "@/shared/constants/http/errors";
+import { LABELS } from "@/shared/constants/labels";
+import { notifyError } from "@/shared/stores/notifications/errorToast.store";
+import { ApiError } from "@/shared/types/apiError.types";
 import { restoreImpersonationOrigin } from "../../utils/bootstrap/impersonationSession";
 import { decodeJwtPayload } from "../../utils/bootstrap/jwtClaims";
 
@@ -102,6 +106,17 @@ export function useAuthBootstrap() {
           !useAuthStore.getState().accessToken
         ) {
           clearSession();
+        } else if (
+          err instanceof ApiError &&
+          err.code === ERROR_CODES.REQUEST_FAILED &&
+          !useAuthStore.getState().accessToken
+        ) {
+          // The route guard may redirect to login before connectivity returns.
+          const page = window.location.href;
+          notifyError(LABELS.sessionCheckUnavailable, {
+            label: LABELS.tryAgain,
+            onClick: () => window.location.assign(page),
+          });
         }
       } finally {
         if (!cancelled) {

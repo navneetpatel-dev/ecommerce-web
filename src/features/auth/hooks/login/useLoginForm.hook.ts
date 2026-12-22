@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSearchParams } from "next/navigation";
@@ -20,8 +20,17 @@ export function useLoginForm() {
   const searchParams = useSearchParams();
   const redirect = searchParams.get("redirect");
   const oauthError = searchParams.get("oauthError");
-  const [signOutReason] = useState(consumeSignOutReason);
-  const [forcedSignOut] = useState(consumeForcedSignOut);
+  const [signOutReason, setSignOutReason] = useState<string | null>(null);
+  const [forcedSignOut, setForcedSignOut] = useState(false);
+  // Session storage is browser-only. Wait until the first render has matched
+  // the server, and cancel the discarded mount in React Strict Mode.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      setSignOutReason(consumeSignOutReason());
+      setForcedSignOut(consumeForcedSignOut());
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const form = useForm<LoginInput>({
     mode: "onTouched",
     resolver: zodResolver(LoginSchema),

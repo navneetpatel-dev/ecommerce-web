@@ -4,6 +4,7 @@ import type { WalletTransaction } from "@/shared/api/types";
 /** Maps a wallet transaction's reference type to its display label (Rule 8). */
 export function transactionSourceLabel(row: WalletTransaction): string {
   const ref = (row.referenceType ?? "").toUpperCase();
+  if (ref === "EXPIRY") return LABELS.walletTransactionSourceExpiry;
   if (ref.includes("CLAWBACK")) return LABELS.walletTransactionSourceClawback;
   if (ref.includes("TOPUP")) return LABELS.walletTransactionSourceTopup;
   if (ref.includes("CASHBACK")) return LABELS.walletTransactionSourceCashback;

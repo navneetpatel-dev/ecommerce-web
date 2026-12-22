@@ -46,6 +46,9 @@ const nextConfig = {
   ...(process.env.NEXT_OUTPUT_STANDALONE === "true"
     ? { output: "standalone" }
     : {}),
+  // Limit duplication across storefront, vendor and admin routes. Smaller
+  // thresholds also increase the number of requests on a cold navigation.
+  experimental: { turbopackChunking: { minChunkSize: 32000 } },
   turbopack: {
     ignoreIssue: [
       // @ffmpeg/ffmpeg's `load()` only builds a worker from a caller-supplied

@@ -25,6 +25,7 @@ export const walletLabels = {
   walletTransactionSourceWalletRefund: "Wallet refund",
   walletTransactionSourceCashback: "Cashback",
   walletTransactionSourceCheckout: "Checkout payment",
+  walletTransactionSourceExpiry: "Points expiry",
   walletTransactionSourceClawback: "Cashback recovery",
   walletTransactionSourceTopup: "Points recharge",
   walletTransactionSourceOther: "Adjustment",

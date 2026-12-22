@@ -73,6 +73,36 @@ export type StorefrontVendor = {
   description: string | null;
 };
 
+// The preview endpoint accepts 50 IDs or 2,000 decoded characters.
+// Fifty UUIDs plus separators fit both limits. Requirements are additive.
+const PREVIEW_BATCH_SIZE = 50;
+
+async function previewRequiredDocuments(
+  entityType: VendorEntityType,
+  categoryIds: string[],
+) {
+  const ids = [...new Set(categoryIds)];
+  const required = new Set<VendorDocumentType>();
+  // An empty selection still needs the universal and entity documents.
+  for (
+    let offset = 0;
+    offset === 0 || offset < ids.length;
+    offset += PREVIEW_BATCH_SIZE
+  ) {
+    const params = new URLSearchParams({ entityType });
+    if (ids.length)
+      params.set(
+        "categoryIds",
+        ids.slice(offset, offset + PREVIEW_BATCH_SIZE).join(","),
+      );
+    const result = await apiClient.get<{
+      requiredDocumentTypes: VendorDocumentType[];
+    }>(API.vendors.documentRequirements(params.toString()));
+    for (const type of result.requiredDocumentTypes) required.add(type);
+  }
+  return { requiredDocumentTypes: [...required].sort() };
+}
+
 export const vendorsApi = {
   /** Approved vendors (id and name): open to every signed-in user. `id` resolves one vendor. */
   directory: async (
@@ -141,16 +171,7 @@ export const vendorsApi = {
     >(API.vendors.signup, body),
   register: (body: VendorRegisterBody) =>
     apiClient.post<VendorRegisterResult>(API.vendors.register, body),
-  previewRequiredDocuments: (
-    entityType: VendorEntityType,
-    categoryIds: string[],
-  ) => {
-    const params = new URLSearchParams({ entityType });
-    if (categoryIds.length) params.set("categoryIds", categoryIds.join(","));
-    return apiClient.get<{ requiredDocumentTypes: VendorDocumentType[] }>(
-      API.vendors.documentRequirements(params.toString()),
-    );
-  },
+  previewRequiredDocuments,
   getDocuments: (vendorId: string) =>
     apiClient.get<VendorDocument[]>(API.vendorDocs.list(vendorId)),
   uploadDocument: (

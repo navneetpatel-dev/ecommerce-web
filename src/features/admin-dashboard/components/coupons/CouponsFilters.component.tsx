@@ -1,15 +1,19 @@
 "use client";
 
 import { LABELS } from "@/shared/constants/labels";
-import { COUPON_STATUS_VALUES } from "@/shared/constants/statuses";
-import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
 import {
   ResponsiveFiltersPanel,
   ResponsiveSearchBar,
 } from "@/shared/components/filters";
 import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
-import { COUPON_TYPES } from "../../constants/coupons/constants";
+import {
+  BEARER_OPTIONS,
+  COUPON_STATUS_OPTIONS,
+  COUPON_TYPES,
+  OFFERS_OPTIONS,
+  STACKABLE_OPTIONS,
+} from "../../constants/coupons/constants";
 import { AdminVendorFilterSelect } from "../vendors/AdminVendorFilterSelect.component";
 import { AdminSelectFilterField } from "../shared/AdminSelectFilterField.component";
 import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
@@ -38,47 +42,19 @@ export interface CouponsFiltersProps {
   onClear: () => void;
 }
 
-const STATUS_OPTIONS = COUPON_STATUS_VALUES.map((value) => ({
-  value,
-  label: formatStatusLabel(value),
-}));
-
-const BEARER_OPTIONS = [
-  { value: "PLATFORM", label: "Platform" },
-  { value: "VENDOR", label: "Vendor" },
-] as const;
-
-const STACKABLE_OPTIONS = [
-  { value: "true", label: "Stackable" },
-  { value: "false", label: "Non-stackable" },
-] as const;
-
-const OFFERS_OPTIONS = [
-  { value: "true", label: "Listed in Offers" },
-  { value: "false", label: "Hidden Code" },
-] as const;
-
-function countCouponFilters({
-  status,
-  type,
-  vendorId,
-  discountBearer,
-  stackable,
-  showInOffers,
-  startFrom,
-  endTo,
-}: CouponsFiltersProps) {
+function countCouponFilters(filters: CouponsFiltersProps) {
   return [
-    status,
-    type,
-    vendorId,
-    discountBearer,
-    stackable,
-    showInOffers,
-    startFrom,
-    endTo,
+    filters.status,
+    filters.type,
+    filters.vendorId,
+    filters.discountBearer,
+    filters.stackable,
+    filters.showInOffers,
+    filters.startFrom,
+    filters.endTo,
   ].filter(Boolean).length;
 }
+
 export function CouponSearchBar({
   filters,
   responsive,
@@ -151,7 +127,7 @@ export function CouponsFilters(props: CouponsFiltersProps) {
               label={LABELS.status}
               value={status}
               allLabel={LABELS.allStatuses}
-              options={STATUS_OPTIONS}
+              options={COUPON_STATUS_OPTIONS}
               onChange={onStatusChange}
             />
             <AdminSelectFilterField

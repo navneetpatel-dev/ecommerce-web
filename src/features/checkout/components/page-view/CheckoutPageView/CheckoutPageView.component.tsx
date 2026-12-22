@@ -51,20 +51,7 @@ export function CheckoutPageView({
   shippingReady,
   hasUnavailableItems,
   onStepClick,
-  onSelectAddress,
-  onSelectShipping,
-  onContinueToShipping,
-  onContinueToPayment,
-  onBackToShipping,
-  onBackToPayment,
-  onSelectPayment,
-  onWalletAmountChange,
-  onGiftWrapChange,
-  onGiftMessageChange,
-  onContinueToReview,
-  onPlaceOrder,
-  onCreateAddress,
-  onUpdateAddress,
+  ...stepActions
 }: CheckoutPageViewProps) {
   const { transitionPhase, showTransitionScreen, paymentOverlay } =
     useCheckoutPageView({
@@ -172,20 +159,7 @@ export function CheckoutPageView({
               shippingReady={shippingReady}
               hasUnavailableItems={hasUnavailableItems}
               onStepClick={onStepClick}
-              onSelectAddress={onSelectAddress}
-              onSelectShipping={onSelectShipping}
-              onContinueToShipping={onContinueToShipping}
-              onContinueToPayment={onContinueToPayment}
-              onBackToShipping={onBackToShipping}
-              onBackToPayment={onBackToPayment}
-              onSelectPayment={onSelectPayment}
-              onWalletAmountChange={onWalletAmountChange}
-              onGiftWrapChange={onGiftWrapChange}
-              onGiftMessageChange={onGiftMessageChange}
-              onContinueToReview={onContinueToReview}
-              onPlaceOrder={onPlaceOrder}
-              onCreateAddress={onCreateAddress}
-              onUpdateAddress={onUpdateAddress}
+              {...stepActions}
             />
           </div>
 

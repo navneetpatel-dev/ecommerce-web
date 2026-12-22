@@ -192,10 +192,4 @@ export const tables2Labels = {
   deleteImage: "Delete image",
   setPrimaryImage: "Set as primary",
   primaryImage: "Primary image",
-  couldNotLoadProduct: "Could not load product.",
-  productNotFoundTitle: "Product Not Found",
-  couldNotSaveProduct: "Could not save product.",
-  couldNotSaveProductImages: "Could not save product images.",
-  vendorProductsHint:
-    "Manage your catalog — create, edit listing details, and delete products you own.",
 } as const;

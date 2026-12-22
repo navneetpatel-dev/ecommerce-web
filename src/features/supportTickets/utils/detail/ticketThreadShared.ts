@@ -22,3 +22,11 @@ export function listHref(mode: RoleMode): string {
   if (mode === "vendor") return PATHS.vendor.supportTickets;
   return PATHS.supportTickets;
 }
+
+export function isWithinReopenWindow(
+  settledAt: string | null | undefined,
+  now: number,
+  days: number,
+): boolean {
+  return Boolean(settledAt && now - Date.parse(settledAt) <= days * 86_400_000);
+}

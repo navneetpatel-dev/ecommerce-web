@@ -1,3 +1,5 @@
+import { COUPON_STATUS_VALUES } from "@/shared/constants/statuses";
+import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { LABELS } from "@/shared/constants/labels";
 import type { CouponFormInput } from "../../schemas/coupons/coupons.schema";
 
@@ -41,3 +43,23 @@ export function scopePickerLabel(
   if (scopeType === "product") return LABELS.selectScopeProducts;
   return LABELS.selectScopeVendors;
 }
+
+export const COUPON_STATUS_OPTIONS = COUPON_STATUS_VALUES.map((value) => ({
+  value,
+  label: formatStatusLabel(value),
+}));
+
+export const BEARER_OPTIONS = [
+  { value: "PLATFORM", label: "Platform" },
+  { value: "VENDOR", label: "Vendor" },
+] as const;
+
+export const STACKABLE_OPTIONS = [
+  { value: "true", label: "Stackable" },
+  { value: "false", label: "Non-stackable" },
+] as const;
+
+export const OFFERS_OPTIONS = [
+  { value: "true", label: "Listed in Offers" },
+  { value: "false", label: "Hidden Code" },
+] as const;

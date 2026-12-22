@@ -4,6 +4,8 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import { notifySuccess } from "@/shared/stores/notifications/toast.store";
+import { LABELS } from "@/shared/constants/labels";
 import { DEFAULT_PAGE_LIMIT } from "@/shared/constants/pagination/pagination";
 import {
   bugReportsApi,
@@ -80,6 +82,7 @@ export function useCreateBugReport(targetVendorId?: string) {
     mutationFn: (input: CreateBugReportInput) =>
       bugReportsApi.create(input.body, input.pageUrl, targetVendorId),
     onSuccess: () => {
+      notifySuccess(LABELS.bugCreatedSuccess);
       void queryClient.invalidateQueries({ queryKey: bugReportKeys.all });
     },
   });

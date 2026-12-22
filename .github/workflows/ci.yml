@@ -58,6 +58,9 @@ jobs:
           NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'http://localhost:9000' }}
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'http://localhost:5173' }}
 
+      - name: Client JavaScript budgets
+        run: npm run budgets
+
   docker:
     name: Docker image builds
     # deploy.yml builds and pushes the real image; PRs just prove it builds.

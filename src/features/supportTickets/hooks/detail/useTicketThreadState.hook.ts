@@ -18,7 +18,10 @@ import {
   useTicketReply,
 } from "./useTicketActions.hook";
 import { useTicketMessages } from "./useTicketMessages.hook";
-import type { RoleMode } from "../../utils/detail/ticketThreadShared";
+import {
+  isWithinReopenWindow,
+  type RoleMode,
+} from "../../utils/detail/ticketThreadShared";
 
 /**
  * Composes the ticket-thread concerns: messages thread, mutations, composer
@@ -53,17 +56,11 @@ export function useTicketThreadState(ticket: SupportTicket, mode: RoleMode) {
     setPriority(ticket.priority);
   }
 
-  const existingImageCount = ticket.imageAttachmentCount ?? 0;
-  const existingVideoCount = ticket.videoAttachmentCount ?? 0;
-
   const [mountedAt] = useState(() => Date.now());
-  const reopenWindowDays = publicSettings?.ticketReopenWindowDays ?? 7;
-  // A closed ticket counts from when it closed (B-48), as on the server.
-  const settledAt = ticket.resolvedAt ?? ticket.closedAt ?? null;
-  const withinReopenWindow = Boolean(
-    settledAt &&
-    mountedAt - new Date(settledAt).getTime() <=
-      reopenWindowDays * 24 * 60 * 60 * 1000,
+  const withinReopenWindow = isWithinReopenWindow(
+    ticket.resolvedAt ?? ticket.closedAt,
+    mountedAt,
+    publicSettings?.ticketReopenWindowDays ?? 7,
   );
 
   const canManage =
@@ -94,9 +91,8 @@ export function useTicketThreadState(ticket: SupportTicket, mode: RoleMode) {
     if (sent) setAttachments([]);
   };
 
-  const actionHandler = (run: () => Promise<unknown>, message: string) => {
-    return () => void actions.runAction(run, message);
-  };
+  const actionHandler = (run: () => Promise<unknown>, message: string) => () =>
+    void actions.runAction(run, message);
 
   return {
     currentUserId,
@@ -113,8 +109,8 @@ export function useTicketThreadState(ticket: SupportTicket, mode: RoleMode) {
     priority,
     setPriority,
     ...ratingState,
-    existingImageCount,
-    existingVideoCount,
+    existingImageCount: ticket.imageAttachmentCount ?? 0,
+    existingVideoCount: ticket.videoAttachmentCount ?? 0,
     canManage,
     isReporter,
     canClose,
