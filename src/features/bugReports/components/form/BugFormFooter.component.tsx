@@ -12,6 +12,7 @@ import { bugReportFormStyles } from "../../styles/form/bugReportForm.styles";
 interface BugFormFooterProps {
   draftId: string;
   attachments: UploadedMediaAttachment[];
+  onUploadingChange: (uploading: boolean) => void;
   onAttachmentsChange: (next: UploadedMediaAttachment[]) => void;
   attachmentError?: string;
   isPending: boolean;
@@ -43,6 +44,7 @@ export function BugFormFooter(props: BugFormFooterProps) {
         <BugAttachmentUploader
           entityId={draftId}
           value={attachments}
+          onUploadingChange={props.onUploadingChange}
           onChange={onAttachmentsChange}
           disabled={isPending}
         />

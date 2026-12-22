@@ -1,31 +1,15 @@
 "use client";
 
 import { AdminDataPage } from "../shared/AdminDataPage.page";
-import { FormFieldFrame } from "@/shared/components/forms";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/select";
-import {
-  ResponsiveFiltersPanel,
-  ResponsiveSearchBar,
-} from "@/shared/components/filters";
-import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
+import { SelectFilterField } from "@/shared/components/filters/SelectFilterField.component";
+
+import { SearchableFilters } from "@/shared/components/filters/SearchableFilters.component";
 import { useAdminQnaModerationPage } from "../../hooks/qna/useAdminQnaModerationPage";
 import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
-
-const ALL = "__ALL__";
 
 /** New and edited questions and answers awaiting a moderator's decision. */
 export function AdminQnaModerationPage() {
   const page = useAdminQnaModerationPage();
-  const responsive = useResponsiveTableFilters({
-    onSearchChange: page.filters.onSearchChange,
-    onClear: page.filters.onClear,
-  });
 
   const activeFilterCount = [
     page.filters.kind,
@@ -39,92 +23,47 @@ export function AdminQnaModerationPage() {
         <h1 className={styles.title}>{page.title}</h1>
       </header>
 
-      <ResponsiveFiltersPanel
+      <SearchableFilters
+        id="qna-filter-search"
+        search={page.filters.search}
+        placeholder="Search by question, answer, product..."
         title="Filters"
-        activeFilterCount={activeFilterCount}
-        desktopOpen={responsive.desktopOpen}
-        mobileSheetOpen={responsive.mobileSheetOpen}
-        onToggleDesktop={responsive.handleToggleDesktop}
-        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onSearchChange={page.filters.onSearchChange}
         onClear={page.filters.onClear}
-        searchBar={
-          <ResponsiveSearchBar
-            id="qna-filter-search"
-            value={page.filters.search}
-            placeholder="Search by question, answer, product..."
-            onChange={responsive.handleSearchInputChange}
-            onClear={responsive.handleSearchClear}
-            onOpenMobileFilters={responsive.handleOpenMobileSheet}
-            activeFilterCount={activeFilterCount}
-            showShortcutHint
-          />
-        }
+        activeFilterCount={activeFilterCount}
       >
         <div className={styles.filterGridThree}>
-          <FormFieldFrame label="Type" htmlFor="qna-filter-kind">
-            <Select
-              value={page.filters.kind || ALL}
-              onValueChange={(v) =>
-                page.filters.onKindChange(v === ALL ? "" : v)
-              }
-            >
-              <SelectTrigger
-                id="qna-filter-kind"
-                className={styles.filterSelectTrigger}
-              >
-                <SelectValue placeholder="All Types" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL}>All Types</SelectItem>
-                <SelectItem value="QUESTION">Questions</SelectItem>
-                <SelectItem value="ANSWER">Answers</SelectItem>
-              </SelectContent>
-            </Select>
-          </FormFieldFrame>
+          <SelectFilterField
+            label="Type"
+            id="qna-filter-kind"
+            value={page.filters.kind}
+            onChange={page.filters.onKindChange}
+            allLabel="All Types"
+            options={KIND_OPTIONS}
+            triggerClassName={styles.filterSelectTrigger}
+          />
 
-          <FormFieldFrame label="Submission" htmlFor="qna-filter-submission">
-            <Select
-              value={page.filters.submission || ALL}
-              onValueChange={(v) =>
-                page.filters.onSubmissionChange(v === ALL ? "" : v)
-              }
-            >
-              <SelectTrigger
-                id="qna-filter-submission"
-                className={styles.filterSelectTrigger}
-              >
-                <SelectValue placeholder="All Submissions" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL}>All Submissions</SelectItem>
-                <SelectItem value="NEW">New</SelectItem>
-                <SelectItem value="EDIT">Edited</SelectItem>
-              </SelectContent>
-            </Select>
-          </FormFieldFrame>
+          <SelectFilterField
+            label="Submission"
+            id="qna-filter-submission"
+            value={page.filters.submission}
+            onChange={page.filters.onSubmissionChange}
+            allLabel="All Submissions"
+            options={SUBMISSION_OPTIONS}
+            triggerClassName={styles.filterSelectTrigger}
+          />
 
-          <FormFieldFrame label="Author" htmlFor="qna-filter-author">
-            <Select
-              value={page.filters.authorType || ALL}
-              onValueChange={(v) =>
-                page.filters.onAuthorTypeChange(v === ALL ? "" : v)
-              }
-            >
-              <SelectTrigger
-                id="qna-filter-author"
-                className={styles.filterSelectTrigger}
-              >
-                <SelectValue placeholder="All Authors" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL}>All Authors</SelectItem>
-                <SelectItem value="CUSTOMER">Customer</SelectItem>
-                <SelectItem value="VENDOR">Vendor</SelectItem>
-              </SelectContent>
-            </Select>
-          </FormFieldFrame>
+          <SelectFilterField
+            label="Author"
+            id="qna-filter-author"
+            value={page.filters.authorType}
+            onChange={page.filters.onAuthorTypeChange}
+            allLabel="All Authors"
+            options={AUTHOR_OPTIONS}
+            triggerClassName={styles.filterSelectTrigger}
+          />
         </div>
-      </ResponsiveFiltersPanel>
+      </SearchableFilters>
 
       <AdminDataPage
         detailPresentation="question"
@@ -139,3 +78,16 @@ export function AdminQnaModerationPage() {
     </div>
   );
 }
+
+const KIND_OPTIONS = [
+  { value: "QUESTION", label: "Questions" },
+  { value: "ANSWER", label: "Answers" },
+];
+const SUBMISSION_OPTIONS = [
+  { value: "NEW", label: "New" },
+  { value: "EDIT", label: "Edited" },
+];
+const AUTHOR_OPTIONS = [
+  { value: "CUSTOMER", label: "Customer" },
+  { value: "VENDOR", label: "Vendor" },
+];

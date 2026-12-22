@@ -88,3 +88,5 @@ export { useDirtyFormHandlers } from "./hooks/product-editor/useDirtyFormHandler
 export { useRefreshCatalog } from "./hooks/product-editor/useRefreshCatalog.hook";
 
 export { ProductImportPage } from "./pages/imports/ProductImportPage.page";
+export { ProductPriceSortFields } from "./components/ProductPriceSortFields.component";
+export { ProductImagesDialog } from "./components/ProductImagesDialog.component";

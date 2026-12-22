@@ -9,11 +9,7 @@ import {
   SelectValue,
 } from "@/shared/components/ui/select";
 import { FormFieldFrame } from "@/shared/components/forms";
-import {
-  ResponsiveFiltersPanel,
-  ResponsiveSearchBar,
-} from "@/shared/components/filters";
-import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
+import { SearchableFilters } from "@/shared/components/filters/SearchableFilters.component";
 import { Plus } from "lucide-react";
 import { LABELS } from "@/shared/constants/labels";
 import { PRODUCT_STATUS } from "@/shared/constants/statuses";
@@ -54,10 +50,6 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
 
   const { data: categories } = useCategories();
   const handleClear = () => onClear?.();
-  const responsive = useResponsiveTableFilters({
-    onSearchChange,
-    onClear: handleClear,
-  });
 
   const handleSelect = (setter?: (val: string) => void) => (val: string) => {
     setter?.(val === ALL_OPTION ? "" : val);
@@ -92,26 +84,14 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
         )}
       </header>
 
-      <ResponsiveFiltersPanel
+      <SearchableFilters
+        id="vendor-products-search"
+        search={search}
+        placeholder={LABELS.searchProducts}
         title="Filters"
-        activeFilterCount={activeFilterCount}
-        desktopOpen={responsive.desktopOpen}
-        mobileSheetOpen={responsive.mobileSheetOpen}
-        onToggleDesktop={responsive.handleToggleDesktop}
-        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onSearchChange={onSearchChange}
         onClear={handleClear}
-        searchBar={
-          <ResponsiveSearchBar
-            id="vendor-products-search"
-            value={search}
-            placeholder={LABELS.searchProducts}
-            onChange={responsive.handleSearchInputChange}
-            onClear={responsive.handleSearchClear}
-            onOpenMobileFilters={responsive.handleOpenMobileSheet}
-            activeFilterCount={activeFilterCount}
-            showShortcutHint
-          />
-        }
+        activeFilterCount={activeFilterCount}
       >
         <div className="space-y-3.5">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 items-end">
@@ -183,7 +163,7 @@ export function ProductsTableHeader(props: ProductsTableHeaderProps) {
             onSortChange={onSortChange}
           />
         </div>
-      </ResponsiveFiltersPanel>
+      </SearchableFilters>
     </div>
   );
 }

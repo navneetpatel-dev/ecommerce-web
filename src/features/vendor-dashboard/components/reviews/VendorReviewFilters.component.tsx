@@ -2,19 +2,10 @@
 
 import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
 
-import { FormFieldFrame } from "@/shared/components/forms";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/select";
-import {
-  ResponsiveFiltersPanel,
-  ResponsiveSearchBar,
-} from "@/shared/components/filters";
-import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
+import { SelectFilterField } from "@/shared/components/filters/SelectFilterField.component";
+import { REVIEW_RATING_OPTIONS } from "@/features/reviews";
+
+import { SearchableFilters } from "@/shared/components/filters/SearchableFilters.component";
 import type { VendorReviewFilterState } from "../../hooks/reviews/useVendorReviewFilters.hook";
 
 interface VendorReviewFiltersProps {
@@ -33,73 +24,42 @@ export function VendorReviewFilters({ filters }: VendorReviewFiltersProps) {
     handleClear,
   } = filters;
 
-  const responsive = useResponsiveTableFilters({
-    onSearchChange: setSearch,
-    onClear: handleClear,
-  });
-
   const activeFilterCount = (rating ? 1 : 0) + (responseStatus ? 1 : 0);
 
-  const searchBar = (
-    <ResponsiveSearchBar
-      id="vendor-reviews-search"
-      value={search}
-      placeholder="Search reviewer, product, or review text..."
-      onChange={responsive.handleSearchInputChange}
-      onClear={responsive.handleSearchClear}
-      onOpenMobileFilters={responsive.handleOpenMobileSheet}
-      activeFilterCount={activeFilterCount}
-      showShortcutHint
-    />
-  );
-
   return (
-    <ResponsiveFiltersPanel
+    <SearchableFilters
+      id="vendor-reviews-search"
+      search={search}
+      placeholder="Search reviewer, product, or review text..."
       title="Filters"
-      activeFilterCount={activeFilterCount}
-      desktopOpen={responsive.desktopOpen}
-      mobileSheetOpen={responsive.mobileSheetOpen}
-      onToggleDesktop={responsive.handleToggleDesktop}
-      onCloseMobileSheet={responsive.handleCloseMobileSheet}
+      onSearchChange={setSearch}
       onClear={handleClear}
-      searchBar={searchBar}
+      activeFilterCount={activeFilterCount}
     >
       <div className={filterFieldGridStyles.two}>
-        <FormFieldFrame label="Rating" htmlFor="vendor-reviews-rating">
-          <Select
-            value={rating}
-            onValueChange={(val) => setRating(val === "ALL" ? "" : val)}
-          >
-            <SelectTrigger id="vendor-reviews-rating">
-              <SelectValue placeholder="All ratings" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="ALL">All ratings</SelectItem>
-              <SelectItem value="5">5 Stars</SelectItem>
-              <SelectItem value="4">4 Stars</SelectItem>
-              <SelectItem value="3">3 Stars</SelectItem>
-              <SelectItem value="2">2 Stars</SelectItem>
-              <SelectItem value="1">1 Star</SelectItem>
-            </SelectContent>
-          </Select>
-        </FormFieldFrame>
+        <SelectFilterField
+          label="Rating"
+          id="vendor-reviews-rating"
+          value={rating}
+          onChange={setRating}
+          allLabel="All ratings"
+          options={REVIEW_RATING_OPTIONS}
+        />
 
-        <FormFieldFrame label="Response" htmlFor="vendor-reviews-status">
-          <Select
-            value={responseStatus}
-            onValueChange={(val) => setResponseStatus(val === "ALL" ? "" : val)}
-          >
-            <SelectTrigger id="vendor-reviews-status">
-              <SelectValue placeholder="All" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="ALL">All</SelectItem>
-              <SelectItem value="UNANSWERED">Pending Reply</SelectItem>
-              <SelectItem value="ANSWERED">Replied</SelectItem>
-            </SelectContent>
-          </Select>
-        </FormFieldFrame>
+        <SelectFilterField
+          label="Response"
+          id="vendor-reviews-status"
+          value={responseStatus}
+          onChange={setResponseStatus}
+          allLabel="All"
+          options={STATUS_OPTIONS}
+        />
       </div>
-    </ResponsiveFiltersPanel>
+    </SearchableFilters>
   );
 }
+
+const STATUS_OPTIONS = [
+  { value: "UNANSWERED", label: "Pending Reply" },
+  { value: "ANSWERED", label: "Replied" },
+];

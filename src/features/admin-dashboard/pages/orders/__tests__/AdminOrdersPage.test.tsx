@@ -1,4 +1,5 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AdminOrdersPage } from "../AdminOrdersPage.page";
@@ -51,6 +52,30 @@ describe("AdminOrdersPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockSearchParams = new URLSearchParams();
+  });
+
+  it("cancels through the admin status action and refreshes the list", async () => {
+    const user = userEvent.setup();
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <AdminOrdersPage />
+      </QueryClientProvider>,
+    );
+
+    await user.click(
+      (await screen.findAllByRole("button", { name: "More actions" }))[0]!,
+    );
+    await user.click(
+      await screen.findByRole("button", { name: "Cancel order" }),
+    );
+    const dialog = await screen.findByRole("dialog");
+    await user.click(
+      within(dialog).getByRole("button", { name: "Cancel order" }),
+    );
+
+    await waitFor(() => expect(ordersApi.myOrders).toHaveBeenCalledTimes(2));
+    expect(ordersApi.updateStatus).toHaveBeenCalledWith("ORD-001", "CANCELLED");
+    expect(ordersApi.cancel).not.toHaveBeenCalled();
   });
 
   it("renders orders table and calls ordersApi.myOrders exactly once on mount", async () => {

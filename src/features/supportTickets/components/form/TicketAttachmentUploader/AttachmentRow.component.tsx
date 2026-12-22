@@ -10,6 +10,7 @@ import { ticketAttachmentUploaderStyles } from "../../../styles/form/ticketAttac
 
 interface AttachmentRowProps {
   item: UploadedMediaAttachment;
+  disabled?: boolean;
   index: number;
   viewerItems: readonly ImageViewerItem[];
   onRemove: (index: number) => void;
@@ -19,6 +20,7 @@ interface AttachmentRowProps {
 export function AttachmentRow({
   item,
   index,
+  disabled,
   onRemove,
   viewerItems,
 }: AttachmentRowProps) {
@@ -52,6 +54,7 @@ export function AttachmentRow({
       <button
         type="button"
         className={ticketAttachmentUploaderStyles.removeBtn}
+        disabled={disabled}
         onClick={handleRemove}
       >
         {LABELS.ticketRemoveAttachment}

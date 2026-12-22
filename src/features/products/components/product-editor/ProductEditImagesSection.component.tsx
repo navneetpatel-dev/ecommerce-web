@@ -125,6 +125,7 @@ export function ProductEditImagesSection({
           </p>
 
           <FileUpload
+            key={vm.images.length}
             entityType={UPLOAD_ENTITY.PRODUCTS}
             entityId={vm.productId}
             purpose={UPLOAD_PURPOSE.IMAGES}

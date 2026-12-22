@@ -129,6 +129,7 @@ export function ProductEditImageRow({
           </Button>
         </div>
         <FileUpload
+          key={image.url}
           entityType={UPLOAD_ENTITY.PRODUCTS}
           entityId={productId}
           purpose={UPLOAD_PURPOSE.IMAGES}

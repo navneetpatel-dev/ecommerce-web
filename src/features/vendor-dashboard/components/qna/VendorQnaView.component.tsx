@@ -9,19 +9,9 @@ import { vendorQuestionColumns } from "./VendorQnaView/vendorQuestionColumns";
 import { LABELS } from "@/shared/constants/labels";
 import type { ProductQuestion } from "@/shared/api/types";
 import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
-import { FormFieldFrame } from "@/shared/components/forms";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/select";
-import {
-  ResponsiveFiltersPanel,
-  ResponsiveSearchBar,
-} from "@/shared/components/filters";
-import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
+import { SelectFilterField } from "@/shared/components/filters/SelectFilterField.component";
+
+import { SearchableFilters } from "@/shared/components/filters/SearchableFilters.component";
 import { VendorQnaAnswerDialog } from "./VendorQnaAnswerDialog.component";
 import { useVendorQnaViewState } from "../../hooks/qna/useVendorQnaViewState.hook";
 import { vendorFeedbackViewsStyles as styles } from "../../styles/reviews/vendorFeedbackViews.styles";
@@ -101,12 +91,9 @@ export function VendorQnaView({
     setSearch("");
     setStatus("");
   };
-  const responsive = useResponsiveTableFilters({
-    onSearchChange: handleSearchChange,
-    onClear: handleClear,
-  });
+
   const handleStatusChange = (value: string) => {
-    setStatus(value === "__ALL__" ? "" : value);
+    setStatus(value);
     setPage(1);
   };
   const activeFilterCount = status ? 1 : 0;
@@ -131,45 +118,26 @@ export function VendorQnaView({
         </div>
       </div>
 
-      <ResponsiveFiltersPanel
+      <SearchableFilters
+        id="vendor-qna-search"
+        search={search}
+        placeholder="Search questions, answers, or products..."
         title="Filters"
-        activeFilterCount={activeFilterCount}
-        desktopOpen={responsive.desktopOpen}
-        mobileSheetOpen={responsive.mobileSheetOpen}
-        onToggleDesktop={responsive.handleToggleDesktop}
-        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onSearchChange={handleSearchChange}
         onClear={handleClear}
-        searchBar={
-          <ResponsiveSearchBar
-            id="vendor-qna-search"
-            value={search}
-            placeholder="Search questions, answers, or products..."
-            onChange={responsive.handleSearchInputChange}
-            onClear={responsive.handleSearchClear}
-            onOpenMobileFilters={responsive.handleOpenMobileSheet}
-            activeFilterCount={activeFilterCount}
-            showShortcutHint
-          />
-        }
+        activeFilterCount={activeFilterCount}
       >
         <div className={filterFieldGridStyles.two}>
-          <FormFieldFrame label={LABELS.status} htmlFor="vendor-qna-status">
-            <Select
-              value={status || "__ALL__"}
-              onValueChange={handleStatusChange}
-            >
-              <SelectTrigger id="vendor-qna-status">
-                <SelectValue placeholder="All Statuses" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="__ALL__">All Questions</SelectItem>
-                <SelectItem value="UNANSWERED">Unanswered</SelectItem>
-                <SelectItem value="ANSWERED">Answered</SelectItem>
-              </SelectContent>
-            </Select>
-          </FormFieldFrame>
+          <SelectFilterField
+            label={LABELS.status}
+            id="vendor-qna-status"
+            value={status}
+            onChange={handleStatusChange}
+            allLabel="All Questions"
+            options={STATUS_OPTIONS}
+          />
         </div>
-      </ResponsiveFiltersPanel>
+      </SearchableFilters>
 
       <VendorDataTable
         ariaLabel={LABELS.questionsAndAnswers}
@@ -195,3 +163,8 @@ export function VendorQnaView({
     </section>
   );
 }
+
+const STATUS_OPTIONS = [
+  { value: "UNANSWERED", label: "Unanswered" },
+  { value: "ANSWERED", label: "Answered" },
+];

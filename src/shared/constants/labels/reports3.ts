@@ -89,6 +89,8 @@ export const reports3Labels = {
   payoutGross: "Sales net",
   grossAmount: "Sales net",
   commissionGstAmount: "GST on commission",
+  taxableAmount: "Taxable amount",
+  gstAmount: "GST amount",
   adjustmentAmount: "Adjustments",
   commissionGst: "GST on commission",
   payoutAdjustments: "Adjustments",

@@ -20,7 +20,8 @@ export function returnActionContext(row: AdminDataRow, reload: () => void) {
     row.disputeStatus === "REJECTED" &&
     row.refundStatus === REFUND_STATUS.NONE;
   const transitionTo = (next: ReturnStatus) => () =>
-    returnsApi.transition(id, next).then(reload);
+    // Receipt can commit before the bank rejects the refund request.
+    returnsApi.transition(id, next).finally(reload);
   return {
     name: adminRowLabel(row),
     status,

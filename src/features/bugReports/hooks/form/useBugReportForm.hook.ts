@@ -31,6 +31,7 @@ export function useBugReportForm(params: UseBugReportFormParams) {
   const router = useRouter();
   const create = useCreateBugReport(params.targetVendorId);
   const [clientError, setClientError] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
   const capturedPageUrl = useRef(readLastBrowseUrl());
 
   const [attachments, setAttachmentsState] = useState<
@@ -55,8 +56,6 @@ export function useBugReportForm(params: UseBugReportFormParams) {
   const title = form.watch("title");
   const description = form.watch("description");
 
-  // Submit stays enabled once the required text is present — the full
-  // schema (incl. attachment typing) is enforced on submit, matching UX.
   const canSubmit = Boolean(title.trim()) && Boolean(description.trim());
   const disableHint = canSubmit
     ? ""
@@ -95,7 +94,7 @@ export function useBugReportForm(params: UseBugReportFormParams) {
   );
 
   const onSubmit = form.handleSubmit(async (values) => {
-    if (create.isPending) return;
+    if (uploading || create.isPending) return;
     setClientError(null);
     create.reset();
     // Full-schema validation incl. attachment classification (Rule 16).
@@ -135,8 +134,9 @@ export function useBugReportForm(params: UseBugReportFormParams) {
   return {
     form,
     attachments,
-    canSubmit,
-    disableHint,
+    setUploading,
+    canSubmit: canSubmit && !uploading,
+    disableHint: uploading ? LABELS.uploading : disableHint,
     updateTitle,
     updateDescription,
     updateSteps,

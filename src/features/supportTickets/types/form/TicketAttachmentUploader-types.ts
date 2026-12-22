@@ -15,6 +15,7 @@ export type Props = {
   entityType?: UploadEntityType;
   entityId: string;
   value: UploadedMediaAttachment[];
+  onUploadingChange?: (uploading: boolean) => void;
   onChange: (next: UploadedMediaAttachment[]) => void;
   disabled?: boolean;
   label?: string;

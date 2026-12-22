@@ -1,5 +1,6 @@
 import {
   PERMISSIONS,
+  ADMIN_REPORT_ACCESS,
   type PermissionKey,
 } from "@/shared/constants/permissions/permissions";
 import { PATHS } from "@/shared/constants/paths/paths";
@@ -24,15 +25,7 @@ export const ADMIN_NAV = [
     href: PATHS.admin.reports,
     label: LABELS.reports,
     category: LABELS.adminNavCategoryOverview,
-    permissions: [
-      PERMISSIONS.COMMISSION_VIEW,
-      PERMISSIONS.ORDER_MANAGE,
-      PERMISSIONS.PRODUCT_MANAGE,
-      PERMISSIONS.CATEGORY_MANAGE,
-      PERMISSIONS.PRODUCT_APPROVE,
-      PERMISSIONS.REVIEW_MODERATE,
-      PERMISSIONS.AUDIT_VIEW,
-    ] as PermissionKey[],
+    permissions: ADMIN_REPORT_ACCESS,
   },
 
   // Fulfillment & Operations

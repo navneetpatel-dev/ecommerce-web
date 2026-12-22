@@ -15,6 +15,7 @@ export type OrderShipmentSummary = {
   /** Card refund for a cancelled or RTO'd part, and where it stands. */
   refundAmount: number | null;
   refundStatus: string | null;
+  refundRetriesExhausted?: boolean;
   /** Its seller is suspended and it has not shipped: the platform ships or cancels it. */
   awaitsPlatform: boolean;
 };
@@ -76,6 +77,9 @@ export function mapSubOrderToShipmentSummary(
       typeof subOrder.cancelRefundAmount === "number"
         ? subOrder.cancelRefundAmount
         : null,
+    ...(subOrder.cancelRefundRetriesExhausted === true && {
+      refundRetriesExhausted: true,
+    }),
     refundStatus:
       typeof subOrder.cancelRefundStatus === "string"
         ? subOrder.cancelRefundStatus

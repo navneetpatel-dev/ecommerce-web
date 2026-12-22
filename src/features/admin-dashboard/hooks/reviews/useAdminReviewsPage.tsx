@@ -64,35 +64,14 @@ export function useAdminReviewsPage(): AdminReviewsPageModel {
 
   const load = useCallback(
     async ({ page, limit }: { page: number; limit: number }) => {
-      const result = await reviewsApi.pending({ page, limit });
-      const mapped = result.items.map(toModerationRow);
-      const q = debouncedSearch.toLowerCase();
-      const filtered = mapped.filter((r) => {
-        if (q) {
-          const prod = String(r.productName ?? "").toLowerCase();
-          const cust = String(r.customerName ?? "").toLowerCase();
-          const title = String(r.title ?? "").toLowerCase();
-          const body = String(r.body ?? "").toLowerCase();
-          if (
-            !prod.includes(q) &&
-            !cust.includes(q) &&
-            !title.includes(q) &&
-            !body.includes(q)
-          ) {
-            return false;
-          }
-        }
-        if (rating && Number(r.rating) !== Number(rating)) return false;
-        if (submission === "EDIT" && !r.isEdit) return false;
-        if (submission === "NEW" && r.isEdit) return false;
-        if (submission === "FLAGGED" && !r.flaggedReason) return false;
-        return true;
+      const result = await reviewsApi.pending({
+        page,
+        limit,
+        search: debouncedSearch || undefined,
+        submission: submission || undefined,
+        rating: rating || undefined,
       });
-      return {
-        ...result,
-        items: filtered,
-        total: filtered.length,
-      };
+      return { ...result, items: result.items.map(toModerationRow) };
     },
     [debouncedSearch, rating, submission],
   );

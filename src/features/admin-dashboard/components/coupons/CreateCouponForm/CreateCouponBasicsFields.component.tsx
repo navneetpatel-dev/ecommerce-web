@@ -111,7 +111,11 @@ export function CreateCouponBasicsFields({
         <FormFieldFrame
           label={LABELS.discountBearer}
           htmlFor={discountBearerId}
-          hint={LABELS.discountBearerHint}
+          hint={
+            vendorMode
+              ? LABELS.discountBearerHint
+              : LABELS.platformDiscountBearerHint
+          }
         >
           <Input
             id={discountBearerId}

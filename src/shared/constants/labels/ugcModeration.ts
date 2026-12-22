@@ -2,6 +2,7 @@
 export const ugcModerationLabels = {
   // Column headers (admin tables read LABELS[columnKey]).
   submission: "Type",
+  vendorResponse: "Vendor response",
   previousBody: "Live version",
   kind: "Kind",
   text: "Text",

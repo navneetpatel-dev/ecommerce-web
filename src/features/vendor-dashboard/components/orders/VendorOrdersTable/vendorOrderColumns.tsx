@@ -17,6 +17,10 @@ function orderReference({ subOrder }: SubOrderRow) {
   return `#${reference.replace(/^#/, "").toUpperCase()}`;
 }
 
+function paymentStatus({ subOrder }: SubOrderRow) {
+  return subOrder.paymentStatus ?? subOrder.order?.paymentStatus ?? "";
+}
+
 export function vendorOrderColumns(
   targetVendorId?: string,
 ): DataTableColumn<SubOrderRow>[] {
@@ -61,13 +65,13 @@ export function vendorOrderColumns(
       header: LABELS.paymentStatus,
       pdfWidth: 70,
       mobileLayout: "status",
-      cell: ({ subOrder }) =>
-        subOrder.order?.paymentStatus ? (
-          <StatusBadge status={subOrder.order.paymentStatus} />
+      cell: (row) =>
+        paymentStatus(row) ? (
+          <StatusBadge status={paymentStatus(row)} />
         ) : (
           LABELS.emptyCell
         ),
-      exportValue: ({ subOrder }) => subOrder.order?.paymentStatus ?? "",
+      exportValue: paymentStatus,
     },
     {
       id: "paymentMethod",

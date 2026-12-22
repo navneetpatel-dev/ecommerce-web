@@ -29,7 +29,7 @@ export function buildReturnRowActions(
       .transition(String(row.id), RETURN_STATUS.REJECTED, reason)
       .then(reload);
   const handleRetryRefund = () =>
-    returnsApi.retryRefund(String(row.id)).then(reload);
+    returnsApi.retryRefund(String(row.id)).finally(reload);
   const handleDeleteReturn = () =>
     returnsApi.delete(String(row.id)).then(reload);
 
@@ -90,6 +90,7 @@ export function buildReturnRowActions(
   // Only a request nothing came of (never approved): the rest carry refunds and notes.
   if (
     (status === RETURN_STATUS.REQUESTED || status === RETURN_STATUS.REJECTED) &&
+    row.refundAmount == null &&
     !row.disputedAt &&
     Number(row.pickupFailureCount ?? 0) === 0
   ) {

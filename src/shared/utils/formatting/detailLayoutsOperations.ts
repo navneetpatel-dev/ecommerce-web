@@ -112,7 +112,7 @@ export const operationsLayouts = {
     title: "Seller order",
     titleFields: ["orderReference"],
     titlePrefix: "Order #",
-    summary: ["status"],
+    summary: ["status", "paymentStatus"],
     sections: [
       {
         title: "Shipment and items",
@@ -139,6 +139,9 @@ export const operationsLayouts = {
       {
         title: "Seller amounts",
         fields: [
+          "razorpayRefundAmount",
+          "refundStatus",
+          "refundNote",
           "subtotal",
           "itemsTotal",
           "taxableAmount",

@@ -26,12 +26,11 @@ export function ImportSessionEditor({
   return (
     <>
       <p className={s.status} role="status">
-        Import {session.status.toLowerCase()} · {e.ready} ready · {e.blocked}{" "}
-        need correction · {e.created} drafts created. Target vendor:{" "}
-        {e.vendorName}. {session.data.groups.length} products ·{" "}
-        {e.totalVariants} variants · {session.data.assets.length} images ·{" "}
-        {e.incomplete} incomplete drafts. You can leave this page and reopen the
-        session from history.
+        Import {session.status.toLowerCase()} · {e.ready} ready ·{" "}
+        {e.correctionLabel} · {e.createdCount} created for {e.vendorName}.{" "}
+        {e.productCount} · {e.variantCount} · {e.imageCount} ·{" "}
+        {e.incompleteCount}. You can leave this page and reopen the session from
+        history.
       </p>
       <ImportMapping
         session={session}
@@ -107,7 +106,7 @@ export function ImportSessionEditor({
         </label>
         <div className={s.row}>
           <Button onClick={e.commit} disabled={!e.canCommit}>
-            Create {e.ready} draft products
+            {e.createLabel}
           </Button>
           <Button
             variant="outline"

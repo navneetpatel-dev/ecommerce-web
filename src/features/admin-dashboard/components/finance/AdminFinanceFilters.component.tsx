@@ -3,9 +3,7 @@
 import { filterFieldGridStyles } from "@/shared/styles/filters/filterFieldGrid.styles";
 
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
-import { ResponsiveFiltersPanel } from "@/shared/components/filters/ResponsiveFiltersPanel.component";
-import { ResponsiveSearchBar } from "@/shared/components/filters/ResponsiveSearchBar.component";
-import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
+import { SearchableFilters } from "@/shared/components/filters/SearchableFilters.component";
 import { AdminSelectFilterField } from "../shared/AdminSelectFilterField.component";
 import { AdminVendorFilterSelect } from "../vendors/AdminVendorFilterSelect.component";
 
@@ -60,31 +58,14 @@ export function AdminFinanceFilters({
     paymentMethod,
   ].filter(Boolean).length;
 
-  const responsive = useResponsiveTableFilters({
-    onSearchChange,
-    onClear: onReset,
-  });
-
   return (
-    <ResponsiveFiltersPanel
-      activeFilterCount={activeFilterCount}
-      desktopOpen={responsive.desktopOpen}
-      mobileSheetOpen={responsive.mobileSheetOpen}
-      onToggleDesktop={responsive.handleToggleDesktop}
-      onCloseMobileSheet={responsive.handleCloseMobileSheet}
+    <SearchableFilters
+      id={`${idPrefix}-search`}
+      search={search}
+      placeholder={searchPlaceholder}
+      onSearchChange={onSearchChange}
       onClear={onReset}
-      searchBar={
-        <ResponsiveSearchBar
-          id={`${idPrefix}-search`}
-          value={search}
-          onChange={responsive.handleSearchInputChange}
-          onClear={responsive.handleSearchClear}
-          placeholder={searchPlaceholder}
-          activeFilterCount={activeFilterCount}
-          onOpenMobileFilters={responsive.handleOpenMobileSheet}
-          showShortcutHint
-        />
-      }
+      activeFilterCount={activeFilterCount}
     >
       <div className={filterFieldGridStyles.three}>
         <DateRangeFields
@@ -129,6 +110,6 @@ export function AdminFinanceFilters({
           </div>
         ) : null}
       </div>
-    </ResponsiveFiltersPanel>
+    </SearchableFilters>
   );
 }

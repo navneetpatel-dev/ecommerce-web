@@ -15,3 +15,4 @@ export {
 } from "./components/write-review/WriteReviewDialog.component";
 export { useWriteReviewDialog } from "./hooks/write-review/useWriteReviewDialog.hook";
 export { AwaitingReviewsPage } from "./pages/awaiting/AwaitingReviewsPage.page";
+export { REVIEW_RATING_OPTIONS } from "./constants/ratingOptions";

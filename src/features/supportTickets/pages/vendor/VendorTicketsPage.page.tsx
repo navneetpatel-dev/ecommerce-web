@@ -1,10 +1,8 @@
 "use client";
+import { useWorkspaceQueue } from "@/shared/hooks/lists/useWorkspaceQueue.hook";
 
-import { useMediaQuery } from "@/shared/hooks/responsive/use-media-query.hook";
 import { workspacePageStyles } from "@/shared/styles/layout/workspacePage.styles";
-import { responsiveTableFiltersStyles } from "@/shared/styles/filters/responsiveTableFilters.styles";
 import { LABELS } from "@/shared/constants/labels";
-import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
 import { VENDOR_SUPPORT_ACCESS } from "@/shared/constants/permissions/permissions";
@@ -37,22 +35,21 @@ export function VendorTicketsPage() {
 
 function VendorTicketsContent() {
   const filters = useTicketFiltersFromUrl();
-  const isPhone = useMediaQuery("(width < 40rem)");
   const query = useVendorTicketsInfinite({
     search: filters.search,
     status: filters.status,
     priority: filters.priority,
     category: filters.category,
   });
-  const tickets = query.data?.pages.flatMap((p) => p.items) ?? [];
+  const {
+    items: tickets,
+    isPhone,
+    filterClassName,
+    listProps,
+  } = useWorkspaceQueue(query, LABELS.ticketCouldNotLoad);
 
   const filterControls = (
-    <TicketFilters
-      showVendorId={false}
-      className={
-        isPhone ? responsiveTableFiltersStyles.compactWrapper : undefined
-      }
-    />
+    <TicketFilters showVendorId={false} className={filterClassName} />
   );
 
   return (
@@ -85,17 +82,7 @@ function VendorTicketsContent() {
         tickets={tickets}
         detailHref={PATHS.vendor.supportTicket}
         exportFilename="vendor-support-tickets"
-        isLoading={query.isLoading}
-        isError={query.isError}
-        errorMessage={
-          query.error
-            ? getApiErrorMessage(query.error, LABELS.ticketCouldNotLoad)
-            : undefined
-        }
-        hasNextPage={query.hasNextPage}
-        isFetchingNextPage={query.isFetchingNextPage}
-        onLoadMore={query.fetchNextPage}
-        onRefresh={query.refetch}
+        {...listProps}
         showCustomer
       />
     </div>

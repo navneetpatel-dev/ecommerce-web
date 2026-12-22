@@ -83,3 +83,5 @@ export {
   AdminOrdersFilters,
   type AdminOrdersFiltersProps,
 } from "./components/orders/AdminOrdersFilters.component";
+export { AnalyticsWorkspace } from "./components/analytics/AnalyticsWorkspace.component";
+export { InventoryWorkspace } from "./components/inventory/InventoryWorkspace.component";

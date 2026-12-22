@@ -1,3 +1,5 @@
+import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
+import { usePermissions } from "@/shared/hooks/auth/usePermissions.hook";
 import { Download } from "lucide-react";
 import { formatCodAmountLabel } from "@/features/orders";
 import { useAdminSubOrderInvoice } from "../../../hooks/orders/useAdminSubOrderInvoice.hook";
@@ -26,6 +28,8 @@ export function AdminOrderShipmentItem({
   onRetryRefund,
   onStatusUpdated,
 }: AdminOrderShipmentItemProps) {
+  const { hasPermission } = usePermissions();
+  const canRefund = hasPermission(PERMISSIONS.ORDER_REFUND);
   const trackingLabel = shipment.trackingNumber
     ? `${LABELS.shipmentTrackingNumber} ${shipment.trackingNumber}`
     : LABELS.notShippedYet;
@@ -61,8 +65,11 @@ export function AdminOrderShipmentItem({
             }
           >
             {refundFailed ? LABELS.partRefundFailed : refundLabel}
+            {shipment.refundRetriesExhausted && (
+              <> · {LABELS.refundManualReview}</>
+            )}
           </span>
-          {refundFailed ? (
+          {refundFailed && canRefund ? (
             <Button
               type="button"
               size="sm"

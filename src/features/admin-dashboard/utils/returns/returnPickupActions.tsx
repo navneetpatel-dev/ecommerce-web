@@ -21,6 +21,8 @@ export function buildReturnPickupActions(
   const failedPickup = (action: "RETRY" | "CLOSE") => (reason?: string) =>
     returnsApi.recordFailedPickup(id, action, reason ?? "").then(reload);
 
+  if (row.receivedAt) return [];
+
   if (status === RETURN_STATUS.APPROVED || status === RETURN_STATUS.REFUNDED) {
     buttons.push(
       <AdminConfirmAction
@@ -60,6 +62,8 @@ export function buildReturnPickupActions(
 
   if (
     status === RETURN_STATUS.PICKUP_SCHEDULED &&
+    !row.receivedAt &&
+    row.refundAmount == null &&
     !disputeBlocksRefund &&
     row.refundStatus === REFUND_STATUS.NONE
   ) {

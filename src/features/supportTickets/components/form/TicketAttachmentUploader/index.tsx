@@ -37,6 +37,7 @@ export function TicketAttachmentUploader({
   entityId,
   value,
   onChange,
+  onUploadingChange,
   disabled,
   label,
   existingImageCount = 0,
@@ -66,6 +67,7 @@ export function TicketAttachmentUploader({
     entityId,
     value,
     onChange,
+    onUploadingChange,
     imageCount,
     videoCount,
     maxImages,
@@ -132,7 +134,11 @@ export function TicketAttachmentUploader({
       {status ? (
         <p className={ticketAttachmentUploaderStyles.statusText}>{status}</p>
       ) : null}
-      <AttachmentList items={value} onRemove={removeAt} />
+      <AttachmentList
+        disabled={disabled || pending}
+        items={value}
+        onRemove={removeAt}
+      />
       <FormError
         error={error ? new Error(error) : null}
         fallback={LABELS.uploadFailed}

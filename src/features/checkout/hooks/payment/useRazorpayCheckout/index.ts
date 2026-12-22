@@ -128,6 +128,7 @@ export async function launchRazorpayPayment(
         showNotice({
           variant: "warning",
           title: LABELS.paymentConfirmationPendingTitle,
+          pendingOrderId: result.orderId,
           description: LABELS.paymentConfirmationPendingBody,
         });
         clearCartCache();

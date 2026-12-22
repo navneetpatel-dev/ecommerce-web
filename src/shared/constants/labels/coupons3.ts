@@ -73,6 +73,7 @@ export const coupons3Labels = {
   couponValuePositive: "Value must be greater than zero",
   couponEndInFuture: "End date must be in the future",
   discountBearerHint: "A vendor's coupon is always funded by that vendor.",
+  platformDiscountBearerHint: "The platform funds this discount.",
   bulkCodesSingleUse: "Each generated code can be used once.",
   usageLimitBlankHint: "Leave blank for unlimited",
   couponHiddenFromOffers:

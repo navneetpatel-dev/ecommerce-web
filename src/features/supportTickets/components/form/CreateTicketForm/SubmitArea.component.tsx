@@ -13,6 +13,7 @@ import {
 type AttachmentsProps = {
   entityId: string;
   value: UploadedMediaAttachment[];
+  onUploadingChange: (uploading: boolean) => void;
   onChange: (value: UploadedMediaAttachment[]) => void;
   disabled: boolean;
 };
@@ -20,6 +21,7 @@ type AttachmentsProps = {
 export function TicketAttachmentsSection({
   entityId,
   value,
+  onUploadingChange,
   onChange,
   disabled,
 }: AttachmentsProps) {
@@ -32,6 +34,7 @@ export function TicketAttachmentsSection({
       <TicketAttachmentUploader
         entityId={entityId}
         value={value}
+        onUploadingChange={onUploadingChange}
         onChange={onChange}
         disabled={disabled}
       />

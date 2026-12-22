@@ -3,6 +3,7 @@
 import { useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { PATHS } from "@/shared/constants/paths/paths";
+import { LABELS } from "@/shared/constants/labels";
 import { StatusDialog } from "@/shared/components/dialogs/StatusDialog.component";
 import type { PaymentNotice } from "../../../hooks/checkout/usePlaceOrder.hook";
 
@@ -17,8 +18,12 @@ export function CheckoutPaymentNoticeDialog({
   onClearPaymentNotice,
 }: CheckoutPaymentNoticeDialogProps) {
   const router = useRouter();
-  const noticePrimaryLabel =
-    paymentNotice?.variant === "danger" ? "Try again" : "Continue checkout";
+  const pendingOrderId = paymentNotice?.pendingOrderId;
+  const noticePrimaryLabel = pendingOrderId
+    ? LABELS.orderDetails
+    : paymentNotice?.variant === "danger"
+      ? "Try again"
+      : "Continue checkout";
 
   const handleOpenChange = useCallback(
     (open: boolean) => {
@@ -29,7 +34,8 @@ export function CheckoutPaymentNoticeDialog({
 
   const handlePrimaryClick = useCallback(() => {
     onClearPaymentNotice?.();
-  }, [onClearPaymentNotice]);
+    if (pendingOrderId) router.push(PATHS.order(pendingOrderId));
+  }, [onClearPaymentNotice, pendingOrderId, router]);
 
   const handleSecondaryClick = useCallback(() => {
     onClearPaymentNotice?.();

@@ -130,6 +130,7 @@ export const tables2Labels = {
   noShipmentsOnOrder: "No shipment recorded yet.",
   shipmentTrackingNumber: "Tracking",
   partRefundLabel: "Card refund {amount}",
+  refundManualReview: "Automatic retries stopped. Manual review required.",
   partRefundFailed: "Card refund failed",
   returnPickup: "Return/Pickup",
   noReturnOrExchange: "No return or exchange",

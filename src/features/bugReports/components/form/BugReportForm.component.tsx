@@ -113,6 +113,7 @@ export function BugReportForm(props: Props) {
         <BugFormFooter
           draftId={draftId}
           attachments={attachments}
+          onUploadingChange={form.setUploading}
           onAttachmentsChange={handleAttachmentsChange}
           attachmentError={form.errorFor("attachments")}
           isPending={form.create.isPending}

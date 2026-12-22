@@ -1,5 +1,7 @@
 import {
   PERMISSIONS,
+  VENDOR_SUPPORT_ACCESS,
+  VENDOR_REPORT_ACCESS,
   type PermissionKey,
 } from "@/shared/constants/permissions/permissions";
 import { PATHS } from "@/shared/constants/paths/paths";
@@ -17,11 +19,7 @@ export const VENDOR_NAV = [
     href: PATHS.vendor.reports,
     label: LABELS.reports,
     category: LABELS.adminNavCategoryOverview,
-    permissions: [
-      PERMISSIONS.PAYOUT_VIEW,
-      PERMISSIONS.SUBORDER_MANAGE,
-      PERMISSIONS.PRODUCT_UPDATE,
-    ] as PermissionKey[],
+    permissions: VENDOR_REPORT_ACCESS,
   },
   {
     href: PATHS.vendor.orders,
@@ -39,21 +37,13 @@ export const VENDOR_NAV = [
     href: PATHS.vendor.supportTickets,
     label: LABELS.supportTickets,
     category: LABELS.adminNavCategoryOperations,
-    permissions: [
-      PERMISSIONS.PRODUCT_CREATE,
-      PERMISSIONS.PRODUCT_UPDATE,
-      PERMISSIONS.SUBORDER_MANAGE,
-    ] as PermissionKey[],
+    permissions: VENDOR_SUPPORT_ACCESS,
   },
   {
     href: PATHS.vendor.bugReports,
     label: LABELS.bugReports,
     category: LABELS.adminNavCategoryOperations,
-    permissions: [
-      PERMISSIONS.PRODUCT_CREATE,
-      PERMISSIONS.PRODUCT_UPDATE,
-      PERMISSIONS.SUBORDER_MANAGE,
-    ] as PermissionKey[],
+    permissions: VENDOR_SUPPORT_ACCESS,
   },
   {
     href: PATHS.vendor.products,

@@ -35,6 +35,8 @@ export function TicketThread({ ticket, mode }: Props) {
     body,
     setBody,
     attachments,
+    uploading,
+    setUploading,
     setAttachments,
     assigneeId,
     setAssigneeId,
@@ -110,7 +112,8 @@ export function TicketThread({ ticket, mode }: Props) {
               onBodyChange={setBody}
               attachments={attachments}
               onAttachmentsChange={setAttachments}
-              replyPending={reply.isPending}
+              onUploadingChange={setUploading}
+              replyPending={reply.isPending || uploading}
               existingImageCount={existingImageCount}
               existingVideoCount={existingVideoCount}
               error={error}

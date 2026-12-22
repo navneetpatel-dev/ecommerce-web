@@ -2,7 +2,7 @@
 
 import { AdminDataPage } from "../shared/AdminDataPage.page";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
-import { VendorProductImagesDialog } from "@/features/vendor-dashboard";
+import { ProductImagesDialog } from "@/features/products";
 import { ProductModerationQueue } from "./ProductModerationQueue.page";
 import { AdminSectionTabs } from "../../components/shared/AdminSectionTabs.component";
 import { AdminProductsFilters } from "../../components/vendors/AdminProductsFilters.component";
@@ -129,7 +129,7 @@ export function AdminProductsPage() {
         <ProductCustomerPreviewDialog {...editor.previewDialogProps} />
       )}
       {editor.imagesDialogProps && (
-        <VendorProductImagesDialog {...editor.imagesDialogProps} />
+        <ProductImagesDialog {...editor.imagesDialogProps} />
       )}
       {editor.variantsDialogProps && (
         <ProductVariantsDialog {...editor.variantsDialogProps} />

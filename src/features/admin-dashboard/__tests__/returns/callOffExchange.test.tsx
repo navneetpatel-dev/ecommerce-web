@@ -53,6 +53,64 @@ describe("calling off an approved exchange", () => {
   });
 });
 
+describe("return action eligibility", () => {
+  it.each(["FAILED", "PENDING", "INITIATED"])(
+    "blocks closure and offers retry only on failure for a %s refund",
+    (refundStatus) => {
+      const value = {
+        ...row("RECEIVED", "REFUND"),
+        disputeStatus: "REJECTED",
+        refundStatus,
+        razorpayRefundAmount: 619.5,
+      };
+      show(value);
+      expect(action(LABELS.returnClose)).toBeNull();
+      expect(action(LABELS.returnReleaseRefund)).toBeNull();
+      expect(Boolean(action(LABELS.retryRefund))).toBe(
+        refundStatus === "FAILED",
+      );
+    },
+  );
+
+  it("allows pickup after an early refund", () => {
+    show(row("REFUNDED", "REFUND"));
+    expect(action(LABELS.returnSchedulePickup)).toBeEnabled();
+  });
+
+  it("prevents another pickup or dispute after restocking", () => {
+    const value = {
+      ...row("REFUNDED", "REFUND"),
+      receivedAt: "2026-12-20T10:00:00Z",
+      restockedAt: "2026-12-20T11:00:00Z",
+    };
+    show(value);
+    expect(action(LABELS.returnSchedulePickup)).toBeNull();
+    expect(action("Dispute returned item")).toBeNull();
+    expect(action(LABELS.returnClose)).toBeEnabled();
+  });
+
+  it.each([0, 1940.18])("protects a recorded refund of %s", (refundAmount) => {
+    const value = { ...row("REJECTED", "REFUND"), refundAmount };
+    show(value);
+    expect(action(LABELS.delete)).toBeNull();
+    const pickup = {
+      ...value,
+      status: "PICKUP_SCHEDULED",
+      refundStatus: "NONE",
+    };
+    show(pickup);
+    expect(action(LABELS.returnRetryPickup)).toBeNull();
+    expect(action(LABELS.returnCloseFailedPickup)).toBeNull();
+  });
+
+  it("offers retry and closure for an outstanding pickup", () => {
+    const value = { ...row("PICKUP_SCHEDULED"), refundStatus: "NONE" };
+    show(value);
+    expect(action(LABELS.returnRetryPickup)).toBeEnabled();
+    expect(action(LABELS.returnCloseFailedPickup)).toBeEnabled();
+  });
+});
+
 describe("recording receipt", () => {
   it("tells an exchange approver to dispatch the replacement", async () => {
     show(row("PICKUP_SCHEDULED"));

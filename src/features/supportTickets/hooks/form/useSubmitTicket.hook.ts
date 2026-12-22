@@ -18,6 +18,7 @@ import { buildTicketFieldErrors } from "../../utils/form/utils";
 import type { TicketField } from "../../types/form/types";
 
 export interface SubmitTicketOptions {
+  uploading: boolean;
   subject: string;
   description: string;
   category: SupportTicketCategory;
@@ -50,7 +51,7 @@ export function useSubmitTicket(props: SubmitTicketOptions) {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (create.isPending) return;
+    if (props.uploading || create.isPending) return;
     setApiError(null);
     clearAll();
 

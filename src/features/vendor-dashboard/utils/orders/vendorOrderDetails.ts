@@ -1,7 +1,17 @@
+import { LABELS } from "@/shared/constants/labels";
 import type { VendorSubOrder } from "../../types/orders/vendorOrders.types";
 
 export async function getVendorOrderDetails(record: object) {
-  const { shipment, ...order } = record as VendorSubOrder;
+  const { shipment, ...part } = record as VendorSubOrder;
+  const order = {
+    ...part,
+    paymentStatus: part.paymentStatus ?? part.order?.paymentStatus,
+    razorpayRefundAmount: part.cancelRefundAmount,
+    refundStatus: part.cancelRefundStatus,
+    ...(part.cancelRefundRetriesExhausted && {
+      refundNote: LABELS.refundManualReview,
+    }),
+  };
   if (!shipment) return order as unknown as Record<string, unknown>;
   return {
     ...order,

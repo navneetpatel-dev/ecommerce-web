@@ -91,7 +91,12 @@ export const productQnaApi = {
     apiClient.post<ProductAnswer>(API.productQna.answer(questionId), body),
   /** Moderators: new and edited questions and answers, oldest first. */
   moderationQueue: async (
-    params: PaginationQuery = {},
+    params: PaginationQuery & {
+      search?: string;
+      submission?: string;
+      kind?: string;
+      authorType?: string;
+    } = {},
   ): Promise<PaginatedList<QnaModerationItem>> =>
     unwrapPaginatedList(
       await apiClient.getWithResponse<QnaModerationItem[]>(

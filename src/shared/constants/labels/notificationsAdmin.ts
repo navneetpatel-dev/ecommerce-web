@@ -1,9 +1,11 @@
-/**
- * Admin notification log filters + broadcast composer copy.
- * NOT YET merged into the root LABELS export — see "SHARED FILE CHANGES
- * NEEDED" in the delivering task's report. Imported directly for now.
- */
+/** Admin notification logs, filters and broadcast composer. */
 export const notificationsAdminLabels = {
+  channel: "Channel",
+  recipient: "Recipient",
+  attempts: "Attempts",
+  errorCategory: "Error category",
+  error: "Error",
+  sentAt: "Sent at",
   broadcastNoRecipients: "Choose who receives this first.",
   notificationLogFilters: "Filters",
   notificationFilterType: "Type",

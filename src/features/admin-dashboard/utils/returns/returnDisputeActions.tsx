@@ -15,6 +15,7 @@ export function buildReturnDisputeActions(
 ): ReactNode[] {
   if (row.disputeStatus !== "PENDING") {
     if (
+      row.restockedAt ||
       row.disputedAt ||
       (!row.receivedAt && row.status !== RETURN_STATUS.PICKUP_SCHEDULED)
     )

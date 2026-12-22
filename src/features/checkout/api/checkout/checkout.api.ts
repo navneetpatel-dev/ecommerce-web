@@ -1,4 +1,7 @@
-import { postIdempotently } from "@/shared/api/client/idempotentWrite";
+import {
+  postIdempotently,
+  retryInterruptedWrite,
+} from "@/shared/api/client/idempotentWrite";
 import { apiClient } from "@/shared/api/client/client";
 import { buildSearchParams } from "@/shared/api/client/pagination";
 import { API } from "@/shared/constants/apiRoutes";
@@ -76,9 +79,11 @@ export const checkoutApi = {
     apiClient.post<PlaceOrderResponse | null>(
       API.checkout.recoverPlacement(key),
     ),
-  /** UX confirmation only — webhook is the source of truth for PAID. */
+  /** Recheck the same signed payment on interruption without reopening checkout. */
   verifyPayment: (payload: VerifyPaymentPayload) =>
-    apiClient.post<{ verified: boolean }>(API.checkout.verify, payload),
+    retryInterruptedWrite(() =>
+      apiClient.post<{ verified: boolean }>(API.checkout.verify, payload),
+    ),
   cancelCheckout: (payload: CancelCheckoutPayload) =>
     apiClient.post<{ restored: boolean; orderId: string }>(
       API.checkout.cancel,

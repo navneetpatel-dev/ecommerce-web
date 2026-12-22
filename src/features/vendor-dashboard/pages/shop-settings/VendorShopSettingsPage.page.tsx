@@ -1,11 +1,10 @@
 "use client";
 
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
-import { FormPageSkeleton } from "@/shared/components/Skeletons.component";
+import { SettingsFormState } from "@/shared/components/forms/SettingsFormState.component";
 import { PERMISSIONS } from "@/shared/constants/permissions/permissions";
 import { VendorShopSettingsForm } from "../../components/shop-settings/VendorShopSettingsForm/index";
 import { useVendorShopSettingsForm } from "../../hooks/shop-settings/useVendorShopSettingsForm.hook";
-import { vendorPagesStyles } from "../overview/vendorPages.styles";
 
 export function VendorShopSettingsPage({
   targetVendorId,
@@ -27,18 +26,14 @@ export function VendorShopSettingsPage({
 function ShopSettingsContent({ targetVendorId }: { targetVendorId?: string }) {
   const settings = useVendorShopSettingsForm(targetVendorId);
 
-  if (settings.loading) {
-    return <FormPageSkeleton />;
-  }
-
-  if (settings.loadError) {
+  if (settings.loading || settings.loadError) {
     return (
-      <p role="alert" className={vendorPagesStyles.errorText}>
-        {settings.loadError}
-      </p>
+      <SettingsFormState
+        loading={settings.loading}
+        error={settings.loadError}
+      />
     );
   }
-
   return (
     <VendorShopSettingsForm
       onBehalf={Boolean(targetVendorId)}

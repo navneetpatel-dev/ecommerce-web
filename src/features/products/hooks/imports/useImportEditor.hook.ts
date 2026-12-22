@@ -7,6 +7,11 @@ import { useImportImages } from "./useImportImages.hook";
 import { importApi } from "../../api/imports/import.api";
 import type { useImportWorkspace } from "./useImportWorkspace.hook";
 import type { ImportSession } from "../../types/imports/import.types";
+
+function countLabel(count: number, noun: string) {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
 export function useImportEditor(
   session: ImportSession,
   workspace: ReturnType<typeof useImportWorkspace>,
@@ -61,19 +66,30 @@ export function useImportEditor(
   return {
     ...draft,
     vendorName: vendor.pinnedOption?.label || "Selected store",
-    totalVariants: session.data.groups.reduce(
-      (sum, group) => sum + group.variants.length,
-      0,
+    productCount: countLabel(session.data.groups.length, "product"),
+    variantCount: countLabel(
+      session.data.groups.reduce(
+        (sum, group) => sum + group.variants.length,
+        0,
+      ),
+      "variant",
     ),
-    incomplete: session.data.groups.filter((group) =>
-      group.warnings.some((warning) => warning.startsWith("Incomplete draft")),
-    ).length,
+    imageCount: countLabel(session.data.assets.length, "image"),
+    incompleteCount: countLabel(
+      session.data.groups.filter((group) =>
+        group.warnings.some((warning) =>
+          warning.startsWith("Incomplete draft"),
+        ),
+      ).length,
+      "incomplete draft",
+    ),
     images,
     disabled,
     active,
     ready,
-    created,
-    blocked,
+    createLabel: `Create ${countLabel(ready, "draft product")}`,
+    createdCount: countLabel(created, "draft"),
+    correctionLabel: `${blocked} ${blocked === 1 ? "needs" : "need"} correction`,
     finished,
     allowPartial,
     partialChange,

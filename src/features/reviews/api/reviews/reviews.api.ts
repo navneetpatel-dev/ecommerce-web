@@ -95,7 +95,11 @@ export const reviewsApi = {
   approve: (id: string) => apiClient.patch<Review>(API.reviews.approve(id), {}),
   reject: (id: string) => apiClient.patch<Review>(API.reviews.reject(id), {}),
   pending: async (
-    params: PaginationQuery = {},
+    params: PaginationQuery & {
+      search?: string;
+      submission?: string;
+      rating?: string;
+    } = {},
   ): Promise<PaginatedList<Review>> => {
     const res = await apiClient.getWithResponse<Review[]>(
       withQuery(API.reviews.moderation, params),

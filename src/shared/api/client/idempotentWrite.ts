@@ -15,8 +15,10 @@ export function isUnconfirmedWrite(error: unknown): boolean {
   );
 }
 
-/** Retry an interrupted response once with the same operation key. */
-async function retryInterruptedWrite<T>(write: () => Promise<T>): Promise<T> {
+/** Retry an interrupted response once. The caller must supply an idempotent operation. */
+export async function retryInterruptedWrite<T>(
+  write: () => Promise<T>,
+): Promise<T> {
   try {
     return await write();
   } catch (error) {

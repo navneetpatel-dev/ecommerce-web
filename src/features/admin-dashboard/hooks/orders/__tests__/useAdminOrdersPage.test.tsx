@@ -3,6 +3,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useAdminOrdersPage } from "../useAdminOrdersPage";
 import { ordersApi } from "@/features/orders";
 
+vi.mock("@tanstack/react-query", () => ({
+  useQueryClient: () => ({ invalidateQueries: vi.fn() }),
+}));
+
 const mockReplace = vi.fn();
 let mockSearchParams = new URLSearchParams();
 

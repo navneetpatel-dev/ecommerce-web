@@ -68,6 +68,7 @@ export function CreateTicketForm({ successHref, targetVendorId }: Props) {
         <TicketAttachmentsSection
           entityId={form.draftId}
           value={form.attachments}
+          onUploadingChange={form.setUploading}
           onChange={form.setAttachments}
           disabled={form.create.isPending}
         />

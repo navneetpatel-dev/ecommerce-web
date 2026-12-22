@@ -17,6 +17,7 @@ interface TicketReplyComposerProps {
   body: string;
   onBodyChange: (body: string) => void;
   attachments: UploadedMediaAttachment[];
+  onUploadingChange: (uploading: boolean) => void;
   onAttachmentsChange: (attachments: UploadedMediaAttachment[]) => void;
   replyPending: boolean;
   existingImageCount: number;
@@ -59,6 +60,7 @@ export function TicketReplyComposer(props: TicketReplyComposerProps) {
       <TicketAttachmentUploader
         entityId={props.ticketId}
         value={props.attachments}
+        onUploadingChange={props.onUploadingChange}
         onChange={props.onAttachmentsChange}
         disabled={props.replyPending}
         existingImageCount={props.existingImageCount}
@@ -84,7 +86,7 @@ export function TicketReplyComposer(props: TicketReplyComposerProps) {
           type="button"
           size="sm"
           loading={props.replyPending}
-          disabled={!props.body.trim()}
+          disabled={props.replyPending || !props.body.trim()}
           onClick={props.onSend}
         >
           <Send

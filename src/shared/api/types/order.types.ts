@@ -96,6 +96,7 @@ export interface SubOrder {
   /** Card refund for this part when it was cancelled or came back undelivered (RTO). */
   cancelRefundAmount?: number | null;
   cancelRefundStatus?: RefundStatus | null;
+  cancelRefundRetriesExhausted?: boolean;
   cancellationReason?: string | null;
   cancelledByRole?: string | null;
   items: OrderItem[];
@@ -148,6 +149,8 @@ export interface Order {
   walletAmountUsed?: number;
   razorpayAmountPaid?: number;
   cancelRefundStatus?: RefundStatus | null;
+  cancelRefundRetriesExhausted?: boolean;
+  cancelRefundAmount?: number | null;
   /** Card money sent back for cancelled or undelivered parts (issued refunds). */
   cancellationRefundAmount?: number;
   cancelRazorpayRefundId?: string | null;

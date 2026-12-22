@@ -9,11 +9,7 @@ import {
 import { FormFieldFrame } from "@/shared/components/forms";
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
 import { LABELS } from "@/shared/constants/labels";
-import {
-  ResponsiveFiltersPanel,
-  ResponsiveSearchBar,
-} from "@/shared/components/filters";
-import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
+import { SearchableFilters } from "@/shared/components/filters/SearchableFilters.component";
 import {
   OrderStatusOptionsList,
   ALL_STATUSES_VALUE,
@@ -74,10 +70,6 @@ export function AdminOrdersFilters({
     onSearchChange,
     onStatusChange,
   });
-  const responsive = useResponsiveTableFilters({
-    onSearchChange,
-    onClear,
-  });
 
   const activeFilterCount =
     (status && status !== ALL_STATUSES_VALUE ? 1 : 0) +
@@ -86,30 +78,16 @@ export function AdminOrdersFilters({
     (createdFrom ? 1 : 0) +
     (createdTo ? 1 : 0);
 
-  const searchBar = (
-    <ResponsiveSearchBar
-      id={`${idPrefix}-search`}
-      value={search}
-      placeholder={searchPlaceholder}
-      onChange={responsive.handleSearchInputChange}
-      onClear={responsive.handleSearchClear}
-      onOpenMobileFilters={responsive.handleOpenMobileSheet}
-      activeFilterCount={activeFilterCount}
-      showShortcutHint
-    />
-  );
-
   return (
     <div className={styles.pageStack}>
-      <ResponsiveFiltersPanel
+      <SearchableFilters
+        id={`${idPrefix}-search`}
+        search={search}
+        placeholder={searchPlaceholder}
         title={LABELS.orderFiltersTitle}
-        activeFilterCount={activeFilterCount}
-        desktopOpen={responsive.desktopOpen}
-        mobileSheetOpen={responsive.mobileSheetOpen}
-        onToggleDesktop={responsive.handleToggleDesktop}
-        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onSearchChange={onSearchChange}
         onClear={onClear}
-        searchBar={searchBar}
+        activeFilterCount={activeFilterCount}
       >
         <div className={styles.filterPanelStack}>
           <div className={styles.filterGridThree}>
@@ -168,7 +146,7 @@ export function AdminOrdersFilters({
             ) : null}
           </div>
         </div>
-      </ResponsiveFiltersPanel>
+      </SearchableFilters>
     </div>
   );
 }

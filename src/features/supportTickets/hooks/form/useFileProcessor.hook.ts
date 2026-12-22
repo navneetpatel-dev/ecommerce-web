@@ -28,6 +28,7 @@ export interface UseFileProcessorArgs {
   entityType: UploadEntityType;
   entityId: string;
   value: UploadedMediaAttachment[];
+  onUploadingChange?: (uploading: boolean) => void;
   onChange: (next: UploadedMediaAttachment[]) => void;
   imageCount: number;
   videoCount: number;
@@ -84,6 +85,7 @@ export function useFileProcessor(args: UseFileProcessorArgs) {
     }
 
     setPending(true);
+    args.onUploadingChange?.(true);
     try {
       if (isVideoMimeType(file.type)) {
         setStatus(
@@ -121,6 +123,7 @@ export function useFileProcessor(args: UseFileProcessorArgs) {
       setError(getApiErrorMessage(err, LABELS.uploadFailed));
     } finally {
       setPending(false);
+      args.onUploadingChange?.(false);
       setStatus(null);
       if (fileRef.current) fileRef.current.value = "";
     }

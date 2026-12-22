@@ -91,6 +91,19 @@ function AdminOrderSubOrder({ sub }: { sub: SubOrder }) {
         <p className={viewDetailsStyles.label}>{tracking}</p>
       ) : null}
       <AdminOrderItemList items={sub.items ?? []} />
+      {sub.cancelRefundAmount != null && (
+        <div className={styles.subOrderHead}>
+          <span>
+            {LABELS.partRefundLabel.replace(
+              "{amount}",
+              formatInr(sub.cancelRefundAmount),
+            )}
+          </span>
+          {sub.cancelRefundStatus && (
+            <StatusBadge status={sub.cancelRefundStatus} />
+          )}
+        </div>
+      )}
     </div>
   );
 }

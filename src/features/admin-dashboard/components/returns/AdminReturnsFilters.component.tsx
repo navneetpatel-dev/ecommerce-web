@@ -4,11 +4,7 @@ import { LABELS } from "@/shared/constants/labels";
 import { RETURN_REASON, RETURN_STATUS } from "@/shared/constants/statuses";
 import { formatStatusLabel } from "@/shared/utils/formatting/formatStatus";
 import { DateRangeFields } from "@/shared/components/forms/DateRangeFields.component";
-import {
-  ResponsiveFiltersPanel,
-  ResponsiveSearchBar,
-} from "@/shared/components/filters";
-import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
+import { SearchableFilters } from "@/shared/components/filters/SearchableFilters.component";
 import { AdminSelectFilterField } from "../shared/AdminSelectFilterField.component";
 import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 
@@ -58,11 +54,6 @@ export function AdminReturnsFilters({
   onCreatedToChange,
   onClear,
 }: AdminReturnsFiltersProps) {
-  const responsive = useResponsiveTableFilters({
-    onSearchChange,
-    onClear,
-  });
-
   const activeFilterCount = [
     status && status !== "ALL" ? status : "",
     type,
@@ -71,30 +62,16 @@ export function AdminReturnsFilters({
     createdTo,
   ].filter(Boolean).length;
 
-  const searchBar = (
-    <ResponsiveSearchBar
-      id="admin-returns-filter-search"
-      value={search}
-      placeholder={LABELS.searchReturnsPlaceholder}
-      onChange={responsive.handleSearchInputChange}
-      onClear={responsive.handleSearchClear}
-      onOpenMobileFilters={responsive.handleOpenMobileSheet}
-      activeFilterCount={activeFilterCount}
-      showShortcutHint
-    />
-  );
-
   return (
     <div className={styles.pageStack}>
-      <ResponsiveFiltersPanel
+      <SearchableFilters
+        id="admin-returns-filter-search"
+        search={search}
+        placeholder={LABELS.searchReturnsPlaceholder}
         title={LABELS.returnsFiltersTitle}
-        activeFilterCount={activeFilterCount}
-        desktopOpen={responsive.desktopOpen}
-        mobileSheetOpen={responsive.mobileSheetOpen}
-        onToggleDesktop={responsive.handleToggleDesktop}
-        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onSearchChange={onSearchChange}
         onClear={onClear}
-        searchBar={searchBar}
+        activeFilterCount={activeFilterCount}
       >
         <div className={styles.filterPanelStack}>
           <div className={styles.filterGridThree}>
@@ -139,7 +116,7 @@ export function AdminReturnsFilters({
             ) : null}
           </div>
         </div>
-      </ResponsiveFiltersPanel>
+      </SearchableFilters>
     </div>
   );
 }

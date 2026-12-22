@@ -47,7 +47,7 @@ export function useAdminCouponsPage() {
       startFrom: startFrom || undefined,
       endTo: endTo || undefined,
       vendorId: vendorScoped && vendorId ? vendorId : undefined,
-      batchId: batchFilter?.id,
+      batchId: vendorScoped ? undefined : batchFilter?.id,
       // Bulk codes would bury everything else: shown only for a chosen batch.
       excludeBatches: !batchFilter && !vendorScoped,
     }),

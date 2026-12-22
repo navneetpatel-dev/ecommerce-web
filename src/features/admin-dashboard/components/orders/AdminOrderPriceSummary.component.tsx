@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/badges/StatusBadge.component";
 import { taxDisplayLabel } from "@/shared/utils/formatting/taxDisplay";
 import { LABELS } from "@/shared/constants/labels";
 import { formatInr } from "@/shared/utils/formatting/orderFormat";
@@ -19,6 +20,20 @@ export function AdminOrderPriceSummary({ order }: AdminOrderPriceSummaryProps) {
         {LABELS.paymentSplitHeading}
       </h4>
       <dl className="mt-2 space-y-1.5 text-body-sm">
+        {order.cancelRefundStatus && order.cancelRefundAmount != null && (
+          <div className="flex items-center justify-between">
+            <dt>
+              {LABELS.refundAmount}
+              {order.cancelRefundRetriesExhausted && (
+                <p>{LABELS.refundManualReview}</p>
+              )}
+            </dt>
+            <dd className="flex items-center gap-2">
+              {formatInr(order.cancelRefundAmount)}
+              <StatusBadge status={order.cancelRefundStatus} />
+            </dd>
+          </div>
+        )}
         <div className="flex justify-between text-ink-muted">
           <dt>{LABELS.subtotal}</dt>
           <dd className="font-medium text-ink">{formatInr(subtotal)}</dd>

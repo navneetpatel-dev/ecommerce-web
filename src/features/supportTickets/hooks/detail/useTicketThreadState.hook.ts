@@ -30,6 +30,7 @@ export function useTicketThreadState(ticket: SupportTicket, mode: RoleMode) {
   const { data: publicSettings } = usePublicSettings();
   const thread = useTicketMessages(ticket.id);
   const actions = useTicketActions(ticket.id);
+  const [uploading, setUploading] = useState(false);
   const [attachments, setAttachments] = useState<UploadedMediaAttachment[]>([]);
   const [assigneeId, setAssigneeId] = useState(ticket.assignedToId ?? "");
   const [priority, setPriority] = useState<SupportTicketPriority>(
@@ -88,6 +89,7 @@ export function useTicketThreadState(ticket: SupportTicket, mode: RoleMode) {
     ticket.status === SUPPORT_TICKET_STATUS.REOPENED;
 
   const sendReply = async (asVendor = false) => {
+    if (uploading) return;
     const sent = await replyState.onSend(attachments, replyBlocked, asVendor);
     if (sent) setAttachments([]);
   };
@@ -103,6 +105,8 @@ export function useTicketThreadState(ticket: SupportTicket, mode: RoleMode) {
     ...actions,
     ...replyState,
     attachments,
+    uploading,
+    setUploading,
     setAttachments,
     assigneeId,
     setAssigneeId,

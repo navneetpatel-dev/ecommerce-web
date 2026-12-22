@@ -8,7 +8,10 @@ import {
 import { CouponsPageHeader } from "../../components/coupons/CouponsPageHeader.component";
 import { AdminVendorCouponSummary } from "../../components/coupons/AdminVendorCouponSummary.component";
 import { CouponsTable } from "../../components/coupons/CouponsTable.component";
-import { CouponsFilters } from "../../components/coupons/CouponsFilters.component";
+import {
+  CouponsFilters,
+  CouponSearchBar,
+} from "../../components/coupons/CouponsFilters.component";
 import { CouponBatchesTab } from "../../components/coupons/CouponBatchesTab.component";
 import { CouponBatchFilterChip } from "../../components/coupons/CouponDialogs/CouponBatchFilterChip.component";
 import { AdminSectionTabs } from "../../components/shared/AdminSectionTabs.component";
@@ -44,30 +47,9 @@ export function AdminCouponsPage() {
 
   const handleTabChange = (value: string) => page.setTab(value as CouponsTab);
 
-  const activeCouponFilterCount = [
-    page.filters.status,
-    page.filters.type,
-    page.filters.vendorId,
-    page.filters.discountBearer,
-    page.filters.stackable,
-    page.filters.showInOffers,
-    page.filters.startFrom,
-    page.filters.endTo,
-  ].filter(Boolean).length;
-
   const couponSearchBar = (
-    <ResponsiveSearchBar
-      id="coupons-filter-search"
-      value={page.filters.search}
-      placeholder={LABELS.searchCouponCode}
-      onChange={couponResponsive.handleSearchInputChange}
-      onClear={couponResponsive.handleSearchClear}
-      onOpenMobileFilters={couponResponsive.handleOpenMobileSheet}
-      activeFilterCount={activeCouponFilterCount}
-      showShortcutHint
-    />
+    <CouponSearchBar filters={page.filters} responsive={couponResponsive} />
   );
-
   const activeBatchFilterCount = [
     batchExpiry,
     batchRedemptions,

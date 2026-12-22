@@ -13,6 +13,7 @@ export const returnsLabels = {
   vendorReturnsHint:
     "Return requests on your orders — reason, customer photos, pickup tracking, and status.",
   returnPhotos: "Photos",
+  photoCount: "Photos",
   viewReturnPhotos: "View photos",
   couldNotLoadReturn: "Could not load this return.",
   backToReturns: "Back to returns",

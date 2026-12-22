@@ -3,6 +3,7 @@ export const ordersRoutes = {
   list: (query = "") => `/api/orders${query ? `?${query}` : ""}`,
   detail: (id: string) => `/api/orders/${id}`,
   status: (id: string) => `/api/orders/${id}/status`,
+  retryRefund: (id: string) => `/api/orders/${id}/retry-refund`,
   cancel: (id: string) => `/api/orders/${id}/cancel`,
 } as const;
 

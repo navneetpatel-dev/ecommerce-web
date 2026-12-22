@@ -6,11 +6,12 @@ import { AttachmentRow } from "./AttachmentRow.component";
 import { ticketAttachmentUploaderStyles } from "../../../styles/form/ticketAttachmentUploader.styles";
 
 type Props = {
+  disabled?: boolean;
   items: UploadedMediaAttachment[];
   onRemove: (index: number) => void;
 };
 
-export function AttachmentList({ items, onRemove }: Props) {
+export function AttachmentList({ items, onRemove, disabled }: Props) {
   if (items.length === 0) return null;
 
   const viewerItems = items.map((item, index) => ({
@@ -23,6 +24,7 @@ export function AttachmentList({ items, onRemove }: Props) {
       {items.map((item, index) => (
         <AttachmentRow
           key={`${item.url}-${index}`}
+          disabled={disabled}
           item={item}
           viewerItems={viewerItems}
           index={index}

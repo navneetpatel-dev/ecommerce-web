@@ -80,12 +80,22 @@ export function CheckoutPageView({
 
   if (isLoading) return <CheckoutPageSkeleton />;
 
+  const notice = (
+    <CheckoutPaymentNoticeDialog
+      paymentNotice={paymentNotice}
+      onClearPaymentNotice={onClearPaymentNotice}
+    />
+  );
+
   if (!hasItems) {
     return (
-      <EmptyCartState
-        heading={LABELS.checkoutEmptyHeading}
-        message={LABELS.checkoutEmptyBody}
-      />
+      <>
+        <EmptyCartState
+          heading={LABELS.checkoutEmptyHeading}
+          message={LABELS.checkoutEmptyBody}
+        />
+        {notice}
+      </>
     );
   }
 
@@ -183,10 +193,7 @@ export function CheckoutPageView({
         </div>
       </div>
 
-      <CheckoutPaymentNoticeDialog
-        paymentNotice={paymentNotice}
-        onClearPaymentNotice={onClearPaymentNotice}
-      />
+      {notice}
 
       <PaymentProcessingOverlay
         open={isPaymentOverlayOpen}

@@ -2,25 +2,20 @@
 
 import { PlatformSettingsForm } from "../../components/settings/PlatformSettingsForm.component";
 import { usePlatformSettingsForm } from "../../hooks/settings/usePlatformSettingsForm.hook";
-import { FormPageSkeleton } from "@/shared/components/Skeletons.component";
+import { SettingsFormState } from "@/shared/components/forms/SettingsFormState.component";
 import { LABELS } from "@/shared/constants/labels";
-import { adminPagesStyles } from "../shared/adminPages.styles";
 
 export function PlatformSettingsPage() {
   const settings = usePlatformSettingsForm();
 
-  if (settings.loading) {
-    return <FormPageSkeleton />;
-  }
-
-  if (settings.loadError || !settings.form) {
+  if (settings.loading || settings.loadError || !settings.form) {
     return (
-      <p role="alert" className={adminPagesStyles.errorText}>
-        {settings.loadError ?? LABELS.settingsUnavailable}
-      </p>
+      <SettingsFormState
+        loading={settings.loading}
+        error={settings.loadError ?? LABELS.settingsUnavailable}
+      />
     );
   }
-
   return (
     <PlatformSettingsForm
       form={settings.form}

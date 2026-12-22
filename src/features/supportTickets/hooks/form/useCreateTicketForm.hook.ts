@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useId, useMemo, useState } from "react";
+import { LABELS } from "@/shared/constants/labels";
 import { useAuthStore } from "@/shared/stores/auth/auth.store";
 import {
   SUPPORT_TICKET_CATEGORY,
@@ -39,6 +40,7 @@ export function useCreateTicketForm(params: UseCreateTicketFormParams) {
   );
   const [relatedOrderId, setRelatedOrderId] = useState("");
   const [relatedVendorId, setRelatedVendorId] = useState("");
+  const [uploading, setUploading] = useState(false);
   const [attachments, setAttachments] = useState<UploadedMediaAttachment[]>([]);
   const { clearAll, clearField, setErrors, getError, hasError } =
     useManualFormFieldErrors<TicketField>();
@@ -92,6 +94,7 @@ export function useCreateTicketForm(params: UseCreateTicketFormParams) {
   );
 
   const { onSubmit, apiError, create } = useSubmitTicket({
+    uploading,
     subject,
     description,
     category,
@@ -127,8 +130,9 @@ export function useCreateTicketForm(params: UseCreateTicketFormParams) {
     showOrderVendorPicker,
     showVendorSection,
     hasSingleOrderVendor,
-    canSubmit,
-    disableHint,
+    setUploading,
+    canSubmit: canSubmit && !uploading,
+    disableHint: uploading ? LABELS.uploading : disableHint,
     handleSubjectChange,
     handleDescriptionChange,
     handleRelatedVendorIdChange,

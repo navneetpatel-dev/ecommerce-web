@@ -1,7 +1,7 @@
 "use client";
+import { ProductPriceSortFields } from "@/features/products";
+import { productPriceStyles as styles } from "./AdminProductsPriceSortRow.styles";
 
-import { LABELS } from "@/shared/constants/labels";
-import { Input } from "@/shared/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -24,15 +24,6 @@ export interface AdminProductsPriceSortRowProps {
 
 const ALL_OPTION = "__ALL__";
 
-const SORT_OPTIONS = [
-  { value: ALL_OPTION, label: "Default Sort" },
-  { value: "newest", label: "Newest First" },
-  { value: "price_asc", label: "Price: Low to High" },
-  { value: "price_desc", label: "Price: High to Low" },
-  { value: "rating", label: "Top Rated" },
-  { value: "trending", label: "Trending / Popular" },
-];
-
 const STOCK_OPTIONS = [
   { value: ALL_OPTION, label: "All Inventory" },
   { value: "in_stock", label: "In Stock Only" },
@@ -42,23 +33,14 @@ const STOCK_OPTIONS = [
 export function AdminProductsPriceSortRow(
   props: AdminProductsPriceSortRowProps,
 ) {
-  const {
-    inStock = "",
-    minPrice = "",
-    maxPrice = "",
-    sort = "",
-    onInStockChange,
-    onMinPriceChange,
-    onMaxPriceChange,
-    onSortChange,
-  } = props;
+  const { inStock = "", onInStockChange } = props;
 
   const handleSelect = (setter?: (val: string) => void) => (val: string) => {
     setter?.(val === ALL_OPTION ? "" : val);
   };
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 items-end pt-1">
+    <div className={styles.row}>
       <FormFieldFrame label="Inventory" htmlFor="admin-products-stock">
         <Select
           value={inStock || ALL_OPTION}
@@ -77,51 +59,7 @@ export function AdminProductsPriceSortRow(
         </Select>
       </FormFieldFrame>
 
-      <FormFieldFrame
-        label={LABELS.priceFilterMinLabel}
-        htmlFor="admin-products-min-price"
-      >
-        <Input
-          id="admin-products-min-price"
-          type="number"
-          min={0}
-          placeholder={LABELS.priceFilterMinPlaceholder}
-          value={minPrice}
-          onChange={(e) => onMinPriceChange?.(e.target.value)}
-        />
-      </FormFieldFrame>
-
-      <FormFieldFrame
-        label={LABELS.priceFilterMaxLabel}
-        htmlFor="admin-products-max-price"
-      >
-        <Input
-          id="admin-products-max-price"
-          type="number"
-          min={0}
-          placeholder={LABELS.priceFilterMaxPlaceholder}
-          value={maxPrice}
-          onChange={(e) => onMaxPriceChange?.(e.target.value)}
-        />
-      </FormFieldFrame>
-
-      <FormFieldFrame label="Sort By" htmlFor="admin-products-sort">
-        <Select
-          value={sort || ALL_OPTION}
-          onValueChange={handleSelect(onSortChange)}
-        >
-          <SelectTrigger id="admin-products-sort">
-            <SelectValue placeholder="Default Sort" />
-          </SelectTrigger>
-          <SelectContent>
-            {SORT_OPTIONS.map((opt) => (
-              <SelectItem key={opt.value} value={opt.value}>
-                {opt.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </FormFieldFrame>
+      <ProductPriceSortFields {...props} idPrefix="admin-products" />
     </div>
   );
 }

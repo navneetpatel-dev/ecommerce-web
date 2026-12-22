@@ -51,6 +51,7 @@ export const ordersApi = {
     apiClient.post<Order>(API.orders.list(), body),
   updateStatus: (id: string, status: OrderStatus) =>
     apiClient.patch<{ message: string }>(API.orders.status(id), { status }),
+  retryOrderRefund: (id: string) => apiClient.post(API.orders.retryRefund(id)),
   /** Admin: retry a cancelled or RTO'd part's failed card refund. */
   retryPartRefund: (subOrderId: string) =>
     apiClient.post<{ id: string; cancelRefundStatus: string | null }>(

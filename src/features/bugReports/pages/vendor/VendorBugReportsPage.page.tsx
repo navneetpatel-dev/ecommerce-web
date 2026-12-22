@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceQueue } from "@/shared/hooks/lists/useWorkspaceQueue.hook";
 
 import { Suspense } from "react";
 import Link from "next/link";
@@ -8,10 +9,7 @@ import { Skeleton } from "@/shared/components/ui/skeleton";
 import { RequirePermission } from "@/shared/components/system/RequirePermission.component";
 import { VENDOR_SUPPORT_ACCESS } from "@/shared/constants/permissions/permissions";
 import { LABELS } from "@/shared/constants/labels";
-import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
 import { PATHS } from "@/shared/constants/paths/paths";
-import { useMediaQuery } from "@/shared/hooks/responsive/use-media-query.hook";
-import { responsiveTableFiltersStyles } from "@/shared/styles/filters/responsiveTableFilters.styles";
 import { workspacePageStyles } from "@/shared/styles/layout/workspacePage.styles";
 import { useMyBugReportsInfinite } from "../../api/list/bugReports.queries";
 import { BugReportList } from "../../components/list/BugReportList.component";
@@ -33,24 +31,20 @@ export function VendorBugReportsPage() {
 
 function VendorBugReportsContent() {
   const filters = useBugFiltersFromUrl();
-  const isPhone = useMediaQuery("(width < 40rem)");
   const query = useMyBugReportsInfinite({
     search: filters.search,
     status: filters.status,
     severity: filters.severity,
   });
-  const reports = query.data?.pages.flatMap((page) => page.items) ?? [];
+  const {
+    items: reports,
+    isPhone,
+    filterClassName,
+    listProps,
+  } = useWorkspaceQueue(query, LABELS.bugCouldNotLoad);
   const filterControls = (
-    <BugReportFilters
-      variant="reporter"
-      className={
-        isPhone ? responsiveTableFiltersStyles.compactWrapper : undefined
-      }
-    />
+    <BugReportFilters variant="reporter" className={filterClassName} />
   );
-  const errorMessage = query.error
-    ? getApiErrorMessage(query.error, LABELS.bugCouldNotLoad)
-    : undefined;
 
   return (
     <div className={styles.adminPageStack}>
@@ -76,13 +70,7 @@ function VendorBugReportsContent() {
         reports={reports}
         detailHref={PATHS.vendor.bugReport}
         exportFilename="vendor-bug-reports"
-        isLoading={query.isLoading}
-        isError={query.isError}
-        errorMessage={errorMessage}
-        hasNextPage={query.hasNextPage}
-        isFetchingNextPage={query.isFetchingNextPage}
-        onLoadMore={query.fetchNextPage}
-        onRefresh={query.refetch}
+        {...listProps}
         showModule
         showSeverity
       />

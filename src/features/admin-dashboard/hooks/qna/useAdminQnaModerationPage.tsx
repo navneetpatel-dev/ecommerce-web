@@ -62,29 +62,15 @@ export function useAdminQnaModerationPage(): AdminQnaModerationPageModel {
 
   const load = useCallback(
     async ({ page, limit }: { page: number; limit: number }) => {
-      const result = await productQnaApi.moderationQueue({ page, limit });
-      const mapped = result.items.map(toRow);
-      const q = debouncedSearch.toLowerCase();
-      const filtered = mapped.filter((r) => {
-        if (q) {
-          const text = String(r.text ?? "").toLowerCase();
-          const prod = String(r.productName ?? "").toLowerCase();
-          const author = String(r.authorName ?? "").toLowerCase();
-          if (!text.includes(q) && !prod.includes(q) && !author.includes(q)) {
-            return false;
-          }
-        }
-        if (kind && r.rawKind !== kind) return false;
-        if (submission === "EDIT" && !r.isEdit) return false;
-        if (submission === "NEW" && r.isEdit) return false;
-        if (authorType && r.authorType !== authorType) return false;
-        return true;
+      const result = await productQnaApi.moderationQueue({
+        page,
+        limit,
+        search: debouncedSearch || undefined,
+        submission: submission || undefined,
+        kind: kind || undefined,
+        authorType: authorType || undefined,
       });
-      return {
-        ...result,
-        items: filtered,
-        total: filtered.length,
-      };
+      return { ...result, items: result.items.map(toRow) };
     },
     [debouncedSearch, kind, submission, authorType],
   );

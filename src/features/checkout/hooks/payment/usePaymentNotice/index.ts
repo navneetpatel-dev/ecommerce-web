@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import type { StatusDialogVariant } from "@/shared/components/dialogs/StatusDialog.component";
 
 export type PaymentNotice = {
+  pendingOrderId?: string;
   variant: StatusDialogVariant;
   title: string;
   description: string;

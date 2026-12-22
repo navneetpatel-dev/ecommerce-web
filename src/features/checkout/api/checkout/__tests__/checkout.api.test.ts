@@ -19,6 +19,35 @@ const { payload } = buildPlaceOrderPayload({
   quoteRevision: "reviewed-quote",
 });
 
+describe("checkout verification", () => {
+  const payment = {
+    razorpay_order_id: "order_test",
+    razorpay_payment_id: "pay_test",
+    razorpay_signature: "test-signature",
+  };
+
+  it("retries only the signed verification when the response times out", async () => {
+    const post = vi
+      .spyOn(apiClient, "post")
+      .mockRejectedValueOnce(new DOMException("Timed out", "TimeoutError"))
+      .mockResolvedValueOnce({ verified: true });
+    await expect(checkoutApi.verifyPayment(payment)).resolves.toEqual({
+      verified: true,
+    });
+    expect(post.mock.calls).toEqual([
+      ["/api/checkout/verify", payment],
+      ["/api/checkout/verify", payment],
+    ]);
+  });
+
+  it("does not retry a rejected signature", async () => {
+    const error = new ApiError("INVALID_SIGNATURE", "Invalid signature");
+    const post = vi.spyOn(apiClient, "post").mockRejectedValueOnce(error);
+    await expect(checkoutApi.verifyPayment(payment)).rejects.toBe(error);
+    expect(post).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("checkout placement", () => {
   it("sends the reviewed quote and reuses the key when the first response is lost", async () => {
     const post = vi

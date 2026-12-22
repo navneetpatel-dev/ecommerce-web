@@ -6,7 +6,7 @@ import {
   Truck,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { RETURN_STATUS } from "@/shared/constants/statuses";
+import { REFUND_STATUS, RETURN_STATUS } from "@/shared/constants/statuses";
 import { LABELS } from "@/shared/constants/labels";
 import { formatLabel } from "@/shared/utils/formatting/formatLabel";
 import { returnsApi } from "@/features/returns";
@@ -88,6 +88,9 @@ export function buildReturnCompletionActions(
   if (
     !disputeBlocksRefund &&
     !refundCanBeReleased &&
+    row.refundStatus !== REFUND_STATUS.FAILED &&
+    row.refundStatus !== REFUND_STATUS.PENDING &&
+    row.refundStatus !== REFUND_STATUS.INITIATED &&
     (!exchange || Boolean(row.replacementDeliveredAt)) &&
     (status === RETURN_STATUS.RECEIVED ||
       (status === RETURN_STATUS.REFUNDED && row.receivedAt))

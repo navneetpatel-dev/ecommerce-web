@@ -3,6 +3,7 @@ import type {
   Order,
   OrderItem,
   Shipment,
+  SubOrder,
   VendorInfo,
 } from "@/shared/api/types";
 
@@ -17,7 +18,11 @@ export interface VendorReturnRequest {
   type?: "REFUND" | "EXCHANGE";
 }
 
-export interface VendorSubOrder {
+export interface VendorSubOrder extends Pick<
+  SubOrder,
+  "cancelRefundAmount" | "cancelRefundStatus" | "cancelRefundRetriesExhausted"
+> {
+  paymentStatus?: Order["paymentStatus"];
   id: string;
   /** Parent order id — the backend returns a flat list of sub-orders, each carrying its own orderId. */
   orderId: string;

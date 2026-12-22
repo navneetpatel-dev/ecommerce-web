@@ -58,36 +58,17 @@ const OFFERS_OPTIONS = [
   { value: "false", label: "Hidden Code" },
 ] as const;
 
-export function CouponsFilters({
-  search,
+function countCouponFilters({
   status,
   type,
-  vendorId = "",
-  discountBearer = "",
-  stackable = "",
-  showInOffers = "",
-  startFrom = "",
-  endTo = "",
-  hideSearchBar = false,
-  externalResponsive,
-  onSearchChange,
-  onStatusChange,
-  onTypeChange,
-  onVendorChange,
-  onDiscountBearerChange,
-  onStackableChange,
-  onShowInOffersChange,
-  onStartFromChange,
-  onEndToChange,
-  onClear,
+  vendorId,
+  discountBearer,
+  stackable,
+  showInOffers,
+  startFrom,
+  endTo,
 }: CouponsFiltersProps) {
-  const internalResponsive = useResponsiveTableFilters({
-    onSearchChange,
-    onClear,
-  });
-  const responsive = externalResponsive ?? internalResponsive;
-
-  const activeFilterCount = [
+  return [
     status,
     type,
     vendorId,
@@ -97,20 +78,61 @@ export function CouponsFilters({
     startFrom,
     endTo,
   ].filter(Boolean).length;
+}
+export function CouponSearchBar({
+  filters,
+  responsive,
+}: {
+  filters: CouponsFiltersProps;
+  responsive: ReturnType<typeof useResponsiveTableFilters>;
+}) {
+  return (
+    <ResponsiveSearchBar
+      id="coupons-filter-search"
+      value={filters.search}
+      placeholder={LABELS.searchCouponCode}
+      onChange={responsive.handleSearchInputChange}
+      onClear={responsive.handleSearchClear}
+      onOpenMobileFilters={responsive.handleOpenMobileSheet}
+      activeFilterCount={countCouponFilters(filters)}
+      showShortcutHint
+    />
+  );
+}
+export function CouponsFilters(props: CouponsFiltersProps) {
+  const {
+    status,
+    type,
+    vendorId = "",
+    discountBearer = "",
+    stackable = "",
+    showInOffers = "",
+    startFrom = "",
+    endTo = "",
+    hideSearchBar = false,
+    externalResponsive,
+    onSearchChange,
+    onStatusChange,
+    onTypeChange,
+    onVendorChange,
+    onDiscountBearerChange,
+    onStackableChange,
+    onShowInOffersChange,
+    onStartFromChange,
+    onEndToChange,
+    onClear,
+  } = props;
+  const internalResponsive = useResponsiveTableFilters({
+    onSearchChange,
+    onClear,
+  });
+  const responsive = externalResponsive ?? internalResponsive;
 
+  const activeFilterCount = countCouponFilters(props);
   return (
     <div className={styles.pageStack}>
       {!hideSearchBar ? (
-        <ResponsiveSearchBar
-          id="coupons-filter-search"
-          value={search}
-          placeholder={LABELS.searchCouponCode}
-          onChange={responsive.handleSearchInputChange}
-          onClear={responsive.handleSearchClear}
-          onOpenMobileFilters={responsive.handleOpenMobileSheet}
-          activeFilterCount={activeFilterCount}
-          showShortcutHint
-        />
+        <CouponSearchBar filters={props} responsive={responsive} />
       ) : null}
 
       <ResponsiveFiltersPanel

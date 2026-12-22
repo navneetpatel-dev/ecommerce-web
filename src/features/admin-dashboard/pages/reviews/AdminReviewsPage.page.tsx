@@ -1,30 +1,15 @@
 "use client";
 
 import { AdminDataPage } from "../shared/AdminDataPage.page";
-import { FormFieldFrame } from "@/shared/components/forms";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/select";
-import {
-  ResponsiveFiltersPanel,
-  ResponsiveSearchBar,
-} from "@/shared/components/filters";
-import { useResponsiveTableFilters } from "@/shared/hooks/filters/useResponsiveTableFilters.hook";
+import { SelectFilterField } from "@/shared/components/filters/SelectFilterField.component";
+import { REVIEW_RATING_OPTIONS } from "@/features/reviews";
+
+import { SearchableFilters } from "@/shared/components/filters/SearchableFilters.component";
 import { useAdminReviewsPage } from "../../hooks/reviews/useAdminReviewsPage";
 import { adminHeaderLayoutStyles as styles } from "../../styles/shared/adminHeaderLayout.styles";
 
-const ALL = "__ALL__";
-
 export function AdminReviewsPage() {
   const page = useAdminReviewsPage();
-  const responsive = useResponsiveTableFilters({
-    onSearchChange: page.filters.onSearchChange,
-    onClear: page.filters.onClear,
-  });
 
   const activeFilterCount = [
     page.filters.rating,
@@ -37,78 +22,37 @@ export function AdminReviewsPage() {
         <h1 className={styles.title}>{page.title}</h1>
       </header>
 
-      <ResponsiveFiltersPanel
+      <SearchableFilters
+        id="reviews-filter-search"
+        search={page.filters.search}
+        placeholder="Search by product, customer, or content..."
         title="Filters"
-        activeFilterCount={activeFilterCount}
-        desktopOpen={responsive.desktopOpen}
-        mobileSheetOpen={responsive.mobileSheetOpen}
-        onToggleDesktop={responsive.handleToggleDesktop}
-        onCloseMobileSheet={responsive.handleCloseMobileSheet}
+        onSearchChange={page.filters.onSearchChange}
         onClear={page.filters.onClear}
-        searchBar={
-          <ResponsiveSearchBar
-            id="reviews-filter-search"
-            value={page.filters.search}
-            placeholder="Search by product, customer, or content..."
-            onChange={responsive.handleSearchInputChange}
-            onClear={responsive.handleSearchClear}
-            onOpenMobileFilters={responsive.handleOpenMobileSheet}
-            activeFilterCount={activeFilterCount}
-            showShortcutHint
-          />
-        }
+        activeFilterCount={activeFilterCount}
       >
         <div className={styles.filterGridTwo}>
-          <FormFieldFrame label="Rating" htmlFor="reviews-filter-rating">
-            <Select
-              value={page.filters.rating || ALL}
-              onValueChange={(v) =>
-                page.filters.onRatingChange(v === ALL ? "" : v)
-              }
-            >
-              <SelectTrigger
-                id="reviews-filter-rating"
-                className={styles.filterSelectTrigger}
-              >
-                <SelectValue placeholder="All Ratings" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL}>All Ratings</SelectItem>
-                {["5", "4", "3", "2", "1"].map((r) => (
-                  <SelectItem key={r} value={r}>
-                    {r} {r === "1" ? "Star" : "Stars"}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </FormFieldFrame>
+          <SelectFilterField
+            label="Rating"
+            id="reviews-filter-rating"
+            value={page.filters.rating}
+            onChange={page.filters.onRatingChange}
+            allLabel="All Ratings"
+            options={REVIEW_RATING_OPTIONS}
+            triggerClassName={styles.filterSelectTrigger}
+          />
 
-          <FormFieldFrame
+          <SelectFilterField
             label="Submission"
-            htmlFor="reviews-filter-submission"
-          >
-            <Select
-              value={page.filters.submission || ALL}
-              onValueChange={(v) =>
-                page.filters.onSubmissionChange(v === ALL ? "" : v)
-              }
-            >
-              <SelectTrigger
-                id="reviews-filter-submission"
-                className={styles.filterSelectTrigger}
-              >
-                <SelectValue placeholder="All Submissions" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={ALL}>All Submissions</SelectItem>
-                <SelectItem value="NEW">New Review</SelectItem>
-                <SelectItem value="EDIT">Edited Review</SelectItem>
-                <SelectItem value="FLAGGED">Flagged</SelectItem>
-              </SelectContent>
-            </Select>
-          </FormFieldFrame>
+            id="reviews-filter-submission"
+            value={page.filters.submission}
+            onChange={page.filters.onSubmissionChange}
+            allLabel="All Submissions"
+            options={SUBMISSION_OPTIONS}
+            triggerClassName={styles.filterSelectTrigger}
+          />
         </div>
-      </ResponsiveFiltersPanel>
+      </SearchableFilters>
 
       <AdminDataPage
         detailPresentation="review"
@@ -123,3 +67,9 @@ export function AdminReviewsPage() {
     </div>
   );
 }
+
+const SUBMISSION_OPTIONS = [
+  { value: "NEW", label: "New Review" },
+  { value: "EDIT", label: "Edited Review" },
+  { value: "FLAGGED", label: "Flagged" },
+];
