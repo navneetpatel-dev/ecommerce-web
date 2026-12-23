@@ -89,7 +89,7 @@ export function ProductGalleryCard({ product }: ProductGalleryCardProps) {
             items={viewerItems}
             index={i}
             title={typeof product.name === "string" ? product.name : undefined}
-            className="group relative size-24 sm:size-28 rounded-xl overflow-hidden border border-line bg-paper hover:border-brand/40 transition-all shadow-elevation-1 shrink-0"
+            className="group relative size-24 sm:size-28 rounded-xl overflow-hidden border border-line bg-paper hover:border-brand/40 transition shadow-elevation-1 shrink-0"
           >
             <MediaImage
               src={img.url}

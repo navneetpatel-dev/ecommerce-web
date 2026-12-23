@@ -29,7 +29,7 @@ export function ActiveFilterTags({
       role="region"
       aria-label="Active filters"
       className={cn(
-        "flex flex-wrap items-center gap-1.5 py-1 text-caption text-ink-muted animate-in fade-in-50 duration-150",
+        "flex flex-wrap items-center gap-1.5 py-1 text-caption text-ink-muted duration-150",
         className,
       )}
     >
@@ -40,7 +40,7 @@ export function ActiveFilterTags({
       {tags.map((tag) => (
         <span
           key={tag.id}
-          className="group inline-flex h-6.5 items-center gap-1.5 rounded-full border border-brand/30 bg-brand-subtle pl-2.5 pr-1 text-caption font-medium text-brand shadow-2xs transition-all hover:border-brand/50"
+          className="group inline-flex h-6.5 items-center gap-1.5 rounded-full border border-brand/30 bg-brand-subtle pl-2.5 pr-1 text-caption font-medium text-brand shadow-2xs transition hover:border-brand/50"
         >
           <span className="text-brand font-normal">{tag.label}:</span>
           <span className="font-semibold text-brand">{tag.valueLabel}</span>

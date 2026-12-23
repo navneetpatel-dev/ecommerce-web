@@ -43,16 +43,19 @@ export const statusDialogStyles = {
 } as const;
 
 export const bottomSheetViewStyles = {
-  base: "fixed inset-0 z-50",
+  base: "pointer-events-none fixed inset-0 z-50",
   hideMd: "md:hidden",
   hideLg: "lg:hidden",
   hideXl: "xl:hidden",
   backdrop: OVERLAY_BACKDROP,
   sheet:
     "absolute bottom-0 left-[env(safe-area-inset-left,0px)] right-[env(safe-area-inset-right,0px)] max-sm:bottom-[var(--visible-viewport-bottom,0px)] flex max-h-[min(85dvh,var(--visible-viewport-height,100dvh))] flex-col rounded-t-2xl bg-surface shadow-elevation-4 max-md:landscape:max-h-[90dvh] md:max-h-[65dvh]",
-  handleWrap: "flex items-center justify-center pt-3 pb-1",
-  handle: "h-1 w-10 rounded-full bg-line",
-  header: "flex items-center justify-between border-b border-line px-4 py-3",
+  backdropFade: "absolute inset-0",
+  handleWrap:
+    "flex cursor-grab touch-none items-center justify-center pt-3 pb-2 active:cursor-grabbing",
+  handle: "h-1 w-10 rounded-full bg-line-strong/70",
+  header:
+    "flex touch-none items-center justify-between border-b border-line px-4 py-3",
   title: "text-h3 font-semibold text-ink",
   closeButton: "ml-auto",
   content: "flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4",
@@ -63,8 +66,7 @@ export const bottomSheetViewStyles = {
 export const recordDetailDialogStyles = {
   skeletonLabel: "h-4 w-28",
   skeletonValue: "h-4 w-44",
-  content:
-    "sm:max-w-3xl lg:max-w-5xl max-h-[90dvh] p-0 gap-0 overflow-hidden animate-in fade-in-50 zoom-in-95",
+  content: "sm:max-w-3xl lg:max-w-5xl max-h-[90dvh] p-0 gap-0 overflow-hidden",
   header:
     "relative border-b border-line/70 bg-surface-raised px-5 py-4 sm:px-6 sm:py-5",
   title:
@@ -108,10 +110,10 @@ export const recordDetailImageStyles = {
   singleBannerContainer: "w-full",
   singleBannerLink: "group block w-full",
   singleBannerThumb:
-    "relative aspect-[16/6] max-h-48 w-full overflow-hidden rounded-xl border border-line/60 bg-paper transition-all hover:border-brand/40",
+    "relative aspect-[16/6] max-h-48 w-full overflow-hidden rounded-xl border border-line/60 bg-paper transition hover:border-brand/40",
   link: "group block shrink-0",
   thumb:
-    "relative aspect-square w-full overflow-hidden rounded-xl border border-line/60 bg-paper transition-all hover:border-brand/40 hover:shadow-elevation-1",
+    "relative aspect-square w-full overflow-hidden rounded-xl border border-line/60 bg-paper transition hover:border-brand/40 hover:shadow-elevation-1",
   image:
     "object-cover transition-transform duration-200 group-hover:scale-[1.03]",
   dash: "text-ink-faint",

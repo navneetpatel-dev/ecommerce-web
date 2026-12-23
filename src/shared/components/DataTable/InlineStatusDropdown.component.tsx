@@ -94,7 +94,7 @@ export function InlineStatusDropdown({
           disabled={disabled || loading}
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            "group inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-caption font-medium transition-all shadow-2xs",
+            "group inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-caption font-medium transition shadow-2xs",
             "hover:ring-2 hover:ring-brand/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
             disabled && "cursor-not-allowed opacity-60",
             toneStyle.badge,

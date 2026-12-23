@@ -65,7 +65,7 @@ export function ProductVendorCard({ product }: ProductVendorCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               title="Filter and view all products from this vendor in new tab"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-elevation-1 tap-target"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition shadow-elevation-1 tap-target"
             >
               <span>View Products</span>
               <ExternalLink className="size-3" />
@@ -76,7 +76,7 @@ export function ProductVendorCard({ product }: ProductVendorCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             title="Open vendor admin profile in new tab"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-elevation-1 tap-target"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition shadow-elevation-1 tap-target"
           >
             <span>{vendorId ? "Admin Profile" : "All Vendors"}</span>
             <ExternalLink className="size-3" />

@@ -39,14 +39,15 @@ export const sidebarNavStyles = {
 } as const;
 
 export const workspaceNavDrawerStyles = {
-  backdropWrapper: "fixed inset-0 z-50 lg:hidden",
+  backdropWrapper: "pointer-events-none fixed inset-0 z-50 lg:hidden",
+  backdropFade: "absolute inset-0",
   backdrop: OVERLAY_BACKDROP,
   panel:
-    "absolute left-[env(safe-area-inset-left,0px)] top-0 bottom-[env(safe-area-inset-bottom,0px)] flex w-72 flex-col bg-surface pt-[env(safe-area-inset-top,0px)] shadow-elevation-4 animate-slide-in-left",
+    "absolute left-[env(safe-area-inset-left,0px)] top-0 bottom-[env(safe-area-inset-bottom,0px)] flex w-72 flex-col bg-surface pt-[env(safe-area-inset-top,0px)] shadow-elevation-4 touch-pan-y",
   header: "flex h-14 items-center justify-between border-b border-line px-4",
   title: "text-h3 font-semibold text-brand",
   closeButton: "text-ink-muted hover:text-ink",
-  nav: "flex-1 space-y-1 overflow-y-auto p-4",
+  nav: "flex-1 touch-pan-y space-y-1 overflow-y-auto overscroll-contain p-4",
   categoryGroup: sidebarNavStyles.categoryGroup,
   categoryHeader: sidebarNavStyles.categoryHeader,
 } as const;

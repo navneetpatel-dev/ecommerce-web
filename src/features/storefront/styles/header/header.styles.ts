@@ -5,7 +5,7 @@ import {
 
 export const headerStyles = {
   headerBase:
-    "sticky top-0 z-40 overflow-visible transition-all max-lg:transition-colors duration-200 h-[calc(3.5rem+env(safe-area-inset-top,0px))] pt-[env(safe-area-inset-top,0px)] lg:h-[calc(72px+env(safe-area-inset-top,0px))]",
+    "sticky top-0 z-40 overflow-visible transition-colors duration-200 h-[calc(3.5rem+env(safe-area-inset-top,0px))] pt-[env(safe-area-inset-top,0px)] lg:h-[calc(72px+env(safe-area-inset-top,0px))]",
   headerSolid: "bg-surface border-b border-line",
   container:
     "flex h-full w-full flex-nowrap items-center gap-1.5 px-4 sm:gap-3 md:px-6 lg:gap-4 2xl:gap-6 2xl:px-8 max-[359px]:px-2",
@@ -78,7 +78,7 @@ export const headerStyles = {
   accountChevronOpen: "rotate-180",
   dropdown: "absolute right-0 top-full z-50 w-60 pt-2.5",
   dropdownMenu:
-    "overflow-hidden rounded-lg border border-line bg-surface shadow-elevation-4 rounded-lg",
+    "origin-top-right animate-scale-in overflow-hidden rounded-lg border border-line bg-surface shadow-elevation-4 rounded-lg",
   userHeader: "border-b border-line bg-paper/60 px-4 py-3",
   userName: "truncate text-[0.875rem] font-medium text-ink",
   userEmail: "truncate text-caption text-ink-muted",

@@ -63,7 +63,7 @@ export function BroadcastAudienceStep({
                 type="button"
                 onClick={() => patch({ mode: m.id })}
                 className={cn(
-                  "h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-lg px-2.5 text-caption font-medium transition-all cursor-pointer max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate",
+                  "h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-lg px-2.5 text-caption font-medium transition cursor-pointer max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate",
                   state.mode === m.id
                     ? "bg-surface font-semibold text-ink shadow-elevation-2"
                     : "text-ink-muted hover:text-ink",

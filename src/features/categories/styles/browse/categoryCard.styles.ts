@@ -26,7 +26,7 @@ export const categoryCardStyles = {
     ),
   icon: (hasImage: boolean) =>
     cn(
-      "h-3.5 w-3.5 shrink-0 transition-all duration-200",
+      "h-3.5 w-3.5 shrink-0 transition duration-200",
       "group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
       hasImage
         ? "text-media-ink/80 group-hover:text-media-ink"
@@ -41,7 +41,7 @@ export const categoryCardStyles = {
   moreTitle:
     "max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-body font-medium leading-snug text-media-ink",
   moreIcon:
-    "h-3.5 w-3.5 shrink-0 text-media-ink/80 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-media-ink",
+    "h-3.5 w-3.5 shrink-0 text-media-ink/80 transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-media-ink",
   mosaicGrid:
     "absolute inset-x-0 bottom-10 top-0 grid grid-cols-2 grid-rows-2 gap-px bg-line",
   mosaicCell: "relative min-h-0 min-w-0",

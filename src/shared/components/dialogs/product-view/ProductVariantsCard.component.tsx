@@ -109,7 +109,7 @@ export function ProductVariantsCard({
                       target="_blank"
                       rel="noopener noreferrer"
                       title={`Search ${sku} in inventory in new tab`}
-                      className="inline-flex items-center gap-1 font-mono text-caption font-semibold text-ink bg-surface px-2 py-0.5 rounded border border-line hover:border-brand hover:text-brand hover:bg-brand-subtle transition-all tap-target"
+                      className="inline-flex items-center gap-1 font-mono text-caption font-semibold text-ink bg-surface px-2 py-0.5 rounded border border-line hover:border-brand hover:text-brand hover:bg-brand-subtle transition tap-target"
                     >
                       <span>{sku}</span>
                       <ExternalLink className="size-2.5 opacity-60" />

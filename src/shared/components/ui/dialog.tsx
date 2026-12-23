@@ -25,7 +25,6 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(dialogStyles.overlay, className)}
-    style={{ animationDuration: "var(--motion-moderate)" }}
     {...props}
   />
 ));
@@ -111,7 +110,6 @@ const DialogContent = React.forwardRef<
                 : dialogStyles.contentDefault,
               withoutOwnScroll(className),
             )}
-            style={{ animationDuration: "var(--motion-moderate)" }}
             onPointerDownOutside={(event) => {
               pointerDismissal.current = "outside";
               onPointerDownOutside?.(event);

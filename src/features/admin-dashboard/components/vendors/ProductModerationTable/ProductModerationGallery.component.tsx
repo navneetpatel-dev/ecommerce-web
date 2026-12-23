@@ -59,7 +59,7 @@ export function ProductModerationGallery({
               key={imgUrl}
               type="button"
               onClick={() => onSelectIdx(idx)}
-              className={`relative h-14 w-14 overflow-hidden rounded border transition-all ${
+              className={`relative h-14 w-14 overflow-hidden rounded border transition ${
                 activeIdx === idx
                   ? "border-brand ring-2 ring-brand/30"
                   : "border-line opacity-75 hover:opacity-100"

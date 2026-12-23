@@ -78,7 +78,7 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex shrink-0 cursor-pointer max-sm:min-h-11 items-center justify-center whitespace-nowrap px-4 py-2 font-medium transition-all outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 border-b-2 border-transparent data-[state=active]:border-brand data-[state=active]:text-ink",
+      "inline-flex shrink-0 cursor-pointer max-sm:min-h-11 items-center justify-center whitespace-nowrap px-4 py-2 font-medium transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 border-b-2 border-transparent data-[state=active]:border-brand data-[state=active]:text-ink",
       className,
     )}
     style={{ transitionDuration: "var(--motion-base)" }}

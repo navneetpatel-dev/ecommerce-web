@@ -142,7 +142,7 @@ export function CategoryDetailModal({
             href={`${PATHS.admin.products}?tab=all&categoryId=${categoryId}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all tap-target"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition tap-target"
           >
             <span>Filter Products in Category</span>
             <ExternalLink className="size-3.5" />
@@ -152,7 +152,7 @@ export function CategoryDetailModal({
           href={`${PATHS.admin.categories}?search=${encodeURIComponent(name)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all tap-target"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition tap-target"
         >
           <span>Open Categories Manager</span>
           <ExternalLink className="size-3.5" />

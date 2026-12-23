@@ -73,7 +73,7 @@ export function ProductCategoryCard({
               href={`${PATHS.admin.products}?tab=all&categoryId=${categoryId}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-elevation-1 tap-target"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition shadow-elevation-1 tap-target"
             >
               <span>Filter Products</span>
               <ExternalLink className="size-3" />
@@ -83,7 +83,7 @@ export function ProductCategoryCard({
             href={PATHS.admin.categories}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-elevation-1 tap-target"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition shadow-elevation-1 tap-target"
           >
             <span>All Categories</span>
             <ExternalLink className="size-3" />

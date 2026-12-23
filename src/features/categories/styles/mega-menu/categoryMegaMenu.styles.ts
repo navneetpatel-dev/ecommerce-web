@@ -27,7 +27,7 @@ export const categoryMegaMenuStyles = {
   asideArrowIcon: "h-3.5 w-3.5",
   tileItem: "min-w-0",
   tileCard: cn(
-    "group/tile h-full rounded-lg border border-line bg-paper/40 p-3 transition-all duration-200",
+    "group/tile h-full rounded-lg border border-line bg-paper/40 p-3 transition duration-200",
     "hover:border-brand/30 hover:bg-brand-subtle hover:shadow-elevation-1",
   ),
   tileHeaderLink:
@@ -42,7 +42,7 @@ export const categoryMegaMenuStyles = {
   tileName:
     "truncate text-[0.875rem] font-semibold text-ink transition-colors group-hover/tile:text-brand",
   tileArrowIcon:
-    "h-3.5 w-3.5 shrink-0 text-ink-faint opacity-0 transition-all group-hover/tile:translate-x-0.5 group-hover/tile:-translate-y-0.5 group-hover/tile:opacity-100 group-hover/tile:text-brand",
+    "h-3.5 w-3.5 shrink-0 text-ink-faint opacity-0 transition group-hover/tile:translate-x-0.5 group-hover/tile:-translate-y-0.5 group-hover/tile:opacity-100 group-hover/tile:text-brand",
   tileChildCount: "mt-0.5 block text-caption text-ink-faint",
   childrenList: "flex flex-wrap gap-1.5",
   childPill: cn(

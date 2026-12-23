@@ -110,7 +110,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
             props.onBlur?.(e);
           }}
           className={cn(
-            "flex h-10 w-full rounded-lg border bg-surface-raised px-4 text-body text-ink transition-all placeholder:text-ink-faint outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/25 disabled:cursor-not-allowed disabled:opacity-50",
+            "flex h-10 w-full rounded-lg border bg-surface-raised px-4 text-body text-ink transition placeholder:text-ink-faint outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/25 disabled:cursor-not-allowed disabled:opacity-50",
             "[&::-webkit-search-cancel-button]:appearance-none",
             showIcon && "pl-9",
             hasValue ? "pr-8" : showShortcutHint ? "pr-8" : "pr-4",

@@ -25,7 +25,7 @@ export const filePickerStyles = {
 
 export const filePickerDropzoneStyles = {
   dropzoneBase:
-    "relative flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed p-7 text-center transition-all cursor-pointer select-none",
+    "relative flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed p-7 text-center transition cursor-pointer select-none",
   dropzoneActive: "border-brand bg-brand/10 shadow-elevation-1",
   dropzoneIdle:
     "border-line-strong/70 bg-paper/20 hover:border-brand/60 hover:bg-brand-subtle/40",

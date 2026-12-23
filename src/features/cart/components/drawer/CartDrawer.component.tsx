@@ -7,6 +7,11 @@ import { LABELS } from "@/shared/constants/labels";
 import { motion, AnimatePresence } from "motion/react";
 import { EmptyState } from "@/shared/components/display/EmptyState.component";
 import { Skeleton } from "@/shared/components/ui/skeleton";
+import { useDismissDrag } from "@/shared/hooks/ui/useDismissDrag.hook";
+import {
+  BACKDROP_TRANSITION,
+  DRAWER_TRANSITION,
+} from "@/shared/constants/motion/overlayMotion";
 import { useModalOverlay } from "@/shared/hooks/ui/useModalOverlay.hook";
 import { CartDrawerSummary } from "./CartDrawerSummary.component";
 import { CartDrawerVendorGroupsList } from "./CartDrawerVendorGroupsList.component";
@@ -80,6 +85,8 @@ export function CartDrawer({
     initialFocusRef: closeButtonRef,
   });
 
+  const drag = useDismissDrag({ edge: "right", onClose });
+
   const clearCartActionElement = hasItems ? (
     <ClearCartAction
       onClear={onClearCart}
@@ -142,9 +149,9 @@ export function CartDrawer({
         <motion.div
           key="cart-drawer-backdrop"
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
+          animate={{ opacity: 1, pointerEvents: "auto" }}
+          exit={{ opacity: 0, pointerEvents: "none" }}
+          transition={BACKDROP_TRANSITION}
           aria-hidden
           className={styles.backdrop}
           onClick={onClose}
@@ -158,9 +165,11 @@ export function CartDrawer({
           aria-modal="true"
           aria-label={LABELS.yourCart}
           initial={{ x: "100%" }}
-          animate={{ x: 0 }}
-          exit={{ x: "100%" }}
-          transition={{ type: "spring", damping: 28, stiffness: 280 }}
+          animate={{ x: 0, pointerEvents: "auto" }}
+          exit={{ x: "100%", pointerEvents: "none" }}
+          transition={DRAWER_TRANSITION}
+          style={{ x: drag.offset }}
+          {...drag.panelProps}
           className={styles.drawer}
         >
           <div className={styles.header}>

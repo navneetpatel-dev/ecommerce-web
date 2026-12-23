@@ -131,7 +131,7 @@ export function ShareModal({
             type="button"
             variant={copied ? "default" : "outline"}
             onClick={() => onCopyLink()}
-            className="h-10 shrink-0 gap-1.5 px-4 transition-all"
+            className="h-10 shrink-0 gap-1.5 px-4 transition"
           >
             {copied ? (
               <>

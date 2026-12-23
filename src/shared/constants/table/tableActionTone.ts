@@ -23,13 +23,13 @@ export const tableActionTone = {
   danger: cn(
     "border border-danger/30 bg-danger-subtle text-danger shadow-none",
     "hover:border-danger hover:bg-danger hover:text-paper",
-    "gap-1.5 px-3 font-semibold tracking-wide transition-all rounded-md",
+    "gap-1.5 px-3 font-semibold tracking-wide transition rounded-md",
     "[&_svg]:!size-3.5 [&_svg]:shrink-0",
   ),
   success: cn(
     "border border-success/30 bg-success-subtle text-success shadow-none",
     "hover:border-success hover:bg-success hover:text-paper",
-    "gap-1.5 px-3 font-semibold tracking-wide transition-all rounded-md",
+    "gap-1.5 px-3 font-semibold tracking-wide transition rounded-md",
     "[&_svg]:!size-3.5 [&_svg]:shrink-0",
   ),
   neutral: cn(

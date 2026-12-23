@@ -29,7 +29,7 @@ export const heroSectionStyles = {
   dots: "absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-1 md:flex",
   dotButton:
     "inline-flex h-8 w-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
-  dot: "h-2 w-2 rounded-full bg-media-ink/50 shadow-elevation-1 transition-all motion-reduce:transition-none",
+  dot: "h-2 w-2 rounded-full bg-media-ink/50 shadow-elevation-1 transition-[width,background-color] motion-reduce:transition-none",
   dotActive: "w-5 bg-media-ink",
   copyContainer: "max-w-xl",
   eyebrow: "text-body-sm font-medium text-media-ink/85",

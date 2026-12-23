@@ -5,27 +5,27 @@ const inlineToneClass: Record<TableActionTone, string> = {
   danger: cn(
     "border border-danger/35 bg-danger-subtle text-danger shadow-elevation-1",
     "hover:border-danger hover:bg-danger hover:text-paper",
-    "focus-visible:outline-danger transition-all font-semibold rounded-lg",
+    "focus-visible:outline-danger transition font-semibold rounded-lg",
   ),
   success: cn(
     "border border-success/35 bg-success-subtle text-success shadow-elevation-1",
     "hover:border-success hover:bg-success hover:text-paper",
-    "focus-visible:outline-success transition-all font-semibold rounded-lg",
+    "focus-visible:outline-success transition font-semibold rounded-lg",
   ),
   neutral: cn(
     "border border-line-strong/80 bg-surface text-ink shadow-elevation-1",
     "hover:border-ink hover:bg-ink hover:text-paper",
-    "transition-all font-medium rounded-lg",
+    "transition font-medium rounded-lg",
   ),
   edit: cn(
     "border border-brand/35 bg-brand-subtle text-brand shadow-elevation-1",
     "hover:border-brand hover:bg-brand hover:text-on-brand",
-    "transition-all font-medium rounded-lg",
+    "transition font-medium rounded-lg",
   ),
   archive: cn(
     "border border-warning/35 bg-warning-subtle text-warning shadow-elevation-1",
     "hover:border-warning hover:bg-warning hover:text-paper",
-    "transition-all font-medium rounded-lg",
+    "transition font-medium rounded-lg",
   ),
 };
 

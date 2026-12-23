@@ -26,7 +26,7 @@ export const searchSuggestionRowStyles = {
   metaText:
     "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-body-sm text-ink-muted",
   arrowButton:
-    "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-transparent text-ink-faint transition-all duration-200 group-hover/row:border-line group-hover/row:bg-surface group-hover/row:text-brand",
+    "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-transparent text-ink-faint transition duration-200 group-hover/row:border-line group-hover/row:bg-surface group-hover/row:text-brand",
   arrowActive: "border-line bg-surface text-brand",
   arrowIcon: "h-3.5 w-3.5",
   srOnly: "sr-only",

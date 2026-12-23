@@ -10,7 +10,10 @@ import { buttonStyles } from "../../styles/ui/button.styles";
 const buttonVariants = cva(
   [
     "inline-flex box-border items-center justify-center gap-2 overflow-hidden",
-    "whitespace-nowrap font-semibold leading-none transition-colors cursor-pointer",
+    "whitespace-nowrap font-semibold leading-none cursor-pointer",
+    // Press feedback lands with the finger, not on release.
+    "transition-[color,background-color,border-color,box-shadow,opacity,scale] duration-150 ease-out",
+    "motion-safe:active:scale-[0.97]",
     "touch-manipulation outline-none",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",

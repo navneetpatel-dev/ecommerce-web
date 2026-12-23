@@ -8,7 +8,7 @@ export const profileCardStyles = {
   avatarButton:
     "group relative max-sm:col-start-1 max-sm:row-start-1 size-16 self-center sm:size-24 cursor-pointer min-h-0 max-h-none rounded-full !p-0 hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
   avatar:
-    "size-16 sm:size-24 border border-line text-[1.25rem] font-semibold text-ink ring-2 ring-transparent transition-all group-hover:border-brand/60 group-hover:ring-brand/30",
+    "size-16 sm:size-24 border border-line text-[1.25rem] font-semibold text-ink ring-2 ring-transparent transition group-hover:border-brand/60 group-hover:ring-brand/30",
   avatarFallback: "bg-brand-subtle text-ink",
   avatarHoverOverlay:
     "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-full bg-media-scrim/55 text-media-ink opacity-0 backdrop-blur-[1px] transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100",

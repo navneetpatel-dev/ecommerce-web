@@ -133,4 +133,4 @@ export function eyebrowText(size: string, color: string): string {
  * height that `Button` applies, keeping the backdrop edge-to-edge.
  */
 export const OVERLAY_BACKDROP =
-  "absolute inset-0 h-auto max-h-none min-h-0 w-auto max-w-none rounded-none border-0 bg-overlay p-0 hover:bg-overlay animate-fade-in";
+  "absolute inset-0 h-auto max-h-none min-h-0 w-auto max-w-none rounded-none border-0 bg-overlay p-0 hover:bg-overlay active:scale-100 active:bg-overlay";

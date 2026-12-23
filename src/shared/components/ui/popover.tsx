@@ -34,7 +34,7 @@ const PopoverContent = React.forwardRef<
           sideOffset={sideOffset}
           collisionPadding={collisionPadding}
           className={cn(
-            "z-50 w-72 rounded-md border border-line bg-surface-raised p-4 shadow-elevation-2 animate-scale-in outline-none",
+            "z-50 w-72 rounded-md border border-line bg-surface-raised p-4 shadow-elevation-2 origin-(--radix-popover-content-transform-origin) animate-scale-in outline-none data-[state=closed]:animate-scale-out",
             className,
           )}
           onPointerDownOutside={(event) => {

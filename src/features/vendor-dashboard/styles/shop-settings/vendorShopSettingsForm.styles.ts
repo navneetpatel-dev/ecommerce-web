@@ -33,7 +33,7 @@ export const vendorShopSettingsFormStyles = {
   bannerFraction: "text-body-sm text-ink-faint",
   progressBar: "mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-line/60",
   progressIndicator:
-    "h-full rounded-full bg-brand transition-all duration-500 ease-out",
+    "h-full rounded-full bg-brand transition-[width] duration-500 ease-out",
 
   alertBox:
     "sm:col-span-2 flex items-center gap-2 rounded-md border border-danger/30 bg-danger-subtle/50 px-3.5 py-2.5 text-body-sm text-danger",
@@ -61,12 +61,12 @@ export const vendorShopSettingsFormStyles = {
     "hidden sm:flex size-7 shrink-0 items-center justify-center rounded-md text-ink-muted group-hover:text-ink",
   chevronIcon: "size-4 transition-transform duration-300 ease-out",
   chevronIconExpanded: "rotate-180 text-brand",
-  itemRoot: "group overflow-hidden rounded-lg border transition-all",
+  itemRoot: "group overflow-hidden rounded-lg border transition",
   itemExpanded:
     "border-brand/80 bg-brand-subtle/15 shadow-elevation-1 ring-1 ring-brand/40",
   itemCollapsed:
     "border-line bg-surface hover:border-line-strong hover:bg-surface-raised",
-  drawer: "grid transition-all duration-300 ease-out",
+  drawer: "grid transition-[grid-template-rows] duration-300 ease-out",
   drawerExpanded:
     "grid-rows-[1fr] opacity-100 border-t border-line/60 bg-surface/90",
   drawerCollapsed: "grid-rows-[0fr] opacity-0 border-t-0 pointer-events-none",

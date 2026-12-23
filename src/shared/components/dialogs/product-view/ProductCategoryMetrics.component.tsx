@@ -74,7 +74,7 @@ export function ProductCategoryMetrics({
                       preview: sc as unknown as Record<string, unknown>,
                     })
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface text-caption font-medium text-ink-muted border border-line hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface text-caption font-medium text-ink-muted border border-line hover:border-brand hover:bg-brand-subtle hover:text-brand transition cursor-pointer"
                 >
                   <span>{scName}</span>
                 </button>

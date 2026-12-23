@@ -55,7 +55,7 @@ export function SavedFilterViews({
           type="button"
           onClick={() => onApplyView(defaultValues)}
           className={cn(
-            "inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-caption font-medium transition-all select-none",
+            "inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-caption font-medium transition select-none",
             isDefaultActive
               ? "bg-surface text-ink font-semibold shadow-2xs"
               : "text-ink-muted hover:text-ink",
@@ -72,7 +72,7 @@ export function SavedFilterViews({
             <div
               key={view.id}
               className={cn(
-                "group inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-caption font-medium transition-all select-none",
+                "group inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-caption font-medium transition select-none",
                 isActive
                   ? "bg-surface text-brand font-semibold shadow-2xs"
                   : "text-ink-muted hover:text-ink",
