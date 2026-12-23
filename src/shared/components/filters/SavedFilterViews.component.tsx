@@ -81,14 +81,14 @@ export function SavedFilterViews({
               <button
                 type="button"
                 onClick={() => onApplyView(view.values)}
-                className="text-left select-none focus:outline-none"
+                className="rounded-sm text-left select-none"
               >
                 {view.name}
               </button>
               <button
                 type="button"
                 onClick={(e) => handleDeleteView(view.id, e)}
-                className="opacity-0 group-hover:opacity-100 hover:text-danger transition-opacity ml-1 p-0.5 rounded"
+                className="opacity-0 group-hover:opacity-100 hover:text-danger transition-opacity ml-1 p-0.5 rounded-sm"
                 aria-label={`Delete view ${view.name}`}
                 title="Delete view"
               >

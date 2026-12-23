@@ -8,7 +8,7 @@ export const statusDialogStyles = {
   closeButton: "bg-surface-raised",
   header: "flex-row items-start gap-3.5 space-y-0 pr-10 max-sm:pr-12 text-left",
   iconWrap:
-    "flex size-10 shrink-0 items-center justify-center rounded-xl border shadow-xs",
+    "flex size-10 shrink-0 items-center justify-center rounded-xl border shadow-elevation-1",
   icon: "size-5",
   titleGroup: "min-w-0 flex-1 space-y-1.5 break-words",
   title:
@@ -111,7 +111,7 @@ export const recordDetailImageStyles = {
     "relative aspect-[16/6] max-h-48 w-full overflow-hidden rounded-xl border border-line/60 bg-paper transition-all hover:border-brand/40",
   link: "group block shrink-0",
   thumb:
-    "relative aspect-square w-full overflow-hidden rounded-xl border border-line/60 bg-paper transition-all hover:border-brand/40 hover:shadow-sm",
+    "relative aspect-square w-full overflow-hidden rounded-xl border border-line/60 bg-paper transition-all hover:border-brand/40 hover:shadow-elevation-1",
   image:
     "object-cover transition-transform duration-200 group-hover:scale-[1.03]",
   dash: "text-ink-faint",

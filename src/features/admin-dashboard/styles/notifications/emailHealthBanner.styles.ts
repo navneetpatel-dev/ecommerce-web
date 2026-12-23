@@ -1,5 +1,5 @@
 export const emailHealthBannerStyles = {
-  base: "rounded-xl border border-line bg-surface px-4 py-3.5 text-body-sm space-y-2",
+  base: "rounded-lg border border-line bg-surface px-4 py-3.5 text-body-sm space-y-2",
   ok: "border-success/40",
   degraded: "border-warning/50",
   down: "border-danger/50",

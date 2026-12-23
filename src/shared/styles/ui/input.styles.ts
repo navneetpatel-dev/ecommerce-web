@@ -5,7 +5,7 @@ export const inputStyles = {
   dateTime:
     "[&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:ml-2 [&::-webkit-calendar-picker-indicator]:opacity-70 hover:[&::-webkit-calendar-picker-indicator]:opacity-100",
   error: "border-danger",
-  normal: "border-line-strong",
+  normal: "border-line-strong hover:border-ink-muted",
   passwordWrapper: "relative",
   passwordInput: "pr-11 max-sm:pr-14",
   passwordToggle:

@@ -3,7 +3,7 @@ import { TABLE_CARD_MOBILE_LIST } from "../table.styles";
 export const dataTableStyles = {
   section: "min-w-0 space-y-5",
   sectionFullscreen:
-    "fixed inset-0 z-50 m-0 h-screen w-screen overflow-y-auto bg-canvas p-6 max-sm:h-[var(--visible-viewport-height,100dvh)] max-sm:px-[max(0.75rem,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))] max-sm:pt-[max(0.75rem,env(safe-area-inset-top,0px))] max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-2xl backdrop-blur-md animate-in fade-in-50 duration-200",
+    "fixed inset-0 z-50 m-0 h-screen w-screen overflow-y-auto bg-canvas p-6 max-sm:h-[var(--visible-viewport-height,100dvh)] max-sm:px-[max(0.75rem,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))] max-sm:pt-[max(0.75rem,env(safe-area-inset-top,0px))] max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-elevation-4 backdrop-blur-md animate-in fade-in-50 duration-200",
   /** Visually-hidden loading announcement paired with `aria-busy` on the section. */
   loadingHint: "sr-only",
   skeletonHeight: "h-12 w-full",

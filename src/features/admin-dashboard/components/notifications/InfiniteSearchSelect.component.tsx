@@ -96,7 +96,7 @@ export function InfiniteSearchSelect<T>({
         />
 
         {open && (
-          <div className="absolute z-40 mt-1 max-h-60 w-full overflow-y-auto rounded-xl border border-line bg-surface shadow-xl divide-y divide-line/40">
+          <div className="absolute z-40 mt-1 max-h-60 w-full overflow-y-auto rounded-xl border border-line bg-surface shadow-elevation-3 divide-y divide-line/40">
             {loadError ? (
               <p className="px-3 py-2.5 text-caption text-danger">
                 {loadError}

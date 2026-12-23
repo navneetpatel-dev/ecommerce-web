@@ -128,7 +128,7 @@ export function BroadcastPreviewPane({
         </div>
       ) : activeTab === "PUSH" ? (
         <div className="p-6 flex-1 flex items-center justify-center bg-paper/30">
-          <div className="w-full max-w-sm rounded-xl border border-line bg-surface p-4 shadow-md space-y-1.5">
+          <div className="w-full max-w-sm rounded-lg border border-line bg-surface p-4 shadow-elevation-2 space-y-1.5">
             <div className="flex items-center gap-2 text-caption text-ink-muted">
               <Smartphone className="size-3.5 text-brand" />
               <span>Marketplace · now</span>
@@ -141,7 +141,7 @@ export function BroadcastPreviewPane({
         </div>
       ) : (
         <div className="p-6 flex-1 flex items-center justify-center bg-paper/30">
-          <div className="w-full max-w-sm rounded-xl border border-line bg-surface p-4 shadow-md space-y-2">
+          <div className="w-full max-w-sm rounded-lg border border-line bg-surface p-4 shadow-elevation-2 space-y-2">
             <div className="flex items-center justify-between text-caption text-ink-muted">
               <span className="inline-flex items-center gap-1.5 font-medium text-brand">
                 <Bell className="size-3.5" />

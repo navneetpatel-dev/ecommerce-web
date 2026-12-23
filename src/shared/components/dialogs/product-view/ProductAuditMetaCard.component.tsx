@@ -74,7 +74,7 @@ export function ProductAuditMetaCard({ product }: ProductAuditMetaCardProps) {
       className={productDetailSectionStyles.section}
     >
       {rejectionReason && (
-        <div className="p-4 rounded-xl border border-danger/35 bg-danger-subtle space-y-1.5 shadow-xs">
+        <div className="p-4 rounded-xl border border-danger/35 bg-danger-subtle space-y-1.5 shadow-elevation-1">
           <div className="flex items-center gap-2 text-danger font-bold text-caption">
             <AlertTriangle className="size-4 shrink-0 text-danger" />
             <span>Rejection Reason / Moderation Notice</span>
@@ -103,7 +103,7 @@ export function ProductAuditMetaCard({ product }: ProductAuditMetaCardProps) {
               href={safeExternalHref(videoUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-elevation-1"
             >
               <Video className="size-3.5 text-brand" />
               <span>Product Video</span>
@@ -115,7 +115,7 @@ export function ProductAuditMetaCard({ product }: ProductAuditMetaCardProps) {
               href={safeExternalHref(sizeChartUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-elevation-1"
             >
               <FileText className="size-3.5 text-brand" />
               <span>Size Chart</span>

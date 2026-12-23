@@ -63,7 +63,7 @@ export const vendorShopSettingsFormStyles = {
   chevronIconExpanded: "rotate-180 text-brand",
   itemRoot: "group overflow-hidden rounded-lg border transition-all",
   itemExpanded:
-    "border-brand/80 bg-brand-subtle/15 shadow-xs ring-1 ring-brand/40",
+    "border-brand/80 bg-brand-subtle/15 shadow-elevation-1 ring-1 ring-brand/40",
   itemCollapsed:
     "border-line bg-surface hover:border-line-strong hover:bg-surface-raised",
   drawer: "grid transition-all duration-300 ease-out",
@@ -88,7 +88,7 @@ export const vendorShopSettingsFormStyles = {
 
   brandingGrid: "sm:col-span-2 grid grid-cols-1 gap-5 lg:grid-cols-2",
   brandingCard:
-    "flex flex-col justify-between gap-4 rounded-xl border border-line bg-surface-raised/60 p-4 sm:p-5",
+    "flex flex-col justify-between gap-4 rounded-lg border border-line bg-surface-raised/60 p-4 sm:p-5",
   brandingCardHeader: "flex items-start justify-between gap-3",
   brandingTitleWrap: "flex items-center gap-3 min-w-0",
   brandingIconBox:

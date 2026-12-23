@@ -45,7 +45,7 @@ export function DeactivateGiftCardAction({
       <label className="flex items-start gap-2 pt-2 text-body-sm text-foreground cursor-pointer select-none">
         <input
           type="checkbox"
-          className="mt-0.5 size-4 rounded border-line-strong accent-brand"
+          className="mt-0.5 size-4 rounded-sm border-line-strong accent-brand"
           checked={issueRefund}
           disabled={!canRefund}
           onChange={(e) => setIssueRefund(e.target.checked)}

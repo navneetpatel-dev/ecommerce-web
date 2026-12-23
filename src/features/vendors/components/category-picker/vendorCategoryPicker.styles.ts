@@ -22,7 +22,7 @@ export const categoryPickerStyles = {
   selected: "space-y-2 border-b border-line bg-brand-subtle/30 p-3 sm:p-4",
   selectedGrid: "grid min-w-0 gap-2 sm:grid-cols-2",
   selectedItem:
-    "flex min-w-0 items-center gap-2 rounded-xl border border-brand/20 bg-surface p-2",
+    "flex min-w-0 items-center gap-2 rounded-lg border border-brand/20 bg-surface p-2",
   selectedText: "min-w-0 flex-1",
   remove: "h-11 w-11 shrink-0",
   image:
@@ -43,7 +43,7 @@ export const categoryPickerStyles = {
     "w-full min-w-0 justify-between rounded-none border-t border-line px-3 text-caption text-brand",
   leaf: "flex min-h-11 items-center border-t border-line px-3 text-caption text-ink-faint",
   empty:
-    "rounded-xl border border-dashed border-line-strong p-6 text-center text-body-sm text-ink-muted",
+    "rounded-lg border border-dashed border-line-strong p-6 text-center text-body-sm text-ink-muted",
   loading: "py-8 text-center text-body-sm text-ink-muted",
   footer:
     "flex min-w-0 flex-wrap items-center justify-between gap-3 border-t border-line bg-paper/40 p-3 sm:px-4",

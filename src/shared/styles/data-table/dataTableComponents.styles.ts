@@ -3,7 +3,7 @@ export const copyableTextLayout = {
   value:
     "font-mono text-ink select-all max-sm:min-w-0 max-sm:[overflow-wrap:anywhere]",
   button:
-    "inline-flex size-5 items-center justify-center rounded p-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand max-sm:size-11 max-sm:shrink-0",
+    "inline-flex size-5 items-center justify-center rounded-sm p-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand max-sm:size-11 max-sm:shrink-0",
   idle: "text-ink-muted/50 hover:text-ink hover:bg-surface-raised opacity-0 group-hover/copy:opacity-100 focus-visible:opacity-100 max-sm:opacity-100",
 } as const;
 

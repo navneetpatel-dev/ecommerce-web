@@ -137,7 +137,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
         ) : showShortcutHint && !isFocused ? (
           <kbd
             aria-hidden
-            className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 hidden sm:inline-flex h-4 items-center justify-center rounded border border-line bg-surface-muted px-1 font-mono text-caption font-medium text-ink-muted shadow-xs"
+            className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 hidden sm:inline-flex h-4 items-center justify-center rounded-sm border border-line bg-surface-muted px-1 font-mono text-caption font-medium text-ink-muted shadow-elevation-1"
           >
             /
           </kbd>

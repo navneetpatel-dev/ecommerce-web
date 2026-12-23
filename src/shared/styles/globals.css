@@ -288,6 +288,28 @@
     outline: none;
   }
 
+  /* Every control shows a keyboard ring; components with their own ring override this. */
+  :where(
+    a[href],
+    button,
+    summary,
+    input,
+    select,
+    textarea,
+    [role="button"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    [tabindex="0"]
+  ):focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  :where(input, textarea) {
+    caret-color: var(--brand);
+  }
+
   /* Hand cursor on interactive controls (browsers often leave buttons as default). */
   a[href],
   button:not(:disabled):not([aria-disabled="true"]),

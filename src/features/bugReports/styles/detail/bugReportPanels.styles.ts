@@ -4,7 +4,8 @@ export const bugReportPanelsStyles = {
   panelRootWithBar:
     "relative overflow-hidden border border-line bg-surface shadow-elevation-1 rounded-lg",
   panelAccentBar: "hidden",
-  panelHeader: "border-b border-line/80 bg-paper/35 px-4 py-3.5 sm:px-5",
+  panelHeader:
+    "border-b border-line/80 px-4 py-3.5 sm:px-5 [&>p]:!text-body-sm [&>p]:!text-ink",
   panelSubtitle: "mt-1 text-body-sm text-ink-muted",
   panelSubtitleSmall: "mt-1 text-caption text-ink-muted sm:text-body-sm",
   panelBodyPadded: "space-y-4 px-4 py-4 sm:px-5 sm:py-5",
@@ -36,7 +37,7 @@ export const bugReportPanelsStyles = {
   commentAvatar: "mt-0.5 h-9 w-9 shrink-0 border border-line",
   commentFallback: "bg-paper text-caption font-semibold text-ink-muted",
   commentBubble:
-    "min-w-0 flex-1 rounded-xl rounded-tl-md border border-line bg-surface-raised px-3.5 py-2.5 shadow-card-hairline",
+    "min-w-0 flex-1 rounded-lg rounded-tl-md border border-line bg-surface-raised px-3.5 py-2.5 shadow-card-hairline",
   commentMeta: "mb-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5",
   commentAuthor: "text-body-sm font-semibold text-ink",
   commentTime: "text-caption text-ink-muted",

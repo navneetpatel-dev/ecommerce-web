@@ -42,7 +42,7 @@ export const ticketThreadStyles = {
   bubbleRowOwn: "flex-row-reverse",
   bubbleRowOther: "flex-row",
   bubbleAvatar: "mt-1 h-8 w-8 shrink-0 border border-line sm:h-9 sm:w-9",
-  bubbleFallback: "text-[0.7rem] font-semibold sm:text-caption",
+  bubbleFallback: "text-caption font-semibold",
   bubbleFallbackOwn: "bg-brand-subtle text-brand",
   bubbleFallbackOther: "bg-paper text-ink-muted",
   bubbleBodyWrap: "max-w-[min(100%,32rem)] min-w-0",

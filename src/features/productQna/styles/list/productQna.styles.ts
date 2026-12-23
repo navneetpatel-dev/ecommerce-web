@@ -13,7 +13,7 @@ export const productQnaStyles = {
   emptyState: "px-0 py-8",
 
   // Summary card
-  summaryCard: "rounded-2xl border border-line bg-surface p-5 sm:p-6",
+  summaryCard: "rounded-lg border border-line bg-surface p-5 sm:p-6",
   summaryEyebrow: "text-eyebrow",
   summaryValue:
     "mt-3 font-display text-[2.25rem] leading-none tracking-tight text-ink",
@@ -68,7 +68,7 @@ export const productQnaStyles = {
   questionFooter: "mt-4 flex flex-wrap items-center gap-2 empty:hidden",
   threadControls: "contents",
   threadFooter:
-    "flex w-full basis-full flex-col gap-3 rounded-xl border border-line bg-surface/60 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4",
+    "flex w-full basis-full flex-col gap-3 rounded-lg border border-line bg-surface/60 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4",
   threadProgressBlock: "min-w-0 flex-1 space-y-2",
   threadProgress: "text-body-sm text-ink-muted tabular-nums",
   threadProgressTrack:
@@ -95,7 +95,7 @@ export const productQnaStyles = {
     "rounded-full border border-brand/40 bg-brand-subtle px-2 py-0.5 text-caption font-medium text-brand",
   // The viewer's own answer: a soft card in the same column as the others.
   mineAnswer:
-    "scroll-mt-28 rounded-xl border border-brand/20 bg-brand-subtle/30 p-3 motion-safe:animate-fade-in sm:p-4",
+    "scroll-mt-28 rounded-lg border border-brand/20 bg-brand-subtle/30 p-3 motion-safe:animate-fade-in sm:p-4",
   editDialog: "max-w-2xl",
   editHeader: "text-left sm:text-left",
   editForm: "space-y-2",

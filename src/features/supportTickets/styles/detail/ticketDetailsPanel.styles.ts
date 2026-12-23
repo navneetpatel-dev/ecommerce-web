@@ -1,5 +1,6 @@
 export const ticketDetailsPanelStyles = {
-  header: "border-b border-line/80 bg-paper/35 px-4 py-3.5 sm:px-5",
+  header:
+    "border-b border-line/80 px-4 py-3.5 sm:px-5 [&>p]:!text-body-sm [&>p]:!text-ink",
   content: "space-y-4 px-4 py-4 sm:px-5 sm:py-5",
   list: "grid gap-3 text-body-sm",
   row: "flex items-center justify-between gap-3 max-sm:flex-wrap max-sm:gap-y-1",

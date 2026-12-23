@@ -25,14 +25,14 @@ export const filePickerStyles = {
 
 export const filePickerDropzoneStyles = {
   dropzoneBase:
-    "relative flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed p-7 text-center transition-all cursor-pointer select-none",
-  dropzoneActive: "border-brand bg-brand/10 shadow-xs",
+    "relative flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed p-7 text-center transition-all cursor-pointer select-none",
+  dropzoneActive: "border-brand bg-brand/10 shadow-elevation-1",
   dropzoneIdle:
     "border-line-strong/70 bg-paper/20 hover:border-brand/60 hover:bg-brand-subtle/40",
   dropzoneDisabled:
     "cursor-not-allowed opacity-50 hover:border-line hover:bg-paper/20",
   iconWrapper:
-    "flex size-11 items-center justify-center rounded-xl border border-line/80 bg-surface shadow-xs",
+    "flex size-11 items-center justify-center rounded-xl border border-line/80 bg-surface shadow-elevation-1",
   icon: "size-5 text-brand",
   textGroup: "space-y-1",
   primaryText: "text-body-sm text-ink",
@@ -42,7 +42,7 @@ export const filePickerDropzoneStyles = {
 } as const;
 
 export const filePickerSelectedFileStyles = {
-  card: "flex items-center justify-between gap-4 rounded-xl border border-line bg-surface p-3.5 shadow-elevation-1 transition-colors",
+  card: "flex items-center justify-between gap-4 rounded-lg border border-line bg-surface p-3.5 shadow-elevation-1 transition-colors",
   infoGroup: "flex items-center gap-3.5 min-w-0",
   iconWrapper:
     "flex size-10 shrink-0 items-center justify-center rounded-lg border border-line/70 bg-paper/60",

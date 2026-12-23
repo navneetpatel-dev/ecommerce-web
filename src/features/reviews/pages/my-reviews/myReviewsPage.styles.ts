@@ -5,7 +5,7 @@ export const myReviewsPageStyles = {
   headerText: "max-w-2xl",
   writeButton: "w-full gap-2 sm:w-auto",
   banner:
-    "mb-6 flex flex-col gap-3 rounded-2xl border border-brand/30 bg-brand-subtle p-4 sm:flex-row sm:items-center",
+    "mb-6 flex flex-col gap-3 rounded-lg border border-brand/30 bg-brand-subtle p-4 sm:flex-row sm:items-center",
   bannerIconWrap:
     "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface text-brand",
   bannerIcon: "h-5 w-5",
@@ -38,7 +38,7 @@ export const myReviewsPageStyles = {
   reviewTitle: "mt-3 font-medium text-ink",
   reviewBody:
     "mt-1 max-sm:[overflow-wrap:anywhere] text-body text-ink-muted whitespace-pre-wrap",
-  sellerResponse: "mt-4 rounded-xl border border-line bg-paper/60 p-4",
+  sellerResponse: "mt-4 rounded-lg border border-line bg-paper/60 p-4",
   sellerTitle: "flex items-center gap-1.5 text-body-sm font-medium text-ink",
   sellerIcon: "h-4 w-4 text-brand",
   sellerDate: "font-normal text-ink-faint",

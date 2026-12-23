@@ -25,7 +25,7 @@ export function TableCellImage({
       src={src}
       title={alt || undefined}
       className={cn(
-        "relative shrink-0 overflow-hidden rounded bg-paper",
+        "relative shrink-0 overflow-hidden rounded-sm bg-paper",
         sizeClass,
         className,
       )}

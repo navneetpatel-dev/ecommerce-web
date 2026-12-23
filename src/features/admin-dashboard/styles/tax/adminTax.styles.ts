@@ -16,7 +16,7 @@ export const adminTaxStyles = {
     "flex items-start gap-2 rounded-md border border-warning/40 bg-warning-subtle px-3 py-2 text-body-sm text-ink sm:col-span-2",
   warningIcon: "mt-0.5 size-4 shrink-0 text-warning",
   headerActions: "flex justify-end",
-  lookup: "space-y-3 rounded-xl border border-line bg-surface p-4 sm:p-5",
+  lookup: "space-y-3 rounded-lg border border-line bg-surface p-4 sm:p-5",
   lookupRow:
     "flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6",
   lookupCopy: "min-w-0 space-y-1",

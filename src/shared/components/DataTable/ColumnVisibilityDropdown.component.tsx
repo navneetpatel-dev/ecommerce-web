@@ -115,7 +115,7 @@ export function ColumnVisibilityDropdown<T>({
               <label
                 key={col.id}
                 className={cn(
-                  "flex items-center gap-2.5 rounded px-2 py-1 text-body-sm text-ink hover:bg-surface-muted/60 cursor-pointer select-none transition-colors",
+                  "flex items-center gap-2.5 rounded-sm px-2 py-1 text-body-sm text-ink hover:bg-surface-muted/60 cursor-pointer select-none transition-colors",
                   mobileStyles.columnRow,
                 )}
               >
@@ -138,7 +138,7 @@ export function ColumnVisibilityDropdown<T>({
                       disabled={idx === 0}
                       onClick={(e) => handleMove(col.id, "up", e)}
                       className={cn(
-                        "p-0.5 rounded hover:bg-surface-muted disabled:opacity-20 text-ink-muted hover:text-ink",
+                        "p-0.5 rounded-sm hover:bg-surface-muted disabled:opacity-20 text-ink-muted hover:text-ink",
                         mobileStyles.moveColumn,
                       )}
                       aria-label={`Move column ${label} up`}
@@ -151,7 +151,7 @@ export function ColumnVisibilityDropdown<T>({
                       disabled={idx === columns.length - 1}
                       onClick={(e) => handleMove(col.id, "down", e)}
                       className={cn(
-                        "p-0.5 rounded hover:bg-surface-muted disabled:opacity-20 text-ink-muted hover:text-ink",
+                        "p-0.5 rounded-sm hover:bg-surface-muted disabled:opacity-20 text-ink-muted hover:text-ink",
                         mobileStyles.moveColumn,
                       )}
                       aria-label={`Move column ${label} down`}

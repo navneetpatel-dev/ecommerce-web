@@ -49,7 +49,7 @@ export const PRODUCT_DETAIL_CONTENT_STYLES = {
 
   // PurchasePanel
   purchasePanelRoot:
-    "@container/purchase min-w-0 space-y-3 rounded-xl border border-line bg-paper/50 p-3 sm:p-4",
+    "@container/purchase min-w-0 space-y-3 rounded-lg border border-line bg-paper/50 p-3 sm:p-4",
   previewPurchasePanel: "@container min-w-0 space-y-3 py-3",
   helperText: "text-body-sm text-info",
   outOfStockStack: "space-y-2",

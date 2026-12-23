@@ -24,13 +24,14 @@ const buttonVariants = cva(
         default:
           "border border-transparent bg-brand text-on-brand hover:bg-brand-hover active:bg-brand-pressed disabled:bg-disabled-fill disabled:text-disabled-text disabled:opacity-100",
         destructive:
-          "border border-transparent bg-danger text-paper hover:bg-danger/90",
+          "border border-transparent bg-danger text-paper hover:bg-danger/90 active:bg-danger/80",
         /** Stronger edge so outline reads equal height to solid fills in dark mode. */
         outline:
-          "border border-line-strong/50 bg-surface text-ink hover:border-line-strong hover:bg-brand-subtle hover:text-ink",
+          "border border-line-strong/50 bg-surface text-ink hover:border-line-strong hover:bg-brand-subtle hover:text-ink active:border-brand/60 active:bg-brand-subtle",
         secondary:
-          "border border-line-strong/50 bg-surface text-ink hover:bg-brand-subtle",
-        ghost: "border border-transparent hover:bg-brand-subtle hover:text-ink",
+          "border border-line-strong/50 bg-surface text-ink hover:border-line-strong hover:bg-brand-subtle active:border-brand/60",
+        ghost:
+          "border border-transparent hover:bg-brand-subtle hover:text-ink active:bg-brand/15",
         link: "border border-transparent text-brand underline-offset-4 hover:underline",
       },
       size: {

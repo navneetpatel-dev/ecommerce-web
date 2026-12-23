@@ -142,7 +142,7 @@ export function InlineStatusDropdown({
               type="button"
               onClick={() => handleSelect(opt.value)}
               className={cn(
-                "flex w-full items-center gap-2 rounded px-2 py-1.5 text-caption text-ink transition-colors text-left",
+                "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-caption text-ink transition-colors text-left",
                 isSelected
                   ? "bg-brand/10 text-brand font-semibold"
                   : "hover:bg-surface-raised",

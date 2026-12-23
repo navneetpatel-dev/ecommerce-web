@@ -1,7 +1,7 @@
 import { cn } from "@/shared/utils/dom/cn";
 
 export const SHIPPING_CARD_STYLES = {
-  card: "@container rounded-xl border border-line bg-surface-raised p-3.5 shadow-elevation-1 md:p-5",
+  card: "@container rounded-lg border border-line bg-surface-raised p-3.5 shadow-elevation-1 md:p-5",
   loadingText: "mt-4 text-[0.875rem] text-ink-muted",
   errorText: "mt-4 text-[0.875rem] text-danger",
   emptyText: "mt-4 text-[0.875rem] text-ink-muted",

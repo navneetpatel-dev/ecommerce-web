@@ -23,7 +23,8 @@ export const paginationStyles = {
   desktopContainer: "flex flex-wrap items-center justify-center gap-2",
   ellipsis:
     "inline-flex h-11 min-w-11 items-center justify-center text-body-sm text-ink-muted",
-  activePage: "bg-brand-subtle text-brand hover:bg-brand-subtle",
+  activePage:
+    "border-brand/40 bg-brand-subtle font-semibold text-brand hover:bg-brand-subtle",
 } as const;
 
 export const scrollToTopStyles = {

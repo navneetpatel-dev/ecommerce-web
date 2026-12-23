@@ -23,7 +23,7 @@ export const searchBarStyles = {
   inputSm: "pl-9 text-body-sm lg:pr-10",
   inputLg: "pl-11 lg:pr-10",
   shortcutHint:
-    "pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded border border-line bg-surface px-1.5 font-mono text-caption text-ink-muted lg:inline-flex",
+    "pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded-sm border border-line bg-surface px-1.5 font-mono text-caption text-ink-muted lg:inline-flex",
   inputExpanded:
     "rounded-none border-0 bg-transparent text-ink shadow-none placeholder:text-ink-faint focus-visible:border-transparent",
   inputCollapsed: "rounded-full",
@@ -37,8 +37,8 @@ export const searchBarStyles = {
   skeletonItem: "flex items-center gap-3 rounded-lg px-1 py-1",
   skeletonThumb: "h-11 w-11 shrink-0 animate-pulse rounded-lg bg-line/60",
   skeletonTextCol: "min-w-0 flex-1 space-y-2",
-  skeletonTitle: "h-3.5 w-2/3 animate-pulse rounded bg-line/60",
-  skeletonSubtitle: "h-3 w-1/3 animate-pulse rounded bg-line/50",
+  skeletonTitle: "h-3.5 w-2/3 animate-pulse rounded-sm bg-line/60",
+  skeletonSubtitle: "h-3 w-1/3 animate-pulse rounded-sm bg-line/50",
   emptyContainer: "flex flex-col items-center px-5 py-8 text-center",
   emptyIconWrapper:
     "mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-paper text-ink-faint",

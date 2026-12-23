@@ -15,7 +15,7 @@ function BannerTitleCell({ banner }: { banner: PromoBanner }) {
   const href = resolvePromoBannerHref(banner);
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded border border-line bg-paper">
+      <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded-sm border border-line bg-paper">
         {banner.imageUrl ? (
           <ImageViewerTrigger
             src={banner.imageUrl}

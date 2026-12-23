@@ -3,7 +3,7 @@ export const importStyles = {
   header: "flex min-w-0 flex-wrap items-start justify-between gap-4",
   title: "text-h1 font-semibold text-ink",
   subtitle: "mt-2 max-w-3xl text-body text-ink-muted",
-  card: "min-w-0 space-y-4 rounded-xl border border-line bg-surface p-4 sm:p-6",
+  card: "min-w-0 space-y-4 rounded-lg border border-line bg-surface p-4 sm:p-6",
   heading: "text-h2 font-semibold",
   row: "flex min-w-0 flex-wrap items-center gap-3",
   stack: "min-w-0 space-y-3",

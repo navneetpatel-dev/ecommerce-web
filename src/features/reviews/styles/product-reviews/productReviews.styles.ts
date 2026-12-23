@@ -17,7 +17,7 @@ export const productReviewsStyles = {
   viewAllIcon: "h-4 w-4",
 
   // Summary card
-  summaryCard: "rounded-2xl border border-line bg-surface p-5 sm:p-6",
+  summaryCard: "rounded-lg border border-line bg-surface p-5 sm:p-6",
   summaryEyebrow: "text-eyebrow",
   averageRow: "mt-3 flex items-end gap-4",
   averageValue:
@@ -41,7 +41,7 @@ export const productReviewsStyles = {
   list: "divide-y divide-line",
   article: "py-6",
   pinnedArticle:
-    "my-4 rounded-2xl border border-brand/30 bg-brand-subtle/50 px-4 sm:px-5",
+    "my-4 rounded-lg border border-brand/30 bg-brand-subtle/50 px-4 sm:px-5",
   mineTag:
     "rounded-full border border-brand/40 bg-brand-subtle px-2 py-0.5 text-caption font-medium text-brand",
   pendingTag:

@@ -88,7 +88,7 @@ export function ProductHeroCard({
           src={imageUrl}
           items={viewerItems.length ? viewerItems : undefined}
           title={name}
-          className="group relative size-20 sm:size-24 rounded-xl overflow-hidden border border-line bg-paper shrink-0 shadow-xs hover:border-brand/40 transition-colors"
+          className="group relative size-20 sm:size-24 rounded-xl overflow-hidden border border-line bg-paper shrink-0 shadow-elevation-1 hover:border-brand/40 transition-colors"
         >
           <MediaImage
             src={imageUrl}
@@ -175,7 +175,7 @@ export function ProductHeroCard({
           href={storeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-xs"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-elevation-1"
         >
           <ExternalLink className="size-3.5 text-brand" />
           <span>

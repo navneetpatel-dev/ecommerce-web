@@ -2,13 +2,13 @@ export const customerContentStyles = {
   toolbar:
     "flex flex-col gap-3 border-t border-line/60 pt-4 sm:flex-row sm:items-center sm:justify-between",
   tabList:
-    "grid grid-cols-3 gap-1 rounded-xl border border-line bg-paper/70 p-[3px] sm:inline-flex sm:flex-wrap sm:items-center",
+    "grid grid-cols-3 gap-1 rounded-lg border border-line bg-paper/70 p-[3px] sm:inline-flex sm:flex-wrap sm:items-center",
   tabBase:
     "inline-flex min-w-0 max-sm:min-h-11 flex-col items-center justify-center gap-1 rounded-lg border px-1.5 py-2 sm:h-9 sm:flex-row sm:gap-2 sm:px-3.5 sm:py-0 text-caption font-medium transition-all cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   tabInactive:
     "border-transparent bg-transparent text-ink-muted hover:bg-surface-raised/50 hover:text-ink",
   tabActive:
-    "border-brand/45 bg-surface-raised text-ink font-semibold shadow-xs",
+    "border-brand/45 bg-surface-raised text-ink font-semibold shadow-elevation-1",
   tabIcon: "size-3.5 shrink-0",
   tabIconActive: "text-brand",
   tabLabel: "max-w-full max-sm:[overflow-wrap:anywhere] sm:truncate",
@@ -19,7 +19,7 @@ export const customerContentStyles = {
   list: "space-y-3",
   skeletonList: "space-y-3",
   skeletonCard: "h-36 w-full rounded-xl",
-  card: "group flex flex-col gap-3 rounded-xl border border-line bg-paper/45 p-4 transition-colors hover:border-line-strong sm:p-5",
+  card: "group flex flex-col gap-3 rounded-lg border border-line bg-paper/45 p-4 transition-colors hover:border-line-strong sm:p-5",
   cardHeader: "flex flex-wrap items-center justify-between gap-x-3 gap-y-2",
   cardHeaderLeft: "flex min-w-0 flex-wrap items-center gap-2",
   cardDate: "shrink-0 text-caption tabular-nums text-ink-muted",

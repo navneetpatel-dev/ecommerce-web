@@ -10,7 +10,7 @@ export const adminOrderFulfillmentStyles = {
   item: "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 text-body-sm",
   itemMain: "flex items-center gap-3 min-w-0 flex-1 basis-56",
   thumb:
-    "relative h-10 w-10 shrink-0 overflow-hidden rounded border border-line bg-paper",
+    "relative h-10 w-10 shrink-0 overflow-hidden rounded-sm border border-line bg-paper",
   thumbTrigger: "absolute inset-0 block size-full",
   thumbImage: "object-cover",
   itemText: "min-w-0 flex-1",

@@ -1,12 +1,12 @@
 export const adminCreationDialogStyles = {
   content:
-    "w-full max-w-3xl max-h-[min(92dvh,56rem)] overflow-clip rounded-2xl border-line bg-surface p-0 shadow-2xl",
+    "w-full max-w-3xl max-h-[min(92dvh,56rem)] overflow-clip rounded-2xl border-line bg-surface p-0 shadow-elevation-4",
   body: "min-h-0 overflow-clip",
   header:
     "shrink-0 space-y-0 border-b border-line bg-surface px-4 py-4 pr-12 text-left sm:px-7 sm:py-6 sm:pr-16 [@media(max-height:500px)]:py-3",
   headingRow: "flex min-w-0 items-start gap-3 sm:gap-4",
   emblem:
-    "hidden size-11 shrink-0 items-center justify-center rounded-2xl border border-brand/25 bg-brand/10 text-brand shadow-xs sm:flex sm:size-12",
+    "hidden size-11 shrink-0 items-center justify-center rounded-2xl border border-brand/25 bg-brand/10 text-brand shadow-elevation-1 sm:flex sm:size-12",
   icon: "size-5 sm:size-6",
   headingCopy: "min-w-0 space-y-1.5",
   eyebrow: "text-caption font-semibold text-brand",
@@ -32,10 +32,10 @@ export const adminCreationDialogStyles = {
   disabledTooltip:
     "[--tooltip-max-width:26rem] whitespace-pre-line rounded-xl px-4 py-3 text-caption leading-relaxed",
   submit:
-    "order-1 w-full whitespace-normal rounded-xl shadow-sm sm:order-2 min-[400px]:order-2",
+    "order-1 w-full whitespace-normal rounded-xl shadow-elevation-1 sm:order-2 min-[400px]:order-2",
   buttonIcon: "size-4",
   section:
-    "min-w-0 space-y-4 rounded-2xl border border-line/80 bg-surface p-4 shadow-xs sm:p-5",
+    "min-w-0 space-y-4 rounded-2xl border border-line/80 bg-surface p-4 shadow-elevation-1 sm:p-5",
   sectionHeading: "flex min-w-0 items-start gap-3",
   sectionEmblem:
     "flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand",
@@ -48,7 +48,7 @@ export const adminCreationDialogStyles = {
   radioLabel:
     "flex min-w-0 cursor-pointer items-start gap-3 rounded-xl border border-line bg-paper/40 p-4 transition-colors hover:border-brand/40 hover:bg-brand-subtle focus-within:ring-2 focus-within:ring-brand/40",
   radioLabelActive:
-    "flex min-w-0 cursor-pointer items-start gap-3 rounded-xl border border-brand/60 bg-brand/5 p-4 shadow-xs ring-1 ring-brand/10 focus-within:ring-2 focus-within:ring-brand/40",
+    "flex min-w-0 cursor-pointer items-start gap-3 rounded-xl border border-brand/60 bg-brand/5 p-4 shadow-elevation-1 ring-1 ring-brand/10 focus-within:ring-2 focus-within:ring-brand/40",
   radioInput: "mt-1 size-4 shrink-0 accent-brand",
   radioTextWrap: "block min-w-0 space-y-1",
   radioTitle: "block break-words text-body-sm font-semibold text-ink",

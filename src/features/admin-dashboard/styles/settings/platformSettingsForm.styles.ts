@@ -22,7 +22,7 @@ export const platformSettingsFormStyles = {
   tabTrigger:
     "group gap-1.5 rounded-sm border-0 border-b-0 px-3 py-1.5 text-body-sm text-ink-muted hover:text-ink data-[state=active]:bg-surface data-[state=active]:font-semibold data-[state=active]:text-ink data-[state=active]:hover:bg-surface",
   tabCountBadge:
-    "inline-flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full px-1 text-[0.6875rem] font-bold leading-none bg-line-strong/60 text-ink-muted group-data-[state=active]:bg-paper group-data-[state=active]:text-brand",
+    "inline-flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full px-1 text-caption font-semibold leading-none bg-line text-ink group-data-[state=active]:bg-paper group-data-[state=active]:text-brand",
   searchContainer: "relative w-full sm:w-64 sm:max-w-64 shrink-0",
   searchIcon:
     "absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-ink-faint pointer-events-none",
@@ -51,7 +51,7 @@ export const platformSettingsFormStyles = {
   itemCardBase:
     "group flex items-center justify-between gap-3 rounded-md border px-3.5 py-2.5 text-body-sm transition-colors cursor-pointer select-none",
   itemCardActive:
-    "border-brand bg-brand-subtle/30 text-ink shadow-xs ring-1 ring-brand/20",
+    "border-brand bg-brand-subtle/30 text-ink shadow-elevation-1 ring-1 ring-brand/20",
   itemCardInactive:
     "border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-raised",
   itemLeft: "flex items-center gap-2.5 min-w-0 flex-1",
