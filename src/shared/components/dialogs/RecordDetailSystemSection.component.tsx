@@ -24,7 +24,7 @@ export function RecordDetailSystemSection({
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between gap-2 py-1 text-left text-xs font-medium text-ink-muted hover:text-ink transition-colors cursor-pointer"
+        className="flex w-full items-center justify-between gap-2 py-1 text-left text-caption font-medium text-ink-muted hover:text-ink transition-colors cursor-pointer"
         aria-expanded={open}
       >
         <span className="inline-flex items-center gap-1.5">
@@ -53,7 +53,7 @@ export function RecordDetailSystemSection({
             return (
               <div
                 key={f.key}
-                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 py-2 text-xs"
+                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 py-2 text-caption"
               >
                 <dt className="text-ink-muted font-medium shrink-0">
                   {f.label}

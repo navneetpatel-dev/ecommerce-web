@@ -16,8 +16,7 @@ export const PRODUCT_DETAIL_CONTENT_STYLES = {
   tabContent: "py-6 md:py-8",
   descriptionWrapper: "max-w-3xl space-y-8",
   videoSection: "space-y-2",
-  videoLabel:
-    "text-body-sm font-semibold uppercase tracking-[0.08em] text-ink-muted",
+  videoLabel: "text-body-sm font-semibold text-ink-muted",
   videoElement: "w-full rounded-xl border border-line bg-paper",
 
   // SellerPerksBlock

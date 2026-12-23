@@ -1,5 +1,5 @@
 export const returnRequestCardStyles = {
-  card: "relative border border-line bg-surface-raised px-5 py-4",
+  card: "relative border border-line bg-surface-raised px-5 py-4 rounded-lg",
   header: "flex flex-wrap items-start justify-between gap-3",
   contentCol: "min-w-0 max-sm:[overflow-wrap:anywhere]",
   cardLink:
@@ -25,6 +25,5 @@ export const returnRequestCardStyles = {
   breakdownMethodGroup:
     "mt-2 space-y-0.5 border-t border-line pt-2 text-body-sm text-ink-muted",
   breakdownMethodList: "space-y-0.5",
-  breakdownGroupCaption:
-    "text-[0.75rem] font-medium uppercase tracking-[0.04em] text-ink-muted",
+  breakdownGroupCaption: "text-caption font-medium text-ink-muted",
 } as const;

@@ -7,8 +7,7 @@ import {
 
 export const orderDetailSkeletonStyles = {
   root: "relative",
-  radialBg:
-    "pointer-events-none absolute inset-x-0 top-0 h-[280px] bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
+  radialBg: "hidden",
   container: STOREFRONT_PAGE_WRAPPER_COMPACT,
   headerSpace: "space-y-3",
   badgeRow: "flex flex-wrap gap-2 pt-2",
@@ -18,7 +17,7 @@ export const orderDetailSkeletonStyles = {
   mainCard: "h-44 w-full rounded-md",
   aside: STOREFRONT_SPLIT_ASIDE,
   asideCard:
-    "space-y-4 border border-line bg-surface-raised p-5 shadow-elevation-1",
+    "space-y-4 border border-line bg-surface-raised p-5 shadow-elevation-1 rounded-lg",
   asideButton: "h-11 w-full",
   headerCrumb: "h-4 w-28",
   headerTitle: "h-9 w-56 max-w-full",

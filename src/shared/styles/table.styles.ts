@@ -4,7 +4,7 @@
  */
 
 /** Table section title / heading. */
-export const TABLE_TITLE = "mb-4 text-[1.375rem] font-semibold text-ink";
+export const TABLE_TITLE = "mb-4 text-h2 font-semibold text-ink";
 
 /** Responsive mobile card list container (hidden on lg+ where table takes over). */
 export const TABLE_CARD_MOBILE_LIST = "space-y-3 lg:hidden";
@@ -19,7 +19,7 @@ export const tablePageHeaderStyles = {
 
 /** Shared presentation for records on pages that switch to a table at lg. */
 export const tableCardStyles = {
-  card: "table-record-card @container/table-card min-w-0 rounded-md border border-line bg-surface p-2.5 shadow-card-hairline sm:p-3",
+  card: "table-record-card @container/table-card min-w-0 rounded-lg border border-line bg-surface p-3.5 shadow-elevation-1 sm:p-4",
   header:
     "flex min-w-0 flex-wrap items-center justify-between gap-x-2.5 gap-y-1 [overflow-wrap:anywhere]",
   identity:
@@ -29,10 +29,10 @@ export const tableCardStyles = {
   secondary:
     "mt-1 min-w-0 [overflow-wrap:anywhere] text-body-sm font-normal text-ink-muted",
   fields:
-    "grid min-w-0 grid-cols-1 items-start gap-x-3 gap-y-1.5 @min-[15rem]/table-card:grid-cols-2 @min-[36rem]/table-card:grid-cols-3",
+    "grid min-w-0 grid-cols-1 items-start gap-x-4 gap-y-2.5 @min-[15rem]/table-card:grid-cols-2 @min-[36rem]/table-card:grid-cols-3",
   metrics:
-    "grid min-w-0 grid-cols-1 gap-x-3 gap-y-1.5 @min-[15rem]/table-card:grid-cols-2 @min-[30rem]/table-card:grid-cols-3",
-  section: "mt-1.5 border-t border-line/80 pt-1.5",
+    "grid min-w-0 grid-cols-1 gap-x-4 gap-y-2.5 @min-[15rem]/table-card:grid-cols-2 @min-[30rem]/table-card:grid-cols-3",
+  section: "mt-2.5 border-t border-line/80 pt-2.5",
   field: "min-w-0 [overflow-wrap:anywhere]",
   inlineField: "flex flex-wrap items-baseline gap-x-2 gap-y-0.5",
   statusField: "items-center",

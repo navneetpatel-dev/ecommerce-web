@@ -21,7 +21,7 @@ export function BroadcastCtaScheduleFields({
 
   return (
     <div data-dialog-section="surface" className={broadcastModalStyles.section}>
-      <div className="flex flex-wrap items-center gap-4 text-xs">
+      <div className="flex flex-wrap items-center gap-4 text-caption">
         <label className="inline-flex items-center gap-2 cursor-pointer text-ink font-medium">
           <input
             type="checkbox"
@@ -75,7 +75,7 @@ export function BroadcastCtaScheduleFields({
             </div>
           </div>
           {state.ctaUrl.trim() && !ctaUrlValid && (
-            <p className="text-[11px] text-danger">
+            <p className="text-caption text-danger">
               Enter a valid http:// or https:// URL to preview and test.
             </p>
           )}

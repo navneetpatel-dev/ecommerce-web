@@ -49,7 +49,7 @@ export function ProductHeroBadges({
           target="_blank"
           rel="noopener noreferrer"
           title="Search brand in Admin catalog in new tab"
-          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-subtle text-brand text-[11px] font-semibold border border-brand/30 hover:bg-brand hover:text-on-brand hover:border-brand transition-all"
+          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-subtle text-brand text-caption font-semibold border border-brand/30 hover:bg-brand hover:text-on-brand hover:border-brand transition-all"
         >
           <span>{brand}</span>
           <ExternalLink className="size-2.5 opacity-70" />
@@ -67,7 +67,7 @@ export function ProductHeroBadges({
               })
             }
             title="Open category details modal"
-            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface text-ink-muted text-[11px] font-medium border border-line hover:bg-brand-subtle hover:text-ink hover:border-brand/40 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface text-ink-muted text-caption font-medium border border-line hover:bg-brand-subtle hover:text-ink hover:border-brand/40 transition-all cursor-pointer"
           >
             <Tag className="size-3" />
             <span>{categoryName}</span>
@@ -81,7 +81,7 @@ export function ProductHeroBadges({
             }
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface text-ink-muted text-[11px] font-medium border border-line hover:bg-brand-subtle hover:text-ink hover:border-brand/40 transition-all"
+            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface text-ink-muted text-caption font-medium border border-line hover:bg-brand-subtle hover:text-ink hover:border-brand/40 transition-all"
           >
             <Tag className="size-3" />
             <span>{categoryName}</span>

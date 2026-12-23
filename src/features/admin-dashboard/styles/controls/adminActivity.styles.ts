@@ -2,7 +2,7 @@ export const adminActivityStyles = {
   days: "space-y-5",
   day: "space-y-3",
   dayHeading:
-    "flex items-center gap-3 text-caption font-semibold uppercase tracking-wide text-ink-muted after:h-px after:flex-1 after:bg-line/60",
+    "flex items-center gap-3 text-caption font-semibold text-ink-muted after:h-px after:flex-1 after:bg-line/60",
   item: "group flex gap-3 motion-safe:animate-fade-in",
   rail: "flex shrink-0 flex-col items-center",
   connector: "w-px flex-1 bg-line group-last:hidden",

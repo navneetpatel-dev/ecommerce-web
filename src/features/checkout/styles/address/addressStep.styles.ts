@@ -18,9 +18,9 @@ export const ADDRESS_STEP_STYLES = {
     cn(
       "relative rounded-md border",
       hasDeliveryError
-        ? "border-danger bg-danger-subtle shadow-[inset_3px_0_0_0_var(--danger)]"
+        ? "border-danger bg-danger-subtle ring-1 ring-danger"
         : selected
-          ? "border-brand bg-brand-subtle shadow-[inset_3px_0_0_0_var(--brand)]"
+          ? "border-brand bg-brand-subtle ring-1 ring-brand"
           : "border-line bg-surface hover:border-ink/25",
     ),
   addressButton: (hasDeliveryError: boolean) =>
@@ -50,6 +50,5 @@ export const ADDRESS_STEP_STYLES = {
           : "border-line bg-surface",
     ),
   indicatorDot: "h-1.5 w-1.5 rounded-full bg-paper",
-  defaultBadge:
-    "mt-3 inline-block text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-brand",
+  defaultBadge: "mt-3 inline-block text-caption font-semibold text-brand",
 } as const;

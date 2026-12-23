@@ -22,12 +22,12 @@ export const bugReportsPagesStyles = {
   customerFiltersMargin: "mb-5 max-sm:mb-3",
   customerNewBugContainer: "storefront-container py-8 md:py-10",
 
-  errorBox: "border border-line bg-surface-raised px-5 py-10 text-center",
+  errorBox:
+    "border border-line bg-surface-raised px-5 py-10 text-center rounded-lg",
   detailSkeletonMargin: "space-y-3 py-4",
   customerDetailErrorContainer: "storefront-container py-8",
   customerDetailRoot: "relative",
-  customerDetailGlow:
-    "pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_10%,transparent),transparent_60%)]",
+  customerDetailGlow: "hidden",
   customerDetailContainer:
     "storefront-container relative py-4 pb-[4.5rem] md:py-5 lg:pb-8",
 } as const;

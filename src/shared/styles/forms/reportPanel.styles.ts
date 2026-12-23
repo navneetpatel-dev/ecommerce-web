@@ -9,7 +9,7 @@ export const reportPanelStyles = {
   iconWrapper:
     "flex size-10 items-center justify-center rounded-lg border border-brand/20 bg-brand/10 text-brand shadow-elevation-1",
   icon: "size-5",
-  title: "font-display text-[1.125rem] font-semibold text-ink",
+  title: "font-display text-h3 font-semibold text-ink",
   subtitle: "text-body-sm text-ink-muted",
   filterCard: "rounded-lg border border-line bg-paper/40 p-4",
   filterFlex: "flex flex-col lg:flex-row lg:items-end gap-4 justify-between",

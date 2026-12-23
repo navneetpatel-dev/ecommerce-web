@@ -15,8 +15,7 @@ export const adminUserDetailStyles = {
     "min-w-0 space-y-5 rounded-xl border border-line bg-surface-raised p-4 sm:p-6 shadow-elevation-1",
   cardHeader:
     "flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5",
-  cardSectionTitle:
-    "text-body-sm font-semibold uppercase tracking-wide text-ink-muted",
+  cardSectionTitle: "text-body-sm font-semibold text-ink-muted",
   headerActionButton:
     "h-8 min-h-8 max-h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal gap-1.5 rounded-lg px-3 sm:px-3 text-caption sm:text-caption [&_svg]:!size-3.5",
   dlList: "grid grid-cols-1 gap-x-6 gap-y-5 text-body-sm sm:grid-cols-2",

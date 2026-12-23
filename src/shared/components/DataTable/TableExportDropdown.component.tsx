@@ -126,7 +126,7 @@ export function TableExportDropdown<T>({
           mobileStyles.exportPanel,
         )}
       >
-        <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+        <p className="px-2 py-1 text-caption font-semibold text-ink-muted">
           {hasSelection
             ? `Export Selected (${selectedRows.length})`
             : `${exportRowsLabel}${exportCountLabel}`}
@@ -168,7 +168,7 @@ export function TableExportDropdown<T>({
               )}
             >
               <span>{exportRowsLabel} instead</span>
-              <span className="font-mono text-[10px]">{exportCountLabel}</span>
+              <span className="font-mono text-caption">{exportCountLabel}</span>
             </button>
           </>
         ) : null}

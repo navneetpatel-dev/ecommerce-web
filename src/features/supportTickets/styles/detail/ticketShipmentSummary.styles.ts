@@ -5,7 +5,7 @@ export const ticketShipmentSummaryStyles = {
   itemHeader: "flex items-center justify-between gap-3",
   vendorName:
     "sm:line-clamp-2 max-sm:[overflow-wrap:anywhere] min-w-0 break-words text-body-sm font-medium text-ink",
-  tracking: "font-mono text-[0.75rem] text-ink-muted",
+  tracking: "font-mono text-caption text-ink-muted",
   emptyText: "mt-2 text-body-sm text-ink-muted",
   loadingText: "mt-2 text-body-sm text-ink-muted",
 } as const;

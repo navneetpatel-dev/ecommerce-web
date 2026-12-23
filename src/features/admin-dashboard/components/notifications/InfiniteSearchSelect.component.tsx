@@ -124,7 +124,7 @@ export function InfiniteSearchSelect<T>({
                       {getLabel(item)}
                     </span>
                     {sub ? (
-                      <span className="text-[11px] font-mono text-ink-muted shrink-0">
+                      <span className="text-caption font-mono text-ink-muted shrink-0">
                         {sub}
                       </span>
                     ) : null}

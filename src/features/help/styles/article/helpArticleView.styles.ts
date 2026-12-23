@@ -1,11 +1,9 @@
 export const helpArticleViewStyles = {
   notFoundRoot: "relative",
-  notFoundGlow:
-    "pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
+  notFoundGlow: "hidden",
   notFoundContainer: "storefront-container relative py-16 md:py-20",
   root: "relative",
-  heroGlow:
-    "pointer-events-none absolute inset-x-0 top-0 h-[280px] bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
+  heroGlow: "hidden",
   articleContainer: "storefront-container relative py-6 md:py-8",
   header: "max-w-2xl",
   backLink:
@@ -22,7 +20,7 @@ export const helpArticleViewStyles = {
   bulletList:
     "mt-3 list-disc space-y-2 pl-5 text-body leading-relaxed text-ink-muted",
   aside:
-    "mt-12 max-w-2xl border border-line bg-surface-raised p-5 shadow-elevation-1",
+    "mt-12 max-w-2xl border border-line bg-surface-raised p-5 shadow-elevation-1 rounded-lg",
   relatedList: "mt-3 divide-y divide-line",
   relatedLink:
     "flex items-center justify-between gap-3 py-3 text-[0.875rem] font-medium text-ink hover:text-brand",

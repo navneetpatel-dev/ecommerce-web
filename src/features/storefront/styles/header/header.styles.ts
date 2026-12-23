@@ -6,11 +6,11 @@ import {
 export const headerStyles = {
   headerBase:
     "sticky top-0 z-40 overflow-visible transition-all max-lg:transition-colors duration-200 h-[calc(3.5rem+env(safe-area-inset-top,0px))] pt-[env(safe-area-inset-top,0px)] lg:h-[calc(72px+env(safe-area-inset-top,0px))]",
-  headerSolid: "bg-surface border-b border-line shadow-elevation-1",
+  headerSolid: "bg-surface border-b border-line",
   container:
     "flex h-full w-full flex-nowrap items-center gap-1.5 px-4 sm:gap-3 md:px-6 lg:gap-4 2xl:gap-6 2xl:px-8 max-[359px]:px-2",
   brandName:
-    "min-w-0 shrink truncate max-md:block max-md:min-h-11 max-md:content-center max-md:whitespace-normal max-md:[overflow-wrap:anywhere] text-[1.25rem] font-wordmark font-semibold leading-none max-[399px]:text-[1.125rem] max-[359px]:text-[1rem] sm:text-[1.5rem] lg:text-[1.625rem] xl:text-[1.75rem]",
+    "min-w-0 shrink truncate max-md:block max-md:min-h-11 max-md:content-center max-md:whitespace-normal max-md:[overflow-wrap:anywhere] text-[1.25rem] font-wordmark font-semibold leading-none max-[399px]:text-h3 max-[359px]:text-[1rem] sm:text-[1.5rem] lg:text-[1.625rem] xl:text-h1",
   brandNameSolid: "text-brand",
   activeSearchButton:
     "max-md:absolute max-md:right-[max(0.25rem,env(safe-area-inset-right,0px))] max-md:bottom-1.5 max-md:z-20",
@@ -75,22 +75,21 @@ export const headerStyles = {
   triggerSolid: `border-line bg-surface ${HOVER_ON_SURFACE}`,
   avatar: "size-7 border-0 sm:size-8 sm:border sm:border-line/70",
   avatarFallback:
-    "flex items-center justify-center bg-brand-subtle text-[0.6875rem] font-semibold leading-none text-ink sm:text-[0.75rem]",
+    "flex items-center justify-center bg-brand-subtle text-caption font-semibold leading-none text-ink sm:text-caption",
   userRoundIcon: "block shrink-0",
   accountChevron: "hidden shrink-0 sm:block transition-transform",
   accountChevronSolid: "text-ink-muted",
   accountChevronOpen: "rotate-180",
   dropdown: "absolute right-0 top-full z-50 w-60 pt-2.5",
   dropdownMenu:
-    "overflow-hidden border border-line bg-surface shadow-elevation-4",
+    "overflow-hidden rounded-lg border border-line bg-surface shadow-elevation-4 rounded-lg",
   userHeader: "border-b border-line bg-paper/60 px-4 py-3",
   userName: "truncate text-[0.875rem] font-medium text-ink",
-  userEmail: "truncate text-[0.75rem] text-ink-muted",
+  userEmail: "truncate text-caption text-ink-muted",
   linksList: "py-0.5",
   menuGroups: "max-h-[min(80vh,40rem)] overflow-y-auto py-1",
   menuGroup: "border-b border-line/70 py-1 last-of-type:border-b-0",
-  menuGroupTitle:
-    "px-4 pb-0.5 pt-2 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-faint",
+  menuGroupTitle: "px-4 pb-0.5 pt-2 text-caption font-semibold text-ink-faint",
   menuSignOut: `flex w-full max-sm:min-h-11 items-center gap-2 border-t border-line/70 px-4 py-2 text-left text-[0.875rem] text-ink-muted transition-colors disabled:opacity-60 ${HOVER_ON_SURFACE} ${HOVER_TEXT_CLAMP}`,
   menuSignOutIcon: "h-4 w-4",
   menuItem: `block max-sm:flex max-sm:min-h-11 max-sm:items-center px-4 py-1.5 text-[0.875rem] text-ink-muted transition-colors ${HOVER_ON_SURFACE} ${HOVER_TEXT_CLAMP}`,

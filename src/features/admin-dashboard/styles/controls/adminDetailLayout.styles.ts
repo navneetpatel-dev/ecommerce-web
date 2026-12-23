@@ -51,7 +51,7 @@ export const adminPanelStyles = {
   headerRow: "flex flex-wrap items-center justify-between gap-2",
   titleRow: "flex min-w-0 items-center gap-2",
   titleIcon: "size-4 shrink-0 text-brand",
-  title: "text-body-sm font-semibold uppercase tracking-wide text-ink-muted",
+  title: "text-body-sm font-semibold text-ink-muted",
   hint: "text-body-sm text-ink-muted",
   toolbarRow:
     "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between",

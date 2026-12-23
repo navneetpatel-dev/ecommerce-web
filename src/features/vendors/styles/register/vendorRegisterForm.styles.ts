@@ -1,19 +1,17 @@
 export const vendorRegisterFormStyles = {
   pageWrapper: "relative",
-  pageGlow:
-    "pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
+  pageGlow: "hidden",
   container: "storefront-container relative py-8 md:py-12",
   layoutGrid:
     "mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-[340px_1fr] lg:items-start",
   sidebar: "space-y-4 lg:sticky lg:top-24",
   sidebarHeader: "space-y-2",
-  eyebrow: "text-caption font-semibold uppercase tracking-[0.14em] text-brand",
+  eyebrow: "text-caption font-semibold text-brand",
   sidebarTitle:
     "font-display text-[1.625rem] font-semibold leading-tight tracking-tight text-ink",
   sidebarBody: "text-body-sm leading-relaxed text-ink-muted",
   sidebarCard: "border-line bg-surface p-5 space-y-4 shadow-elevation-1",
-  sidebarSectionLabel:
-    "text-caption font-semibold uppercase tracking-[0.12em] text-ink-faint",
+  sidebarSectionLabel: "text-caption font-semibold text-ink-faint",
   stepsList: "space-y-3.5",
   stepItem: "flex items-start gap-3",
   stepIconBox:
@@ -43,7 +41,7 @@ export const vendorRegisterFormStyles = {
   mainCard: "border-line bg-surface shadow-elevation-1",
   cardHeader: "border-b border-line/70 pb-5",
   cardTitle:
-    "font-display text-[1.75rem] font-semibold leading-tight tracking-tight text-ink sm:text-[2rem]",
+    "font-display text-h1 font-semibold leading-tight tracking-tight text-ink sm:text-[2rem]",
   cardContent: "pt-6",
   auxError: "text-body-sm text-danger",
   submitHint: "w-full sm:w-fit",

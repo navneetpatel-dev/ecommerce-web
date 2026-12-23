@@ -14,7 +14,7 @@ export const filterSidebarStyles = {
   headerEyebrow: "mb-1",
   headerTitle: "text-body-lg font-semibold text-ink",
   clearAllButton:
-    "h-auto min-h-0 max-h-none gap-1 px-2 py-1 text-[0.75rem] font-medium text-brand hover:bg-transparent hover:text-brand-hover",
+    "h-auto min-h-0 max-h-none gap-1 px-2 py-1 text-caption font-medium text-brand hover:bg-transparent hover:text-brand-hover",
   priceError: "mt-2 text-body-sm text-danger",
   priceRow: "flex items-center gap-2",
   priceSeparator: "text-body-sm text-ink-faint",

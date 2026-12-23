@@ -6,8 +6,8 @@ export const mobileTabBarStyles = {
   tabItem:
     "flex min-h-11 min-w-11 flex-1 basis-0 flex-col items-center justify-center gap-0.5 overflow-visible px-0.5 py-1 text-ink-muted",
   tabItemActive: "text-brand",
-  textLabel: "text-[0.75rem] leading-tight",
-  textLabelNormal: "text-[0.75rem] leading-tight font-normal",
+  textLabel: "text-caption leading-tight",
+  textLabelNormal: "text-caption leading-tight font-normal",
   profileAvatar: "size-8 border border-line/70",
   profileAvatarActive: "ring-2 ring-brand ring-offset-2 ring-offset-surface",
   profileAvatarImage: "object-cover",
@@ -26,17 +26,16 @@ export const sidebarNavStyles = {
   asideDashboard: "bg-paper",
   asideSurface: "bg-surface",
   headerWrapper: "shrink-0 px-4 pt-4 pb-0",
-  nav: "min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-4 pb-4",
+  nav: "min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-3 pb-6",
   navWithHeader: "pt-1",
   navWithoutHeader: "pt-4",
-  categoryGroup: "space-y-1 not-first:mt-5",
+  categoryGroup: "space-y-0.5 not-first:mt-6",
   categoryHeader:
-    "px-4 pb-0.5 text-[0.6875rem] leading-snug font-semibold uppercase tracking-wider text-ink-muted",
+    "px-3 pb-1 text-caption leading-snug font-semibold text-ink-muted",
   linkBase:
-    "flex h-11 items-center gap-3 rounded-md border-l-[3px] px-3 text-body-sm font-medium transition-colors",
-  linkActive: "border-l-brand bg-brand-subtle text-brand",
-  linkInactive:
-    "border-l-transparent text-ink-muted hover:bg-brand-subtle hover:text-ink",
+    "flex h-11 items-center gap-3 rounded-md px-3 text-body-sm font-medium transition-colors lg:h-9",
+  linkActive: "bg-brand-subtle font-semibold text-brand",
+  linkInactive: "text-ink-muted hover:bg-brand-subtle hover:text-ink",
 } as const;
 
 export const workspaceNavDrawerStyles = {
@@ -45,7 +44,7 @@ export const workspaceNavDrawerStyles = {
   panel:
     "absolute left-[env(safe-area-inset-left,0px)] top-0 bottom-[env(safe-area-inset-bottom,0px)] flex w-72 flex-col bg-surface pt-[env(safe-area-inset-top,0px)] shadow-elevation-4 animate-slide-in-left",
   header: "flex h-14 items-center justify-between border-b border-line px-4",
-  title: "text-[1.125rem] font-semibold text-brand",
+  title: "text-h3 font-semibold text-brand",
   closeButton: "text-ink-muted hover:text-ink",
   nav: "flex-1 space-y-1 overflow-y-auto p-4",
   categoryGroup: sidebarNavStyles.categoryGroup,

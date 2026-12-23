@@ -21,7 +21,7 @@ export const vendorFulfillmentSlaStyles = {
   cardContent: "space-y-4 pt-0",
   row: "flex items-center justify-between",
   metricLabel: "text-body-sm text-ink-muted",
-  onTimeValue: "tabular-nums text-[1.375rem] font-bold text-success",
+  onTimeValue: "tabular-nums text-h2 font-bold text-success",
   progressBarWrapper: "h-2 w-full overflow-hidden rounded-full bg-line",
   progressBarFill: "h-full rounded-full bg-success",
   lateValue: "tabular-nums text-body font-medium text-danger",

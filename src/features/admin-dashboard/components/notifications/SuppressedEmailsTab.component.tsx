@@ -121,7 +121,7 @@ export function SuppressedEmailsTab() {
                   {row.email}
                 </p>
                 <p className="text-caption text-ink-muted">{row.reason}</p>
-                <p className="text-[11px] text-ink-muted">
+                <p className="text-caption text-ink-muted">
                   Expires {formatDateTime(row.expiresAt)} · Updated{" "}
                   {formatDateTime(row.updatedAt)}
                 </p>

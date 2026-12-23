@@ -10,7 +10,7 @@ export const productReviewsStyles = {
   main: "min-w-0 lg:col-span-8",
   listHeader:
     "flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4",
-  listTitle: "text-[1.125rem] font-semibold text-ink",
+  listTitle: "text-h3 font-semibold text-ink",
   listHint: "text-body-sm text-ink-muted",
   viewAllRow: "mt-6 flex",
   viewAllButton: "w-full gap-2 sm:w-auto",
@@ -43,9 +43,9 @@ export const productReviewsStyles = {
   pinnedArticle:
     "my-4 rounded-2xl border border-brand/30 bg-brand-subtle/50 px-4 sm:px-5",
   mineTag:
-    "rounded-full border border-brand/40 bg-brand-subtle px-2 py-0.5 text-[0.75rem] font-medium text-brand",
+    "rounded-full border border-brand/40 bg-brand-subtle px-2 py-0.5 text-caption font-medium text-brand",
   pendingTag:
-    "rounded-full bg-warning-subtle px-2 py-0.5 text-[0.75rem] font-medium text-warning",
+    "rounded-full bg-warning-subtle px-2 py-0.5 text-caption font-medium text-warning",
   articleHeader: "flex items-start gap-3",
   avatar:
     "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-subtle text-body-sm font-semibold text-brand",
@@ -57,7 +57,7 @@ export const productReviewsStyles = {
   verifiedIcon: "h-3.5 w-3.5",
   ratingRow: "mt-1 flex flex-wrap items-center gap-2",
   reviewDate: "text-body-sm text-ink-muted",
-  editedTag: "text-[0.75rem] italic text-ink-faint",
+  editedTag: "text-caption italic text-ink-faint",
   reviewTitle: "mt-4 text-body-lg font-semibold text-ink",
   reviewBody:
     "mt-1.5 text-body leading-relaxed text-ink-muted whitespace-pre-wrap",

@@ -44,11 +44,11 @@ export const BASE_SPACING: SpacingTokens = {
 };
 
 export const BASE_RADIUS: RadiusTokens = {
-  sm: "4px",
+  sm: "6px",
   md: "8px",
-  lg: "14px",
+  lg: "12px",
   full: "9999px",
-  card: "14px",
+  card: "12px",
   button: "8px",
   input: "8px",
 };
@@ -64,10 +64,13 @@ export const BASE_MOTION: MotionTokens = {
 /** Light-mode elevation: soft warm diffused shadows. */
 export const LIGHT_ELEVATION: ElevationTokens = {
   level0: "none",
-  level1: "0 1px 3px rgba(27, 25, 23, 0.05), 0 1px 2px rgba(27, 25, 23, 0.03)",
-  level2: "0 6px 16px rgba(27, 25, 23, 0.07)",
-  level3: "0 16px 40px rgba(27, 25, 23, 0.10)",
-  level4: "0 28px 64px rgba(27, 25, 23, 0.14)",
+  level1: "0 1px 2px rgba(27, 25, 23, 0.04)",
+  level2:
+    "0 1px 2px rgba(27, 25, 23, 0.04), 0 6px 16px -4px rgba(27, 25, 23, 0.1)",
+  level3:
+    "0 2px 4px rgba(27, 25, 23, 0.04), 0 16px 36px -10px rgba(27, 25, 23, 0.18)",
+  level4:
+    "0 4px 8px rgba(27, 25, 23, 0.04), 0 28px 56px -14px rgba(27, 25, 23, 0.26)",
 };
 
 /**

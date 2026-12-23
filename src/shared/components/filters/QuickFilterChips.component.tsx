@@ -82,7 +82,7 @@ export function QuickFilterChips({
             aria-pressed={chip.isActive}
             onClick={chip.onClick}
             className={cn(
-              "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-[12px] font-medium transition-all select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand active:scale-95",
+              "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-caption font-medium transition-all select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand active:scale-95",
               chip.isActive
                 ? activeToneStyles[tone]
                 : "border-line/70 bg-surface-muted/40 text-ink-muted hover:border-line hover:bg-surface-muted hover:text-ink",

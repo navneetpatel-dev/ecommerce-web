@@ -6,10 +6,12 @@ export const fileUploadStyles = {
   hiddenInput: "sr-only",
   previewList: "flex flex-wrap gap-2",
   pdfPreview:
-    "flex h-16 min-w-[4rem] items-center justify-center border border-line bg-paper px-2 text-[0.6875rem] text-ink-muted",
-  videoItem: "relative h-16 w-24 overflow-hidden border border-line bg-paper",
+    "flex h-16 min-w-[4rem] items-center justify-center border border-line bg-paper px-2 text-caption text-ink-muted rounded-md",
+  videoItem:
+    "relative h-16 w-24 overflow-hidden border border-line bg-paper rounded-md",
   videoElement: "h-full w-full object-cover",
-  imageItem: "relative h-16 w-16 overflow-hidden border border-line bg-paper",
+  imageItem:
+    "relative h-16 w-16 overflow-hidden border border-line bg-paper rounded-md",
   imageElement: "object-cover",
 } as const;
 
@@ -69,5 +71,5 @@ export const fileUploadCardStyles = {
   tilePdf:
     "flex aspect-square items-center justify-center rounded-md border border-line bg-surface text-body-sm text-ink-muted",
   mainBadge:
-    "absolute left-2 top-2 rounded-sm bg-brand px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-on-brand",
+    "absolute left-2 top-2 rounded-sm bg-brand px-2 py-0.5 text-caption font-semibold text-on-brand",
 } as const;

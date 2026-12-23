@@ -134,10 +134,8 @@ export function RecordDetailFieldGrid({
       className="space-y-2"
     >
       <div className="flex items-center justify-between border-b border-line/60 pb-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-          {title}
-        </h3>
-        <span className="text-[11px] font-mono text-ink-muted">
+        <h3 className="text-caption font-semibold text-ink-muted">{title}</h3>
+        <span className="text-caption font-mono text-ink-muted">
           {fields.length} {fields.length === 1 ? "field" : "fields"}
         </span>
       </div>
@@ -162,7 +160,7 @@ export function RecordDetailFieldGrid({
                 isLong && useTwoCols && "md:col-span-2",
               )}
             >
-              <dt className="text-xs font-medium text-ink-muted shrink-0 max-w-[42%] break-words">
+              <dt className="text-caption font-medium text-ink-muted shrink-0 max-w-[42%] break-words">
                 {field.label}
               </dt>
               <dd className="text-body-sm font-medium text-ink text-right min-w-0 break-words">

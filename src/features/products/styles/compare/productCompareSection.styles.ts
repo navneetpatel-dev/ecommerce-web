@@ -1,7 +1,7 @@
 export const productCompareSectionStyles = {
   root: "mt-12 scroll-mt-16 rounded-lg border border-line bg-surface p-6 max-sm:p-3 lg:scroll-mt-[88px]",
   header: "mb-6",
-  title: "text-[1.375rem] font-semibold text-ink",
+  title: "text-h2 font-semibold text-ink",
   subtitle: "mt-1 text-body text-ink-muted",
   scrollRegion:
     "max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:p-1 focus-visible:outline-2 focus-visible:outline-brand",

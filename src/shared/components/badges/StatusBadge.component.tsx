@@ -138,6 +138,7 @@ export function StatusBadge({ status, label, className }: StatusBadgeProps) {
       variant={variant}
       className={cn(
         statusBadgeStyles.base,
+        !status.startsWith("RTO") && statusBadgeStyles.sentence,
         statusBadgeStyles.tone[variant],
         className,
       )}

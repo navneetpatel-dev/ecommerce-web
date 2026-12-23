@@ -6,9 +6,8 @@ export const cashbackHistoryPageStyles = {
     "mt-1.5 font-display text-ink leading-[1.1] tracking-tight text-display-sm",
   subtitle: "text-body text-ink-muted",
   totals: "grid grid-cols-1 gap-3 sm:grid-cols-2",
-  total: "border border-line bg-surface-raised p-4",
-  totalLabel:
-    "text-caption font-semibold uppercase tracking-wide text-ink-muted",
+  total: "border border-line bg-surface-raised p-4 rounded-lg",
+  totalLabel: "text-caption font-semibold text-ink-muted",
   totalValue: "mt-1 font-semibold text-[1.5rem] tabular-nums text-ink",
   totalValueBrand: "mt-1 font-semibold text-[1.5rem] tabular-nums text-brand",
   orderLink:

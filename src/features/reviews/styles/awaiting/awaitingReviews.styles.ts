@@ -5,7 +5,7 @@ export const awaitingReviewsStyles = {
   backIcon: "h-4 w-4",
   header: "mt-4 mb-8 flex flex-wrap items-end justify-between gap-4",
   headerText: "max-w-2xl",
-  title: "font-display text-[1.75rem] text-ink md:text-[2rem]",
+  title: "font-display text-h1 text-ink md:text-[2rem]",
   subtitle: "mt-2 text-body text-ink-muted",
   countPill:
     "inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-body-sm font-medium text-ink tabular-nums",

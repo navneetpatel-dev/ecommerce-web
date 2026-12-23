@@ -9,7 +9,7 @@ export const errorStateStyles = {
     screen: "min-h-[100dvh] bg-paper py-12",
     section: "py-10 sm:py-14",
   },
-  glow: "pointer-events-none absolute left-1/2 top-0 -z-10 aspect-square w-[min(36rem,140vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--brand)_12%,transparent),transparent)]",
+  glow: "hidden",
   content:
     "flex w-full max-w-md flex-col items-center text-center motion-safe:animate-fade-in",
   illustrationBySize: {
@@ -30,5 +30,5 @@ export const errorStateStyles = {
   actions: "mt-8 flex w-full justify-center",
   reference: "mt-6 text-body-sm text-ink-faint",
   referenceCode:
-    "ml-1.5 rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.8125rem] text-ink-muted",
+    "ml-1.5 rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-body-sm text-ink-muted",
 } as const;

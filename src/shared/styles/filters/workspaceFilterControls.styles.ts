@@ -7,10 +7,10 @@ export const workspaceFilterControlsStyles = {
     "col-start-2 row-start-1 justify-self-end max-sm:row-start-2 md:col-start-3",
   headingGroup: "flex min-w-0 items-center gap-2.5 max-sm:col-span-2 sm:gap-4",
   headingIconBox:
-    "flex size-10 shrink-0 items-center justify-center rounded-lg border border-brand/20 bg-brand-subtle text-brand sm:size-12 lg:size-14",
-  headingIcon: "size-5 sm:size-6",
+    "flex size-10 shrink-0 items-center justify-center rounded-lg border border-brand/20 bg-brand-subtle text-brand sm:size-11",
+  headingIcon: "size-5",
   headingTitle:
-    "max-sm:[overflow-wrap:anywhere] max-sm:text-h1 font-display text-display-md leading-none tracking-tight text-ink",
+    "max-sm:[overflow-wrap:anywhere] font-display text-xl sm:text-2xl font-semibold leading-tight tracking-tight text-ink",
   headingText: "min-w-0",
   headingDetails:
     "mt-1 flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5 text-body-sm text-ink-muted",

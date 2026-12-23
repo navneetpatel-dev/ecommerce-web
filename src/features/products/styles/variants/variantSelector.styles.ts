@@ -4,8 +4,7 @@ export const variantSelectorStyles = {
   root: (className?: string) => cn("space-y-5", className),
   groupsWrapper: "space-y-4",
   groupHeader: "mb-2.5 flex items-baseline justify-between gap-3",
-  groupTitle:
-    "text-body-sm font-semibold uppercase tracking-[0.08em] text-ink-muted",
+  groupTitle: "text-body-sm font-semibold text-ink-muted",
   groupSelected:
     "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-body-sm font-medium text-ink",
   valuesList: "flex flex-wrap gap-2",
@@ -20,7 +19,7 @@ export const variantSelectorStyles = {
       !active && changesOthers && "border-dashed",
     ),
   priceWrapper: "flex items-baseline gap-3",
-  currentPrice: "font-sans text-[1.75rem] font-semibold text-brand",
+  currentPrice: "font-sans text-h1 font-semibold text-brand",
   stockWrapper: "space-y-3",
   badgesRow: "flex flex-wrap items-center gap-2",
   freeShippingText: "text-body-sm text-ink-muted",

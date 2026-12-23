@@ -1,8 +1,7 @@
 export const productDetailsMiscStyles = {
   // ProductHighlights
   highlightsSection: "space-y-3",
-  highlightsHeading:
-    "text-body-sm font-semibold uppercase tracking-[0.08em] text-ink-muted",
+  highlightsHeading: "text-body-sm font-semibold text-ink-muted",
   highlightsGrid: "grid gap-2 sm:grid-cols-2",
   highlightsItem:
     "flex items-start gap-2.5 rounded-lg border border-line bg-paper/60 px-3 py-2.5 text-body leading-snug text-ink-muted",
@@ -18,7 +17,7 @@ export const productDetailsMiscStyles = {
 
   // RecentlyViewedSection
   recentEyebrow: "mb-2",
-  recentTitle: "text-[1.375rem] font-semibold text-ink mb-6",
+  recentTitle: "text-h2 font-semibold text-ink mb-6",
 
   // ProductSizeChartButton
   sizeChartButton: "rounded-full",

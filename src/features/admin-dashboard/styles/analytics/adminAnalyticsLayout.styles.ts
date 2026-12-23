@@ -12,6 +12,6 @@ export const adminAnalyticsLayoutStyles = {
   colVolume: "min-w-0 xl:col-span-3",
   colStatus: "min-w-0 xl:col-span-2",
   gridTwoCol: "grid grid-cols-1 gap-4 lg:grid-cols-2",
-  footerText: "flex items-center gap-2 text-[0.75rem] text-ink-faint",
+  footerText: "flex items-center gap-2 text-caption text-ink-faint",
   footerIcon: "h-3.5 w-3.5",
 } as const;

@@ -51,7 +51,7 @@ export function CommandPalette() {
             className="w-full bg-transparent text-body max-sm:text-[1rem] font-normal text-ink outline-none placeholder:text-ink-muted"
             aria-label="Search commands"
           />
-          <kbd className="hidden sm:inline-flex h-5 items-center justify-center rounded border border-line bg-surface-muted px-1.5 font-mono text-[10px] text-ink-muted">
+          <kbd className="hidden sm:inline-flex h-5 items-center justify-center rounded border border-line bg-surface-muted px-1.5 font-mono text-caption text-ink-muted">
             ESC
           </kbd>
         </div>
@@ -95,7 +95,7 @@ export function CommandPalette() {
                       {cmd.title}
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono text-ink-muted shrink-0">
+                  <span className="text-caption font-mono text-ink-muted shrink-0">
                     {cmd.category}
                   </span>
                 </button>
@@ -105,7 +105,7 @@ export function CommandPalette() {
         </div>
 
         {/* Footer shortcuts hint */}
-        <div className="flex items-center justify-between border-t border-line bg-surface-muted/40 max-sm:flex-wrap max-sm:gap-2 px-4 py-2 text-[11px] text-ink-muted">
+        <div className="flex items-center justify-between border-t border-line bg-surface-muted/40 max-sm:flex-wrap max-sm:gap-2 px-4 py-2 text-caption text-ink-muted">
           <span>
             Navigate with <kbd className="font-mono">↑</kbd>{" "}
             <kbd className="font-mono">↓</kbd>

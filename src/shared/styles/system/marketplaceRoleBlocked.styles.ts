@@ -1,16 +1,15 @@
 export const marketplaceRoleBlockedStyles = {
   root: "relative flex min-h-dvh flex-col items-center justify-center bg-paper px-4 py-12",
-  glow: "pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_color-mix(in_srgb,var(--brand)_14%,transparent),transparent_55%)]",
+  glow: "hidden",
   container: "relative z-10 w-full max-w-xl space-y-6",
   brandRow: "flex justify-center",
-  brandTitle:
-    "font-wordmark text-[1.75rem] font-semibold tracking-tight text-brand",
+  brandTitle: "font-wordmark text-h1 font-semibold tracking-tight text-brand",
   card: "border-line bg-surface shadow-elevation-2",
   cardHeader: "space-y-4 border-b border-line/70 pb-5",
   badgeRow: "flex items-center gap-3",
   iconBox:
     "flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-brand/25 bg-brand-subtle text-brand",
-  eyebrow: "text-caption font-semibold uppercase tracking-[0.14em] text-brand",
+  eyebrow: "text-caption font-semibold text-brand",
   title:
     "font-display text-[1.625rem] font-semibold leading-tight tracking-tight text-ink sm:text-[1.875rem]",
   cardContent: "space-y-5 pt-5",

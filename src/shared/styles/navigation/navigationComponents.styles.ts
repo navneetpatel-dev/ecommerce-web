@@ -4,7 +4,7 @@ import {
 } from "@/shared/constants/layout/mobileRails";
 
 export const breadcrumbStyles = {
-  nav: "flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[0.75rem] leading-none text-ink-faint",
+  nav: "flex flex-wrap items-center gap-x-1 gap-y-0.5 text-caption leading-none text-ink-faint",
   fullTrail: "hidden min-w-0 md:flex",
   parentLink:
     "inline-flex min-h-11 min-w-0 max-w-full items-center gap-1.5 rounded-md px-2 text-body-sm font-medium text-ink transition-colors hover:bg-brand-subtle hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:hidden",

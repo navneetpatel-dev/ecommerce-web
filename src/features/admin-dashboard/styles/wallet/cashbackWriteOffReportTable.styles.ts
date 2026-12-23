@@ -7,8 +7,7 @@ export const cashbackWriteOffReportTableStyles = {
   metricGrid: "grid gap-3.5 sm:grid-cols-2",
   metricCard:
     "@container rounded-lg border border-line bg-paper/50 p-4 transition-all duration-200 hover:border-line-strong hover:bg-brand-subtle/40",
-  metricLabel:
-    "text-caption font-medium uppercase tracking-wider text-ink-muted",
+  metricLabel: "text-caption font-medium text-ink-muted",
   metricValue: (variant?: "default" | "success" | "danger") =>
     cn(
       "fit-figure mt-1.5 font-bold tabular-nums tracking-tight [--figure-max:1.25rem]",

@@ -1,7 +1,8 @@
 import { workspaceFilterControlsStyles as workspace } from "@/shared/styles/filters/workspaceFilterControls.styles";
 
 export const reportsPageStyles = {
-  errorContainer: "border border-line bg-surface px-5 py-10 text-center",
+  errorContainer:
+    "border border-line bg-surface px-5 py-10 text-center rounded-lg",
   errorText: "text-body text-danger",
   retryButton:
     "mt-2 text-[0.875rem] font-medium text-brand underline-offset-4 hover:underline",

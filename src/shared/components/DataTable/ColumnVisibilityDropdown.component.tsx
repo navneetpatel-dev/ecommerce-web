@@ -93,7 +93,7 @@ export function ColumnVisibilityDropdown<T>({
             type="button"
             onClick={onReset}
             className={cn(
-              "inline-flex items-center gap-1 text-[11px] font-medium text-ink-muted hover:text-ink transition-colors",
+              "inline-flex items-center gap-1 text-caption font-medium text-ink-muted hover:text-ink transition-colors",
               mobileStyles.resetColumns,
             )}
           >
@@ -127,7 +127,7 @@ export function ColumnVisibilityDropdown<T>({
                 />
                 <span className="min-w-0 flex-1 break-words">{label}</span>
                 {isFirst && (
-                  <span className="text-[10px] text-ink-muted font-mono">
+                  <span className="text-caption text-ink-muted font-mono">
                     required
                   </span>
                 )}

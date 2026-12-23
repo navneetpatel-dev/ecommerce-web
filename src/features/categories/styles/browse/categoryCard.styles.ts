@@ -33,7 +33,7 @@ export const categoryCardStyles = {
         : "text-ink-muted group-hover:text-brand",
     ),
   moreBadge:
-    "pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-media-scrim/65 px-2 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-media-ink shadow-sm backdrop-blur-[2px] md:left-3.5 md:top-3.5",
+    "pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-media-scrim/65 px-2 py-1 text-caption font-semibold text-media-ink shadow-sm backdrop-blur-[2px] md:left-3.5 md:top-3.5",
   moreOverlayBottom:
     "pointer-events-none absolute inset-0 bg-gradient-to-t from-media-scrim/75 via-media-scrim/25 to-media-scrim/10",
   moreOverlayTop:

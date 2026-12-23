@@ -47,8 +47,7 @@ export const searchBarStyles = {
   emptySubtitle: "mt-1 max-w-xs text-body-sm leading-relaxed text-ink-muted",
   suggestionsWrapper: "py-1.5",
   sectionDivider: "mt-1 border-t border-line/70 pt-1",
-  sectionHeader:
-    "px-4 pb-1 pt-2 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink-faint",
+  sectionHeader: "px-4 pb-1 pt-2 text-caption font-semibold text-ink-faint",
   sectionList: "px-1.5",
   recentHeader: "flex items-center justify-between gap-3 px-3.5 pt-2.5 pb-1",
   recentClear:

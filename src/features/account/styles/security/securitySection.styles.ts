@@ -2,10 +2,11 @@ import { cn } from "@/shared/utils/dom/cn";
 
 export const securitySectionStyles = {
   container: "space-y-6",
-  sessionsSection: "border border-line bg-surface shadow-elevation-1",
+  sessionsSection:
+    "border border-line bg-surface shadow-elevation-1 rounded-lg",
   headerRow:
     "flex flex-wrap items-center justify-between gap-3 max-sm:flex-col max-sm:items-stretch border-b border-line px-5 py-4",
-  title: "font-display text-[1.125rem] text-ink",
+  title: "font-display text-h3 text-ink",
   subtitle: "mt-0.5 text-body-sm text-ink-muted",
   skeletonContainer: "space-y-3 p-5",
   skeletonItem: "h-14 w-full",
@@ -26,10 +27,10 @@ export const securitySectionStyles = {
   deviceName:
     "flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm font-medium text-ink",
   currentDeviceBadge:
-    "rounded-full bg-brand-subtle px-2 py-0.5 text-[0.6875rem] font-semibold text-brand",
-  sessionMeta: "mt-0.5 text-[0.75rem] text-ink-muted",
-  sessionIp: "text-[0.75rem] text-ink-faint",
+    "rounded-full bg-brand-subtle px-2 py-0.5 text-caption font-semibold text-brand",
+  sessionMeta: "mt-0.5 text-caption text-ink-muted",
+  sessionIp: "text-caption text-ink-faint",
   revokeButton:
-    "h-8 max-h-8 min-h-8 max-sm:h-11 max-sm:max-h-11 max-sm:min-h-11 max-sm:col-start-2 max-sm:justify-self-start shrink-0 px-3 text-[0.75rem] text-danger hover:text-danger",
+    "h-8 max-h-8 min-h-8 max-sm:h-11 max-sm:max-h-11 max-sm:min-h-11 max-sm:col-start-2 max-sm:justify-self-start shrink-0 px-3 text-caption text-danger hover:text-danger",
   errorWrapper: "px-5 pb-4",
 } as const;

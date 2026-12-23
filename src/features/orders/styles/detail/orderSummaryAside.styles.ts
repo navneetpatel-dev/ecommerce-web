@@ -1,7 +1,6 @@
 export const ORDER_SUMMARY_ASIDE_STYLES = {
-  root: "relative border border-line bg-surface-raised p-5 shadow-elevation-1",
-  accentBorder:
-    "pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-brand via-brand/70 to-transparent",
+  root: "relative border border-line bg-surface-raised p-5 shadow-elevation-1 rounded-lg",
+  accentBorder: "hidden",
   itemCountText: "text-[0.875rem] text-ink-muted",
   dotSeparator: "mx-2 text-line",
   totalAmount: "font-medium text-ink",

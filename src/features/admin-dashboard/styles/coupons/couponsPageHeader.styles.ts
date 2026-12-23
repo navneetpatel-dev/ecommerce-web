@@ -5,7 +5,7 @@ export const couponsPageHeaderStyles = {
   root: "space-y-6",
   headerRow:
     "flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between",
-  heading: "text-[1.25rem] font-semibold text-ink sm:text-[1.375rem]",
+  heading: "text-[1.25rem] font-semibold text-ink sm:text-h2",
   dialog: "max-w-2xl",
   form: "space-y-1",
   batchesSection: "space-y-3",

@@ -1,7 +1,6 @@
 export const helpHomeViewStyles = {
   root: "relative",
-  heroGlow:
-    "pointer-events-none absolute inset-x-0 top-0 h-[320px] bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
+  heroGlow: "hidden",
   container: "storefront-container relative py-6 md:py-8",
   header: "max-w-2xl",
   title:
@@ -13,10 +12,11 @@ export const helpHomeViewStyles = {
   searchInput: "pl-10",
   browseSection: "mt-12",
   browseGrid: "mt-3 grid gap-3 sm:grid-cols-2",
-  categoryCard: "border border-line bg-surface-raised p-5 shadow-elevation-1",
+  categoryCard:
+    "border border-line bg-surface-raised p-5 shadow-elevation-1 rounded-lg",
   categoryCardTop: "flex items-start gap-3",
   categoryIconBox:
-    "flex h-10 w-10 shrink-0 items-center justify-center border border-line bg-paper",
+    "flex h-10 w-10 shrink-0 items-center justify-center border border-line bg-paper rounded-md",
   categoryIcon: "text-brand",
   categoryContent: "min-w-0",
   categoryTitle: "text-body-lg font-semibold tracking-tight text-ink",
@@ -29,11 +29,11 @@ export const helpHomeViewStyles = {
   quickLinksSection: "mt-10",
   quickLinksGrid: "mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3",
   quickLinkCard:
-    "flex h-full flex-col border border-line bg-surface-raised p-4 shadow-elevation-1 transition-colors hover:border-ink/25",
+    "flex h-full flex-col border border-line bg-surface-raised p-4 shadow-elevation-1 transition-colors hover:border-ink/25 rounded-lg",
   quickLinkLabel: "font-medium text-ink",
   quickLinkDesc: "mt-1 text-body-sm text-ink-muted",
   contactSection:
-    "mt-14 scroll-mt-24 border border-line bg-surface-raised p-5 shadow-elevation-1 md:p-8",
+    "mt-14 scroll-mt-24 border border-line bg-surface-raised p-5 shadow-elevation-1 md:p-8 rounded-lg",
   contactTitle:
     "mt-1.5 font-display text-ink leading-[1.15] tracking-tight text-display-sm",
   contactHint: "mt-2 max-w-xl text-body text-ink-muted",
@@ -42,7 +42,7 @@ export const helpHomeViewStyles = {
     "max-sm:inline-flex max-sm:min-h-11 max-sm:items-center text-[0.875rem] font-medium text-brand hover:text-brand-hover",
   contactFormWrapper: "mt-6",
   searchResultsSection:
-    "mt-8 border border-line bg-surface-raised shadow-elevation-1",
+    "mt-8 border border-line bg-surface-raised shadow-elevation-1 rounded-lg",
   searchResultsHeader: "border-b border-line px-5 py-4",
   searchResultsCount: "text-[0.875rem] text-ink-muted",
   searchResultsList: "divide-y divide-line",

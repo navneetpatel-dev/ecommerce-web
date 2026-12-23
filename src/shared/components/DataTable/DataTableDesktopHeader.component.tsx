@@ -103,7 +103,7 @@ export function DataTableDesktopHeader<T>({
                 dataTableDesktopStyles.headText,
                 isSortable &&
                   "cursor-pointer select-none group/col hover:text-ink transition-colors",
-                isCompact && "h-8 px-2.5 py-1 text-[11px]",
+                isCompact && "h-8 px-2.5 py-1 text-caption",
                 column.headerClassName,
               )}
             >
@@ -140,7 +140,7 @@ export function DataTableDesktopHeader<T>({
             scope="col"
             className={cn(
               TABLE_ACTIONS_HEAD_CLASS,
-              isCompact && "h-8 py-1 text-[11px]",
+              isCompact && "h-8 py-1 text-caption",
               actionsClassName,
             )}
           >

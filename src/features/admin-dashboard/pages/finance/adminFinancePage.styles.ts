@@ -4,9 +4,9 @@ export const adminFinancePageStyles = {
   reportsTabs: "space-y-6",
   reportsHeaderRow: "flex flex-wrap items-center justify-between gap-3",
   reportsTabsList:
-    "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap max-sm:flex-wrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden max-sm:overflow-visible overscroll-x-contain rounded-xl border border-line bg-paper p-1 lg:w-fit",
+    "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap max-sm:flex-wrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden max-sm:overflow-visible overscroll-x-contain rounded-lg border border-line bg-line/45 p-1 lg:w-fit",
   reportsTabTrigger:
-    "shrink-0 gap-1.5 whitespace-nowrap max-sm:min-h-11 max-sm:whitespace-normal rounded-lg border-0 border-b-0 px-3 py-1.5 text-caption font-medium text-ink-muted hover:text-ink sm:gap-2 sm:px-3.5 sm:py-2 sm:text-body-sm data-[state=active]:bg-brand data-[state=active]:text-on-brand data-[state=active]:hover:bg-brand-hover data-[state=active]:shadow-none",
+    "shrink-0 gap-1.5 whitespace-nowrap max-sm:min-h-11 max-sm:whitespace-normal rounded-md border-0 border-b-0 px-3 py-1.5 text-caption font-medium text-ink-muted hover:text-ink sm:gap-2 sm:px-3.5 sm:py-2 sm:text-body-sm data-[state=active]:bg-surface data-[state=active]:font-semibold data-[state=active]:text-ink data-[state=active]:shadow-elevation-2",
   tabIcon: "size-4",
   reportsAllContent: "mt-0 space-y-6",
   reportsSingleContent: "mt-0",

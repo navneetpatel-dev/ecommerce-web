@@ -96,7 +96,7 @@ export function CollapsibleTableFilters({
             {enableHotkey && (
               <kbd
                 aria-hidden
-                className="hidden lg:inline-flex h-4 items-center justify-center rounded border border-line bg-surface-muted px-1 font-mono text-[10px] font-medium text-ink-muted ml-0.5"
+                className="hidden lg:inline-flex h-4 items-center justify-center rounded border border-line bg-surface-muted px-1 font-mono text-caption font-medium text-ink-muted ml-0.5"
               >
                 /
               </kbd>

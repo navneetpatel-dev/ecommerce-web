@@ -4,11 +4,12 @@ export const CARD_MEDIA_STYLES = {
   link: "absolute inset-0 z-10 block",
   imageWrapper: (imageUnavailable: boolean) =>
     cn(
-      "aspect-square rounded-md overflow-hidden bg-paper border border-line relative",
+      "aspect-square rounded-lg overflow-hidden bg-surface border border-line relative",
       "transition-colors duration-200",
       imageUnavailable && "group-hover:border-brand",
     ),
-  image: "object-cover group-hover:scale-105 transition-transform duration-300",
+  image:
+    "object-cover group-hover:scale-[1.03] transition-transform duration-300",
   badges: "absolute left-2 top-2 flex flex-col items-start gap-1",
   lowStockBadge:
     "bg-accent-subtle text-accent text-body-sm font-semibold rounded-sm px-2 py-1",
@@ -22,7 +23,7 @@ export const CARD_MEDIA_STYLES = {
       isWishlisted ? "text-danger" : "text-ink-muted",
     ),
   wishlistCircle:
-    "pointer-events-none flex size-8 items-center justify-center rounded-full border border-line-strong bg-surface/80 backdrop-blur-xs transition-colors group-hover/wishlist:bg-surface",
+    "pointer-events-none flex size-8 items-center justify-center rounded-full border border-line bg-surface shadow-elevation-1 transition-colors group-hover/wishlist:bg-surface",
   wishlistIcon: (isWishlisted: boolean) =>
     cn(isWishlisted && "fill-current", isWishlisted && "animate-pulse-scale"),
   quickAddOverlay: (inCart: boolean) =>

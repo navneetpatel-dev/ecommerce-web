@@ -36,7 +36,7 @@ export const adminAccountStyles = {
     "grid grid-cols-1 divide-y divide-line/60 sm:grid-cols-2 sm:divide-x sm:divide-y-0",
   quoteMetric: "space-y-1 px-3.5 py-2.5",
   quoteLabelRow:
-    "flex items-center gap-1.5 text-caption font-semibold uppercase tracking-wide text-ink-muted",
+    "flex items-center gap-1.5 text-caption font-semibold text-ink-muted",
   quoteLabelIcon: "size-3.5 shrink-0",
   quoteValue: "text-body font-semibold tabular-nums text-ink",
   quoteValueWarn: "text-body font-semibold tabular-nums text-danger",
@@ -54,7 +54,7 @@ export const adminAccountStyles = {
   quoteBlockerCard:
     "space-y-2 rounded-lg border border-danger/25 bg-surface/85 px-2.5 py-2.5",
   quoteBlockerBadge:
-    "inline-flex items-center rounded-md border border-danger/30 bg-danger-subtle px-1.5 py-0.5 text-[11px] font-semibold text-danger",
+    "inline-flex items-center rounded-md border border-danger/30 bg-danger-subtle px-1.5 py-0.5 text-caption font-semibold text-danger",
   amountPositive:
     "shrink-0 text-body-sm font-semibold tabular-nums text-success",
   amountNegative:
@@ -71,7 +71,7 @@ export const adminAccountStyles = {
   contentMetaRow:
     "flex flex-wrap items-center gap-2 text-caption text-ink-muted",
   contentRatingPill:
-    "inline-flex items-center gap-1 rounded-md border border-warning/35 bg-warning-subtle px-1.5 py-0.5 text-[11px] font-semibold text-warning tabular-nums",
+    "inline-flex items-center gap-1 rounded-md border border-warning/35 bg-warning-subtle px-1.5 py-0.5 text-caption font-semibold text-warning tabular-nums",
   contentRatingIcon: "size-3 fill-current",
   contentProductLink:
     "font-medium text-brand hover:underline underline-offset-2",

@@ -37,7 +37,7 @@ export function OrderSummaryFinalTotal({
             value={total}
             pending={pending}
             unavailable={amountsUnavailable}
-            fallbackClassName="text-[1.125rem]"
+            fallbackClassName="text-h3"
           />
         </span>
       </div>

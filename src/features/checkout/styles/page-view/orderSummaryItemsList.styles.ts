@@ -7,7 +7,7 @@ export const ORDER_SUMMARY_ITEMS_LIST_STYLES = {
   itemDetails: "min-w-0 flex-1",
   itemName:
     "max-sm:[overflow-wrap:anywhere] sm:truncate text-[0.875rem] font-medium text-ink",
-  itemQty: "mt-0.5 text-[0.75rem] text-ink-muted",
+  itemQty: "mt-0.5 text-caption text-ink-muted",
   itemPrice: "shrink-0 text-[0.875rem] tabular-nums text-ink",
-  itemUnavailable: "mt-0.5 text-[0.75rem] text-danger",
+  itemUnavailable: "mt-0.5 text-caption text-danger",
 } as const;

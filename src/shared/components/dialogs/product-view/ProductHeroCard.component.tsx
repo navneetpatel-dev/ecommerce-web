@@ -133,7 +133,7 @@ export function ProductHeroCard({
             </h2>
           )}
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-caption text-ink-muted">
             {avgRating != null && avgRating > 0 && (
               <a
                 href={`${PATHS.admin.reviews}?search=${encodeURIComponent(name)}`}
@@ -150,7 +150,7 @@ export function ProductHeroCard({
               </a>
             )}
             {slug && (
-              <div className="inline-flex items-center gap-1 font-mono text-[11px]">
+              <div className="inline-flex items-center gap-1 font-mono text-caption">
                 <span className="text-ink-muted">slug:</span>
                 <span className="text-ink font-medium">{slug}</span>
                 <RecordDetailCopyButton value={slug} label="Copy slug" />
@@ -167,7 +167,7 @@ export function ProductHeroCard({
         />
       </div>
 
-      <div className="pt-2 border-t border-line/60 flex items-center justify-between flex-wrap gap-2 text-xs">
+      <div className="pt-2 border-t border-line/60 flex items-center justify-between flex-wrap gap-2 text-caption">
         <span className="text-ink-muted">
           Open the full product view in a new tab
         </span>

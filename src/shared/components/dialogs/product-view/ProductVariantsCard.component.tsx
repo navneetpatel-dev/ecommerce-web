@@ -68,7 +68,7 @@ export function ProductVariantsCard({
           <Layers className="size-4 text-brand" aria-hidden />
           <span>Variants & Inventory Matrix</span>
         </div>
-        <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-paper border border-line text-ink-muted">
+        <span className="text-caption font-mono px-2 py-0.5 rounded-full bg-paper border border-line text-ink-muted">
           {variants.length} {variants.length === 1 ? "variant" : "variants"}
         </span>
       </div>
@@ -109,7 +109,7 @@ export function ProductVariantsCard({
                       target="_blank"
                       rel="noopener noreferrer"
                       title={`Search ${sku} in inventory in new tab`}
-                      className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-ink bg-surface px-2 py-0.5 rounded border border-line hover:border-brand hover:text-brand hover:bg-brand-subtle transition-all"
+                      className="inline-flex items-center gap-1 font-mono text-caption font-semibold text-ink bg-surface px-2 py-0.5 rounded border border-line hover:border-brand hover:text-brand hover:bg-brand-subtle transition-all"
                     >
                       <span>{sku}</span>
                       <ExternalLink className="size-2.5 opacity-60" />
@@ -119,7 +119,7 @@ export function ProductVariantsCard({
                     {attributes.map(([attrKey, attrVal]) => (
                       <span
                         key={attrKey}
-                        className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-surface text-ink-muted border border-line"
+                        className="inline-flex items-center gap-1 text-caption px-2 py-0.5 rounded-md bg-surface text-ink-muted border border-line"
                       >
                         <strong className="text-ink font-medium">
                           {attrKey}:
@@ -130,7 +130,7 @@ export function ProductVariantsCard({
                   </div>
 
                   {v.weightGrams != null && (
-                    <p className="text-[11px] text-ink-muted">
+                    <p className="text-caption text-ink-muted">
                       Weight: {v.weightGrams}g
                     </p>
                   )}
@@ -144,7 +144,7 @@ export function ProductVariantsCard({
                   </span>
                 )}
                 <span
-                  className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                  className={`px-2 py-0.5 rounded text-caption font-semibold ${
                     stock === 0
                       ? "bg-danger-subtle text-danger border border-danger/30"
                       : stock != null &&

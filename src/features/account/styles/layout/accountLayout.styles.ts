@@ -3,8 +3,7 @@ import { cn } from "@/shared/utils/dom/cn";
 export const accountLayoutStyles = {
   root: (isWorkspace: boolean) =>
     cn("relative", isWorkspace ? "min-w-0" : undefined),
-  ambientGradient:
-    "pointer-events-none absolute inset-x-0 top-0 h-[200px] bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_8%,transparent),transparent_60%)]",
+  ambientGradient: "hidden",
   content: (isWorkspace: boolean) =>
     cn(
       "relative",
@@ -24,7 +23,7 @@ export const accountLayoutStyles = {
     cn(
       "h-auto min-h-0 max-h-none gap-2 px-3.5 py-2 text-body-sm",
       selected
-        ? "border-line-strong bg-paper text-brand shadow-[inset_0_-2px_0_0_var(--brand)] hover:bg-brand-subtle/40 hover:text-brand"
+        ? "border-brand/40 bg-brand-subtle font-semibold text-brand hover:bg-brand-subtle hover:text-brand"
         : "border-line text-ink-muted hover:border-ink/25 hover:text-ink",
     ),
   layoutGrid: (isWorkspace: boolean) =>
@@ -33,13 +32,13 @@ export const accountLayoutStyles = {
       : "grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10",
   desktopAside: "hidden lg:block",
   desktopNav:
-    "sticky top-24 isolate border border-line bg-paper shadow-elevation-1",
-  desktopNavList: "divide-y divide-line",
+    "sticky top-24 isolate border border-line bg-surface p-1.5 shadow-elevation-1 rounded-lg",
+  desktopNavList: "space-y-0.5",
   desktopNavButton: (selected: boolean) =>
     cn(
-      "h-auto min-h-0 max-h-none w-full items-start justify-start gap-3 whitespace-normal rounded-none px-4 py-3.5 text-left font-normal leading-normal",
+      "h-auto min-h-0 max-h-none w-full items-start justify-start gap-3 whitespace-normal rounded-md px-3 py-2.5 text-left font-normal leading-normal",
       selected
-        ? "bg-paper shadow-[inset_3px_0_0_0_var(--brand)] hover:bg-brand-subtle/40"
+        ? "bg-brand-subtle hover:bg-brand-subtle"
         : "hover:bg-brand-subtle/40",
     ),
   desktopNavIcon: (selected: boolean) =>
@@ -50,7 +49,7 @@ export const accountLayoutStyles = {
       selected ? "text-ink" : "text-ink-muted",
     ),
   desktopNavDescription:
-    "mt-0.5 block text-[0.75rem] leading-snug text-ink-faint",
+    "mt-0.5 block text-caption leading-snug text-ink-faint",
   mainColumn: "min-w-0",
   mobileActiveHeader: "mb-5 max-sm:mb-3 lg:hidden",
   mobileActiveDescription: "mt-1 text-[0.875rem] text-ink-muted",

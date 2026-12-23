@@ -144,7 +144,7 @@ export function VendorPackingSlipDialog({
                     </a>
                     {item.variantAttributes &&
                       Object.keys(item.variantAttributes).length > 0 && (
-                        <p className="text-[11px] text-ink-muted">
+                        <p className="text-caption text-ink-muted">
                           {Object.entries(item.variantAttributes)
                             .map(([k, v]) => `${k}: ${v}`)
                             .join(" • ")}
@@ -170,7 +170,7 @@ export function VendorPackingSlipDialog({
           </div>
         </div>
       </ViewDetailsDialog>
-      <span className="text-[11px] text-ink-muted">
+      <span className="text-caption text-ink-muted">
         {itemCount} {itemCount === 1 ? "unit" : "units"}
       </span>
     </div>

@@ -44,12 +44,11 @@ export const customerContentStyles = {
   quotedBlock:
     "space-y-1 rounded-lg border border-line/70 bg-surface-raised/60 px-3 py-2.5",
   quotedHeader:
-    "flex items-center gap-1.5 text-caption font-semibold uppercase tracking-wide text-ink-muted",
+    "flex items-center gap-1.5 text-caption font-semibold text-ink-muted",
   quotedIcon: "size-3.5 shrink-0 text-brand",
   quotedText:
     "whitespace-pre-line break-words [overflow-wrap:anywhere] text-body-sm leading-relaxed text-ink-muted",
-  sellerReplyBlock:
-    "space-y-1 rounded-r-lg border-l-2 border-brand/60 bg-surface-raised/60 px-3 py-2.5",
+  sellerReplyBlock: "space-y-1 rounded-lg bg-line/30 px-3 py-2.5",
   flagBanner:
     "flex items-start gap-2 rounded-lg border border-danger/30 bg-danger-subtle/50 px-3 py-2 text-caption text-danger",
   flagIcon: "mt-0.5 size-3.5 shrink-0",

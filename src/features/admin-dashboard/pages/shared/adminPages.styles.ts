@@ -26,7 +26,7 @@ export const adminPagesStyles = {
   tabsListStrong:
     "flex h-auto w-full flex-wrap justify-start gap-1 rounded-md border border-line-strong bg-paper p-1",
   tabTriggerBrand:
-    "rounded-sm px-4 py-2.5 text-body-sm text-ink-muted hover:text-ink data-[state=active]:bg-brand data-[state=active]:text-on-brand data-[state=active]:shadow-none",
+    "rounded-sm px-4 py-2.5 text-body-sm text-ink-muted hover:text-ink data-[state=active]:bg-surface data-[state=active]:font-semibold data-[state=active]:text-ink data-[state=active]:shadow-none",
   formStack: "space-y-8",
   colSpan2: "sm:col-span-2",
   backLink:
@@ -34,7 +34,8 @@ export const adminPagesStyles = {
   inlineLink: "underline hover:text-ink",
   borderBottomRow:
     "flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4",
-  borderBoxEmpty: "border border-line bg-surface-raised px-5 py-10 text-center",
+  borderBoxEmpty:
+    "border border-line bg-surface-raised px-5 py-10 text-center rounded-lg",
   skeletonPy4: "space-y-3 py-4",
   skeletonH32: "h-32 w-full rounded-md",
   skeletonH28: "h-28 w-full rounded-md",

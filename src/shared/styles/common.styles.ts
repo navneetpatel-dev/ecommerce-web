@@ -8,26 +8,27 @@ import { cn } from "@/shared/utils/dom/cn";
  */
 
 /** Bordered surface panel (the standard card body treatment). */
-export const PANEL_SURFACE = "border border-line bg-surface";
+export const PANEL_SURFACE = "rounded-lg border border-line bg-surface";
 
 /** Elevated bordered panel (raised surface variant). */
-export const PANEL_SURFACE_RAISED = "border border-line bg-surface-raised";
+export const PANEL_SURFACE_RAISED =
+  "rounded-lg border border-line bg-surface-raised";
 
 /** Elevated bordered panel with standard soft elevation shadow. */
 export const PANEL_ELEVATED =
-  "border border-line bg-surface shadow-elevation-1";
+  "border border-line bg-surface shadow-elevation-1 rounded-lg";
 
 /** Card or panel header with subtle background. */
 export const PANEL_HEADER =
-  "border-b border-line bg-paper/55 px-5 py-4 md:px-6";
+  "rounded-t-lg border-b border-line px-5 py-4 md:px-6";
 
 /** Compact panel header. */
 export const PANEL_HEADER_COMPACT =
-  "border-b border-line bg-paper/55 px-5 py-3.5";
+  "rounded-t-lg border-b border-line px-5 py-3.5";
 
 /** Centered empty state panel. */
 export const PANEL_EMPTY_STATE =
-  "border border-line bg-surface-raised px-5 py-10 text-center";
+  "border border-line bg-surface-raised px-5 py-10 text-center rounded-lg";
 
 /** Dashed border shell (dropzone / placeholder). */
 export const PANEL_DASHED = "border border-dashed border-line bg-paper/50";
@@ -54,11 +55,10 @@ export const MIN_W_ZERO_FLEX_1 = "min-w-0 flex-1";
 export const HEADING_PRESET = "font-semibold tracking-tight text-ink";
 
 /** Subheading / card title preset. */
-export const TEXT_H2_HEADING = "text-[1.375rem] font-semibold text-ink";
+export const TEXT_H2_HEADING = "text-h2 font-semibold text-ink";
 
 /** Smaller section heading. */
-export const TEXT_H3_SUBHEADING =
-  "font-display text-[1.125rem] font-semibold text-ink";
+export const TEXT_H3_SUBHEADING = "font-display text-h3 font-semibold text-ink";
 
 /** Large display heading. */
 export const TEXT_H1_DISPLAY =
@@ -102,8 +102,7 @@ export const STOREFRONT_PAGE_WRAPPER_COMPACT =
   "storefront-container relative py-6 md:py-8";
 
 /** Top ambient radial glow background. */
-export const HERO_RADIAL_BG =
-  "pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_at_top,_color-mix(in_srgb,var(--brand)_14%,transparent),transparent_60%)]";
+export const HERO_RADIAL_BG = "hidden";
 
 /** Split layout with main column and sticky aside. */
 export const STOREFRONT_SPLIT_LAYOUT =
@@ -116,7 +115,7 @@ export const STOREFRONT_SPLIT_ASIDE =
  * Eyebrow label tracking preset — the repeated uppercase tracking fragment.
  * Pair with a size (`text-body-sm`…) and color (`text-ink-muted`…) class.
  */
-export const EYEBROW_TRACKING = "font-semibold uppercase tracking-[0.08em]";
+export const EYEBROW_TRACKING = "font-semibold";
 
 /** Empty/loading-state centered column. */
 export const STATE_STACK_CENTER =

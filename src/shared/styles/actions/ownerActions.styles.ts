@@ -6,6 +6,6 @@ export const ownerActionsStyles = {
   danger: "hover:bg-danger-subtle hover:text-danger",
   icon: "h-4 w-4 shrink-0",
   /** Inside a metadata line (Q&A): same look, less height. */
-  compact: "h-7 gap-1 px-2 text-[0.8125rem]",
+  compact: "h-7 gap-1 px-2 text-body-sm",
   compactIcon: "h-3.5 w-3.5",
 } as const;

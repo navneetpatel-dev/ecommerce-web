@@ -128,7 +128,7 @@ export function InlineStatusDropdown({
         onClick={(e) => e.stopPropagation()}
         className="w-48 p-1.5 space-y-0.5 z-50 bg-surface-raised border-line shadow-elevation-2"
       >
-        <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+        <p className="px-2 py-1 text-caption font-semibold text-ink-muted">
           Update status
         </p>
         {options.map((opt) => {
@@ -157,7 +157,7 @@ export function InlineStatusDropdown({
               />
               <span className="flex-1 truncate">{opt.label}</span>
               {isSelected ? (
-                <span className="text-[10px] font-mono text-brand">✓</span>
+                <span className="text-caption font-mono text-brand">✓</span>
               ) : null}
             </button>
           );

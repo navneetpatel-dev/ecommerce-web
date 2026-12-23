@@ -42,11 +42,13 @@ export function ProductCategoryMetrics({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {metrics.map((m) => (
             <div key={m.label} className={productDetailSectionStyles.value}>
-              <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+              <div className="flex items-center gap-1 text-caption font-semibold text-ink-muted">
                 <m.Icon className="size-3" />
                 <span>{m.label}</span>
               </div>
-              <p className="text-xs text-ink font-mono font-bold">{m.val}</p>
+              <p className="text-caption text-ink font-mono font-bold">
+                {m.val}
+              </p>
             </div>
           ))}
         </div>
@@ -54,7 +56,7 @@ export function ProductCategoryMetrics({
 
       {secondaryCategories.length > 0 && (
         <div className="space-y-1.5 pt-1">
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+          <span className="text-caption font-semibold text-ink-muted">
             Secondary & Cross-Listed Categories
           </span>
           <div className="flex flex-wrap gap-1.5">
@@ -72,7 +74,7 @@ export function ProductCategoryMetrics({
                       preview: sc as unknown as Record<string, unknown>,
                     })
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface text-[11px] font-medium text-ink-muted border border-line hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface text-caption font-medium text-ink-muted border border-line hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all cursor-pointer"
                 >
                   <span>{scName}</span>
                 </button>

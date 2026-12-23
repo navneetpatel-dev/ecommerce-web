@@ -5,7 +5,7 @@ export const PAYMENT_METHOD_OPTION_STYLES = {
     cn(
       "h-auto min-h-11 max-h-none w-full items-start gap-4 whitespace-normal px-4 py-4 text-left font-normal leading-normal",
       selected
-        ? "border-brand bg-brand-subtle shadow-[inset_3px_0_0_0_var(--brand)] hover:bg-brand-subtle hover:text-ink"
+        ? "border-brand bg-brand-subtle ring-1 ring-brand hover:bg-brand-subtle hover:text-ink"
         : "border-line-strong hover:border-brand",
     ),
   iconWrapper: (selected: boolean) =>

@@ -6,7 +6,7 @@ export const categoryMegaMenuStyles = {
   header:
     "flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper/50 px-4 py-3.5 sm:px-5",
   headerTitle: "text-[0.875rem] font-semibold text-ink",
-  headerSubtitle: "mt-0.5 text-[0.75rem] text-ink-muted",
+  headerSubtitle: "mt-0.5 text-caption text-ink-muted",
   headerAllCategoriesLink:
     "inline-flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-body-sm font-medium text-brand transition-colors hover:border-brand/30 hover:bg-brand-subtle",
   headerArrowIcon: "h-3 w-3",
@@ -15,13 +15,12 @@ export const categoryMegaMenuStyles = {
     "max-h-[min(62vh,520px)] overflow-y-auto overscroll-contain p-3 sm:p-4",
   emptyText: "px-2 py-10 text-center text-body text-ink-muted",
   tilesGrid: "grid gap-3 sm:grid-cols-2 xl:grid-cols-3",
-  aside:
-    "border-t border-line bg-gradient-to-br from-brand-subtle via-paper to-surface p-5 lg:border-l lg:border-t-0",
+  aside: "border-t border-line bg-paper p-5 lg:border-l lg:border-t-0",
   asideContent: "flex h-full flex-col justify-between gap-5",
   sparklesBadge:
     "inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand/10 text-brand",
   sparklesIcon: "h-4 w-4",
-  asideTitle: "mt-3 font-display text-[1.125rem] leading-snug text-ink",
+  asideTitle: "mt-3 font-display text-h3 leading-snug text-ink",
   asideSubtitle: "mt-1.5 text-body-sm leading-relaxed text-ink-muted",
   asideCta:
     "inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brand px-4 py-2.5 text-body-sm font-semibold text-on-brand transition-colors hover:bg-brand-hover sm:w-auto",
@@ -44,14 +43,14 @@ export const categoryMegaMenuStyles = {
     "truncate text-[0.875rem] font-semibold text-ink transition-colors group-hover/tile:text-brand",
   tileArrowIcon:
     "h-3.5 w-3.5 shrink-0 text-ink-faint opacity-0 transition-all group-hover/tile:translate-x-0.5 group-hover/tile:-translate-y-0.5 group-hover/tile:opacity-100 group-hover/tile:text-brand",
-  tileChildCount: "mt-0.5 block text-[0.6875rem] text-ink-faint",
+  tileChildCount: "mt-0.5 block text-caption text-ink-faint",
   childrenList: "flex flex-wrap gap-1.5",
   childPill: cn(
     "inline-flex max-w-full items-center rounded-full border border-line bg-surface px-2.5 py-1",
-    "text-[0.6875rem] font-medium text-ink-muted transition-colors",
+    "text-caption font-medium text-ink-muted transition-colors",
     "hover:border-brand/25 hover:bg-brand-subtle hover:text-brand",
   ),
   childPillName: "truncate",
   moreChildrenLink:
-    "inline-flex items-center rounded-full px-2 py-1 text-[0.6875rem] font-medium text-brand hover:underline",
+    "inline-flex items-center rounded-full px-2 py-1 text-caption font-medium text-brand hover:underline",
 } as const;

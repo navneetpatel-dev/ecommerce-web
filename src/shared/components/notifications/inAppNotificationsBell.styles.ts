@@ -19,7 +19,7 @@ export const inAppNotificationsBellStyles = {
     "whitespace-pre-line text-caption text-ink-muted max-sm:[overflow-wrap:anywhere] sm:line-clamp-3",
   itemFooter:
     "flex items-center justify-between pt-1 max-sm:flex-wrap max-sm:gap-x-2",
-  date: "text-[10px] text-ink-muted max-sm:text-caption",
+  date: "text-caption text-ink-muted max-sm:text-caption",
   link: "text-caption font-medium text-brand hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:[overflow-wrap:anywhere]",
   trigger: `relative inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink transition-colors ${HOVER_ON_SURFACE}`,
 } as const;

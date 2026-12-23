@@ -3,7 +3,7 @@ import { adminRecordStyles as record } from "./adminRecord.styles";
 
 export const vendorPerformanceStyles = {
   metrics: "grid grid-cols-2 gap-3 md:grid-cols-4",
-  metric: "min-w-0 space-y-1 border border-line bg-paper p-3",
+  metric: "min-w-0 space-y-1 border border-line bg-paper p-3 rounded-lg",
   metricLabel: "text-caption text-ink-muted",
   metricValue: "text-h3 font-semibold text-ink tabular-nums",
   metricNote: "text-caption text-ink-muted",

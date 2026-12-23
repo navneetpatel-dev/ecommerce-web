@@ -10,7 +10,7 @@ import { buttonStyles } from "../../styles/ui/button.styles";
 const buttonVariants = cva(
   [
     "inline-flex box-border items-center justify-center gap-2 overflow-hidden",
-    "whitespace-nowrap font-medium leading-none transition-colors cursor-pointer",
+    "whitespace-nowrap font-semibold leading-none transition-colors cursor-pointer",
     "touch-manipulation outline-none",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
@@ -27,9 +27,9 @@ const buttonVariants = cva(
           "border border-transparent bg-danger text-paper hover:bg-danger/90",
         /** Stronger edge so outline reads equal height to solid fills in dark mode. */
         outline:
-          "border border-line-strong bg-surface text-ink hover:bg-brand-subtle hover:text-ink",
+          "border border-line-strong/50 bg-surface text-ink hover:border-line-strong hover:bg-brand-subtle hover:text-ink",
         secondary:
-          "border border-line-strong bg-surface text-ink hover:bg-brand-subtle",
+          "border border-line-strong/50 bg-surface text-ink hover:bg-brand-subtle",
         ghost: "border border-transparent hover:bg-brand-subtle hover:text-ink",
         link: "border border-transparent text-brand underline-offset-4 hover:underline",
       },

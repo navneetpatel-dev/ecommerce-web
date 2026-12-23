@@ -53,7 +53,7 @@ export const bottomSheetViewStyles = {
   handleWrap: "flex items-center justify-center pt-3 pb-1",
   handle: "h-1 w-10 rounded-full bg-line",
   header: "flex items-center justify-between border-b border-line px-4 py-3",
-  title: "text-[1.125rem] font-semibold text-ink",
+  title: "text-h3 font-semibold text-ink",
   closeButton: "ml-auto",
   content: "flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4",
   footer:
@@ -73,8 +73,8 @@ export const recordDetailDialogStyles = {
     "flex size-10 items-center justify-center rounded-xl bg-brand/10 text-brand shrink-0 ring-1 ring-brand/20",
   badgeRow: "mt-3 flex flex-wrap items-center gap-2",
   referenceBadge:
-    "inline-flex items-center gap-1.5 rounded-md border border-line/80 bg-paper/90 px-2 py-0.5 text-[11px] font-mono font-medium text-ink",
-  dateBadge: "inline-flex items-center gap-1 text-[11px] text-ink-muted",
+    "inline-flex items-center gap-1.5 rounded-md border border-line/80 bg-paper/90 px-2 py-0.5 text-caption font-mono font-medium text-ink",
+  dateBadge: "inline-flex items-center gap-1 text-caption text-ink-muted",
   scrollBody:
     "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-7 sm:py-6 space-y-6",
   footer:
@@ -83,7 +83,7 @@ export const recordDetailDialogStyles = {
   list: "space-y-4",
   fieldRow: "flex min-w-0 flex-col gap-1 border-b border-line/50 py-3",
   fieldLabel:
-    "text-[10px] font-semibold uppercase tracking-wider text-ink-muted max-sm:[overflow-wrap:anywhere] sm:truncate",
+    "text-caption font-semibold text-ink-muted max-sm:[overflow-wrap:anywhere] sm:truncate",
   fieldValue: "min-w-0 text-body-sm font-medium text-ink break-words",
   pre: "max-h-48 overflow-auto rounded-lg border border-line bg-paper px-3 py-2 font-mono text-caption leading-relaxed text-ink whitespace-pre-wrap break-words",
   stringVal: "min-w-0 whitespace-pre-wrap break-words [overflow-wrap:anywhere]",

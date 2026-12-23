@@ -86,10 +86,10 @@ export function RecordDetailListView({
       <section data-dialog-section="surface" className="space-y-2.5">
         {title && (
           <div className="flex items-center justify-between pb-2 border-b border-line/60">
-            <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+            <span className="text-caption font-semibold text-ink-muted">
               {title}
             </span>
-            <span className="text-[11px] font-mono text-ink-muted">
+            <span className="text-caption font-mono text-ink-muted">
               {items.length}
             </span>
           </div>
@@ -144,11 +144,11 @@ export function RecordDetailListView({
     >
       {title && (
         <div className="flex items-center justify-between pb-2 border-b border-line/60">
-          <div className="flex items-center gap-2 text-ink-muted font-semibold text-xs uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-ink-muted font-semibold text-caption">
             <Package className="size-3.5 text-brand" aria-hidden />
             <span>{title}</span>
           </div>
-          <span className="text-[11px] font-mono text-ink-muted">
+          <span className="text-caption font-mono text-ink-muted">
             {items.length} {items.length === 1 ? "item" : "items"}
           </span>
         </div>

@@ -25,6 +25,6 @@ export const adminTaxStyles = {
   lookupBody: "text-body-sm text-ink-muted",
   lookupResult:
     "flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-line/60 bg-paper/50 px-3 py-2 text-body-sm text-ink",
-  lookupRate: "text-[1.125rem] font-semibold tabular-nums text-brand",
+  lookupRate: "text-h3 font-semibold tabular-nums text-brand",
   filterGrid: filterFieldGridStyles.three,
 } as const;

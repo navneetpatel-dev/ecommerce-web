@@ -10,7 +10,7 @@ export const ticketDetailsPanelStyles = {
   valText: "min-w-0 max-sm:[overflow-wrap:anywhere] text-ink",
   valTruncated: "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-ink",
   valMono:
-    "min-w-0 max-sm:[overflow-wrap:anywhere] font-mono text-[0.75rem] text-ink",
+    "min-w-0 max-sm:[overflow-wrap:anywhere] font-mono text-caption text-ink",
   sectionDivided: "border-t border-line/60 pt-4",
   requestText:
     "mt-2 whitespace-pre-wrap text-body-sm leading-relaxed text-ink-muted",

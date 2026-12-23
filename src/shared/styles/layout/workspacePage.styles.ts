@@ -1,5 +1,5 @@
 export const workspacePageStyles = {
-  pageStack: "min-w-0 space-y-3 sm:space-y-4 lg:space-y-5",
+  pageStack: "min-w-0 space-y-4 sm:space-y-5 lg:space-y-6",
   headerRow: "flex items-center justify-between gap-3 max-sm:flex-wrap",
   headerCopy: "min-w-0 space-y-1",
   title:

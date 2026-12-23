@@ -23,6 +23,6 @@ export const dialogStyles = {
     "px-4 sm:px-7 gap-5 sm:gap-6 [--dialog-pad:1rem] sm:[--dialog-pad:1.75rem]",
   header: "flex flex-col space-y-1.5 text-left",
   footer: "dialog-footer",
-  title: "text-[1.375rem] font-semibold leading-tight tracking-tight",
+  title: "text-h2 font-semibold leading-tight tracking-tight",
   description: "text-body-sm text-ink-muted",
 } as const;

@@ -80,18 +80,18 @@ export function CategoryDetailModal({
           </div>
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand">
+              <span className="inline-flex items-center gap-1 text-caption font-semibold text-brand">
                 <FolderTree className="size-3.5" /> Category
               </span>
               {status && <StatusBadge status={status} />}
               {isLoading && (
-                <span className="text-[11px] text-ink-muted">
+                <span className="text-caption text-ink-muted">
                   Refreshing...
                 </span>
               )}
             </div>
             {parentName && (
-              <div className="flex items-center gap-1 text-xs text-ink-muted">
+              <div className="flex items-center gap-1 text-caption text-ink-muted">
                 {parentId && onSelectCategory ? (
                   <button
                     type="button"
@@ -113,7 +113,7 @@ export function CategoryDetailModal({
               </div>
             )}
             {slug && (
-              <div className="flex items-center gap-1.5 font-mono text-xs text-ink-muted">
+              <div className="flex items-center gap-1.5 font-mono text-caption text-ink-muted">
                 <span>slug: {slug}</span>
                 <RecordDetailCopyButton
                   value={slug}
@@ -142,7 +142,7 @@ export function CategoryDetailModal({
             href={`${PATHS.admin.products}?tab=all&categoryId=${categoryId}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-xs font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all"
           >
             <span>Filter Products in Category</span>
             <ExternalLink className="size-3.5" />
@@ -152,7 +152,7 @@ export function CategoryDetailModal({
           href={`${PATHS.admin.categories}?search=${encodeURIComponent(name)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-xs font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all"
         >
           <span>Open Categories Manager</span>
           <ExternalLink className="size-3.5" />

@@ -18,11 +18,11 @@ export function RecordDetailIdList({ title, items }: RecordDetailIdListProps) {
     <section className="space-y-2.5">
       {title && (
         <div className="flex items-center justify-between pb-2 border-b border-line/60">
-          <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          <span className="text-caption font-semibold text-ink-muted">
             {title}
           </span>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono text-ink-muted">
+            <span className="text-caption font-mono text-ink-muted">
               {items.length}
             </span>
             {items.length > 1 && (
@@ -39,11 +39,11 @@ export function RecordDetailIdList({ title, items }: RecordDetailIdListProps) {
         {visible.map((id, idx) => (
           <div
             key={`${id}-${idx}`}
-            className="flex items-center justify-between gap-3 py-2 text-xs"
+            className="flex items-center justify-between gap-3 py-2 text-caption"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               {items.length > 1 && (
-                <span className="text-[11px] font-mono text-ink-muted w-6 shrink-0">
+                <span className="text-caption font-mono text-ink-muted w-6 shrink-0">
                   #{idx + 1}
                 </span>
               )}
