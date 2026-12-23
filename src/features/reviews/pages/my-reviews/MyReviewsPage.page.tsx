@@ -7,6 +7,7 @@ import { Skeleton } from "@/shared/components/ui/skeleton";
 import { Button } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
 import { CustomerListExport } from "@/shared/components/DataTable/CustomerListExport.component";
+import { workspacePageStyles } from "@/shared/styles/layout/workspacePage.styles";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { LABELS } from "@/shared/constants/labels";
 import { QueryErrorAlert } from "@/shared/components/notices/QueryErrorAlert.component";
@@ -73,7 +74,7 @@ export function MyReviewsPage() {
             <h1 className={styles.title}>{LABELS.myReviewsTitle}</h1>
             <p className={styles.subtitle}>{LABELS.myReviewsSubtitle}</p>
           </div>
-          <ButtonGroup>
+          <ButtonGroup className={workspacePageStyles.headerActionsPair}>
             <CustomerListExport
               columns={customerReviewExportColumns}
               filename="my-reviews"

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/shared/components/ui/button";
 import { FormError } from "@/shared/components/forms/FormError.component";
+import { StateIllustration } from "@/shared/components/system/StateIllustration.component";
 import { LABELS } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { newsletterConfirmViewStyles as styles } from "../../styles/newsletter/newsletterConfirmView.styles";
@@ -27,6 +28,7 @@ export function NewsletterConfirmView({
   return (
     <div className={styles.container}>
       <div className={styles.content}>
+        <StateIllustration variant={isDone ? "mailDone" : "mail"} />
         <h1 className={styles.heading}>{heading}</h1>
         {isDone ? (
           <p className={styles.body} role="status">

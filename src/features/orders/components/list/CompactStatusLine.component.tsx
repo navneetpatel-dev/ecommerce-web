@@ -25,14 +25,10 @@ export const CompactStatusLine = memo(function CompactStatusLine({
 
   return (
     <div className={ORDER_STATUS_GROUP_STYLES.compactLine}>
-      <span
-        className={ORDER_STATUS_GROUP_STYLES.compactField}
-        title={`${field}: ${label}`}
-      >
-        {field}
-      </span>
+      <span className={ORDER_STATUS_GROUP_STYLES.hiddenLabel}>{field}</span>
       <span
         className={ORDER_STATUS_GROUP_STYLES.compactValue(TONE_CLASS[tone])}
+        title={`${field}: ${label}`}
       >
         <span
           className={ORDER_STATUS_GROUP_STYLES.compactDot(DOT_CLASS[tone])}

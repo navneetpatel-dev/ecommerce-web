@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
 import { LABELS } from "@/shared/constants/labels";
 import { isBlankTableValue } from "@/shared/utils/formatting/isBlankTableValue";
 import { CURRENCY_SYMBOL } from "@/shared/utils/formatting/orderFormat";
@@ -19,6 +19,8 @@ export interface ResolvedTableCardField {
   layout: TableCardFieldLayout;
   content: ReactNode;
   status?: string;
+  /** A chip whose words already say what it is, so its label is not shown. */
+  selfExplanatory?: boolean;
   className?: string;
   valueClassName?: string;
 }
@@ -26,6 +28,12 @@ export interface ResolvedTableCardField {
 const WIDE_FIELD =
   /description|reason|notes?|summary|message|comment|address|url|evidence|photos?|items|details|subject|preview|path|content/i;
 const STATUS_FIELD = /status$|^(priority|severity|stockLevel)$/i;
+/**
+ * Chips that read on their own ("Delivered", "Paid", "Low"). Refund, dispute and delivery
+ * chips keep their label: beside a status chip, "Pending" alone would not say what is pending.
+ */
+const SELF_EXPLANATORY_FIELD =
+  /^(status|state|orderStatus|paymentStatus|priority|severity|level|stockLevel)$/i;
 const METRIC_FIELD =
   /amount|balance|subtotal|total|quantity|commission|revenue|price|rate|count|percent|threshold|points|margin|units|^stock$|^lowStockAt$|^gmv$|^p75$|^samples$/i;
 const NUMBER_WITH_UNIT = /^[+−-]?\d[\d,.]*\s*(?:%|pts)$/u;
@@ -78,11 +86,18 @@ export function resolveTableCardField<T>(
         : value
       : undefined;
 
+  const fieldKey = columnFieldKey(column).split(".").at(-1) ?? column.id;
+  const isChip =
+    typeof rawValue !== "number" &&
+    (status !== undefined || isValidElement(value));
+
   return {
     id: column.id,
     label,
     layout,
     status,
+    selfExplanatory:
+      layout === "status" && isChip && SELF_EXPLANATORY_FIELD.test(fieldKey),
     content: renderCellContent(mobileColumn, value, row),
     className: column.mobileRowClassName,
     valueClassName: column.className,

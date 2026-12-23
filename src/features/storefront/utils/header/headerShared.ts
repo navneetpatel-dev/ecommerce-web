@@ -1,8 +1,7 @@
 export const HEADER_ICON_BTN = "relative !overflow-visible [&_svg]:!size-5";
 
-/** Phones lay out the icon and amount together. The desktop badge overhangs. */
-export const HEADER_WALLET_BTN =
-  "max-sm:w-auto max-sm:min-w-11 max-sm:px-0 sm:mr-4";
+/** The balance pill ("5K") is wider than a count, so it gets a little more room. */
+export const HEADER_WALLET_BTN = "sm:mr-2";
 
 /**
  * Box geometry of the account menu trigger, shared with its skeleton so the two

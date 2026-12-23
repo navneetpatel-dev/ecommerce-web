@@ -18,6 +18,8 @@ const COPY: UnsubscribeCopy = {
   failed: stockAlertsLabels.cancelFailed,
   linkLabel: stockAlertsLabels.cancelGoShopping,
   linkHref: PATHS.products,
+  illustration: "bellOff",
+  doneIllustration: "bellDone",
 };
 
 export function CancelStockAlertPage() {

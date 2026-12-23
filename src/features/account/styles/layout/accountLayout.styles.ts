@@ -17,11 +17,12 @@ export const accountLayoutStyles = {
   mobileBack:
     "mb-5 max-sm:mb-2 inline-flex min-h-11 items-center gap-1 text-body-sm font-medium text-brand lg:hidden",
   workspaceNavContainer: "mb-6 flex flex-wrap gap-1 border-b border-line pb-3",
-  workspaceNavList: "flex flex-wrap gap-1",
+  workspaceNavList:
+    "flex flex-wrap gap-1 max-sm:grid max-sm:w-full max-sm:grid-cols-4",
   workspaceActiveHeader: "mb-5",
   mobileNavButton: (selected: boolean) =>
     cn(
-      "h-auto min-h-0 max-h-none gap-2 px-3.5 py-2 text-body-sm",
+      "h-auto min-h-0 max-h-none gap-2 px-3.5 py-2 text-body-sm max-sm:min-h-14 max-sm:w-full max-sm:min-w-0 max-sm:flex-col max-sm:gap-1.5 max-sm:whitespace-normal max-sm:px-0.5 max-sm:text-center max-sm:text-caption max-sm:leading-tight",
       selected
         ? "border-brand/40 bg-brand-subtle font-semibold text-brand hover:bg-brand-subtle hover:text-brand"
         : "border-line text-ink-muted hover:border-ink/25 hover:text-ink",

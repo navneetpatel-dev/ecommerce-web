@@ -18,8 +18,9 @@ export const productSubPageStyles = {
   title:
     "mt-1 font-display text-[1.5rem] leading-tight tracking-tight text-ink text-balance sm:text-[1.875rem]",
   toolbar:
-    "flex flex-col gap-4 border-b border-line pb-4 md:flex-row md:items-center md:justify-between",
-  toolbarFilters: "flex flex-wrap items-center gap-2",
+    "flex flex-col gap-4 border-b border-line pb-4 max-sm:grid max-sm:grid-cols-2 max-sm:gap-2 md:flex-row md:items-center md:justify-between",
+  toolbarFilters:
+    "flex flex-wrap items-center gap-2 max-sm:contents max-sm:[&>[role=group]]:col-span-full",
   resultRow: "flex min-h-11 flex-wrap items-center justify-between gap-2 pt-4",
   resultText: "text-body-sm text-ink-muted",
   clearButton: "h-8 max-sm:min-h-11 px-2 text-body-sm",

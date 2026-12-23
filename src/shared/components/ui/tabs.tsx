@@ -9,7 +9,7 @@ import { useTabListScroll } from "@/shared/hooks/ui/useTabListScroll.hook";
 const Tabs = TabsPrimitive.Root;
 
 const SCROLL_BTN_CLASS =
-  "inline-flex size-7 max-sm:size-11 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface-raised text-ink shadow-xs transition-colors hover:border-brand/50 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "inline-flex size-7 max-sm:hidden shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface-raised text-ink shadow-xs transition-colors hover:border-brand/50 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 function assignRef<T>(ref: React.ForwardedRef<T>, value: T | null) {
   if (typeof ref === "function") {
@@ -48,6 +48,8 @@ const TabsList = React.forwardRef<
       ) : null}
       <TabsPrimitive.List
         ref={setRefs}
+        data-scroll-start={canScrollLeft || undefined}
+        data-scroll-end={canScrollRight || undefined}
         className={cn(
           "scrollbar-none inline-flex min-h-10 min-w-0 max-w-full items-center justify-start overflow-x-auto overflow-y-hidden overscroll-x-contain text-body-sm text-ink-muted border-b border-line",
           className,

@@ -8,6 +8,7 @@ import { CustomerListExport } from "@/shared/components/DataTable/CustomerListEx
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
+import { workspacePageStyles } from "@/shared/styles/layout/workspacePage.styles";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { useMyTicketsInfinite } from "../../api/list/supportTickets.queries";
 import { supportTicketsApi } from "../../api/list/supportTickets.api";
@@ -61,7 +62,7 @@ function CustomerTicketsContent() {
             {LABELS.supportTicketsPageDescription}
           </p>
         </div>
-        <ButtonGroup>
+        <ButtonGroup className={workspacePageStyles.headerActionsPair}>
           <CustomerListExport
             columns={customerTicketExportColumns}
             filename="my-support-tickets"

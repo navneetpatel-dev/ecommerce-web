@@ -18,9 +18,9 @@ export const platformSettingsFormStyles = {
     "flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between",
   tabsRoot: "min-w-0",
   tabsList:
-    "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap max-sm:flex-wrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-md border border-line-strong bg-paper p-1",
+    "scrollbar-none flex min-h-10 w-full max-w-full flex-nowrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-fade-x rounded-lg border border-line bg-line/45 p-1",
   tabTrigger:
-    "group gap-1.5 rounded-sm border-0 border-b-0 px-3 py-1.5 text-body-sm text-ink-muted hover:text-ink data-[state=active]:bg-surface data-[state=active]:font-semibold data-[state=active]:text-ink data-[state=active]:hover:bg-brand-hover",
+    "group gap-1.5 rounded-sm border-0 border-b-0 px-3 py-1.5 text-body-sm text-ink-muted hover:text-ink data-[state=active]:bg-surface data-[state=active]:font-semibold data-[state=active]:text-ink data-[state=active]:hover:bg-surface",
   tabCountBadge:
     "inline-flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full px-1 text-[0.6875rem] font-bold leading-none bg-line-strong/60 text-ink-muted group-data-[state=active]:bg-paper group-data-[state=active]:text-brand",
   searchContainer: "relative w-full sm:w-64 sm:max-w-64 shrink-0",

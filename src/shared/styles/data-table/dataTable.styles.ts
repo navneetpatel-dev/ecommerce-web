@@ -40,7 +40,7 @@ export const dataTableDesktopStyles = {
 
 export const dataTableHeaderStyles = {
   container:
-    "group/table-header flex flex-wrap items-center justify-between gap-2 sm:gap-3 max-lg:has-[[data-compact-table-toolbar]]:grid max-lg:has-[[data-compact-table-toolbar]]:grid-cols-[minmax(0,1fr)_auto]",
+    "group/table-header relative flex flex-wrap items-center justify-between gap-2 sm:gap-3 max-lg:has-[[data-compact-table-toolbar]]:grid max-lg:has-[[data-compact-table-toolbar]]:grid-cols-[minmax(0,1fr)_auto]",
   resultCount: "min-w-0 text-body-sm text-ink-muted",
   summarySlot:
     "max-lg:group-has-[[data-compact-table-toolbar]]/table-header:order-2 max-lg:group-has-[[data-compact-table-toolbar]]/table-header:col-start-1 max-lg:group-has-[[data-compact-table-toolbar]]/table-header:mt-0",
@@ -52,11 +52,12 @@ export const dataTableHeaderStyles = {
   title:
     "font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl",
   buttonGroup:
-    "flex min-w-0 flex-wrap items-center justify-end gap-1.5 sm:gap-2 sm:shrink-0 max-lg:has-[[data-compact-table-toolbar]]:contents",
+    "ms-auto flex min-w-0 flex-wrap items-center justify-end gap-1.5 sm:gap-2 sm:shrink-0 max-lg:has-[[data-compact-table-toolbar]]:contents",
   compactToolbar: "contents",
   compactControls:
-    "order-1 col-span-full min-w-0 flex flex-wrap items-start gap-2 empty:hidden",
-  compactTools: "order-2 col-start-2 min-w-0 justify-self-end",
+    "order-1 col-span-full min-w-0 flex flex-wrap items-center gap-2 empty:hidden max-lg:group-not-has-[[data-table-result-summary]]/table-header:col-span-1",
+  compactTools:
+    "order-2 col-start-2 flex min-w-0 items-center gap-2 justify-self-end",
   moreButton: "h-11 shrink-0 gap-1.5 px-2.5 text-body-sm font-medium",
   moreIcon: "size-4 text-ink-muted",
   morePanel:

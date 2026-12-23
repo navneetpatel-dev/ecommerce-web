@@ -34,7 +34,7 @@ function AdminTicketsContent() {
   const query = useAdminTicketsInfinite(filters);
   const {
     items: tickets,
-    isPhone,
+    usesCards,
     filterClassName,
     listProps,
   } = useWorkspaceQueue(query, LABELS.ticketCouldNotLoad);
@@ -43,19 +43,17 @@ function AdminTicketsContent() {
 
   return (
     <div className={supportTicketsPagesStyles.adminPageStack}>
-      {!isPhone && filterControls}
+      <div className={supportTicketsPagesStyles.adminTitleStack}>
+        <h1 className={supportTicketsPagesStyles.titleHeading}>
+          {LABELS.supportTickets}
+        </h1>
+        <p className={supportTicketsPagesStyles.adminTitleDescription}>
+          {LABELS.ticketAdminQueueDescription}
+        </p>
+      </div>
+      {!usesCards && filterControls}
       <TicketList
-        mobileFilters={isPhone ? filterControls : undefined}
-        title={
-          <div className={supportTicketsPagesStyles.adminTitleStack}>
-            <h1 className={supportTicketsPagesStyles.titleHeading}>
-              {LABELS.supportTickets}
-            </h1>
-            <p className={supportTicketsPagesStyles.adminTitleDescription}>
-              {LABELS.ticketAdminQueueDescription}
-            </p>
-          </div>
-        }
+        mobileFilters={usesCards ? filterControls : undefined}
         tickets={tickets}
         detailHref={PATHS.admin.supportTicket}
         exportFilename="support-tickets"

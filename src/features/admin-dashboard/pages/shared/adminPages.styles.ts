@@ -1,3 +1,5 @@
+import { workspacePageStyles } from "@/shared/styles/layout/workspacePage.styles";
+
 export const adminPagesStyles = {
   pageRoot: "w-full min-w-0 space-y-5",
   stack6: "space-y-6",
@@ -5,7 +7,7 @@ export const adminPagesStyles = {
   stack4: "space-y-4",
   stack1: "space-y-1",
   headerRow: "flex flex-wrap items-center justify-between gap-3",
-  headerActions: "flex flex-wrap items-center gap-2",
+  headerActions: workspacePageStyles.headerActionsGrid,
   headerInfo: "min-w-0 space-y-1",
   pageHeadingLg: "font-display text-[1.5rem] tracking-tight text-ink",
   pageHeadingLgNormal: "font-display text-[1.5rem] text-ink",

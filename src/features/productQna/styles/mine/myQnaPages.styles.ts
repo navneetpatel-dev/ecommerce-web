@@ -1,9 +1,10 @@
 /** "My questions" / "My answers" — same shell as "Your reviews". */
 export const myQnaPagesStyles = {
   container: "storefront-container py-8 md:py-10",
-  header: "mb-6 max-w-2xl [&>:last-child:not(p)]:mt-4",
+  header:
+    "mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 [&>p]:col-span-full [&>p]:row-start-2 [&>:last-child:not(p)]:col-start-2 [&>:last-child:not(p)]:row-start-1",
   title: "font-display text-h1 text-ink md:text-[2rem]",
-  subtitle: "mt-2 text-body text-ink-muted",
+  subtitle: "mt-2 max-w-2xl text-body text-ink-muted",
   countText: "mb-3 text-body-sm text-ink-muted tabular-nums",
   skeletonStack: "space-y-3",
   skeleton: "h-28 w-full",

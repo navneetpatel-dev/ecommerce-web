@@ -879,6 +879,29 @@ html::-webkit-scrollbar-track {
   }
 }
 
+/* Phones swipe a tab row: the edge fades while there is more to reach on that side. */
+@media (width < 40rem) {
+  .scroll-fade-x {
+    --fade-start: 0px;
+    --fade-end: 0px;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)),
+      transparent
+    );
+  }
+
+  .scroll-fade-x[data-scroll-start] {
+    --fade-start: 1.75rem;
+  }
+
+  .scroll-fade-x[data-scroll-end] {
+    --fade-end: 1.75rem;
+  }
+}
+
 .scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;

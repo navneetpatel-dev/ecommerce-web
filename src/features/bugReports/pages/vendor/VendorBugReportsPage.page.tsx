@@ -38,7 +38,7 @@ function VendorBugReportsContent() {
   });
   const {
     items: reports,
-    isPhone,
+    usesCards,
     filterClassName,
     listProps,
   } = useWorkspaceQueue(query, LABELS.bugCouldNotLoad);
@@ -48,25 +48,23 @@ function VendorBugReportsContent() {
 
   return (
     <div className={styles.adminPageStack}>
-      {!isPhone && filterControls}
+      <header className={workspacePageStyles.headerRowInline}>
+        <div className={styles.adminTitleStack}>
+          <h1 className={styles.titleHeading}>{LABELS.bugReports}</h1>
+          <p className={styles.adminTitleDescription}>
+            {LABELS.bugReportsPageDescription}
+          </p>
+        </div>
+        <Button asChild size="sm" className={styles.vendorCreateButton}>
+          <Link href={PATHS.vendor.bugReportNew}>
+            <Plus aria-hidden />
+            {LABELS.reportABug}
+          </Link>
+        </Button>
+      </header>
+      {!usesCards && filterControls}
       <BugReportList
-        title={
-          <header className={workspacePageStyles.headerRow}>
-            <div className={styles.adminTitleStack}>
-              <h1 className={styles.titleHeading}>{LABELS.bugReports}</h1>
-              <p className={styles.adminTitleDescription}>
-                {LABELS.bugReportsPageDescription}
-              </p>
-            </div>
-            <Button asChild size="sm" className={styles.vendorCreateButton}>
-              <Link href={PATHS.vendor.bugReportNew}>
-                <Plus aria-hidden />
-                {LABELS.reportABug}
-              </Link>
-            </Button>
-          </header>
-        }
-        mobileFilters={isPhone ? filterControls : undefined}
+        mobileFilters={usesCards ? filterControls : undefined}
         reports={reports}
         detailHref={PATHS.vendor.bugReport}
         exportFilename="vendor-bug-reports"

@@ -1,8 +1,10 @@
+import { workspacePageStyles } from "@/shared/styles/layout/workspacePage.styles";
+
 export const adminCashbackOffersStyles = {
   root: "w-full min-w-0 space-y-5",
-  headerRow: "flex flex-wrap items-start justify-between gap-3",
+  headerRow: workspacePageStyles.headerRowInline,
   headerInfo: "min-w-0 space-y-1",
-  heading: "font-display text-xl font-semibold text-ink",
+  heading: workspacePageStyles.title,
   description: "max-w-2xl text-body-sm text-ink-muted",
   dialogContent: "max-w-2xl",
   form: "space-y-5",

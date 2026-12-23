@@ -20,9 +20,14 @@ export const tableRowActionsStyles = {
 } as const;
 
 export const mobileTableSortStyles = {
-  trigger: "w-auto min-w-0 max-w-full gap-2 px-2.5 text-body-sm lg:hidden",
+  trigger:
+    "w-auto min-w-0 max-w-full gap-2 px-2.5 text-body-sm lg:hidden [&>span]:mr-auto",
   compactTrigger:
-    "max-sm:h-11 max-sm:flex-1 max-sm:gap-1 max-sm:px-2 max-sm:[&>span:first-child]:truncate",
+    "max-sm:h-11 max-sm:flex-1 max-sm:gap-1.5 max-sm:px-3 max-sm:[&>span]:truncate",
+  /** Only the arrows show; the chosen order stays as the accessible value. */
+  iconTrigger:
+    "max-sm:size-11 max-sm:shrink-0 max-sm:justify-center max-sm:px-0 max-sm:[&>span]:sr-only max-sm:[&>svg:last-child]:hidden",
+  icon: "size-4 shrink-0 text-ink-muted",
   content: "lg:hidden",
 } as const;
 

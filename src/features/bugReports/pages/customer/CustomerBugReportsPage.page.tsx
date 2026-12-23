@@ -8,6 +8,7 @@ import { CustomerListExport } from "@/shared/components/DataTable/CustomerListEx
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { LABELS } from "@/shared/constants/labels";
 import { getApiErrorMessage } from "@/shared/utils/api-errors/apiErrorMessage";
+import { workspacePageStyles } from "@/shared/styles/layout/workspacePage.styles";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { SupportAuthGate } from "@/features/supportTickets";
 import { useMyBugReportsInfinite } from "../../api/list/bugReports.queries";
@@ -60,7 +61,7 @@ function CustomerBugReportsContent() {
             {LABELS.bugReportsPageDescription}
           </p>
         </div>
-        <ButtonGroup>
+        <ButtonGroup className={workspacePageStyles.headerActionsPair}>
           <CustomerListExport
             columns={customerBugExportColumns}
             filename="my-bug-reports"

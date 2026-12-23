@@ -33,7 +33,7 @@ export const tableCardStyles = {
   metrics:
     "grid min-w-0 grid-cols-1 gap-x-4 gap-y-2.5 @min-[15rem]/table-card:grid-cols-2 @min-[30rem]/table-card:grid-cols-3",
   section: "mt-2.5 border-t border-line/80 pt-2.5",
-  field: "min-w-0 [overflow-wrap:anywhere]",
+  field: "relative min-w-0 [overflow-wrap:anywhere]",
   inlineField: "flex flex-wrap items-baseline gap-x-2 gap-y-0.5",
   statusField: "items-center",
   content: "relative min-w-0",
@@ -48,6 +48,7 @@ export const tableCardStyles = {
   headerActionContents: "contents",
   wide: "col-span-full",
   label: "text-caption font-medium text-ink-muted",
+  hiddenLabel: "sr-only",
   value: "min-w-0 [overflow-wrap:anywhere] text-body-sm text-ink",
   metricValue: "font-semibold tabular-nums",
   dangerValue: "text-danger",
