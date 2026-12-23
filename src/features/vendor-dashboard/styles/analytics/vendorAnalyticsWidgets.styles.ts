@@ -1,5 +1,5 @@
 export const vendorSummaryGridStyles = {
-  grid: "grid grid-cols-2 md:grid-cols-4 gap-4",
+  grid: "grid auto-rows-fr grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4",
   revenueValue: "text-success",
 } as const;
 

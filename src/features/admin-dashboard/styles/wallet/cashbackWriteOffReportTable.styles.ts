@@ -6,11 +6,11 @@ export const cashbackWriteOffReportTableStyles = {
   summaryTitle: "font-display text-body font-semibold text-ink",
   metricGrid: "grid gap-3.5 sm:grid-cols-2",
   metricCard:
-    "@container rounded-lg border border-line bg-paper/50 p-4 transition duration-200 hover:border-line-strong hover:bg-brand-subtle/40",
+    "@container flex h-full flex-col rounded-lg border border-line bg-paper/50 p-4 transition duration-200 hover:border-line-strong hover:bg-brand-subtle/40",
   metricLabel: "text-caption font-medium text-ink-muted",
   metricValue: (variant?: "default" | "success" | "danger") =>
     cn(
-      "fit-figure mt-1.5 font-bold tabular-nums tracking-tight [--figure-max:1.25rem]",
+      "fit-figure mt-auto pt-1.5 font-bold tabular-nums tracking-tight [--figure-max:1.25rem]",
       variant === "success" && "text-success",
       variant === "danger" && "text-danger",
       variant === "default" && "text-ink",

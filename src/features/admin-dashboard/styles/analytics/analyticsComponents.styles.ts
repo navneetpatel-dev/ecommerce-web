@@ -1,11 +1,11 @@
 export const analyticsStyles = {
   // MetricCard
   metricCardBase:
-    "@container rounded-lg border border-line bg-paper/50 p-4 transition duration-200 hover:border-line-strong hover:bg-brand-subtle/40",
+    "@container flex h-full flex-col rounded-lg border border-line bg-paper/50 p-4 transition duration-200 hover:border-line-strong hover:bg-brand-subtle/40",
   metricCardHighlight: "border-brand/30 bg-brand/[0.04]",
   metricCardTitle: "text-caption font-medium text-ink-muted",
   metricCardValue:
-    "fit-figure mt-1.5 font-bold tabular-nums tracking-tight text-ink [--figure-max:1.25rem]",
+    "fit-figure mt-auto pt-1.5 font-bold tabular-nums tracking-tight text-ink [--figure-max:1.25rem]",
   metricCardValueHighlight: "text-brand",
 
   // AnalyticsMetricsGrid
@@ -66,7 +66,7 @@ export const analyticsStyles = {
   trendDanger: "text-danger",
   trendMuted: "text-ink-muted",
   metricCardContent: "@container flex flex-col gap-3 p-5",
-  metricHeader: "flex items-start justify-between gap-3",
+  metricHeader: "flex items-center justify-between gap-3",
   metricTitle: "text-body-sm font-medium text-ink-muted",
   metricIcon: "h-4 w-4",
   metricValue:

@@ -630,6 +630,16 @@ html::-webkit-scrollbar-track {
     var(--figure-max, 1.5rem)
   );
   overflow-wrap: anywhere;
+
+  /* Holds the line at full figure height, so shrunk and full-size figures share a baseline. */
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 1.6em;
+    font-size: var(--figure-max, 1.5rem);
+    vertical-align: -0.5em;
+  }
 }
 
 /* Card hairline shadow (Rule 5/29): named once here instead of an arbitrary

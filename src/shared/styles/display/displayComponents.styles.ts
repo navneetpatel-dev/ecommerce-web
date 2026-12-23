@@ -38,10 +38,15 @@ export const statCardStyles = {
     lg: "[--figure-max:1.75rem]",
   },
   /** The figure shrinks with its tile, so a long amount never spills out of a phone-width card. */
-  content: "@container",
-  headerLayout: "flex-row items-center justify-between pb-2",
-  titleTone: "text-body-sm font-normal text-ink-muted",
-  icon: "h-4 w-4 text-ink-faint",
+  content: "@container mt-auto max-sm:px-4 max-sm:pb-4",
+  /** The figure sits on the card's floor, so a wrapped title never knocks it out of line. */
+  card: "flex h-full flex-col",
+  header: "max-sm:p-4 pb-3 max-sm:pb-3",
+  /** Title line and icon are both 16px tall, so the icon centres on the first line. */
+  headerLayout: "flex-row items-start justify-between gap-2 space-y-0",
+  titleTone:
+    "min-w-0 text-body-sm leading-4 font-normal text-ink-muted max-sm:text-caption max-sm:leading-4",
+  icon: "h-4 w-4 shrink-0 text-ink-faint",
   skeleton: "h-10 w-32",
   value: "fit-figure tabular-nums font-bold",
 } as const;

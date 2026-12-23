@@ -29,7 +29,10 @@ export function StatCard({
   isLoading,
   size = "md",
 }: StatCardProps) {
-  const headerLayout = cn(Icon && statCardStyles.headerLayout);
+  const headerLayout = cn(
+    statCardStyles.header,
+    Icon && statCardStyles.headerLayout,
+  );
   const titleTone = cn(Icon ? statCardStyles.titleTone : "");
   const iconElement = Icon && <Icon className={statCardStyles.icon} />;
   const valueElement = isLoading ? (
@@ -48,7 +51,7 @@ export function StatCard({
   );
 
   return (
-    <Card>
+    <Card className={statCardStyles.card}>
       <CardHeader className={headerLayout}>
         <CardTitle className={titleTone}>{title}</CardTitle>
         {iconElement}
