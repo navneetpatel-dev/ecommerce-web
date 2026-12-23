@@ -13,7 +13,7 @@ const columns: DataTableColumn<Row>[] = [
 const rows: Row[] = [{ id: "1", name: "Phones" }];
 
 describe("DataTable row menu", () => {
-  it("expands the opted-in card menu before its fields and keeps the desktop popover", async () => {
+  it("floats the card menu over the page, as in the desktop table", async () => {
     const user = userEvent.setup();
     render(
       <InlineTableCardActions>
@@ -32,16 +32,12 @@ describe("DataTable row menu", () => {
     const card = within(screen.getByRole("listitem"));
     const trigger = card.getByRole("button", { name: "More actions" });
     await user.click(trigger);
-    const menu = card.getByRole("group", { name: "More actions" });
-    const fieldLabel = card.getByText("Reference");
-    expect(
-      menu.compareDocumentPosition(fieldLabel) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    await user.tab();
-    expect(card.getByRole("button", { name: "View" })).toHaveFocus();
+    const menu = screen.getByRole("dialog", { name: "More actions" });
+    // Outside the card, so opening it cannot push the card's fields down.
+    expect(screen.getByRole("listitem")).not.toContainElement(menu);
+    expect(within(menu).getByRole("button", { name: "View" })).toHaveFocus();
     await user.keyboard("{Escape}");
-    expect(menu).not.toBeVisible();
+    expect(menu).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
 
     const desktop = within(screen.getByRole("table", { name: "Categories" }));

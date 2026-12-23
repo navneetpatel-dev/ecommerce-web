@@ -67,11 +67,11 @@ describe("TableRowActions dialogs", () => {
   });
 
   it.each([
-    { layout: "card", inline: true, menuRole: "group" },
-    { layout: "table", inline: false, menuRole: "dialog" },
+    { layout: "card", inline: true },
+    { layout: "table", inline: false },
   ])(
     "shows restored focus on the $layout menu after clicking Close",
-    async ({ inline, menuRole }) => {
+    async ({ inline }) => {
       const user = userEvent.setup();
       render(
         <TableRowActions inline={inline}>
@@ -82,7 +82,7 @@ describe("TableRowActions dialogs", () => {
       const trigger = screen.getByRole("button", { name: "More actions" });
       expect(trigger).not.toHaveAttribute("data-row-focus-restored");
       await user.click(trigger);
-      const menu = screen.getByRole(menuRole, { name: "More actions" });
+      const menu = screen.getByRole("dialog", { name: "More actions" });
       await user.click(within(menu).getByRole("button", { name: "Archive" }));
 
       const dialog = screen.getByRole("dialog", { name: "Archive this?" });

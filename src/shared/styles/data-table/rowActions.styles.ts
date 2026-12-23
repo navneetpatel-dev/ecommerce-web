@@ -15,7 +15,6 @@ const panelSurface =
 export const rowActionsStyles = {
   panel: `z-[80] w-[14.5rem] max-w-[calc(100vw-1.5rem)] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto ${panelSurface}`,
   inlineLayout: "contents",
-  inlinePanel: `origin-top-right animate-scale-in col-span-full w-full max-w-[14.5rem] justify-self-end ${panelSurface}`,
   tiles: "grid grid-cols-2 gap-1.5",
   tilesSingle: "grid grid-cols-1",
   tile: `${itemBase} flex h-[60px] flex-col items-center justify-center gap-1 rounded-[8px] bg-ink/[0.05] px-1 text-center text-body-sm leading-tight hover:border-brand hover:text-brand`,
