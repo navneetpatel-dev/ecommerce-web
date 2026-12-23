@@ -38,7 +38,6 @@ export function BroadcastExclusions({
         </span>
       </div>
       <BroadcastUserPicker
-        aria-label="Exclude specific users by name or email"
         placeholder="Exclude specific users by name or email..."
         selected={state.excludeUsers}
         onChange={(excludeUsers) => patch({ excludeUsers })}

@@ -91,6 +91,7 @@ export function InfiniteSearchSelect<T>({
             setQuery(e.target.value);
             setOpen(true);
           }}
+          aria-label={placeholder}
           placeholder={placeholder}
           className="pl-8"
         />

@@ -47,6 +47,7 @@ export function BroadcastCtaScheduleFields({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <Input
               className="h-9"
+              aria-label="Button label"
               value={state.ctaLabel}
               onChange={(e) => patch({ ctaLabel: e.target.value })}
               placeholder="Button label (e.g. Open Dashboard)"
@@ -55,6 +56,7 @@ export function BroadcastCtaScheduleFields({
             <div className="flex items-center gap-1.5">
               <Input
                 className="h-9 flex-1"
+                aria-label="Button link"
                 value={state.ctaUrl}
                 onChange={(e) => patch({ ctaUrl: e.target.value })}
                 placeholder="https://..."
