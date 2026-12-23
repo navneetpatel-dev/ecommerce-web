@@ -121,6 +121,13 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           )}
           {...props}
           id={props.id ?? field?.controlId}
+          aria-label={
+            props["aria-label"] ??
+            // A bare search box is named by its prompt; one in a labelled frame is not.
+            (props.id || field || props["aria-labelledby"]
+              ? undefined
+              : props.placeholder)
+          }
           aria-invalid={ariaInvalid}
           aria-describedby={joinAriaIds(
             props["aria-describedby"],

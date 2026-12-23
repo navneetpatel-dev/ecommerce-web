@@ -12,6 +12,7 @@ export function EmptyOrdersState() {
           icon={Package}
           eyebrow="Orders"
           heading="No orders yet"
+          headingLevel="h1"
           message="When you place an order, it will appear here with per-seller tracking and updates."
           actionLabel="Start shopping"
           actionTo={PATHS.products}

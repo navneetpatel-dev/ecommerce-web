@@ -56,7 +56,7 @@ export default async function ShortLinkPreviewPage({ params }: Props) {
         ) : null}
         <Link
           href={targetUrl}
-          className="mt-5 inline-block rounded-md bg-ink px-4 py-2 text-body-sm font-medium text-paper transition-colors hover:bg-ink/90"
+          className="mt-5 inline-block rounded-md bg-ink px-4 py-2 text-body-sm font-medium text-paper transition-colors hover:bg-ink/90 tap-target"
         >
           Continue to product
         </Link>

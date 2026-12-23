@@ -85,7 +85,7 @@ export const PRODUCT_DETAIL_CONTENT_STYLES = {
     "text-display-sm font-sans font-semibold leading-[1.15] tracking-tight text-ink",
   ratingRow: "flex flex-wrap items-center gap-x-3 gap-y-1",
   reviewsLink:
-    "text-body-sm text-ink-muted underline-offset-2 hover:text-brand hover:underline",
+    "text-body-sm text-ink-muted underline-offset-2 hover:text-brand hover:underline tap-target",
   tagsRow: "flex flex-wrap gap-1.5 pt-1",
   tagBadge: "rounded-full font-normal",
 } as const;

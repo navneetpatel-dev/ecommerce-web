@@ -45,7 +45,7 @@ function BannerTitleCell({ banner }: { banner: PromoBanner }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(event) => event.stopPropagation()}
-            className="inline-flex max-w-full items-center gap-1 truncate text-caption text-brand hover:underline"
+            className="inline-flex max-w-full items-center gap-1 truncate text-caption text-brand hover:underline max-sm:py-3.5"
           >
             <span className="truncate">{subtitle}</span>
             <ExternalLink className="size-3 shrink-0" aria-hidden />

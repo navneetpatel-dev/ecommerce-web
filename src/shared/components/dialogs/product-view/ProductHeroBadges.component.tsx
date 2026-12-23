@@ -38,7 +38,7 @@ export function ProductHeroBadges({
               ? "Open Pending Review queue in new tab"
               : `Filter products with status "${status}" in Admin catalog in new tab`
           }
-          className="hover:opacity-80 transition-opacity"
+          className="hover:opacity-80 transition-opacity tap-target"
         >
           <StatusBadge status={status} />
         </a>
@@ -49,7 +49,7 @@ export function ProductHeroBadges({
           target="_blank"
           rel="noopener noreferrer"
           title="Search brand in Admin catalog in new tab"
-          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-subtle text-brand text-caption font-semibold border border-brand/30 hover:bg-brand hover:text-on-brand hover:border-brand transition-all"
+          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-subtle text-brand text-caption font-semibold border border-brand/30 hover:bg-brand hover:text-on-brand hover:border-brand transition-all tap-target"
         >
           <span>{brand}</span>
           <ExternalLink className="size-2.5 opacity-70" />
@@ -67,7 +67,7 @@ export function ProductHeroBadges({
               })
             }
             title="Open category details modal"
-            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface text-ink-muted text-caption font-medium border border-line hover:bg-brand-subtle hover:text-ink hover:border-brand/40 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface text-ink-muted text-caption font-medium border border-line hover:bg-brand-subtle hover:text-ink hover:border-brand/40 transition-all cursor-pointer tap-target"
           >
             <Tag className="size-3" />
             <span>{categoryName}</span>
@@ -81,7 +81,7 @@ export function ProductHeroBadges({
             }
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface text-ink-muted text-caption font-medium border border-line hover:bg-brand-subtle hover:text-ink hover:border-brand/40 transition-all"
+            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface text-ink-muted text-caption font-medium border border-line hover:bg-brand-subtle hover:text-ink hover:border-brand/40 transition-all tap-target"
           >
             <Tag className="size-3" />
             <span>{categoryName}</span>

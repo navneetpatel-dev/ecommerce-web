@@ -21,7 +21,8 @@ export const categoriesViewStyles = {
   subcategoriesTitle: "text-h2 font-semibold text-ink",
   groupHeader: "mb-4 flex items-baseline justify-between gap-3",
   groupTitle: "text-body-lg font-semibold text-ink",
-  shopAllLink: "text-body-sm font-medium text-brand hover:text-brand-hover",
+  shopAllLink:
+    "text-body-sm font-medium text-brand hover:text-brand-hover tap-target",
   childrenGrid:
     "grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
   childLink: cn(

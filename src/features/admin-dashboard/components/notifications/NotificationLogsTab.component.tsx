@@ -98,7 +98,7 @@ export function NotificationLogsTab({
               <Link
                 href={href}
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1 font-mono text-caption text-brand hover:underline"
+                className="inline-flex items-center gap-1 font-mono text-caption text-brand hover:underline tap-target"
                 title="View email template"
               >
                 <span>{label}</span>

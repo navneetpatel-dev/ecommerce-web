@@ -31,7 +31,7 @@ export const customerContentStyles = {
   productRow: "flex min-w-0 items-start gap-2 text-body-sm",
   productIcon: "mt-0.5 size-3.5 shrink-0 text-ink-muted",
   productLink:
-    "min-w-0 break-words [overflow-wrap:anywhere] font-medium text-brand hover:underline underline-offset-2",
+    "min-w-0 break-words [overflow-wrap:anywhere] font-medium text-brand hover:underline underline-offset-2 tap-target",
   productName:
     "min-w-0 break-words [overflow-wrap:anywhere] font-medium text-ink",
   bodyStack: "min-w-0 space-y-2.5",
@@ -58,7 +58,7 @@ export const customerContentStyles = {
   expandClamped: "line-clamp-4",
   expandClampedTight: "line-clamp-3",
   expandButton:
-    "inline-flex items-center gap-1 text-caption font-semibold text-brand hover:underline underline-offset-2 cursor-pointer",
+    "inline-flex items-center gap-1 text-caption font-semibold text-brand hover:underline underline-offset-2 cursor-pointer tap-target",
   expandIcon: "size-3.5",
   cardFooter:
     "flex flex-wrap items-center justify-end gap-2 border-t border-line/60 pt-3",

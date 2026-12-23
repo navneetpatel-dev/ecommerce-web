@@ -78,7 +78,8 @@ export const dataTableMobileStyles = {
     "inline-flex min-h-11 w-fit max-w-full cursor-pointer items-center gap-2.5 rounded-md border border-line bg-surface px-3 text-body-sm font-medium text-ink lg:hidden",
   cardInteractive: `cursor-pointer rounded-sm transition-colors hover:bg-brand-subtle/20 active:bg-brand-subtle/30 ${cardFocus}`,
   cardFocus,
-  expandableHeading: "min-w-0 self-center rounded-sm",
+  expandableHeading:
+    "min-w-0 self-center rounded-sm max-sm:grid max-sm:min-h-11 max-sm:content-center",
   leadingStatus:
     "flex min-w-0 max-w-full flex-wrap items-center gap-x-3 gap-y-2 [overflow-wrap:anywhere]",
 } as const;

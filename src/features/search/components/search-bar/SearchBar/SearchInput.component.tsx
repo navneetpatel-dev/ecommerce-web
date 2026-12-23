@@ -59,6 +59,7 @@ export function SearchInput({
         maxLength={100}
         enterKeyHint="search"
         role="combobox"
+        aria-label={LABELS.searchProductsVendors}
         aria-expanded={showPanel}
         aria-controls={showPanel ? SEARCH_LIST_ID : undefined}
         aria-activedescendant={

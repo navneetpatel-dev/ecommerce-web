@@ -72,7 +72,7 @@ export function CouponsPageHeader(props: CouponsPageHeaderProps) {
         onClick={openAlertConfirm}
         aria-label={LABELS.runCouponAlerts}
         title={LABELS.runCouponAlerts}
-        className="h-9 w-9 p-0 sm:w-auto sm:px-3 gap-1.5"
+        className="h-9 w-9 max-sm:w-11 p-0 sm:w-auto sm:px-3 gap-1.5"
       >
         <Bell className="size-4" aria-hidden />
         <span className={layoutStyles.createLabelDesktop}>
@@ -104,7 +104,7 @@ export function CouponsPageHeader(props: CouponsPageHeaderProps) {
         onClick={openBulkGenerate}
         aria-label={LABELS.bulkGenerate}
         title={LABELS.bulkGenerate}
-        className="h-9 w-9 p-0 sm:w-auto sm:px-3 gap-1.5"
+        className="h-9 w-9 max-sm:w-11 p-0 sm:w-auto sm:px-3 gap-1.5"
       >
         <Layers className="size-4" aria-hidden />
         <span className={layoutStyles.createLabelDesktop}>

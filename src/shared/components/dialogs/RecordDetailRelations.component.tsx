@@ -32,7 +32,7 @@ export function RelatedRecordCard({ item }: { item: RelatedItem }) {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-brand hover:underline"
+              className="hover:text-brand hover:underline tap-target"
             >
               {item.name}
             </Link>
@@ -51,7 +51,7 @@ export function RelatedRecordCard({ item }: { item: RelatedItem }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Open ${item.name}`}
-          className="inline-flex items-center justify-center rounded-md p-1.5 text-brand hover:bg-brand/10 transition-colors"
+          className="inline-flex items-center justify-center rounded-md p-1.5 text-brand hover:bg-brand/10 transition-colors tap-target"
         >
           <ExternalLink className="size-4" aria-hidden />
         </Link>

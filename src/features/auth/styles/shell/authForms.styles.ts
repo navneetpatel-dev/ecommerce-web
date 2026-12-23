@@ -36,7 +36,7 @@ export const authFormsStyles = {
     "sticky top-0 z-50 flex items-center justify-between gap-3 bg-warning px-4 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] text-body-sm font-medium text-ink",
   impersonationButton: "border-ink/30 bg-transparent text-ink hover:bg-ink/10",
   forgotPasswordLink:
-    "text-body-sm font-medium text-brand transition-colors hover:text-brand-hover hover:underline",
+    "text-body-sm font-medium text-brand transition-colors hover:text-brand-hover hover:underline tap-target",
   resendWrapper: "flex flex-col items-start gap-2",
   mutedBodySm: "text-body-sm text-ink-muted",
   mutedBody: "text-body text-ink-muted",

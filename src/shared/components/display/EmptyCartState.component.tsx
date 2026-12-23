@@ -18,6 +18,7 @@ export function EmptyCartState({ heading, message }: EmptyCartStateProps) {
         <EmptyState
           icon={ShoppingBag}
           heading={heading}
+          headingLevel="h1"
           message={message}
           actionLabel={LABELS.continueShopping}
           actionTo={PATHS.products}

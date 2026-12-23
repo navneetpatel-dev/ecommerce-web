@@ -33,7 +33,7 @@ export const adminActivityStyles = {
   tagIcon: "size-3 shrink-0",
   detailsWrap: "space-y-2.5",
   detailsToggle:
-    "inline-flex cursor-pointer items-center gap-1 text-caption font-semibold text-brand underline-offset-2 hover:underline",
+    "inline-flex cursor-pointer items-center gap-1 text-caption font-semibold text-brand underline-offset-2 hover:underline tap-target",
   detailsPanel:
     "space-y-3 rounded-lg border border-line/70 bg-surface-raised/60 p-3",
   facts: "grid grid-cols-2 gap-x-4 gap-y-2.5 md:grid-cols-3 xl:grid-cols-4",

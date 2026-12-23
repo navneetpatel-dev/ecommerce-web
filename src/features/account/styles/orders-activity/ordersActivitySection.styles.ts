@@ -12,7 +12,7 @@ export const ordersActivitySectionStyles = {
   skeletonContainer: "space-y-3 p-5",
   skeletonItem: "h-14 w-full",
   emptyText: "px-5 py-10 text-center text-body text-ink-muted",
-  emptyLink: "font-medium text-brand hover:underline",
+  emptyLink: "font-medium text-brand hover:underline tap-target",
   ordersList: "divide-y divide-line",
   orderRow:
     "flex items-center justify-between gap-4 px-5 py-4 max-sm:flex-wrap max-sm:gap-x-3 max-sm:gap-y-1 transition-colors hover:bg-brand-subtle/40 md:px-6",

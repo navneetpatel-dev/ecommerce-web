@@ -13,7 +13,7 @@ export const breadcrumbStyles = {
   entry: "inline-flex items-center gap-1",
   separator: "h-3 w-3 shrink-0 text-ink-faint/70",
   lastLabel: "font-medium text-ink-muted",
-  link: "transition-colors hover:text-ink focus-visible:text-ink focus-visible:outline-none",
+  link: "transition-colors hover:text-ink focus-visible:text-ink rounded-sm tap-target",
 } as const;
 
 export const paginationStyles = {

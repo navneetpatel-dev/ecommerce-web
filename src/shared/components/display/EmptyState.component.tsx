@@ -17,6 +17,8 @@ interface EmptyStateAction {
 interface EmptyStateProps {
   message: string;
   heading?: string;
+  /** `h1` when this state is the whole page. */
+  headingLevel?: "h1" | "h3";
   eyebrow?: string;
   icon?: LucideIcon;
   iconClassName?: string;
@@ -32,6 +34,7 @@ interface EmptyStateProps {
 export function EmptyState({
   message,
   heading,
+  headingLevel: Heading = "h3",
   eyebrow,
   icon: Icon,
   iconClassName,
@@ -55,7 +58,9 @@ export function EmptyState({
 
       {eyebrow ? <p className={emptyStateStyles.eyebrow}>{eyebrow}</p> : null}
 
-      {heading ? <h3 className={emptyStateStyles.heading}>{heading}</h3> : null}
+      {heading ? (
+        <Heading className={emptyStateStyles.heading}>{heading}</Heading>
+      ) : null}
 
       <p
         className={cn(

@@ -9,7 +9,8 @@ export const adminAccountStyles = {
   ),
   itemInfo: "min-w-0 flex-1 space-y-1",
   itemHead: "flex items-start justify-between gap-3",
-  itemTitle: "min-w-0 break-words text-body-sm font-semibold text-ink",
+  itemTitle:
+    "min-w-0 break-words text-body-sm font-semibold text-ink tap-target",
   itemMeta: "break-words text-caption text-ink-muted",
   itemBody: "break-words text-body-sm text-ink-muted",
   itemActions: "flex shrink-0 flex-wrap items-center gap-2 sm:justify-end",
@@ -74,7 +75,7 @@ export const adminAccountStyles = {
     "inline-flex items-center gap-1 rounded-md border border-warning/35 bg-warning-subtle px-1.5 py-0.5 text-caption font-semibold text-warning tabular-nums",
   contentRatingIcon: "size-3 fill-current",
   contentProductLink:
-    "font-medium text-brand hover:underline underline-offset-2",
+    "font-medium text-brand hover:underline underline-offset-2 tap-target",
   contentQuote:
     "rounded-lg border border-line/70 bg-paper/60 px-2.5 py-1.5 text-caption text-ink-muted",
   contentFlagText: "text-caption text-danger",

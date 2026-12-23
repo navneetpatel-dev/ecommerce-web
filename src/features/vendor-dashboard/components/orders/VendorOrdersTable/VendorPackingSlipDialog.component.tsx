@@ -132,7 +132,7 @@ export function VendorPackingSlipDialog({
                       href={`${productsPath}?search=${encodeURIComponent(item.productName)}${vendorQuery}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-ink hover:text-brand hover:underline max-w-full"
+                      className="inline-flex items-center gap-1 font-medium text-ink hover:text-brand hover:underline max-w-full tap-target"
                     >
                       <span className="max-sm:[overflow-wrap:anywhere] sm:truncate">
                         {item.productName}

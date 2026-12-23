@@ -133,6 +133,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             className,
           ),
           className,
+          // Compact sizes are for pointers: on phones every button is at least 44px.
+          !className?.includes("max-sm:min-h-") && "max-sm:min-h-11",
+          (size === "icon" || size === "icon-sm") &&
+            !className?.includes("max-sm:min-w-") &&
+            "max-sm:min-w-11",
         )}
         ref={ref}
         type={resolvedType}

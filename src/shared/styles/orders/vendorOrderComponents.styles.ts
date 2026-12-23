@@ -4,7 +4,7 @@ export const vendorGroupHeaderStyles = {
   leadingGroup: "flex min-w-0 flex-wrap items-baseline gap-2",
   eyebrow: "!mb-0",
   name: "font-display text-h3 text-ink",
-  vendorLink: "transition-colors hover:text-brand",
+  vendorLink: "transition-colors hover:text-brand tap-target",
   trailingGroup:
     "flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-3",
   countText: "text-caption tabular-nums text-ink-muted",
@@ -24,7 +24,7 @@ export const vendorGroupTotalsStyles = {
 
 export const vendorStripStyles = {
   // Always one line, so pills are the same height wherever shops are listed.
-  link: "inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-brand hover:bg-brand-subtle transition-colors",
+  link: "inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-brand hover:bg-brand-subtle transition-colors tap-target",
   logoFrame: "inline-flex h-5 w-5 shrink-0 overflow-hidden rounded-full",
   sizeMd: "px-3 py-1",
   logo: "h-5 w-5 rounded-full object-cover",

@@ -58,7 +58,7 @@ export const cartLineStyles = {
   fullHeaderRow: "flex items-start justify-between gap-2",
   fullHeaderInfo: "min-w-0",
   fullTitle:
-    "block text-body font-medium leading-snug text-ink transition-colors hover:text-brand",
+    "block text-body font-medium leading-snug text-ink transition-colors hover:text-brand tap-target",
   fullAttributes: "mt-0.5 text-caption tracking-wide text-ink-muted",
   fullMobileEachPrice: "mt-1 text-body-sm text-ink-muted sm:hidden",
   fullBadge: "mt-1 text-caption",

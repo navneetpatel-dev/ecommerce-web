@@ -66,9 +66,9 @@ export const orderConfirmationStyles = {
   lineMediaImage: "object-cover",
   lineContent: "flex min-w-0 flex-col gap-0.5",
   lineName:
-    "block break-words text-body font-medium leading-snug text-ink transition-colors",
+    "block break-words text-body font-medium leading-snug text-ink transition-colors tap-target",
   lineNameLink:
-    "block break-words text-body font-medium leading-snug text-ink transition-colors hover:text-brand",
+    "block break-words text-body font-medium leading-snug text-ink transition-colors hover:text-brand tap-target",
   lineAttrs: " text-caption tracking-wide text-ink-muted",
   lineQty: "mt-1 text-body-sm text-ink-muted",
   lineTotalDesktopCol:

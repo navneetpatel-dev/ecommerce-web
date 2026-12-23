@@ -258,7 +258,27 @@
     cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Grows the tappable area of a small link or button to 44px on phones without moving anything:
+   an invisible box centred on it. Zero-specificity positioning, so `absolute` still wins. */
+@utility tap-target {
+  @media (width < 40rem) {
+    &:is(a, button, [role="button"])::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 2.75rem);
+      height: max(100%, 2.75rem);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
 @layer base {
+  :where(.tap-target) {
+    position: relative;
+  }
+
   /* Nothing is wider than the box it sits in. A grid without explicit columns on phones would
      otherwise grow to its widest content, and form controls bring a browser default width. Both
      rules have zero specificity, so utilities still win. */
@@ -332,6 +352,13 @@
   textarea:disabled {
     cursor: not-allowed;
   }
+}
+
+/* Tailwind v4's `outline-none` also zeroes the style variable that `focus-visible:outline-2` reads,
+   so a control carrying both classes drew no keyboard ring at all. Put the line back. */
+[class*="focus-visible:outline-2"]:focus-visible {
+  --tw-outline-style: solid;
+  outline-style: solid;
 }
 
 body {

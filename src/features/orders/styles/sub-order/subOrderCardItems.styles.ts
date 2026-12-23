@@ -6,7 +6,7 @@ export const SUB_ORDER_CARD_ITEMS_STYLES = {
     "relative size-14 shrink-0 overflow-hidden rounded-sm border border-line bg-paper sm:size-16",
   detailsCol: "flex min-w-0 flex-col gap-0.5",
   productName:
-    "block break-words text-body font-medium leading-snug text-ink transition-colors",
+    "block break-words text-body font-medium leading-snug text-ink transition-colors tap-target",
   productLink:
     "block break-words max-sm:flex max-sm:min-h-11 max-sm:items-center max-sm:[overflow-wrap:anywhere] text-body font-medium leading-snug text-ink transition-colors hover:text-brand",
   variantAttrs: " text-caption tracking-wide text-ink-muted",

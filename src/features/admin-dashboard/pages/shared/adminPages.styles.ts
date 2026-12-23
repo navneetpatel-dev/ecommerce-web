@@ -32,7 +32,7 @@ export const adminPagesStyles = {
   formStack: "space-y-8",
   colSpan2: "sm:col-span-2",
   backLink:
-    "inline-flex items-center gap-1.5 text-body-sm font-medium text-ink-muted hover:text-ink",
+    "inline-flex items-center gap-1.5 text-body-sm font-medium text-ink-muted hover:text-ink tap-target",
   inlineLink: "underline hover:text-ink",
   borderBottomRow:
     "flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4",

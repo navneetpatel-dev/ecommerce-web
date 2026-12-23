@@ -86,7 +86,7 @@ export const productQnaStyles = {
   threadRetry: "font-medium underline underline-offset-4",
   threadLoading: "mt-4 space-y-3 border-l border-line pl-3 sm:pl-5",
   ownerAction:
-    "inline-flex items-center gap-1 text-body-sm font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    "inline-flex items-center gap-1 text-body-sm font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand tap-target",
   ownerActionIcon: "h-3.5 w-3.5",
   editedTag: "text-caption italic text-ink-faint",
   answerPolicyNote:

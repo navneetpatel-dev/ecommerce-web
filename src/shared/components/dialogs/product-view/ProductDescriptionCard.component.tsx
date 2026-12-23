@@ -89,7 +89,7 @@ export function ProductDescriptionCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 title={`Find products tagged "${tag}" in your catalog in a new tab`}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface text-caption font-medium text-ink-muted border border-line hover:border-brand hover:text-brand hover:bg-brand-subtle transition-all"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface text-caption font-medium text-ink-muted border border-line hover:border-brand hover:text-brand hover:bg-brand-subtle transition-all tap-target"
               >
                 <Tag className="size-3 text-ink-muted/70" />
                 <span>{tag}</span>

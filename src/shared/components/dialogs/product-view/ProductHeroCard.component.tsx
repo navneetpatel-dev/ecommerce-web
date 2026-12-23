@@ -125,7 +125,7 @@ export function ProductHeroCard({
                 href={storeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-brand hover:underline inline-flex items-center gap-1.5 transition-colors"
+                className="hover:text-brand hover:underline inline-flex items-center gap-1.5 transition-colors tap-target"
               >
                 <span>{name}</span>
                 <ExternalLink className="size-4 opacity-60 inline shrink-0" />
@@ -139,7 +139,7 @@ export function ProductHeroCard({
                 href={`${PATHS.admin.reviews}?search=${encodeURIComponent(name)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 font-semibold text-ink hover:text-brand transition-colors"
+                className="flex items-center gap-1 font-semibold text-ink hover:text-brand transition-colors tap-target"
               >
                 <Star className="size-3.5 fill-warning text-warning" />
                 <span>{avgRating.toFixed(1)}</span>
@@ -150,7 +150,7 @@ export function ProductHeroCard({
               </a>
             )}
             {slug && (
-              <div className="inline-flex items-center gap-1 font-mono text-caption">
+              <div className="inline-flex items-center gap-1 font-mono text-caption tap-target">
                 <span className="text-ink-muted">slug:</span>
                 <span className="text-ink font-medium">{slug}</span>
                 <RecordDetailCopyButton value={slug} label="Copy slug" />
@@ -175,7 +175,7 @@ export function ProductHeroCard({
           href={storeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-elevation-1"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-elevation-1 tap-target"
         >
           <ExternalLink className="size-3.5 text-brand" />
           <span>

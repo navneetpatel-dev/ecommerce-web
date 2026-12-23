@@ -4,7 +4,10 @@ export type Tone = "neutral" | "progress" | "positive" | "caution" | "danger";
 
 export const ORDER_STATUS_GROUP_STYLES = {
   compactGroup: (className?: string) =>
-    cn("flex flex-wrap items-center gap-x-3 gap-y-1.5", className),
+    cn(
+      "flex flex-wrap items-center gap-x-3 gap-y-1.5 lg:max-xl:flex-col lg:max-xl:items-start",
+      className,
+    ),
   comfortableGroup: (className?: string) =>
     cn("flex flex-wrap items-center gap-2", className),
   badgeContainer: "relative",

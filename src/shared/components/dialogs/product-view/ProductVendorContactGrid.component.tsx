@@ -56,7 +56,7 @@ export function ProductVendorContactGrid({
           <div className="flex items-center justify-between gap-1 text-caption font-medium text-ink">
             <a
               href={`tel:${phone}`}
-              className="hover:text-brand hover:underline"
+              className="hover:text-brand hover:underline tap-target"
             >
               {phone}
             </a>

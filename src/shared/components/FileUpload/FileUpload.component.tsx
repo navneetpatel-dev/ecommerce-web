@@ -140,6 +140,9 @@ export function FileUpload(props: FileUploadProps) {
           <input
             ref={fileRef}
             type="file"
+            // The button beside it is the control people reach; this only opens the picker.
+            tabIndex={-1}
+            aria-label={pickLabel}
             className={fileUploadStyles.hiddenInput}
             accept={accept}
             multiple={isMultiple}

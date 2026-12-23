@@ -15,7 +15,7 @@ export const importStyles = {
   error: "break-words text-body-sm text-danger",
   warning: "text-body-sm text-warning",
   status: "rounded-lg border border-line bg-surface-muted p-3 text-body-sm",
-  link: "text-body-sm font-medium text-brand underline underline-offset-4",
+  link: "text-body-sm font-medium text-brand underline underline-offset-4 tap-target",
   checkbox: "flex min-w-0 items-start gap-2 text-body-sm",
   checkboxInput: "mt-1 shrink-0 accent-brand",
   gallery: "grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6",
