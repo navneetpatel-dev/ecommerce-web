@@ -1,5 +1,7 @@
+import { workspacePageStyles } from "@/shared/styles/layout/workspacePage.styles";
+
 export const categoriesPageHeaderStyles = {
-  root: "flex w-full min-w-0 flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6",
+  root: workspacePageStyles.headerRowInline,
   headingWrapper: "min-w-0 space-y-1",
   title:
     "font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl",

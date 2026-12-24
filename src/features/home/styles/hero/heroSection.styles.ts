@@ -1,11 +1,11 @@
 export const heroSectionStyles = {
   section:
-    "storefront-container relative outline-none max-md:!px-0 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
+    "storefront-container relative outline-none max-md:!px-0 md:pt-6 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
   srOnly: "sr-only",
   slideWrapper:
-    "relative overflow-hidden min-h-[min(78vh,640px)] md:min-h-[min(82vh,720px)]",
+    "relative overflow-hidden min-h-[min(70vh,560px)] md:rounded-2xl md:min-h-[min(68vh,600px)]",
   contentContainer:
-    "relative z-10 flex h-full min-h-[min(78vh,640px)] w-full flex-col justify-end px-6 pb-24 pt-16 md:min-h-[min(82vh,720px)] md:justify-center md:px-10 md:pb-24 md:pt-20 lg:px-14",
+    "relative z-10 flex h-full min-h-[min(70vh,560px)] w-full flex-col justify-end px-6 pb-24 pt-16 md:min-h-[min(68vh,600px)] md:justify-center md:px-10 md:pb-24 md:pt-20 lg:px-14",
   motionContainer: "absolute inset-0 will-change-transform",
   innerOverflow: "absolute inset-0 overflow-hidden",
   motionImage: "absolute inset-0",
@@ -29,16 +29,15 @@ export const heroSectionStyles = {
   dots: "absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-1 md:flex",
   dotButton:
     "inline-flex h-8 w-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
-  dot: "h-2 w-2 rounded-full bg-media-ink/50 shadow-elevation-1 transition-all motion-reduce:transition-none",
+  dot: "h-2 w-2 rounded-full bg-media-ink/50 shadow-elevation-1 transition-[width,background-color] motion-reduce:transition-none",
   dotActive: "w-5 bg-media-ink",
   copyContainer: "max-w-xl",
-  eyebrow:
-    "text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-media-ink/70",
+  eyebrow: "text-body-sm font-medium text-media-ink/85",
   headline: "mt-3 font-display leading-[1.05] text-media-ink text-display-lg",
   subheadline: "mt-4 max-w-md text-body-lg text-media-ink/80",
   ctaGroup: "mt-8 flex flex-wrap items-center gap-3",
   primaryCta:
-    "inline-flex h-12 items-center gap-2 rounded-full bg-media-ink px-7 text-body font-medium tracking-tight text-media-scrim transition-[transform,background-color] duration-200 hover:bg-media-ink/92 active:scale-[0.98]",
+    "inline-flex h-12 items-center gap-2 rounded-md bg-media-ink px-6 text-body font-medium tracking-tight text-media-scrim transition-[transform,background-color] duration-200 hover:bg-media-ink/92 active:scale-[0.98]",
   secondaryCta:
-    "inline-flex h-12 items-center rounded-full border border-media-ink/35 px-7 text-body font-medium tracking-tight text-media-ink bg-media-ink/5 backdrop-blur-sm transition-[transform,background-color,border-color] duration-200 hover:border-media-ink/55 hover:bg-media-ink/12 active:scale-[0.98]",
+    "inline-flex h-12 items-center rounded-md border border-media-ink/45 px-6 text-body font-medium tracking-tight text-media-ink bg-media-ink/5 transition-[transform,background-color,border-color] duration-200 hover:border-media-ink/55 hover:bg-media-ink/12 active:scale-[0.98]",
 } as const;

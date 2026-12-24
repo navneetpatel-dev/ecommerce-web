@@ -3,7 +3,7 @@ import { HOVER_ON_SURFACE } from "@/shared/styles/interaction.styles";
 export const inAppNotificationsBellStyles = {
   container: "md:relative",
   panel:
-    "absolute right-0 z-50 overflow-hidden border-b border-line bg-surface max-md:inset-x-0 max-md:top-full max-md:pl-[env(safe-area-inset-left,0px)] max-md:pr-[env(safe-area-inset-right,0px)] max-md:shadow-elevation-2 max-md:motion-safe:transition-[opacity,translate,visibility] max-md:duration-[var(--motion-base)] max-md:ease-out md:mt-2 md:w-96 md:rounded-xl md:border md:shadow-xl",
+    "absolute right-0 z-50 overflow-hidden border-b border-line bg-surface max-md:inset-x-0 max-md:top-full max-md:pl-[env(safe-area-inset-left,0px)] max-md:pr-[env(safe-area-inset-right,0px)] max-md:shadow-elevation-2 max-md:motion-safe:transition-[opacity,translate,visibility] max-md:duration-[var(--motion-base)] max-md:ease-out md:mt-2 md:w-96 md:rounded-xl md:border md:shadow-elevation-3",
   panelClosed:
     "pointer-events-none invisible opacity-0 max-md:-translate-y-1.5 md:hidden",
   panelHeader:
@@ -19,7 +19,7 @@ export const inAppNotificationsBellStyles = {
     "whitespace-pre-line text-caption text-ink-muted max-sm:[overflow-wrap:anywhere] sm:line-clamp-3",
   itemFooter:
     "flex items-center justify-between pt-1 max-sm:flex-wrap max-sm:gap-x-2",
-  date: "text-[10px] text-ink-muted max-sm:text-caption",
+  date: "text-caption text-ink-muted max-sm:text-caption",
   link: "text-caption font-medium text-brand hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:[overflow-wrap:anywhere]",
   trigger: `relative inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink transition-colors ${HOVER_ON_SURFACE}`,
 } as const;

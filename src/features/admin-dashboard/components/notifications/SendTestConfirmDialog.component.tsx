@@ -84,7 +84,7 @@ export function SendTestConfirmDialog({
             }
       }
     >
-      <div className="space-y-3 text-xs">
+      <div className="space-y-3 text-caption">
         <div data-dialog-section className="divide-y divide-line/50">
           <div className="flex justify-between gap-4 py-2">
             <span className="text-ink-muted">Recipient</span>
@@ -113,12 +113,12 @@ export function SendTestConfirmDialog({
         </div>
 
         {error ? (
-          <p role="alert" className="text-xs font-medium text-danger">
+          <p role="alert" className="text-caption font-medium text-danger">
             {error}
           </p>
         ) : null}
         {successMsg ? (
-          <p role="status" className="text-xs font-medium text-success">
+          <p role="status" className="text-caption font-medium text-success">
             {successMsg}
           </p>
         ) : null}

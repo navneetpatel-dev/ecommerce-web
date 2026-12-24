@@ -126,7 +126,7 @@ export function TableExportDropdown<T>({
           mobileStyles.exportPanel,
         )}
       >
-        <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+        <p className="px-2 py-1 text-caption font-semibold text-ink-muted">
           {hasSelection
             ? `Export Selected (${selectedRows.length})`
             : `${exportRowsLabel}${exportCountLabel}`}
@@ -136,7 +136,7 @@ export function TableExportDropdown<T>({
           type="button"
           onClick={() => handleExport("excel", hasSelection)}
           className={cn(
-            "flex w-full items-center gap-2.5 rounded px-2 py-1.5 text-body-sm text-ink hover:bg-surface-muted transition-colors text-left",
+            "flex w-full items-center gap-2.5 rounded-sm px-2 py-1.5 text-body-sm text-ink hover:bg-surface-muted transition-colors text-left",
             mobileStyles.exportChoice,
           )}
         >
@@ -148,7 +148,7 @@ export function TableExportDropdown<T>({
           type="button"
           onClick={() => handleExport("pdf", hasSelection)}
           className={cn(
-            "flex w-full items-center gap-2.5 rounded px-2 py-1.5 text-body-sm text-ink hover:bg-surface-muted transition-colors text-left",
+            "flex w-full items-center gap-2.5 rounded-sm px-2 py-1.5 text-body-sm text-ink hover:bg-surface-muted transition-colors text-left",
             mobileStyles.exportChoice,
           )}
         >
@@ -163,12 +163,12 @@ export function TableExportDropdown<T>({
               type="button"
               onClick={() => handleExport("excel", false)}
               className={cn(
-                "flex w-full items-center justify-between rounded px-2 py-1.5 text-caption text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors text-left",
+                "flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-caption text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors text-left",
                 mobileStyles.exportChoice,
               )}
             >
               <span>{exportRowsLabel} instead</span>
-              <span className="font-mono text-[10px]">{exportCountLabel}</span>
+              <span className="font-mono text-caption">{exportCountLabel}</span>
             </button>
           </>
         ) : null}

@@ -77,7 +77,7 @@ export function ProductPricingPoliciesCard({
 
   return (
     <section className="space-y-2.5">
-      <div className="flex items-center gap-2 pb-2 border-b border-line/60 text-ink-muted font-semibold text-xs uppercase tracking-wider">
+      <div className="flex items-center gap-2 pb-2 border-b border-line/60 text-ink-muted font-semibold text-caption">
         <ShieldCheck className="size-3.5 text-brand" aria-hidden />
         <span>Pricing, Policies & Compliance</span>
       </div>
@@ -88,7 +88,7 @@ export function ProductPricingPoliciesCard({
             key={r.label}
             className="flex items-baseline justify-between gap-4 border-b border-line/40 py-2.5"
           >
-            <dt className="text-xs font-medium text-ink-muted shrink-0">
+            <dt className="text-caption font-medium text-ink-muted shrink-0">
               {r.label}
             </dt>
             <dd className="text-body-sm font-medium text-ink text-right min-w-0">
@@ -101,8 +101,8 @@ export function ProductPricingPoliciesCard({
       {(deliveryNote || returnNote) && (
         <div className="space-y-2 pt-1">
           {deliveryNote && (
-            <div className="rounded-xl border-l-2 border-brand bg-paper/55 px-4 py-2.5 space-y-0.5">
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+            <div className="rounded-lg bg-line/30 px-4 py-2.5 space-y-0.5">
+              <span className="block text-caption font-semibold text-ink-muted">
                 Delivery Note
               </span>
               <p className="text-caption text-ink leading-relaxed">
@@ -111,8 +111,8 @@ export function ProductPricingPoliciesCard({
             </div>
           )}
           {returnNote && (
-            <div className="rounded-xl border-l-2 border-brand bg-paper/55 px-4 py-2.5 space-y-0.5">
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+            <div className="rounded-lg bg-line/30 px-4 py-2.5 space-y-0.5">
+              <span className="block text-caption font-semibold text-ink-muted">
                 Return Policy Note
               </span>
               <p className="text-caption text-ink leading-relaxed">

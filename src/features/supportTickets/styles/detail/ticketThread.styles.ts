@@ -4,31 +4,28 @@ export const ticketThreadStyles = {
   mainCol: "min-w-0 space-y-4 lg:col-span-8",
   aside: "min-w-0 space-y-4 max-sm:order-first lg:col-span-4",
   panelCard:
-    "relative overflow-hidden border border-line bg-surface shadow-elevation-1 lg:sticky lg:top-24",
-  accentBar:
-    "pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-brand/70 via-brand/30 to-transparent",
+    "relative overflow-hidden border border-line bg-surface shadow-elevation-1 lg:sticky lg:top-24 rounded-lg",
+  accentBar: "hidden",
 
   header: "space-y-2",
   navRow: "flex flex-wrap items-center gap-x-3 gap-y-1",
   backLink:
     "inline-flex max-sm:min-h-11 items-center gap-1 text-body-sm text-ink-muted transition-colors hover:text-brand",
   backIcon: "h-3.5 w-3.5",
-  ticketId: "font-mono text-[0.6875rem] tabular-nums text-ink-faint",
+  ticketId: "font-mono text-caption tabular-nums text-ink-faint",
   titleWrap: "min-w-0",
   title:
-    "font-display text-[1.25rem] font-semibold leading-tight tracking-tight text-ink sm:text-[1.375rem]",
+    "font-display text-[1.25rem] font-semibold leading-tight tracking-tight text-ink sm:text-h2",
   metaRow: "mt-1.5 flex flex-wrap items-center gap-1.5",
-  metaText: "text-[0.75rem] text-ink-muted",
+  metaText: "text-caption text-ink-muted",
 
   convSection:
-    "relative overflow-hidden border border-line bg-surface shadow-elevation-1",
-  convBar:
-    "pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-brand/70 via-brand/30 to-transparent",
+    "relative overflow-hidden border border-line bg-surface shadow-elevation-1 rounded-lg",
+  convBar: "hidden",
   convHeader:
     "flex items-center justify-between gap-3 border-b border-line/80 px-3 py-2.5 sm:px-4",
-  convCount: "text-[0.75rem] tabular-nums text-ink-muted",
-  convBody:
-    "space-y-3 bg-[radial-gradient(ellipse_at_top,_color-mix(in_srgb,var(--brand)_6%,transparent),transparent_55%)] px-3 py-4 sm:px-4",
+  convCount: "text-caption tabular-nums text-ink-muted",
+  convBody: "space-y-3 bg-paper/40 px-3 py-4 sm:px-4",
   convLoadMoreWrap: "flex justify-center",
   convSkeletonList: "space-y-3",
   convSkeletonLeft: "h-14 w-3/4 rounded-[1.15rem]",
@@ -45,7 +42,7 @@ export const ticketThreadStyles = {
   bubbleRowOwn: "flex-row-reverse",
   bubbleRowOther: "flex-row",
   bubbleAvatar: "mt-1 h-8 w-8 shrink-0 border border-line sm:h-9 sm:w-9",
-  bubbleFallback: "text-[0.7rem] font-semibold sm:text-[0.75rem]",
+  bubbleFallback: "text-caption font-semibold",
   bubbleFallbackOwn: "bg-brand-subtle text-brand",
   bubbleFallbackOther: "bg-paper text-ink-muted",
   bubbleBodyWrap: "max-w-[min(100%,32rem)] min-w-0",
@@ -57,8 +54,8 @@ export const ticketThreadStyles = {
   bubbleMeta: "mb-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5",
   bubbleMetaOwn: "justify-end",
   bubbleMetaOther: "justify-start",
-  bubbleSenderName: "text-[0.75rem] font-semibold text-ink sm:text-body-sm",
-  bubbleTimestamp: "text-[0.6875rem] max-sm:text-caption text-ink-muted",
+  bubbleSenderName: "text-caption font-semibold text-ink sm:text-body-sm",
+  bubbleTimestamp: "text-caption max-sm:text-caption text-ink-muted",
   bubbleText:
     "whitespace-pre-wrap [overflow-wrap:anywhere] text-body leading-relaxed text-ink",
 
@@ -80,12 +77,13 @@ export const ticketThreadStyles = {
   composerBlockedText: "text-body-sm text-ink-muted",
   composerBox: "space-y-2 border-t border-line bg-paper/30 px-3 py-3 sm:px-4",
   composerTextarea: "min-h-[4.5rem] resize-y",
-  composerCounterText: "text-[0.75rem] tabular-nums text-ink-muted",
+  composerCounterText: "text-caption tabular-nums text-ink-muted",
   composerActionsRow: "flex justify-end max-sm:flex-col max-sm:gap-2",
   composerSendIcon: "mr-1.5",
 
-  ratingCard: "border border-line bg-surface p-3 shadow-elevation-1 sm:p-4",
-  ratingHint: "mt-1 text-[0.75rem] text-ink-muted",
+  ratingCard:
+    "border border-line bg-surface p-3 shadow-elevation-1 sm:p-4 rounded-lg",
+  ratingHint: "mt-1 text-caption text-ink-muted",
   ratingRow: "mt-3 flex flex-wrap items-center gap-3",
   ratingStars: "flex gap-0.5",
   starOption:

@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { Button, type ButtonProps } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/dom/cn";
+import { EmptyStateArt } from "./EmptyStateArt.component";
 import { emptyStateStyles } from "../../styles/display/displayComponents.styles";
 
 interface EmptyStateAction {
@@ -16,6 +17,8 @@ interface EmptyStateAction {
 interface EmptyStateProps {
   message: string;
   heading?: string;
+  /** `h1` when this state is the whole page. */
+  headingLevel?: "h1" | "h3";
   eyebrow?: string;
   icon?: LucideIcon;
   iconClassName?: string;
@@ -31,6 +34,7 @@ interface EmptyStateProps {
 export function EmptyState({
   message,
   heading,
+  headingLevel: Heading = "h3",
   eyebrow,
   icon: Icon,
   iconClassName,
@@ -49,18 +53,14 @@ export function EmptyState({
   return (
     <div className={cn(emptyStateStyles.container, maxWidth, className)}>
       {Icon ? (
-        <div className={emptyStateStyles.artWrap}>
-          <Icon
-            className={cn(emptyStateStyles.artIcon, iconClassName)}
-            strokeWidth={1}
-            aria-hidden
-          />
-        </div>
+        <EmptyStateArt icon={Icon} iconClassName={iconClassName} />
       ) : null}
 
       {eyebrow ? <p className={emptyStateStyles.eyebrow}>{eyebrow}</p> : null}
 
-      {heading ? <h3 className={emptyStateStyles.heading}>{heading}</h3> : null}
+      {heading ? (
+        <Heading className={emptyStateStyles.heading}>{heading}</Heading>
+      ) : null}
 
       <p
         className={cn(

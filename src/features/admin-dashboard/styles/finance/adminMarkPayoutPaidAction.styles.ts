@@ -1,7 +1,7 @@
 export const adminMarkPayoutPaidActionStyles = {
   icon: "size-4",
   errorMessage: "text-body-sm text-danger",
-  bankDetailsCard: "mb-4 border-b border-line/60 pb-4 text-xs",
+  bankDetailsCard: "mb-4 border-b border-line/60 pb-4 text-caption",
   bankDetailsTitle: "font-semibold text-ink mb-1.5 flex items-center gap-1.5",
   bankDetailsGrid: "grid grid-cols-2 gap-x-4 gap-y-1 text-ink-muted",
   bankDetailsLabel: "text-ink-faint",
@@ -9,5 +9,5 @@ export const adminMarkPayoutPaidActionStyles = {
   bankDetailsMono: "font-mono font-medium text-ink",
   bankDetailsFullWidth: "col-span-2",
   noBankNotice:
-    "mb-4 rounded-lg border border-warning/30 bg-warning-subtle p-2.5 text-xs text-warning-foreground",
+    "mb-4 rounded-lg border border-warning/30 bg-warning-subtle p-2.5 text-caption text-warning-foreground",
 } as const;

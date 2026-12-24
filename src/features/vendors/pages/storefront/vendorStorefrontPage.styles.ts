@@ -11,8 +11,7 @@ export const vendorStorefrontPageStyles = {
     "relative aspect-[16/5] w-full overflow-hidden border-b border-line bg-paper max-sm:aspect-video",
   bannerMedia: "absolute inset-0",
   bannerMediaImage: "object-cover max-sm:object-contain",
-  bannerFallbackGlow:
-    "pointer-events-none absolute inset-x-0 top-0 h-[200px] bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_10%,transparent),transparent_55%)]",
+  bannerFallbackGlow: "hidden",
   contentContainer: "storefront-container relative py-8",
   header: "mb-8 flex items-center gap-4",
   logoContainer:
@@ -21,10 +20,9 @@ export const vendorStorefrontPageStyles = {
   logoFallback:
     "flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-line bg-surface",
   storeIcon: "text-ink-muted",
-  shopEyebrow:
-    "text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-ink-muted",
+  shopEyebrow: "text-caption font-semibold text-ink-muted",
   vendorHeading:
-    "max-sm:[overflow-wrap:anywhere] font-display text-[1.75rem] leading-tight text-ink",
+    "max-sm:[overflow-wrap:anywhere] font-display text-h1 leading-tight text-ink",
   vendorDescription: "mt-1 max-w-prose text-body text-ink-muted",
 
   merchantBanner:

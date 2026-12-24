@@ -34,7 +34,7 @@ export function BroadcastHistoryItem({
             <span className="font-medium text-ink max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate">
               {row.subject}
             </span>
-            <span className="rounded-full bg-paper px-2 py-0.5 text-[11px] font-mono text-ink-muted border border-line/60">
+            <span className="rounded-full bg-paper px-2 py-0.5 text-caption font-mono text-ink-muted border border-line/60">
               {row.channels.join(" · ")}
             </span>
           </div>

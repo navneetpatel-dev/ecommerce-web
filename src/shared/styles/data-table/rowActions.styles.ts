@@ -2,7 +2,7 @@ import { HOVER_ON_SURFACE_ROW } from "../interaction.styles";
 
 const itemBase = [
   "w-full cursor-pointer touch-manipulation border border-transparent font-medium text-ink",
-  "transition-colors outline-none",
+  "press outline-none",
   "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand",
   "disabled:pointer-events-none disabled:opacity-50",
   "[&>svg]:size-4 [&>svg]:shrink-0",
@@ -15,7 +15,6 @@ const panelSurface =
 export const rowActionsStyles = {
   panel: `z-[80] w-[14.5rem] max-w-[calc(100vw-1.5rem)] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto ${panelSurface}`,
   inlineLayout: "contents",
-  inlinePanel: `col-span-full w-full max-w-[14.5rem] justify-self-end ${panelSurface}`,
   tiles: "grid grid-cols-2 gap-1.5",
   tilesSingle: "grid grid-cols-1",
   tile: `${itemBase} flex h-[60px] flex-col items-center justify-center gap-1 rounded-[8px] bg-ink/[0.05] px-1 text-center text-body-sm leading-tight hover:border-brand hover:text-brand`,

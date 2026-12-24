@@ -3,12 +3,11 @@ export const vendorGroupHeaderStyles = {
     "mb-3 flex flex-col gap-2 border-b border-line pb-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3",
   leadingGroup: "flex min-w-0 flex-wrap items-baseline gap-2",
   eyebrow: "!mb-0",
-  name: "font-display text-[1.125rem] text-ink",
-  vendorLink: "transition-colors hover:text-brand",
+  name: "font-display text-h3 text-ink",
+  vendorLink: "transition-colors hover:text-brand tap-target",
   trailingGroup:
     "flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-3",
-  countText:
-    "font-mono text-[0.6875rem] uppercase tracking-wider text-ink-faint",
+  countText: "text-caption tabular-nums text-ink-muted",
 } as const;
 
 export const vendorGroupTotalsStyles = {
@@ -20,17 +19,17 @@ export const vendorGroupTotalsStyles = {
   value: "tabular-nums text-ink",
   discountValue: "tabular-nums",
   totalLabel: "text-body-sm font-medium text-ink",
-  totalValue: "font-semibold text-[1.125rem] tabular-nums text-brand",
+  totalValue: "font-semibold text-h3 tabular-nums text-brand",
 } as const;
 
 export const vendorStripStyles = {
   // Always one line, so pills are the same height wherever shops are listed.
-  link: "inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-brand hover:bg-brand-subtle transition-colors",
+  link: "inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-brand hover:bg-brand-subtle transition-colors tap-target",
   logoFrame: "inline-flex h-5 w-5 shrink-0 overflow-hidden rounded-full",
   sizeMd: "px-3 py-1",
   logo: "h-5 w-5 rounded-full object-cover",
   avatar:
-    "h-5 w-5 rounded-full bg-brand-subtle flex items-center justify-center text-[0.6875rem] font-medium text-brand",
+    "h-5 w-5 rounded-full bg-brand-subtle flex items-center justify-center text-caption font-medium text-brand",
   name: "min-w-0 truncate text-body-sm font-medium",
   nameMd: "text-body",
   ratingWrap: "flex items-center gap-0.5 text-body-sm text-ink-muted",

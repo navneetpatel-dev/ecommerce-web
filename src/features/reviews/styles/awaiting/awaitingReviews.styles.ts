@@ -5,14 +5,14 @@ export const awaitingReviewsStyles = {
   backIcon: "h-4 w-4",
   header: "mt-4 mb-8 flex flex-wrap items-end justify-between gap-4",
   headerText: "max-w-2xl",
-  title: "font-display text-[1.75rem] text-ink md:text-[2rem]",
+  title: "font-display text-h1 text-ink md:text-[2rem]",
   subtitle: "mt-2 text-body text-ink-muted",
   countPill:
     "inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-body-sm font-medium text-ink tabular-nums",
   grid: "grid auto-rows-fr gap-4 sm:grid-cols-2 xl:grid-cols-3",
   // Product row on top, one full-width action below it: the thumbnail and text
   // always share a centre line, and every card's button sits on the same baseline.
-  card: "flex h-full flex-col gap-4 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-line-strong",
+  card: "flex h-full flex-col gap-4 rounded-lg border border-line bg-surface p-4 transition-colors hover:border-line-strong",
   product: "flex items-center gap-4",
   thumb:
     "relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-line bg-paper sm:h-20 sm:w-20",

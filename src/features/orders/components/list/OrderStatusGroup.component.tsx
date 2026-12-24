@@ -14,7 +14,7 @@ interface OrderStatusGroupProps {
   className?: string;
 }
 
-/** Clearly separates fulfillment vs payment — never two unlabeled identical badges. */
+/** Fulfillment and payment chips. "Delivered" and "Paid" speak for themselves; the field names stay for screen readers. */
 export function OrderStatusGroup({
   orderStatus,
   paymentStatus: rawPaymentStatus,
@@ -57,7 +57,7 @@ export function OrderStatusGroup({
       aria-label="Order and payment status"
     >
       <div className={ORDER_STATUS_GROUP_STYLES.badgeContainer}>
-        <p className={ORDER_STATUS_GROUP_STYLES.badgeLabel}>Order</p>
+        <p className={ORDER_STATUS_GROUP_STYLES.hiddenLabel}>Order</p>
         <div className={ORDER_STATUS_GROUP_STYLES.badgeWrapper}>
           <StatusBadge
             status={orderStatus}
@@ -68,7 +68,7 @@ export function OrderStatusGroup({
       </div>
       {paymentStatus && paymentLabel ? (
         <div className={ORDER_STATUS_GROUP_STYLES.badgeContainer}>
-          <p className={ORDER_STATUS_GROUP_STYLES.badgeLabel}>Payment</p>
+          <p className={ORDER_STATUS_GROUP_STYLES.hiddenLabel}>Payment</p>
           <div className={ORDER_STATUS_GROUP_STYLES.badgeWrapper}>
             <StatusBadge
               status={paymentStatus}

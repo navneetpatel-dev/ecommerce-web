@@ -22,8 +22,7 @@ export const ordersComponentsStyles = {
   label: "text-ink-muted",
   value: "tabular-nums text-ink",
   valueTabular: "tabular-nums",
-  totalLabel:
-    "text-body-sm font-semibold uppercase tracking-[0.08em] text-brand",
+  totalLabel: "text-body-sm font-semibold text-brand",
   totalValue:
     "font-semibold text-[1.25rem] leading-none tabular-nums text-brand",
 
@@ -44,7 +43,7 @@ export const ordersComponentsStyles = {
   inputIcon:
     "pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-faint",
   inputWithIcon:
-    "pl-9 pr-9 max-sm:pr-14 font-mono text-[0.9375rem] max-sm:text-[1rem]",
+    "pl-9 pr-9 max-sm:pr-14 font-mono text-body max-sm:text-[1rem]",
   clearButton: `absolute right-2 top-1/2 flex h-7 w-7 max-sm:right-1 max-sm:size-11 -translate-y-1/2 items-center justify-center rounded-sm text-ink-faint transition-colors ${HOVER_ON_SURFACE}`,
   buttonShrink: "w-full shrink-0 sm:w-auto sm:min-w-[7.5rem]",
   formHelperRow:
@@ -65,8 +64,8 @@ export const ordersComponentsStyles = {
   timelineDotFailed:
     "border-danger bg-danger-subtle text-danger ring-4 ring-danger/15",
   timelineDotUpcoming: "border-line bg-paper text-ink-faint",
-  timelineLabel: "text-[0.8125rem] font-medium text-ink",
-  timelineLabelMuted: "text-[0.8125rem] text-ink-faint",
+  timelineLabel: "text-body-sm font-medium text-ink",
+  timelineLabelMuted: "text-body-sm text-ink-faint",
   timelineConnector:
     "hidden sm:block absolute left-[calc(50%+1.25rem)] right-[calc(-50%+1.25rem)] top-4 h-px bg-line",
   timelineConnectorDone: "bg-success",
@@ -92,7 +91,7 @@ export const ordersComponentsStyles = {
   metaGrid:
     "grid grid-cols-1 gap-3 rounded-md border border-line bg-paper/50 p-4 sm:grid-cols-2 lg:grid-cols-3",
   metaItem: "space-y-1",
-  metaLabel: "text-caption font-medium uppercase tracking-wider text-ink-faint",
+  metaLabel: "text-caption font-medium text-ink-faint",
   metaValue: "text-body-sm font-medium text-ink",
   rescheduleBox:
     "space-y-3 rounded-md border border-brand/30 bg-brand-subtle/40 p-4",

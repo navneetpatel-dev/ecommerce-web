@@ -19,7 +19,7 @@ const inkBrassLight: ColorModeTokens = {
   paper: "#F6F3EC",
   surface: "#FFFFFF",
   surfaceRaised: "#FFFFFF",
-  line: "#D8D1C2",
+  line: "#E7E1D4",
   // Control borders only need 3:1 (WCAG 1.4.11) — but that also means the
   // light palettes must darken theirs: a white input on a white card is
   // identified by its border alone.
@@ -49,7 +49,7 @@ const inkBrassDark: ColorModeTokens = {
   surface: "#1C1B1D",
   surfaceRaised: "#242226",
   // Stronger lines so bordered controls keep visual weight vs light mode
-  line: "#5A534C",
+  line: "#3A3631",
   lineStrong: "#746C63",
   danger: "#E2685C",
   dangerSubtle: "#39201D",
@@ -72,7 +72,7 @@ const emberNoirLight: ColorModeTokens = {
   paper: "#F7F2EC",
   surface: "#FFFFFF",
   surfaceRaised: "#FFFDFB",
-  line: "#DCD2C6",
+  line: "#EAE2D8",
   lineStrong: "#968A7E",
   danger: "#A13A32",
   dangerSubtle: "#F6E7E4",
@@ -95,7 +95,7 @@ const emberNoirDark: ColorModeTokens = {
   paper: "#131110",
   surface: "#1E1A18",
   surfaceRaised: "#272120",
-  line: "#5C5049",
+  line: "#3E3631",
   lineStrong: "#776A60",
   danger: "#E2685C",
   dangerSubtle: "#38201C",

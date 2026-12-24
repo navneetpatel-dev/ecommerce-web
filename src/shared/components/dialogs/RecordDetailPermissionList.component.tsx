@@ -75,11 +75,11 @@ export function RecordDetailPermissionList({
     <section className="space-y-2.5">
       {title && (
         <div className="flex items-center justify-between pb-2 border-b border-line/60">
-          <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          <span className="text-caption font-semibold text-ink-muted">
             {title}
           </span>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono text-ink-muted">
+            <span className="text-caption font-mono text-ink-muted">
               {items.length}
             </span>
             <RecordDetailCopyButton
@@ -96,7 +96,7 @@ export function RecordDetailPermissionList({
             key={group.resource}
             className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 py-2.5"
           >
-            <span className="text-xs font-semibold text-ink-muted sm:w-32 shrink-0">
+            <span className="text-caption font-semibold text-ink-muted sm:w-32 shrink-0">
               {group.label}
             </span>
             <div className="flex flex-wrap gap-1.5 min-w-0">

@@ -21,8 +21,8 @@ export const vendorsIndexViewStyles = {
   gridList: "grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3",
   gridItem: "min-w-0",
   tileLink: cn(
-    "group/tile flex h-full flex-col rounded-lg border border-line bg-paper/40 p-4 transition-all duration-200",
-    "hover:border-brand/30 hover:bg-surface-raised hover:shadow-elevation-1",
+    "group/tile flex h-full flex-col rounded-lg border border-line bg-surface p-5 shadow-elevation-1 press",
+    "hover:border-brand/30 hover:bg-surface-raised hover:shadow-elevation-2",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   ),
   tileRow: "flex items-start gap-3",

@@ -9,7 +9,8 @@ export const adminAccountStyles = {
   ),
   itemInfo: "min-w-0 flex-1 space-y-1",
   itemHead: "flex items-start justify-between gap-3",
-  itemTitle: "min-w-0 break-words text-body-sm font-semibold text-ink",
+  itemTitle:
+    "min-w-0 break-words text-body-sm font-semibold text-ink tap-target",
   itemMeta: "break-words text-caption text-ink-muted",
   itemBody: "break-words text-body-sm text-ink-muted",
   itemActions: "flex shrink-0 flex-wrap items-center gap-2 sm:justify-end",
@@ -18,7 +19,7 @@ export const adminAccountStyles = {
   balances:
     "grid grid-cols-2 gap-3 sm:grid-cols-3 [&>:first-child]:col-span-2 sm:[&>:first-child]:col-span-1",
   balance:
-    "min-w-0 space-y-1 rounded-xl border border-line bg-paper/70 p-4 shadow-xs transition-colors hover:border-line-strong",
+    "min-w-0 space-y-1 rounded-lg border border-line bg-paper/70 p-4 shadow-elevation-1 transition-colors hover:border-line-strong",
   balanceLabel: "text-caption text-ink-muted",
   balanceValue:
     "break-words text-body-lg font-semibold tabular-nums text-ink sm:text-h3",
@@ -26,17 +27,17 @@ export const adminAccountStyles = {
   formRow: "grid gap-3 sm:grid-cols-2",
   actions: "flex flex-wrap items-center gap-2",
   selectedCards: "space-y-2.5",
-  selectedCard: "space-y-2.5 rounded-xl border border-line bg-paper/70 p-3",
+  selectedCard: "space-y-2.5 rounded-lg border border-line bg-paper/70 p-3",
   selectedCardHeader: "flex items-start justify-between gap-2",
   selectedRemoveButton:
     "h-7 w-7 max-sm:size-11 max-sm:min-h-11 shrink-0 rounded-lg p-0 text-ink-muted hover:text-ink",
   quoteBox:
-    "overflow-hidden rounded-xl border border-line-strong/80 bg-paper/70 shadow-xs",
+    "overflow-hidden rounded-xl border border-line-strong/80 bg-paper/70 shadow-elevation-1",
   quoteMetrics:
     "grid grid-cols-1 divide-y divide-line/60 sm:grid-cols-2 sm:divide-x sm:divide-y-0",
   quoteMetric: "space-y-1 px-3.5 py-2.5",
   quoteLabelRow:
-    "flex items-center gap-1.5 text-caption font-semibold uppercase tracking-wide text-ink-muted",
+    "flex items-center gap-1.5 text-caption font-semibold text-ink-muted",
   quoteLabelIcon: "size-3.5 shrink-0",
   quoteValue: "text-body font-semibold tabular-nums text-ink",
   quoteValueWarn: "text-body font-semibold tabular-nums text-danger",
@@ -54,7 +55,7 @@ export const adminAccountStyles = {
   quoteBlockerCard:
     "space-y-2 rounded-lg border border-danger/25 bg-surface/85 px-2.5 py-2.5",
   quoteBlockerBadge:
-    "inline-flex items-center rounded-md border border-danger/30 bg-danger-subtle px-1.5 py-0.5 text-[11px] font-semibold text-danger",
+    "inline-flex items-center rounded-md border border-danger/30 bg-danger-subtle px-1.5 py-0.5 text-caption font-semibold text-danger",
   amountPositive:
     "shrink-0 text-body-sm font-semibold tabular-nums text-success",
   amountNegative:
@@ -65,16 +66,16 @@ export const adminAccountStyles = {
   contentKindTab:
     "inline-flex h-8 max-sm:h-auto max-sm:min-h-11 max-sm:whitespace-normal items-center gap-1.5 rounded-lg border border-line bg-paper px-3 text-caption font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink",
   contentKindTabActive:
-    "inline-flex h-8 max-sm:h-auto max-sm:min-h-11 max-sm:whitespace-normal items-center gap-1.5 rounded-lg border border-brand/40 bg-brand text-caption font-semibold text-on-brand shadow-xs",
+    "inline-flex h-8 max-sm:h-auto max-sm:min-h-11 max-sm:whitespace-normal items-center gap-1.5 rounded-lg border border-brand/40 bg-brand text-caption font-semibold text-on-brand shadow-elevation-1",
   contentKindCount: "tabular-nums opacity-80",
   contentStatusSelect: "w-full sm:w-44",
   contentMetaRow:
     "flex flex-wrap items-center gap-2 text-caption text-ink-muted",
   contentRatingPill:
-    "inline-flex items-center gap-1 rounded-md border border-warning/35 bg-warning-subtle px-1.5 py-0.5 text-[11px] font-semibold text-warning tabular-nums",
+    "inline-flex items-center gap-1 rounded-md border border-warning/35 bg-warning-subtle px-1.5 py-0.5 text-caption font-semibold text-warning tabular-nums",
   contentRatingIcon: "size-3 fill-current",
   contentProductLink:
-    "font-medium text-brand hover:underline underline-offset-2",
+    "font-medium text-brand hover:underline underline-offset-2 tap-target",
   contentQuote:
     "rounded-lg border border-line/70 bg-paper/60 px-2.5 py-1.5 text-caption text-ink-muted",
   contentFlagText: "text-caption text-danger",

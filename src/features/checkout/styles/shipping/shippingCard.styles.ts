@@ -1,7 +1,7 @@
 import { cn } from "@/shared/utils/dom/cn";
 
 export const SHIPPING_CARD_STYLES = {
-  card: "@container rounded-xl border border-line bg-surface-raised p-3.5 shadow-elevation-1 md:p-5",
+  card: "@container rounded-lg border border-line bg-surface-raised p-3.5 shadow-elevation-1 md:p-5",
   loadingText: "mt-4 text-[0.875rem] text-ink-muted",
   errorText: "mt-4 text-[0.875rem] text-danger",
   emptyText: "mt-4 text-[0.875rem] text-ink-muted",
@@ -10,7 +10,7 @@ export const SHIPPING_CARD_STYLES = {
     cn(
       "grid h-auto min-h-11 w-full min-w-0 max-h-none grid-cols-[minmax(0,1fr)_auto] items-baseline justify-normal gap-x-3 gap-y-1 whitespace-normal px-3 py-3 text-left leading-normal sm:px-4",
       isSelected
-        ? "border-brand bg-brand-subtle shadow-[inset_3px_0_0_0_var(--brand)] hover:bg-brand-subtle hover:text-ink"
+        ? "border-brand bg-brand-subtle ring-1 ring-brand hover:bg-brand-subtle hover:text-ink"
         : "border-line-strong hover:border-brand",
     ),
   rateLabel: "min-w-0 break-words text-body-sm font-semibold text-ink",

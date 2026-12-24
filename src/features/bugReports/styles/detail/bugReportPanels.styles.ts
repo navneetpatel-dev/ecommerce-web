@@ -1,20 +1,21 @@
 export const bugReportPanelsStyles = {
-  panelRoot: "overflow-hidden border border-line bg-surface shadow-elevation-1",
+  panelRoot:
+    "overflow-hidden border border-line bg-surface shadow-elevation-1 rounded-lg",
   panelRootWithBar:
-    "relative overflow-hidden border border-line bg-surface shadow-elevation-1",
-  panelAccentBar:
-    "pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-brand/70 via-brand/30 to-transparent",
-  panelHeader: "border-b border-line/80 bg-paper/35 px-4 py-3.5 sm:px-5",
+    "relative overflow-hidden border border-line bg-surface shadow-elevation-1 rounded-lg",
+  panelAccentBar: "hidden",
+  panelHeader:
+    "border-b border-line/80 px-4 py-3.5 sm:px-5 [&>p]:!text-body-sm [&>p]:!text-ink",
   panelSubtitle: "mt-1 text-body-sm text-ink-muted",
-  panelSubtitleSmall: "mt-1 text-[0.75rem] text-ink-muted sm:text-body-sm",
+  panelSubtitleSmall: "mt-1 text-caption text-ink-muted sm:text-body-sm",
   panelBodyPadded: "space-y-4 px-4 py-4 sm:px-5 sm:py-5",
   panelBodyTight: "space-y-3 px-4 py-4 sm:px-5",
   panelBodyRelaxed: "px-4 py-4 sm:px-5 sm:py-5",
   panelFullWidth: "w-full",
   panelSectionDivider: "border-t border-line/60 pt-3",
   panelSectionDividerLarge: "mt-5 border-t border-line/60 pt-4",
-  panelHint: "mt-1 text-[0.75rem] text-ink-muted",
-  panelHintTabular: "mt-1 text-[0.75rem] tabular-nums text-ink-muted",
+  panelHint: "mt-1 text-caption text-ink-muted",
+  panelHintTabular: "mt-1 text-caption tabular-nums text-ink-muted",
   panelButtonMargin: "mt-3 w-full",
   panelVerifyBox:
     "mt-4 border border-brand/30 bg-brand-subtle/50 px-3 py-3 sm:px-4 sm:py-4",
@@ -34,18 +35,18 @@ export const bugReportPanelsStyles = {
   commentsList: "space-y-4",
   commentItem: "flex gap-3",
   commentAvatar: "mt-0.5 h-9 w-9 shrink-0 border border-line",
-  commentFallback: "bg-paper text-[0.75rem] font-semibold text-ink-muted",
+  commentFallback: "bg-paper text-caption font-semibold text-ink-muted",
   commentBubble:
-    "min-w-0 flex-1 rounded-xl rounded-tl-md border border-line bg-surface-raised px-3.5 py-2.5 shadow-card-hairline",
+    "min-w-0 flex-1 rounded-lg rounded-tl-md border border-line bg-surface-raised px-3.5 py-2.5 shadow-card-hairline",
   commentMeta: "mb-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5",
   commentAuthor: "text-body-sm font-semibold text-ink",
-  commentTime: "text-[0.6875rem] text-ink-muted",
+  commentTime: "text-caption text-ink-muted",
   commentText:
     "whitespace-pre-wrap max-sm:[overflow-wrap:anywhere] text-body leading-relaxed text-ink",
   commentComposer:
     "space-y-3 border-t border-line bg-paper/30 px-4 py-4 sm:px-5",
   commentTextarea: "min-h-[5rem] resize-y",
-  commentCounter: "mt-1 text-[0.75rem] tabular-nums text-ink-muted",
+  commentCounter: "mt-1 text-caption tabular-nums text-ink-muted",
   commentActions: "flex justify-end max-sm:flex-col max-sm:gap-2",
 
   trackList: "relative space-y-0",
@@ -54,7 +55,7 @@ export const bugReportPanelsStyles = {
   trackLineCompleted: "bg-brand/50",
   trackLineIncomplete: "bg-line",
   trackIcon:
-    "relative z-10 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[0.6875rem] font-semibold",
+    "relative z-10 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-caption font-semibold",
   trackIconCompleted: "border-brand bg-brand text-on-brand",
   trackIconCurrent: "border-brand bg-brand-subtle text-brand",
   trackIconUpcoming: "border-line bg-paper text-ink-muted",
@@ -62,6 +63,6 @@ export const bugReportPanelsStyles = {
   trackLabel: "text-[0.875rem] sm:text-body",
   trackLabelUpcoming: "text-ink-muted",
   trackLabelActive: "font-medium text-ink",
-  trackDesc: "mt-0.5 text-[0.75rem] text-ink-muted",
-  trackDescActive: "mt-0.5 text-[0.75rem] text-brand",
+  trackDesc: "mt-0.5 text-caption text-ink-muted",
+  trackDescActive: "mt-0.5 text-caption text-brand",
 } as const;

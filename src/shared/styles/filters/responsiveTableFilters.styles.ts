@@ -17,7 +17,7 @@ export const responsiveTableFiltersStyles = {
   desktopTriggerGroup: "flex flex-wrap items-center gap-2",
   mobileSearchWrap: "lg:hidden",
   desktopToggleButton:
-    "h-9 gap-2 text-body-sm font-medium transition-all max-sm:h-11",
+    "h-9 gap-2 text-body-sm font-medium transition max-sm:h-11",
   desktopToggleIcon: "size-4 text-ink-muted",
   desktopActiveCountBadge:
     "flex size-5 items-center justify-center rounded-full bg-ink text-caption font-semibold text-paper",

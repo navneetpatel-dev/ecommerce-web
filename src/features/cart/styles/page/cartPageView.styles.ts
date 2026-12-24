@@ -1,7 +1,6 @@
 export const cartPageViewStyles = {
   root: "relative",
-  ambientGradient:
-    "pointer-events-none absolute inset-x-0 top-0 h-[280px] bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
+  ambientGradient: "hidden",
   container: "storefront-container relative py-6 md:py-8",
   header: "flex items-end justify-between gap-4",
   headerDetails: "min-w-0",
@@ -16,14 +15,14 @@ export const cartPageViewStyles = {
   // would keep its own total and Checkout button out of reach.
   aside: "lg:col-span-5 xl:col-span-4 lg:self-start",
   asideCard:
-    "relative border border-line bg-surface-raised p-5 shadow-elevation-1",
+    "relative border border-line bg-surface-raised p-5 shadow-elevation-1 rounded-lg",
   asideTitle: "mt-1 font-display text-[1.25rem] text-ink",
   asideDeliveryArea: "mt-4 space-y-1.5",
   asideWarningBanner:
     "mt-4 rounded-sm bg-warning-subtle px-3 py-2 text-body-sm text-warning-foreground",
   asideCheckoutButton: "mt-5 w-full",
   asideCheckoutLink: "inline-flex items-center justify-center gap-2",
-  asideFooterNote: "mt-3 text-center text-[0.75rem] text-ink-muted",
+  asideFooterNote: "mt-3 text-center text-caption text-ink-muted",
 
   totalsList: "mt-5 space-y-2.5 text-[0.875rem]",
   totalsRow: "flex items-center justify-between gap-4",

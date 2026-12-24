@@ -26,7 +26,7 @@ export const appDialogStyles = {
     "shrink-0 space-y-0 px-4 pt-5 pb-2 pr-12 max-sm:pr-16 text-left sm:px-7 sm:pt-6 sm:pb-2 sm:pr-16 [@media(max-height:500px)]:py-3",
   headingRow: "flex min-w-0 items-start gap-3 sm:gap-4",
   emblem:
-    "hidden size-11 shrink-0 items-center justify-center rounded-2xl border shadow-xs sm:flex sm:size-12",
+    "hidden size-11 shrink-0 items-center justify-center rounded-2xl border shadow-elevation-1 sm:flex sm:size-12",
   icon: "size-5 sm:size-6",
   headingCopy: "min-w-0 flex-1 space-y-1.5",
   title:

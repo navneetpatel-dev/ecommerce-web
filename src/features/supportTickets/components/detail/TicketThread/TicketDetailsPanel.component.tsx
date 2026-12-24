@@ -108,7 +108,7 @@ export function TicketDetailsPanel(props: TicketDetailsPanelProps) {
                         ? PATHS.vendor.orders
                         : PATHS.order(ticket.relatedOrderId)
                   }
-                  className="font-medium text-brand hover:underline"
+                  className="font-medium text-brand hover:underline tap-target"
                 >
                   #{shortOrderId(ticket.relatedOrderId)}
                 </Link>

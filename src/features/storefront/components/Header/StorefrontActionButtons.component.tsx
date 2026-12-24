@@ -131,12 +131,15 @@ export function StorefrontActionButtons({
             className={cn(HEADER_ICON_BTN, HEADER_WALLET_BTN)}
           >
             <Link href={PATHS.wallet} aria-label={walletAriaLabel}>
-              <IconBadgeAnchor className={headerStyles.walletAnchor}>
+              <IconBadgeAnchor>
                 <WalletIcon size={20} className={HEADER_INK_TONE} />
                 {walletBalance != null ? (
-                  <span className={headerStyles.walletAmount}>
-                    {formatPointsHeaderBadge(walletBalance)}
-                  </span>
+                  <CartCountBadge
+                    count={walletBalance}
+                    label={formatPointsHeaderBadge(walletBalance)}
+                    alwaysShow
+                    placement="header"
+                  />
                 ) : null}
               </IconBadgeAnchor>
             </Link>

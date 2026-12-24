@@ -92,6 +92,8 @@ export function useAdminCashbackOffersPage() {
           page: data.page,
           totalPages: data.totalPages,
           total: data.total,
+          from: data.total ? (data.page - 1) * data.limit + 1 : 0,
+          to: Math.min(data.page * data.limit, data.total),
           onPageChange: setPage,
         }
       : undefined,

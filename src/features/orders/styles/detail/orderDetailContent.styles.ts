@@ -1,7 +1,6 @@
 export const ORDER_DETAIL_CONTENT_STYLES = {
   root: "relative",
-  radialBackground:
-    "pointer-events-none absolute inset-x-0 top-0 h-[280px] bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
+  radialBackground: "hidden",
   container: "storefront-container relative py-6 md:py-8",
   bannerWrapper: "mt-4",
   layoutGrid:

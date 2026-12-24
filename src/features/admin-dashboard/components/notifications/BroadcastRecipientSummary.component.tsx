@@ -44,7 +44,7 @@ export function BroadcastRecipientSummary({
           {previewLoading ? (
             <Skeleton className="h-5 w-16 rounded-full" />
           ) : (
-            <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-mono font-semibold text-brand">
+            <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-caption font-mono font-semibold text-brand">
               {preview?.total ?? 0} total
             </span>
           )}
@@ -59,7 +59,7 @@ export function BroadcastRecipientSummary({
             ] as const
           ).map((stat) => (
             <div key={stat.label} className={broadcastModalStyles.audienceStat}>
-              <p className="text-[11px] text-ink-muted">{stat.label}</p>
+              <p className="text-caption text-ink-muted">{stat.label}</p>
               {previewLoading ? (
                 <Skeleton className="mt-1 h-5 w-12" />
               ) : (
@@ -90,29 +90,29 @@ export function BroadcastRecipientSummary({
             </div>
           ))
         ) : !preview || preview.sampleRecipients.length === 0 ? (
-          <p className="py-12 text-center text-xs text-ink-muted">
+          <p className="py-12 text-center text-caption text-ink-muted">
             No matching recipients for the selected filters.
           </p>
         ) : (
           preview.sampleRecipients.map((u) => (
             <div
               key={u.id}
-              className="flex items-center justify-between gap-3 py-2.5 text-xs"
+              className="flex items-center justify-between gap-3 py-2.5 text-caption"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-[10px] font-semibold text-brand">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-caption font-semibold text-brand">
                   {initials(u.name || u.email)}
                 </span>
                 <div className="min-w-0">
                   <p className="font-medium text-ink max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate">
                     {u.name}
                   </p>
-                  <p className="text-[11px] text-ink-muted max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate">
+                  <p className="text-caption text-ink-muted max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate">
                     {u.email}
                   </p>
                 </div>
               </div>
-              <span className="font-mono text-[10px] text-ink-muted shrink-0 rounded-md bg-paper px-2 py-0.5 border border-line/60">
+              <span className="font-mono text-caption text-ink-muted shrink-0 rounded-md bg-paper px-2 py-0.5 border border-line/60">
                 {u.businessName || u.role}
               </span>
             </div>
@@ -128,7 +128,7 @@ export function BroadcastRecipientSummary({
             variant="ghost"
             disabled={loadingMore}
             onClick={onLoadMore}
-            className="h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 text-xs"
+            className="h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 text-caption"
           >
             {loadingMore && (
               <Loader2 className="size-3.5 animate-spin mr-1.5" />

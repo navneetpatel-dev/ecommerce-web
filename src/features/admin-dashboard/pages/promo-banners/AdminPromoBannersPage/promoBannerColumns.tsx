@@ -15,7 +15,7 @@ function BannerTitleCell({ banner }: { banner: PromoBanner }) {
   const href = resolvePromoBannerHref(banner);
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded border border-line bg-paper">
+      <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded-sm border border-line bg-paper">
         {banner.imageUrl ? (
           <ImageViewerTrigger
             src={banner.imageUrl}
@@ -45,7 +45,7 @@ function BannerTitleCell({ banner }: { banner: PromoBanner }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(event) => event.stopPropagation()}
-            className="inline-flex max-w-full items-center gap-1 truncate text-caption text-brand hover:underline"
+            className="inline-flex max-w-full items-center gap-1 truncate text-caption text-brand hover:underline max-sm:py-3.5"
           >
             <span className="truncate">{subtitle}</span>
             <ExternalLink className="size-3 shrink-0" aria-hidden />

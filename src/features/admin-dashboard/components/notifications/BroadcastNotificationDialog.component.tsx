@@ -60,9 +60,9 @@ export function BroadcastNotificationDialog({
               type="button"
               onClick={() => builder.patch({ step: item.step })}
               className={cn(
-                "rounded-md px-3 py-1.5 text-xs font-medium transition-all cursor-pointer",
+                "rounded-md px-3 py-1.5 text-caption font-medium transition cursor-pointer tap-target",
                 builder.state.step === item.step
-                  ? "bg-brand text-on-brand shadow-xs"
+                  ? "bg-surface font-semibold text-ink shadow-elevation-2"
                   : "text-ink-muted hover:text-ink",
               )}
             >

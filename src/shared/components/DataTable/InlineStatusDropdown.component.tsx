@@ -94,7 +94,7 @@ export function InlineStatusDropdown({
           disabled={disabled || loading}
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            "group inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-caption font-medium transition-all shadow-2xs",
+            "group inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-caption font-medium transition shadow-2xs",
             "hover:ring-2 hover:ring-brand/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
             disabled && "cursor-not-allowed opacity-60",
             toneStyle.badge,
@@ -128,7 +128,7 @@ export function InlineStatusDropdown({
         onClick={(e) => e.stopPropagation()}
         className="w-48 p-1.5 space-y-0.5 z-50 bg-surface-raised border-line shadow-elevation-2"
       >
-        <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+        <p className="px-2 py-1 text-caption font-semibold text-ink-muted">
           Update status
         </p>
         {options.map((opt) => {
@@ -142,7 +142,7 @@ export function InlineStatusDropdown({
               type="button"
               onClick={() => handleSelect(opt.value)}
               className={cn(
-                "flex w-full items-center gap-2 rounded px-2 py-1.5 text-caption text-ink transition-colors text-left",
+                "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-caption text-ink transition-colors text-left",
                 isSelected
                   ? "bg-brand/10 text-brand font-semibold"
                   : "hover:bg-surface-raised",
@@ -157,7 +157,7 @@ export function InlineStatusDropdown({
               />
               <span className="flex-1 truncate">{opt.label}</span>
               {isSelected ? (
-                <span className="text-[10px] font-mono text-brand">✓</span>
+                <span className="text-caption font-mono text-brand">✓</span>
               ) : null}
             </button>
           );

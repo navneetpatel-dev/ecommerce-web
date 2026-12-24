@@ -34,7 +34,7 @@ function SortSelectItems<T extends string>({
   );
 }
 
-/** Labelled "Sort by" dropdown for list pages. */
+/** Sort dropdown for list pages: shows the chosen order, "Sort by" is its accessible name. */
 export function SortSelect<T extends string>({
   options,
   value,

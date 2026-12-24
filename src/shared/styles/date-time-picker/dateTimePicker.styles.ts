@@ -18,7 +18,7 @@ export const dateTimePickerStyles = {
   calendar: {
     grid: "grid grid-cols-7 gap-1 max-sm:gap-0",
     weekdayHeader:
-      "flex h-8 items-center justify-center text-[0.6875rem] font-medium uppercase tracking-wide text-ink-faint",
+      "flex h-8 items-center justify-center text-caption font-medium text-ink-faint",
     emptyCell: "h-8",
     dayButtonBase:
       "flex h-8 max-sm:h-11 items-center justify-center rounded-sm text-body-sm tabular-nums transition-colors",
@@ -30,7 +30,6 @@ export const dateTimePickerStyles = {
   timeSelectors: {
     container: "grid grid-cols-2 gap-2 border-t border-line pt-3",
     fieldGroup: "space-y-1.5",
-    label:
-      "text-[0.6875rem] font-medium uppercase tracking-wide text-ink-faint",
+    label: "text-caption font-medium text-ink-faint",
   },
 } as const;

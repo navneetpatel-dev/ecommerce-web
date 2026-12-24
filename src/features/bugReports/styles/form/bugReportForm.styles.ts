@@ -10,7 +10,7 @@ export const bugReportFormStyles = {
 
   footerAttachmentError: "text-body-sm text-danger",
 
-  counterText: "mt-1 text-[0.75rem] tabular-nums text-ink-muted",
+  counterText: "mt-1 text-caption tabular-nums text-ink-muted",
   form: "w-full min-w-0",
   stack: "space-y-8 max-sm:space-y-5",
 } as const;

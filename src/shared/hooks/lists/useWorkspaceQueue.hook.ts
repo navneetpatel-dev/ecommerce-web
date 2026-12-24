@@ -20,10 +20,10 @@ type QueueQuery<T> = Pick<
 >;
 
 export function useWorkspaceQueue<T>(query: QueueQuery<T>, fallback: string) {
-  const isPhone = useMediaQuery("(width < 40rem)");
+  const usesCards = useMediaQuery("(width < 64rem)");
   return {
-    isPhone,
-    filterClassName: isPhone
+    usesCards,
+    filterClassName: usesCards
       ? responsiveTableFiltersStyles.compactWrapper
       : undefined,
     items: query.data?.pages.flatMap((page) => page.items) ?? [],

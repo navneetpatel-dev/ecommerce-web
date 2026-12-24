@@ -26,7 +26,7 @@ export function ProductHeroPriceBadge({
         </span>
         {compareAtPrice != null &&
           Number(compareAtPrice) > Number(displayPrice) && (
-            <span className="text-xs tabular-nums text-ink-muted line-through">
+            <span className="text-caption tabular-nums text-ink-muted line-through">
               {formatInr(compareAtPrice as DisplayAmountInput)}
             </span>
           )}
@@ -34,13 +34,13 @@ export function ProductHeroPriceBadge({
 
       <div className="flex items-center gap-1.5 mt-1">
         {discountPercent != null && Number(discountPercent) > 0 && (
-          <span className="px-1.5 py-0.5 rounded bg-success-subtle text-success border border-success/30 text-[10px] font-bold">
+          <span className="px-1.5 py-0.5 rounded bg-success-subtle text-success border border-success/30 text-caption font-bold">
             {Number(discountPercent)}% OFF
           </span>
         )}
         {stock != null && (
           <span
-            className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+            className={`px-2 py-0.5 rounded text-caption font-semibold ${
               stock === 0
                 ? "bg-danger-subtle text-danger border border-danger/30"
                 : stock <= 5

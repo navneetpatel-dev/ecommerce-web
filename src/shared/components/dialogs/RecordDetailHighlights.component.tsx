@@ -66,7 +66,7 @@ export function RecordDetailHighlights({
           key={h.key}
           className="flex flex-col justify-between gap-1 rounded-xl bg-paper/65 px-3.5 py-2.5"
         >
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted truncate">
+          <span className="text-caption font-semibold text-ink-muted truncate">
             {h.label}
           </span>
           <span className="text-base sm:text-lg font-bold tabular-nums text-ink tracking-tight truncate">

@@ -84,10 +84,13 @@ export function DataTableHeaderTools<T>({
       enableColumnVisibility ||
       enableExport,
     );
+  // With no filters beside it, sort joins "Table tools" instead of taking its own row.
+  const sortWithTools = compact && !toolbar && !mobileFilters;
   const sort = onMobileSort && (
     <DataTableMobileSort
       columns={orderedColumns}
-      compact={compact && isPhone}
+      compact={compact && isPhone && !sortWithTools}
+      iconOnPhone={sortWithTools}
       sortStates={sortStates}
       onSort={onMobileSort}
     />
@@ -132,9 +135,10 @@ export function DataTableHeaderTools<T>({
         <div className={styles.compactControls}>
           {toolbar}
           {mobileFilters}
-          {sort}
+          {sortWithTools ? null : sort}
         </div>
         <div className={styles.compactTools}>
+          {sortWithTools ? sort : null}
           <DataTableMoreTools>
             {columns}
             {tableExport}

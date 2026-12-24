@@ -7,6 +7,8 @@ interface TableCardFieldProps {
   label: string;
   children: ReactNode;
   layout?: TableCardFieldLayout;
+  /** The value explains itself (a status chip): keep the label for screen readers only. */
+  hideLabel?: boolean;
   className?: string;
   valueClassName?: string;
 }
@@ -15,6 +17,7 @@ export function TableCardField({
   label,
   children,
   layout = "fact",
+  hideLabel = false,
   className,
   valueClassName,
 }: TableCardFieldProps) {
@@ -27,7 +30,7 @@ export function TableCardField({
         className,
       )}
     >
-      <dt className={styles.label}>{label}</dt>
+      <dt className={hideLabel ? styles.hiddenLabel : styles.label}>{label}</dt>
       <dd
         className={cn(
           styles.value,

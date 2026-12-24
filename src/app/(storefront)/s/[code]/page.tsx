@@ -31,7 +31,7 @@ export default async function ShortLinkPreviewPage({ params }: Props) {
 
   return (
     <div className="flex min-h-[60vh] items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-xl border border-line bg-surface p-6 shadow-sm text-center">
+      <div className="w-full max-w-md rounded-lg border border-line bg-surface p-6 shadow-elevation-1 text-center">
         {imageUrl ? (
           <div className="mx-auto mb-4 h-32 w-32 overflow-hidden rounded-lg border border-line bg-surface-raised">
             <ImageViewerTrigger
@@ -56,7 +56,7 @@ export default async function ShortLinkPreviewPage({ params }: Props) {
         ) : null}
         <Link
           href={targetUrl}
-          className="mt-5 inline-block rounded-md bg-ink px-4 py-2 text-body-sm font-medium text-paper transition-colors hover:bg-ink/90"
+          className="mt-5 inline-block rounded-md bg-ink px-4 py-2 text-body-sm font-medium text-paper transition-colors hover:bg-ink/90 tap-target"
         >
           Continue to product
         </Link>

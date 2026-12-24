@@ -132,7 +132,7 @@ export function VendorPackingSlipDialog({
                       href={`${productsPath}?search=${encodeURIComponent(item.productName)}${vendorQuery}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-ink hover:text-brand hover:underline max-w-full"
+                      className="inline-flex items-center gap-1 font-medium text-ink hover:text-brand hover:underline max-w-full tap-target"
                     >
                       <span className="max-sm:[overflow-wrap:anywhere] sm:truncate">
                         {item.productName}
@@ -144,7 +144,7 @@ export function VendorPackingSlipDialog({
                     </a>
                     {item.variantAttributes &&
                       Object.keys(item.variantAttributes).length > 0 && (
-                        <p className="text-[11px] text-ink-muted">
+                        <p className="text-caption text-ink-muted">
                           {Object.entries(item.variantAttributes)
                             .map(([k, v]) => `${k}: ${v}`)
                             .join(" • ")}
@@ -170,7 +170,7 @@ export function VendorPackingSlipDialog({
           </div>
         </div>
       </ViewDetailsDialog>
-      <span className="text-[11px] text-ink-muted">
+      <span className="text-caption text-ink-muted">
         {itemCount} {itemCount === 1 ? "unit" : "units"}
       </span>
     </div>

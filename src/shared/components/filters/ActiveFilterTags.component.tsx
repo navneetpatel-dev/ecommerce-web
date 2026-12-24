@@ -29,18 +29,18 @@ export function ActiveFilterTags({
       role="region"
       aria-label="Active filters"
       className={cn(
-        "flex flex-wrap items-center gap-1.5 py-1 text-caption text-ink-muted animate-in fade-in-50 duration-150",
+        "flex flex-wrap items-center gap-1.5 py-1 text-caption text-ink-muted duration-150",
         className,
       )}
     >
-      <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted mr-0.5 select-none">
+      <span className="text-caption font-semibold text-ink-muted mr-0.5 select-none">
         Filtered by:
       </span>
 
       {tags.map((tag) => (
         <span
           key={tag.id}
-          className="group inline-flex h-6.5 items-center gap-1.5 rounded-full border border-brand/30 bg-brand-subtle pl-2.5 pr-1 text-[12px] font-medium text-brand shadow-2xs transition-all hover:border-brand/50"
+          className="group inline-flex h-6.5 items-center gap-1.5 rounded-full border border-brand/30 bg-brand-subtle pl-2.5 pr-1 text-caption font-medium text-brand shadow-2xs transition hover:border-brand/50"
         >
           <span className="text-brand font-normal">{tag.label}:</span>
           <span className="font-semibold text-brand">{tag.valueLabel}</span>
@@ -57,7 +57,7 @@ export function ActiveFilterTags({
         <button
           type="button"
           onClick={onClearAll}
-          className="inline-flex items-center gap-1 text-[12px] font-medium text-brand hover:text-brand-strong hover:underline underline-offset-2 ml-1 cursor-pointer transition-colors"
+          className="inline-flex items-center gap-1 text-caption font-medium text-brand hover:text-brand-strong hover:underline underline-offset-2 ml-1 cursor-pointer transition-colors"
         >
           <RotateCcw className="size-3" aria-hidden />
           <span>Clear all</span>

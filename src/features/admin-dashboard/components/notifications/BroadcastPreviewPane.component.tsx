@@ -63,7 +63,7 @@ export function BroadcastPreviewPane({
                 type="button"
                 onClick={() => setTab(id)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 h-7 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-md px-2.5 text-xs font-medium transition-colors cursor-pointer",
+                  "inline-flex items-center gap-1.5 h-7 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-md px-2.5 text-caption font-medium transition-colors cursor-pointer",
                   activeTab === id
                     ? "bg-brand/15 text-brand"
                     : "text-ink-muted hover:text-ink",
@@ -109,7 +109,7 @@ export function BroadcastPreviewPane({
 
       {activeTab === "EMAIL" ? (
         <div className="flex flex-col flex-1 min-h-0">
-          <div className="border-b border-line/60 bg-paper/40 px-4 py-2 text-xs text-ink-muted max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate shrink-0">
+          <div className="border-b border-line/60 bg-paper/40 px-4 py-2 text-caption text-ink-muted max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate shrink-0">
             <span className="font-medium text-ink">Subject:</span>{" "}
             {renderPreview?.subject || sampleTitle}
           </div>
@@ -121,27 +121,27 @@ export function BroadcastPreviewPane({
               className="w-full flex-1 min-h-[24rem] lg:min-h-0 bg-paper border-0"
             />
           ) : (
-            <div className="flex-1 flex items-center justify-center p-6 text-xs text-ink-muted">
+            <div className="flex-1 flex items-center justify-center p-6 text-caption text-ink-muted">
               Rendering email preview…
             </div>
           )}
         </div>
       ) : activeTab === "PUSH" ? (
         <div className="p-6 flex-1 flex items-center justify-center bg-paper/30">
-          <div className="w-full max-w-sm rounded-xl border border-line bg-surface p-4 shadow-md space-y-1.5">
+          <div className="w-full max-w-sm rounded-lg border border-line bg-surface p-4 shadow-elevation-2 space-y-1.5">
             <div className="flex items-center gap-2 text-caption text-ink-muted">
               <Smartphone className="size-3.5 text-brand" />
               <span>Marketplace · now</span>
             </div>
             <p className="text-sm font-semibold text-ink">{sampleTitle}</p>
-            <p className="text-xs text-ink-muted max-sm:[overflow-wrap:anywhere] sm:line-clamp-3">
+            <p className="text-caption text-ink-muted max-sm:[overflow-wrap:anywhere] sm:line-clamp-3">
               {sampleBody}
             </p>
           </div>
         </div>
       ) : (
         <div className="p-6 flex-1 flex items-center justify-center bg-paper/30">
-          <div className="w-full max-w-sm rounded-xl border border-line bg-surface p-4 shadow-md space-y-2">
+          <div className="w-full max-w-sm rounded-lg border border-line bg-surface p-4 shadow-elevation-2 space-y-2">
             <div className="flex items-center justify-between text-caption text-ink-muted">
               <span className="inline-flex items-center gap-1.5 font-medium text-brand">
                 <Bell className="size-3.5" />
@@ -150,11 +150,11 @@ export function BroadcastPreviewPane({
               <span>Just now</span>
             </div>
             <p className="text-sm font-semibold text-ink">{sampleTitle}</p>
-            <p className="text-xs text-ink-muted whitespace-pre-line">
+            <p className="text-caption text-ink-muted whitespace-pre-line">
               {sampleBody}
             </p>
             {ctaLabel ? (
-              <span className="inline-block rounded-md bg-brand/15 px-2.5 py-1 text-xs font-medium text-brand">
+              <span className="inline-block rounded-md bg-brand/15 px-2.5 py-1 text-caption font-medium text-brand">
                 {ctaLabel} →
               </span>
             ) : null}

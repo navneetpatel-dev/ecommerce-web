@@ -5,27 +5,25 @@ export type Tone = "neutral" | "progress" | "positive" | "caution" | "danger";
 export const ORDER_STATUS_GROUP_STYLES = {
   compactGroup: (className?: string) =>
     cn(
-      "grid w-full grid-cols-[1fr_auto] items-center gap-x-2.5 gap-y-1.5",
+      "flex flex-wrap items-center gap-x-3 gap-y-1.5 lg:max-xl:flex-col lg:max-xl:items-start",
       className,
     ),
   comfortableGroup: (className?: string) =>
-    cn("flex flex-wrap items-start gap-5", className),
-  badgeContainer: "min-w-[8.5rem]",
-  badgeLabel:
-    "text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-faint",
-  badgeWrapper: "mt-1.5",
-  badge: "px-1.5 py-0.5 text-[0.6875rem] font-medium",
-  compactLine: "contents",
-  compactField:
-    "whitespace-nowrap text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-ink-faint",
+    cn("flex flex-wrap items-center gap-2", className),
+  badgeContainer: "relative",
+  /** Read out, not shown: the value already says which status it is. */
+  hiddenLabel: "sr-only",
+  badgeWrapper: "flex",
+  badge: "px-1.5 py-0.5 text-caption font-medium",
+  compactLine: "relative",
   compactValue: (toneClass: string) =>
     cn(
-      "inline-flex items-center gap-1.5 whitespace-nowrap text-[0.75rem] leading-none",
+      "inline-flex items-center gap-1.5 whitespace-nowrap text-caption leading-none",
       toneClass,
     ),
   compactDot: (dotClass: string) =>
     cn("h-1.5 w-1.5 shrink-0 rounded-full", dotClass),
-  compactText: "font-medium tracking-tight",
+  compactText: "inline-block font-medium lowercase first-letter:uppercase",
 } as const;
 
 export const TONE_CLASS: Record<Tone, string> = {

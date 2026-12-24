@@ -2,11 +2,11 @@ export const adminActivityStyles = {
   days: "space-y-5",
   day: "space-y-3",
   dayHeading:
-    "flex items-center gap-3 text-caption font-semibold uppercase tracking-wide text-ink-muted after:h-px after:flex-1 after:bg-line/60",
+    "flex items-center gap-3 text-caption font-semibold text-ink-muted after:h-px after:flex-1 after:bg-line/60",
   item: "group flex gap-3 motion-safe:animate-fade-in",
   rail: "flex shrink-0 flex-col items-center",
   connector: "w-px flex-1 bg-line group-last:hidden",
-  card: "mb-3 min-w-0 flex-1 space-y-1.5 rounded-xl border border-line bg-paper/45 px-4 py-3 transition-colors hover:border-line-strong group-last:mb-0",
+  card: "mb-3 min-w-0 flex-1 space-y-1.5 rounded-lg border border-line bg-paper/45 px-4 py-3 transition-colors hover:border-line-strong group-last:mb-0",
   iconWrap:
     "mt-1.5 flex size-8 shrink-0 items-center justify-center rounded-full border",
   iconTone: {
@@ -33,7 +33,7 @@ export const adminActivityStyles = {
   tagIcon: "size-3 shrink-0",
   detailsWrap: "space-y-2.5",
   detailsToggle:
-    "inline-flex cursor-pointer items-center gap-1 text-caption font-semibold text-brand underline-offset-2 hover:underline",
+    "inline-flex cursor-pointer items-center gap-1 text-caption font-semibold text-brand underline-offset-2 hover:underline tap-target",
   detailsPanel:
     "space-y-3 rounded-lg border border-line/70 bg-surface-raised/60 p-3",
   facts: "grid grid-cols-2 gap-x-4 gap-y-2.5 md:grid-cols-3 xl:grid-cols-4",

@@ -6,14 +6,14 @@ export const productQnaStyles = {
   main: "min-w-0 lg:col-span-8",
   listHeader:
     "flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4",
-  listTitle: "text-[1.125rem] font-semibold text-ink",
+  listTitle: "text-h3 font-semibold text-ink",
   viewAllRow: "mt-6 flex",
   viewAllButton: "w-full gap-2 sm:w-auto",
   viewAllIcon: "h-4 w-4",
   emptyState: "px-0 py-8",
 
   // Summary card
-  summaryCard: "rounded-2xl border border-line bg-surface p-5 sm:p-6",
+  summaryCard: "rounded-lg border border-line bg-surface p-5 sm:p-6",
   summaryEyebrow: "text-eyebrow",
   summaryValue:
     "mt-3 font-display text-[2.25rem] leading-none tracking-tight text-ink",
@@ -32,12 +32,12 @@ export const productQnaStyles = {
   questionArticle: "scroll-mt-28 py-6",
   questionRow: "flex items-start gap-3",
   qBadge:
-    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-[0.75rem] font-semibold text-paper",
+    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-caption font-semibold text-paper",
   aBadge:
-    "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-brand/30 bg-brand-subtle/60 text-[0.6875rem] font-semibold text-brand",
+    "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-brand/30 bg-brand-subtle/60 text-caption font-semibold text-brand",
   // Same badge inside the pinned answer's header strip (centred with the tags).
   aBadgeInline:
-    "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-brand/30 bg-brand-subtle/60 text-[0.6875rem] font-semibold text-brand",
+    "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-brand/30 bg-brand-subtle/60 text-caption font-semibold text-brand",
   questionBody: "min-w-0 flex-1",
   // Question text left, the asker's Edit / Delete right (as on reviews).
   questionHead: "flex items-start justify-between gap-3",
@@ -46,7 +46,7 @@ export const productQnaStyles = {
   questionMeta:
     "mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-ink-muted",
   pendingTag:
-    "rounded-full bg-warning-subtle px-2 py-0.5 text-[0.75rem] font-medium text-warning",
+    "rounded-full bg-warning-subtle px-2 py-0.5 text-caption font-medium text-warning",
   answerCount: "font-medium text-ink",
   // Answers hang off a thin rail under the question, one calm column.
   answersRail: "mt-4 space-y-5 border-l border-line pl-3 sm:pl-5",
@@ -59,7 +59,7 @@ export const productQnaStyles = {
   answerStatusRow: "mb-2 flex flex-wrap items-center justify-between gap-2",
   answerTags: "flex flex-wrap items-center gap-1.5",
   sellerTag:
-    "inline-flex items-center gap-1 rounded-full border border-brand/30 bg-brand-subtle px-2 py-0.5 text-[0.75rem] font-medium text-brand",
+    "inline-flex items-center gap-1 rounded-full border border-brand/30 bg-brand-subtle px-2 py-0.5 text-caption font-medium text-brand",
   authorIcon: "h-3.5 w-3.5",
   answerDate: "text-ink-faint",
   // Answer thread controls — every button the same 44px rounded control.
@@ -68,7 +68,7 @@ export const productQnaStyles = {
   questionFooter: "mt-4 flex flex-wrap items-center gap-2 empty:hidden",
   threadControls: "contents",
   threadFooter:
-    "flex w-full basis-full flex-col gap-3 rounded-xl border border-line bg-surface/60 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4",
+    "flex w-full basis-full flex-col gap-3 rounded-lg border border-line bg-surface/60 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4",
   threadProgressBlock: "min-w-0 flex-1 space-y-2",
   threadProgress: "text-body-sm text-ink-muted tabular-nums",
   threadProgressTrack:
@@ -86,16 +86,16 @@ export const productQnaStyles = {
   threadRetry: "font-medium underline underline-offset-4",
   threadLoading: "mt-4 space-y-3 border-l border-line pl-3 sm:pl-5",
   ownerAction:
-    "inline-flex items-center gap-1 text-body-sm font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    "inline-flex items-center gap-1 text-body-sm font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand tap-target",
   ownerActionIcon: "h-3.5 w-3.5",
-  editedTag: "text-[0.75rem] italic text-ink-faint",
+  editedTag: "text-caption italic text-ink-faint",
   answerPolicyNote:
     "mt-4 rounded-lg border border-line bg-paper/60 px-3 py-2 text-body-sm text-ink-muted",
   mineTag:
-    "rounded-full border border-brand/40 bg-brand-subtle px-2 py-0.5 text-[0.75rem] font-medium text-brand",
+    "rounded-full border border-brand/40 bg-brand-subtle px-2 py-0.5 text-caption font-medium text-brand",
   // The viewer's own answer: a soft card in the same column as the others.
   mineAnswer:
-    "scroll-mt-28 rounded-xl border border-brand/20 bg-brand-subtle/30 p-3 motion-safe:animate-fade-in sm:p-4",
+    "scroll-mt-28 rounded-lg border border-brand/20 bg-brand-subtle/30 p-3 motion-safe:animate-fade-in sm:p-4",
   editDialog: "max-w-2xl",
   editHeader: "text-left sm:text-left",
   editForm: "space-y-2",

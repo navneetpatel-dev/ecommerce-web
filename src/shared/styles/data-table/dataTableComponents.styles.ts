@@ -3,7 +3,7 @@ export const copyableTextLayout = {
   value:
     "font-mono text-ink select-all max-sm:min-w-0 max-sm:[overflow-wrap:anywhere]",
   button:
-    "inline-flex size-5 items-center justify-center rounded p-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand max-sm:size-11 max-sm:shrink-0",
+    "inline-flex size-5 items-center justify-center rounded-sm p-0.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand max-sm:size-11 max-sm:shrink-0",
   idle: "text-ink-muted/50 hover:text-ink hover:bg-surface-raised opacity-0 group-hover/copy:opacity-100 focus-visible:opacity-100 max-sm:opacity-100",
 } as const;
 
@@ -20,9 +20,14 @@ export const tableRowActionsStyles = {
 } as const;
 
 export const mobileTableSortStyles = {
-  trigger: "w-auto min-w-0 max-w-full gap-2 px-2.5 text-body-sm lg:hidden",
+  trigger:
+    "w-auto min-w-0 max-w-full gap-2 px-2.5 text-body-sm lg:hidden [&>span]:mr-auto",
   compactTrigger:
-    "max-sm:h-11 max-sm:flex-1 max-sm:gap-1 max-sm:px-2 max-sm:[&>span:first-child]:truncate",
+    "max-sm:h-11 max-sm:flex-1 max-sm:gap-1.5 max-sm:px-3 max-sm:[&>span]:truncate",
+  /** Only the arrows show; the chosen order stays as the accessible value. */
+  iconTrigger:
+    "max-sm:size-11 max-sm:shrink-0 max-sm:justify-center max-sm:px-0 max-sm:[&>span]:sr-only max-sm:[&>svg:last-child]:hidden",
+  icon: "size-4 shrink-0 text-ink-muted",
   content: "lg:hidden",
 } as const;
 

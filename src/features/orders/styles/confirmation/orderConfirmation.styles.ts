@@ -10,24 +10,23 @@ export const orderConfirmationStyles = {
   contentWrapper: "mx-auto max-w-6xl",
   grid: "mt-8 grid items-start gap-6 lg:mt-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(19rem,1fr)] lg:gap-10",
   mainCol: "min-w-0",
-  sectionHeading: "mb-4 mt-1 font-display text-[1.375rem] text-ink",
+  sectionHeading: "mb-4 mt-1 font-display text-h2 text-ink",
   errorNotice:
-    "border border-line bg-surface-raised p-5 text-center text-body-sm leading-relaxed text-ink-muted",
+    "border border-line bg-surface-raised p-5 text-center text-body-sm leading-relaxed text-ink-muted rounded-lg",
   disclaimer: "mt-4 text-body-sm leading-relaxed text-ink-faint",
   aside: "min-w-0 lg:sticky lg:top-24",
   asideLoadingCard:
-    "space-y-3 border border-line bg-surface-raised p-5 shadow-elevation-1 sm:p-6",
+    "space-y-3 border border-line bg-surface-raised p-5 shadow-elevation-1 sm:p-6 rounded-lg",
   asidePaidCard:
-    "relative border border-line bg-surface-raised p-5 shadow-elevation-1 sm:p-6",
-  accentStripe:
-    "pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-brand via-brand/70 to-transparent",
+    "relative border border-line bg-surface-raised p-5 shadow-elevation-1 sm:p-6 rounded-lg",
+  accentStripe: "hidden",
   moneyBreakdown: "space-y-2.5 text-[0.875rem]",
   paymentSummary: "mt-5 border-t border-line pt-5",
 
   /* Skeleton styles */
   skeletonRoot: "space-y-4",
   skeletonCard:
-    "border border-line bg-surface-raised px-4 py-3.5 shadow-elevation-1 sm:px-5",
+    "border border-line bg-surface-raised px-4 py-3.5 shadow-elevation-1 sm:px-5 rounded-lg",
   skeletonCardHeader:
     "flex items-baseline justify-between gap-3 border-b border-line pb-2",
   skeletonCardBody: "flex items-start gap-3 py-3 sm:gap-4",
@@ -67,14 +66,13 @@ export const orderConfirmationStyles = {
   lineMediaImage: "object-cover",
   lineContent: "flex min-w-0 flex-col gap-0.5",
   lineName:
-    "block break-words text-body font-medium leading-snug text-ink transition-colors",
+    "block break-words text-body font-medium leading-snug text-ink transition-colors tap-target",
   lineNameLink:
-    "block break-words text-body font-medium leading-snug text-ink transition-colors hover:text-brand",
-  lineAttrs: " text-[0.6875rem] tracking-wide text-ink-muted",
+    "block break-words text-body font-medium leading-snug text-ink transition-colors hover:text-brand tap-target",
+  lineAttrs: " text-caption tracking-wide text-ink-muted",
   lineQty: "mt-1 text-body-sm text-ink-muted",
   lineTotalDesktopCol:
     "flex shrink-0 max-sm:col-start-2 flex-col items-end gap-1 pt-0.5",
-  lineTotalDesktop:
-    "text-right font-semibold text-[1.125rem] tabular-nums text-ink",
-  lineUnitPrice: "text-right text-[0.75rem] tabular-nums text-ink-muted",
+  lineTotalDesktop: "text-right font-semibold text-h3 tabular-nums text-ink",
+  lineUnitPrice: "text-right text-caption tabular-nums text-ink-muted",
 } as const;

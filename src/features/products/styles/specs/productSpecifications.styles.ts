@@ -5,8 +5,7 @@ export const PRODUCT_SPECIFICATIONS_STYLES = {
   label: "text-body-sm font-medium text-ink-muted",
   value: "text-body text-ink",
   categoriesContainer: "space-y-2",
-  categoriesTitle:
-    "text-body-sm font-semibold uppercase tracking-[0.08em] text-ink-muted",
+  categoriesTitle: "text-body-sm font-semibold text-ink-muted",
   categoriesList: "flex flex-wrap gap-2",
   categoryChip:
     "rounded-full border border-line bg-paper px-3 py-1 text-body-sm text-ink-muted transition-colors hover:border-brand hover:text-brand",

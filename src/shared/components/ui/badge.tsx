@@ -6,13 +6,13 @@ import { LABELS } from "@/shared/constants/labels";
 import { badgeStyles } from "../../styles/ui/badge.styles";
 
 const badgeVariants = cva(
-  "inline-flex items-center rounded-sm px-2 py-1 text-body-sm font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+  "inline-flex items-center rounded-full px-2.5 py-0.5 text-body-sm font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   {
     variants: {
       variant: {
-        default: "bg-ink text-paper",
+        default: "bg-line/60 text-ink",
         secondary: "bg-paper text-ink",
-        destructive: "bg-danger text-paper",
+        destructive: "bg-danger-subtle text-danger",
         success: "bg-success-subtle text-success",
         outline: "border border-line text-ink",
         brand: "bg-brand-subtle text-brand",

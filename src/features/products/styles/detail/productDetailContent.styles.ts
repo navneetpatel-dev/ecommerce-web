@@ -16,8 +16,7 @@ export const PRODUCT_DETAIL_CONTENT_STYLES = {
   tabContent: "py-6 md:py-8",
   descriptionWrapper: "max-w-3xl space-y-8",
   videoSection: "space-y-2",
-  videoLabel:
-    "text-body-sm font-semibold uppercase tracking-[0.08em] text-ink-muted",
+  videoLabel: "text-body-sm font-semibold text-ink-muted",
   videoElement: "w-full rounded-xl border border-line bg-paper",
 
   // SellerPerksBlock
@@ -50,7 +49,7 @@ export const PRODUCT_DETAIL_CONTENT_STYLES = {
 
   // PurchasePanel
   purchasePanelRoot:
-    "@container/purchase min-w-0 space-y-3 rounded-xl border border-line bg-paper/50 p-3 sm:p-4",
+    "@container/purchase min-w-0 space-y-3 rounded-lg border border-line bg-paper/50 p-3 sm:p-4",
   previewPurchasePanel: "@container min-w-0 space-y-3 py-3",
   helperText: "text-body-sm text-info",
   outOfStockStack: "space-y-2",
@@ -86,7 +85,7 @@ export const PRODUCT_DETAIL_CONTENT_STYLES = {
     "text-display-sm font-sans font-semibold leading-[1.15] tracking-tight text-ink",
   ratingRow: "flex flex-wrap items-center gap-x-3 gap-y-1",
   reviewsLink:
-    "text-body-sm text-ink-muted underline-offset-2 hover:text-brand hover:underline",
+    "text-body-sm text-ink-muted underline-offset-2 hover:text-brand hover:underline tap-target",
   tagsRow: "flex flex-wrap gap-1.5 pt-1",
   tagBadge: "rounded-full font-normal",
 } as const;

@@ -1,6 +1,6 @@
 export const writeReviewPanelStyles = {
   panel:
-    "mb-8 scroll-mt-28 rounded-2xl border border-brand/30 bg-brand-subtle/60 p-4 transition-shadow duration-500 sm:p-6",
+    "mb-8 scroll-mt-28 rounded-lg border border-brand/30 bg-brand-subtle/60 p-4 transition-shadow duration-500 sm:p-6",
   highlighted:
     "ring-2 ring-brand ring-offset-2 ring-offset-paper motion-safe:animate-pulse-ring",
   header: "flex flex-col gap-4 sm:flex-row sm:items-center",
@@ -14,6 +14,6 @@ export const writeReviewPanelStyles = {
   toggleIcon: "h-4 w-4",
   form: "mt-5 border-t border-line pt-5",
   thanks:
-    "mb-8 flex items-center gap-3 rounded-2xl border border-success/30 bg-success-subtle px-4 py-3 text-body-sm font-medium text-success",
+    "mb-8 flex items-center gap-3 rounded-lg border border-success/30 bg-success-subtle px-4 py-3 text-body-sm font-medium text-success",
   thanksIcon: "h-5 w-5 shrink-0",
 } as const;

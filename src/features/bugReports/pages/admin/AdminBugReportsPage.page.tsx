@@ -34,7 +34,7 @@ function AdminBugReportsContent() {
   const query = useAdminBugReportsInfinite(filters);
   const {
     items: reports,
-    isPhone,
+    usesCards,
     filterClassName,
     listProps,
   } = useWorkspaceQueue(query, LABELS.bugCouldNotLoad);
@@ -43,19 +43,17 @@ function AdminBugReportsContent() {
 
   return (
     <div className={bugReportsPagesStyles.adminPageStack}>
-      {!isPhone && filterControls}
+      <div className={bugReportsPagesStyles.adminTitleStack}>
+        <h1 className={bugReportsPagesStyles.titleHeading}>
+          {LABELS.bugReports}
+        </h1>
+        <p className={bugReportsPagesStyles.adminTitleDescription}>
+          {LABELS.bugAdminQueueDescription}
+        </p>
+      </div>
+      {!usesCards && filterControls}
       <BugReportList
-        mobileFilters={isPhone ? filterControls : undefined}
-        title={
-          <div className={bugReportsPagesStyles.adminTitleStack}>
-            <h1 className={bugReportsPagesStyles.titleHeading}>
-              {LABELS.bugReports}
-            </h1>
-            <p className={bugReportsPagesStyles.adminTitleDescription}>
-              {LABELS.bugAdminQueueDescription}
-            </p>
-          </div>
-        }
+        mobileFilters={usesCards ? filterControls : undefined}
         reports={reports}
         detailHref={PATHS.admin.bugReport}
         exportFilename="bug-reports"

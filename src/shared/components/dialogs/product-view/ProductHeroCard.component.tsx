@@ -88,7 +88,7 @@ export function ProductHeroCard({
           src={imageUrl}
           items={viewerItems.length ? viewerItems : undefined}
           title={name}
-          className="group relative size-20 sm:size-24 rounded-xl overflow-hidden border border-line bg-paper shrink-0 shadow-xs hover:border-brand/40 transition-colors"
+          className="group relative size-20 sm:size-24 rounded-xl overflow-hidden border border-line bg-paper shrink-0 shadow-elevation-1 hover:border-brand/40 transition-colors"
         >
           <MediaImage
             src={imageUrl}
@@ -125,7 +125,7 @@ export function ProductHeroCard({
                 href={storeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-brand hover:underline inline-flex items-center gap-1.5 transition-colors"
+                className="hover:text-brand hover:underline inline-flex items-center gap-1.5 transition-colors tap-target"
               >
                 <span>{name}</span>
                 <ExternalLink className="size-4 opacity-60 inline shrink-0" />
@@ -133,13 +133,13 @@ export function ProductHeroCard({
             </h2>
           )}
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-caption text-ink-muted">
             {avgRating != null && avgRating > 0 && (
               <a
                 href={`${PATHS.admin.reviews}?search=${encodeURIComponent(name)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 font-semibold text-ink hover:text-brand transition-colors"
+                className="flex items-center gap-1 font-semibold text-ink hover:text-brand transition-colors tap-target"
               >
                 <Star className="size-3.5 fill-warning text-warning" />
                 <span>{avgRating.toFixed(1)}</span>
@@ -150,7 +150,7 @@ export function ProductHeroCard({
               </a>
             )}
             {slug && (
-              <div className="inline-flex items-center gap-1 font-mono text-[11px]">
+              <div className="inline-flex items-center gap-1 font-mono text-caption tap-target">
                 <span className="text-ink-muted">slug:</span>
                 <span className="text-ink font-medium">{slug}</span>
                 <RecordDetailCopyButton value={slug} label="Copy slug" />
@@ -167,7 +167,7 @@ export function ProductHeroCard({
         />
       </div>
 
-      <div className="pt-2 border-t border-line/60 flex items-center justify-between flex-wrap gap-2 text-xs">
+      <div className="pt-2 border-t border-line/60 flex items-center justify-between flex-wrap gap-2 text-caption">
         <span className="text-ink-muted">
           Open the full product view in a new tab
         </span>
@@ -175,7 +175,7 @@ export function ProductHeroCard({
           href={storeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-xs"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition shadow-elevation-1 tap-target"
         >
           <ExternalLink className="size-3.5 text-brand" />
           <span>

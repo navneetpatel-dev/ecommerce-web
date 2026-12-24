@@ -82,17 +82,17 @@ export function BroadcastComposerStep({
           />
 
           {activeError && (
-            <p role="alert" className="text-xs font-medium text-danger">
+            <p role="alert" className="text-caption font-medium text-danger">
               {activeError}
             </p>
           )}
           {testNotice && (
-            <p role="status" className="text-xs font-medium text-success">
+            <p role="status" className="text-caption font-medium text-success">
               {testNotice}
             </p>
           )}
           {resultMsg && (
-            <p role="status" className="text-xs font-medium text-success">
+            <p role="status" className="text-caption font-medium text-success">
               {resultMsg}
             </p>
           )}

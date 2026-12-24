@@ -1,7 +1,7 @@
 export const adminUserDetailStyles = {
   pageRoot: "w-full min-w-0 space-y-5",
   backLink:
-    "inline-flex items-center gap-1.5 text-body-sm font-medium text-ink-muted hover:text-ink",
+    "inline-flex items-center gap-1.5 text-body-sm font-medium text-ink-muted hover:text-ink tap-target",
   headerRow:
     "flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4",
   headerInfo: "min-w-0 space-y-1",
@@ -12,11 +12,10 @@ export const adminUserDetailStyles = {
   gridTwoCols: "grid gap-6 lg:grid-cols-2",
   singleCol: "w-full",
   cardSection:
-    "min-w-0 space-y-5 rounded-xl border border-line bg-surface-raised p-4 sm:p-6 shadow-elevation-1",
+    "min-w-0 space-y-5 rounded-lg border border-line bg-surface-raised p-4 sm:p-6 shadow-elevation-1",
   cardHeader:
     "flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5",
-  cardSectionTitle:
-    "text-body-sm font-semibold uppercase tracking-wide text-ink-muted",
+  cardSectionTitle: "text-body-sm font-semibold text-ink-muted",
   headerActionButton:
     "h-8 min-h-8 max-h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal gap-1.5 rounded-lg px-3 sm:px-3 text-caption sm:text-caption [&_svg]:!size-3.5",
   dlList: "grid grid-cols-1 gap-x-6 gap-y-5 text-body-sm sm:grid-cols-2",
@@ -44,5 +43,5 @@ export const adminUserDetailStyles = {
   statusPillSuccess: "border-success/25 bg-success-subtle text-success",
   statusPillWarning: "border-warning/25 bg-warning-subtle text-warning",
   vendorInlineLink:
-    "inline-flex items-center gap-1 font-medium text-ink transition-colors hover:text-brand",
+    "inline-flex items-center gap-1 font-medium text-ink transition-colors hover:text-brand tap-target",
 } as const;

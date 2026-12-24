@@ -1,5 +1,5 @@
 export const adminWalletLiabilityPanelStyles = {
-  fifoNote: "text-[0.8125rem] leading-relaxed text-ink-faint",
+  fifoNote: "text-body-sm leading-relaxed text-ink-faint",
   summaryContainer: "space-y-4",
   summaryTitle: "font-display text-body font-semibold text-ink",
   summaryGrid: "grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4",

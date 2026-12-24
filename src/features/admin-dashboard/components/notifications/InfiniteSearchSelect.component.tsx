@@ -91,12 +91,13 @@ export function InfiniteSearchSelect<T>({
             setQuery(e.target.value);
             setOpen(true);
           }}
+          aria-label={placeholder}
           placeholder={placeholder}
           className="pl-8"
         />
 
         {open && (
-          <div className="absolute z-40 mt-1 max-h-60 w-full overflow-y-auto rounded-xl border border-line bg-surface shadow-xl divide-y divide-line/40">
+          <div className="absolute z-40 mt-1 max-h-60 w-full overflow-y-auto rounded-xl border border-line bg-surface shadow-elevation-3 divide-y divide-line/40">
             {loadError ? (
               <p className="px-3 py-2.5 text-caption text-danger">
                 {loadError}
@@ -124,7 +125,7 @@ export function InfiniteSearchSelect<T>({
                       {getLabel(item)}
                     </span>
                     {sub ? (
-                      <span className="text-[11px] font-mono text-ink-muted shrink-0">
+                      <span className="text-caption font-mono text-ink-muted shrink-0">
                         {sub}
                       </span>
                     ) : null}

@@ -94,7 +94,7 @@ export function BulkRetryConfirmDialog({
       }}
     >
       <div className="space-y-4">
-        <label className="inline-flex items-center gap-2 text-xs font-medium text-ink cursor-pointer">
+        <label className="inline-flex items-center gap-2 text-caption font-medium text-ink cursor-pointer">
           <input
             type="checkbox"
             disabled={loading || submitting}
@@ -107,7 +107,7 @@ export function BulkRetryConfirmDialog({
         <BulkRetryPreview loading={loading} preview={preview} />
 
         {shownError ? (
-          <p role="alert" className="text-xs font-medium text-danger">
+          <p role="alert" className="text-caption font-medium text-danger">
             {shownError}
           </p>
         ) : null}

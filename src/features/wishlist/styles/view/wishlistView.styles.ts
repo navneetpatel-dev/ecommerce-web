@@ -1,6 +1,6 @@
 export const wishlistViewStyles = {
   container: "storefront-container py-8",
-  title: "text-[1.75rem] font-semibold text-ink mb-6",
+  title: "text-h1 font-semibold text-ink mb-6",
   errorText: "mb-4 text-[0.875rem] text-danger",
   grid: "grid auto-rows-fr grid-cols-2 max-[419px]:grid-cols-1 max-[419px]:auto-rows-auto max-[419px]:[--product-card-row-reserve:0] max-[419px]:[--product-card-empty-slot:none] md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6",
   unavailableCard:
@@ -8,7 +8,7 @@ export const wishlistViewStyles = {
   overlay:
     "absolute inset-0 flex flex-col items-start justify-start gap-2 p-3 bg-transparent pointer-events-none max-sm:static max-sm:p-0 max-sm:min-w-0",
   badge:
-    "text-[0.6875rem] pointer-events-none max-sm:h-auto max-sm:max-w-full max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere]",
+    "text-caption pointer-events-none max-sm:h-auto max-sm:max-w-full max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere]",
   notifyWrapper:
     "pointer-events-auto max-sm:min-w-0 max-sm:max-w-full max-sm:[&_button]:h-auto max-sm:[&_button]:min-h-11 max-sm:[&_button]:max-h-none max-sm:[&_button]:max-w-full max-sm:[&_button]:whitespace-normal max-sm:[&_button]:px-2 max-sm:[&_a]:h-auto max-sm:[&_a]:min-h-11 max-sm:[&_a]:max-h-none max-sm:[&_a]:max-w-full max-sm:[&_a]:whitespace-normal max-sm:[&_a]:px-2",
   unavailableActions:

@@ -2,20 +2,20 @@ import { OVERLAY_BACKDROP } from "@/shared/styles/common.styles";
 import { cn } from "@/shared/utils/dom/cn";
 
 export const mobileNavDrawerStyles = {
-  overlayWrapper: "fixed inset-0 z-50 xl:hidden",
+  overlayWrapper: "pointer-events-none fixed inset-0 z-50 xl:hidden",
+  backdropFade: "absolute inset-0",
   backdrop: OVERLAY_BACKDROP,
   drawer:
-    "absolute left-[env(safe-area-inset-left,0px)] top-[var(--visible-viewport-top,0px)] bottom-[calc(env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px))] flex w-[min(20rem,calc(100%-2rem-env(safe-area-inset-left,0px)-env(safe-area-inset-right,0px)))] flex-col border-r border-line bg-surface pt-[env(safe-area-inset-top,0px)] shadow-elevation-4 motion-safe:animate-slide-in-left",
+    "absolute left-[env(safe-area-inset-left,0px)] top-[var(--visible-viewport-top,0px)] bottom-[calc(env(safe-area-inset-bottom,0px)+var(--visible-viewport-bottom,0px))] flex w-[min(20rem,calc(100%-2rem-env(safe-area-inset-left,0px)-env(safe-area-inset-right,0px)))] flex-col border-r border-line bg-surface pt-[env(safe-area-inset-top,0px)] shadow-elevation-4 touch-pan-y",
   header:
     "flex min-h-16 shrink-0 items-center justify-between border-b border-line px-4",
   title: "font-display text-[1.5rem] leading-tight text-ink",
   closeButton:
-    "size-11 border border-line bg-surface-raised hover:bg-brand-subtle",
-  nav: "min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-3",
+    "size-11 border border-line bg-surface-raised hover:bg-brand-subtle rounded-md",
+  nav: "min-h-0 flex-1 touch-pan-y space-y-3 overflow-y-auto overscroll-contain px-3 py-3",
   linkGroup:
     "space-y-2.5 rounded-lg border border-line bg-surface-raised p-2.5",
-  groupHeading:
-    "px-1.5 pt-0.5 text-caption font-semibold uppercase tracking-wide text-ink-muted",
+  groupHeading: "px-1.5 pt-0.5 text-caption font-semibold text-ink-muted",
   linkGrid: "grid grid-cols-2 gap-1",
   linkItem: "min-w-0 only:col-span-2",
   navLink:
@@ -57,7 +57,7 @@ export const mobileNavDrawerStyles = {
   arrowIcon: "size-3 shrink-0",
   categoryList: "space-y-2",
   categoryTile: cn(
-    "group/tile rounded-lg border border-line bg-paper/40 transition-all duration-200",
+    "group/tile rounded-lg border border-line bg-paper/40 transition duration-200",
     "hover:border-brand/30 hover:bg-brand-subtle hover:shadow-elevation-1",
   ),
   categoryTileOpen: "border-brand/30 bg-brand-subtle shadow-elevation-1",
@@ -71,18 +71,18 @@ export const mobileNavDrawerStyles = {
   categoryTextWrapper: "min-w-0 flex-1",
   categoryName:
     "block max-sm:[overflow-wrap:anywhere] sm:truncate text-[0.875rem] font-semibold text-ink transition-colors group-hover/tile:text-brand",
-  categoryChildCount: "mt-0.5 block text-[0.6875rem] text-ink-faint",
+  categoryChildCount: "mt-0.5 block text-caption text-ink-faint",
   categoryPanel: "space-y-2 px-3 pb-3",
   categoryPills: "flex flex-wrap gap-1.5",
   categoryPillItem: "min-w-0 max-w-full",
   categoryPill: cn(
     "inline-flex min-h-11 max-w-full items-center rounded-full border border-line bg-surface px-2.5 py-1",
-    "text-[0.6875rem] font-medium text-ink-muted transition-colors",
+    "text-caption font-medium text-ink-muted transition-colors",
     "hover:border-brand/25 hover:bg-brand-subtle hover:text-brand",
   ),
   categoryPillName: "min-w-0 [overflow-wrap:anywhere]",
   categoryMoreLink:
-    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2 py-1 text-[0.6875rem] font-medium text-brand hover:underline",
+    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2 py-1 text-caption font-medium text-brand hover:underline",
   categoryDepartmentLink:
-    "inline-flex min-h-11 items-center gap-1 text-[0.75rem] font-medium text-brand hover:underline",
+    "inline-flex min-h-11 items-center gap-1 text-caption font-medium text-brand hover:underline",
 } as const;

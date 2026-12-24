@@ -65,7 +65,7 @@ export function ProductVendorCard({ product }: ProductVendorCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               title="Filter and view all products from this vendor in new tab"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-line-strong/80 bg-surface text-ink text-xs font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition shadow-elevation-1 tap-target"
             >
               <span>View Products</span>
               <ExternalLink className="size-3" />
@@ -76,7 +76,7 @@ export function ProductVendorCard({ product }: ProductVendorCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             title="Open vendor admin profile in new tab"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-line-strong/80 bg-surface text-ink text-xs font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition shadow-elevation-1 tap-target"
           >
             <span>{vendorId ? "Admin Profile" : "All Vendors"}</span>
             <ExternalLink className="size-3" />
@@ -96,20 +96,20 @@ export function ProductVendorCard({ product }: ProductVendorCardProps) {
                   ? "Open merchant storefront in new tab"
                   : "Open vendor admin profile in new tab"
               }
-              className="font-bold text-base text-ink hover:text-brand hover:underline inline-flex items-center gap-1.5 transition-colors"
+              className="font-bold text-base text-ink hover:text-brand hover:underline inline-flex items-center gap-1.5 transition-colors tap-target"
             >
               <span>{vendorName ?? "Seller"}</span>
               <ExternalLink className="size-3.5 opacity-60" />
             </a>
             {kycComplete && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-subtle text-success text-[10px] font-bold border border-success/30">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-subtle text-success text-caption font-bold border border-success/30">
                 <ShieldCheck className="size-3 text-success" />
                 KYC Verified
               </span>
             )}
           </div>
           {vendorSlug && (
-            <div className="flex items-center gap-1.5 font-mono text-xs text-ink-muted pt-0.5">
+            <div className="flex items-center gap-1.5 font-mono text-caption text-ink-muted pt-0.5">
               <span>@{vendorSlug}</span>
               <RecordDetailCopyButton
                 value={vendorSlug}
@@ -123,7 +123,7 @@ export function ProductVendorCard({ product }: ProductVendorCardProps) {
           href={vendorStoreUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline shrink-0"
+          className="inline-flex items-center gap-1 text-caption font-semibold text-brand hover:underline shrink-0 tap-target"
         >
           <span>
             {isApproved && vendorSlug ? "Visit Storefront" : "View in Admin"}

@@ -1,5 +1,5 @@
 export const infiniteMultiSelectStyles = {
-  root: "space-y-2.5 rounded-xl border border-line-strong/80 bg-paper/50 p-3 shadow-xs",
+  root: "space-y-2.5 rounded-xl border border-line-strong/80 bg-paper/50 p-3 shadow-elevation-1",
   listbox:
     "max-h-52 space-y-1 overflow-y-auto overscroll-contain rounded-lg border border-line-strong/70 bg-surface p-2",
   listboxError: "border-danger",

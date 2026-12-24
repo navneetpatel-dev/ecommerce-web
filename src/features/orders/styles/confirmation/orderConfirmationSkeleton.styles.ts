@@ -25,14 +25,14 @@ export const orderConfirmationSkeletonStyles = {
   sectionTitleAside: "mb-4 mt-2 h-7 w-40",
   itemsList: "space-y-4",
   itemCard:
-    "border border-line bg-surface-raised px-4 py-3.5 shadow-elevation-1 sm:px-5",
+    "border border-line bg-surface-raised px-4 py-3.5 shadow-elevation-1 sm:px-5 rounded-lg",
   itemCardHeader:
     "flex items-baseline justify-between gap-3 border-b border-line pb-2",
   itemCardBody: "flex items-start gap-3 py-3 sm:gap-4",
   itemImage: "size-14 rounded-sm sm:size-16",
   itemContent: "flex-1 space-y-2 pt-0.5",
   asideCard:
-    "space-y-3 border border-line bg-surface-raised p-5 shadow-elevation-1 sm:p-6",
+    "space-y-3 border border-line bg-surface-raised p-5 shadow-elevation-1 sm:p-6 rounded-lg",
   heroHeading: "h-9 w-64 max-w-full",
   heroMeta: "h-3 w-24",
   heroDescription: "h-4 w-full max-w-lg",

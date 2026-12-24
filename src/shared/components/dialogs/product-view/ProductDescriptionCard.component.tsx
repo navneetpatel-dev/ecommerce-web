@@ -51,7 +51,7 @@ export function ProductDescriptionCard({
 
       {description && (
         <div className="space-y-1.5">
-          <h4 className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+          <h4 className="text-caption font-semibold text-ink-muted">
             Description
           </h4>
           <p className="whitespace-pre-line text-body-sm leading-relaxed text-ink/85 break-words">
@@ -62,7 +62,7 @@ export function ProductDescriptionCard({
 
       {highlights.length > 0 && (
         <div className="space-y-2 pt-2 border-t border-line/40">
-          <h4 className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+          <h4 className="text-caption font-semibold text-ink-muted">
             Key Highlights
           </h4>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-caption text-ink">
@@ -78,7 +78,7 @@ export function ProductDescriptionCard({
 
       {tags.length > 0 && (
         <div className="space-y-2 pt-2 border-t border-line/40">
-          <h4 className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+          <h4 className="text-caption font-semibold text-ink-muted">
             Tags & Keywords
           </h4>
           <div className="flex flex-wrap gap-1.5">
@@ -89,7 +89,7 @@ export function ProductDescriptionCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 title={`Find products tagged "${tag}" in your catalog in a new tab`}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface text-[11px] font-medium text-ink-muted border border-line hover:border-brand hover:text-brand hover:bg-brand-subtle transition-all"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface text-caption font-medium text-ink-muted border border-line hover:border-brand hover:text-brand hover:bg-brand-subtle transition tap-target"
               >
                 <Tag className="size-3 text-ink-muted/70" />
                 <span>{tag}</span>

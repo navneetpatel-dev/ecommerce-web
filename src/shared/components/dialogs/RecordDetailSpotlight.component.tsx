@@ -15,9 +15,9 @@ export function RecordDetailSpotlight({ fields }: RecordDetailSpotlightProps) {
         <div
           data-dialog-section="surface"
           key={field.key}
-          className="rounded-xl border-l-2 border-brand bg-paper/55 px-4 py-3 space-y-1"
+          className="rounded-lg bg-line/30 px-4 py-3 space-y-1"
         >
-          <span className="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+          <span className="block text-caption font-semibold text-ink-muted">
             {field.label}
           </span>
           <p className="text-body-sm text-ink leading-relaxed whitespace-pre-line break-words">

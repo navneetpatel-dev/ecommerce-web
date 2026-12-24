@@ -74,8 +74,8 @@ export function ProductAuditMetaCard({ product }: ProductAuditMetaCardProps) {
       className={productDetailSectionStyles.section}
     >
       {rejectionReason && (
-        <div className="p-4 rounded-xl border border-danger/35 bg-danger-subtle space-y-1.5 shadow-xs">
-          <div className="flex items-center gap-2 text-danger font-bold text-xs uppercase tracking-wider">
+        <div className="p-4 rounded-xl border border-danger/35 bg-danger-subtle space-y-1.5 shadow-elevation-1">
+          <div className="flex items-center gap-2 text-danger font-bold text-caption">
             <AlertTriangle className="size-4 shrink-0 text-danger" />
             <span>Rejection Reason / Moderation Notice</span>
           </div>
@@ -87,10 +87,10 @@ export function ProductAuditMetaCard({ product }: ProductAuditMetaCardProps) {
 
       {moderationNotes && (
         <div className={productDetailSectionStyles.value}>
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+          <span className="text-caption font-semibold text-ink-muted">
             Moderator Notes
           </span>
-          <p className="text-xs text-ink/90 whitespace-pre-line">
+          <p className="text-caption text-ink/90 whitespace-pre-line">
             {moderationNotes}
           </p>
         </div>
@@ -103,7 +103,7 @@ export function ProductAuditMetaCard({ product }: ProductAuditMetaCardProps) {
               href={safeExternalHref(videoUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-xs font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition shadow-elevation-1 tap-target"
             >
               <Video className="size-3.5 text-brand" />
               <span>Product Video</span>
@@ -115,7 +115,7 @@ export function ProductAuditMetaCard({ product }: ProductAuditMetaCardProps) {
               href={safeExternalHref(sizeChartUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-xs font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong/80 bg-surface text-ink text-caption font-semibold hover:border-brand hover:bg-brand-subtle hover:text-brand transition shadow-elevation-1 tap-target"
             >
               <FileText className="size-3.5 text-brand" />
               <span>Size Chart</span>
@@ -127,15 +127,15 @@ export function ProductAuditMetaCard({ product }: ProductAuditMetaCardProps) {
 
       {(seoTitle || seoDescription) && (
         <div className={productDetailSectionStyles.value}>
-          <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+          <div className="flex items-center gap-1.5 text-caption font-semibold text-ink-muted">
             <Search className="size-3 text-brand" />
             <span>SEO Search Metadata</span>
           </div>
           {seoTitle && (
-            <p className="text-xs font-semibold text-ink">{seoTitle}</p>
+            <p className="text-caption font-semibold text-ink">{seoTitle}</p>
           )}
           {seoDescription && (
-            <p className="text-[11px] text-ink-muted leading-relaxed line-clamp-2">
+            <p className="text-caption text-ink-muted leading-relaxed line-clamp-2">
               {seoDescription}
             </p>
           )}
@@ -143,7 +143,7 @@ export function ProductAuditMetaCard({ product }: ProductAuditMetaCardProps) {
       )}
 
       {(createdAt || updatedAt || publishedAt || moderatedAt) && (
-        <div className="flex items-center gap-4 flex-wrap text-[11px] text-ink-muted pt-2 border-t border-line/40">
+        <div className="flex items-center gap-4 flex-wrap text-caption text-ink-muted pt-2 border-t border-line/40">
           <Clock className="size-3.5 text-ink-muted/70 shrink-0" />
           {createdAt && (
             <span>

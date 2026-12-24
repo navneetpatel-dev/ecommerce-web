@@ -59,12 +59,12 @@ export function RecordDetailHeader({
     <div className={styles.badgeRow}>
       {status && !hideStatus ? <StatusBadge status={status} /> : null}
       {typeof record.kind === "string" && record.kind.trim() ? (
-        <span className="inline-flex items-center rounded-md bg-brand/10 px-2 py-0.5 text-[11px] font-semibold text-brand">
+        <span className="inline-flex items-center rounded-md bg-brand/10 px-2 py-0.5 text-caption font-semibold text-brand">
           {record.kind}
         </span>
       ) : null}
       {typeof record.submission === "string" && record.submission.trim() ? (
-        <span className="inline-flex items-center rounded-md bg-paper px-2 py-0.5 text-[11px] font-medium text-ink-muted border border-line/60">
+        <span className="inline-flex items-center rounded-md bg-paper px-2 py-0.5 text-caption font-medium text-ink-muted border border-line/60">
           {record.submission}
         </span>
       ) : null}

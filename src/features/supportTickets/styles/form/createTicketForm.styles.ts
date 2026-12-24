@@ -11,5 +11,5 @@ export const createTicketFormStyles = {
   submitHint: "max-sm:w-full",
   headerSubmitBtn: "shrink-0 max-sm:w-full",
 
-  counterText: "mt-1 text-[0.75rem] tabular-nums text-ink-muted",
+  counterText: "mt-1 text-caption tabular-nums text-ink-muted",
 } as const;

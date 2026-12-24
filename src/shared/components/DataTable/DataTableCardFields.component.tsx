@@ -38,6 +38,7 @@ export function DataTableCardHeader({
               key={field.id}
               label={field.label}
               layout="status"
+              hideLabel={field.selfExplanatory}
               className={field.className}
               valueClassName={field.valueClassName}
             >

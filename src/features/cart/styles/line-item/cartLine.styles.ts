@@ -27,10 +27,10 @@ export const cartLineStyles = {
       "min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-body-sm font-semibold tabular-nums",
       isPendingOrNull ? "text-ink-muted" : "text-brand",
     ),
-  compactBadge: "w-fit text-[0.6875rem]",
+  compactBadge: "w-fit text-caption",
   setToAvailable:
-    "h-8 max-sm:min-h-11 max-sm:whitespace-normal w-fit px-3 text-[0.8125rem]",
-  compactPriceChange: "col-span-2 text-[0.6875rem] leading-snug",
+    "h-8 max-sm:min-h-11 max-sm:whitespace-normal w-fit px-3 text-body-sm",
+  compactPriceChange: "col-span-2 text-caption leading-snug",
   // The wording carries the direction; both stay at body-text contrast.
   priceChangeTone: (direction: "UP" | "DOWN" | null) =>
     direction ? "font-medium text-ink" : "",
@@ -58,22 +58,22 @@ export const cartLineStyles = {
   fullHeaderRow: "flex items-start justify-between gap-2",
   fullHeaderInfo: "min-w-0",
   fullTitle:
-    "block text-body font-medium leading-snug text-ink transition-colors hover:text-brand",
-  fullAttributes: "mt-0.5 text-[0.6875rem] tracking-wide text-ink-muted",
+    "block text-body font-medium leading-snug text-ink transition-colors hover:text-brand tap-target",
+  fullAttributes: "mt-0.5 text-caption tracking-wide text-ink-muted",
   fullMobileEachPrice: "mt-1 text-body-sm text-ink-muted sm:hidden",
-  fullBadge: "mt-1 text-[0.6875rem]",
+  fullBadge: "mt-1 text-caption",
   fullMobileRemoveButton:
     "size-11 min-h-11 max-h-11 shrink-0 text-ink-muted hover:bg-danger-subtle hover:text-danger sm:hidden",
   fullActionsRow: "flex min-w-0 flex-wrap items-center gap-3",
   fullDesktopRemoveButton:
     "hidden h-auto min-h-0 max-h-none items-center gap-1.5 px-0 py-0 text-body-sm text-ink-muted hover:bg-transparent hover:text-danger sm:inline-flex",
   fullQuantityControl: "h-11 w-11 min-h-11 max-h-11",
-  fullQuantityValue: "h-4 w-5 text-[0.75rem] sm:h-5 sm:w-6 sm:text-body-sm",
+  fullQuantityValue: "h-4 w-5 text-caption sm:h-5 sm:w-6 sm:text-body-sm",
   fullAmountColumn:
     "flex min-w-0 flex-col items-start justify-start gap-1 pt-0.5 max-sm:col-start-2 sm:items-end",
   fullTotalAmount:
-    "max-sm:[overflow-wrap:anywhere] font-semibold text-[1.125rem] tabular-nums text-ink",
+    "max-sm:[overflow-wrap:anywhere] font-semibold text-h3 tabular-nums text-ink",
   fullAmountSkeleton: "h-4 w-20",
-  fullEachPrice: "hidden sm:block text-[0.75rem] text-ink-muted",
+  fullEachPrice: "hidden sm:block text-caption text-ink-muted",
   fullEmptyAmountSpacer: "hidden sm:block",
 } as const;

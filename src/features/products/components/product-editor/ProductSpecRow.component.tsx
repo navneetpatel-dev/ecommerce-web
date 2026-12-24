@@ -1,4 +1,4 @@
-import { useCallback, type ChangeEvent } from "react";
+import { useCallback, useId, type ChangeEvent } from "react";
 import { Trash2 } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
@@ -43,6 +43,8 @@ export function ProductSpecRow({
     [index, onUpdateField],
   );
 
+  const rowId = useId();
+
   const handleRemove = useCallback(() => {
     onRemove(index);
   }, [index, onRemove]);
@@ -51,6 +53,9 @@ export function ProductSpecRow({
     <div className={productEditorFormStyles.specRow}>
       <div className={productEditorFormStyles.rowField}>
         <Input
+          // Row one answers to the group's label; the rest need their own id.
+          id={index === 0 ? undefined : `${rowId}-key`}
+          aria-label={LABELS.productSpecKey}
           placeholder={LABELS.productSpecKey}
           value={row.key}
           maxLength={PRODUCT_FIELD_LIMITS.SPEC_KEY_MAX}
@@ -62,6 +67,8 @@ export function ProductSpecRow({
       </div>
       <div className={productEditorFormStyles.rowField}>
         <Input
+          id={`${rowId}-value`}
+          aria-label={LABELS.productSpecValue}
           placeholder={LABELS.productSpecValue}
           value={row.value}
           maxLength={PRODUCT_FIELD_LIMITS.SPEC_VALUE_MAX}

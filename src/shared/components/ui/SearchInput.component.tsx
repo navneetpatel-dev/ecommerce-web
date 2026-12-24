@@ -110,7 +110,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
             props.onBlur?.(e);
           }}
           className={cn(
-            "flex h-10 w-full rounded-lg border bg-surface-raised px-4 text-body text-ink transition-all placeholder:text-ink-faint outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/25 disabled:cursor-not-allowed disabled:opacity-50",
+            "flex h-10 w-full rounded-lg border bg-surface-raised px-4 text-body text-ink transition placeholder:text-ink-faint outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/25 disabled:cursor-not-allowed disabled:opacity-50",
             "[&::-webkit-search-cancel-button]:appearance-none",
             showIcon && "pl-9",
             hasValue ? "pr-8" : showShortcutHint ? "pr-8" : "pr-4",
@@ -121,6 +121,13 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           )}
           {...props}
           id={props.id ?? field?.controlId}
+          aria-label={
+            props["aria-label"] ??
+            // A bare search box is named by its prompt; one in a labelled frame is not.
+            (props.id || field || props["aria-labelledby"]
+              ? undefined
+              : props.placeholder)
+          }
           aria-invalid={ariaInvalid}
           aria-describedby={joinAriaIds(
             props["aria-describedby"],
@@ -137,7 +144,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
         ) : showShortcutHint && !isFocused ? (
           <kbd
             aria-hidden
-            className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 hidden sm:inline-flex h-4 items-center justify-center rounded border border-line bg-surface-muted px-1 font-mono text-[10px] font-medium text-ink-muted shadow-xs"
+            className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 hidden sm:inline-flex h-4 items-center justify-center rounded-sm border border-line bg-surface-muted px-1 font-mono text-caption font-medium text-ink-muted shadow-elevation-1"
           >
             /
           </kbd>

@@ -1,8 +1,7 @@
 export const walletSectionSkeletonsStyles = {
   cardShell:
-    "relative border border-line bg-surface-raised p-5 shadow-elevation-1 md:p-6",
-  accentStripe:
-    "pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-brand/30 via-brand/15 to-transparent",
+    "relative border border-line bg-surface-raised p-5 shadow-elevation-1 md:p-6 rounded-lg",
+  accentStripe: "hidden",
   skeletonEyebrow: "h-3 w-24",
   skeletonTitle: "mt-3 h-10 w-44",
   skeletonSubtitle: "mt-3 h-4 w-52 max-w-full",

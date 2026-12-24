@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { Button } from "@/shared/components/ui/button";
 import { FormError } from "@/shared/components/forms/FormError.component";
+import {
+  StateIllustration,
+  type StateIllustrationVariant,
+} from "@/shared/components/system/StateIllustration.component";
 import { LABELS } from "@/shared/constants/labels";
 import { PATHS } from "@/shared/constants/paths/paths";
 import { unsubscribeViewStyles as styles } from "../../styles/unsubscribe/unsubscribeView.styles";
@@ -15,6 +19,8 @@ export interface UnsubscribeCopy {
   failed: string;
   linkLabel: string;
   linkHref: string;
+  illustration: StateIllustrationVariant;
+  doneIllustration: StateIllustrationVariant;
 }
 
 const MARKETING_COPY: UnsubscribeCopy = {
@@ -27,6 +33,8 @@ const MARKETING_COPY: UnsubscribeCopy = {
   failed: LABELS.unsubscribeFailed,
   linkLabel: LABELS.unsubscribeGoToProfile,
   linkHref: PATHS.profile,
+  illustration: "mailOff",
+  doneIllustration: "mailDone",
 };
 
 interface UnsubscribeViewProps {
@@ -52,6 +60,9 @@ export function UnsubscribeView({
   return (
     <div className={styles.container}>
       <div className={styles.content}>
+        <StateIllustration
+          variant={isDone ? copy.doneIllustration : copy.illustration}
+        />
         <h1 className={styles.heading}>{heading}</h1>
         {isDone ? (
           <p className={styles.body} role="status">

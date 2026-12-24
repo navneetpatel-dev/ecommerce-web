@@ -1,13 +1,14 @@
 export const REVIEW_STEP_STYLES = {
   root: "space-y-5",
   errorContainer: "border border-danger bg-danger-subtle px-5 py-8",
-  errorTitle: "font-display text-[1.125rem] text-danger",
+  errorTitle: "font-display text-h3 text-danger",
   errorMessage: "mt-1 text-[0.875rem] text-danger",
-  preparingContainer: "border border-line bg-paper/60 px-5 py-8",
-  preparingTitle: "font-display text-[1.125rem] text-ink",
+  preparingContainer: "border border-line bg-paper/60 px-5 py-8 rounded-lg",
+  preparingTitle: "font-display text-h3 text-ink",
   preparingSubtitle: "mt-1 text-[0.875rem] text-ink-muted",
   breakdownsList: "space-y-4",
-  giftWrapContainer: "space-y-2 border border-line bg-surface-raised p-4",
+  giftWrapContainer:
+    "space-y-2 border border-line bg-surface-raised p-4 rounded-lg",
   giftWrapHint: "text-body-sm text-ink-muted",
   giftMessageTextarea: "mt-2",
   warningBanner:

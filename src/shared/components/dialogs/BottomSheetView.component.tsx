@@ -6,6 +6,11 @@ import { IconCloseButton } from "@/shared/components/ui/icon-close-button";
 import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/dom/cn";
 import { useModalOverlay } from "@/shared/hooks/ui/useModalOverlay.hook";
+import { useDismissDrag } from "@/shared/hooks/ui/useDismissDrag.hook";
+import {
+  BACKDROP_TRANSITION,
+  DRAWER_TRANSITION,
+} from "@/shared/constants/motion/overlayMotion";
 import { bottomSheetViewStyles } from "../../styles/dialogs/dialogComponents.styles";
 
 interface BottomSheetProps {
@@ -20,12 +25,6 @@ interface BottomSheetProps {
   hideFrom?: "md" | "lg" | "xl";
 }
 
-const BACKDROP_TRANSITION = { duration: 0.22, ease: "easeOut" } as const;
-const SHEET_TRANSITION = {
-  duration: 0.3,
-  ease: [0.22, 1, 0.36, 1],
-} as const;
-
 export function BottomSheetView({
   open,
   onClose,
@@ -37,6 +36,7 @@ export function BottomSheetView({
 }: BottomSheetProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   useModalOverlay({ open, onClose, panelRef, lockScroll: false });
+  const drag = useDismissDrag({ edge: "bottom", onClose });
 
   return (
     <AnimatePresence>
@@ -53,19 +53,24 @@ export function BottomSheetView({
           {/* Hidden, untabbable close target — see OVERLAY_BACKDROP. */}
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            animate={{ opacity: 1, pointerEvents: "auto" }}
+            exit={{ opacity: 0, pointerEvents: "none" }}
             transition={BACKDROP_TRANSITION}
             className="fixed inset-0"
           >
-            <Button
-              type="button"
-              variant="ghost"
-              tabIndex={-1}
-              aria-hidden
-              onClick={onClose}
-              className={bottomSheetViewStyles.backdrop}
-            />
+            <motion.div
+              style={{ opacity: drag.backdropOpacity }}
+              className={bottomSheetViewStyles.backdropFade}
+            >
+              <Button
+                type="button"
+                variant="ghost"
+                tabIndex={-1}
+                aria-hidden
+                onClick={onClose}
+                className={bottomSheetViewStyles.backdrop}
+              />
+            </motion.div>
           </motion.div>
           <motion.div
             ref={panelRef}
@@ -73,16 +78,23 @@ export function BottomSheetView({
             aria-modal="true"
             aria-label={title}
             initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={SHEET_TRANSITION}
+            animate={{ y: 0, pointerEvents: "auto" }}
+            exit={{ y: "100%", pointerEvents: "none" }}
+            transition={DRAWER_TRANSITION}
+            {...drag.panelProps}
             className={bottomSheetViewStyles.sheet}
-            style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+            style={{
+              y: drag.offset,
+              paddingBottom: "env(safe-area-inset-bottom, 0px)",
+            }}
           >
-            <div className={bottomSheetViewStyles.handleWrap}>
+            <div
+              className={bottomSheetViewStyles.handleWrap}
+              {...drag.handleProps}
+            >
               <div className={bottomSheetViewStyles.handle} />
             </div>
-            <div className={bottomSheetViewStyles.header}>
+            <div className={bottomSheetViewStyles.header} {...drag.handleProps}>
               {title && (
                 <h2 className={bottomSheetViewStyles.title}>{title}</h2>
               )}

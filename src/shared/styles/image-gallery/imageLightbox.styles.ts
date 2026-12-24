@@ -3,7 +3,7 @@ const navigationButton =
 
 export const imageLightboxStyles = {
   trigger:
-    "cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+    "tap-target cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
   fillTrigger: "absolute inset-0 block size-full",
   dialog: "p-0 animate-fade-in motion-reduce:animate-none bg-paper",
   dialogBody: "overflow-hidden",

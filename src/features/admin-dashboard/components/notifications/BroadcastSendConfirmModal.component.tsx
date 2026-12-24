@@ -57,7 +57,7 @@ export function BroadcastSendConfirmModal({
         onClick: onConfirm,
       }}
     >
-      <div className="text-xs">
+      <div className="text-caption">
         <div data-dialog-section className="divide-y divide-line/50">
           <div className="flex justify-between gap-4 py-2">
             <span className="text-ink-muted">Target</span>

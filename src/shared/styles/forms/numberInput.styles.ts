@@ -1,8 +1,8 @@
 export const numberInputStyles = {
   container:
-    "flex h-11 max-sm:h-auto max-sm:min-h-11 w-full min-w-0 items-stretch overflow-hidden rounded-sm border bg-surface-raised transition-colors focus-within:border-brand",
+    "flex h-11 max-sm:h-auto max-sm:min-h-11 w-full min-w-0 items-stretch overflow-hidden rounded-md border bg-surface-raised transition-colors focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20",
   borderError: "border-danger",
-  borderDefault: "border-line-strong",
+  borderDefault: "border-line-strong hover:border-ink-muted",
   disabled: "cursor-not-allowed opacity-50",
   prefix:
     "flex shrink-0 items-center border-r border-line-strong bg-paper/60 px-3 text-body-sm font-medium text-ink-muted",

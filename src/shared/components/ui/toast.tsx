@@ -29,7 +29,7 @@ const Toast = React.forwardRef<
   <ToastPrimitive.Root
     ref={ref}
     className={cn(
-      "group pointer-events-auto relative flex w-full items-center gap-3 rounded-md border border-line bg-surface-raised p-4 shadow-elevation-3 animate-slide-in-bottom",
+      "group pointer-events-auto relative flex w-full items-center gap-3 rounded-md border border-line bg-surface-raised p-4 shadow-elevation-3 animate-slide-in-bottom touch-pan-y data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x) data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-[translate] data-[state=closed]:animate-toast-out data-[swipe=end]:animate-toast-swipe-out",
       className,
     )}
     {...props}

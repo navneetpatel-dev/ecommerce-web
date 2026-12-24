@@ -1,7 +1,6 @@
 export const CHECKOUT_PAGE_VIEW_STYLES = {
   root: "relative",
-  radialBackground:
-    "pointer-events-none absolute inset-x-0 top-0 h-[280px] bg-[radial-gradient(ellipse_at_20%_0%,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
+  radialBackground: "hidden",
   container: "storefront-container relative py-6 md:py-8",
   layoutGrid: "grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10",
   mainCol: "min-w-0 lg:col-span-7 xl:col-span-8",

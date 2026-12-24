@@ -121,6 +121,7 @@ export function ScheduledReportsTypeSelector({
             maxLength={100}
             value={search}
             onChange={handleSearchChange}
+            aria-label={LABELS.scheduledReportsSearchPlaceholder}
             placeholder={LABELS.scheduledReportsSearchPlaceholder}
             className={styles.searchInput}
           />

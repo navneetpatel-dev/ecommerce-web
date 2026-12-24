@@ -43,7 +43,7 @@ function VendorTicketsContent() {
   });
   const {
     items: tickets,
-    isPhone,
+    usesCards,
     filterClassName,
     listProps,
   } = useWorkspaceQueue(query, LABELS.ticketCouldNotLoad);
@@ -54,31 +54,29 @@ function VendorTicketsContent() {
 
   return (
     <div className={supportTicketsPagesStyles.adminPageStack}>
-      {!isPhone && filterControls}
+      <header className={workspacePageStyles.headerRowInline}>
+        <div className={supportTicketsPagesStyles.adminTitleStack}>
+          <h1 className={supportTicketsPagesStyles.titleHeading}>
+            {LABELS.supportTickets}
+          </h1>
+          <p className={supportTicketsPagesStyles.adminTitleDescription}>
+            {LABELS.ticketVendorQueueDescription}
+          </p>
+        </div>
+        <Button
+          asChild
+          size="sm"
+          className={supportTicketsPagesStyles.vendorCreateButton}
+        >
+          <Link href={PATHS.vendor.supportTicketNew}>
+            <Plus aria-hidden />
+            Open Support Ticket
+          </Link>
+        </Button>
+      </header>
+      {!usesCards && filterControls}
       <TicketList
-        mobileFilters={isPhone ? filterControls : undefined}
-        title={
-          <header className={workspacePageStyles.headerRow}>
-            <div className={supportTicketsPagesStyles.adminTitleStack}>
-              <h1 className={supportTicketsPagesStyles.titleHeading}>
-                {LABELS.supportTickets}
-              </h1>
-              <p className={supportTicketsPagesStyles.adminTitleDescription}>
-                {LABELS.ticketVendorQueueDescription}
-              </p>
-            </div>
-            <Button
-              asChild
-              size="sm"
-              className={supportTicketsPagesStyles.vendorCreateButton}
-            >
-              <Link href={PATHS.vendor.supportTicketNew}>
-                <Plus aria-hidden />
-                Open Support Ticket
-              </Link>
-            </Button>
-          </header>
-        }
+        mobileFilters={usesCards ? filterControls : undefined}
         tickets={tickets}
         detailHref={PATHS.vendor.supportTicket}
         exportFilename="vendor-support-tickets"

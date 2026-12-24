@@ -1,7 +1,6 @@
 export const ORDER_SUMMARY_PANEL_STYLES = {
-  root: "relative border border-line bg-surface-raised shadow-elevation-1",
-  accentBorder:
-    "pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-gradient-to-r from-brand via-brand/70 to-transparent",
+  root: "relative border border-line bg-surface-raised shadow-elevation-1 rounded-lg",
+  accentBorder: "hidden",
   header: "border-b border-line px-5 pb-4 pt-5 md:px-6 md:pt-6",
   itemCountText: "text-[0.875rem] text-ink-muted",
   dotSeparator: "mx-2 text-line",
@@ -27,8 +26,8 @@ export const ORDER_SUMMARY_PANEL_STYLES = {
   finalTotalLabel: "text-[0.875rem] font-medium text-ink",
   finalTotalValue:
     "font-semibold text-[1.5rem] leading-none tabular-nums text-brand",
-  grandTotalReference: "mt-1.5 text-[0.75rem] text-ink-muted",
+  grandTotalReference: "mt-1.5 text-caption text-ink-muted",
   amountsUnavailableNotice: "mt-2",
-  totalHint: "mt-1.5 text-[0.75rem] text-ink-muted",
+  totalHint: "mt-1.5 text-caption text-ink-muted",
   totalStatus: "sr-only",
 } as const;

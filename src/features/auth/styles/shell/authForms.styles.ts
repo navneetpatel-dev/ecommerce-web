@@ -2,7 +2,7 @@ export const authFormsStyles = {
   cardRoot:
     "relative overflow-hidden rounded-xl border border-line/90 bg-surface/95 shadow-elevation-3 ring-1 ring-inset ring-ink/[0.04] backdrop-blur-sm",
   cardHeader:
-    "space-y-1.5 border-b border-line/80 bg-gradient-to-b from-paper/55 to-paper/25 px-5 py-5 sm:space-y-2 sm:px-8 sm:py-8",
+    "space-y-1.5 border-b border-line/80 bg-transparent px-5 py-5 sm:space-y-2 sm:px-8 sm:py-8",
   cardTitle:
     "font-display text-[1.5rem] font-semibold leading-tight tracking-tight text-ink sm:text-[2rem]",
   cardDescription:
@@ -30,14 +30,13 @@ export const authFormsStyles = {
   dividerRoot: "relative w-full",
   dividerLineWrapper: "absolute inset-0 flex items-center",
   dividerLine: "w-full border-t border-line",
-  dividerTextWrapper:
-    "relative flex justify-center text-[0.75rem] font-medium uppercase tracking-[0.08em]",
+  dividerTextWrapper: "relative flex justify-center text-caption font-medium",
   dividerText: "bg-surface px-3 text-ink-faint",
   impersonationBanner:
     "sticky top-0 z-50 flex items-center justify-between gap-3 bg-warning px-4 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] text-body-sm font-medium text-ink",
   impersonationButton: "border-ink/30 bg-transparent text-ink hover:bg-ink/10",
   forgotPasswordLink:
-    "text-body-sm font-medium text-brand transition-colors hover:text-brand-hover hover:underline",
+    "text-body-sm font-medium text-brand transition-colors hover:text-brand-hover hover:underline tap-target",
   resendWrapper: "flex flex-col items-start gap-2",
   mutedBodySm: "text-body-sm text-ink-muted",
   mutedBody: "text-body text-ink-muted",

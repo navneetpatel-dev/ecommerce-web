@@ -153,7 +153,7 @@ export function EmailHealthBanner({
 
       {categoryEntries.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-          <span className="text-[11px] font-medium text-ink-muted">
+          <span className="text-caption font-medium text-ink-muted">
             Failures by category:
           </span>
           {categoryEntries.map(([category, count]) => (

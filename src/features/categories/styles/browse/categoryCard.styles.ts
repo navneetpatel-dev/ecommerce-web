@@ -26,14 +26,14 @@ export const categoryCardStyles = {
     ),
   icon: (hasImage: boolean) =>
     cn(
-      "h-3.5 w-3.5 shrink-0 transition-all duration-200",
+      "h-3.5 w-3.5 shrink-0 transition duration-200",
       "group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
       hasImage
         ? "text-media-ink/80 group-hover:text-media-ink"
         : "text-ink-muted group-hover:text-brand",
     ),
   moreBadge:
-    "pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-media-scrim/65 px-2 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-media-ink shadow-sm backdrop-blur-[2px] md:left-3.5 md:top-3.5",
+    "pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-media-scrim/65 px-2 py-1 text-caption font-semibold text-media-ink shadow-elevation-1 backdrop-blur-[2px] md:left-3.5 md:top-3.5",
   moreOverlayBottom:
     "pointer-events-none absolute inset-0 bg-gradient-to-t from-media-scrim/75 via-media-scrim/25 to-media-scrim/10",
   moreOverlayTop:
@@ -41,7 +41,7 @@ export const categoryCardStyles = {
   moreTitle:
     "max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate text-body font-medium leading-snug text-media-ink",
   moreIcon:
-    "h-3.5 w-3.5 shrink-0 text-media-ink/80 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-media-ink",
+    "h-3.5 w-3.5 shrink-0 text-media-ink/80 transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-media-ink",
   mosaicGrid:
     "absolute inset-x-0 bottom-10 top-0 grid grid-cols-2 grid-rows-2 gap-px bg-line",
   mosaicCell: "relative min-h-0 min-w-0",

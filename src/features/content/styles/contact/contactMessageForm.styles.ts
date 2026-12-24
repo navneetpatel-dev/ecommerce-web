@@ -12,12 +12,12 @@ export const contactMessageFormStyles = {
     "flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5",
   slaNote: "text-caption text-ink-muted",
   sentBox:
-    "border border-line bg-surface-raised p-8 text-center shadow-elevation-1 space-y-4",
+    "border border-line bg-surface-raised p-8 text-center shadow-elevation-1 space-y-4 rounded-lg",
   sentIconBox:
-    "mx-auto flex h-12 w-12 items-center justify-center border border-line bg-paper text-brand",
+    "mx-auto flex h-12 w-12 items-center justify-center border border-line bg-paper text-brand rounded-md",
   sentHeading: "font-display text-display-sm text-ink",
   sentBody: "mx-auto max-w-md text-body text-ink-muted",
   referencePill:
-    "inline-block border border-line bg-paper px-4 py-2 font-mono text-body font-semibold tracking-wider text-brand",
+    "inline-block border border-line bg-paper px-4 py-2 font-mono text-body font-semibold tracking-wider text-brand rounded-lg",
   sentActions: "pt-2",
 } as const;

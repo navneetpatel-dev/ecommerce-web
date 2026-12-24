@@ -79,7 +79,7 @@ export function EmailTemplateEmptyState({
 
       {fallbackPicks.length > 0 && (
         <div className="mt-7 w-full max-w-lg border-t border-line/60 pt-5">
-          <p className="mb-3 inline-flex items-center gap-1.5 text-caption font-semibold uppercase tracking-wider text-ink-muted">
+          <p className="mb-3 inline-flex items-center gap-1.5 text-caption font-semibold text-ink-muted">
             <Sparkles className="size-3.5 text-brand" aria-hidden="true" />
             Quick preview
           </p>
@@ -89,9 +89,9 @@ export function EmailTemplateEmptyState({
                 key={tpl.type}
                 type="button"
                 onClick={() => onSelect(tpl.type)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-3 py-1.5 text-caption font-medium text-ink hover:border-brand/50 hover:bg-brand-subtle transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-3 py-1.5 text-caption font-medium text-ink hover:border-brand/50 hover:bg-brand-subtle transition-colors cursor-pointer tap-target"
               >
-                <span className="font-mono text-[11px] text-brand">
+                <span className="font-mono text-caption text-brand">
                   {tpl.type}
                 </span>
               </button>

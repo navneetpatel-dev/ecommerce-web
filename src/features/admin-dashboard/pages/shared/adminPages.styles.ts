@@ -1,3 +1,5 @@
+import { workspacePageStyles } from "@/shared/styles/layout/workspacePage.styles";
+
 export const adminPagesStyles = {
   pageRoot: "w-full min-w-0 space-y-5",
   stack6: "space-y-6",
@@ -5,7 +7,7 @@ export const adminPagesStyles = {
   stack4: "space-y-4",
   stack1: "space-y-1",
   headerRow: "flex flex-wrap items-center justify-between gap-3",
-  headerActions: "flex flex-wrap items-center gap-2",
+  headerActions: workspacePageStyles.headerActionsGrid,
   headerInfo: "min-w-0 space-y-1",
   pageHeadingLg: "font-display text-[1.5rem] tracking-tight text-ink",
   pageHeadingLgNormal: "font-display text-[1.5rem] text-ink",
@@ -26,15 +28,16 @@ export const adminPagesStyles = {
   tabsListStrong:
     "flex h-auto w-full flex-wrap justify-start gap-1 rounded-md border border-line-strong bg-paper p-1",
   tabTriggerBrand:
-    "rounded-sm px-4 py-2.5 text-body-sm text-ink-muted hover:text-ink data-[state=active]:bg-brand data-[state=active]:text-on-brand data-[state=active]:shadow-none",
+    "rounded-sm px-4 py-2.5 text-body-sm text-ink-muted hover:text-ink data-[state=active]:bg-surface data-[state=active]:font-semibold data-[state=active]:text-ink data-[state=active]:shadow-none",
   formStack: "space-y-8",
   colSpan2: "sm:col-span-2",
   backLink:
-    "inline-flex items-center gap-1.5 text-body-sm font-medium text-ink-muted hover:text-ink",
+    "inline-flex items-center gap-1.5 text-body-sm font-medium text-ink-muted hover:text-ink tap-target",
   inlineLink: "underline hover:text-ink",
   borderBottomRow:
     "flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4",
-  borderBoxEmpty: "border border-line bg-surface-raised px-5 py-10 text-center",
+  borderBoxEmpty:
+    "border border-line bg-surface-raised px-5 py-10 text-center rounded-lg",
   skeletonPy4: "space-y-3 py-4",
   skeletonH32: "h-32 w-full rounded-md",
   skeletonH28: "h-28 w-full rounded-md",

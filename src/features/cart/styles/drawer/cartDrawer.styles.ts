@@ -3,13 +3,13 @@ import { cn } from "@/shared/utils/dom/cn";
 export const cartDrawerStyles = {
   backdrop: "fixed inset-0 bg-overlay z-50",
   drawer:
-    "fixed right-0 top-0 z-50 flex h-full w-full flex-col overflow-hidden min-[415px]:max-w-sm min-[415px]:border-l min-[415px]:border-line max-[414px]:pl-[env(safe-area-inset-left,0px)] max-sm:h-[var(--visible-viewport-height,100dvh)] bg-surface-raised pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] shadow-elevation-4 overscroll-contain",
+    "fixed right-0 top-0 z-50 flex h-full w-full flex-col overflow-hidden min-[415px]:max-w-sm min-[415px]:border-l min-[415px]:border-line max-[414px]:pl-[env(safe-area-inset-left,0px)] max-sm:h-[var(--visible-viewport-height,100dvh)] bg-surface-raised pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] shadow-elevation-4 touch-pan-y overscroll-contain",
   header:
     "flex items-center justify-between px-4 h-14 max-sm:h-13 max-sm:px-3 border-b border-line shrink-0",
-  title: "text-[1.125rem] font-semibold max-sm:text-body",
+  title: "text-h3 font-semibold max-sm:text-body",
   headerActions: "flex items-center gap-1",
   scrollArea:
-    "min-h-24 max-sm:min-h-0 flex-1 basis-0 space-y-4 overflow-y-auto overflow-x-hidden overscroll-contain p-4 max-sm:p-3 [--dialog-section-base:var(--surface-raised)]",
+    "min-h-24 max-sm:min-h-0 flex-1 basis-0 space-y-4 overflow-y-auto overflow-x-hidden touch-pan-y overscroll-contain p-4 max-sm:p-3 [--dialog-section-base:var(--surface-raised)]",
   skeletonContainer: "space-y-3",
   skeletonItem: "h-20 w-full rounded-md",
   vendorGroupsList: "min-w-0",
@@ -40,7 +40,7 @@ export const cartDrawerStyles = {
   totalRow: "flex items-center justify-between gap-2",
   totalHeading: "flex items-center gap-1",
   totalLabel: "text-body font-medium",
-  totalValue: "text-[1.125rem] font-bold text-brand",
+  totalValue: "text-h3 font-bold text-brand",
   totalFallback: "text-body font-medium",
   unavailableWarning:
     "rounded-sm bg-warning-subtle px-3 py-2 text-body-sm text-warning-foreground",

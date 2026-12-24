@@ -2,7 +2,7 @@ export const DEFAULT_CELL =
   "h-11 w-11 min-h-11 max-h-11 [&_svg]:size-3 sm:[&_svg]:size-3.5 lg:[&_svg]:size-4" as const;
 
 export const DEFAULT_VALUE =
-  "h-4 w-5 text-[0.75rem] sm:h-5 sm:w-6 sm:text-body-sm lg:w-8 lg:text-body" as const;
+  "h-4 w-5 text-caption sm:h-5 sm:w-6 sm:text-body-sm lg:w-8 lg:text-body" as const;
 
 export const QUANTITY_SELECTOR_CONTAINER =
   "relative z-[1] inline-flex shrink-0 items-center rounded-sm border border-line" as const;

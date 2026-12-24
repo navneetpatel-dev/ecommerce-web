@@ -8,7 +8,7 @@ export const infiniteSingleSelectStyles = {
     selected: "bg-brand-subtle/60",
     labelWrapper: "min-w-0 flex-1",
     label: "line-clamp-2 block break-words text-body-sm font-medium text-ink",
-    sublabel: "line-clamp-1 block text-[11px] font-mono text-ink-muted",
+    sublabel: "line-clamp-1 block text-caption font-mono text-ink-muted",
     checkWrapper: "absolute right-2 flex items-center justify-center",
     checkIcon: "text-brand",
   },

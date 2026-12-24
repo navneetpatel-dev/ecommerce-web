@@ -63,9 +63,9 @@ export function BroadcastAudienceStep({
                 type="button"
                 onClick={() => patch({ mode: m.id })}
                 className={cn(
-                  "h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-lg px-2.5 text-xs font-medium transition-all cursor-pointer max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate",
+                  "h-9 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-lg px-2.5 text-caption font-medium transition cursor-pointer max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate",
                   state.mode === m.id
-                    ? "bg-brand text-on-brand shadow-xs"
+                    ? "bg-surface font-semibold text-ink shadow-elevation-2"
                     : "text-ink-muted hover:text-ink",
                 )}
               >
@@ -80,14 +80,14 @@ export function BroadcastAudienceStep({
               className={broadcastModalStyles.section}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                <span className="text-caption font-semibold text-ink-muted">
                   Target Roles
                 </span>
                 <button
                   type="button"
                   onClick={() => patch({ allUsers: !state.allUsers })}
                   className={cn(
-                    "h-7 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-full border px-3 text-xs font-medium cursor-pointer transition-colors",
+                    "h-7 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-full border px-3 text-caption font-medium cursor-pointer transition-colors",
                     state.allUsers
                       ? "border-brand bg-brand/15 text-brand"
                       : "border-line bg-surface text-ink-muted hover:text-ink",
@@ -103,7 +103,7 @@ export function BroadcastAudienceStep({
                     type="button"
                     onClick={() => toggleRole(role)}
                     className={cn(
-                      "h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer",
+                      "h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-lg border px-3 text-caption font-medium transition-colors cursor-pointer",
                       !state.allUsers && state.roles.includes(role)
                         ? "border-brand bg-brand/15 text-brand"
                         : "border-line bg-surface text-ink-muted hover:text-ink",
@@ -164,7 +164,7 @@ export function BroadcastAudienceStep({
           <BroadcastExclusions state={state} patch={patch} />
 
           {error ? (
-            <p role="alert" className="text-xs font-medium text-danger">
+            <p role="alert" className="text-caption font-medium text-danger">
               {error}
             </p>
           ) : null}

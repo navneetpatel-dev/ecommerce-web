@@ -24,25 +24,25 @@ export function BulkRetryPreview({ loading, preview }: BulkRetryPreviewProps) {
         <>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div className={broadcastModalStyles.retryStat}>
-              <p className="text-[11px] text-ink-muted">Total to requeue</p>
+              <p className="text-caption text-ink-muted">Total to requeue</p>
               <p className="text-base font-mono font-semibold text-ink">
                 {preview.totalEligible}
               </p>
             </div>
             <div className={broadcastModalStyles.retryStat}>
-              <p className="text-[11px] text-ink-muted">Failed</p>
+              <p className="text-caption text-ink-muted">Failed</p>
               <p className="text-base font-mono font-semibold text-danger">
                 {preview.failedCount}
               </p>
             </div>
             <div className={broadcastModalStyles.retryStat}>
-              <p className="text-[11px] text-ink-muted">Stuck Pending</p>
+              <p className="text-caption text-ink-muted">Stuck Pending</p>
               <p className="text-base font-mono font-semibold text-warning">
                 {preview.stuckPendingCount}
               </p>
             </div>
             <div className={broadcastModalStyles.retryStat}>
-              <p className="text-[11px] text-ink-muted">Skipped (no data)</p>
+              <p className="text-caption text-ink-muted">Skipped (no data)</p>
               <p className="text-base font-mono font-semibold text-ink-muted">
                 {preview.skippedNoPayloadCount}
               </p>
@@ -50,7 +50,7 @@ export function BulkRetryPreview({ loading, preview }: BulkRetryPreviewProps) {
           </div>
 
           {Object.keys(preview.byCategory).length > 0 && (
-            <div className="flex flex-wrap gap-1.5 text-[11px]">
+            <div className="flex flex-wrap gap-1.5 text-caption">
               {Object.entries(preview.byCategory).map(([cat, n]) => (
                 <span
                   key={cat}
@@ -64,20 +64,20 @@ export function BulkRetryPreview({ loading, preview }: BulkRetryPreviewProps) {
 
           <div className={broadcastModalStyles.retryList}>
             {preview.sampleRows.length === 0 ? (
-              <p className="py-8 text-center text-xs text-ink-muted">
+              <p className="py-8 text-center text-caption text-ink-muted">
                 No failed or stuck emails match the current filters.
               </p>
             ) : (
               preview.sampleRows.map((row) => (
                 <div
                   key={row.id}
-                  className="flex items-center justify-between gap-3 py-2.5 text-xs"
+                  className="flex items-center justify-between gap-3 py-2.5 text-caption"
                 >
                   <div className="min-w-0">
                     <p className="font-medium text-ink max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate">
                       {row.recipient}
                     </p>
-                    <p className="text-[11px] text-ink-muted max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate">
+                    <p className="text-caption text-ink-muted max-sm:min-w-0 max-sm:[overflow-wrap:anywhere] sm:truncate">
                       {row.type} · {row.error || "Stuck in queue"}
                     </p>
                   </div>

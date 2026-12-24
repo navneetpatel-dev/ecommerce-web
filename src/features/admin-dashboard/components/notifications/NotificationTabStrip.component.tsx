@@ -21,14 +21,14 @@ export function NotificationTabStrip({
   onSelect,
 }: NotificationTabStripProps) {
   return (
-    <div className="flex items-center gap-1">
+    <div className="scrollbar-none flex min-w-0 max-w-full items-center gap-1 overflow-x-auto overscroll-x-contain">
       {TABS.map((tab) => (
         <button
           key={tab.id}
           type="button"
           onClick={() => onSelect(tab.id)}
           className={cn(
-            "px-4 py-2 text-body-sm font-medium border-b-2 transition-colors cursor-pointer",
+            "shrink-0 whitespace-nowrap max-sm:min-h-11 px-4 max-sm:px-3 py-2 text-body-sm font-medium border-b-2 transition-colors cursor-pointer",
             activeTab === tab.id
               ? "border-brand text-brand"
               : "border-transparent text-ink-muted hover:text-ink",

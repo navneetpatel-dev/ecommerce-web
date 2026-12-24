@@ -2,8 +2,8 @@ import { cn } from "@/shared/utils/dom/cn";
 
 export const categoryPlpPageStyles = {
   loadingContainer: "storefront-container py-4 md:py-5",
-  loadingLine1: "h-4 w-40 animate-pulse rounded bg-paper",
-  loadingLine2: "mt-3 h-7 w-56 animate-pulse rounded bg-paper",
+  loadingLine1: "h-4 w-40 animate-pulse rounded-sm bg-paper",
+  loadingLine2: "mt-3 h-7 w-56 animate-pulse rounded-sm bg-paper",
   loadingBox: "mt-6 h-64 animate-pulse rounded-md bg-paper",
   emptyContainer: "storefront-container py-10 md:py-14",
   pageContainer: "storefront-container pb-8 pt-3 sm:pt-4 md:pt-5",

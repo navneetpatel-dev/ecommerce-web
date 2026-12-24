@@ -16,7 +16,7 @@ export const TABLE_ACTIONS_HEAD_CLASS = [
   "min-w-[4.5rem] w-[4.5rem]",
   "bg-[color-mix(in_srgb,var(--paper)_70%,var(--surface))] px-2 text-right",
   "group-hover:bg-[color-mix(in_srgb,var(--paper)_70%,var(--surface))]",
-  "text-[0.75rem] uppercase tracking-[0.04em]",
+  "text-caption",
   "shadow-none",
 ].join(" ");
 

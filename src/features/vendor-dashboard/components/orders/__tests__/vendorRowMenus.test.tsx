@@ -51,7 +51,7 @@ describe("vendor row menus", () => {
     expect(onDownload).toHaveBeenCalledWith("i1");
   });
 
-  it("opens the Ledger card menu above the amounts and keeps View details working", async () => {
+  it("floats the Ledger card menu over the amounts and keeps View details working", async () => {
     const user = userEvent.setup();
     const status = "PENDING";
     render(
@@ -76,25 +76,25 @@ describe("vendor row menus", () => {
     const cards = screen.getByRole("list");
     const trigger = within(cards).getByRole("button", { name: "More actions" });
     await user.click(trigger);
-    const menu = screen.getByRole("group", { name: "More actions" });
-    const amount = within(cards).getByText("₹12,34,56,789.12");
-    expect(menu.closest("[data-card-header-actions]")).toContainElement(
-      trigger,
-    );
-    expect(
-      menu.compareDocumentPosition(amount) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
+    const menu = screen.getByRole("dialog", { name: "More actions" });
+    expect(within(cards).getByText("₹12,34,56,789.12")).toBeVisible();
+    // Outside the card, so opening it cannot push the amounts down.
+    expect(cards).not.toContainElement(menu);
 
-    await user.tab();
     await user.keyboard("{Escape}");
-    expect(menu).not.toBeVisible();
+    expect(menu).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
 
     await user.click(trigger);
     await user.click(
-      within(menu).getByRole("button", { name: "View details" }),
+      within(screen.getByRole("dialog", { name: "More actions" })).getByRole(
+        "button",
+        { name: "View details" },
+      ),
     );
-    expect(menu).not.toBeVisible();
+    expect(
+      screen.queryByRole("dialog", { name: "More actions" }),
+    ).not.toBeInTheDocument();
     expect(screen.getByRole("dialog")).toBeVisible();
   });
 
@@ -161,7 +161,7 @@ describe("vendor row menus", () => {
     expect(headerActions).toBeInTheDocument();
 
     await user.click(trigger);
-    const menu = within(headerActions as HTMLElement).getByRole("group", {
+    const menu = screen.getByRole("dialog", {
       name: "More actions",
     });
     await user.click(within(menu).getByRole("button", { name: "Update" }));

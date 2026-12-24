@@ -5,7 +5,7 @@ export const cartDrawerOffersStyles = {
     "max-sm:[&_[data-cart-offer-content]]:animate-none! max-sm:motion-safe:[&_[data-cart-offer-content][data-state=open]>div]:animate-fade-in",
   item: "border-0",
   trigger:
-    "py-2.5 max-sm:min-h-11 text-[0.75rem] font-medium uppercase tracking-[0.06em] text-ink-muted hover:text-ink",
+    "py-2.5 max-sm:min-h-11 text-caption font-medium text-ink-muted hover:text-ink",
   content: "pb-0",
   // Capped so an open panel never pushes Checkout off the screen. The inner padding
   // keeps focus rings from being clipped by the scroll box.

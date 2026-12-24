@@ -1,6 +1,6 @@
 export const privacySectionStyles = {
   container: "space-y-6",
-  section: "border border-line bg-surface shadow-elevation-1",
+  section: "border border-line bg-surface shadow-elevation-1 rounded-lg",
   header: "border-b border-line bg-paper/65 px-5 py-4 md:px-6",
   dangerHeader: "border-b border-line px-5 py-4 md:px-6",
   title: "mt-1 font-display text-[1.1875rem] tracking-tight text-ink",

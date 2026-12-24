@@ -18,10 +18,11 @@ export const categoriesViewStyles = {
     "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 md:gap-4",
   subcategoriesSection: "space-y-10 border-t border-line pt-10",
   subcategoriesEyebrow: "mb-2",
-  subcategoriesTitle: "text-[1.375rem] font-semibold text-ink",
+  subcategoriesTitle: "text-h2 font-semibold text-ink",
   groupHeader: "mb-4 flex items-baseline justify-between gap-3",
   groupTitle: "text-body-lg font-semibold text-ink",
-  shopAllLink: "text-body-sm font-medium text-brand hover:text-brand-hover",
+  shopAllLink:
+    "text-body-sm font-medium text-brand hover:text-brand-hover tap-target",
   childrenGrid:
     "grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
   childLink: cn(

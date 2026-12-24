@@ -13,11 +13,6 @@ export const emptyStateStyles = {
   container:
     "mx-auto flex flex-col items-center px-4 py-12 text-center md:py-16",
   defaultMaxWidth: "max-w-md",
-  /* Token-based art frame (design spec §4.5's illustration slot): brand-subtle
-     disc + tone-coloured mark, so it re-colours with the palette. */
-  artWrap:
-    "mb-6 flex h-28 w-28 items-center justify-center rounded-full bg-brand-subtle text-brand",
-  artIcon: "h-12 w-12",
   iconWrap:
     "mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-line bg-surface shadow-elevation-1",
   icon: "h-5 w-5 text-ink-muted",
@@ -32,8 +27,7 @@ export const emptyStateStyles = {
 
 export const emptyCartStateStyles = {
   container: "relative",
-  radialGlow:
-    "pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_color-mix(in_srgb,var(--brand)_12%,transparent),transparent_55%)]",
+  radialGlow: "hidden",
   inner: "storefront-container relative py-16 md:py-20",
 } as const;
 
@@ -44,10 +38,15 @@ export const statCardStyles = {
     lg: "[--figure-max:1.75rem]",
   },
   /** The figure shrinks with its tile, so a long amount never spills out of a phone-width card. */
-  content: "@container",
-  headerLayout: "flex-row items-center justify-between pb-2",
-  titleTone: "text-body-sm font-normal text-ink-muted",
-  icon: "h-4 w-4 text-ink-faint",
+  content: "@container mt-auto max-sm:px-4 max-sm:pb-4",
+  /** The figure sits on the card's floor, so a wrapped title never knocks it out of line. */
+  card: "flex h-full flex-col",
+  header: "max-sm:p-4 pb-3 max-sm:pb-3",
+  /** Title line and icon are both 16px tall, so the icon centres on the first line. */
+  headerLayout: "flex-row items-start justify-between gap-2 space-y-0",
+  titleTone:
+    "min-w-0 text-body-sm leading-4 font-normal text-ink-muted max-sm:text-caption max-sm:leading-4",
+  icon: "h-4 w-4 shrink-0 text-ink-faint",
   skeleton: "h-10 w-32",
   value: "fit-figure tabular-nums font-bold",
 } as const;
@@ -113,7 +112,7 @@ export const chatWidgetStyles = {
   container: `fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] left-6 z-40 hidden max-sm:z-[41] max-sm:left-auto max-sm:right-[calc(max(0.5rem,env(safe-area-inset-right,0px))+var(--mobile-help-offset,0px))] max-sm:block ${MOBILE_HELP_RAIL_CLASS} lg:block`,
   panel: `mb-4 w-80 max-sm:absolute max-sm:right-[calc(-1*var(--mobile-help-offset,0px))] max-sm:bottom-full max-sm:mb-2 max-sm:w-[min(20rem,calc(100vw-max(0.5rem,env(safe-area-inset-left,0px))-max(0.5rem,env(safe-area-inset-right,0px))))] max-sm:overflow-y-auto max-sm:overscroll-contain ${MOBILE_HELP_PANEL_HEIGHT_CLASS} rounded-lg border border-line bg-surface-raised p-5 shadow-elevation-3 motion-safe:animate-scale-in`,
   header: "flex items-start justify-between gap-3",
-  title: "text-[1.125rem] font-semibold leading-tight text-ink",
+  title: "text-h3 font-semibold leading-tight text-ink",
   closeBtn:
     "-mr-2 -mt-1.5 h-8 w-8 max-sm:size-11 shrink-0 text-ink-muted hover:text-ink",
   closeIcon: "h-4 w-4",
@@ -153,7 +152,7 @@ export const expandableTextStyles = {
 } as const;
 
 export const characterCountStyles = {
-  root: "mt-1.5 flex items-center justify-between gap-3 text-[0.75rem] leading-tight",
+  root: "mt-1.5 flex items-center justify-between gap-3 text-caption leading-tight",
   hint: "text-ink-muted",
   count: "ml-auto whitespace-nowrap tabular-nums text-ink-muted",
   countNear: "text-warning",
@@ -163,8 +162,8 @@ export const characterCountStyles = {
 /** Under the author's own review / question / answer while an edit is pending or was declined. */
 export const revisionNoteStyles = {
   pending:
-    "mt-2 flex items-start gap-1.5 text-[0.8125rem] leading-snug text-ink-muted",
+    "mt-2 flex items-start gap-1.5 text-body-sm leading-snug text-ink-muted",
   declined:
-    "mt-2 flex items-start gap-1.5 text-[0.8125rem] leading-snug text-warning",
+    "mt-2 flex items-start gap-1.5 text-body-sm leading-snug text-warning",
   icon: "mt-px h-3.5 w-3.5 shrink-0",
 } as const;

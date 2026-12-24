@@ -59,7 +59,7 @@ export function BroadcastComposerControls({
                 type="button"
                 onClick={() => toggleChannel(ch.id)}
                 className={cn(
-                  "h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-lg border px-3 text-xs font-medium cursor-pointer transition-colors",
+                  "h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 rounded-lg border px-3 text-caption font-medium cursor-pointer transition-colors",
                   active
                     ? "border-brand bg-brand/15 text-brand"
                     : "border-line bg-paper text-ink-muted hover:text-ink",
@@ -72,7 +72,7 @@ export function BroadcastComposerControls({
           })}
         </div>
         <Select onValueChange={onApplyPreset}>
-          <SelectTrigger className="w-full sm:w-auto sm:min-w-[14.5rem] h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 text-xs sm:whitespace-nowrap">
+          <SelectTrigger className="w-full sm:w-auto sm:min-w-[14.5rem] h-8 max-sm:h-auto max-sm:min-h-11 max-sm:max-h-none max-sm:whitespace-normal max-sm:py-2 text-caption sm:whitespace-nowrap">
             <SelectValue placeholder="Load preset template" />
           </SelectTrigger>
           <SelectContent>
@@ -152,14 +152,14 @@ export function BroadcastComposerControls({
           />
         </FormFieldFrame>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] text-ink-muted mr-0.5">Variables:</span>
+          <span className="text-caption text-ink-muted mr-0.5">Variables:</span>
           {PERSONALIZATION_TOKENS.map((tok) => (
             <button
               key={tok}
               type="button"
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => insertToken(tok)}
-              className="h-6 rounded-md border border-line bg-paper px-2 font-mono text-[10px] text-ink-muted hover:text-ink hover:border-brand/40 cursor-pointer transition-colors"
+              className="h-6 rounded-md border border-line bg-paper px-2 font-mono text-caption text-ink-muted hover:text-ink hover:border-brand/40 cursor-pointer transition-colors"
             >
               {tok}
             </button>

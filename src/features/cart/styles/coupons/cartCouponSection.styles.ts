@@ -15,8 +15,8 @@ export const cartCouponSectionStyles = {
   offerText: "flex min-w-0 flex-1 flex-col gap-0.5",
   offerName: "break-words text-ink",
   offerDetail:
-    "flex flex-wrap items-center gap-x-2 text-[0.75rem] text-ink-muted",
+    "flex flex-wrap items-center gap-x-2 text-caption text-ink-muted",
   offerCode: "font-mono text-ink-muted",
-  offerButton: "h-8 max-h-8 min-h-8 shrink-0 px-2.5 text-[0.75rem]",
+  offerButton: "h-8 max-h-8 min-h-8 shrink-0 px-2.5 text-caption",
   statusMessage: "text-body-sm text-ink-muted",
 } as const;

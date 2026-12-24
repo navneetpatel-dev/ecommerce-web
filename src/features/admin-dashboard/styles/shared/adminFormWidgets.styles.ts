@@ -22,7 +22,7 @@ export const adminFormWidgetsStyles = {
   walletHeaderLeft: "flex items-center gap-3",
   walletIconBadge:
     "flex size-10 items-center justify-center rounded-lg border border-brand/20 bg-brand/10 text-brand shadow-elevation-1",
-  walletTitle: "font-display text-[1.125rem] font-semibold text-ink",
+  walletTitle: "font-display text-h3 font-semibold text-ink",
   walletSubtitle: "text-body-sm text-ink-muted",
   walletFormContainer:
     "space-y-5 rounded-lg border border-line bg-paper/40 p-4 md:p-5",

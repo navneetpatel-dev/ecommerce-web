@@ -1,6 +1,6 @@
 export const stepIndicatorStyles = {
   dotBase:
-    "flex h-8 w-8 items-center justify-center rounded-full text-[0.6875rem] font-semibold",
+    "flex h-8 w-8 items-center justify-center rounded-full text-caption font-semibold",
   dotDone: "bg-brand text-on-brand",
   dotActive: "border-2 border-brand bg-surface text-brand",
   dotUpcoming: "border border-line bg-surface text-ink-muted",
@@ -31,11 +31,10 @@ export const stepIndicatorStyles = {
   description: "mt-1 block text-body-sm leading-snug text-ink-muted",
 
   mobileContainer:
-    "border border-line bg-surface-raised px-5 py-5 shadow-elevation-1",
+    "border border-line bg-surface-raised px-5 py-5 shadow-elevation-1 rounded-lg",
   mobileHeader: "flex items-center justify-between gap-4",
   mobileTextGroup: "min-w-0",
-  mobileStepEyebrow:
-    "text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-brand",
+  mobileStepEyebrow: "text-caption font-semibold text-brand",
   mobileStepTitle: "mt-1 font-display text-[1.25rem] leading-tight text-ink",
   mobileStepDesc: "mt-1 text-body-sm text-ink-muted",
   mobileDotsList: "flex shrink-0 items-center gap-1.5",

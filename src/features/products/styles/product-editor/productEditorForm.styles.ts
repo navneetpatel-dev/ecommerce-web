@@ -43,8 +43,7 @@ export const productEditorFormStyles = {
   detailsContent: "gap-x-6 gap-y-8",
   pricingGroup: "min-w-0 space-y-5 border-t border-line/60 pt-5 sm:col-span-2",
   pricePreview: "space-y-2 border-b border-line/50 py-3.5",
-  pricePreviewTitle:
-    "text-caption font-semibold uppercase tracking-wide text-ink-muted",
+  pricePreviewTitle: "text-caption font-semibold text-ink-muted",
   pricePreviewLine: "flex flex-wrap items-center gap-x-3 gap-y-1.5",
   pricePreviewPrice: "text-[1.5rem] font-semibold leading-none text-brand",
   pricePreviewMrp: "text-body-sm text-ink-muted",
